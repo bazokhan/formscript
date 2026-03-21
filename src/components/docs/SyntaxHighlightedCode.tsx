@@ -1,4 +1,4 @@
-import React, { useSyncExternalStore } from 'react';
+import { useSyncExternalStore } from 'react';
 import { Highlight, themes, type PrismTheme } from 'prism-react-renderer';
 import { cn } from '../../lib/utils';
 

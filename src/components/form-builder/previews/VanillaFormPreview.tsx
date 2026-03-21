@@ -15,6 +15,19 @@ interface VanillaFormPreviewProps {
   props: Record<string, unknown>;
 }
 
+/** Coerce preview state to a value React `<input>` / `<textarea>` accept. */
+function inputAttrValue(
+  formVal: unknown,
+  defaultValue: FieldConfiguration['defaultValue']
+): string | number {
+  const v = formVal !== undefined ? formVal : defaultValue ?? '';
+  if (v === null || v === undefined) return '';
+  if (typeof v === 'number') return v;
+  if (typeof v === 'string') return v;
+  if (typeof v === 'boolean') return v ? 'true' : 'false';
+  return '';
+}
+
 function AsyncDropdownField({
   field,
   formValues,
@@ -167,7 +180,7 @@ export const VanillaFormPreview: React.FC<VanillaFormPreviewProps> = ({ form, pr
     const fieldProps = {
       id: field.id,
       name: field.name,
-      value: formValues[field.name] !== undefined ? formValues[field.name] : field.defaultValue ?? '',
+      value: inputAttrValue(formValues[field.name], field.defaultValue),
       onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
         handleChange(field.name, e.target.value),
       disabled: isDisabled(field),

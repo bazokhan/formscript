@@ -29,7 +29,7 @@ export function normalizeFormConfiguration(raw: unknown): FormConfiguration {
   if (typeof o.schemaVersion === 'string') {
     o.schemaVersion = Number(o.schemaVersion);
   }
-  return o as FormConfiguration;
+  return o as unknown as FormConfiguration;
 }
 
 export type ValidateResult =
