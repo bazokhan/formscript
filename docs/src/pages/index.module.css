@@ -1,0 +1,210 @@
+.landing {
+  background: var(--fs-landing-bg);
+}
+
+.hero {
+  position: relative;
+  padding: clamp(3.5rem, 10vw, 6rem) 0 clamp(3rem, 8vw, 5rem);
+  overflow: hidden;
+}
+
+.heroGlow {
+  position: absolute;
+  inset: -40% -20% auto;
+  height: min(70vh, 520px);
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, var(--fs-glow-violet), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 80% 20%, var(--fs-glow-teal), transparent 50%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+[data-theme='dark'] .heroGlow {
+  opacity: 0.35;
+}
+
+.heroLogo {
+  display: block;
+  width: clamp(4rem, 11vw, 5.25rem);
+  height: auto;
+  margin: 0 0 1.25rem;
+  border-radius: 1.05rem;
+  box-shadow:
+    0 4px 6px rgba(15, 23, 42, 0.12),
+    0 18px 48px rgba(99, 102, 241, 0.22);
+}
+
+[data-theme='dark'] .heroLogo {
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.35),
+    0 18px 48px rgba(45, 212, 191, 0.12);
+}
+
+.heroEyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ifm-color-primary);
+}
+
+.heroTitle {
+  margin: 0 0 1rem;
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--ifm-heading-color);
+}
+
+.heroLead {
+  margin: 0 0 2rem;
+  max-width: 36rem;
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+  line-height: 1.55;
+  color: var(--ifm-color-content-secondary);
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.35rem;
+  border-radius: 0.65rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #fff !important;
+  background: linear-gradient(135deg, var(--ifm-color-primary) 0%, var(--fs-accent-teal) 100%);
+  border: none;
+  text-decoration: none !important;
+  box-shadow: 0 8px 28px rgba(99, 102, 241, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btnPrimary:hover {
+  color: #fff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 32px rgba(99, 102, 241, 0.4);
+}
+
+.btnGhost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.35rem;
+  border-radius: 0.65rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ifm-font-color-base) !important;
+  background: var(--fs-surface-elevated);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  text-decoration: none !important;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btnGhost:hover {
+  background: var(--ifm-color-emphasis-100);
+  border-color: var(--ifm-color-emphasis-400);
+}
+
+.gridSection {
+  padding: 0 0 4rem;
+}
+
+.cardGrid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.card {
+  margin: 0;
+  padding: 1.5rem 1.35rem;
+  border-radius: 1rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  background: var(--fs-card-bg);
+  box-shadow: var(--fs-card-shadow);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+  border-color: var(--ifm-color-emphasis-300);
+  box-shadow: var(--fs-card-shadow-hover);
+}
+
+.cardTitle {
+  margin: 0 0 0.6rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ifm-heading-color);
+}
+
+.cardBody {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ifm-color-content-secondary);
+}
+
+.bottom {
+  padding: 0 0 4.5rem;
+}
+
+.bottomInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.75rem 1.5rem;
+  border-radius: 1rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  background: var(--fs-surface-muted);
+}
+
+.bottomTitle {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.bottomText {
+  margin: 0;
+  max-width: 42rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ifm-color-content-secondary);
+}
+
+.inlineCode {
+  padding: 0.15rem 0.45rem;
+  border-radius: 0.35rem;
+  font-size: 0.85em;
+  background: var(--ifm-color-emphasis-200);
+  color: var(--ifm-color-content);
+}
+
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 1.1rem;
+  border-radius: 0.55rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 1px solid var(--ifm-color-primary);
+  color: var(--ifm-color-primary) !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+.btnSecondary:hover {
+  background: var(--ifm-color-primary);
+  color: #fff !important;
+}

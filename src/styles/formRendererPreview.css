@@ -1,0 +1,18 @@
+/* Shared by the app and the downloadable renderer bundle — preview field/button tokens */
+@layer components {
+  .preview-input {
+    @apply w-full rounded-md border border-input bg-background px-3 py-2 text-foreground shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+  .preview-input-error {
+    @apply border-destructive;
+  }
+  .preview-btn-primary {
+    @apply rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90;
+  }
+  .preview-btn-secondary {
+    @apply rounded-md border border-border bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground transition-colors hover:bg-secondary/80;
+  }
+  .preview-card {
+    @apply rounded-lg border border-border bg-card p-4 text-card-foreground shadow-sm;
+  }
+}
