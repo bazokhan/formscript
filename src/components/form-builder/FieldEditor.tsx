@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useFormBuilder } from '../../context/FormBuilderContext';
 import {
+  type AsyncConfig,
   FieldConfiguration,
   FieldType,
   FieldOption,
@@ -34,6 +35,9 @@ export const FieldEditor: React.FC<FieldEditorProps> = ({ field, sectionId }) =>
     message: '',
     value: '',
   });
+
+  const asyncOptionsConfig: AsyncConfig | null =
+    field.options !== undefined && !Array.isArray(field.options) ? field.options : null;
 
   const handleUpdateField = (updates: Partial<FieldConfiguration>) => {
     updateField(sectionId, field.id, updates);
@@ -297,7 +301,7 @@ export const FieldEditor: React.FC<FieldEditorProps> = ({ field, sectionId }) =>
               </label>
             </div>
 
-            {!Array.isArray(field.options) && field.options && (
+            {asyncOptionsConfig && (
               <div className="space-y-4 p-4 border rounded-md">
                 <div className="space-y-2">
                   <label htmlFor={`${field.id}-async-url`} className="text-sm font-medium">
@@ -305,10 +309,10 @@ export const FieldEditor: React.FC<FieldEditorProps> = ({ field, sectionId }) =>
                   </label>
                   <Input
                     id={`${field.id}-async-url`}
-                    value={field.options.url}
+                    value={asyncOptionsConfig.url}
                     onChange={(e) =>
                       handleUpdateField({
-                        options: { ...field.options, url: e.target.value },
+                        options: { ...asyncOptionsConfig, url: e.target.value },
                       })
                     }
                     placeholder="API URL"
@@ -321,11 +325,11 @@ export const FieldEditor: React.FC<FieldEditorProps> = ({ field, sectionId }) =>
                   <select
                     id={`${field.id}-async-method`}
                     className="w-full p-2 border rounded-md"
-                    value={field.options.method}
+                    value={asyncOptionsConfig.method}
                     onChange={(e) =>
                       handleUpdateField({
                         options: {
-                          ...field.options,
+                          ...asyncOptionsConfig,
                           method: e.target.value as 'GET' | 'POST' | 'PUT' | 'DELETE',
                         },
                       })
@@ -346,13 +350,13 @@ export const FieldEditor: React.FC<FieldEditorProps> = ({ field, sectionId }) =>
                   </label>
                   <Input
                     id={`${field.id}-async-response-path`}
-                    value={field.options.responseMapping.path}
+                    value={asyncOptionsConfig.responseMapping.path}
                     onChange={(e) =>
                       handleUpdateField({
                         options: {
-                          ...field.options,
+                          ...asyncOptionsConfig,
                           responseMapping: {
-                            ...field.options.responseMapping,
+                            ...asyncOptionsConfig.responseMapping,
                             path: e.target.value,
                           },
                         },
@@ -371,13 +375,13 @@ export const FieldEditor: React.FC<FieldEditorProps> = ({ field, sectionId }) =>
                     </label>
                     <Input
                       id={`${field.id}-async-value-key`}
-                      value={field.options.responseMapping.valueKey || ''}
+                      value={asyncOptionsConfig.responseMapping.valueKey || ''}
                       onChange={(e) =>
                         handleUpdateField({
                           options: {
-                            ...field.options,
+                            ...asyncOptionsConfig,
                             responseMapping: {
-                              ...field.options.responseMapping,
+                              ...asyncOptionsConfig.responseMapping,
                               valueKey: e.target.value,
                             },
                           },
@@ -395,13 +399,13 @@ export const FieldEditor: React.FC<FieldEditorProps> = ({ field, sectionId }) =>
                     </label>
                     <Input
                       id={`${field.id}-async-label-key`}
-                      value={field.options.responseMapping.labelKey || ''}
+                      value={asyncOptionsConfig.responseMapping.labelKey || ''}
                       onChange={(e) =>
                         handleUpdateField({
                           options: {
-                            ...field.options,
+                            ...asyncOptionsConfig,
                             responseMapping: {
-                              ...field.options.responseMapping,
+                              ...asyncOptionsConfig.responseMapping,
                               labelKey: e.target.value,
                             },
                           },

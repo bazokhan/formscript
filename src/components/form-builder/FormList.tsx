@@ -36,10 +36,12 @@ export const FormList: React.FC = () => {
   });
 
   const handleAddForm = async () => {
-    if (!newForm.name) return;
+    const name = newForm.name?.trim();
+    if (!name) return;
 
     await createForm({
       ...newForm,
+      name,
       schemaVersion: newForm.schemaVersion ?? FORM_SCHEMA_VERSION,
     });
     setIsAddDialogOpen(false);

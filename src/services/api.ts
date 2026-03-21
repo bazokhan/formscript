@@ -1,4 +1,3 @@
-import axios from 'axios';
 import { FieldTypeDefinition, FormConfiguration, FormProp, FORM_SCHEMA_VERSION } from '../types/form';
 import { SHOWCASE_FORMS } from '../data/showcaseForms';
 import { loadPersistedState, savePersistedState } from './localFormPersistence';
@@ -16,48 +15,11 @@ function syncPersist(): void {
   savePersistedState({ forms, fieldTypes, props });
 }
 
-// Base API URL (to be replaced with actual API URL)
-const API_BASE_URL = '/api';
-
-// API endpoints
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const ENDPOINTS = {
-  FIELD_TYPES: `${API_BASE_URL}/field-types`,
-  FORMS: `${API_BASE_URL}/forms`,
-  PROPS: `${API_BASE_URL}/props`,
-};
-
 /**
  * Simulates API delay
  * @param ms Milliseconds to delay
  */
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-
-/**
- * Makes a real API call (commented out for now, will be used later)
- * @param endpoint API endpoint
- * @param method HTTP method
- * @param data Request data
- * @returns Promise with response data
- */
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const apiCall = async <T>(
-  endpoint: string,
-  method: 'GET' | 'POST' | 'PUT' | 'DELETE' = 'GET',
-  data?: unknown
-): Promise<T> => {
-  try {
-    const response = await axios({
-      url: endpoint,
-      method,
-      data,
-    });
-    return response.data;
-  } catch (error) {
-    console.error(`API call error (${method} ${endpoint}):`, error);
-    throw error;
-  }
-};
 
 /**
  * API service for field types
