@@ -835,3 +835,73 @@ describe('§8.10 — snapshots', () => {
     expect(engine.exportSnapshot().relations).toEqual([{ name: 'price', held: 'net' }]);
   });
 });
+
+describe('Spec-6.20 — reference resolution walks the scope chain', () => {
+  it('resolves a sibling of a group from inside the group', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        group applicant {
+          field income { type = number }
+          field twice { type = number, value = income * 2 }
+        }
+        output { applicant.income: number, applicant.twice: number }
+      }
+    `;
+    const engine = engineOf(source);
+    engine.applyInput([{ path: ['applicant', 'income'], value: '21' }]);
+    expect(engine.valueOf(['applicant', 'twice'])).toEqual(Decimal.fromInt(42n));
+  });
+
+  it('resolves a name of the form root from inside a group', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        field rate { type = number }
+        group applicant {
+          field income { type = number }
+          field gross { type = number, value = income * rate }
+        }
+        output { applicant.gross: number }
+      }
+    `;
+    const engine = engineOf(source);
+    engine.applyInput([
+      { path: ['rate'], value: '2' },
+      { path: ['applicant', 'income'], value: '21' },
+    ]);
+    expect(engine.valueOf(['applicant', 'gross'])).toEqual(Decimal.fromInt(42n));
+  });
+
+  it('resolves a sibling from inside a repeat', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        repeat members {
+          field age { type = integer }
+          field next { type = integer, value = age + 1 }
+        }
+        output { members: array of object { age: integer, next: integer } }
+      }
+    `;
+    const engine = engineOf(source);
+    engine.mutateRepeat(['members'], { op: 'add' });
+    engine.applyInput([{ path: ['members', '0', 'age'], value: '41' }]);
+    expect(engine.valueOf(['members', '0', 'next'])).toEqual(Decimal.fromInt(42n));
+  });
+
+  it('reads a sibling from a constraint written inside a group', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        group applicant {
+          field income { type = number }
+          field net { type = number, validate { min = income } }
+        }
+        output { applicant.net: number }
+      }
+    `;
+    const engine = engineOf(source);
+    const result = engine.applyInput([
+      { path: ['applicant', 'income'], value: '100' },
+      { path: ['applicant', 'net'], value: '50' },
+    ]);
+    expect(result.violations.map((entry) => entry.code)).toContain('E-VAL-02');
+  });
+});

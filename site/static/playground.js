@@ -2,37 +2,60 @@ import { tokenize } from '@formscript/lexer';
 import { parse } from '@formscript/parser';
 import { analyze } from '@formscript/analyzer';
 import { Engine } from '@formscript/engine';
+import { renderForm } from '@formscript/render-dom';
 
-const DEFAULT_SOURCE = `form demo version = "2.0" {
+const DEFAULT_SOURCE = `form loan_application version = "2.0" {
   text {
-    "f.name": "Full name"
-    "f.age": "Age"
+    "applicant.first": "First name"
+    "applicant.income": "Annual income"
+    "applicant.term": "Term in months"
+    "applicant.monthly": "Monthly payment"
+    "applicant.guarantor": "Guarantor name"
   }
 
-  field name {
-    type = string
-    label = t("f.name")
-    required = true
+  group applicant {
+    field first_name {
+      type = string
+      label = t("applicant.first")
+      required = true
+    }
+    field annual_income {
+      type = number
+      label = t("applicant.income")
+      validate { min = 0 }
+    }
+    field term {
+      type = integer
+      label = t("applicant.term")
+      default = 60
+    }
+    field monthly {
+      type = number
+      label = t("applicant.monthly")
+      value = pmt(0.05 / 12, term, annual_income)
+    }
   }
 
-  field age {
-    type = integer
-    label = t("f.age")
-    validate { min = 0; max = 130 }
-  }
-
-  field greeting {
-    type = string
-    value = "Hello, " + name
+  group guarantor {
+    field guarantor_name {
+      type = string
+      label = t("applicant.guarantor")
+      when = applicant.annual_income > 10000
+    }
   }
 
   output {
-    name: string
-    age: integer
-    greeting: string
+    applicant.first_name: string
+    applicant.annual_income: number
+    applicant.term: integer
+    applicant.monthly: number
+    guarantor.guarantor_name: string
   }
 }
 `;
+
+let live = null;
+let reported = [];
 
 function element(id) {
   return document.getElementById(id);
@@ -75,52 +98,26 @@ function highlightJson(value) {
     .replace(/: null/g, ': <span class="output-null">null</span>');
 }
 
-function run(source, assignments) {
-  const lexed = tokenize(source, { file: 'playground' });
-  if (lexed.diagnostics.length > 0) {
-    renderDiagnostics('diagnostics', lexed.diagnostics);
-    show('output', '—');
-    return;
-  }
+/** The violations of a transaction, as the diagnostics pane shows them. */
+function violationRows(result) {
+  return result.violations.map((entry) => ({
+    code: entry.code ?? 'E-VAL-01',
+    severity: 'error',
+    message: entry.message,
+    location: null,
+    path: entry.path.join('.'),
+    context: null,
+  }));
+}
 
-  const parsed = parse(lexed.tokens, { file: 'playground' });
-  if (parsed.diagnostics.length > 0) {
-    renderDiagnostics('diagnostics', parsed.diagnostics);
-    show('output', '—');
-    return;
-  }
-  if (parsed.document === null) {
-    renderDiagnostics('diagnostics', [
-      { code: 'E-SYN-01', severity: 'error', message: 'the document did not parse', location: null, path: null, context: null },
-    ]);
-    show('output', '—');
-    return;
-  }
-
-  const analysis = analyze(parsed.document, { file: 'playground' });
-  renderDiagnostics('diagnostics', analysis.reported);
-  if (!analysis.ok) {
-    show('output', '—');
-    return;
-  }
-
-  const engine = new Engine(parsed.document, { now: () => new Date(0) });
-  const result = engine.applyInput(assignments);
-
-  const all = [
+/** Shows the diagnostics and the output document of a transaction. */
+function report(result) {
+  const rows = [
+    ...reported,
     ...result.diagnostics.map((entry) => ({ ...entry, severity: entry.severity ?? 'error' })),
-    ...result.violations.map((entry) => ({
-      code: entry.code ?? 'E-VAL-01',
-      severity: 'error',
-      message: entry.message,
-      location: null,
-      path: entry.path.join('.'),
-      context: null,
-    })),
+    ...violationRows(result),
   ];
-  if (result.diagnostics.length > 0 || result.violations.length > 0) {
-    renderDiagnostics('diagnostics', all);
-  }
+  renderDiagnostics('diagnostics', rows);
 
   if (result.output === null) {
     show('output', 'No output document — the transaction did not commit.');
@@ -128,6 +125,70 @@ function run(source, assignments) {
   }
   const node = element('output');
   if (node) node.innerHTML = `<pre class="output-json">${highlightJson(result.output)}</pre>`;
+}
+
+/** Puts the parsed document into the live form pane. */
+function mountLive(form, engine) {
+  const container = element('live-form');
+  if (!container) return;
+  if (live) live.destroy();
+  live = renderForm({
+    container,
+    document: form,
+    engine,
+    submitLabel: 'Submit',
+    onTransaction: (result) => report(result),
+  });
+}
+
+function clearLive() {
+  if (live) live.destroy();
+  live = null;
+  const container = element('live-form');
+  if (container) container.replaceChildren();
+}
+
+function run(source, assignments) {
+  const lexed = tokenize(source, { file: 'playground' });
+  if (lexed.diagnostics.length > 0) {
+    reported = lexed.diagnostics;
+    renderDiagnostics('diagnostics', reported);
+    show('output', '—');
+    clearLive();
+    return;
+  }
+
+  const parsed = parse(lexed.tokens, { file: 'playground' });
+  if (parsed.diagnostics.length > 0) {
+    reported = parsed.diagnostics;
+    renderDiagnostics('diagnostics', reported);
+    show('output', '—');
+    clearLive();
+    return;
+  }
+  if (parsed.document === null) {
+    reported = [
+      { code: 'E-SYN-01', severity: 'error', message: 'the document did not parse', location: null, path: null, context: null },
+    ];
+    renderDiagnostics('diagnostics', reported);
+    show('output', '—');
+    clearLive();
+    return;
+  }
+
+  const analysis = analyze(parsed.document, { file: 'playground' });
+  reported = analysis.reported;
+  if (!analysis.ok) {
+    renderDiagnostics('diagnostics', reported);
+    show('output', '—');
+    clearLive();
+    return;
+  }
+
+  const engine = new Engine(parsed.document, { now: () => new Date(0) });
+  const result = engine.applyInput(assignments);
+  mountLive(parsed.document, engine);
+  report(result);
 }
 
 function parseAssignments(text) {
@@ -191,13 +252,15 @@ async function boot() {
     execute();
   });
 
-  const debounce = element('live');
+  const debounce = element('live-toggle');
   let timer = 0;
-  editor.addEventListener('input', () => {
+  const schedule = () => {
     if (!debounce?.checked) return;
     window.clearTimeout(timer);
     timer = window.setTimeout(execute, 350);
-  });
+  };
+  editor.addEventListener('input', schedule);
+  element('assignments')?.addEventListener('input', schedule);
 
   execute();
 }

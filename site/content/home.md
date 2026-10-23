@@ -1,6 +1,6 @@
 ---
 title: FormScript 2.0 — a specification-first language for building forms
-description: FormScript is a declarative language for forms, defined by a 4,300-line specification and implemented here as twenty packages, 718 tests and a conformance suite of 101 executed rows.
+description: FormScript is a declarative language for forms, defined by a 4,300-line specification and implemented here as {{packages}} packages, {{tests}} tests and a conformance suite of 101 executed rows.
 ---
 
 # FormScript 2.0
@@ -88,9 +88,9 @@ become a "no".
 
 | | |
 |---|---|
-| Packages | 20, one concern each, no cycles |
-| Specification statements | 312, all listed in the reference |
-| Unit tests | 718 over 20 files |
+| Packages | {{packages}}, one concern each, no cycles |
+| Specification statements | {{statements}}, all listed in the reference |
+| Unit tests | {{tests}} over {{testFiles}} files |
 | Conformance rows executed | 101, all five sections of §18 |
 | Error codes | 78, every one with a stable identity |
 | Builtins | 67, checked against §6.4 at build time |

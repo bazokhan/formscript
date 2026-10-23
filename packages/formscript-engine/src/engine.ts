@@ -20,8 +20,7 @@ import {
   valueNodeId,
   type DependencyGraph,
   type GraphNode,
-} from './graph.js';
-import {
+} from './graph.js';import {
   buildFormModel,
   enclosingRepeat,
   type ChoiceOption,
@@ -33,6 +32,7 @@ import {
 } from './model.js';
 import { RuntimeState, type FieldRuntime } from './state.js';
 import type { ActionStatus, SourceStatus } from './status.js';
+import { resolveReference, type Scope } from '@formscript/scope';
 
 export interface EngineOptions {
   /** The `$env` values (Spec-5.41). */
@@ -108,6 +108,8 @@ interface EvaluationContext {
   readonly now: Date;
   readonly instance: number;
   readonly subject: unknown;
+  /** The scope the expression is written in; a reference walks outward from it (Spec-6.20). */
+  readonly scope: Scope;
 }
 
 interface InputOutcome {
@@ -175,6 +177,7 @@ export class Engine {
         now: this.currentNow,
         instance: 0,
         subject: null,
+        scope: this.model.rootScope,
       });
     }
     return this.readValue(target.entity, target.index);
@@ -209,7 +212,12 @@ export class Engine {
   }
 
   private declaredOptions(entity: FieldModel): ChoiceOption[] {
-    const context: EvaluationContext = { now: this.currentNow, instance: 0, subject: null };
+    const context: EvaluationContext = {
+      now: this.currentNow,
+      instance: 0,
+      subject: null,
+      scope: entity.scope,
+    };
     return entity.options.map((option) => ({
       key: option.key,
       label: option.expression ? labelOf(this.evaluate(option.expression, context)) : option.label,
@@ -593,6 +601,7 @@ export class Engine {
       now: timestamp,
       instance: index,
       subject: entity ? this.subjectOf(entity, index) : null,
+      scope: entity?.scope ?? this.model.rootScope,
     };
   }
 
@@ -611,9 +620,29 @@ export class Engine {
       if (index === null) return UNKNOWN;
       return this.readValue(entity, index);
     }
+    const scoped = this.scopedEntity(path, context);
+    if (scoped !== null) {
+      const index = this.indexFor(scoped, context);
+      if (index === null) return UNKNOWN;
+      return this.readValue(scoped, index);
+    }
     const state = this.model.statesByName.get(path[0] ?? '');
     if (state) return this.readState(state, path.slice(1), context);
     return UNKNOWN;
+  }
+
+  /**
+   * The entity a reference names in the scope it is written in (Spec-6.20).
+   *
+   * A reference walks the lexical scope chain: the current block, then the
+   * enclosing blocks, then the form root. `null` means the chain holds no such
+   * name.
+   */
+  private scopedEntity(path: readonly string[], context: EvaluationContext): FieldModel | null {
+    if (path.length === 0) return null;
+    const declaration = resolveReference(context.scope, path);
+    if (declaration === null) return null;
+    return this.model.byKey.get(declaration.path.join('.')) ?? null;
   }
 
   /** The value a `state` reference yields (Spec-8.5, Spec-8.7). */
@@ -799,24 +828,48 @@ export class Engine {
           now: this.currentNow,
           instance: index,
           subject: context.value,
+          scope: entity.scope,
         }),
       read: (path: readonly string[]) => {
-        const target = this.model.byKey.get(path.join('.'));
-        if (!target) return UNKNOWN;
-        const targetIndex = this.indexFor(target, { now: this.currentNow, instance: index, subject: null });
-        if (targetIndex === null) return UNKNOWN;
-        return this.readValue(target, targetIndex);
+        const target = this.targetOf(path);
+        if (target) {
+          const targetIndex = this.indexFor(target.entity, {
+            now: this.currentNow,
+            instance: index,
+            subject: null,
+            scope: entity.scope,
+          });
+          if (targetIndex === null) return UNKNOWN;
+          return this.readValue(target.entity, targetIndex);
+        }
+        const scoped = this.scopedEntity(path, {
+          now: this.currentNow,
+          instance: index,
+          subject: null,
+          scope: entity.scope,
+        });
+        if (scoped !== null) {
+          const scopedIndex = this.indexFor(scoped, {
+            now: this.currentNow,
+            instance: index,
+            subject: null,
+            scope: entity.scope,
+          });
+          if (scopedIndex === null) return UNKNOWN;
+          return this.readValue(scoped, scopedIndex);
+        }
+        return UNKNOWN;
       },
       peers: (path: readonly string[]) => {
-        const target = this.model.byKey.get(path.join('.'));
+        const target = this.targetOf(path);
         if (!target) return [];
-        const repeat = enclosingRepeat(this.model, target.path);
+        const repeat = enclosingRepeat(this.model, target.entity.path);
         if (!repeat) return [];
         const count = this.state.repeatCount(repeat.key);
         const peers: unknown[] = [];
         for (let peer = 0; peer < count; peer += 1) {
           if (peer === index) continue;
-          peers.push(this.readValue(target, peer));
+          peers.push(this.readValue(target.entity, peer));
         }
         return peers;
       },
@@ -887,7 +940,12 @@ export class Engine {
           continue;
         }
       }
-      const context: EvaluationContext = { now: timestamp, instance: 0, subject: null };
+      const context: EvaluationContext = {
+        now: timestamp,
+        instance: 0,
+        subject: null,
+        scope: this.model.rootScope,
+      };
       effects.push({ kind: effect.kind, value: this.evaluate(effect.expression, context) });
     }
     return effects;

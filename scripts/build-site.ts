@@ -6,6 +6,8 @@ import { markedHighlight } from 'marked-highlight';
 import {
   type PackageInfo,
   type SpecEntry,
+  countTests,
+  countTestFiles,
   readPackages,
   readSpecMap,
   readApiSurface,
@@ -20,6 +22,18 @@ const ROOT = process.cwd();
 const SITE = join(ROOT, 'site');
 const OUT = join(SITE, 'dist');
 const CANONICAL = 'https://formscript.trugraph.io';
+
+/** The numbers the site quotes; they are filled in when the site is built. */
+const counts = { packages: 0, tests: 0, testFiles: 0, statements: 0 };
+
+/** Replaces the placeholders with the real numbers, so the site cannot drift. */
+function fill(text: string): string {
+  return text
+    .replace(/\{\{packages\}\}/g, String(counts.packages))
+    .replace(/\{\{tests\}\}/g, String(counts.tests))
+    .replace(/\{\{testFiles\}\}/g, String(counts.testFiles))
+    .replace(/\{\{statements\}\}/g, String(counts.statements));
+}
 
 hljs.registerLanguage('forms', () => ({
   name: 'FormScript',
@@ -71,7 +85,7 @@ marked.use({
 
 function render(markdown: string): string {
   const html = marked.parse(markdown, { async: false }) as string;
-  return wrapTables(html.replace('{{RENDER_TABLE}}', renderTable(renderRows(DEMO_FORM))));
+  return wrapTables(fill(html.replace('{{RENDER_TABLE}}', renderTable(renderRows(DEMO_FORM)))));
 }
 
 /** Puts every table in a box that scrolls, so a wide table never pushes the page sideways. */
@@ -229,7 +243,7 @@ function packageIndex(packages: readonly PackageInfo[]): Page {
     )
     .join('\n');
 
-  const markdown = `The reference implementation is twenty packages, one concern each. The dependency
+  const markdown = `The reference implementation is {{packages}} packages, one concern each. The dependency
 direction is strictly downward, so every package can be read on its own.
 
 | Package | Owns | Specification |
@@ -243,7 +257,7 @@ implements, its dependencies, and its complete public API.
     slug: '/reference/packages/',
     title: 'The packages — FormScript reference',
     description:
-      'The twenty packages of the FormScript reference implementation, with the specification sections each one implements.',
+      'The {{packages}} packages of the FormScript reference implementation, with the specification sections each one implements.',
     html: render(markdown),
     group: 'reference',
   };
@@ -291,22 +305,33 @@ engine that the conformance suite runs, compiled from the repository to JavaScri
 loaded in this page as a native ES module. Type a form and it is lexed, parsed, analysed
 and executed here.</p>
 
+<p>The <strong>live form</strong> is the point of it: your document becomes real inputs.
+Type in a field and the engine recomputes the derived values, the conditions open and
+close, the validation messages appear at the field, and the output document changes as
+you type. That is the whole language in one pane.</p>
+
 <div class="playground" id="playground">
-  <div>
+  <section class="pg-col pg-source">
     <div class="toolbar">
       <select id="example" aria-label="Load an example"></select>
       <button class="button" type="button" id="run">Run</button>
       <button class="button ghost" type="button" id="reset">Reset</button>
-      <label class="muted"><input type="checkbox" id="live" checked> live</label>
+      <label class="muted"><input type="checkbox" id="live-toggle" checked> live</label>
     </div>
     <textarea id="source" spellcheck="false" aria-label="FormScript source"></textarea>
     <p class="muted">Assignments, one per line: <code>name=Ada</code>. The value is raw
     text, so the engine applies the coercions of §5.16 to it rather than to a
     JavaScript value.</p>
-    <textarea id="assignments" spellcheck="false" style="min-height:6rem" aria-label="Assignments">name=Ada
-age=36</textarea>
-  </div>
-  <div>
+    <textarea id="assignments" spellcheck="false" style="min-height:6rem" aria-label="Assignments">applicant.first_name=Ada
+applicant.annual_income=25000</textarea>
+  </section>
+  <section class="pg-col pg-live">
+    <div class="pane">
+      <h4>Live form</h4>
+      <div class="body" id="live-form"></div>
+    </div>
+  </section>
+  <section class="pg-col pg-results">
     <div class="pane">
       <h4>Diagnostics</h4>
       <div class="body" id="diagnostics"></div>
@@ -315,7 +340,7 @@ age=36</textarea>
       <h4>Output document</h4>
       <div class="body" id="output"></div>
     </div>
-  </div>
+  </section>
 </div>
 
 <p>The output document shows numbers as JSON strings, because the engine returns a
@@ -339,6 +364,10 @@ function main(): void {
   const packages = readPackages(ROOT);
   const spec = readSpecMap(ROOT);
   const examples = readExamples(ROOT);
+  counts.packages = packages.length;
+  counts.tests = countTests(ROOT);
+  counts.testFiles = countTestFiles(ROOT);
+  counts.statements = spec.entries.length;
 
   const pages: Page[] = [];
 
@@ -359,7 +388,7 @@ function main(): void {
     pages.push({
       slug,
       title: front.title ?? name,
-      description: front.description ?? '',
+      description: fill(front.description ?? ''),
       html: render(front.body),
       group,
     });

@@ -27,6 +27,7 @@
     "formscript": "tsx packages/formscript-cli/src/bin.ts"
   },
   "devDependencies": {
+    "@types/jsdom": "^30.0.0",
     "@types/node": "^22.10.0",
     "@vitest/coverage-v8": "^3.0.5",
     "eslint": "^9.21.0",

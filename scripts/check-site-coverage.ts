@@ -1,7 +1,18 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
 
-import { readApiSurface, readExamples, readPackages, readSpecMap } from './site-data.js';
+import { readApiSurface, countTests, countTestFiles, readExamples, readPackages, readSpecMap } from './site-data.js';
+
+/** Every built HTML page of the site. */
+function collectHtmlFiles(directory: string): readonly string[] {
+  const files: string[] = [];
+  for (const entry of readdirSync(directory)) {
+    const path = join(directory, entry);
+    if (statSync(path).isDirectory()) files.push(...collectHtmlFiles(path));
+    else if (entry.endsWith('.html')) files.push(path);
+  }
+  return files;
+}
 
 /**
  * Checks that the built site documents everything the repository contains.
@@ -84,6 +95,50 @@ if (packagesPage === null) {
 } else {
   for (const info of packages) {
     expect_(packagesPage.includes(info.name), `${info.name} is not on the packages index`);
+  }
+}
+
+const homePage = page('index.html');
+if (homePage === null) {
+  problems.push('the home page is missing');
+} else {
+  const tests = countTests(ROOT);
+  const files = countTestFiles(ROOT);
+  expect_(
+    homePage.includes(`${packages.length} packages`),
+    'the home page does not state the number of packages',
+  );
+  expect_(
+    homePage.includes(`${tests} tests`),
+    'the home page does not state the number of tests',
+  );
+  expect_(
+    homePage.includes(`${tests} over ${files} files`),
+    'the home page does not state the number of test files',
+  );
+}
+
+/**
+ * Every element id of every page must be unique.
+ *
+ * A repeated id is not a cosmetic fault: `getElementById` returns the first
+ * one, so a control that reaches for an id can land on the wrong element.
+ */
+const pageDirectory = join(OUT);
+const pages = collectHtmlFiles(pageDirectory);
+expect_(pages.length > 0, 'no built pages found');
+for (const file of pages) {
+  const html = readFileSync(file, 'utf8');
+  const seen = new Set<string>();
+  const repeated = new Set<string>();
+  for (const match of html.matchAll(/\sid="([^"]+)"/g)) {
+    const id = match[1];
+    if (id === undefined) continue;
+    if (seen.has(id)) repeated.add(id);
+    seen.add(id);
+  }
+  for (const id of repeated) {
+    expect_(false, `${relative(OUT, file)}: the id "${id}" is used more than once`);
   }
 }
 
