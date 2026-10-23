@@ -8,8 +8,6 @@ import { readSuite } from '@formscript/conformance';
 import { runSuite } from '@formscript/conformance';
 import type { CliIo } from './io.js';
 
-const DEFAULT_SPEC = 'FormScript-Language-Specification-v2_0_0-r7.md';
-
 /** Runs the conformance suite of §18 against the specification document. */
 export function conformance(specPath: string, io: CliIo): number {
   const target = resolve(specPath);

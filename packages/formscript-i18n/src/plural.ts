@@ -30,9 +30,6 @@ type CategoryRules = ReadonlyArray<readonly [PluralCategory, PluralRule]>;
 const inRange = (value: number, from: number, to: number): boolean =>
   value >= from && value <= to;
 
-const notInRange = (value: number, from: number, to: number): boolean =>
-  value < from || value > to;
-
 const inSet = (value: number, values: readonly number[]): boolean => values.includes(value);
 
 /** The `e = 0 and i != 0 and i % 1000000 = 0 and v = 0` branch shared by fr/es/it/pt. */

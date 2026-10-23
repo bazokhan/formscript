@@ -1,5 +1,6 @@
 import type {
   Block,
+  Constraint,
   Document,
   Expression,
   Statement,
@@ -81,7 +82,7 @@ export function expressionsOf(statement: Statement): Expression[] {
 }
 
 function walkConstraint(
-  constraint: Statement extends never ? never : import('./nodes.js').Constraint,
+  constraint: Constraint,
   walk: (expression: Expression) => void,
 ): void {
   switch (constraint.kind) {

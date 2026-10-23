@@ -273,7 +273,7 @@ class Lexer {
           value += '\f';
           this.advance();
           break;
-        case 'u':
+        case 'u': {
           this.advance();
           if (this.current() !== '{') {
             this.report('E-LEX-02', escapeAt, "invalid escape sequence '\\u'");
@@ -304,6 +304,7 @@ class Lexer {
           }
           value += String.fromCodePoint(code);
           break;
+        }
         default:
           this.report('E-LEX-02', escapeAt, `invalid escape sequence '\\${escape}'`);
           if (escape !== '') this.advance();

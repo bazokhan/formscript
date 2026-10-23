@@ -49,9 +49,6 @@ export interface SpecModel {
 
 const HEADING_RE = /^#{2,3}\s+(\d+(?:\.\d+)?)\.?\s+(.*?)\s*$/;
 const STATEMENT_DEF_RE = /^\*\*Spec-(\d+)\.(\d+[a-z]?)(?:\s*\([^)]*\))?\.?\*\*/;
-const STATEMENT_REF_RE = /\bSpec-(\d+)\.(\d+[a-z]?)\b/g;
-const SECTION_REF_RE = /§§?(\d+)(?:\.(\d+))?/g;
-const ERROR_CODE_RE = /\b([EW])-([A-Z]+)-(\d{2}|\*)\b/g;
 const ERROR_CODE_DEF_RE = /^\|\s*`([EW]-[A-Z]+-\d{2})`\s*\|\s*([^|]*?)\s*\|/;
 const VERSION_RE = /\*\*Version\s+(\d+\.\d+\.\d+[^*]*)\*\*/;
 

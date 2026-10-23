@@ -1,4 +1,3 @@
-import { fileURLToPath } from 'node:url';
 import { readSuite } from './spec.js';
 import { runSuite } from './runner.js';
 

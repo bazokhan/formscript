@@ -347,7 +347,6 @@ class Parser {
   }
 
   private parseStatement(): Statement | null {
-    const start = this.current.span;
     const token = this.current;
 
     if (token.kind === 'boolean' || token.kind === 'null' || token.kind === 'inapplicable') {
