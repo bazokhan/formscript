@@ -617,9 +617,9 @@ ${blocks}
 
   return {
     slug: '/guide/examples/',
-    title: 'Examples — FormScript',
+    title: 'Examples — FormScript documents you can run in the browser',
     description:
-      'Complete FormScript documents: the loan application, a repeat, a choice, validation, internationalization, and more.',
+      'Seven complete FormScript documents you can run in the browser: the loan application, repeats, choices, every constraint kind, i18n and exact decimal arithmetic.',
     html,
     group: 'guide',
     rail,
@@ -841,9 +841,9 @@ ${painCards}
 
   return {
     slug: '/',
-    title: 'FormScript — the rules belong to the form',
+    title: 'FormScript — one language for forms on every platform',
     description:
-      'A specification-first language for forms. One document yields the same data, validity, and error codes on every conforming runtime.',
+      'Write the rule once, not twice. FormScript returns the same values, validity, error codes and output on every conforming runtime — web, API, phone and PDF.',
     html: fill(html),
     group: 'product',
   };
@@ -1048,9 +1048,9 @@ ${cards}
 
   return {
     slug: '/pains/',
-    title: 'Start from a pain — FormScript',
+    title: 'Start from a pain — FormScript for regulated form rules',
     description:
-      'The eleven failures FormScript is built against: duplicated rules, ambiguous payloads, drifting money, an unmaintainable stack, inaccessible forms, unauditable rules.',
+      'Eleven failures FormScript is built against: duplicated rules, ambiguous payloads, drifting money, an unmaintainable stack, and forms nobody can audit.',
     html,
     group: 'product',
   };

@@ -1,6 +1,6 @@
 ---
-title: One rule on the web and the API — FormScript
-description: Stop writing the same eligibility rule in the browser and again on the server. One FormScript document is the rule.
+title: One rule on the web and the API — the FormScript way
+description: Stop writing the same eligibility rule twice. One FormScript document is the rule: both runtimes return the same values, validity, error codes and output.
 ---
 
 # One rule, web and API

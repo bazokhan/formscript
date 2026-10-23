@@ -1,6 +1,6 @@
 ---
-title: Money and dates that match — FormScript
-description: Decimal128 arithmetic with round-half-even. 0.1 + 0.2 equals 0.3. Binary floats are not in the data plane.
+title: Money that matches — exact decimals in FormScript 1.0
+description: Decimal128 arithmetic with round-half-even, so 0.1 + 0.2 really is 0.3. Binary floating point never enters the data plane, and an integer is never a number.
 ---
 
 # Money and dates that match

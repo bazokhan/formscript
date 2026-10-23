@@ -1,6 +1,6 @@
 ---
-title: FormScript — a specification-first language for building forms
-description: FormScript is a declarative language for forms, defined by a 4,300-line specification and implemented here as {{packages}} packages, {{tests}} tests and a conformance suite of 101 executed rows.
+title: FormScript — a specification-first language for forms
+description: FormScript is a declarative language for building forms: a 4,300-line specification, {{packages}} packages, {{tests}} tests and 101 executed conformance rows. Start here.
 ---
 
 # FormScript

@@ -1,6 +1,6 @@
 ---
-title: Drafts that survive a device change — FormScript
-description: Snapshots carry content, touched, applicability, overrides, page, version, and profile. Restore refuses a version you do not implement.
+title: Drafts that survive a device change — FormScript snapshots
+description: Snapshots carry content, touched, applicability, overrides, page, version and profile. Restore recomputes validity and refuses a version it cannot implement.
 ---
 
 # Drafts that survive a device change

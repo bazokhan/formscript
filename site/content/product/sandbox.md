@@ -1,6 +1,6 @@
 ---
-title: Forms other people are allowed to write — FormScript
-description: Total, pure, cost-bounded expressions. Unknown features fail the build. Extensions are namespaced.
+title: Forms other people may write — FormScript sandboxes
+description: Expressions are total, pure and cost-bounded, so a tenant can ship a form without shipping a security hole. Unknown features and namespaces fail the build.
 ---
 
 # Forms other people are allowed to write

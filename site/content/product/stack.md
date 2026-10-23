@@ -1,6 +1,6 @@
 ---
-title: Stop maintaining the form stack — FormScript
-description: One document instead of a client schema, a server schema, show/hide code, calculated hooks, and a private label file.
+title: Stop maintaining the form stack — one FormScript document
+description: One document instead of a client schema, a server schema, show/hide code, calculated hooks and a private label file. Your UI stack stays exactly as it is.
 ---
 
 # Stop maintaining the form stack
