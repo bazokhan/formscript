@@ -20,7 +20,7 @@
     "test:coverage": "vitest run --coverage",
     "verify:spec": "tsx packages/formscript-spec-lint/src/cli.ts",
     "build:site:js": "tsc -p tsconfig.site.json",
-    "build:site": "npm run build:site:js && tsx scripts/check-browser-bundle.ts && tsx scripts/build-site.ts",
+    "build:site": "npm run build:site:js && tsx scripts/check-browser-bundle.ts && tsx scripts/build-site.ts && tsx scripts/check-site-coverage.ts",
     "serve:site": "tsx scripts/serve-site.ts site/dist 4321",
     "verify:all": "npm run verify:spec && npm run typecheck && npm run lint && npm run test",
     "conformance": "tsx packages/formscript-conformance/src/cli.ts",

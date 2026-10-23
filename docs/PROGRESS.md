@@ -456,6 +456,7 @@ and a `group` — the first adds no data level, the second does.
 | Unit tests | `npx vitest run` | 718 passed / 20 files |
 | Conformance suite | `npm run conformance` | 101 passed, 0 failed |
 | Browser bundle | `npm run build:site` | 4 checks passed |
+| Site coverage | `npm run build:site` | 976 checks passed — 20 packages, every exported symbol, every example, every normative statement |
 | The site itself | a browser | 28 pages, playground executes forms |
 
 ### Open obligations carried into Cycle 5
@@ -467,3 +468,81 @@ and a `group` — the first adds no data level, the second does.
   the gallery itself does not execute.
 - The §18.2 runner's strictness, and the engine's `action` and `source`
   gaps, are unchanged from Cycle 3.
+
+---
+
+## Cycle 5 — Removing the dead weight, making the gate real, and deploying
+
+**Status:** complete, except for the DNS record that points the canonical host
+at the server.
+
+### What was done
+
+**The legacy application is gone.** The Vite/React editor and the Docusaurus
+site that preceded the specification were deleted — 509 MB of code that the
+specification never described and the monorepo replaced. The git history keeps
+it. What remains is the specification, the packages, the conformance suite, the
+CLI and the generated website: nothing else.
+
+**The lint gate is a gate now.** `eslint.config.js` had never been run. Running
+it produced **15 real findings** — an unnecessary escape in the RE2 check, an
+inline `import()` type annotation, ten unused bindings across eight packages,
+two lexical declarations in a lexer switch case, and a `this`-aliasing in
+`Decimal.pow` that is now a named static helper. All fifteen are fixed and the
+gate runs in `verify:all`.
+
+**The site is deployed.** Coolify holds the application *FormScript
+Documentation* in the project *Websites* on the server `<server-name>`, built from
+this repository's `master` branch by the GitHub App installation, behind the
+server's Traefik proxy. The proxy already holds the router for
+`formscript.trugraph.io` with the Let's Encrypt resolver attached, so the
+certificate is issued the moment the name resolves.
+
+**The image build was wrong, and the server said so.** The first deployment
+failed with `Cannot find package '@formscript/errors' imported from
+/app/site/build/js/formscript-analyzer/src/index.js`. The cause was the order
+of the `Dockerfile`: `npm ci` ran before `packages/` was copied, so npm had no
+workspace packages to link into `node_modules`, and the site tooling imports
+the packages by name. The fix copies the packages before the install and
+compiles the workspace before the site is built — the packages resolve each
+other through their built entry points, so `dist` has to exist first. The
+image was then built locally and run locally before it was deployed.
+
+**"Every package and every feature is documented" is now a gate, not a claim.**
+`scripts/check-site-coverage.ts` compares the built pages against the source:
+every package must have a page, every exported symbol of every package must
+appear on it, every normative statement must appear on the specification page,
+and every example must appear on the examples page. It runs as part of
+`npm run build:site`, so the site cannot be built with a hole in it.
+
+### Verification performed
+
+| Check | Command | Result |
+|---|---|---|
+| Specification consistency | `npm run verify:spec` | 0 errors, 0 warnings, 19 notes |
+| Build, source, test and script typecheck | `npm run typecheck` | exit 0 |
+| Lint | `npm run lint` | 0 findings |
+| Unit tests | `npx vitest run` | 718 passed / 20 files |
+| Conformance suite | `npm run conformance` | 101 passed, 0 failed |
+| Container image | `docker build .` | builds; 28 pages; bundle gate passes inside the image |
+| The image, locally | a browser | playground executes the demo form; `money` yields `subtotal 59.97` |
+| Deployment | Coolify | application `running:healthy`; container healthy |
+| The deployed site | every URL in `sitemap.xml` | 28 / 28 returned 200 |
+| The deployed playground | a browser | `No diagnostics. The document is clean.` and `{"name":"Ada","age":"36","greeting":"Hello, Ada"}` |
+| TLS | the proxy | Let's Encrypt certificate; HTTP → HTTPS 302 |
+
+The playground's output on the deployed site is byte for byte the output of
+`formscript run` on the command line.
+
+### Open obligations carried into Cycle 6
+
+- **`formscript.trugraph.io` does not resolve yet.** The zone is served by
+  Namecheap, and the API key in `acme.sh` on the DNS host is rejected
+  (`1011102`). The record — an `A` record for `formscript` pointing at
+  `<server-ip>` — is one entry in the Namecheap dashboard, or one new API
+  key. Everything else about the canonical URL is already in place.
+- The examples gallery is static. Each example links into the playground, but
+  the gallery itself does not execute.
+- The §18.2 runner's strictness, and the engine's `action` and `source` gaps,
+  are unchanged from Cycle 3.
+
