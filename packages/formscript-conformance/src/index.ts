@@ -7,7 +7,7 @@ export type {
   MustParseCase,
   MustRejectCase,
 } from './spec.js';
-export { diagnose, reportedDiagnostics, runSuite } from './runner.js';
+export { asDocument, diagnose, isPrimaryDiagnostic, reportedDiagnostics, runMustReject, runSuite } from './runner.js';
 export type { ConformanceFailure, ConformanceReport } from './runner.js';
 export { literalValue, runEvaluationCase } from './evaluation.js';
 export type { EvaluationOutcome } from './evaluation.js';
