@@ -1,0 +1,6 @@
+{
+  "specification": "FormScript-Language-Specification-v2_0_0-r7.md",
+  "declaredLevel": 3,
+  "platforms": ["node"],
+  "note": "Level 4 requires two independent runtimes producing identical results for a fixed document and transaction script (§15.4, Spec-15.6). This repository holds one."
+}

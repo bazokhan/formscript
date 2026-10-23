@@ -18,6 +18,9 @@ coverage
 .vite
 *.tsbuildinfo
 
+# Workspace build output
+packages/*/dist
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

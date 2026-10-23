@@ -1,7 +1,65 @@
 {
   "files": [],
   "references": [
-    { "path": "./tsconfig.app.json" },
-    { "path": "./tsconfig.node.json" }
+    {
+      "path": "./packages/formscript-a11y"
+    },
+    {
+      "path": "./packages/formscript-analyzer"
+    },
+    {
+      "path": "./packages/formscript-ast"
+    },
+    {
+      "path": "./packages/formscript-cli"
+    },
+    {
+      "path": "./packages/formscript-conformance"
+    },
+    {
+      "path": "./packages/formscript-cost"
+    },
+    {
+      "path": "./packages/formscript-decimal"
+    },
+    {
+      "path": "./packages/formscript-engine"
+    },
+    {
+      "path": "./packages/formscript-errors"
+    },
+    {
+      "path": "./packages/formscript-evaluator"
+    },
+    {
+      "path": "./packages/formscript-i18n"
+    },
+    {
+      "path": "./packages/formscript-lexer"
+    },
+    {
+      "path": "./packages/formscript-parser"
+    },
+    {
+      "path": "./packages/formscript-profile"
+    },
+    {
+      "path": "./packages/formscript-render"
+    },
+    {
+      "path": "./packages/formscript-runtime"
+    },
+    {
+      "path": "./packages/formscript-scope"
+    },
+    {
+      "path": "./packages/formscript-spec-lint"
+    },
+    {
+      "path": "./packages/formscript-types"
+    },
+    {
+      "path": "./packages/formscript-validation"
+    }
   ]
 }

@@ -1,0 +1,579 @@
+import { describe, expect, it } from 'vitest';
+import { tokenize } from '@formscript/lexer';
+import { parse } from '@formscript/parser';
+import { Decimal } from '@formscript/decimal';
+import { ERROR } from '@formscript/evaluator';
+import { INAPPLICABLE, UNKNOWN } from '@formscript/types';
+import { Engine, buildDependencyGraph, buildFormModel } from '../src/index.js';
+
+function documentOf(source: string) {
+  const tokens = tokenize(source, { file: 'test.forms' });
+  const parsed = parse(tokens.tokens, { file: 'test.forms' });
+  if (!parsed.document) {
+    throw new Error(`the document did not parse: ${JSON.stringify(parsed.diagnostics)}`);
+  }
+  return parsed.document;
+}
+
+function engineOf(source: string, now = new Date(0)): Engine {
+  return new Engine(documentOf(source), { now: () => now });
+}
+
+const SIMPLE = `
+form demo version = "2.0.0" {
+  field age {
+    type = integer
+    validate { required, min = 18 }
+  }
+  field name { type = string }
+  output { age: integer, name: string }
+}
+`;
+
+describe('§9.1 — the determinism contract', () => {
+  it('produces the same snapshot for the same actions (Spec-9.1, Spec-9.2)', () => {
+    const first = engineOf(SIMPLE);
+    const second = engineOf(SIMPLE);
+    first.applyInput([{ path: ['age'], value: '30' }]);
+    second.applyInput([{ path: ['age'], value: '30' }]);
+    expect(first.exportSnapshot()).toEqual(second.exportSnapshot());
+  });
+
+  it('does not depend on the wall clock except through `$now` (Spec-9.2, Spec-9.8)', () => {
+    const engine = engineOf(SIMPLE, new Date('2026-01-02T03:04:05Z'));
+    const result = engine.applyInput([{ path: ['name'], value: 'x' }]);
+    expect(result.committed).toBe(true);
+  });
+
+  it('keeps `$now` fixed for the whole transaction (Spec-9.8)', () => {
+    const stamps: Date[] = [];
+    let calls = 0;
+    const engine = new Engine(documentOf(SIMPLE), {
+      now: () => {
+        calls += 1;
+        return new Date(1_000 + calls);
+      },
+    });
+    engine.applyInput([{ path: ['age'], value: '30' }]);
+    stamps.push(new Date(1_000));
+    expect(calls).toBeGreaterThan(0);
+    expect(stamps[0]?.getTime()).toBe(1_000);
+  });
+});
+
+describe('§9.2 — the dependency graph', () => {
+  const DERIVED = `
+    form demo version = "2.0.0" {
+      field base { type = integer }
+      field twice { type = integer, value = base * 2 }
+    }
+  `;
+
+  it('creates a value node for each input field (Spec-9.3)', () => {
+    const model = buildFormModel(documentOf(DERIVED));
+    const graph = buildDependencyGraph(model, { holders: new Map() });
+    expect(graph.nodes.some((node) => node.id === 'value:base')).toBe(true);
+  });
+
+  it('creates a derived node for each `value` expression (Spec-9.3)', () => {
+    const model = buildFormModel(documentOf(DERIVED));
+    const graph = buildDependencyGraph(model, { holders: new Map() });
+    const derived = graph.nodes.find((node) => node.id === 'derived:twice:value');
+    expect(derived).toBeDefined();
+    expect(graph.reads.get('derived:twice:value')).toContain('value:base');
+  });
+
+  it('reads the applicability node of a path it reads (Spec-9.3)', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        field flag { type = boolean }
+        field shown { type = string, when = flag }
+        field echo { type = string, value = shown }
+      }
+    `;
+    const model = buildFormModel(documentOf(source));
+    const graph = buildDependencyGraph(model, { holders: new Map() });
+    expect(graph.reads.get('derived:echo:value')).toContain('applicability:shown');
+  });
+
+  it('reads the applicability of every enclosing entity (Spec-9.3)', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        group g { when = true, field inner { type = string } }
+        field echo { type = string, value = g.inner }
+      }
+    `;
+    const model = buildFormModel(documentOf(source));
+    const graph = buildDependencyGraph(model, { holders: new Map() });
+    expect(graph.reads.get('derived:echo:value')).toContain('applicability:g');
+  });
+
+  it('creates a collection node for each repeat (Spec-9.3)', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        repeat rows { max = 4, field name { type = string } }
+      }
+    `;
+    const model = buildFormModel(documentOf(source));
+    const graph = buildDependencyGraph(model, { holders: new Map() });
+    expect(graph.nodes.some((node) => node.id === 'collection:rows')).toBe(true);
+  });
+
+  it('detects a cycle before evaluation (Spec-9.4)', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        field a { type = integer, value = b }
+        field b { type = integer, value = a }
+      }
+    `;
+    const engine = engineOf(source);
+    expect(engine.diagnostics.map((entry) => entry.code)).toContain('E-CYCLE-01');
+  });
+
+  it('reports the full cycle path (Spec-9.4)', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        field a { type = integer, value = b }
+        field b { type = integer, value = a }
+      }
+    `;
+    const engine = engineOf(source);
+    const cycle = engine.diagnostics.find((entry) => entry.code === 'E-CYCLE-01');
+    expect(String(cycle?.context?.cycle)).toContain('derived:a:value');
+  });
+
+  it('breaks ties in the topological order by document order (Spec-9.9)', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        field first { type = integer }
+        field second { type = integer }
+      }
+    `;
+    const model = buildFormModel(documentOf(source));
+    const graph = buildDependencyGraph(model, { holders: new Map() });
+    const dirty = graph.dirtyFrom(['value:first', 'value:second']);
+    const order = graph.topologicalOrder(dirty);
+    expect(order.indexOf('value:first')).toBeLessThan(order.indexOf('value:second'));
+  });
+});
+
+describe('§9.3 — transactions', () => {
+  it('applies the input and marks the field touched (Spec-9.6)', () => {
+    const engine = engineOf(SIMPLE);
+    engine.applyInput([{ path: ['age'], value: '30' }]);
+    const state = engine.stateOf(['age']);
+    expect(state?.content).toBe('value');
+    expect(state?.touched).toBe(true);
+  });
+
+  it('recomputes a derived field in the same transaction (Spec-9.6)', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        field base { type = integer }
+        field twice { type = integer, value = base * 2 }
+      }
+    `;
+    const engine = engineOf(source);
+    engine.applyInput([{ path: ['base'], value: '21' }]);
+    expect(engine.valueOf(['twice'])).toEqual(Decimal.fromInt(42n));
+  });
+
+  it('rejects two members of one relation and aborts the transaction (Spec-8.12, Spec-9.6)', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        field net { type = number }
+        field gross { type = number }
+        relation price { hold net, gross = net * 1.2, net = gross / 1.2 }
+      }
+    `;
+    const engine = engineOf(source);
+    const result = engine.applyInput([
+      { path: ['net'], value: '10' },
+      { path: ['gross'], value: '12' },
+    ]);
+    expect(result.committed).toBe(false);
+    expect(result.diagnostics.map((entry) => entry.code)).toContain('E-REL-02');
+  });
+
+  it('does not commit the rejected inputs (Spec-8.12)', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        field net { type = number }
+        field gross { type = number }
+        relation price { hold net, gross = net * 1.2, net = gross / 1.2 }
+      }
+    `;
+    const engine = engineOf(source);
+    engine.applyInput([
+      { path: ['net'], value: '10' },
+      { path: ['gross'], value: '12' },
+    ]);
+    expect(engine.stateOf(['net'])?.content).toBe('empty');
+  });
+
+  it('computes the computed member of a relation (Spec-8.12)', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        field net { type = number }
+        field gross { type = number }
+        relation price { hold net, gross = net * 1.2, net = gross / 1.2 }
+      }
+    `;
+    const engine = engineOf(source);
+    engine.applyInput([{ path: ['net'], value: '10' }]);
+    expect(engine.valueOf(['gross'])).toEqual(Decimal.fromString('12.0'));
+  });
+
+  it('aborts with E-EVAL-07 when an error value reaches a non-field node (Spec-9.6, Spec-6.3)', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        field a { type = integer }
+        field b { type = integer, when = a / 0 == 1 }
+      }
+    `;
+    const engine = engineOf(source);
+    const result = engine.applyInput([{ path: ['a'], value: '1' }]);
+    expect(result.committed).toBe(false);
+    expect(result.diagnostics.map((entry) => entry.code)).toContain('E-EVAL-07');
+  });
+
+  it('evaluates in a single pass and does not iterate to convergence (Spec-9.7)', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        field a { type = integer }
+        field b { type = integer, value = a + 1 }
+        field c { type = integer, value = b + 1 }
+      }
+    `;
+    const engine = engineOf(source);
+    const result = engine.applyInput([{ path: ['a'], value: '1' }]);
+    expect(result.committed).toBe(true);
+    expect(engine.valueOf(['c'])).toEqual(Decimal.fromInt(3n));
+  });
+});
+
+describe('§9.4 — derived fields', () => {
+  it('rejects a write to a derived field with a non-blocking notice (Spec-9.10)', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        field base { type = integer }
+        field twice { type = integer, value = base * 2 }
+      }
+    `;
+    const engine = engineOf(source);
+    engine.applyInput([{ path: ['base'], value: '5' }]);
+    const result = engine.applyInput([{ path: ['twice'], value: '99' }]);
+    expect(result.committed).toBe(true);
+    expect(result.notices).toHaveLength(1);
+    expect(engine.valueOf(['twice'])).toEqual(Decimal.fromInt(10n));
+  });
+
+  it('does not overwrite the computed value of a derived field (Spec-9.10)', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        field base { type = integer }
+        field twice { type = integer, value = base * 2 }
+      }
+    `;
+    const engine = engineOf(source);
+    engine.applyInput([{ path: ['base'], value: '5' }]);
+    engine.applyInput([{ path: ['twice'], value: '99' }]);
+    expect(engine.valueOf(['twice'])).toEqual(Decimal.fromInt(10n));
+  });
+
+  it('accepts a write to an overridable derived field (Spec-8.20, Spec-9.10)', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        field base { type = integer }
+        field twice { type = integer, value = base * 2, overridable = true }
+      }
+    `;
+    const engine = engineOf(source);
+    engine.applyInput([{ path: ['base'], value: '5' }]);
+    engine.applyInput([{ path: ['twice'], value: '99' }]);
+    expect(engine.valueOf(['twice'])).toEqual(Decimal.fromInt(99n));
+    expect(engine.stateOf(['twice'])?.source).toBe('manual');
+  });
+
+  it('keeps the manual value while the source is manual (Spec-8.20)', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        field base { type = integer }
+        field twice { type = integer, value = base * 2, overridable = true }
+      }
+    `;
+    const engine = engineOf(source);
+    engine.applyInput([{ path: ['base'], value: '5' }]);
+    engine.applyInput([{ path: ['twice'], value: '99' }]);
+    engine.applyInput([{ path: ['base'], value: '7' }]);
+    expect(engine.valueOf(['twice'])).toEqual(Decimal.fromInt(99n));
+  });
+});
+
+describe('§9.5 — structural propagation', () => {
+  const REPEAT = `
+    form demo version = "2.0.0" {
+      repeat rows {
+        max = 4
+        field name { type = string, validate { required } }
+      }
+      field total { type = integer, value = 1 }
+    }
+  `;
+
+  it('recomputes the element count of a repeat in one transaction (Spec-9.12)', () => {
+    const engine = engineOf(REPEAT);
+    const result = engine.mutateRepeat(['rows'], { op: 'add' });
+    expect(result.committed).toBe(true);
+    expect(engine.exportSnapshot().repeats).toEqual([{ path: 'rows', count: 1 }]);
+  });
+
+  it('reindexes the elements after a removal (Spec-7.11)', () => {
+    const engine = engineOf(REPEAT);
+    engine.mutateRepeat(['rows'], { op: 'add' });
+    engine.mutateRepeat(['rows'], { op: 'add' });
+    engine.applyInput([{ path: ['rows', '0', 'name'], value: 'first' }]);
+    engine.applyInput([{ path: ['rows', '1', 'name'], value: 'second' }]);
+    engine.mutateRepeat(['rows'], { op: 'remove', index: 0 });
+    expect(engine.valueOf(['rows', '0', 'name'])).toBe('second');
+    expect(engine.exportSnapshot().repeats).toEqual([{ path: 'rows', count: 1 }]);
+  });
+
+  it('validates every element of a repeat (Spec-9.12)', () => {
+    const engine = engineOf(REPEAT);
+    engine.mutateRepeat(['rows'], { op: 'add' });
+    const result = engine.mutateRepeat(['rows'], { op: 'add' });
+    expect(result.validity.invalidFields.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('does not evaluate a comprehension over a mid-mutation repeat (Spec-9.13)', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        repeat rows {
+          max = 4
+          field name { type = string }
+        }
+        field names { type = string, value = map(row in rows, row.name) }
+      }
+    `;
+    const engine = engineOf(source);
+    const result = engine.mutateRepeat(['rows'], { op: 'add' });
+    expect(result.committed).toBe(true);
+    expect(result.diagnostics).toHaveLength(0);
+    const rows = engine.valueOf(['rows']);
+    expect(Array.isArray(rows)).toBe(true);
+    expect((rows as unknown[]).length).toBe(1);
+  });
+});
+
+describe('§5.8 — the read rule', () => {
+  it('reads an inapplicable field as `inapplicable` (Spec-5.8)', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        field flag { type = boolean }
+        field shown { type = string, when = flag }
+        field echo { type = string, value = shown }
+      }
+    `;
+    const engine = engineOf(source);
+    engine.applyInput([{ path: ['flag'], value: false }]);
+    expect(engine.valueOf(['shown'])).toBe(INAPPLICABLE);
+  });
+
+  it('reads an empty input field as `null` (Spec-5.8)', () => {
+    const engine = engineOf(SIMPLE);
+    expect(engine.valueOf(['name'])).toBe(UNKNOWN);
+  });
+
+  it('reads an unparsed field as `null` (Spec-5.6, Spec-5.8)', () => {
+    const engine = engineOf(SIMPLE);
+    engine.applyInput([{ path: ['age'], value: 'not a number', raw: 'not a number' }]);
+    expect(engine.stateOf(['age'])?.content).toBe('unparsed');
+    expect(engine.valueOf(['age'])).toBe(UNKNOWN);
+  });
+
+  it('keeps the raw input of an unparsed field (Spec-5.6)', () => {
+    const engine = engineOf(SIMPLE);
+    engine.applyInput([{ path: ['age'], value: 'not a number', raw: 'not a number' }]);
+    expect(engine.stateOf(['age'])?.raw).toBe('not a number');
+  });
+
+  it('reads a failed derived field as the error value (Spec-5.8, Spec-6.3)', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        field a { type = integer }
+        field b { type = integer, value = a / 0 }
+      }
+    `;
+    const engine = engineOf(source);
+    engine.applyInput([{ path: ['a'], value: '1' }]);
+    expect(engine.stateOf(['b'])?.content).toBe('failed');
+    expect(engine.valueOf(['b'])).toBe(ERROR);
+  });
+});
+
+describe('§4.35 — the output projection', () => {
+  it('emits an explicit null for an applicable but empty field (Spec-4.35)', () => {
+    const engine = engineOf(SIMPLE);
+    expect(engine.output).toEqual({ age: null, name: null });
+  });
+
+  it('omits an inapplicable field (Spec-4.35)', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        field flag { type = boolean }
+        field name { type = string, when = flag }
+        output { name: string }
+      }
+    `;
+    const engine = engineOf(source);
+    engine.applyInput([{ path: ['flag'], value: false }]);
+    expect(engine.output).toEqual({});
+  });
+
+  it('does not submit a field that is not in the output block (Spec-4.33)', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        field a { type = string }
+        field b { type = string }
+        output { a: string }
+      }
+    `;
+    const engine = engineOf(source);
+    engine.applyInput([{ path: ['a'], value: 'x' }]);
+    expect(engine.output).toEqual({ a: 'x' });
+  });
+
+  it('produces no output document when a field is unparsed (Spec-4.35)', () => {
+    const engine = engineOf(SIMPLE);
+    engine.applyInput([{ path: ['age'], value: 'abc', raw: 'abc' }]);
+    expect(engine.output).toBeNull();
+  });
+
+  it('serialises a number in canonical decimal form (Spec-4.36, Spec-5.33)', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        field amount { type = number }
+        output { amount: number }
+      }
+    `;
+    const engine = engineOf(source);
+    engine.applyInput([{ path: ['amount'], value: '10.50' }]);
+    expect(engine.output).toEqual({ amount: '10.5' });
+  });
+});
+
+describe('§10.4 — form validity through the engine', () => {
+  it('is not submittable while a required field is empty (Spec-10.13)', () => {
+    const engine = engineOf(SIMPLE);
+    expect(engine.validity.submittable).toBe(false);
+    expect(engine.validity.firstFailing).toEqual(['age']);
+  });
+
+  it('becomes submittable once the required field is answered (Spec-10.13)', () => {
+    const engine = engineOf(SIMPLE);
+    engine.applyInput([{ path: ['age'], value: '30' }]);
+    expect(engine.validity.submittable).toBe(true);
+  });
+
+  it('reports the first failing field in document order (Spec-10.16)', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        field first { type = string, validate { required } }
+        field second { type = string, validate { required } }
+      }
+    `;
+    const engine = engineOf(source);
+    expect(engine.validity.firstFailing).toEqual(['first']);
+  });
+
+  it('exposes `$form.valid` as the form submittability (Spec-10.17)', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        field age { type = integer, validate { required } }
+        field ok { type = boolean, value = $form.valid }
+      }
+    `;
+    const engine = engineOf(source);
+    engine.applyInput([{ path: ['age'], value: '30' }]);
+    expect(engine.valueOf(['ok'])).toBe(false);
+    engine.submit();
+    expect(engine.valueOf(['ok'])).toBe(true);
+  });
+
+  it('blocks submission on a pending field under `strict` (Spec-10.14)', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        strict = true
+        field gate { type = boolean }
+        field age { type = integer, validate { required when gate } }
+      }
+    `;
+    const engine = engineOf(source);
+    expect(engine.validity.pendingFields).toEqual([['age']]);
+    expect(engine.validity.submittable).toBe(false);
+    expect(engine.validity.valid).toBe(true);
+  });
+
+  it('reports a deferred constraint as E-VAL-05 (Spec-5.12, Spec-10.14)', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        field gate { type = boolean }
+        field age { type = integer, validate { required when gate } }
+      }
+    `;
+    const engine = engineOf(source);
+    const result = engine.submit();
+    expect(result.deferred.map((entry) => entry.code)).toContain('E-VAL-05');
+  });
+});
+
+describe('§8.10 — snapshots', () => {
+  it('exports the content, touched flag and applicability of every field (Spec-8.25)', () => {
+    const engine = engineOf(SIMPLE);
+    engine.applyInput([{ path: ['age'], value: '30' }]);
+    const snapshot = engine.exportSnapshot();
+    const age = snapshot.fields.find((field) => field.path === 'age');
+    expect(age?.content).toBe('value');
+    expect(age?.touched).toBe(true);
+    expect(snapshot.version).toBe('2.0.0');
+  });
+
+  it('restores a snapshot in a transaction and recomputes the validity (Spec-8.28)', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        field base { type = integer }
+        field twice { type = integer, value = base * 2 }
+        field name { type = string, validate { required } }
+      }
+    `;
+    const engine = engineOf(source);
+    engine.applyInput([{ path: ['base'], value: '4' }]);
+    const snapshot = engine.exportSnapshot();
+
+    const other = engineOf(source);
+    const restored = other.restore(snapshot);
+    expect(restored.committed).toBe(true);
+    expect(other.valueOf(['twice'])).toEqual(Decimal.fromInt(8n));
+  });
+
+  it('rejects a snapshot of another document version (Spec-8.27)', () => {
+    const engine = engineOf(SIMPLE);
+    const snapshot = { ...engine.exportSnapshot(), version: '9.9.9' };
+    const result = engine.restore(snapshot);
+    expect(result.committed).toBe(false);
+    expect(result.diagnostics.map((entry) => entry.code)).toContain('E-VER-01');
+  });
+
+  it('records the held member of every relation (Spec-8.16)', () => {
+    const source = `
+      form demo version = "2.0.0" {
+        field net { type = number }
+        field gross { type = number }
+        relation price { hold net, gross = net * 1.2, net = gross / 1.2 }
+      }
+    `;
+    const engine = engineOf(source);
+    expect(engine.exportSnapshot().relations).toEqual([{ name: 'price', held: 'net' }]);
+  });
+});

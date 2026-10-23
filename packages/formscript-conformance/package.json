@@ -1,0 +1,39 @@
+{
+  "name": "@formscript/conformance",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "FormScript conformance suite and runner (specification §18).",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@formscript/analyzer": "0.1.0",
+    "@formscript/ast": "0.1.0",
+    "@formscript/decimal": "0.1.0",
+    "@formscript/engine": "0.1.0",
+    "@formscript/errors": "0.1.0",
+    "@formscript/evaluator": "0.1.0",
+    "@formscript/lexer": "0.1.0",
+    "@formscript/parser": "0.1.0",
+    "@formscript/types": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "~5.7.2",
+    "vitest": "^3.0.5"
+  }
+}

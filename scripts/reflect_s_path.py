@@ -75,9 +75,10 @@ def main() -> None:
     Do not run twice on the same files — that would mirror again. Restore SVGs from git first.
     """
     root = PathLibPath(__file__).resolve().parent.parent
+    app_public = root / "legacy" / "app" / "public"
 
     # Icon: rotate(-6 22 16); old fix was translate(47) scale(-1,1) on parent
-    icon_path = root / "public" / "formscript-icon.svg"
+    icon_path = app_public / "formscript-icon.svg"
     icon_svg = icon_path.read_text(encoding="utf-8")
     m = re.search(r'<path\s+[^>]*\bd="([^"]+)"', icon_svg)
     if not m:
@@ -87,7 +88,7 @@ def main() -> None:
     print("Updated", icon_path)
 
     # Mark: rotate(-5 24 18); old fix was translate(48) scale(-1,1)
-    mark_path = root / "public" / "formscript-mark.svg"
+    mark_path = app_public / "formscript-mark.svg"
     mark_svg = mark_path.read_text(encoding="utf-8")
     m2 = re.search(r'<path\s+[^>]*\bd="([^"]+)"', mark_svg)
     if not m2:
@@ -96,7 +97,7 @@ def main() -> None:
     mark_path.write_text(replace_s_path_d(mark_svg, new_d2), encoding="utf-8")
     print("Updated", mark_path)
 
-    docs_static = root / "docs" / "static"
+    docs_static = root / "legacy" / "docs" / "static"
     (docs_static / "favicon.svg").write_text(icon_path.read_text(encoding="utf-8"), encoding="utf-8")
     (docs_static / "img" / "formscript-icon.svg").write_text(icon_path.read_text(encoding="utf-8"), encoding="utf-8")
     (docs_static / "img" / "formscript-mark.svg").write_text(mark_path.read_text(encoding="utf-8"), encoding="utf-8")

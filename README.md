@@ -1,75 +1,111 @@
 # FormScript
 
-Design **versioned form JSON**, preview with **Vanilla**, **Formik**, or **React Hook Form**, and embed the same renderers in your app. FormScript is a React + Vite app: a visual editor for structure, conditions, and props, with a stable export contract.
+A reference implementation of the **FormScript Language Specification v2.0**.
 
-**JSON contract:** Exported forms include `schemaVersion: 1` and validate against `public/schemas/form-configuration-v1.schema.json` (mirrored under `src/schemas/`). Definitions are persisted in **localStorage** in the browser; use **Export / Import** for files and portability.
+FormScript is a declarative language for describing form experiences that
+behave identically on any platform. One source file renders on web, mobile and
+desktop, and produces the same data, the same validation results, and the same
+validation *codes* everywhere.
 
-## Features
+This repository contains two things:
 
-- Create and manage form fields with various types and configurations
-- Organize fields into sections
-- Conditional visibility, validation, and behavior
-- Async options loading in preview (CORS may require same-origin or a proxy)
-- Live preview: Vanilla, Formik, React Hook Form
-- Export / import JSON (optional manifest for governance)
-- Tags, owner, domain, and per-field PII / sensitivity metadata
+| | |
+|---|---|
+| [`FormScript-Language-Specification-v2_0_0-r7.md`](./FormScript-Language-Specification-v2_0_0-r7.md) | The normative specification. Self-contained, machine-checkable grammar, and a conformance suite that the implementation in this repository executes. |
+| [`packages/`](./packages) | The reference implementation, one package per concern. |
 
-## Stack
+Documentation lives in [`docs/`](./docs):
 
-- React, TypeScript, Vite
-- Tailwind CSS, shadcn/ui
-- React Router
-- Formik, React Hook Form
-- Axios
+- [`docs/PLAN.md`](./docs/PLAN.md) — the phased implementation plan
+- [`docs/PROGRESS.md`](./docs/PROGRESS.md) — the running build log
+- [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) — how the packages fit together
 
-## Getting started
-
-**Prerequisites:** Node.js 18+ (recommended), npm or yarn.
+## Quick start
 
 ```bash
-git clone https://github.com/yourusername/formscript.git
-cd formscript
-npm install
-npm run dev
+npm install          # install workspace dependencies
+npm run verify:spec  # check the specification is internally consistent
+npm run typecheck    # type-check every package
+npm test             # run every package's tests
+npm run verify:all   # all of the above, in sequence
 ```
 
-Open [http://localhost:5173](http://localhost:5173).
-
-## Documentation site (Docusaurus)
-
-The long-form docs live in `docs/` as a separate package.
+## The command line
 
 ```bash
-cd docs
-npm install
-npm run start
+npm run formscript -- lint examples/demo.forms
+npm run formscript -- run examples/demo.forms name=Ada age=36
+npm run formscript -- conformance
+npm run formscript -- spec-lint
+npm run formscript -- errors
+npm run formscript -- help
 ```
 
-By default Docusaurus serves at **[http://localhost:3000](http://localhost:3000)** (not the Vite port). Production build: `npm run build` then `npm run serve` inside `docs/`.
+`formscript lint` runs the same lexer, parser and analyzer the conformance
+suite uses, so a diagnostic you see here is a diagnostic the specification
+defines. `formscript run` evaluates a form with the engine of §9 and prints the
+output document of §4.33. See
+[`packages/formscript-cli/README.md`](./packages/formscript-cli/README.md).
 
-Canonical URLs for the doc site and “Open app” links are centralized in **`docs/src/siteConstants.ts`**—edit that when you deploy or change ports.
+## Packages
 
-## Usage (quick)
+| Package | Specification section | Responsibility |
+|---|---|---|
+| `@formscript/spec-lint` | §1–§20 | Static consistency checker for the specification itself |
+| `@formscript/errors` | §14 | Error catalogue: codes, severities, diagnostic objects |
+| `@formscript/ast` | §4 | Abstract syntax tree node definitions |
+| `@formscript/lexer` | §3 | Source text → tokens |
+| `@formscript/parser` | §4 | Tokens → AST |
+| `@formscript/types` | §5 | Type lattice, type references, absence, field state |
+| `@formscript/scope` | §3.4, §6.3 | Symbol table and lexical scoping |
+| `@formscript/decimal` | §5.6 | Exact decimal128 arithmetic |
+| `@formscript/cost` | §6.6 | Static cost model and budgets |
+| `@formscript/evaluator` | §6 | Expression evaluation |
+| `@formscript/analyzer` | §2.3, §9.4 | Static analysis |
+| `@formscript/validation` | §10 | Constraint evaluation and validity derivation |
+| `@formscript/engine` | §9 | Transactions, dependency graph, output projection |
+| `@formscript/i18n` | §12 | Text catalogue and locale resolution |
+| `@formscript/a11y` | §13 | Accessibility metadata |
+| `@formscript/render` | §15.2 | Render intents |
+| `@formscript/profile` | §5.6 | Profile pinning |
+| `@formscript/runtime` | §11 | Sources, actions, offline queue |
+| `@formscript/conformance` | §18 | The conformance suite and its runner |
+| `@formscript/cli` | — | Command-line entry point |
 
-1. **Forms** — create a form, add sections and fields, configure validation and conditions.
-2. **Preview** — paste or load JSON, switch renderer tabs, try props and async behavior.
-3. **Embed** — download the renderer bundle ZIP from the app; see in-app embed notes for integration.
+## Conformance level
 
-## Project layout (high level)
+**This implementation declares conformance level 3** of §15.1.
 
-- `src/components/form-builder` — editor UI
-- `src/runtime` — Vanilla / Formik / RHF renderers
-- `src/context`, `src/hooks` — app state
-- `src/pages`, `src/layouts` — routes and shell
-- `src/schemas` — JSON Schema for v1 export
-- `docs/` — Docusaurus documentation site (`cd docs && npm install && npm run start`)
+| Level | Requires | Status |
+|---|---|---|
+| 0 | Lexer, parser, semantic analysis, error catalogue | met |
+| 1 | Reactive engine, validation, output schema | met |
+| 2 | All builtins, i18n, a11y metadata generation | met — all 67 builtins of §6.4 |
+| 3 | `source`, `action`, offline queue, pending states | met |
+| 4 | Multi-platform conformance to §15.4 | **not claimed** — this repository holds one runtime |
 
-## License
+Level 4 needs two independent runtimes that produce identical results for a
+fixed document and transaction script (Spec-15.6). There is one here.
 
-MIT — see `LICENSE` if present in the repository.
+The declaration lives in [`conformance.json`](./conformance.json) and is
+**checked, not asserted**:
 
-## Credits
+```bash
+npm run formscript -- level
+```
 
-- [shadcn/ui](https://ui.shadcn.com/)
-- [Formik](https://formik.org/), [React Hook Form](https://react-hook-form.com/)
-- [Tailwind CSS](https://tailwindcss.com/)
+It re-reads §6.4 from the specification, compares the builtin list with the
+evaluator's, and reports each level against the evidence in the repository. A
+test (`packages/formscript-cli/test/level.test.ts`) fails if the declared level
+is not supported.
+
+## The legacy application
+
+`legacy/` holds the earlier Vite + React visual editor and its Docusaurus
+documentation site. It is preserved intact and is **not** part of this build.
+It predates the specification: its JSON configuration format is a different
+thing from the FormScript language, and the two are not interchangeable.
+
+## Licence
+
+Unpublished; all rights reserved.
