@@ -92,7 +92,17 @@ function runMustParse(
   return { passed, failed };
 }
 
-function runMustReject(
+/**
+ * Spec-18.2/Spec-18.3: the stated code must be the first error reported for the row, not merely one of them.
+ * "First" means the first diagnostic of the stage-filtered list, whose earliest-stage errors precede the warnings.
+ */
+export function isPrimaryDiagnostic(reported: readonly Diagnostic[], code: string): boolean {
+  const first = reported.find((entry) => entry.severity === 'error');
+  return first?.code === code;
+}
+
+/** Runs the §18.2 rows; the stated code must be the first error reported (Spec-18.2), in the document order of Spec-2.5. */
+export function runMustReject(
   cases: readonly MustRejectCase[],
   failures: ConformanceFailure[],
 ): { passed: number; failed: number } {
@@ -103,7 +113,7 @@ function runMustReject(
     const document = asDocument(testCase.input);
     const diagnostics = reportedDiagnostics(document);
     const codes = diagnostics.map((entry) => entry.code);
-    if (codes.some((code) => code === testCase.code)) {
+    if (isPrimaryDiagnostic(diagnostics, testCase.code)) {
       passed += 1;
       continue;
     }

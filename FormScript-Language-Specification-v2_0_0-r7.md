@@ -80,6 +80,7 @@ satisfied, or could not be checked.
 | 24 | §7.4: Spec-7.13 now says a `choice` MUST declare an `enum` type and MUST NOT declare `options` or `optionsFrom`, and §8.1's `choice` row says the same | Spec-7.13 said a `choice` *is* a field whose type is `enum`, while §8.1 made `type` required and also listed `options` and `optionsFrom` — so a `choice` could declare a `string` type, and the two ways of stating a choice set overlapped without a rule |
 | 25 | §11.3: Spec-11.10 now says the `conflict` attribute is optional with the default `skip`, and that the default MUST NOT be `retry` | the statement said an action "MUST declare" a conflict policy and then gave `retry` as the default, so a document that declared nothing both satisfied and violated the rule; the default was also the one that re-sends a payment instruction |
 | 26 | §11.3: new Spec-11.11 says an unreachable `source` is not queued for replay, is reported as `E-IO-01`, and leaves its fields without a choice set | the offline section governed the queue of *submissions* only, so a source that could not be reached had no specified outcome, and a failed source was indistinguishable from a source that yielded nothing |
+| 27 | §18.2: Spec-18.2 now says the stated code MUST be the *first* error reported for the row, and Spec-18.3 says the same; Spec-2.7 is amended to the same rule | "rejected with the stated code" did not say whether the code had to be the only one, and both readings were satisfiable at once: "exactly one code" is false for the `options`/`optionsFrom` row, which also names a source the fragment never declares, while "among the codes reported" accepts an implementation that reports the stated code last |
 
 ### r6 — 2026-10-22
 
@@ -320,8 +321,11 @@ and suppresses the semantic error; it does not report only the lexical error,
 and it does not report the semantic error alongside it.
 
 **Spec-2.7** A conformance-suite row that names a single expected code
-(§18.2) MUST produce **exactly one** error, of that code. A row that produces
-more than one error is a defect in the row, not in the implementation.
+(§18.2) MUST produce that code as the **first** error it reports. A row MAY
+produce further errors of the same stage after it — the §18.2 rows are
+fragments, and the row that declares `options` and `optionsFrom` together also
+names a source the fragment never declares, so that reference is reported too —
+but the named code is the row's primary diagnostic (Spec-18.2).
 
 ---
 
@@ -4172,12 +4176,26 @@ A conforming implementation MUST ship this document as a test fixture.
 **Spec-18.2** A conforming implementation MUST pass §18.1–§18.4 against the
 same test vectors. The rows in §18.1 and §18.4 are complete documents and MUST
 be parsed as written; the rows in §18.2 are single-statement fragments and
-MUST be rejected with the stated code.
+MUST be rejected with the stated code. The stated code MUST be the *first*
+error reported for the row. An implementation MAY report further errors of the
+same stage after it, but the stated code is the row's primary diagnostic.
 
 **Spec-18.3** An implementation MUST treat the §18.2 rows as *errors of the
 stated kind*, not merely as rejections. A parser that rejects `type = strng`
 with a generic "parse error" has not implemented §14; the code is the
-interface.
+interface. The stated code has to be the *first* error, so that a caller can
+act on it without having to know which of the reported errors matters.
+
+> **Rationale.** "Rejected with the stated code" does not say whether the code
+> has to be the only one, and the rows decide it. Twenty-three of the
+> twenty-four rows yield exactly one code. The remaining one — `options` and
+> `optionsFrom` together, naming a source the fragment never declares — yields
+> the conflict code first and the unresolved reference second, so a rule of
+> "exactly one code" would reject a correct implementation. A rule of "the
+> code is among those reported" would accept an implementation that reports
+> the stated code *last*, which is not what "the code is the interface" means.
+> The first error is the primary diagnostic, and the primary diagnostic is the
+> one the row names.
 
 **Spec-18.4** The reference parser for §3 and §4 is a **grammar-level**
 artefact: it implements §3 and §4 only, and rejects the

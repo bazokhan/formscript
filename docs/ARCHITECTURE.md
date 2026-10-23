@@ -156,6 +156,38 @@ catalogue, and `level` declares the implementation's conformance level of §15.1
 The CLI is a thin shell — it formats, the packages decide — so a diagnostic it
 prints is one the specification defines.
 
+## The website
+
+The documentation site is not a hand-written set of pages. It is generated
+from the repository:
+
+| Page | Generated from |
+|---|---|
+| the guide | the Markdown in `site/content` |
+| a package's reference page | that package's README, plus the exported symbols extracted from its `src/` |
+| the packages index | every `packages/*/package.json` |
+| the specification | every normative statement of the specification file |
+| the examples | every `site/examples/*.forms` document |
+
+The playground is the implementation. The packages are compiled to browser
+JavaScript, their cross-package specifiers are rewritten to relative paths
+because a browser has no package manager, and the page loads them as native ES
+modules. A form typed into the page is lexed, parsed, analysed and executed by
+the same code the conformance suite runs.
+
+Two gates stand between the repository and the published site:
+`scripts/check-browser-bundle.ts` runs a form through the built bundle, and
+`scripts/check-site-coverage.ts` proves that every package, every exported
+symbol, every example and every normative statement is actually on a page.
+Both run inside `npm run build:site`, so the site cannot be built with a hole
+in it.
+
+The image is `Dockerfile` (node builds the site, nginx serves it) and
+`deploy/nginx.conf` (clean URLs, gzip, security headers). The site runs on
+Coolify — project *Websites*, server `<server-name>` — and the canonical host
+`formscript.trugraph.io` is served by the same container through the server's
+Traefik proxy, which terminates TLS.
+
 ## The conformance level
 
 Spec-15.1 requires an implementation to declare its level and forbids claiming

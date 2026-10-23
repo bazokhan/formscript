@@ -2,6 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { fileURLToPath } from 'node:url';
 import { tokenize } from '@formscript/lexer';
 import { readSuite, runSuite } from '../src/index.js';
+import {
+  asDocument,
+  isPrimaryDiagnostic,
+  reportedDiagnostics,
+  runMustReject,
+} from '../src/index.js';
+import type { ConformanceFailure } from '../src/index.js';
 
 const SPEC = fileURLToPath(
   new URL('../../../FormScript-Language-Specification-v2_0_0-r7.md', import.meta.url),
@@ -70,5 +77,40 @@ describe('the whole suite', () => {
   it('counts a section for every part of §18', () => {
     const report = runSuite(suite);
     expect(Object.keys(report.totals)).toEqual(['18.1', '18.2', '18.3', '18.4', '18.5']);
+  });
+});
+
+/** The only §18.2 row that reports more than one code. */
+const TWO_CODE_ROW =
+  'form a version = "2.0" { field x { type = string, options = ["a" = "A"], optionsFrom = s } }';
+
+describe('§18.2 must reject', () => {
+  it('reports the stated code first for every row', () => {
+    const report = runSuite(suite);
+    expect(report.totals['18.2']).toEqual({ passed: suite.mustReject.length, failed: 0 });
+  });
+
+  it('fails a row whose stated code is reported but not first', () => {
+    const reported = reportedDiagnostics(asDocument(TWO_CODE_ROW)).map((entry) => entry.code);
+    const second = reported.at(1);
+    if (second === undefined) throw new Error('the row must report at least two codes');
+
+    const failures: ConformanceFailure[] = [];
+    const result = runMustReject([{ input: TWO_CODE_ROW, code: second }], failures);
+
+    expect(result.passed).toBe(0);
+    expect(result.failed).toBe(1);
+    expect(failures[0]?.expected).toBe(second);
+    expect(failures[0]?.actual).toEqual(reported);
+  });
+
+  it('does not accept a stated code that is merely among the reported codes', () => {
+    const reported = [
+      { code: 'E-CONFLICT-06', message: '', severity: 'error' },
+      { code: 'E-REF-01', message: '', severity: 'error' },
+    ] as const;
+
+    expect(isPrimaryDiagnostic(reported, 'E-CONFLICT-06')).toBe(true);
+    expect(isPrimaryDiagnostic(reported, 'E-REF-01')).toBe(false);
   });
 });
