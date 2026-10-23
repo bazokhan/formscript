@@ -58,7 +58,7 @@ export function formsLanguage() {
       if (stream.match(/\/\/.*/)) return 'comment';
       if (stream.match(/"(?:[^"\\]|\\.)*"/)) return 'string';
       if (stream.match(/\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b/)) return 'number';
-      if (stream.match(/[{}()\[\],.=+\-*/%<>!?:]/)) return 'operator';
+      if (stream.match(/[{}()[\],.=+\-*/%<>!?:]/)) return 'operator';
       if (stream.match(/[A-Za-z_][\w]*/)) {
         const word = stream.current();
         if (keywords.has(word)) return 'keyword';

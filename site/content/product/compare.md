@@ -18,6 +18,21 @@ Each row is a tool a buyer already uses, what it is good at, and which of the fo
 
 FormScript is a synthesis, not a novelty claim. The product sentence is: **the rule is the document, and two runtimes must agree.**
 
+<div class="mk-points">
+  <div class="mk-point">
+    <h3>Keep what you own</h3>
+    <p>React Hook Form, Zod and JSON Schema are good at what they do. FormScript removes the copy of the rule, not the tools.</p>
+  </div>
+  <div class="mk-point">
+    <h3>Not a novelty claim</h3>
+    <p>This is a synthesis of ideas that already exist, aimed at one gap: a rule that two runtimes can both read.</p>
+  </div>
+  <div class="mk-point">
+    <h3>Honest about level</h3>
+    <p>Level 3 of 5 is claimed today. A second independent runtime is level 4, and it is not claimed yet.</p>
+  </div>
+</div>
+
 <div class="cta">
   <a class="button" href="/one-rule/">See one rule on web and API</a>
   <a class="button ghost" href="/docs/">Docs</a>

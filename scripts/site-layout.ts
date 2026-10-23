@@ -10,6 +10,8 @@ export interface Page {
   readonly sidebar?: string;
   /** Optional on-this-page TOC HTML. */
   readonly toc?: string;
+  /** Optional left rail HTML, rendered next to the page body. */
+  readonly rail?: string;
 }
 
 export interface SearchEntry {
@@ -91,9 +93,14 @@ export function topNavHtml(current: string): string {
 
   return `<nav class="top-nav" aria-label="Primary">
 ${link('/', 'Product')}
+${link('/pains/', 'Why')}
 ${link('/docs/', 'Docs')}
 ${link('/playground/', 'Playground')}
 ${link('/compare/', 'Compare')}
+<button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Switch theme">
+  <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+  <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/></svg>
+</button>
 <button type="button" class="search-trigger" id="search-open" aria-haspopup="dialog" aria-controls="search-dialog">
   <span>Search</span>
   <kbd>Ctrl K</kbd>
@@ -112,6 +119,7 @@ export function footerHtml(): string {
   <div>
     <p class="footer-label">Product</p>
     <a href="/">Home</a>
+    <a href="/pains/">Why FormScript</a>
     <a href="/compare/">Compare</a>
     <a href="/playground/">Playground</a>
   </div>
@@ -139,6 +147,33 @@ export function searchDialogHtml(): string {
 </form>
 <div class="search-results" id="search-results" role="listbox" aria-label="Search results"></div>
 </dialog>`;
+}
+
+/**
+ * Resolves the colour theme before the first paint.
+ *
+ * The choice is the visitor's own: a stored preference wins, otherwise the
+ * operating system decides. Running it inline keeps the page from flashing
+ * the wrong theme while the stylesheet loads.
+ */
+function themeBootstrapHtml(): string {
+  return `<script>
+(function () {
+  var theme;
+  try {
+    var stored = localStorage.getItem('formscript-theme');
+    theme =
+      stored === 'light' || stored === 'dark'
+        ? stored
+        : window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light';
+  } catch (error) {
+    theme = 'light';
+  }
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+</script>`;
 }
 
 function jsonLd(canonicalOrigin: string): string {
@@ -192,7 +227,14 @@ ${page.html}
 </div>
 ${toc}
 </div>`
-    : page.html;
+    : page.rail
+      ? `<div class="rail-layout">
+${page.rail}
+<div class="rail-main">
+${page.html}
+</div>
+</div>`
+      : page.html;
 
   return `<!doctype html>
 <html lang="en">
@@ -213,6 +255,7 @@ ${toc}
 <meta name="twitter:description" content="${escapeHtml(description)}">
 <meta name="twitter:image" content="${ogImage}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+${themeBootstrapHtml()}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,650;1,7..72,500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">

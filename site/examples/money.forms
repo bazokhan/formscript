@@ -1,5 +1,6 @@
 // title: Exact decimal arithmetic
 // description: Numbers are decimal128, not binary floating point; the canonical decimal form is what reaches the wire.
+// tags: Arithmetic, Money
 
 form invoice version = "1.0" {
   text {

@@ -146,8 +146,8 @@ describe('the shipped specification', () => {
     expect(warnings.map((w) => `${w.rule} @${w.line}: ${w.message}`)).toEqual([]);
   });
 
-  it('declares itself as draft r7', () => {
-    expect(report.version).toContain('r7');
+  it('declares itself as version 1.0', () => {
+    expect(report.version).toContain('1.0');
   });
 
   it('parses every statement in the document', () => {

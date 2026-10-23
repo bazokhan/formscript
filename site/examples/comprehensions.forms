@@ -1,5 +1,6 @@
 // title: Comprehensions over a collection
 // description: map, filter, sum, any, all and reduce over a repeat, with the bound identifier scoped to the body.
+// tags: Expressions, Repeats
 
 form portfolio version = "1.0" {
   text {

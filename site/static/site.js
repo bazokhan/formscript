@@ -1,6 +1,51 @@
 const toggle = document.querySelector('.nav-toggle');
 const sidebar = document.querySelector('.docs-sidebar');
 
+/* ---------- the colour theme ---------- */
+
+const themeToggle = document.getElementById('theme-toggle');
+const themeRoot = document.documentElement;
+
+function currentTheme() {
+  return themeRoot.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+}
+
+function labelTheme() {
+  if (!themeToggle) return;
+  const dark = currentTheme() === 'dark';
+  themeToggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  themeToggle.setAttribute('title', dark ? 'Switch to light theme' : 'Switch to dark theme');
+}
+
+if (themeToggle) {
+  labelTheme();
+  themeToggle.addEventListener('click', () => {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    themeRoot.setAttribute('data-theme', next);
+    try {
+      localStorage.setItem('formscript-theme', next);
+    } catch {
+      /* private mode — the choice lasts for this page only */
+    }
+    labelTheme();
+  });
+
+  const scheme = window.matchMedia('(prefers-color-scheme: dark)');
+  scheme.addEventListener('change', (event) => {
+    let stored = null;
+    try {
+      stored = localStorage.getItem('formscript-theme');
+    } catch {
+      stored = null;
+    }
+    if (stored === 'light' || stored === 'dark') return;
+    themeRoot.setAttribute('data-theme', event.matches ? 'dark' : 'light');
+    labelTheme();
+  });
+}
+
+/* ---------- the documentation menu ---------- */
+
 if (toggle && sidebar) {
   const setOpen = (open) => {
     sidebar.classList.toggle('open', open);
@@ -49,6 +94,58 @@ if (specFilter) {
       card.hidden = query.length > 0 && !hay.includes(query);
     });
   });
+}
+
+/* ---------- the examples gallery ---------- */
+
+const exampleFilter = document.getElementById('example-filter');
+if (exampleFilter) {
+  const studios = [...document.querySelectorAll('.studio')];
+  const railItems = [...document.querySelectorAll('.rail-list li')];
+  const counter = document.getElementById('example-count');
+  const empty = document.getElementById('example-empty');
+
+  const apply = () => {
+    const query = exampleFilter.value.trim().toLowerCase();
+    let visible = 0;
+    for (const studio of studios) {
+      const hay = studio.getAttribute('data-search') ?? '';
+      const show = query.length === 0 || hay.includes(query);
+      studio.hidden = !show;
+      if (show) visible += 1;
+    }
+    for (const item of railItems) {
+      const hay = item.getAttribute('data-search') ?? '';
+      item.hidden = !(query.length === 0 || hay.includes(query));
+    }
+    if (counter) counter.textContent = `${visible} example${visible === 1 ? '' : 's'}`;
+    if (empty) empty.hidden = visible > 0;
+  };
+
+  exampleFilter.addEventListener('input', apply);
+  apply();
+
+  /* Mark the example the reader is actually looking at. */
+  const links = new Map();
+  for (const item of railItems) {
+    const anchor = item.querySelector('a');
+    const id = anchor ? anchor.getAttribute('href') : null;
+    if (id) links.set(id.slice(1), anchor);
+  }
+
+  const spy = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        for (const anchor of links.values()) anchor.classList.remove('current');
+        const current = links.get(entry.target.id);
+        if (current) current.classList.add('current');
+      }
+    },
+    { rootMargin: '-20% 0px -70% 0px' },
+  );
+
+  for (const studio of studios) spy.observe(studio);
 }
 
 const dialog = document.getElementById('search-dialog');
@@ -114,6 +211,20 @@ function showSearch() {
     renderSearch(searchInput?.value ?? '');
   });
 }
+
+/**
+ * Escape closes the search in one press.
+ *
+ * A browser spends the first Escape on clearing a filled search box, so the
+ * modal would otherwise need two presses to dismiss.
+ */
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || !dialog?.open) return;
+  event.preventDefault();
+  dialog.close();
+  if (searchInput) searchInput.value = '';
+  renderSearch('');
+});
 
 openSearch?.addEventListener('click', showSearch);
 searchInput?.addEventListener('input', () => renderSearch(searchInput.value));

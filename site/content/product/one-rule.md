@@ -11,6 +11,21 @@ The same eligibility rule means something different on web, mobile, and the API.
 
 **Today.** Node and the browser share this TypeScript engine — so you stop *authoring* the form rules twice. You still *execute* them on both sides (the browser for feedback; the server because the browser can be skipped). A second independent runtime (level 4) is not claimed yet.
 
+<div class="mk-points">
+  <div class="mk-point">
+    <h3>One schema, two runtimes</h3>
+    <p>The browser and the server read the same file. There is no second DTO to keep quietly in step.</p>
+  </div>
+  <div class="mk-point">
+    <h3>One error dictionary</h3>
+    <p><code>E-VAL-01</code> means the same thing in the console, in the API response and in the support ticket.</p>
+  </div>
+  <div class="mk-point">
+    <h3>One place to change it</h3>
+    <p>When the rule changes, the diff is one file — and the reviewer sees the rule, not a spread of conditionals.</p>
+  </div>
+</div>
+
 ```forms
 form loan version = "1.0" {
   field annual_income {

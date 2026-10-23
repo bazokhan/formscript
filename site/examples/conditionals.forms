@@ -1,5 +1,6 @@
 // title: Conditionals and applicability
 // description: A `when` guard makes an entity applicable; an inapplicable entity is absent from the output document, not null.
+// tags: Logic, Applicability
 
 form checkout version = "1.0" {
   text {

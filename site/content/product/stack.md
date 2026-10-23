@@ -16,6 +16,21 @@ What a team can stop *duplicating* once both sides run a conforming runtime:
 | A hand-written error-code dictionary | The catalogue is fixed and shared |
 | A separate JSON file of labels | `text` + `t("key")` |
 
+<div class="mk-points">
+  <div class="mk-point">
+    <h3>Fewer moving parts</h3>
+    <p>One document replaces the schema, the visibility layer, the calculated-field hooks and the label file.</p>
+  </div>
+  <div class="mk-point">
+    <h3>Your stack stays</h3>
+    <p>React, Vue, your design system, HTTP, auth and the database are all still yours. FormScript replaces the rule layer only.</p>
+  </div>
+  <div class="mk-point">
+    <h3>One opinionated format</h3>
+    <p>Render intents mean the document drives the screen, so the screen stops inventing its own validation rules.</p>
+  </div>
+</div>
+
 ```forms
 form loan version = "1.0" {
   field annual_income { type = number, validate { min = 0 } }

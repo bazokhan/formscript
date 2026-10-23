@@ -27,13 +27,21 @@ if (!sourceNode || !formNode || !outputNode) {
       const paint = (result) => {
         outputNode.innerHTML = `<pre class="output-json">${JSON.stringify(result.output, null, 2)}</pre>`;
       };
+      /* Seed the same answers the playground starts with, so the output pane
+         shows a committed document rather than a null transaction. */
+      const seeded = engine.applyInput([
+        { path: ['applicant', 'first_name'], value: 'Ada', raw: 'Ada' },
+        { path: ['applicant', 'last_name'], value: 'Lovelace', raw: 'Lovelace' },
+        { path: ['applicant', 'annual_income'], value: '25000', raw: '25000' },
+        { path: ['applicant', 'term'], value: '60', raw: '60' },
+      ]);
       renderForm({
         container: formNode,
         document: parsed.document,
         engine,
         onTransaction: paint,
       });
-      paint(engine.applyInput([]));
+      paint(seeded);
     }
   }
 }

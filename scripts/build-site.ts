@@ -122,6 +122,11 @@ function render(markdown: string): string {
   );
 }
 
+/** Markdown for a fragment that sits inside another element. */
+function renderInline(markdown: string): string {
+  return marked.parseInline(markdown, { async: false }) as string;
+}
+
 function wrapTables(html: string): string {
   return html.replace(
     /<table(\s[^>]*)?>([\s\S]*?)<\/table>/g,
@@ -393,9 +398,142 @@ with the text that binds an implementation.</p>
   };
 }
 
+/**
+ * The campaign pages — "start from a pain".
+ *
+ * Each one is a marketing page with its own accent colour, so the set reads
+ * as a series rather than eleven variations of the same template.
+ */
+interface Campaign {
+  readonly slug: string;
+  readonly title: string;
+  readonly kicker: string;
+  readonly text: string;
+  readonly accent: string;
+  readonly href: string;
+  /** The three claims the page earns, shown beside the headline. */
+  readonly claims: readonly string[];
+}
+
+const CAMPAIGNS: readonly Campaign[] = [
+  {
+    slug: 'one-rule',
+    href: '/one-rule/',
+    title: 'One rule on the web and the API',
+    kicker: 'Duplication',
+    text: 'The same eligibility rule means something different on web, mobile and the API. That disagreement is a compliance incident.',
+    accent: '#4f46e5',
+    claims: ['Same values on both sides', 'Same validity verdict', 'Same error codes', 'Same output document'],
+  },
+  {
+    slug: 'payload',
+    href: '/payload/',
+    title: 'The payload is the contract',
+    kicker: 'Contract',
+    text: 'Omitted means not asked. null means asked and left blank. A missing field is never ambiguous.',
+    accent: '#0284c7',
+    claims: ['Omitted means not asked', 'null means asked and blank', 'Pages add no data level', 'The output block is the allowlist'],
+  },
+  {
+    slug: 'money',
+    href: '/money/',
+    title: 'Money that matches',
+    kicker: 'Arithmetic',
+    text: 'A repayment is wrong by a fraction of a cent because 0.1 + 0.2 is not 0.3 in binary floating point.',
+    accent: '#0d9488',
+    claims: ['decimal128 in the data plane', 'Round-half-even', 'An integer is not a number', 'The canonical form on the wire'],
+  },
+  {
+    slug: 'stack',
+    href: '/stack/',
+    title: 'Stop maintaining the form stack',
+    kicker: 'Toolchain',
+    text: 'One document instead of a client schema, a server schema, show/hide code, calculated hooks and a private label file.',
+    accent: '#7c3aed',
+    claims: ['One schema, not two', 'One visibility layer', 'One error dictionary', 'One label file'],
+  },
+  {
+    slug: 'a11y',
+    href: '/a11y/',
+    title: 'Accessible by construction',
+    kicker: 'Accessibility',
+    text: 'Error summary, labels, focus and the placeholder ban are normative — not a library’s optional add-on.',
+    accent: '#db2777',
+    claims: ['A labelled control per field', 'Focus moves to the error summary', 'No placeholder-only labels', 'Summary entries link to fields'],
+  },
+  {
+    slug: 'audit',
+    href: '/audit/',
+    title: 'Legal can read the rule',
+    kicker: 'Audit',
+    text: 'The eligibility rule is buried in three codebases, and support cannot tell which rule was live when an application was decided.',
+    accent: '#b45309',
+    claims: ['The document is the rule', 'Stable diagnostic codes', 'Versioned snapshots', 'Refuse what you cannot implement'],
+  },
+  {
+    slug: 'i18n',
+    href: '/i18n/',
+    title: 'Every locale, same answers',
+    kicker: 'Localisation',
+    text: 'Labels follow locale. Submitted values must not. The two planes are enforced by the type checker.',
+    accent: '#059669',
+    claims: ['Text lives in text blocks', 'CLDR plural categories', 'Values never depend on locale', 'A hole in a translation is visible'],
+  },
+  {
+    slug: 'offline',
+    href: '/offline/',
+    title: 'Offline without a double charge',
+    kicker: 'Offline',
+    text: 'An offline retry sends a payment twice, and a rate on screen was computed from a stale cache.',
+    accent: '#2563eb',
+    claims: ['Skip by default', 'Failed is not empty', 'No trap states', 'Sources declare a cache lifetime'],
+  },
+  {
+    slug: 'sandbox',
+    href: '/sandbox/',
+    title: 'Forms other people may write',
+    kicker: 'Safety',
+    text: 'Total, pure, cost-bounded expressions. Unknown features fail the build. Extensions are namespaced.',
+    accent: '#dc2626',
+    claims: ['Total and pure expressions', 'No I/O, no loops', 'Static cost bounds', 'Unknown features fail the build'],
+  },
+  {
+    slug: 'drafts',
+    href: '/drafts/',
+    title: 'Drafts that survive a device change',
+    kicker: 'Resilience',
+    text: 'They start on the phone and finish on a laptop, and the in-progress answers have changed meaning.',
+    accent: '#9333ea',
+    claims: ['Specified JSON snapshots', 'Restore recomputes validity', 'Your edit survives', 'Unimplemented versions are refused'],
+  },
+  {
+    slug: 'compare',
+    href: '/compare/',
+    title: 'Compared honestly',
+    kicker: 'Comparison',
+    text: 'What React Hook Form, Zod, JSON Schema, SurveyJS and XForms still own — and which copy of the rule they do not remove.',
+    accent: '#475569',
+    claims: ['React Hook Form still owns state', 'Zod still owns schemas', 'FormScript removes the copy of the rule', 'Level 4 is not claimed yet'],
+  },
+];
+
+function campaignFor(slug: string): Campaign {
+  const found = CAMPAIGNS.find((campaign) => campaign.slug === slug);
+  if (found) return found;
+  return {
+    slug,
+    href: `/${slug}/`,
+    title: slug,
+    kicker: 'FormScript',
+    text: '',
+    accent: '#4f46e5',
+    claims: [],
+  };
+}
+
 function examplesPage(examples: readonly Example[]): Page {
   const blocks = examples
-    .map((example) => {
+    .map((example, index) => {
       searchIndex.push({
         id: `example:${example.id}`,
         title: example.title,
@@ -404,11 +542,22 @@ function examplesPage(examples: readonly Example[]): Page {
         text: example.description,
       });
       const highlighted = highlightForms(example.source);
-      return `<article class="studio" id="${example.id}" data-example="${example.id}">
-<header class="studio-copy">
-<h2><a class="anchor" href="#${example.id}">${escapeHtml(example.title)}</a></h2>
-<p>${escapeHtml(example.description)}</p>
-<p><a class="button ghost" href="/playground/#${example.id}">Edit in playground</a></p>
+      const tags =
+        example.tags.length > 0
+          ? `<p class="studio-tags">${example.tags
+              .map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`)
+              .join('')}</p>`
+          : '';
+      const searchText = `${example.title} ${example.description} ${example.tags.join(' ')}`.toLowerCase();
+      return `<article class="studio" id="${example.id}" data-example="${example.id}" data-search="${escapeHtml(searchText)}">
+<header class="studio-head">
+  <span class="studio-num" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
+  <div class="studio-copy">
+    <h2><a class="anchor" href="#${example.id}">${escapeHtml(example.title)}</a></h2>
+    <p>${escapeHtml(example.description)}</p>
+    ${tags}
+    <p><a class="button small ghost" href="/playground/#${example.id}">Edit in playground</a></p>
+  </div>
 </header>
 <div class="studio-stage">
   <div class="studio-source">${codeBlock(highlighted, 'forms')}</div>
@@ -423,9 +572,43 @@ function examplesPage(examples: readonly Example[]): Page {
     })
     .join('\n');
 
-  const html = `<header class="studio-intro">
+  const railItems = examples
+    .map(
+      (example, index) => `<li data-search="${escapeHtml(
+        `${example.title} ${example.description} ${example.tags.join(' ')}`.toLowerCase(),
+      )}"><a href="#${example.id}">
+<span class="rail-num">${String(index + 1).padStart(2, '0')}</span>
+<span class="rail-label">${escapeHtml(example.title)}</span>
+${
+  example.tags.length > 0
+    ? `<span class="rail-tags">${example.tags
+        .map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`)
+        .join('')}</span>`
+    : ''
+}
+</a></li>`,
+    )
+    .join('\n');
+
+  const rail = `<aside class="rail" aria-label="Examples">
+<div class="rail-head">
+  <p class="rail-title">All examples</p>
+  <div class="rail-filter">
+    <label class="sr-only" for="example-filter">Filter examples</label>
+    <input type="search" id="example-filter" placeholder="Filter by name or tag…" autocomplete="off">
+  </div>
+  <p class="rail-count" id="example-count">${examples.length} examples</p>
+</div>
+<ul class="rail-list">
+${railItems}
+</ul>
+<p class="rail-empty" id="example-empty" hidden>No example matches that.</p>
+</aside>`;
+
+  const html = `<header class="ex-head">
 <h1>Examples</h1>
-<p>Complete documents. Each one runs here, in the playground, and in the conformance suite.</p>
+<p class="lede">Seven complete documents, each one running here in the browser, in the playground, and in the
+conformance suite. Filter the list on the left, or jump straight to one.</p>
 </header>
 <div class="studio-list">
 ${blocks}
@@ -439,6 +622,7 @@ ${blocks}
       'Complete FormScript documents: the loan application, a repeat, a choice, validation, internationalization, and more.',
     html,
     group: 'guide',
+    rail,
   };
 }
 
@@ -452,7 +636,7 @@ function playgroundPage(): Page {
     <div class="pg-bar-actions">
       <button class="button" type="button" id="run">Run</button>
       <button class="button ghost" type="button" id="reset">Reset</button>
-      <label class="pg-live"><input type="checkbox" id="live-toggle" checked> Live</label>
+      <label class="pg-live-toggle"><input type="checkbox" id="live-toggle" checked> Live</label>
     </div>
     <p class="pg-bar-note">Lexer, parser, analyser, engine — the same binary the suite runs.</p>
   </header>
@@ -503,16 +687,53 @@ applicant.annual_income=25000</textarea>
 }
 
 function productHome(): Page {
+  const heroSource = highlightForms(
+    readFileSync(join(SITE, 'examples', 'loan-application.forms'), 'utf8')
+      .split(/\r?\n/)
+      .filter((line) => !line.trimStart().startsWith('//'))
+      .slice(0, 24)
+      .join('\n'),
+  );
+
+  const painCards = CAMPAIGNS.slice(0, 6)
+    .map(
+      (campaign) => `<a class="pain-card" href="${campaign.href}" style="--pain: ${campaign.accent}">
+<span class="pain-kicker">${escapeHtml(campaign.kicker)}</span>
+<span class="pain-title">${escapeHtml(campaign.title)}</span>
+<p class="pain-text">${escapeHtml(campaign.text)}</p>
+<span class="pain-cta">Read the page</span>
+</a>`,
+    )
+    .join('\n');
+
   const html = `<section class="band band-hero">
 <div class="wrap">
-<p class="hero-kicker">Specification 1.0</p>
+<div class="hero-grid">
+<div class="hero-copy">
+<p class="hero-kicker">Specification 1.0 · level 3 of 5</p>
 <h1>The rules belong to the form, not to the screen.</h1>
 <p class="lede">A regulated form has one data model and several presentations: web, phone, API, PDF, email.
-In practice they drift. FormScript puts the rule in one document. Every conforming runtime returns
-the same values, the same validity, the same error codes, and the same output.</p>
+In practice they drift. FormScript puts the rule in one document, so every conforming runtime returns
+the same values, the same validity, the same error codes and the same output.</p>
 <div class="cta">
   <a class="button" href="/playground/">Open the playground</a>
   <a class="button ghost" href="/docs/">Read the docs</a>
+</div>
+</div>
+<div class="hero-panel">
+<div class="hero-panel-head">
+<span class="hero-dots"><span></span><span></span><span></span></span>
+<p class="hero-panel-title">loan_application.forms</p>
+</div>
+<div class="code-block">
+<pre><code class="hljs language-forms">${heroSource}</code></pre>
+</div>
+<div class="hero-panel-foot">
+<span><b>{{packages}}</b> packages</span>
+<span><b>{{statements}}</b> normative statements</span>
+<span><b>{{tests}}</b> tests</span>
+</div>
+</div>
 </div>
 </div>
 </section>
@@ -531,15 +752,50 @@ the same values, the same validity, the same error codes, and the same output.</
 </section>
 
 <section class="band band-split">
-<div class="wrap split">
-  <div>
-    <h2>Who it is for</h2>
-    <p>Teams that already have the same regulated form on a website and an API, with a phone or a signed document next. Lending, insurance, onboarding, clinical intake.</p>
-  </div>
-  <div>
-    <h2>What it is not</h2>
-    <p>Not a form builder. Not a UI kit. Not a place to write arbitrary code. Expressions are total, pure, and bounded.</p>
-  </div>
+<div class="wrap">
+<h2>What FormScript gives the team</h2>
+<p class="band-lede">Three things stop being duplicated the moment the rule lives in the document.</p>
+<div class="feature-grid">
+<article class="feature-card">
+<span class="feature-icon" aria-hidden="true">§</span>
+<h3>The rule is the document</h3>
+<p>Validation, applicability, derived values, locale and accessibility live in one file that diffs in review and can be read by legal.</p>
+<span class="feature-meta">Spec-7 → Spec-13</span>
+</article>
+<article class="feature-card">
+<span class="feature-icon" aria-hidden="true">⇄</span>
+<h3>Two runtimes, one answer</h3>
+<p>The browser and the server evaluate the same document. Same values, same validity, same error codes — so a disagreement is a bug, not a design.</p>
+<span class="feature-meta">Spec-15.1</span>
+</article>
+<article class="feature-card">
+<span class="feature-icon" aria-hidden="true">⚑</span>
+<h3>Errors that mean something</h3>
+<p>Stable diagnostic codes, a fixed catalogue, typed values with honest absence, and decimal arithmetic that does not drift by a cent.</p>
+<span class="feature-meta">Spec-10 · Spec-14</span>
+</article>
+</div>
+</div>
+</section>
+
+<section class="band band-split">
+<div class="wrap">
+<h2>How it fits in</h2>
+<p class="band-lede">Three steps from a blank repository to a form two runtimes agree on.</p>
+<div class="steps">
+<article class="step">
+<h3>Write the document</h3>
+<p>A form, its fields, its types, its rules and its output block. Plain text, reviewed like code.</p>
+</article>
+<article class="step">
+<h3>Render it anywhere</h3>
+<p>The document emits render intents; a renderer turns them into controls. The same intents drive web, phone and PDF.</p>
+</article>
+<article class="step">
+<h3>Prove it</h3>
+<p>The conformance suite runs the document against every normative statement and reports the level it reaches.</p>
+</article>
+</div>
 </div>
 </section>
 
@@ -556,17 +812,29 @@ the same values, the same validity, the same error codes, and the same output.</
 </div>
 </section>
 
-<section class="band band-pains">
+<section class="band band-pains" id="pains">
 <div class="wrap">
 <h2>Start from a pain</h2>
-<nav class="pain-index" aria-label="Campaign pages">
-<a href="/one-rule/"><span>One rule, web and API</span><span>Stop writing the same validation twice.</span></a>
-<a href="/payload/"><span>The payload is the contract</span><span>Omitted means not asked. null means asked blank.</span></a>
-<a href="/money/"><span>Money that matches</span><span>0.1 + 0.2 == 0.3. Decimal128, pinned.</span></a>
-<a href="/stack/"><span>Stop maintaining the form stack</span><span>One document instead of five libraries.</span></a>
-<a href="/a11y/"><span>Accessible by construction</span><span>Error summary, labels, focus — required.</span></a>
-<a href="/compare/"><span>Compared honestly</span><span>What adjacent tools still own.</span></a>
-</nav>
+<p class="band-lede">Every page below starts with a failure you already know, then shows the promise and the boundary.</p>
+<div class="pain-grid">
+${painCards}
+</div>
+<div class="cta">
+  <a class="button ghost" href="/pains/">All eleven pains</a>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<div class="cta-band">
+<h2>Run the real engine in your browser</h2>
+<p>The playground is the same lexer, parser, analyser and engine the conformance suite runs — with a live form beside it.</p>
+<div class="cta">
+  <a class="button" href="/playground/">Open the playground</a>
+  <a class="button ghost" href="/docs/">Start the guide</a>
+</div>
+</div>
 </div>
 </section>
 <script type="module" src="/assets/home-proof.js"></script>`;
@@ -581,6 +849,68 @@ the same values, the same validity, the same error codes, and the same output.</
   };
 }
 
+interface MarketingCopy {
+  readonly title: string;
+  readonly lede: string;
+  readonly body: string;
+}
+
+/**
+ * Splits a campaign page into its headline, its standfirst and its body.
+ *
+ * The first paragraph is the pain the page is about, so it belongs in the
+ * hero rather than in the body that follows it.
+ */
+function splitMarketingCopy(markdown: string): MarketingCopy {
+  const lines = markdown.split(/\r?\n/);
+  let index = 0;
+  let title = '';
+
+  while (index < lines.length) {
+    const line = (lines[index] ?? '').trim();
+    if (line.length === 0) {
+      index += 1;
+      continue;
+    }
+    const heading = /^#\s+(.+)$/.exec(line);
+    if (heading) {
+      title = (heading[1] ?? '').trim();
+      index += 1;
+    }
+    break;
+  }
+
+  const paragraph: string[] = [];
+  for (; index < lines.length; index += 1) {
+    const line = lines[index] ?? '';
+    if (line.trim().length === 0) {
+      if (paragraph.length > 0) break;
+      continue;
+    }
+    if (line.startsWith('#') || line.startsWith('```') || line.startsWith('<')) break;
+    paragraph.push(line.trim());
+  }
+
+  return {
+    title,
+    lede: paragraph.join(' ').trim(),
+    body: lines.slice(index).join('\n'),
+  };
+}
+
+/** Pulls the promise and the boundary out of the prose so they can be styled. */
+function stylePromises(html: string): string {
+  return html
+    .replace(
+      /<p>\s*<strong>Promise\.<\/strong>([\s\S]*?)<\/p>/g,
+      '<div class="mk-promise"><p><strong>Promise.</strong>$1</p></div>',
+    )
+    .replace(
+      /<p>\s*<strong>Today\.<\/strong>([\s\S]*?)<\/p>/g,
+      '<div class="mk-promise mk-today"><p><strong>Today.</strong>$1</p></div>',
+    );
+}
+
 function readProductPages(): Page[] {
   const directory = join(SITE, 'content', 'product');
   if (!existsSync(directory)) return [];
@@ -590,16 +920,140 @@ function readProductPages(): Page[] {
     const name = file.replace(/\.md$/, '');
     const source = readFileSync(join(directory, file), 'utf8');
     const front = readFrontMatter(source);
-    const slug = name === 'compare' ? '/compare/' : `/${name}/`;
+    const campaign = campaignFor(name);
+    const copy = splitMarketingCopy(front.body);
+    const title = copy.title.length > 0 ? copy.title : campaign.title;
+    const lede = front.lede ?? (copy.lede.length > 0 ? copy.lede : campaign.text);
+    const body = stylePromises(render(copy.body));
+
+    const next = CAMPAIGNS.filter((entry) => entry.slug !== name)
+      .slice(0, 3)
+      .map(
+        (entry) => `<a href="${entry.href}" style="--pain: ${entry.accent}">
+<span class="next-label">${escapeHtml(entry.kicker)}</span>
+<span class="next-title">${escapeHtml(entry.title)}</span>
+</a>`,
+      )
+      .join('\n');
+
+    const html = `<div class="mk-page" style="--page-accent: ${campaign.accent}">
+<section class="mk-hero">
+<div class="wrap">
+<div class="hero-grid">
+<div class="hero-copy">
+<p class="mk-kicker">${escapeHtml(front.kicker ?? campaign.kicker)}</p>
+<h1>${escapeHtml(title)}</h1>
+<p class="mk-lede">${renderInline(lede)}</p>
+<div class="cta">
+  <a class="button" href="/playground/">Run it in the playground</a>
+  <a class="button ghost" href="/docs/">Read the docs</a>
+</div>
+</div>
+${
+  campaign.claims.length > 0
+    ? `<div class="hero-panel">
+<div class="hero-panel-head">
+<span class="hero-dots"><span></span><span></span><span></span></span>
+<p class="hero-panel-title">what this buys you</p>
+</div>
+<ul class="claim-list">
+${campaign.claims
+  .map(
+    (claim) => `<li><span class="claim-tick" aria-hidden="true">✓</span><span>${escapeHtml(claim)}</span></li>`,
+  )
+  .join('\n')}
+</ul>
+<div class="hero-panel-foot">
+<span>Language specification <b>1.0</b> · level <b>3 of 5</b></span>
+</div>
+</div>`
+    : ''
+}
+</div>
+</div>
+</section>
+<article class="mk-body">
+${body}
+</article>
+<div class="wrap">
+<div class="mk-next">
+${next}
+</div>
+</div>
+</div>`;
+
     pages.push({
-      slug,
-      title: front.title ?? name,
+      slug: campaign.href,
+      title: front.title ?? `${title} — FormScript`,
       description: fill(front.description ?? ''),
-      html: `<article class="market">${render(front.body)}</article>`,
+      html,
       group: 'product',
     });
   }
   return pages;
+}
+
+/** The index of the campaign pages — the way into "start from a pain". */
+function painsIndex(): Page {
+  const cards = CAMPAIGNS.map(
+    (campaign) => `<a class="pain-card" href="${campaign.href}" style="--pain: ${campaign.accent}">
+<span class="pain-kicker">${escapeHtml(campaign.kicker)}</span>
+<span class="pain-title">${escapeHtml(campaign.title)}</span>
+<p class="pain-text">${escapeHtml(campaign.text)}</p>
+<span class="pain-cta">Read the page</span>
+</a>`,
+  ).join('\n');
+
+  const html = `<section class="band band-hero">
+<div class="wrap">
+<div class="hero-grid">
+<div class="hero-copy">
+<p class="hero-kicker">Start from a pain</p>
+<h1>Pick the failure you already have.</h1>
+<p class="lede">FormScript is not a product category. It is a claim that the rule of a regulated form belongs in the
+document, and that every runtime should be able to read it. Each page below starts from one failure that
+teams actually have.</p>
+<div class="cta">
+  <a class="button" href="/playground/">Try it in the playground</a>
+  <a class="button ghost" href="/compare/">See the honest comparison</a>
+</div>
+</div>
+<div class="hero-panel">
+<div class="hero-panel-head">
+<span class="hero-dots"><span></span><span></span><span></span></span>
+<p class="hero-panel-title">the claim</p>
+</div>
+<p class="claim-statement">The rule is the document, and two runtimes must agree.</p>
+<ul class="claim-list">
+<li><span class="claim-tick" aria-hidden="true">✓</span><span>Same <b>values</b></span></li>
+<li><span class="claim-tick" aria-hidden="true">✓</span><span>Same <b>validity</b></span></li>
+<li><span class="claim-tick" aria-hidden="true">✓</span><span>Same <b>error codes</b></span></li>
+<li><span class="claim-tick" aria-hidden="true">✓</span><span>Same <b>output</b></span></li>
+</ul>
+<div class="hero-panel-foot">
+<span>Language specification <b>1.0</b> · level <b>3 of 5</b></span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<div class="pain-grid">
+${cards}
+</div>
+</div>
+</section>`;
+
+  return {
+    slug: '/pains/',
+    title: 'Start from a pain — FormScript',
+    description:
+      'The eleven failures FormScript is built against: duplicated rules, ambiguous payloads, drifting money, an unmaintainable stack, inaccessible forms, unauditable rules.',
+    html,
+    group: 'product',
+  };
 }
 
 function llmsTxt(pages: readonly Page[]): string {
@@ -637,6 +1091,7 @@ function main(): void {
 
   const pages: Page[] = [];
   pages.push(productHome());
+  pages.push(painsIndex());
 
   for (const file of readdirSync(join(SITE, 'content')).sort()) {
     if (!file.endsWith('.md')) continue;

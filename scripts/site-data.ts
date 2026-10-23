@@ -22,13 +22,54 @@ export interface Example {
   readonly id: string;
   readonly title: string;
   readonly description: string;
+  readonly tags: readonly string[];
   readonly source: string;
 }
 
 export interface FrontMatter {
   readonly title?: string;
   readonly description?: string;
+  /** The small line above the headline on a marketing page. */
+  readonly kicker?: string;
+  /** The standfirst under the headline. */
+  readonly lede?: string;
+  /** A hex colour that gives the page its own accent. */
+  readonly accent?: string;
+  readonly tags: readonly string[];
   readonly body: string;
+}
+
+interface Meta {
+  readonly title?: string;
+  readonly description?: string;
+  readonly kicker?: string;
+  readonly lede?: string;
+  readonly accent?: string;
+  readonly tags: readonly string[];
+}
+
+const EMPTY_META: Meta = { tags: [] };
+
+/** Reads `key: value` lines out of a front-matter block. */
+function parseMeta(block: string): Meta {
+  const value = (key: string): string | undefined => {
+    const match = new RegExp(`^${key}:\\s*(.+)$`, 'm').exec(block);
+    return match?.[1]?.trim();
+  };
+
+  const tags = (value('tags') ?? '')
+    .split(',')
+    .map((tag) => tag.trim())
+    .filter((tag) => tag.length > 0);
+
+  return {
+    title: value('title'),
+    description: value('description'),
+    kicker: value('kicker'),
+    lede: value('lede'),
+    accent: value('accent'),
+    tags,
+  };
 }
 
 /**
@@ -41,12 +82,7 @@ export interface FrontMatter {
 export function readFrontMatter(source: string): FrontMatter {
   const block = /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/.exec(source);
   if (block) {
-    const meta = block[1] ?? '';
-    return {
-      title: /^title:\s*(.+)$/m.exec(meta)?.[1]?.trim(),
-      description: /^description:\s*(.+)$/m.exec(meta)?.[1]?.trim(),
-      body: block[2] ?? '',
-    };
+    return { ...parseMeta(block[1] ?? ''), body: block[2] ?? '' };
   }
 
   const lines = source.split(/\r?\n/);
@@ -58,14 +94,9 @@ export function readFrontMatter(source: string): FrontMatter {
     if (!comment) break;
     meta.push(comment[1] ?? '');
   }
-  if (meta.length === 0) return { body: source };
+  if (meta.length === 0) return { ...EMPTY_META, body: source };
 
-  const joined = meta.join('\n');
-  return {
-    title: /^title:\s*(.+)$/m.exec(joined)?.[1]?.trim(),
-    description: /^description:\s*(.+)$/m.exec(joined)?.[1]?.trim(),
-    body: lines.slice(index).join('\n'),
-  };
+  return { ...parseMeta(meta.join('\n')), body: lines.slice(index).join('\n') };
 }
 
 /** Every package in the workspace, in dependency order (leaves first). */
@@ -297,6 +328,7 @@ export function readExamples(root: string): readonly Example[] {
       id,
       title: front.title ?? id,
       description: front.description ?? '',
+      tags: front.tags,
       source: front.body.trim(),
     });
   }
