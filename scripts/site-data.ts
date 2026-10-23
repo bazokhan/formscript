@@ -239,6 +239,21 @@ function collectFiles(directory: string, extension: string): readonly string[] {
   return files;
 }
 
+/** The number of test cases the workspace holds. */
+export function countTests(root: string): number {
+  let total = 0;
+  for (const file of collectFiles(join(root, 'packages'), '.test.ts')) {
+    const source = readFileSync(file, 'utf8');
+    total += (source.match(/^\s*(?:it|test)\s*\(/gm) ?? []).length;
+  }
+  return total;
+}
+
+/** The number of test files the workspace holds. */
+export function countTestFiles(root: string): number {
+  return collectFiles(join(root, 'packages'), '.test.ts').length;
+}
+
 /** The example documents of the gallery. */
 export function readExamples(root: string): readonly Example[] {
   const directory = join(root, 'site', 'examples');

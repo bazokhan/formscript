@@ -616,4 +616,145 @@ untrapped (Spec-11.7).
 - Conformance level 4 is still not claimed: it needs two independent runtimes,
   and there is one.
 
+---
+
+## Cycle 7 — A form you can fill in
+
+**Status:** Cycle 7a (the site on a phone) and Cycle 7c (the live form) are
+complete. The remaining cycles are listed at the end of this log.
+
+The site had a problem of the same kind the language was built to solve: the
+implementation was complete and nobody could see it work. The playground lexed,
+parsed, analysed and executed a document and printed a JSON object. That is a
+compiler's output, not a form. A visitor could not type into anything, could
+not see a condition open, could not see a validation message, and could not see
+the thing the language exists for.
+
+### Cycle 7a — the site on a phone
+
+The site was usable on a desktop and broken on a phone. The navigation toggle
+sat *inside* the `<nav>` it controlled, so on a narrow screen the button was
+hidden with the menu it was meant to open; every table pushed the page
+sideways; the tap targets were smaller than a thumb; and
+`prefers-reduced-motion` was ignored. The toggle now lives outside the `<nav>`
+it controls, the navigation collapses below 860px and closes on a link, on
+`Escape` and on an outside click, every table is wrapped in a scroll container,
+and the type scale, the gutters and the tap targets are sized for a phone.
+
+Verified: **zero horizontal scroll and zero overflowing elements** at 320, 375,
+390, 430, 768, 1024 and 1440 pixels, across seven pages.
+
+### Cycle 7c — the live form
+
+`@formscript/render-dom` is a new package: the DOM binding of the fourteen
+render intents of §15.2. The specification is explicit that FormScript emits
+*intents, never markup*, and that "a renderer maps intents to platform
+widgets" — so the renderer is a host-side concern, and the reference
+implementation now ships one, bound to one platform.
+
+| Intent | Widget |
+|---|---|
+| `RenderTextInput` | `<input type=text>` |
+| `RenderNumberInput` | `<input type=number>` |
+| `RenderChoice` | a radio group, or a `<select>` above six options (§7.12) |
+| `RenderMultiSelect` | a checkbox group, or a `<select multiple>` above six options |
+| `RenderDate` | `<input type=date>`, or `datetime-local` for a `datetime` |
+| `RenderToggle` | `<input type=checkbox>` |
+| `RenderFile` | `<input type=file>` |
+| `RenderSignature` | a `<canvas>`, or a text control when the host has no canvas |
+| `RenderLocation` | a pair of number controls and a geolocation button |
+| `RenderGroup` | `<fieldset>` with a `<legend>` (§13.6) |
+| `RenderRepeat` | a repeated `<fieldset>` with add and remove buttons |
+| `RenderProgress` | `<progress>` |
+
+The obligations of §15.3 and §13 are implemented, not asserted:
+
+- **A labelled control for every active field** (Spec-15.4). A field with no
+  `label` shows its name; a group, a repeat and a radio group carry theirs in
+  a `<legend>`.
+- **The field state is exposed** (Spec-15.4, §13): `aria-required`,
+  `aria-invalid` and `aria-describedby`, pointing at the hint, the help and
+  the error message.
+- **Focus and the caret survive a state propagation** (Spec-15.5). The
+  renderer reconciles by key, so an element whose identity survives is updated
+  in place instead of being replaced; the caret is restored when the text
+  changes under it. A renderer that re-renders the whole form on every
+  keystroke is non-conforming, and this one is not that.
+- **A failed submit renders the summary of §13.4**: every failing field is
+  listed at the top of the form, the summary takes the focus, it is announced
+  with `role="alert"`, each entry links to its field, and the same message is
+  rendered inline at the field. A re-failing submission returns the focus to
+  the summary (§13.5).
+
+Two supporting changes were needed in the packages below it:
+
+- `@formscript/render` gained `renderFormTree`, which returns the entities of
+  a document with the path, the declaration and the intent each one selects,
+  and a text resolver, so a `t("key")` label resolves against the catalogue.
+- `@formscript/a11y` now exports the entity helpers and the choice threshold
+  its accessible tree already used.
+
+Sixteen jsdom tests cover the widgets, the conditions, the repeats, the error
+summary and the focus obligations, and the browser-bundle gate now renders a
+form with jsdom and drives it, so a broken browser bundle fails the build.
+
+### An engine bug the live form exposed
+
+Turning the flagship example into the playground's default document exposed a
+real defect. `pmt(0.05 / 12, term, annual_income)` inside `group applicant`
+evaluated to the error value, and the loan application's monthly payment was
+never computed.
+
+The cause: **the engine did not implement Spec-6.20.** Reference resolution
+walks the lexical scope chain — the current block, then the enclosing blocks,
+then the form root — and the engine only ever looked up the *whole* dotted
+path in its model. A name written inside a group therefore never reached its
+sibling. The scope package has always resolved references correctly, which is
+why the analyzer did not report `E-REF-01`; the engine was the odd one out.
+
+The engine now resolves a reference through the scope chain, in the evaluator
+and in the constraint environment alike, and four regression tests cover the
+group sibling, the form-root name, the repeat sibling and a constraint that
+reads a sibling.
+
+This is why the site's own example is the playground's default document: the
+example is the claim, and the playground now checks it.
+
+### The site's numbers cannot drift
+
+The home page claimed "twenty packages, 718 tests" — both stale. The numbers
+are now filled in at build time from the repository: the package count, the
+test count, the test-file count and the number of normative statements. The
+coverage gate fails the build if the home page states a number the repository
+does not have. The gate also fails the build if any page uses an element id
+twice — a mistake this cycle made, when the live form pane was given the id
+`live` and the toolbar's "live" checkbox already held it.
+
+### Verification performed
+
+| Check | Command | Result |
+|---|---|---|
+| Specification consistency | `npm run verify:spec` | 0 errors, 0 warnings, 19 notes |
+| Build, source, test and script typecheck | `npm run typecheck` | exit 0 |
+| Lint | `npm run lint` | 0 findings |
+| Unit tests | `npx vitest run` | 769 passed / 21 files |
+| Conformance suite | `npm run conformance` | 101 passed, 0 failed |
+| The site | `npm run build:site` | 29 pages; 1017 coverage checks passed |
+| The browser bundle | the build gate | 7 checks, including a rendered form driven through jsdom |
+| The live form | a browser | the derived payment computes, the condition opens and closes the guarantor field, a failed submit shows the summary and takes the focus |
+
+### Open obligations carried into Cycle 8
+
+- The examples gallery is static. Each example links into the playground, but
+  the gallery itself does not execute.
+- Spec-8.7 puts a `state`'s name in the *form root scope* while every other
+  block declares in its enclosing scope. The implementation follows the text, so
+  a nested state is visible form-wide. Worth a look in a later revision.
+- Conformance level 4 is still not claimed: it needs two independent runtimes,
+  and there is one.
+- §16.2 extensions (`E-EXT-01`/`02`/`03`, import resolution, namespace
+  contribution) and the §19 migration tool are still unimplemented, and the
+  runtime is not yet driven from the command line.
+
+
 

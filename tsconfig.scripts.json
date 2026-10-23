@@ -9,6 +9,7 @@
     "sourceMap": false,
     "noEmit": true,
     "types": ["node"],
+    "lib": ["ES2023", "DOM"],
     "baseUrl": ".",
     "paths": {
       "@formscript/*": ["./packages/formscript-*/src/index.ts"]

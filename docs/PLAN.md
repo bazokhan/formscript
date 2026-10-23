@@ -66,6 +66,7 @@ packages/
   formscript-i18n/         §12  Text catalogue, locale resolution, ICU message formatting
   formscript-a11y/         §13  Accessibility metadata generation
   formscript-render/       §15.2  Render-intent emission
+  formscript-render-dom/   §15.2/§15.3  The DOM binding of render intents
   formscript-profile/      §5.6  Profile pinning: decimal, Unicode, CLDR, cost thresholds
   formscript-runtime/      §11  Source/action execution, offline queue
   formscript-conformance/  §18  Machine-readable conformance suite + runner
@@ -75,7 +76,8 @@ packages/
 
 Dependency direction is strictly downward: `errors` ← `ast` ← `lexer`/`parser` ←
 `types` ← `scope` ← `cost` ← `evaluator` ← `analyzer` ← `validation`/`engine` ←
-`runtime`/`cli`. No package imports upward, and no cycles are permitted.
+`runtime`/`cli`, with `render-dom` above `engine` as a host-side concern. No
+package imports upward, and no cycles are permitted.
 
 ---
 
@@ -221,11 +223,16 @@ another.
 
 ## 5. Explicit non-goals
 
-* A renderer UI, a visual editor, or a design system. The spec specifies render
-  *intents* (§15.2), not markup; a renderer is a separate product.
 * A transport implementation. The spec describes *what* to call (§11), never
   how.
 * A general-purpose layout engine (§1.4).
 * Backwards compatibility with the legacy JSON v1 contract. The spec is a
   language; the legacy JSON was a visual editor's storage format. A compiler
   between them is a separate product decision, not part of the spec.
+
+`@formscript/render-dom` is the exception that proves the rule: it is a
+*renderer* in the sense of §15.2 — the thing that maps intents to platform
+widgets — bound to one platform, the DOM. The specification deliberately does
+not define a renderer, so the reference implementation ships exactly one, and
+the playground uses it to show that a FormScript document really does become a
+form. A visual editor or a design system is still out of scope.

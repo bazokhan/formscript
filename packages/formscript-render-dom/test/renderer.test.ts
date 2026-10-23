@@ -160,7 +160,7 @@ describe('the live form', () => {
     expect(inputs[1]?.type).toBe('number');
     const labels = container.querySelectorAll('label.fs-label');
     expect(labels[0]?.textContent).toContain('Full name');
-    expect(labels[0]?.htmlFor).toBe(inputs[0]?.id);
+    expect((labels[0] as HTMLLabelElement | undefined)?.htmlFor).toBe(inputs[0]?.id);
     expect(labels[1]?.textContent).toContain('Age');
   });
 
@@ -176,7 +176,7 @@ describe('the live form', () => {
     const age = container.querySelectorAll('input')[1] as HTMLInputElement;
     typeInto(age, '5');
     const error = container.querySelectorAll('.fs-error')[1] as HTMLParagraphElement;
-    expect(error.textContent.length).toBeGreaterThan(0);
+    expect((error.textContent ?? '').length).toBeGreaterThan(0);
     expect(age.getAttribute('aria-invalid')).toBe('true');
   });
 
@@ -201,7 +201,7 @@ describe('the live form', () => {
     const { container, rendered } = mount(SIMPLE);
     rendered.submit();
     const error = container.querySelector('.fs-error') as HTMLParagraphElement;
-    expect(error.textContent.length).toBeGreaterThan(0);
+    expect((error.textContent ?? '').length).toBeGreaterThan(0);
   });
 
   it('returns the focus to the summary when the submission fails again', () => {

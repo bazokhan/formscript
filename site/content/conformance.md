@@ -78,7 +78,7 @@ Everything the repository claims is a command that can be run:
 | The specification is self-consistent | `npm run verify:spec` | 0 errors, 0 warnings, 19 notes |
 | The packages build | `npm run typecheck` | exit 0 |
 | The code lints | `npm run lint` | 0 findings |
-| The tests pass | `npm test` | 718 passed over 20 files |
+| The tests pass | `npm test` | {{tests}} passed over {{testFiles}} files |
 | The suite passes | `npm run conformance` | 101 passed, 0 failed |
 | Decimal precision | `npx tsx scripts/check-decimal-precision.ts` | 5 of 5 checks |
 | The level is supported | `npm run formscript -- level` | level 3 declared |

@@ -1,6 +1,5 @@
 import { serializeValue } from '@formscript/engine';
 import type {
-  RenderDateIntent,
   RenderDeclaration,
   RenderFileIntent,
   RenderIntent,
@@ -296,7 +295,9 @@ function signatureWidget(ctx: WidgetContext): FormWidget {
     write: (value) => {
       const text = displayText(value);
       if (text.length === 0 || !text.startsWith('data:image')) return;
-      const image = new ctx.doc.defaultView!.Image();
+      const view = ctx.doc.defaultView;
+      if (view === null || view === undefined) return;
+      const image = new view.Image();
       image.addEventListener('load', () => {
         context.clearRect(0, 0, canvas.width, canvas.height);
         context.drawImage(image, 0, 0);
@@ -337,12 +338,13 @@ function locationWidget(ctx: WidgetContext): FormWidget {
   button.className = 'fs-button';
   button.textContent = 'Use my location';
   button.addEventListener('click', () => {
-    const geolocation = ctx.doc.defaultView?.navigator?.geolocation;
-    if (!geolocation) return;
+    const view = ctx.doc.defaultView;
+    const geolocation = view?.navigator?.geolocation;
+    if (!geolocation || view === null || view === undefined) return;
     geolocation.getCurrentPosition((position) => {
       latitude.value = String(position.coords.latitude);
       longitude.value = String(position.coords.longitude);
-      button.dispatchEvent(new (ctx.doc.defaultView!.Event)('change', { bubbles: true }));
+      latitude.dispatchEvent(new view.Event('input', { bubbles: true }));
     });
   });
   host.append(latitude, longitude, button);

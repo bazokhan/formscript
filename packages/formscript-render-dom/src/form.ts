@@ -627,11 +627,13 @@ export function renderForm(options: RenderFormOptions): RenderedForm {
   }
 
   function handle(event: Event, live: boolean): void {
+    const view = ctx.doc.defaultView;
+    if (view === null || view === undefined) return;
     const target = event.target;
-    if (!(target instanceof Element)) return;
+    if (!(target instanceof view.Element)) return;
     const input = target.closest('input, select, textarea');
     if (input === null) return;
-    const isLive = input instanceof HTMLInputElement && LIVE_TYPES.has(input.type);
+    const isLive = input instanceof view.HTMLInputElement && LIVE_TYPES.has(input.type);
     if (live !== isLive) return;
     const field = input.closest('.fs-field') as HTMLElement | null;
     if (field === null) return;
