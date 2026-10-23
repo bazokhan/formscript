@@ -1,0 +1,69 @@
+# Positioning
+
+## What FormScript is
+
+A declarative language for form experiences that are supposed to behave identically on any platform. One source file is meant to yield the same data, the same validation results, and the same validation *codes* everywhere.
+
+It is not a UI framework, not a validation library, and not a data-modelling language. It is the description between them. The specification’s thesis: **the rules belong to the form, not to the screen.**
+
+## The problem, in the buyer’s words
+
+A regulated form has one data model and several presentations: a web app, a phone, a kiosk, a printable document, an email confirmation. In practice these drift.
+
+- The web app validates the phone number; mobile does not.
+- The PDF omits the field the API requires.
+- The rule “this income requires a guarantor” lives in four places and means four slightly different things.
+
+That disagreement is a compliance incident, a support ticket, and a week of reconciling four copies of the same rule.
+
+## One paragraph for a homepage
+
+The rule currently lives in the web app, the phone, the API, and the PDF. They disagree. FormScript puts that rule in one document. Every conforming runtime must return the same values, the same validity, the same error codes, and the same output. Labels may change with locale. A runtime that cannot honour a declaration must say so.
+
+## What this repository actually is
+
+A reference implementation of FormScript Language Specification v2.0.0 (Draft r7), plus a documentation site.
+
+| | |
+|---|---|
+| Specification | 312 numbered statements, linted to 0 errors |
+| Packages | 21 (including `@formscript/render-dom`), one concern each |
+| Conformance | Level **3** of §15.1, checked not asserted |
+| Suite | 101 executed rows, all five sections of §18 |
+| Site | https://formscript.trugraph.io — playground runs the real engine |
+| Licence | Unpublished, all rights reserved |
+
+Level 4 needs two independent runtimes that agree for a fixed document and transaction script. There is one runtime here. The playground is that runtime compiled to JavaScript.
+
+## Design goals (G1–G11)
+
+From §1.3. For marketing, split them.
+
+**Met inside this runtime (defendable Now):** G1 determinism (one implementation), G3 static analysis, G4 total side-effect-free expressions, G6 accessibility as a contract (DOM renderer), G7 localizability, G8 cost bounds, G9 no silent degradation of unknown features, G10 honest absence, G11 two planes.
+
+**Stated, not yet shown across platforms:** G2 portability — the reason the language exists. §15.4 is the test. Nothing in this repository runs that test against a second implementation.
+
+G5 (human readability) is a claim about the syntax. Use it as “legal can *read* the rule,” not “anyone can *author* the form.”
+
+## Non-goals (never market the opposite)
+
+From §1.4:
+
+- Not a rendering toolkit, widget set, or CSS engine. Render *intents*, not markup.
+- Not arbitrary programming. No user-defined functions, recursion, lambdas, or I/O in expressions.
+- Not a persistence layer or a transport. Actions describe *what* to call; the host owns *how*.
+- Not a general-purpose layout engine.
+
+The implementation plan also excludes a visual editor, a design system, and backwards compatibility with the legacy JSON v1 editor format.
+
+## Audience
+
+**Primary:** teams that already have the same regulated form on a website and an API, with a phone or a signed document next. Lending, insurance, onboarding, clinical intake, field collection that is not only ODK.
+
+**Secondary:** platform teams that let tenants or partners author forms and need those documents to be sandboxed, lintable, and bounded.
+
+**Not primary:** consumer form-builder buyers, marketing-site lead-gen forms, or teams whose form exists on one stack only.
+
+## Tone
+
+Precise and honest about level 3. The documentation site already has that voice; the commercial front door should keep it. No “10×,” no invented logos, no scores. If a cell on a compare table is unsure, leave it out.
