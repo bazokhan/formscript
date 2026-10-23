@@ -1,7 +1,7 @@
 # `@formscript/i18n`
 
 Internationalisation: the text catalogue, locale resolution and ICU message
-formatting, per [§12](../FormScript-Language-Specification-v2_0_0-r7.md) of the
+formatting, per [§12](../FormScript-Language-Specification.md) of the
 specification.
 
 ## The catalogue

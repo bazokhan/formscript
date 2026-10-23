@@ -17,7 +17,7 @@ const EXPRESSIONS = [
 ];
 
 for (const expression of EXPRESSIONS) {
-  const source = `form a version = "2.0" { field probe { type = any, value = ${expression} } }`;
+  const source = `form a version = "1.0" { field probe { type = any, value = ${expression} } }`;
   const lexed = tokenize(source);
   const codes = lexed.diagnostics.map((entry) => entry.code);
   if (codes.length > 0) {

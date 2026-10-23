@@ -1,6 +1,6 @@
 # `@formscript/runtime`
 
-Remote data and actions, per [§11](../FormScript-Language-Specification-v2_0_0-r7.md)
+Remote data and actions, per [§11](../FormScript-Language-Specification.md)
 of the specification: `action` (§11.1), `source` (§11.2) and offline behaviour
 (§11.3).
 

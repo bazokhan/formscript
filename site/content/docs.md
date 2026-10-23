@@ -1,9 +1,9 @@
 ---
-title: FormScript 2.0 — a specification-first language for building forms
+title: FormScript — a specification-first language for building forms
 description: FormScript is a declarative language for forms, defined by a 4,300-line specification and implemented here as {{packages}} packages, {{tests}} tests and a conformance suite of 101 executed rows.
 ---
 
-# FormScript 2.0
+# FormScript
 
 A form is a program that asks questions. FormScript is the language those
 programs are written in — and, unusually, the language is defined by a
@@ -11,7 +11,7 @@ document precise enough that an implementation can be checked against it
 rather than admired.
 
 ```forms
-form loan_application version = "2.0" {
+form loan_application version = "1.0" {
   text {
     "loan.title": "Loan application"
     "loan.monthly": { "default": "Monthly payment", "ar": "القسط الشهري" }

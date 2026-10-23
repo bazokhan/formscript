@@ -1,7 +1,7 @@
 # `@formscript/evaluator`
 
-Expression evaluation — the **FormScript Language Specification v2.0.0
-(Draft r7), §6**.
+Expression evaluation — the **FormScript Language Specification 1.0.0
+, §6**.
 
 Evaluation is **total**: every expression returns a value. There is no
 exception, no `undefined`, and no partial result. An operation that cannot

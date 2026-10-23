@@ -1,7 +1,7 @@
 # @formscript/engine
 
 The reactive evaluation engine of the **FormScript Language Specification
-v2.0.0 (Draft r7), §9**.
+1.0.0, §9**.
 
 The engine owns the runtime state of a form and evaluates it. A transaction is
 the only way the state changes, and the eight steps of Spec-9.6 are executed

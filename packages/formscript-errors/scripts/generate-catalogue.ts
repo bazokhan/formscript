@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const SPEC = fileURLToPath(
-  new URL('../../../FormScript-Language-Specification-v2_0_0-r7.md', import.meta.url),
+  new URL('../../../FormScript-Language-Specification.md', import.meta.url),
 );
 const OUT = fileURLToPath(new URL('../src/catalogue.generated.ts', import.meta.url));
 
@@ -86,7 +86,7 @@ export function renderCatalogue(entries: CatalogueRow[]): string {
   return `/**
  * GENERATED FILE — do not edit.
  *
- * Source: FormScript-Language-Specification-v2_0_0-r7.md, section 14.
+ * Source: FormScript-Language-Specification.md, section 14.
  * Regenerate with: npm run generate:catalogue
  * Verify with:     npm test (packages/formscript-errors)
  */

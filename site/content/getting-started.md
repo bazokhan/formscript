@@ -1,5 +1,5 @@
 ---
-title: Getting started with FormScript 2.0
+title: Getting started with FormScript
 description: Install the FormScript reference implementation, write your first form, and run it with the formscript command line.
 ---
 
@@ -14,7 +14,7 @@ the [playground](/playground/) runs the real implementation in your browser.
 A form is a `form` block with a version. Inside it are fields.
 
 ```forms
-form hello version = "2.0" {
+form hello version = "1.0" {
   field name {
     type = string
     label = "Your name"

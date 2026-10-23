@@ -63,7 +63,7 @@ export function reportedDiagnostics(source: string, file?: string): readonly Dia
 export function asDocument(fragment: string): string {
   const trimmed = fragment.trim();
   if (/^(form|namespace|include|import)\b/.test(trimmed)) return trimmed;
-  return `form a version = "2.0" { field x { type = any, value = ${trimmed} } }`;
+  return `form a version = "1.0" { field x { type = any, value = ${trimmed} } }`;
 }
 
 function runMustParse(

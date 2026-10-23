@@ -6,7 +6,7 @@ import { analyze } from '../site/build/js/formscript-analyzer/src/index.js';
 import { Engine } from '../site/build/js/formscript-engine/src/index.js';
 import { renderForm } from '../site/build/js/formscript-render-dom/src/index.js';
 
-const DOCUMENT = `form demo version = "2.0" {
+const DOCUMENT = `form demo version = "1.0" {
   field name { type = string }
   field age { type = integer }
   field greeting { type = string, value = "Hello, " + name }
@@ -68,7 +68,7 @@ if (parsed.document !== null) {
     detail: JSON.stringify(rendered),
   });
 
-  const required = `form required version = "2.0" {
+  const required = `form required version = "1.0" {
     field name { type = string, required = true }
     output { name: string }
   }

@@ -22,7 +22,7 @@ export interface EvaluationOutcome {
 
 /** Wraps an expression so that it can be parsed as a document. */
 function asDocument(expression: string): string {
-  return `form a version = "2.0" { field probe { type = any, value = ${expression} } }`;
+  return `form a version = "1.0" { field probe { type = any, value = ${expression} } }`;
 }
 
 /** The expression of the probe field of a wrapped document. */

@@ -1,7 +1,7 @@
 # `@formscript/conformance`
 
-The conformance suite of the **FormScript Language Specification v2.0.0
-(Draft r7), §18** — and the runner that executes it.
+The conformance suite of the **FormScript Language Specification 1.0.0
+, §18** — and the runner that executes it.
 
 §18 is not a description of a suite; it *is* the suite, written in the
 specification. This package extracts those rows from the specification text and
@@ -41,7 +41,7 @@ plane: the input of a form is text, and Spec-5.3 governs its coercion.
 ## Public API
 
 ```ts
-const suite = readSuite('FormScript-Language-Specification-v2_0_0-r7.md');
+const suite = readSuite('FormScript-Language-Specification.md');
 const report = runSuite(suite);
 
 report.passed;    // 101

@@ -1,7 +1,7 @@
 // title: Conditionals and applicability
 // description: A `when` guard makes an entity applicable; an inapplicable entity is absent from the output document, not null.
 
-form checkout version = "2.0" {
+form checkout version = "1.0" {
   text {
     "c.delivery": "Delivery"
     "c.address": "Delivery address"

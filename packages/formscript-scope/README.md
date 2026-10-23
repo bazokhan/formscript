@@ -1,7 +1,7 @@
 # `@formscript/scope`
 
-The symbol table and lexical scoping of [§6.3](../FormScript-Language-Specification-v2_0_0-r7.md)
-and [§6.11](../FormScript-Language-Specification-v2_0_0-r7.md) of the
+The symbol table and lexical scoping of [§6.3](../FormScript-Language-Specification.md)
+and [§6.11](../FormScript-Language-Specification.md) of the
 specification.
 
 Scoping is a property of a *document*, not of a *parse*: the same expression

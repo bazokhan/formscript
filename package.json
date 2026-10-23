@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "FormScript 2.0 reference implementation — a packages monorepo built from the FormScript Language Specification.",
+  "description": "FormScript reference implementation — a packages monorepo built from the FormScript Language Specification.",
   "workspaces": [
     "packages/*"
   ],
@@ -20,16 +20,26 @@
     "test:coverage": "vitest run --coverage",
     "verify:spec": "tsx packages/formscript-spec-lint/src/cli.ts",
     "build:site:js": "tsc -p tsconfig.site.json",
-    "build:site": "npm run build:site:js && tsx scripts/check-browser-bundle.ts && tsx scripts/build-site.ts && tsx scripts/check-site-coverage.ts",
+    "build:site:editor": "node scripts/bundle-editor.mjs",
+    "build:site": "npm run build:site:js && npm run build:site:editor && tsx scripts/check-browser-bundle.ts && tsx scripts/build-site.ts && tsx scripts/check-site-coverage.ts",
     "serve:site": "tsx scripts/serve-site.ts site/dist 4321",
     "verify:all": "npm run verify:spec && npm run typecheck && npm run lint && npm run test",
     "conformance": "tsx packages/formscript-conformance/src/cli.ts",
     "formscript": "tsx packages/formscript-cli/src/bin.ts"
   },
   "devDependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.1",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/lint": "^6.9.7",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.43.15",
+    "@lezer/highlight": "^1.2.5",
     "@types/jsdom": "^30.0.0",
     "@types/node": "^22.10.0",
     "@vitest/coverage-v8": "^3.0.5",
+    "codemirror": "^6.0.2",
+    "esbuild": "^0.28.2",
     "eslint": "^9.21.0",
     "globals": "^14.0.0",
     "highlight.js": "^11.12.0",
@@ -40,5 +50,8 @@
     "typescript": "~5.7.2",
     "typescript-eslint": "^8.24.1",
     "vitest": "^3.0.5"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
   }
 }

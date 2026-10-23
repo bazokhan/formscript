@@ -6,7 +6,7 @@ import { parse } from '@formscript/parser';
 import { tokenize } from '@formscript/lexer';
 import { renderForm, type RenderedForm } from '../src/index.js';
 
-const SIMPLE = `form demo version = "2.0" {
+const SIMPLE = `form demo version = "1.0" {
   field name {
     type = string
     label = "Full name"
@@ -23,7 +23,7 @@ const SIMPLE = `form demo version = "2.0" {
   }
 }`;
 
-const CONDITIONAL = `form demo version = "2.0" {
+const CONDITIONAL = `form demo version = "1.0" {
   field has_job {
     type = boolean
     label = "Has a job"
@@ -39,7 +39,7 @@ const CONDITIONAL = `form demo version = "2.0" {
   }
 }`;
 
-const GROUPED = `form demo version = "2.0" {
+const GROUPED = `form demo version = "1.0" {
   group applicant {
     label = "Applicant"
     field first_name {
@@ -52,13 +52,14 @@ const GROUPED = `form demo version = "2.0" {
   }
 }`;
 
-const REPEATED = `form demo version = "2.0" {
+const REPEATED = `form demo version = "1.0" {
   repeat dependants {
     label = "Dependants"
     max = 3
     field name {
       type = string
       label = "Name"
+      required = true
     }
   }
   output {
@@ -66,7 +67,7 @@ const REPEATED = `form demo version = "2.0" {
   }
 }`;
 
-const CHOICE = `form demo version = "2.0" {
+const CHOICE = `form demo version = "1.0" {
   choice delivery {
     label = "Delivery"
     type = enum("standard" = "Standard", "express" = "Express", "collect" = "Collect in store")
@@ -76,7 +77,7 @@ const CHOICE = `form demo version = "2.0" {
   }
 }`;
 
-const WIDE_CHOICE = `form demo version = "2.0" {
+const WIDE_CHOICE = `form demo version = "1.0" {
   choice colour {
     label = "Colour"
     type = enum(
@@ -94,7 +95,7 @@ const WIDE_CHOICE = `form demo version = "2.0" {
   }
 }`;
 
-const DERIVED = `form demo version = "2.0" {
+const DERIVED = `form demo version = "1.0" {
   field name {
     type = string
     label = "Full name"
@@ -283,7 +284,30 @@ describe('the live form', () => {
     const inputs = container.querySelectorAll('input');
     const greeting = inputs[1] as HTMLInputElement;
     expect(greeting.readOnly).toBe(true);
-    expect(greeting.getAttribute('aria-readonly')).toBeNull();
+    expect(greeting.disabled).toBe(false);
+    expect(greeting.getAttribute('aria-readonly')).toBe('true');
+  });
+
+  it('does not show a required error on a pristine form', () => {
+    const { container } = mount(SIMPLE);
+    const error = container.querySelector('.fs-error') as HTMLParagraphElement;
+    expect(error.textContent).toBe('');
+    expect(error.getAttribute('role')).toBeNull();
+    const name = container.querySelector('input') as HTMLInputElement;
+    expect(name.getAttribute('aria-invalid')).toBeNull();
+  });
+
+  it('keeps repeat-row validation messages on their own row', () => {
+    const { container, rendered } = mount(REPEATED);
+    const add = container.querySelector('.fs-repeat .fs-button') as HTMLButtonElement;
+    add.click();
+    add.click();
+    rendered.submit();
+    const errors = [...container.querySelectorAll('.fs-repeat-item .fs-error')];
+    expect(errors.length).toBe(2);
+    expect(errors.every((node) => (node.textContent ?? '').length > 0)).toBe(true);
+    // Each row has its own message node — they do not share one element.
+    expect(errors[0]).not.toBe(errors[1]);
   });
 
   it('keeps the focus and the caret when the state propagates', () => {

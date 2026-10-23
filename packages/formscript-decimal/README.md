@@ -1,7 +1,7 @@
 # `@formscript/decimal`
 
 Exact decimal128 arithmetic, per the `core-2026.1` profile of
-[§5.6](../FormScript-Language-Specification-v2_0_0-r7.md) of the specification.
+[§5.6](../FormScript-Language-Specification.md) of the specification.
 
 This package depends on nothing. It is the only place in the repository where
 arithmetic happens, and the guarantee that `0.1 + 0.2 == 0.3` is true is a

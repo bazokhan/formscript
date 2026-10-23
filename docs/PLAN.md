@@ -1,7 +1,7 @@
-# FormScript 2.0 — Implementation Plan
+# FormScript — Implementation Plan
 
 A phased plan for building a reference implementation of the FormScript Language
-Specification v2.0.0 (Draft r5 → r7) as a packages monorepo.
+Specification 1.0.0 (Draft r5 → r7) as a packages monorepo.
 
 **Status:** the implementation, the conformance suite and the documentation
 website are complete and deployed — see [`PROGRESS.md`](./PROGRESS.md) for the

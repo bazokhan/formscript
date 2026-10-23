@@ -45,7 +45,7 @@ interface FieldFixture {
 }
 
 function fieldFixture(body: string): FieldFixture {
-  const document = parseDocument(`form t version = "2.0.0" { field f { ${body} } }`);
+  const document = parseDocument(`form t version = "1.0" { field f { ${body} } }`);
   const block = findBlock(document.form.body, 'f');
   if (!block) throw new Error('the field was not found');
   let type: TypeDescriptor | null = null;
@@ -454,7 +454,7 @@ describe('§10.6 — satisfiability analysis', () => {
 
   it('reports E-SAT-01 when a pattern cannot match inside the length range (Spec-10.21, Spec-10.23)', () => {
     const report = findings(`
-      form t version = "2.0.0" {
+      form t version = "1.0" {
         field code { type = string(2..4), validate { pattern = "^[0-9]{6}$" } }
       }
     `);
@@ -463,7 +463,7 @@ describe('§10.6 — satisfiability analysis', () => {
 
   it('does not report a field whose pattern is satisfiable (Spec-10.24)', () => {
     const report = findings(`
-      form t version = "2.0.0" {
+      form t version = "1.0" {
         field code { type = string(2..8), validate { pattern = "^[0-9]{6}$" } }
       }
     `);
@@ -472,7 +472,7 @@ describe('§10.6 — satisfiability analysis', () => {
 
   it('reports E-SAT-01 when `required` removes the only value of the domain (Spec-10.21)', () => {
     const report = findings(`
-      form t version = "2.0.0" {
+      form t version = "1.0" {
         field code { type = string(0..0), validate { required } }
       }
     `);
@@ -481,7 +481,7 @@ describe('§10.6 — satisfiability analysis', () => {
 
   it('reports E-SAT-01 when `notIn` empties an enum (Spec-10.21, Spec-10.23)', () => {
     const report = findings(`
-      form t version = "2.0.0" {
+      form t version = "1.0" {
         field code { type = enum("a" = "A"), validate { notIn = ["a"] } }
       }
     `);
@@ -490,7 +490,7 @@ describe('§10.6 — satisfiability analysis', () => {
 
   it('reports E-SAT-01 when the interval holds no multiple of the step (Spec-10.23)', () => {
     const report = findings(`
-      form t version = "2.0.0" {
+      form t version = "1.0" {
         field n { type = integer, validate { min = 1, max = 2, multipleOf = 3 } }
       }
     `);
@@ -499,7 +499,7 @@ describe('§10.6 — satisfiability analysis', () => {
 
   it('does not report a field whose interval holds a multiple of the step (Spec-10.23)', () => {
     const report = findings(`
-      form t version = "2.0.0" {
+      form t version = "1.0" {
         field n { type = integer, validate { min = 1, max = 5, multipleOf = 3 } }
       }
     `);
@@ -508,7 +508,7 @@ describe('§10.6 — satisfiability analysis', () => {
 
   it('treats a guarded constraint as not binding (Spec-10.25)', () => {
     const report = findings(`
-      form t version = "2.0.0" {
+      form t version = "1.0" {
         field n { type = integer, validate { min = 10 when flag, max = 5 } }
       }
     `);
@@ -517,7 +517,7 @@ describe('§10.6 — satisfiability analysis', () => {
 
   it('does not report a field whose `custom` constraint cannot be expressed (Spec-10.24)', () => {
     const report = findings(`
-      form t version = "2.0.0" {
+      form t version = "1.0" {
         field n { type = integer, validate { min = 10, max = 5, custom = true } }
       }
     `);
@@ -526,7 +526,7 @@ describe('§10.6 — satisfiability analysis', () => {
 
   it('reports E-SAT-02 when two constraints of one field are provably disjoint (Spec-10.28)', () => {
     const report = findings(`
-      form t version = "2.0.0" {
+      form t version = "1.0" {
         field code { type = string, validate { in = ["a"], notIn = ["a", "b"] } }
       }
     `);
@@ -535,7 +535,7 @@ describe('§10.6 — satisfiability analysis', () => {
 
   it('reports E-SAT-03 for a contradiction that spans two fields (Spec-10.28)', () => {
     const report = findings(`
-      form t version = "2.0.0" {
+      form t version = "1.0" {
         field a { type = string, validate { equal = b } }
         field b { type = string, validate { notEqual = a } }
       }
@@ -545,7 +545,7 @@ describe('§10.6 — satisfiability analysis', () => {
 
   it('reports W-SAT-01 for a field whose `when` is the literal false (Spec-10.28)', () => {
     const report = findings(`
-      form t version = "2.0.0" {
+      form t version = "1.0" {
         field a { type = string, when = false }
       }
     `);
@@ -554,7 +554,7 @@ describe('§10.6 — satisfiability analysis', () => {
 
   it('reports W-SAT-01 for a field inside an entity that is never applicable (Spec-10.28)', () => {
     const report = findings(`
-      form t version = "2.0.0" {
+      form t version = "1.0" {
         group g { when = false, field a { type = string } }
       }
     `);
@@ -563,7 +563,7 @@ describe('§10.6 — satisfiability analysis', () => {
 
   it('reports nothing for a field with no constraints (Spec-10.21)', () => {
     const report = findings(`
-      form t version = "2.0.0" {
+      form t version = "1.0" {
         field a { type = string }
       }
     `);
@@ -573,7 +573,7 @@ describe('§10.6 — satisfiability analysis', () => {
   it('runs only tier A1 when tier A2 is not requested (Spec-10.19)', () => {
     const report = findings(
       `
-      form t version = "2.0.0" {
+      form t version = "1.0" {
         field a { type = string, when = false }
       }
     `,
@@ -584,7 +584,7 @@ describe('§10.6 — satisfiability analysis', () => {
 
   it('does not report a field whose type bound is contradictory (Spec-10.22)', () => {
     const report = findings(`
-      form t version = "2.0.0" {
+      form t version = "1.0" {
         field n { type = integer, validate { min = 10, max = 5 } }
       }
     `);

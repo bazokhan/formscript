@@ -1,7 +1,7 @@
 import { readSuite } from './spec.js';
 import { runSuite } from './runner.js';
 
-const DEFAULT_SPEC = 'FormScript-Language-Specification-v2_0_0-r7.md';
+const DEFAULT_SPEC = 'FormScript-Language-Specification.md';
 
 const specPath = process.argv[2] ?? DEFAULT_SPEC;
 const suite = readSuite(specPath);

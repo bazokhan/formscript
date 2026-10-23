@@ -1,6 +1,6 @@
 # `@formscript/parser`
 
-Tokens → abstract syntax tree, per [§4](../FormScript-Language-Specification-v2_0_0-r7.md)
+Tokens → abstract syntax tree, per [§4](../FormScript-Language-Specification.md)
 of the specification.
 
 ## Usage

@@ -16,14 +16,14 @@ function parseOk(source: string): Document {
 describe('buildScopes', () => {
   it('collects every declaration with its path', () => {
     const { declarations } = buildScopes(
-      parseOk('form a version = "2.0" { field x { type = string } group g { field y { type = number } } }'),
+      parseOk('form a version = "1.0" { field x { type = string } group g { field y { type = number } } }'),
     );
     expect(declarations.map((entry) => entry.path.join('.'))).toEqual(['x', 'g', 'g.y']);
   });
 
   it('records the declared type of a field', () => {
     const { declarations } = buildScopes(
-      parseOk('form a version = "2.0" { field x { type = number(1..10) } }'),
+      parseOk('form a version = "1.0" { field x { type = number(1..10) } }'),
     );
     expect(declarations[0]?.type?.name).toBe('number');
     expect(declarations[0]?.type?.bound?.min).toBe(1);
@@ -32,49 +32,49 @@ describe('buildScopes', () => {
 
   it('records the max of a repeat', () => {
     const { declarations } = buildScopes(
-      parseOk('form a version = "2.0" { repeat r { max = 3 } }'),
+      parseOk('form a version = "1.0" { repeat r { max = 3 } }'),
     );
     expect(declarations[0]?.max).toBe(3);
   });
 
   it('gives a field inside a section its own path (Spec-7.14)', () => {
     const { declarations } = buildScopes(
-      parseOk('form a version = "2.0" { section address { field postcode { type = string } } }'),
+      parseOk('form a version = "1.0" { section address { field postcode { type = string } } }'),
     );
     expect(declarations.map((entry) => entry.path.join('.'))).toEqual(['postcode']);
   });
 
   it('gives a field inside a page its own path (Spec-7.14)', () => {
     const { declarations } = buildScopes(
-      parseOk('form a version = "2.0" { page "loan" { field term { type = integer } } }'),
+      parseOk('form a version = "1.0" { page "loan" { field term { type = integer } } }'),
     );
     expect(declarations.map((entry) => entry.path.join('.'))).toEqual(['term']);
   });
 
   it('keeps a group\'s own data level (Spec-7.14)', () => {
     const { declarations } = buildScopes(
-      parseOk('form a version = "2.0" { section s { group g { field y { type = number } } } }'),
+      parseOk('form a version = "1.0" { section s { group g { field y { type = number } } } }'),
     );
     expect(declarations.map((entry) => entry.path.join('.'))).toEqual(['g', 'g.y']);
   });
 
   it('reports a duplicate declaration in the same scope', () => {
     const { duplicates } = buildScopes(
-      parseOk('form a version = "2.0" { field x { type = string } field x { type = string } }'),
+      parseOk('form a version = "1.0" { field x { type = string } field x { type = string } }'),
     );
     expect(duplicates.map((entry) => entry.name)).toEqual(['x']);
   });
 
   it('does not report a declaration that shadows an outer one', () => {
     const { duplicates } = buildScopes(
-      parseOk('form a version = "2.0" { field x { type = string } group g { field x { type = string } } }'),
+      parseOk('form a version = "1.0" { field x { type = string } group g { field x { type = string } } }'),
     );
     expect(duplicates).toEqual([]);
   });
 
   it('reports a duplicate inside a nested scope', () => {
     const { duplicates } = buildScopes(
-      parseOk('form a version = "2.0" { group g { field x { type = string } field x { type = string } } }'),
+      parseOk('form a version = "1.0" { group g { field x { type = string } field x { type = string } } }'),
     );
     expect(duplicates.map((entry) => entry.path.join('.'))).toEqual(['g.x']);
   });
@@ -83,7 +83,7 @@ describe('buildScopes', () => {
 describe('a state declaration (Spec-7.1, Spec-8.5, Spec-8.7)', () => {
   it('declares the state in the root scope without a data level', () => {
     const { declarations, root } = buildScopes(
-      parseOk('form a version = "2.0" { field x { type = string } state draft { page = "applicant" } }'),
+      parseOk('form a version = "1.0" { field x { type = string } state draft { page = "applicant" } }'),
     );
     expect(declarations.map((entry) => entry.path.join('.'))).toEqual(['x', 'draft', 'draft.page']);
     expect(root.declarations.get('draft')?.kind).toBe('state');
@@ -91,7 +91,7 @@ describe('a state declaration (Spec-7.1, Spec-8.5, Spec-8.7)', () => {
 
   it('declares the members of a state in its own scope', () => {
     const { root } = buildScopes(
-      parseOk('form a version = "2.0" { state draft { page = "applicant" } }'),
+      parseOk('form a version = "1.0" { state draft { page = "applicant" } }'),
     );
     const state = root.declarations.get('draft');
     expect(state?.scope.declarations.get('page')?.kind).toBe('state-member');
@@ -99,7 +99,7 @@ describe('a state declaration (Spec-7.1, Spec-8.5, Spec-8.7)', () => {
 
   it('reports a state that shadows a field name and keeps the field', () => {
     const { duplicates, root } = buildScopes(
-      parseOk('form a version = "2.0" { field name { type = string } state name { page = "applicant" } }'),
+      parseOk('form a version = "1.0" { field name { type = string } state name { page = "applicant" } }'),
     );
     expect(duplicates.map((entry) => entry.name)).toEqual(['name']);
     expect(root.declarations.get('name')?.kind).toBe('field');
@@ -109,14 +109,14 @@ describe('a state declaration (Spec-7.1, Spec-8.5, Spec-8.7)', () => {
 describe('resolveReference', () => {
   it('finds a declaration in the same scope', () => {
     const { root } = buildScopes(
-      parseOk('form a version = "2.0" { field x { type = string } }'),
+      parseOk('form a version = "1.0" { field x { type = string } }'),
     );
     expect(resolveReference(root, ['x'])?.name).toBe('x');
   });
 
   it('finds a declaration in an outer scope', () => {
     const { root } = buildScopes(
-      parseOk('form a version = "2.0" { field x { type = string } group g { field y { type = number } } }'),
+      parseOk('form a version = "1.0" { field x { type = string } group g { field y { type = number } } }'),
     );
     const group = root.declarations.get('g');
     expect(group).toBeDefined();
@@ -126,14 +126,14 @@ describe('resolveReference', () => {
 
   it('finds a nested declaration by path', () => {
     const { root } = buildScopes(
-      parseOk('form a version = "2.0" { group g { field y { type = number } } }'),
+      parseOk('form a version = "1.0" { group g { field y { type = number } } }'),
     );
     expect(resolveReference(root, ['g', 'y'])?.name).toBe('y');
   });
 
   it('returns null for an unknown name', () => {
     const { root } = buildScopes(
-      parseOk('form a version = "2.0" { field x { type = string } }'),
+      parseOk('form a version = "1.0" { field x { type = string } }'),
     );
     expect(resolveReference(root, ['nope'])).toBeNull();
   });
@@ -142,7 +142,7 @@ describe('resolveReference', () => {
 describe('scopeChain', () => {
   it('walks from a scope to the root', () => {
     const { root } = buildScopes(
-      parseOk('form a version = "2.0" { group g { field y { type = number } } }'),
+      parseOk('form a version = "1.0" { group g { field y { type = number } } }'),
     );
     const group = root.declarations.get('g');
     const chain = scopeChain(group?.scope ?? root);

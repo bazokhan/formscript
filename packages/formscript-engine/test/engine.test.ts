@@ -20,7 +20,7 @@ function engineOf(source: string, now = new Date(0)): Engine {
 }
 
 const SIMPLE = `
-form demo version = "2.0.0" {
+form demo version = "1.0" {
   field age {
     type = integer
     validate { required, min = 18 }
@@ -63,7 +63,7 @@ describe('§9.1 — the determinism contract', () => {
 
 describe('§9.2 — the dependency graph', () => {
   const DERIVED = `
-    form demo version = "2.0.0" {
+    form demo version = "1.0" {
       field base { type = integer }
       field twice { type = integer, value = base * 2 }
     }
@@ -85,7 +85,7 @@ describe('§9.2 — the dependency graph', () => {
 
   it('reads the applicability node of a path it reads (Spec-9.3)', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field flag { type = boolean }
         field shown { type = string, when = flag }
         field echo { type = string, value = shown }
@@ -98,7 +98,7 @@ describe('§9.2 — the dependency graph', () => {
 
   it('reads the applicability of every enclosing entity (Spec-9.3)', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         group g { when = true, field inner { type = string } }
         field echo { type = string, value = g.inner }
       }
@@ -110,7 +110,7 @@ describe('§9.2 — the dependency graph', () => {
 
   it('creates a collection node for each repeat (Spec-9.3)', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         repeat rows { max = 4, field name { type = string } }
       }
     `;
@@ -121,7 +121,7 @@ describe('§9.2 — the dependency graph', () => {
 
   it('detects a cycle before evaluation (Spec-9.4)', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field a { type = integer, value = b }
         field b { type = integer, value = a }
       }
@@ -132,7 +132,7 @@ describe('§9.2 — the dependency graph', () => {
 
   it('reports the full cycle path (Spec-9.4)', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field a { type = integer, value = b }
         field b { type = integer, value = a }
       }
@@ -144,7 +144,7 @@ describe('§9.2 — the dependency graph', () => {
 
   it('breaks ties in the topological order by document order (Spec-9.9)', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field first { type = integer }
         field second { type = integer }
       }
@@ -168,7 +168,7 @@ describe('§9.3 — transactions', () => {
 
   it('recomputes a derived field in the same transaction (Spec-9.6)', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field base { type = integer }
         field twice { type = integer, value = base * 2 }
       }
@@ -180,7 +180,7 @@ describe('§9.3 — transactions', () => {
 
   it('rejects two members of one relation and aborts the transaction (Spec-8.12, Spec-9.6)', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field net { type = number }
         field gross { type = number }
         relation price { hold net, gross = net * 1.2, net = gross / 1.2 }
@@ -197,7 +197,7 @@ describe('§9.3 — transactions', () => {
 
   it('does not commit the rejected inputs (Spec-8.12)', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field net { type = number }
         field gross { type = number }
         relation price { hold net, gross = net * 1.2, net = gross / 1.2 }
@@ -213,7 +213,7 @@ describe('§9.3 — transactions', () => {
 
   it('computes the computed member of a relation (Spec-8.12)', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field net { type = number }
         field gross { type = number }
         relation price { hold net, gross = net * 1.2, net = gross / 1.2 }
@@ -226,7 +226,7 @@ describe('§9.3 — transactions', () => {
 
   it('aborts with E-EVAL-07 when an error value reaches a non-field node (Spec-9.6, Spec-6.3)', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field a { type = integer }
         field b { type = integer, when = a / 0 == 1 }
       }
@@ -239,7 +239,7 @@ describe('§9.3 — transactions', () => {
 
   it('evaluates in a single pass and does not iterate to convergence (Spec-9.7)', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field a { type = integer }
         field b { type = integer, value = a + 1 }
         field c { type = integer, value = b + 1 }
@@ -255,7 +255,7 @@ describe('§9.3 — transactions', () => {
 describe('§9.4 — derived fields', () => {
   it('rejects a write to a derived field with a non-blocking notice (Spec-9.10)', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field base { type = integer }
         field twice { type = integer, value = base * 2 }
       }
@@ -270,7 +270,7 @@ describe('§9.4 — derived fields', () => {
 
   it('does not overwrite the computed value of a derived field (Spec-9.10)', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field base { type = integer }
         field twice { type = integer, value = base * 2 }
       }
@@ -283,7 +283,7 @@ describe('§9.4 — derived fields', () => {
 
   it('accepts a write to an overridable derived field (Spec-8.20, Spec-9.10)', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field base { type = integer }
         field twice { type = integer, value = base * 2, overridable = true }
       }
@@ -297,7 +297,7 @@ describe('§9.4 — derived fields', () => {
 
   it('keeps the manual value while the source is manual (Spec-8.20)', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field base { type = integer }
         field twice { type = integer, value = base * 2, overridable = true }
       }
@@ -312,7 +312,7 @@ describe('§9.4 — derived fields', () => {
 
 describe('§9.5 — structural propagation', () => {
   const REPEAT = `
-    form demo version = "2.0.0" {
+    form demo version = "1.0" {
       repeat rows {
         max = 4
         field name { type = string, validate { required } }
@@ -348,7 +348,7 @@ describe('§9.5 — structural propagation', () => {
 
   it('does not evaluate a comprehension over a mid-mutation repeat (Spec-9.13)', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         repeat rows {
           max = 4
           field name { type = string }
@@ -369,7 +369,7 @@ describe('§9.5 — structural propagation', () => {
 describe('§5.8 — the read rule', () => {
   it('reads an inapplicable field as `inapplicable` (Spec-5.8)', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field flag { type = boolean }
         field shown { type = string, when = flag }
         field echo { type = string, value = shown }
@@ -400,7 +400,7 @@ describe('§5.8 — the read rule', () => {
 
   it('reads a failed derived field as the error value (Spec-5.8, Spec-6.3)', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field a { type = integer }
         field b { type = integer, value = a / 0 }
       }
@@ -420,7 +420,7 @@ describe('§4.35 — the output projection', () => {
 
   it('omits an inapplicable field (Spec-4.35)', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field flag { type = boolean }
         field name { type = string, when = flag }
         output { name: string }
@@ -433,7 +433,7 @@ describe('§4.35 — the output projection', () => {
 
   it('does not submit a field that is not in the output block (Spec-4.33)', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field a { type = string }
         field b { type = string }
         output { a: string }
@@ -452,7 +452,7 @@ describe('§4.35 — the output projection', () => {
 
   it('serialises a number in canonical decimal form (Spec-4.36, Spec-5.33)', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field amount { type = number }
         output { amount: number }
       }
@@ -478,7 +478,7 @@ describe('§10.4 — form validity through the engine', () => {
 
   it('reports the first failing field in document order (Spec-10.16)', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field first { type = string, validate { required } }
         field second { type = string, validate { required } }
       }
@@ -489,7 +489,7 @@ describe('§10.4 — form validity through the engine', () => {
 
   it('exposes `$form.valid` as the form submittability (Spec-10.17)', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field age { type = integer, validate { required } }
         field ok { type = boolean, value = $form.valid }
       }
@@ -503,7 +503,7 @@ describe('§10.4 — form validity through the engine', () => {
 
   it('blocks submission on a pending field under `strict` (Spec-10.14)', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         strict = true
         field gate { type = boolean }
         field age { type = integer, validate { required when gate } }
@@ -517,7 +517,7 @@ describe('§10.4 — form validity through the engine', () => {
 
   it('reports a deferred constraint as E-VAL-05 (Spec-5.12, Spec-10.14)', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field gate { type = boolean }
         field age { type = integer, validate { required when gate } }
       }
@@ -530,7 +530,7 @@ describe('§10.4 — form validity through the engine', () => {
 
 describe('§8.5 — a state declaration', () => {
   const STATE = `
-    form demo version = "2.0.0" {
+    form demo version = "1.0" {
       field name { type = string }
       state draft { page = "applicant" }
       field summary { type = string, value = draft.page }
@@ -557,7 +557,7 @@ describe('§8.5 — a state declaration', () => {
 
   it('keeps a field a state shadows in the output document (Spec-8.7)', () => {
     const engine = engineOf(`
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field name { type = string }
         state name { page = "applicant" }
         output { name: string }
@@ -569,7 +569,7 @@ describe('§8.5 — a state declaration', () => {
 
   it('recomputes a field that reads a state when the state changes (Spec-9.3)', () => {
     const engine = engineOf(`
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field name { type = string }
         state draft { page = name }
         field summary { type = string, value = draft.page }
@@ -582,7 +582,7 @@ describe('§8.5 — a state declaration', () => {
 
   it('yields the unknown value for a member a state does not declare (Spec-6.23)', () => {
     const engine = engineOf(`
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field name { type = string }
         state draft { page = "applicant" }
         field summary { type = string, value = draft.nonsense }
@@ -596,7 +596,7 @@ describe('§8.5 — a state declaration', () => {
 
 describe('§6.3 — the status of an action and of a source', () => {
   const ACTION = `
-    form demo version = "2.0.0" {
+    form demo version = "1.0" {
       field name { type = string }
       action submit { method = "POST", url = "https://api.example.com/x" }
       field summary { type = string, value = $submit.status }
@@ -605,7 +605,7 @@ describe('§6.3 — the status of an action and of a source', () => {
   `;
 
   const SOURCE = `
-    form demo version = "2.0.0" {
+    form demo version = "1.0" {
       field name { type = string }
       source countries { url = "https://api.example.com/c" }
       field summary { type = string, value = $countries.status }
@@ -645,7 +645,7 @@ describe('§6.3 — the status of an action and of a source', () => {
 
   it('yields the unknown value for a path that does not resolve (Spec-6.23)', () => {
     const engine = engineOf(`
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         action submit { method = "POST", url = "https://api.example.com/x" }
         field a { type = string, value = $submit.nonsense }
         field b { type = string, value = $nosuchthing.status }
@@ -659,7 +659,7 @@ describe('§6.3 — the status of an action and of a source', () => {
 
 describe('§4.26 — the choice set of a field bound to a source', () => {
   const OPTIONS_FROM = `
-    form demo version = "2.0.0" {
+    form demo version = "1.0" {
       field name { type = string }
       source countries {
         url = "https://api.example.com/c"
@@ -715,7 +715,7 @@ describe('§4.26 — the choice set of a field bound to a source', () => {
 
   it('reads the declared options of a field (Spec-4.26)', () => {
     const engine = engineOf(`
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field country { type = string, options = ["GB" = "United Kingdom", "FR" = "France"] }
         output { country: string }
       }
@@ -732,7 +732,7 @@ describe('§4.26 — the choice set of a field bound to a source', () => {
 
   it('leaves the choice set of a field that declares neither empty (Spec-4.27)', () => {
     const engine = engineOf(`
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field country { type = string }
         output { country: string }
       }
@@ -759,7 +759,7 @@ describe('§4.26 — the choice set of a field bound to a source', () => {
   it('reports a value outside the enum of the field as E-TYPE-04 (Spec-4.28)', () => {
     const engine = new Engine(
       documentOf(`
-        form demo version = "2.0.0" {
+        form demo version = "1.0" {
           field name { type = string }
           source countries {
             url = "https://api.example.com/c"
@@ -794,12 +794,12 @@ describe('§8.10 — snapshots', () => {
     const age = snapshot.fields.find((field) => field.path === 'age');
     expect(age?.content).toBe('value');
     expect(age?.touched).toBe(true);
-    expect(snapshot.version).toBe('2.0.0');
+    expect(snapshot.version).toBe('1.0');
   });
 
   it('restores a snapshot in a transaction and recomputes the validity (Spec-8.28)', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field base { type = integer }
         field twice { type = integer, value = base * 2 }
         field name { type = string, validate { required } }
@@ -825,7 +825,7 @@ describe('§8.10 — snapshots', () => {
 
   it('records the held member of every relation (Spec-8.16)', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field net { type = number }
         field gross { type = number }
         relation price { hold net, gross = net * 1.2, net = gross / 1.2 }
@@ -839,7 +839,7 @@ describe('§8.10 — snapshots', () => {
 describe('Spec-6.20 — reference resolution walks the scope chain', () => {
   it('resolves a sibling of a group from inside the group', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         group applicant {
           field income { type = number }
           field twice { type = number, value = income * 2 }
@@ -854,7 +854,7 @@ describe('Spec-6.20 — reference resolution walks the scope chain', () => {
 
   it('resolves a name of the form root from inside a group', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         field rate { type = number }
         group applicant {
           field income { type = number }
@@ -873,7 +873,7 @@ describe('Spec-6.20 — reference resolution walks the scope chain', () => {
 
   it('resolves a sibling from inside a repeat', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         repeat members {
           field age { type = integer }
           field next { type = integer, value = age + 1 }
@@ -889,7 +889,7 @@ describe('Spec-6.20 — reference resolution walks the scope chain', () => {
 
   it('reads a sibling from a constraint written inside a group', () => {
     const source = `
-      form demo version = "2.0.0" {
+      form demo version = "1.0" {
         group applicant {
           field income { type = number }
           field net { type = number, validate { min = income } }

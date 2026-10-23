@@ -1,7 +1,7 @@
 // title: Comprehensions over a collection
 // description: map, filter, sum, any, all and reduce over a repeat, with the bound identifier scoped to the body.
 
-form portfolio version = "2.0" {
+form portfolio version = "1.0" {
   text {
     "p.ticker": "Ticker"
     "p.quantity": "Quantity"

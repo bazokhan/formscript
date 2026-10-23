@@ -1,6 +1,6 @@
 # `@formscript/lexer`
 
-Source text → tokens, per [§3](../FormScript-Language-Specification-v2_0_0-r7.md)
+Source text → tokens, per [§3](../FormScript-Language-Specification.md)
 of the specification.
 
 ## Usage

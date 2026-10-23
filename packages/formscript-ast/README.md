@@ -1,6 +1,6 @@
 # `@formscript/ast`
 
-The abstract syntax tree of [§4](../FormScript-Language-Specification-v2_0_0-r7.md)
+The abstract syntax tree of [§4](../FormScript-Language-Specification.md)
 of the specification: the node types every production in the grammar can
 produce.
 

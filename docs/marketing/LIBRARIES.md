@@ -45,7 +45,7 @@ It does **not** migrate a loan application from form revision 12 to revision 13.
 
 Defendable versioning lines:
 
-- A form declares `version = "2.0"`. An unimplemented major version is `E-VER-01`, not a guess.
+- A form declares `version = "1.0"`. An unimplemented major version is `E-VER-01`, not a guess.
 - A minor feature the runtime does not have is rejected, not dropped.
 - A profile id (`core-2026.1`) pins arithmetic and locale data.
 - A snapshot will not restore under a different document version, profile, or set of imported extensions (`E-VER-01`, `E-EXT-03`).

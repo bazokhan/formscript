@@ -21,7 +21,7 @@ function allCodesOf(source: string): string[] {
   return analyze(parseOk(source)).diagnostics.map((entry) => entry.code);
 }
 
-const FORM = 'form a version = "2.0" { ';
+const FORM = 'form a version = "1.0" { ';
 
 describe('a clean document (Spec-2.3)', () => {
   it('reports nothing for a well-formed form', () => {
@@ -255,11 +255,11 @@ describe('output and profile (Spec-2.3 items 11 and 16)', () => {
   });
 
   it('reports an unsupported profile', () => {
-    expect(codesOf('form a version = "2.0", profile = "core-1999.1" { }')).toContain('E-PROF-01');
+    expect(codesOf('form a version = "1.0", profile = "core-1999.1" { }')).toContain('E-PROF-01');
   });
 
   it('accepts the supported profile', () => {
-    expect(codesOf('form a version = "2.0", profile = "core-2026.1" { }')).not.toContain(
+    expect(codesOf('form a version = "1.0", profile = "core-2026.1" { }')).not.toContain(
       'E-PROF-01',
     );
   });

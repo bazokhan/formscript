@@ -1,8 +1,11 @@
-# FormScript 2.0 — Implementation Progress
+# FormScript — Implementation Progress
+
+
+**Published specification: 1.0.0.** The r5–r7 rows below are the repair history that produced it.
 
 Running log of the build. The plan is in [`PLAN.md`](./PLAN.md); the
 specification being implemented is
-[`FormScript-Language-Specification-v2_0_0-r7.md`](../FormScript-Language-Specification-v2_0_0-r7.md).
+[`FormScript-Language-Specification.md`](../FormScript-Language-Specification.md).
 
 ---
 
@@ -187,7 +190,7 @@ changed in two places and disagree.
 The suite does not copy §18; it **extracts** §18.1, §18.2 and §18.4 from the
 specification at run time. A fixture cannot drift from the specification
 because it is the specification. §18.2's expression fragments are wrapped as
-`form a version = "2.0" { field x { type = any, value = … } }`, which is what
+`form a version = "1.0" { field x { type = any, value = … } }`, which is what
 §18.2 itself specifies.
 
 **Phase 7 — two defects in the reference implementation itself.**

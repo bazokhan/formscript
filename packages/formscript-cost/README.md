@@ -1,6 +1,6 @@
 # `@formscript/cost`
 
-The static cost model of [§6.6](../FormScript-Language-Specification-v2_0_0-r7.md)
+The static cost model of [§6.6](../FormScript-Language-Specification.md)
 of the specification.
 
 The static cost of an expression is a **compile-time** property: it needs the

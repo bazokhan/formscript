@@ -1,7 +1,7 @@
 // title: Exact decimal arithmetic
 // description: Numbers are decimal128, not binary floating point; the canonical decimal form is what reaches the wire.
 
-form invoice version = "2.0" {
+form invoice version = "1.0" {
   text {
     "i.unit": "Unit price"
     "i.quantity": "Quantity"

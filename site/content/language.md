@@ -1,6 +1,6 @@
 ---
 title: The FormScript language, section by section
-description: A guided tour of FormScript 2.0 — forms, types, expressions, constraints, conditionals, repeats, choices, internationalization and output.
+description: A guided tour of FormScript — forms, types, expressions, constraints, conditionals, repeats, choices, internationalization and output.
 ---
 
 # The language
@@ -11,14 +11,14 @@ section links to the statement that binds it.
 ## A document
 
 ```forms
-form loan_application version = "2.0" {
+form loan_application version = "1.0" {
   field annual_income { type = number }
 }
 ```
 
 A document has one `form` block and may have `namespace` blocks, `text`
 blocks, `import` and `include` directives. The version is mandatory:
-`version = "2.0"` declares the target, and a runtime that does not implement
+`version = "1.0"` declares the target, and a runtime that does not implement
 that MAJOR version rejects the document with `E-VER-01` rather than guessing.
 
 ## Fields and types

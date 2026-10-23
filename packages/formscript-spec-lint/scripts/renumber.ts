@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const path =
-  process.argv[2] ?? 'FormScript-Language-Specification-v2_0_0-r7.md';
+  process.argv[2] ?? 'FormScript-Language-Specification.md';
 const source = readFileSync(path, 'utf8');
 const lines = source.split(/\r?\n/);
 
