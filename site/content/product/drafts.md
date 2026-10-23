@@ -9,6 +9,21 @@ They start on the phone and finish on a laptop, and the in-progress answers have
 
 **Promise.** A snapshot is specified JSON: content, touched, applicability, overrides, page, document version, and profile. Restoring recomputes validity. A snapshot whose version or profile is unimplemented is rejected — not partially restored. An overridable suggested value keeps the person’s edit. Save and resume across devices can share that shape.
 
+<div class="mk-points">
+  <div class="mk-point">
+    <h3>Specified JSON</h3>
+    <p>Content, touched, applicability, overrides, page, document version and profile — a shape, not a blob.</p>
+  </div>
+  <div class="mk-point">
+    <h3>Restore recomputes validity</h3>
+    <p>Resuming a draft re-evaluates the rules against the restored answers instead of trusting stored state.</p>
+  </div>
+  <div class="mk-point">
+    <h3>Your edit survives</h3>
+    <p>An overridable suggested value keeps the person’s edit rather than overwriting it with the default.</p>
+  </div>
+</div>
+
 ```forms
 form loan version = "1.0" {
   field annual_income {

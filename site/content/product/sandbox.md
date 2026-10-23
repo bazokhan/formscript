@@ -9,6 +9,21 @@ You cannot let tenants upload form logic because a general language is a securit
 
 **Promise.** Expressions are total, pure, and have no I/O and no loops. Every expression has a static cost bound. Lint in CI; unknown features and namespaces fail the build. Extensions are namespaced and versioned — no silent downgrade.
 
+<div class="mk-points">
+  <div class="mk-point">
+    <h3>Total and pure</h3>
+    <p>No I/O, no loops, no hidden state. An expression either returns a value or fails to compile.</p>
+  </div>
+  <div class="mk-point">
+    <h3>Cost you can budget</h3>
+    <p>Every expression carries a static cost bound, so a document cannot become a denial of service.</p>
+  </div>
+  <div class="mk-point">
+    <h3>Unknown means failed</h3>
+    <p>Unknown features and namespaces fail the build. Extensions are namespaced and versioned — no silent downgrade.</p>
+  </div>
+</div>
+
 ```forms
 form loan version = "1.0" {
   field annual_income {

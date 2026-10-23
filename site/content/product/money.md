@@ -9,6 +9,21 @@ A fee, a tax, or a repayment is wrong by a fraction of a cent because `0.1 + 0.2
 
 **Promise.** Under profile `core-2026.1`, `number` is decimal128: 34 significant digits, round-half-even. `0.1 + 0.2 == 0.3` is true. An `integer` is not a `number` — `1 + 1` and `1 + 1.0` differ by type, and the conformance suite checks both.
 
+<div class="mk-points">
+  <div class="mk-point">
+    <h3>Decimal128 in the data plane</h3>
+    <p>34 significant digits, round-half-even. <code>0.1 + 0.2 == 0.3</code> is true, and the suite checks it.</p>
+  </div>
+  <div class="mk-point">
+    <h3>Integer is not number</h3>
+    <p><code>1 + 1</code> and <code>1 + 1.0</code> differ by type. Quantity and price stop being interchangeable by accident.</p>
+  </div>
+  <div class="mk-point">
+    <h3>Canonical form on the wire</h3>
+    <p>A number that cannot ride in a JSON number without losing its canonical form is emitted as a JSON string.</p>
+  </div>
+</div>
+
 ```forms
 form invoice version = "1.0" {
   field unit_price { type = number, validate { min = 0 } }

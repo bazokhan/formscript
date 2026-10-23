@@ -38,7 +38,7 @@ describe('the document (Spec-4.1)', () => {
   it('parses a minimal form', () => {
     const document = parseOk('form minimal version = "1.0" { }');
     expect(document.form.name).toBe('minimal');
-    expect(document.form.meta.version).toBe('2.0');
+    expect(document.form.meta.version).toBe('1.0');
   });
 
   it('parses form metadata', () => {
