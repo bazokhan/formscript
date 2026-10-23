@@ -101,6 +101,7 @@ export const ERROR_CATALOGUE = {
   'W-SAT-01': { code: 'W-SAT-01', message: "field is provably never applicable", category: 'warning', notes: "Spec-10.28 — a dead field" },
   'W-BUILTIN-01': { code: 'W-BUILTIN-01', message: "deprecated builtin used", category: 'warning', notes: "Spec-6.31 — `ifNull`, `iif`" },
   'W-REL-01': { code: 'W-REL-01', message: "two relation equations are not mutually consistent", category: 'warning', notes: "Spec-8.17 — tier A2, best-effort" },
+  'W-REF-01': { code: 'W-REF-01', message: "a `$`-path did not resolve", category: 'warning', notes: "Spec-6.23 — the data-plane value stays absent" },
 } as const satisfies Record<string, CatalogueEntry>;
 
 export type ErrorCode = keyof typeof ERROR_CATALOGUE;

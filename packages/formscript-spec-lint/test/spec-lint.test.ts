@@ -67,6 +67,37 @@ describe('lintSpec — sections', () => {
     expect(rules(source)).toContain('unresolved-section-reference');
   });
 
+  it('reports an undefined subsection of a chapter that exists', () => {
+    const source = [
+      '# T',
+      '',
+      '## 1. One',
+      '',
+      '### 1.1 Sub',
+      '',
+      'See §1.7 for details.',
+    ].join('\n');
+    expect(rules(source)).toContain('unresolved-section-reference');
+  });
+
+  it('accepts a reference to a chapter that exists', () => {
+    const source = ['# T', '', '## 1. One', '', 'See §1 for details.'].join('\n');
+    expect(rules(source)).not.toContain('unresolved-section-reference');
+  });
+
+  it('accepts a citation that is quoted in a code span', () => {
+    const source = [
+      '# T',
+      '',
+      '## 1. One',
+      '',
+      '### 1.1 Sub',
+      '',
+      'The old text cited `§1.7`, which does not exist.',
+    ].join('\n');
+    expect(rules(source)).not.toContain('unresolved-section-reference');
+  });
+
   it('reports subsections that do not ascend', () => {
     const source = [
       '# T',

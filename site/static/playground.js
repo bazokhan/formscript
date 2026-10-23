@@ -8,6 +8,7 @@ const DEFAULT_SOURCE = `form loan_application version = "1.0" {
   text {
     "applicant.first": "First name"
     "applicant.income": "Annual income"
+    "applicant.amount": "Loan amount"
     "applicant.term": "Term in months"
     "applicant.monthly": "Monthly payment"
     "applicant.guarantor": "Guarantor name"
@@ -24,6 +25,11 @@ const DEFAULT_SOURCE = `form loan_application version = "1.0" {
       label = t("applicant.income")
       validate { min = 0 }
     }
+    field loan_amount {
+      type = number
+      label = t("applicant.amount")
+      validate { min = 0 }
+    }
     field term {
       type = integer
       label = t("applicant.term")
@@ -32,7 +38,7 @@ const DEFAULT_SOURCE = `form loan_application version = "1.0" {
     field monthly {
       type = number
       label = t("applicant.monthly")
-      value = pmt(0.05 / 12, term, annual_income)
+      value = pmt(0.05 / 12, term, loan_amount)
     }
   }
 
@@ -47,6 +53,7 @@ const DEFAULT_SOURCE = `form loan_application version = "1.0" {
   output {
     applicant.first_name: string
     applicant.annual_income: number
+    applicant.loan_amount: number
     applicant.term: integer
     applicant.monthly: number
     guarantor.guarantor_name: string

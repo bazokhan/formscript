@@ -11,6 +11,7 @@ import { analyze, inferType } from '@formscript/analyzer';
 import { Evaluator, isError, strictEquals, toDisplayString } from '@formscript/evaluator';
 import { Decimal } from '@formscript/decimal';
 import { INAPPLICABLE, UNKNOWN } from '@formscript/types';
+import type { Diagnostic } from '@formscript/errors';
 import type { Expression, Statement } from '@formscript/ast';
 import type { EvaluationCase } from './spec.js';
 
@@ -72,6 +73,18 @@ function bindingValue(value: string): unknown {
   return literalValue(value);
 }
 
+/**
+ * Spec-18.2/Spec-18.3: the stated code must be the first error reported for
+ * the row, not merely one of them.
+ *
+ * "First" means the first diagnostic of the stage-filtered list, whose
+ * earliest-stage errors precede the warnings.
+ */
+export function isPrimaryDiagnostic(reported: readonly Diagnostic[], code: string): boolean {
+  const first = reported.find((entry) => entry.severity === 'error');
+  return first?.code === code;
+}
+
 /** Runs one §18.3 row. */
 export function runEvaluationCase(testCase: EvaluationCase): EvaluationOutcome {
   const source = asDocument(testCase.expression);
@@ -81,7 +94,7 @@ export function runEvaluationCase(testCase: EvaluationCase): EvaluationOutcome {
     if (lexed.diagnostics.length > 0) {
       const codes: string[] = lexed.diagnostics.map((entry) => entry.code);
       return {
-        passed: codes.includes(testCase.expected.code),
+        passed: isPrimaryDiagnostic(lexed.diagnostics, testCase.expected.code),
         expected: testCase.expected.code,
         actual: codes.join(', ') || '(no diagnostics)',
       };
@@ -90,7 +103,7 @@ export function runEvaluationCase(testCase: EvaluationCase): EvaluationOutcome {
     if (parsed.diagnostics.length > 0) {
       const codes: string[] = parsed.diagnostics.map((entry) => entry.code);
       return {
-        passed: codes.includes(testCase.expected.code),
+        passed: isPrimaryDiagnostic(parsed.diagnostics, testCase.expected.code),
         expected: testCase.expected.code,
         actual: codes.join(', ') || '(no diagnostics)',
       };
@@ -98,9 +111,10 @@ export function runEvaluationCase(testCase: EvaluationCase): EvaluationOutcome {
     if (parsed.document === null) {
       return { passed: false, expected: testCase.expected.code, actual: '(no document)' };
     }
-    const codes: string[] = analyze(parsed.document).reported.map((entry) => entry.code);
+    const reported = analyze(parsed.document).reported;
+    const codes: string[] = reported.map((entry) => entry.code);
     return {
-      passed: codes.includes(testCase.expected.code),
+      passed: isPrimaryDiagnostic(reported, testCase.expected.code),
       expected: testCase.expected.code,
       actual: codes.join(', ') || '(no diagnostics)',
     };

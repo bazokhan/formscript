@@ -905,3 +905,32 @@ describe('Spec-6.20 — reference resolution walks the scope chain', () => {
     expect(result.violations.map((entry) => entry.code)).toContain('E-VAL-02');
   });
 });
+
+describe('Spec-6.23 — a `$`-path that does not resolve', () => {
+  const READING_ENV = `
+    form demo version = "1.0" {
+      field age { type = integer, value = $env.usr.age }
+      output { age: integer }
+    }
+  `;
+
+  it('reports the unresolved path as W-REF-01 and leaves the value absent', () => {
+    const engine = engineOf(READING_ENV);
+    const result = engine.applyInput([]);
+    const warning = result.diagnostics.find((entry) => entry.code === 'W-REF-01');
+    expect(warning?.severity).toBe('warning');
+    expect(warning?.message).toContain('$env.usr.age');
+    expect(engine.valueOf(['age'])).toEqual(UNKNOWN);
+  });
+
+  it('says nothing when the path resolves', () => {
+    const document = documentOf(READING_ENV);
+    const engine = new Engine(document, {
+      now: () => new Date(0),
+      environment: { usr: { age: Decimal.fromInt(41n) } },
+    });
+    const result = engine.applyInput([]);
+    expect(result.diagnostics.map((entry) => entry.code)).not.toContain('W-REF-01');
+    expect(engine.valueOf(['age'])).toEqual(Decimal.fromInt(41n));
+  });
+});

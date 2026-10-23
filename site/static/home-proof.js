@@ -33,6 +33,7 @@ if (!sourceNode || !formNode || !outputNode) {
         { path: ['applicant', 'first_name'], value: 'Ada', raw: 'Ada' },
         { path: ['applicant', 'last_name'], value: 'Lovelace', raw: 'Lovelace' },
         { path: ['applicant', 'annual_income'], value: '25000', raw: '25000' },
+        { path: ['applicant', 'loan_amount'], value: '20000', raw: '20000' },
         { path: ['applicant', 'term'], value: '60', raw: '60' },
       ]);
       renderForm({

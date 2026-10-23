@@ -46,6 +46,28 @@ normative text.
 
 ## Revision history
 
+### r8 — 2026-10-24
+
+Defects found by reading this text against the reference implementation and
+against itself. Each was found by checking a claim the text makes — by
+implementing it, by checking that a citation resolves, or by reading the
+sentence — and not by changing what the text is for.
+
+| # | Change | Reason |
+|---|---|---|
+| 1 | §4.10: Spec-4.36 now says a `number` or an `integer` is serialised as a JSON string carrying the canonical decimal form, and that there is no second wire form | the statement let a runtime emit a JSON number when it could, and required it to declare when it could not, so one form could serialise as `36` or `"36"`, and Spec-15.6 — which compares output documents byte for byte — had nothing to compare |
+| 2 | §2.3: Spec-2.4 now says only that a `$`-path is exempt from static reference checking; the runtime semantics move to Spec-6.23 | the two statements said the same thing in different words, so a reader had to know which one governed |
+| 3 | §6.3: Spec-6.23 now says that a `$`-path that does not resolve yields `null`, and requires the runtime to report every unresolved path as the warning `W-REF-01` | a typo in a `$`-path was indistinguishable from a field that had not been answered, and the text did not say so |
+| 4 | §14.7: `W-REF-01` added to the warning catalogue | a warning code that is not in the catalogue has no defined meaning and no defined severity |
+| 5 | §2.5: the citation `§2.4` is repointed to `Spec-2.4` | there is no `§2.4` — the statement is in §2.3 — and a section number can be renumbered where a statement number cannot (Spec-1.1) |
+| 6 | §3.7: Spec-3.15 no longer lists `==` among the tokens the lexer MUST lex as single tokens | `==` is already a single token in §4.3, so the list named one token twice |
+| 7 | §6.4: Spec-6.33 cites `Spec-5.28` instead of `§5.6` | Spec-5.28 is the statement that defines the rounding, and §5.6 is the section that holds many others |
+| 8 | §7.5: the rationale's `§4.26–§4.28` is repointed to `§4.7 and §8.1` | it pointed at three sections that do not exist, so the note said nothing about the rules it was explaining |
+| 9 | §8.9: Spec-8.20's sentence about the path of a field inside a `section` is rewritten | as written, it said a field is "addressed as `address` is not a valid path prefix", which is not a sentence |
+| 10 | §10.6: Spec-10.25 cites `Spec-5.10` instead of `Spec-5.26` | Spec-5.26 is about the representation of a number, not about what a constraint binds |
+| 11 | §15.1: the Level 4 row cites `Spec-15.6` instead of `§15.4` | Spec-15.6 is the statement that defines multi-platform conformance |
+| 12 | The r6 entry's note about the `options` source no longer names a section that never existed | it cited `§11.7`, a forward reference to a section that was never written, and a historical note that cites a number that does not exist silently acquires a new meaning (r7, item 9) |
+
 ### r7 — 2026-10-22
 
 Defects found while building the reference implementation against this text. Each
@@ -93,7 +115,7 @@ statement-level checker that accompanies this specification
 | 1 | `not` added to the `unary` production (§4.6) and to the operator table (§6.2) | `not` was a reserved word with defined semantics (Spec-20.1) but no grammar production, so `not x` did not parse |
 | 2 | `match_stmt` given its own arm list (§4.3) | `match_arm` and `pattern` were unreachable from `document`, so the `match` construct had no defined syntax |
 | 3 | `string_literal` and `escape` rewritten with ISO-style terminals; the escape set aligned with the literal table (§3.6, §4.5) | `'"'` is not a valid terminal; `\\` was missing from the escape production, and the two sections disagreed about the escape set |
-| 4 | `optionsFrom` added as a field property (§8.1), with semantics in §4.7 | §11.7 required a field's `options` to be able to come from a `source`, but the grammar had no way to bind one |
+| 4 | `optionsFrom` added as a field property (§8.1), with semantics in §4.7 | the requirement that a field's `options` be able to come from a `source` had no way in the grammar to bind one |
 | 5 | `E-CONFLICT-06` added (§14.3) | reports `options` and `optionsFrom` declared on the same field |
 | 6 | §4.14 keyword-resolution table: rows added for `form`, `matches` and `optionsFrom`; the duplicated `default` row merged | the table is normative, and a soft keyword with no row is unresolvable |
 | 7 | Diagnostic reporting rules rewritten (Spec-2.5, Spec-2.6) | the two statements made contradictory demands about which errors are reported |
@@ -295,8 +317,9 @@ This list is normative and exhaustive for the "must be caught at compile time"
 claim. A runtime that defers any of these to evaluation time is non-conforming.
 
 **Spec-2.4** References below the `$` namespace (`$env`, `$user`, `$form`) are
-resolved by the runtime and MUST NOT be checked statically. A reference to an
-unresolvable `$`-path yields `null` (§6.3).
+resolved by the runtime and MUST NOT be checked statically. Their contents are
+not known until the transaction runs, so a reference to one is never a
+compile-time error (Spec-6.23).
 
 ### 2.5 Diagnostic order
 
@@ -485,7 +508,7 @@ keyword, a literal, or an identifier appears here.
 marker and the ternary operator. `->` separates a pattern from a body in
 `match`. `->` separates an option key from its label. `,` and `;` are both
 separators (§4.2). `..` is the range operator of a type bound (§4.4). `$`
-introduces a runtime-resolved namespace path (§2.4, §6.3). `!` is logical
+introduces a runtime-resolved namespace path (Spec-2.4, §6.3). `!` is logical
 negation, whose word form is `not` (§20). `+` `-` `*` `/` `%` are arithmetic,
 `==` `!=` `<` `<=` `>` `>=` are comparison, and `??` is coalescing.
 
@@ -493,7 +516,7 @@ negation, whose word form is `not` (§20). `+` `-` `*` `/` `%` are arithmetic,
 terminal in this list, a keyword, an identifier, or a literal.
 
 **Spec-3.15** The multi-character tokens `??`, `->`, `==`, `!=`, `<=`, `>=`,
-`==`, `//`, `/*`, `*/` MUST be lexed as single tokens. The lexer MUST use
+`//`, `/*`, `*/` MUST be lexed as single tokens. The lexer MUST use
 longest-match. The two-character tokens `&&` and `||` are not tokens and MUST
 be rejected (Spec-6.52).
 
@@ -986,12 +1009,12 @@ two apart without any side channel. A field whose content is `unparsed` or
 `failed` blocks submission (§10.4) and never reaches an output document.
 
 **Spec-4.36 (numbers on the wire).** A `number` or an `integer` value MUST be
-serialised in canonical decimal form (Spec-5.32) without passing through binary
-floating point. A serialiser that cannot carry the canonical form exactly (for
-example, a JSON encoder limited to IEEE 754 doubles) MUST emit a JSON string
-and the runtime MUST declare that it does. When a `number` or an `integer` is
-emitted as a JSON string, the string MUST be the canonical decimal form and
-nothing else.
+serialised as a JSON string carrying the canonical decimal form (Spec-5.32),
+and MUST NOT pass through binary floating point. The string MUST be the
+canonical decimal form and nothing else. There is no second wire form: a JSON
+number cannot carry a decimal128 value without loss, so a runtime that could
+emit one would emit a different output document from a runtime that could not,
+and Spec-15.6 would have nothing to say.
 
 ### 4.11 Localisation
 
@@ -1759,10 +1782,12 @@ lookup; it is exactly the kind of magic that G3 forbids.
 
 **Spec-6.22** `$now` and all `$`-prefixed builtins are read-only.
 
-**Spec-6.23** References below the `$` namespace are resolved at runtime and
-are exempt from static reference checking. A `$`-path that does not resolve
-yields `null` (Spec-2.4). The runtime MUST provide `$env.locale`; MAY provide
-`$env.api`, `$env.user.*`, and other environment-specific values.
+**Spec-6.23** A `$`-path that does not resolve yields `null` (§6.3). A runtime
+MUST report every unresolved `$`-path it evaluated as the warning `W-REF-01`,
+naming the path, so that a typo is visible rather than silent. The warning MUST
+NOT change the data-plane value, which stays absent. The runtime MUST provide
+`$env.locale`; MAY provide `$env.api`, `$env.user.*`, and other
+environment-specific values.
 
 #### 6.3.1 The subject value `self`
 
@@ -1872,7 +1897,7 @@ error value.
 
 **Spec-6.33** The power in `pmt` is defined for integer exponents only, by
 left-to-right binary square-and-multiply in `number` arithmetic with each
-product correctly rounded (§5.6); `x^(-n)` is `1 / x^n`. Fixing the sequence of
+product correctly rounded (Spec-5.28); `x^(-n)` is `1 / x^n`. Fixing the sequence of
 roundings is what lets two runtimes agree on every digit of a payment.
 
 **Spec-6.34** `age(d)` returns the number of whole calendar years between the
@@ -2188,7 +2213,7 @@ with `optionsFrom` (§4.7), and one that must render as a radio group adds
 > `ident_option` syntax already carries their labels (§4.4), so a `choice` that
 > also declared `options` would state the same set twice. A remote option set is
 > a different fact from a closed one, and it belongs to the `field` that
-> §4.26–§4.28 already govern.
+> §4.7 and §8.1 already govern.
 
 ### 7.5 `section` and `page`
 
@@ -2203,10 +2228,9 @@ page "applicant" {
 ```
 
 **Spec-7.14** `section` and `page` are presentation-only. They MUST NOT appear
-in output data and MUST NOT introduce a data level. A field inside
-`section address` is addressed as `address` is not a valid path prefix — the
-field's path is its own name relative to the nearest data-bearing ancestor
-(Spec-6.20).
+in output data and MUST NOT introduce a data level. Neither is a path prefix:
+a field inside `section address` is addressed by its own name, relative to the
+nearest data-bearing ancestor (Spec-6.20).
 
 **Spec-7.15** A `page` MAY declare `when`, making it skippable. A runtime MUST
 skip an unsatisfied page without blocking navigation past it, and MUST NOT count
@@ -2891,7 +2915,7 @@ decidable, a `custom` constraint, a constraint whose guard is not `true` — is
 
 **Spec-10.25** A field whose constraints are all **guarded** is satisfiable at
 tier A1: a guard that is not exactly `true` means the constraint does not
-bind (Spec-5.26), and a constraint that does not bind cannot make a field
+bind (Spec-5.10), and a constraint that does not bind cannot make a field
 unsatisfiable.
 
 #### 10.6.2 Tier A2 — guarded and cross-field satisfiability
@@ -3320,6 +3344,7 @@ stable `code`, a `message`, and a `location`.
 | `W-SAT-01` | field is provably never applicable | Spec-10.28 — a dead field |
 | `W-BUILTIN-01` | deprecated builtin used | Spec-6.31 — `ifNull`, `iif` |
 | `W-REL-01` | two relation equations are not mutually consistent | Spec-8.17 — tier A2, best-effort |
+| `W-REF-01` | a `$`-path did not resolve | Spec-6.23 — the data-plane value stays absent |
 
 ### 14.8 Error object format
 
@@ -3359,7 +3384,7 @@ diagnoses and a linter that reports them identically is not useful.
 | **1** | + Reactive engine, validation, output schema (§9, §10) | Headless validator, API backend |
 | **2** | + All builtins, i18n, a11y metadata generation | Web renderer, React Native |
 | **3** | + `source`, `action`, offline queue, pending states | Full client runtime |
-| **4** | + Multi-platform conformance to §15.4 | Shipping product |
+| **4** | + Multi-platform conformance to Spec-15.6 | Shipping product |
 
 **Spec-15.1** An implementation MUST declare its level. It MUST NOT claim a
 level whose requirements it does not meet.

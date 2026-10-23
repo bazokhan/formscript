@@ -125,7 +125,8 @@ export class Engine {
   readonly model: FormModel;
   /** The static diagnostics of the document, including cycle detection. */
   readonly diagnostics: Diagnostic[] = [];
-
+  /** The `$`-paths that did not resolve in the current transaction (Spec-6.23). */
+  private readonly unresolvedNamespacePaths = new Set<string>();
   private state = new RuntimeState();
   private graph: DependencyGraph;
   private holders = new Map<string, string>();
@@ -336,6 +337,10 @@ export class Engine {
         return this.failedTransaction(allDiagnostics, notices);
       }
     }
+
+    // A `$`-path that did not resolve is absent, not an error; the warning
+    // is what makes a typo visible (Spec-6.23).
+    allDiagnostics.push(...this.unresolvedPathDiagnostics());
 
     // Step 6: validity.
     const choiceFailure = this.checkChoiceSets();
@@ -741,12 +746,51 @@ export class Engine {
     return elements;
   }
 
+  /**
+   * A `$env` or `$user` path, recorded when it does not resolve (Spec-6.23).
+   *
+   * The value stays absent; the warning is what makes the absence visible.
+   * A path that resolves later leaves the set.
+   */
+  private resolveEnvironmentPath(
+    namespace: string,
+    values: Readonly<Record<string, unknown>>,
+    path: readonly string[],
+  ): unknown {
+    const value = readPath(values, path);
+    const key = `$${namespace}.${path.join('.')}`;
+    if (value === undefined) {
+      this.unresolvedNamespacePaths.add(key);
+      return UNKNOWN;
+    }
+    this.unresolvedNamespacePaths.delete(key);
+    return value;
+  }
+
+  /**
+   * The warnings for the `$`-paths that did not resolve in this transaction
+   * (Spec-6.23).
+   */
+  private unresolvedPathDiagnostics(): Diagnostic[] {
+    const diagnostics: Diagnostic[] = [];
+    for (const path of [...this.unresolvedNamespacePaths].sort()) {
+      diagnostics.push(
+        diagnostic('W-REF-01', {
+          message: `'${path}' did not resolve`,
+          severity: 'warning',
+          path,
+        }),
+      );
+    }
+    return diagnostics;
+  }
+
   private resolveNamespace(namespace: string, path: readonly string[]): unknown {
     if (namespace === 'env') {
-      return readPath(this.options.environment ?? {}, path) ?? UNKNOWN;
+      return this.resolveEnvironmentPath('env', this.options.environment ?? {}, path);
     }
     if (namespace === 'user') {
-      return readPath(this.options.user ?? {}, path) ?? UNKNOWN;
+      return this.resolveEnvironmentPath('user', this.options.user ?? {}, path);
     }
     if (namespace === 'form') {
       const first = path[0];

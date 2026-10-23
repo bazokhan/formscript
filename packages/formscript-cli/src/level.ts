@@ -133,7 +133,7 @@ export function levelReport(root: string = REPO_ROOT): LevelReport {
     },
     {
       level: 4,
-      requires: 'Multi-platform conformance to §15.4',
+      requires: 'Multi-platform conformance to Spec-15.6',
       met: declaration.platforms.length > 1,
       evidence: [
         `the platforms are: ${declaration.platforms.join(', ')}`,

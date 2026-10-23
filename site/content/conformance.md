@@ -21,11 +21,11 @@ actually contains. A test fails if the declared level is not supported.
 
 | Level | Requires | Status |
 |---|---|---|
-| 0 | Lexer, parser, semantic analysis, error catalogue | **met** — the catalogue defines 78 codes |
+| 0 | Lexer, parser, semantic analysis, error catalogue | **met** — the catalogue defines 79 codes |
 | 1 | Reactive engine, validation, output schema | **met** — §18.5 drives the flagship to one output document |
 | 2 | All builtins, i18n, a11y metadata generation | **met** — all 67 builtins of §6.4 |
 | 3 | `source`, `action`, offline queue, pending states | **met** — the runtime resolves, executes and queues |
-| 4 | Multi-platform conformance to §15.4 | **not claimed** |
+| 4 | Multi-platform conformance to Spec-15.6 | **not claimed** |
 
 Level 4 needs two independent runtimes that produce identical field values,
 validity states, validation error codes and output documents for a fixed
@@ -101,7 +101,10 @@ is missing:
 - The `optionsFrom` **option set** is modelled in the dependency graph but not
   materialised.
 - `state` blocks are parsed but are not exposed to expressions.
-- The §18.2 runner checks that the expected code is *among* the reported
-  codes; it does not enforce that the row yields exactly one code.
+- The §18.2 runner checks that the expected code is the **first** error reported
+  for the row (Spec-18.2), not merely one of the codes. It does not require the
+  row to yield exactly one code: the `options`/`optionsFrom` row reports
+  `E-CONFLICT-06` and then `E-REF-01`, because the fragment also names a source
+  it never declares.
 
 These are recorded in the implementation's progress log, not hidden.

@@ -15,7 +15,10 @@ export interface SpecEntry {
   readonly section: string;
   readonly sectionTitle: string;
   readonly title: string;
+  /** Plain text, for the search index. */
   readonly text: string;
+  /** Markdown source of the statement, for rendering. */
+  readonly body: string;
 }
 
 export interface Example {
@@ -180,22 +183,31 @@ export function readSpecMap(root: string): { readonly entries: readonly SpecEntr
     const id = `Spec-${chapter}.${number}`;
     const title = (match[3] ?? '').trim();
 
-    const paragraph: string[] = [];
-    let cursor = index;
     let rest = line.slice(line.indexOf('**', line.indexOf('**') + 2) + 2).trim();
     if (rest.startsWith('.')) rest = rest.slice(1).trim();
-    if (rest.length > 0) paragraph.push(rest);
+
+    const body: string[] = [];
+    if (rest.length > 0) body.push(escapeAngleBrackets(rest));
+
+    let cursor = index;
     while (cursor + 1 < lines.length) {
       const next = lines[cursor + 1] ?? '';
-      if (next.trim().length === 0) {
-        if (paragraph.length > 0) break;
-        cursor += 1;
+      if (endsStatement(next)) break;
+      if (next.trim() === '---') break;
+      if (next.startsWith('>')) break;
+      if (next.startsWith('```')) {
+        // A code block belongs to the statement only when the statement introduces it.
+        if (!lastProseLine(body).endsWith(':')) break;
+        const fence = consumeFence(lines, cursor + 1);
+        body.push(...fence.lines);
+        cursor = fence.end;
         continue;
       }
-      if (next.startsWith('**') || next.startsWith('#') || next.startsWith('>')) break;
-      paragraph.push(next.trim());
+      body.push(escapeAngleBrackets(next));
       cursor += 1;
     }
+
+    while (body.length > 0 && body[body.length - 1]?.trim() === '') body.pop();
 
     const section = findSection(sectionTitles, chapter);
     entries.push({
@@ -204,13 +216,72 @@ export function readSpecMap(root: string): { readonly entries: readonly SpecEntr
       section: section.number,
       sectionTitle: section.title,
       title,
-      text: paragraph.join(' ').replace(/\s+/g, ' ').trim(),
+      text: plainText(body.join('\n')),
+      body: body.join('\n'),
     });
 
     index = cursor;
   }
 
   return { entries };
+}
+
+const STATEMENT_START = /^\*\*Spec-(\d+)\.(\d+[a-z]?)(?:\s*\([^)]*\))?\.?\*\*/;
+const HEADING_START = /^#{1,6}\s/;
+const BOLD_LABEL = /^\*\*[^*]+\*\*$/;
+
+function endsStatement(line: string): boolean {
+  if (STATEMENT_START.test(line)) return true;
+  if (HEADING_START.test(line)) return true;
+  // A line that is nothing but a bold phrase is a label for what follows, not a
+  // continuation of the sentence before it.
+  return BOLD_LABEL.test(line.trim());
+}
+
+/** The last line of the statement that is not blank. */
+function lastProseLine(body: readonly string[]): string {
+  for (let index = body.length - 1; index >= 0; index -= 1) {
+    const line = body[index] ?? '';
+    if (line.trim() !== '') return line.trim();
+  }
+  return '';
+}
+
+function consumeFence(lines: readonly string[], start: number): { lines: string[]; end: number } {
+  const collected: string[] = [];
+  let cursor = start;
+  while (cursor < lines.length) {
+    const current = lines[cursor] ?? '';
+    collected.push(current);
+    cursor += 1;
+    if (current.startsWith('```')) break;
+  }
+  return { lines: collected, end: cursor - 1 };}
+
+/** Strips markdown syntax so the text can be searched and previewed as prose. */
+function plainText(markdown: string): string {
+  return markdown
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`([^`]*)`/g, '$1')
+    .replace(/\*\*([^*]*)\*\*/g, '$1')
+    .replace(/\*([^*]*)\*/g, '$1')
+    .replace(/^\s*[-*+]\s+/gm, ' ')
+    .replace(/^\s*\d+[.)]\s+/gm, ' ')
+    .replace(/^\s*\|/gm, ' ')
+    .replace(/\|/g, ' ')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * The specification writes placeholders as `<expression>` and `<d>`. A markdown
+ * renderer would read those as HTML tags and drop them, so they are escaped.
+ * Code blocks are left alone: a highlighter wants the raw text.
+ */
+function escapeAngleBrackets(text: string): string {
+  return text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 function findSection(
