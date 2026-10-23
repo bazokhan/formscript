@@ -17,7 +17,7 @@ RUN npm ci --no-audit --no-fund
 COPY tsconfig.json tsconfig.base.json tsconfig.site.json tsconfig.scripts.json ./
 COPY scripts/ ./scripts/
 COPY site/ ./site/
-COPY FormScript-Language-Specification-v2_0_0-r7.md ./
+COPY FormScript-Language-Specification.md ./
 
 # The packages resolve each other through their built entry points, so the
 # workspace has to be compiled before the site tooling imports it.
