@@ -51,6 +51,12 @@ It deploys as a static site — `Dockerfile` and `deploy/nginx.conf` build it
 and serve it with nginx, and the canonical URL is
 `https://formscript.trugraph.io`.
 
+**It is deployed.** The site runs on Coolify, in the project *Websites*, on the
+server `contabo_vps`, behind the Traefik proxy that terminates TLS. The
+canonical host is wired to the same container and its certificate is issued by
+the proxy's own ACME resolver; the host name resolves once the DNS record
+exists.
+
 ## The command line
 
 ```bash

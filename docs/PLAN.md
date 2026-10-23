@@ -3,7 +3,9 @@
 A phased plan for building a reference implementation of the FormScript Language
 Specification v2.0.0 (Draft r5 → r7) as a packages monorepo.
 
-**Status:** in progress — see [`PROGRESS.md`](./PROGRESS.md) for the running log.
+**Status:** the implementation, the conformance suite and the documentation
+website are complete and deployed — see [`PROGRESS.md`](./PROGRESS.md) for the
+running log.
 
 ---
 
@@ -38,6 +40,7 @@ Specification v2.0.0 (Draft r5 → r7) as a packages monorepo.
 | **P6** | Validation + reactive engine | §18.4 "must compile" rows pass; §17.2 flagship produces one output document | done |
 | **P7** | i18n, a11y, render intents, profile, runtime | §11–§15 obligations implemented and tested | done |
 | **P8** | Conformance suite + CLI + docs | `npm run verify:all` green; CLI usable end-to-end | done |
+| **P9** | Documentation website + deployment | The site builds from the repository and is served under its canonical URL | done — the site is deployed; the canonical host awaits its DNS record |
 
 Phases are ordered by dependency, not by size. Each phase ends with a
 verification cycle before the next begins.
@@ -178,6 +181,24 @@ Dependency direction is strictly downward: `errors` ← `ast` ← `lexer`/`parse
 * `@formscript/cli` — `formscript lint`, `formscript ast`, `formscript run`,
   `formscript conformance`, `formscript spec-lint`, `formscript errors`.
 * Documentation per package, plus a top-level architecture document.
+
+### P9 — Documentation website and deployment
+
+* The site is **generated from the repository**: the guide pages are Markdown
+  under `site/content`, the package pages are each package's README plus the
+  public API extracted from its source, and the specification page lists every
+  normative statement. The site cannot drift from the code, because it is built
+  from the code.
+* The **playground runs the implementation**. The browser bundle is compiled
+  from the packages, its cross-package specifiers are rewritten to relative
+  paths at build time, and the build fails if a form does not lex, parse,
+  analyse and evaluate correctly inside that bundle.
+* The deployment is a static image: `Dockerfile` builds the site, nginx serves
+  it, and `deploy/nginx.conf` gives clean URLs, gzip and security headers.
+* The site is deployed on Coolify — project *Websites*, server `contabo_vps` —
+  and the canonical host `formscript.trugraph.io` is already wired to the
+  container's Traefik router, so the certificate is issued as soon as the
+  domain resolves.
 
 ---
 
