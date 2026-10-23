@@ -5,7 +5,7 @@ Specification v2.0.0 (Draft r5 → r7) as a packages monorepo.
 
 **Status:** the implementation, the conformance suite and the documentation
 website are complete and deployed — see [`PROGRESS.md`](./PROGRESS.md) for the
-running log.
+running log. The remaining open items are listed at the end of that log.
 
 ---
 
