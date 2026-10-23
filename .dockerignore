@@ -1,0 +1,24 @@
+# Keep the build context small and reproducible: the image builds from source.
+.git
+.gitignore
+.github
+
+# Dependencies are installed inside the image.
+node_modules
+packages/*/node_modules
+
+# Build output from the host must never leak into the image.
+packages/*/dist
+site/build
+site/dist
+coverage
+*.tsbuildinfo
+*.tsbuildinfo.*
+
+# Local tooling noise.
+.vscode
+.idea
+.cursor
+.cursorrules
+*.log
+npm-debug.log*
