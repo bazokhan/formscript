@@ -1,0 +1,81 @@
+// title: Exact decimal arithmetic
+// description: Numbers are decimal128, not binary floating point; the canonical decimal form is what reaches the wire.
+
+form invoice version = "2.0" {
+  text {
+    "i.unit": "Unit price"
+    "i.quantity": "Quantity"
+    "i.subtotal": "Subtotal"
+    "i.rate": "Discount"
+    "i.discount": "Discount amount"
+    "i.total": "Total"
+    "i.vat": "VAT at 20%"
+    "i.grand": "Grand total"
+    "i.monthly": "Monthly instalment over 12 months"
+  }
+
+  field unit_price {
+    type = number
+    label = t("i.unit")
+    default = 19.99
+  }
+
+  field quantity {
+    type = integer
+    label = t("i.quantity")
+    default = 3
+  }
+
+  field subtotal {
+    type = number
+    label = t("i.subtotal")
+    value = unit_price * quantity
+  }
+
+  field discount_rate {
+    type = number
+    label = t("i.rate")
+    default = 0.075
+  }
+
+  field discount {
+    type = number
+    label = t("i.discount")
+    value = round(subtotal * discount_rate, 2)
+  }
+
+  field total {
+    type = number
+    label = t("i.total")
+    value = subtotal - discount
+  }
+
+  field vat {
+    type = number
+    label = t("i.vat")
+    value = round(total * 0.2, 2)
+  }
+
+  field grand_total {
+    type = number
+    label = t("i.grand")
+    value = total + vat
+  }
+
+  field monthly {
+    type = number
+    label = t("i.monthly")
+    value = round(grand_total / 12, 2)
+  }
+
+  output {
+    unit_price: number
+    quantity: integer
+    subtotal: number
+    discount: number
+    total: number
+    vat: number
+    grand_total: number
+    monthly: number
+  }
+}

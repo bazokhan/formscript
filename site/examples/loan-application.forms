@@ -1,0 +1,66 @@
+// title: A loan application
+// description: A group contributes an object to the output document, a payment is computed from a rate, and a guarantor is asked for only when it is needed.
+
+form loan_application version = "2.0" {
+  text {
+    "applicant.first": "First name"
+    "applicant.last": "Last name"
+    "applicant.income": "Annual income"
+    "applicant.term": "Term in months"
+    "applicant.monthly": "Monthly payment"
+    "applicant.guarantor": "Guarantor name"
+    "applicant.consent": "The applicant agrees to a credit check"
+  }
+
+  group applicant {
+    field first_name {
+      type = string
+      label = t("applicant.first")
+      required = true
+    }
+    field last_name {
+      type = string
+      label = t("applicant.last")
+      required = true
+    }
+    field annual_income {
+      type = number
+      label = t("applicant.income")
+      validate { min = 0 }
+    }
+    field term {
+      type = integer
+      label = t("applicant.term")
+      default = 60
+    }
+    field monthly {
+      type = number
+      label = t("applicant.monthly")
+      value = pmt(0.05 / 12, term, annual_income)
+    }
+  }
+
+  group guarantor {
+    field guarantor_name {
+      type = string
+      label = t("applicant.guarantor")
+      when = applicant.annual_income > 10000
+    }
+    field guarantor_consent {
+      type = boolean
+      label = t("applicant.consent")
+      when = applicant.annual_income > 10000
+      validate { accepted }
+    }
+  }
+
+  output {
+    applicant.first_name: string
+    applicant.last_name: string
+    applicant.annual_income: number
+    applicant.term: integer
+    applicant.monthly: number
+    guarantor.guarantor_name: string
+    guarantor.guarantor_consent: boolean
+  }
+}

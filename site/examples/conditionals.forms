@@ -1,0 +1,59 @@
+// title: Conditionals and applicability
+// description: A `when` guard makes an entity applicable; an inapplicable entity is absent from the output document, not null.
+
+form checkout version = "2.0" {
+  text {
+    "c.delivery": "Delivery"
+    "c.address": "Delivery address"
+    "c.postcode": "Postcode"
+    "c.point": "Collection point"
+    "c.note": "A note for the courier"
+    "c.gift": "Gift message"
+  }
+
+  field delivery {
+    type = enum("standard" = "Standard", "express" = "Express", "collect" = "Collect in store")
+    label = t("c.delivery")
+    default = "standard"
+  }
+
+  field address_line {
+    type = string
+    label = t("c.address")
+    when = delivery != "collect"
+  }
+
+  field postcode {
+    type = string
+    label = t("c.postcode")
+    when = delivery != "collect"
+    validate { pattern = "^[A-Z]{2}[0-9] [0-9][A-Z]{2}$" }
+  }
+
+  field collection_point {
+    type = string
+    label = t("c.point")
+    when = delivery == "collect"
+  }
+
+  field express_note {
+    type = string
+    label = t("c.note")
+    when = delivery == "express"
+  }
+
+  field gift_message {
+    type = string
+    label = t("c.gift")
+    when = delivery != "collect" and delivery != "express"
+  }
+
+  output {
+    delivery: enum("standard", "express", "collect")
+    address_line: string
+    postcode: string
+    collection_point: string
+    express_note: string
+    gift_message: string
+  }
+}

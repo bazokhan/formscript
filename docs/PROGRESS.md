@@ -401,3 +401,69 @@ canonical decimal (Spec-4.36, rows 22 and 23).
 - `state` blocks are parsed but are not exposed to expressions.
 - The `run` command applies input assignments only: it does not mutate a
   repeat, drive an `action`, or fetch a `source`.
+
+---
+
+## Cycle 4 — The documentation website
+
+**Status:** complete. The site is built, verified in a browser, and deployable.
+
+### What was done
+
+**A documentation website, built from the repository.** `site/` holds the
+source: `site/content/*.md` for the guide, `site/examples/*.forms` for the
+gallery, and `site/static/` for the stylesheet and the playground. The
+build (`scripts/build-site.ts`) renders the Markdown with `marked`, highlights
+the code with `highlight.js` — including a custom `forms` dialect — and writes
+28 pages into `site/dist`.
+
+**Every package and every feature is documented, by construction.** The
+package pages are generated from each package's own README, with its
+specification sections, its dependencies and its **complete public API** — the
+exported symbols are extracted from the sources at build time, so the
+reference cannot drift from the code. The specification page is generated from
+the specification itself: all 312 normative statements, chapter by chapter,
+with the text that binds an implementation.
+
+**The playground runs the reference implementation.** The seventeen
+browser-safe packages — every package that does not touch the filesystem — are
+compiled to JavaScript and loaded in the page as native ES modules. A form
+typed into the playground is lexed, parsed, analysed and executed by the same
+code the conformance suite runs. The output document it prints is byte for
+byte what the command line prints.
+
+The cross-package specifiers are rewritten to relative paths at build time
+rather than resolved with an import map: import maps are not available in
+every browser, and a relative path is.
+
+**The build fails if the bundle does not work.** `scripts/check-browser-bundle.ts`
+loads the built bundle and runs a form through it — lex, parse, analyse,
+evaluate — before the site is written. It is a gate, not a smoke test.
+
+**The examples are exemplary.** All seven lint with 0 errors and 0 warnings:
+the loan application, every constraint kind, repeats/groups/choices,
+comprehensions, conditionals, internationalization and exact decimal
+arithmetic. Writing them is what surfaced the difference between a `section`
+and a `group` — the first adds no data level, the second does.
+
+### Verification performed
+
+| Check | Command | Result |
+|---|---|---|
+| Specification consistency | `npm run verify:spec` | 0 errors, 0 warnings, 19 notes |
+| Build, source, test and script typecheck | `npm run typecheck` | exit 0 |
+| Lint | `npm run lint` | 0 findings |
+| Unit tests | `npx vitest run` | 718 passed / 20 files |
+| Conformance suite | `npm run conformance` | 101 passed, 0 failed |
+| Browser bundle | `npm run build:site` | 4 checks passed |
+| The site itself | a browser | 28 pages, playground executes forms |
+
+### Open obligations carried into Cycle 5
+
+- The site is **not yet deployed**. `Dockerfile` and `deploy/nginx.conf` are
+  ready and the canonical URL is `https://formscript.trugraph.io`, but the
+  Coolify instance needs an API token or SSH access to create the service.
+- The examples gallery is static. Each example links into the playground, but
+  the gallery itself does not execute.
+- The §18.2 runner's strictness, and the engine's `action` and `source`
+  gaps, are unchanged from Cycle 3.

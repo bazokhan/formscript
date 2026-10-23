@@ -1,0 +1,49 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "packages",
+    "outDir": "site/build/js",
+    "tsBuildInfoFile": "site/build/.tsbuildinfo",
+    "noEmit": false,
+    "sourceMap": false,
+    "baseUrl": ".",
+    "paths": {
+      "@formscript/a11y": ["packages/formscript-a11y/src/index.ts"],
+      "@formscript/analyzer": ["packages/formscript-analyzer/src/index.ts"],
+      "@formscript/ast": ["packages/formscript-ast/src/index.ts"],
+      "@formscript/cost": ["packages/formscript-cost/src/index.ts"],
+      "@formscript/decimal": ["packages/formscript-decimal/src/index.ts"],
+      "@formscript/engine": ["packages/formscript-engine/src/index.ts"],
+      "@formscript/errors": ["packages/formscript-errors/src/index.ts"],
+      "@formscript/evaluator": ["packages/formscript-evaluator/src/index.ts"],
+      "@formscript/i18n": ["packages/formscript-i18n/src/index.ts"],
+      "@formscript/lexer": ["packages/formscript-lexer/src/index.ts"],
+      "@formscript/parser": ["packages/formscript-parser/src/index.ts"],
+      "@formscript/profile": ["packages/formscript-profile/src/index.ts"],
+      "@formscript/render": ["packages/formscript-render/src/index.ts"],
+      "@formscript/runtime": ["packages/formscript-runtime/src/index.ts"],
+      "@formscript/scope": ["packages/formscript-scope/src/index.ts"],
+      "@formscript/types": ["packages/formscript-types/src/index.ts"],
+      "@formscript/validation": ["packages/formscript-validation/src/index.ts"]
+    }
+  },
+  "include": [
+    "packages/formscript-a11y/src/**/*.ts",
+    "packages/formscript-analyzer/src/**/*.ts",
+    "packages/formscript-ast/src/**/*.ts",
+    "packages/formscript-cost/src/**/*.ts",
+    "packages/formscript-decimal/src/**/*.ts",
+    "packages/formscript-engine/src/**/*.ts",
+    "packages/formscript-errors/src/**/*.ts",
+    "packages/formscript-evaluator/src/**/*.ts",
+    "packages/formscript-i18n/src/**/*.ts",
+    "packages/formscript-lexer/src/**/*.ts",
+    "packages/formscript-parser/src/**/*.ts",
+    "packages/formscript-profile/src/**/*.ts",
+    "packages/formscript-render/src/**/*.ts",
+    "packages/formscript-runtime/src/**/*.ts",
+    "packages/formscript-scope/src/**/*.ts",
+    "packages/formscript-types/src/**/*.ts",
+    "packages/formscript-validation/src/**/*.ts"
+  ]
+}
