@@ -14,11 +14,12 @@
     "build": "tsc -b",
     "clean": "tsc -b --clean",
     "typecheck": "tsc -b && tsc -p tsconfig.test.json",
+    "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "verify:spec": "tsx packages/formscript-spec-lint/src/cli.ts",
-    "verify:all": "npm run verify:spec && npm run typecheck && npm run test",
+    "verify:all": "npm run verify:spec && npm run typecheck && npm run lint && npm run test",
     "conformance": "tsx packages/formscript-conformance/src/cli.ts",
     "formscript": "tsx packages/formscript-cli/src/bin.ts"
   },

@@ -11,7 +11,6 @@ import {
   normalizeValue,
   numberLiteral,
   strictEquals,
-  toDisplayString,
   truthOf,
   valueOfTruth,
 } from './value.js';
@@ -56,7 +55,7 @@ export class Evaluator {
       case 'literal':
         return this.evaluateLiteral(expression);
       case 'identifier':
-        return this.evaluateIdentifier(expression.name, expression.span);
+        return this.evaluateIdentifier(expression.name);
       case 'self':
         return normalizeValue(this.env.subject());
       case 'now':
@@ -123,7 +122,7 @@ export class Evaluator {
     }
   }
 
-  private evaluateIdentifier(name: string, span: SourceSpan): unknown {
+  private evaluateIdentifier(name: string): unknown {
     if (name === '$this') {
       const bound = this.locals.get('$this');
       return bound === undefined ? UNKNOWN : bound;

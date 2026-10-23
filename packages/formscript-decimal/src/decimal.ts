@@ -364,14 +364,7 @@ export class Decimal {
     const exponent = other.toBigInt();
     if (exponent === 0n) return Decimal.ONE;
     const negative = exponent < 0n;
-    let remaining = negative ? -exponent : exponent;
-    let result = Decimal.ONE;
-    let base: Decimal = this;
-    while (remaining > 0n) {
-      if (remaining & 1n) result = Decimal.multiplyWithinRange(result, base);
-      remaining >>= 1n;
-      if (remaining > 0n) base = Decimal.multiplyWithinRange(base, base);
-    }
+    const result = Decimal.integerPower(this, negative ? -exponent : exponent);
     return negative ? Decimal.ONE.div(result) : result;
   }
 
@@ -488,6 +481,18 @@ export class Decimal {
       );
     }
     return left.mul(right);
+  }
+
+  private static integerPower(base: Decimal, exponent: bigint): Decimal {
+    let remaining = exponent;
+    let result = Decimal.ONE;
+    let factor = base;
+    while (remaining > 0n) {
+      if (remaining & 1n) result = Decimal.multiplyWithinRange(result, factor);
+      remaining >>= 1n;
+      if (remaining > 0n) factor = Decimal.multiplyWithinRange(factor, factor);
+    }
+    return result;
   }
 
   private static make(coefficient: bigint, exponent: number): Decimal {

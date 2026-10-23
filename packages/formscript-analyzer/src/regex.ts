@@ -7,7 +7,7 @@
 
 const FORBIDDEN: readonly { readonly test: RegExp; readonly reason: string }[] = [
   { test: /\\[1-9]/, reason: 'backreferences are not in the RE2 dialect' },
-  { test: /\(\?(?:=|\!|<=|<!)/, reason: 'lookaround is not in the RE2 dialect' },
+  { test: /\(\?(?:=|!|<=|<!)/, reason: 'lookaround is not in the RE2 dialect' },
 ];
 
 export type PatternVerdict = { readonly ok: true } | { readonly ok: false; readonly reason: string };

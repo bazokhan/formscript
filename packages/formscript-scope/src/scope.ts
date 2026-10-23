@@ -3,7 +3,6 @@ import type {
   Document,
   Expression,
   SourceSpan,
-  Statement,
   TypeRef,
 } from '@formscript/ast';
 import { typeRefToDescriptor, type TypeDescriptor } from '@formscript/types';

@@ -101,8 +101,8 @@ Dependency direction is strictly downward: `errors` ← `ast` ← `lexer`/`parse
 
 * npm workspaces root, `tsconfig.base.json` with strict + project references,
   a single Vitest project with workspace aliases.
-* The pre-existing Vite/Docusaurus application is preserved intact under
-  `legacy/` and is not part of the build.
+* The pre-existing Vite/Docusaurus application is removed: it predates the
+  specification, and the git history keeps it.
 
 ### P2 — Foundation
 
@@ -201,8 +201,7 @@ another.
 ## 5. Explicit non-goals
 
 * A renderer UI, a visual editor, or a design system. The spec specifies render
-  *intents* (§15.2), not markup; the legacy application under `legacy/` is
-  frozen and out of scope.
+  *intents* (§15.2), not markup; a renderer is a separate product.
 * A transport implementation. The spec describes *what* to call (§11), never
   how.
 * A general-purpose layout engine (§1.4).

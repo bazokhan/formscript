@@ -76,7 +76,8 @@ until they are true:
 **Phase 1 — the repository became a packages monorepo.**
 
 - npm workspaces root with `packages/*`; the previous Vite/Docusaurus
-  application was moved intact to `legacy/` and is excluded from the build.
+  application was moved aside and is now removed (it predates the
+  specification, and the git history keeps it).
 - Strict TypeScript base config: `NodeNext` resolution, project references,
   `noUncheckedIndexedAccess`, `verbatimModuleSyntax`, `isolatedModules`.
 - A single Vitest project with workspace aliases and a capped worker count

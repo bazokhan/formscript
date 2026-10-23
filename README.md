@@ -99,12 +99,12 @@ evaluator's, and reports each level against the evidence in the repository. A
 test (`packages/formscript-cli/test/level.test.ts`) fails if the declared level
 is not supported.
 
-## The legacy application
+## What came before
 
-`legacy/` holds the earlier Vite + React visual editor and its Docusaurus
-documentation site. It is preserved intact and is **not** part of this build.
-It predates the specification: its JSON configuration format is a different
-thing from the FormScript language, and the two are not interchangeable.
+This repository was a Vite + React visual editor with a Docusaurus site. Both
+were removed: they predate the specification, their JSON configuration format
+is a different thing from the FormScript language, and keeping them was dead
+weight. The git history keeps them — `git log -- legacy/` if you need them.
 
 ## Licence
 
