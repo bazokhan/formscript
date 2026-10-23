@@ -6,7 +6,7 @@ export type {
   A11yViolation,
 } from './requirements.js';
 
-export { buildAccessibleTree, findAccessibleNode } from './tree.js';
+export { buildAccessibleTree, findAccessibleNode, CHOICE_SELECT_THRESHOLD } from './tree.js';
 export type {
   AccessibleNode,
   AccessibleOption,
@@ -23,4 +23,17 @@ export type {
   FieldError,
 } from './summary.js';
 
+export {
+  buildCatalogue,
+  collectEntities,
+  flattenEntities,
+  flattenRenderable,
+  isDataBearing,
+  isRenderable,
+  readOptions,
+  resolveBoolean,
+  resolveCatalogueValue,
+  resolveNumber,
+  resolveText,
+} from './entities.js';
 export type { Entity, EntityKind, OptionSpec, TextCatalogue } from './entities.js';

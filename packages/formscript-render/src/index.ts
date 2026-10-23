@@ -34,12 +34,21 @@ export type {
   PresentationProperty,
   RenderBound,
   RenderDeclaration,
+  RenderDeclarationOptions,
   RenderEntityKind,
   RenderMember,
   RenderOptionsSource,
   RenderPresentation,
+  RenderTextResolver,
   RenderType,
 } from './declaration.js';
+
+export {
+  findRenderNode,
+  flattenRenderNodes,
+  renderFormTree,
+} from './form.js';
+export type { RenderFormTreeOptions, RenderNode } from './form.js';
 
 export {
   computeRenderIntent,

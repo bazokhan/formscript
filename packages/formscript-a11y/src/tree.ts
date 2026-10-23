@@ -61,7 +61,7 @@ export interface AccessibleTreeOptions {
 }
 
 /** A `choice` becomes a select once its option set passes this size (§7.12). */
-const CHOICE_SELECT_THRESHOLD = 6;
+export const CHOICE_SELECT_THRESHOLD = 6;
 
 interface BuildContext {
   readonly locale: string;
