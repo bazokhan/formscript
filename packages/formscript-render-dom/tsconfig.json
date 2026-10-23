@@ -1,0 +1,29 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "tsBuildInfoFile": "./dist/.tsbuildinfo",
+    "lib": ["ES2023", "DOM"]
+  },
+  "include": [
+    "src/**/*.ts"
+  ],
+  "references": [
+    {
+      "path": "../formscript-a11y"
+    },
+    {
+      "path": "../formscript-ast"
+    },
+    {
+      "path": "../formscript-engine"
+    },
+    {
+      "path": "../formscript-render"
+    },
+    {
+      "path": "../formscript-validation"
+    }
+  ]
+}

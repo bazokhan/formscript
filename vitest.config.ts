@@ -22,6 +22,7 @@ export default defineConfig({
       { find: /^@formscript\/parser$/, replacement: pkgSrc('parser') },
       { find: /^@formscript\/profile$/, replacement: pkgSrc('profile') },
       { find: /^@formscript\/render$/, replacement: pkgSrc('render') },
+      { find: /^@formscript\/render-dom$/, replacement: pkgSrc('render-dom') },
       { find: /^@formscript\/runtime$/, replacement: pkgSrc('runtime') },
       { find: /^@formscript\/scope$/, replacement: pkgSrc('scope') },
       { find: /^@formscript\/spec-lint$/, replacement: pkgSrc('spec-lint') },

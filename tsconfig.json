@@ -47,6 +47,9 @@
       "path": "./packages/formscript-render"
     },
     {
+      "path": "./packages/formscript-render-dom"
+    },
+    {
       "path": "./packages/formscript-runtime"
     },
     {

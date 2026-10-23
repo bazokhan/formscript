@@ -6,6 +6,7 @@
     "tsBuildInfoFile": "site/build/.tsbuildinfo",
     "noEmit": false,
     "sourceMap": false,
+    "lib": ["ES2023", "DOM"],
     "baseUrl": ".",
     "paths": {
       "@formscript/a11y": ["packages/formscript-a11y/src/index.ts"],
@@ -21,6 +22,7 @@
       "@formscript/parser": ["packages/formscript-parser/src/index.ts"],
       "@formscript/profile": ["packages/formscript-profile/src/index.ts"],
       "@formscript/render": ["packages/formscript-render/src/index.ts"],
+      "@formscript/render-dom": ["packages/formscript-render-dom/src/index.ts"],
       "@formscript/runtime": ["packages/formscript-runtime/src/index.ts"],
       "@formscript/scope": ["packages/formscript-scope/src/index.ts"],
       "@formscript/types": ["packages/formscript-types/src/index.ts"],
@@ -41,6 +43,7 @@
     "packages/formscript-parser/src/**/*.ts",
     "packages/formscript-profile/src/**/*.ts",
     "packages/formscript-render/src/**/*.ts",
+    "packages/formscript-render-dom/src/**/*.ts",
     "packages/formscript-runtime/src/**/*.ts",
     "packages/formscript-scope/src/**/*.ts",
     "packages/formscript-types/src/**/*.ts",

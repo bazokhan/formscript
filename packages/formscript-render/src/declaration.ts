@@ -100,6 +100,16 @@ export interface RenderPresentation {
   readonly format?: string;
 }
 
+/** Resolves a presentation expression to the text a person reads. */
+export type RenderTextResolver = (expression: Expression | undefined) => string | undefined;
+
+export interface RenderDeclarationOptions {
+  /** Resolves a `t("key")` call to the text the catalogue holds for it. */
+  readonly resolveText?: RenderTextResolver;
+  /** The identity used when the block declares none. */
+  readonly idFallback?: string;
+}
+
 /** Extracts the presentation plane; the data plane never reads these (§12.6). */
 export function presentationPlane(declaration: RenderDeclaration): RenderPresentation {
   return {
@@ -182,7 +192,10 @@ function identifierName(expr: Expression | undefined): string | undefined {
 }
 
 /** Reads a block into a declaration; only written-down values are resolved. */
-export function renderDeclarationFromBlock(block: BlockStatement): RenderDeclaration | undefined {
+export function renderDeclarationFromBlock(
+  block: BlockStatement,
+  settings?: RenderDeclarationOptions,
+): RenderDeclaration | undefined {
   const kind = block.blockKind;
   if (kind === 'state') return undefined;
 
@@ -207,8 +220,11 @@ export function renderDeclarationFromBlock(block: BlockStatement): RenderDeclara
   const optionsSource: RenderOptionsSource | undefined =
     declaredOptions !== undefined ? 'declared' : enumOptions !== undefined ? 'enum-type' : undefined;
 
-  const label = literalString(attributes.get('label'));
-  const id = literalString(attributes.get('id')) ?? block.name;
+  const text = (expression: Expression | undefined): string | undefined =>
+    literalString(expression) ?? settings?.resolveText?.(expression);
+
+  const label = text(attributes.get('label'));
+  const id = text(attributes.get('id')) ?? settings?.idFallback ?? block.name;
 
   return {
     kind,
@@ -223,13 +239,13 @@ export function renderDeclarationFromBlock(block: BlockStatement): RenderDeclara
     derived: attributes.has('value'),
     overridable: literalBoolean(attributes.get('overridable')) ?? false,
     label,
-    hint: literalString(attributes.get('hint')),
-    help: literalString(attributes.get('help')),
-    placeholder: literalString(attributes.get('placeholder')),
-    unit: literalString(attributes.get('unit')),
-    addLabel: literalString(attributes.get('addLabel')),
-    removeLabel: literalString(attributes.get('removeLabel')),
-    format: literalString(attributes.get('format')),
+    hint: text(attributes.get('hint')),
+    help: text(attributes.get('help')),
+    placeholder: text(attributes.get('placeholder')),
+    unit: text(attributes.get('unit')),
+    addLabel: text(attributes.get('addLabel')),
+    removeLabel: text(attributes.get('removeLabel')),
+    format: text(attributes.get('format')),
     inline: literalBoolean(attributes.get('inline')),
     min: literalNumber(attributes.get('min')),
     max: literalNumber(attributes.get('max')),
