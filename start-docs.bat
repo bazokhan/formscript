@@ -1,3 +1,3 @@
 @echo off
-cd docs
-npm start 
+cd legacy\docs
+npm start

@@ -1,0 +1,27 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "tsBuildInfoFile": "./dist/.tsbuildinfo",
+    "paths": {
+      "@formscript/ast": [
+        "../formscript-ast/src/index.ts"
+      ],
+      "@formscript/errors": [
+        "../formscript-errors/src/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "src/**/*.ts"
+  ],
+  "references": [
+    {
+      "path": "../formscript-errors"
+    },
+    {
+      "path": "../formscript-ast"
+    }
+  ]
+}

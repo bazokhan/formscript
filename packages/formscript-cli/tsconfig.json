@@ -1,0 +1,55 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "tsBuildInfoFile": "./dist/.tsbuildinfo"
+  },
+  "include": [
+    "src/**/*.ts"
+  ],
+  "references": [
+    {
+      "path": "../formscript-a11y"
+    },
+    {
+      "path": "../formscript-analyzer"
+    },
+    {
+      "path": "../formscript-ast"
+    },
+    {
+      "path": "../formscript-conformance"
+    },
+    {
+      "path": "../formscript-engine"
+    },
+    {
+      "path": "../formscript-errors"
+    },
+    {
+      "path": "../formscript-evaluator"
+    },
+    {
+      "path": "../formscript-i18n"
+    },
+    {
+      "path": "../formscript-lexer"
+    },
+    {
+      "path": "../formscript-parser"
+    },
+    {
+      "path": "../formscript-runtime"
+    },
+    {
+      "path": "../formscript-spec-lint"
+    },
+    {
+      "path": "../formscript-types"
+    },
+    {
+      "path": "../formscript-validation"
+    }
+  ]
+}

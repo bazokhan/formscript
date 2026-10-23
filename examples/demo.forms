@@ -1,0 +1,32 @@
+form demo version = "2.0" {
+  text {
+    "name.label": "Full name"
+    "age.label": "Age"
+    "greeting.label": "Greeting"
+  }
+
+  section details {
+    field name {
+      type = string
+      label = t("name.label")
+      required = true
+    }
+    field age {
+      type = integer
+      label = t("age.label")
+      validate { min = 0; max = 130 }
+    }
+  }
+
+  field greeting {
+    type = string
+    label = t("greeting.label")
+    value = "Hello, " + name
+  }
+
+  output {
+    name: string
+    age: integer
+    greeting: string
+  }
+}

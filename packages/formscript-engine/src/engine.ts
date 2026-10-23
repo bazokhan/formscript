@@ -1,0 +1,1143 @@
+import type { Document, Expression } from '@formscript/ast';
+import { Decimal } from '@formscript/decimal';
+import { diagnostic, type Diagnostic } from '@formscript/errors';
+import { ERROR, Evaluator, isError, type EvaluationEnvironment } from '@formscript/evaluator';
+import { INAPPLICABLE, UNKNOWN, contentOf, type Content, type TypeDescriptor } from '@formscript/types';
+import {
+  evaluateField,
+  judgeForm,
+  type ConstraintContext,
+  type FormFieldValidation,
+  type FormValidationResult,
+  type ValidationEnvironment,
+  type Violation,
+} from '@formscript/validation';
+import {
+  buildDependencyGraph,
+  collectionNodeId,
+  FORM_VALID_NODE_ID,
+  relationNodeId,
+  valueNodeId,
+  type DependencyGraph,
+  type GraphNode,
+} from './graph.js';
+import {
+  buildFormModel,
+  enclosingRepeat,
+  type FieldModel,
+  type FormModel,
+  type RelationModel,
+} from './model.js';
+import { RuntimeState, type FieldRuntime } from './state.js';
+
+export interface EngineOptions {
+  /** The `$env` values (Spec-5.41). */
+  readonly environment?: Readonly<Record<string, unknown>>;
+  /** The `$user` values. */
+  readonly user?: Readonly<Record<string, unknown>>;
+  /** The transaction timestamp; fixed for the whole transaction (Spec-9.8). */
+  readonly now?: () => Date;
+  readonly locale?: string;
+  readonly text?: (key: string, args: readonly unknown[]) => string | null;
+}
+
+export interface Assignment {
+  readonly path: readonly string[];
+  readonly value: unknown;
+  /** The raw input text, retained when the value cannot be coerced. */
+  readonly raw?: string;
+}
+
+export type RepeatMutation =
+  | { readonly op: 'add' }
+  | { readonly op: 'remove'; readonly index: number }
+  | { readonly op: 'move'; readonly from: number; readonly to: number };
+
+export interface AppliedEffect {
+  readonly kind: 'navigate' | 'notify' | 'focus' | 'reset';
+  readonly value: unknown;
+}
+
+export interface TransactionResult {
+  readonly committed: boolean;
+  readonly diagnostics: readonly Diagnostic[];
+  /** The violations of every field, in document order (Spec-10.5). */
+  readonly violations: readonly Violation[];
+  /** The violations that may be shown now (Spec-10.4). */
+  readonly displayable: readonly Violation[];
+  /** The deferred constraints, reported as `E-VAL-05` (Spec-5.12). */
+  readonly deferred: readonly Violation[];
+  readonly validity: FormValidationResult;
+  /** The projected output document, or `null` when none may be produced. */
+  readonly output: Record<string, unknown> | null;
+  readonly effects: readonly AppliedEffect[];
+  /** The non-blocking notices raised by the transaction (Spec-9.10). */
+  readonly notices: readonly string[];
+}
+
+export interface SnapshotField {
+  readonly path: string;
+  readonly index: number;
+  readonly content: Content;
+  readonly touched: boolean;
+  readonly applicability: 'applicable' | 'inapplicable';
+  readonly source: 'computed' | 'manual';
+  readonly value: unknown;
+}
+
+export interface FormSnapshot {
+  readonly version: string;
+  readonly profile: string;
+  readonly page: string | null;
+  readonly fields: readonly SnapshotField[];
+  readonly relations: readonly { readonly name: string; readonly held: string }[];
+  readonly repeats: readonly { readonly path: string; readonly count: number }[];
+}
+
+interface EvaluationContext {
+  readonly now: Date;
+  readonly instance: number;
+  readonly subject: unknown;
+}
+
+interface InputOutcome {
+  readonly changed: readonly string[];
+  readonly aborted: boolean;
+  readonly diagnostics: Diagnostic[];
+  readonly notices: string[];
+  readonly holdersChanged: boolean;
+}
+
+/** The reactive evaluation engine of §9; the eight steps of Spec-9.6 run in order. */
+export class Engine {
+  readonly model: FormModel;
+  /** The static diagnostics of the document, including cycle detection. */
+  readonly diagnostics: Diagnostic[] = [];
+
+  private state = new RuntimeState();
+  private graph: DependencyGraph;
+  private holders = new Map<string, string>();
+  private currentNow = new Date(0);
+  private formValidity: FormValidationResult = {
+    valid: true,
+    submittable: true,
+    firstFailing: null,
+    invalidFields: [],
+    pendingFields: [],
+    violations: [],
+    deferred: [],
+  };
+  private outputValue: Record<string, unknown> | null = null;
+  private readonly options: EngineOptions;
+
+  constructor(document: Document, options: EngineOptions = {}) {
+    this.options = options;
+    this.model = buildFormModel(document);
+
+    for (const relation of this.model.relations) {
+      this.holders.set(relation.name, relation.hold.join('.'));
+    }
+
+    this.graph = this.buildGraph();
+
+    this.initialize();
+  }
+
+  /** The current validity judgement (Spec-10.13). */
+  get validity(): FormValidationResult {
+    return this.formValidity;
+  }
+
+  /** The last projected output document (Spec-4.35). */
+  get output(): Record<string, unknown> | null {
+    return this.outputValue;
+  }
+
+  /** The content of a field, as an expression sees it (Spec-5.8). */
+  valueOf(path: readonly string[]): unknown {
+    const target = this.targetOf(path);
+    if (!target) return UNKNOWN;
+    return this.readValue(target.entity, target.index);
+  }
+
+  /** The runtime state of a field. */
+  stateOf(path: readonly string[]): FieldRuntime | null {
+    const target = this.targetOf(path);
+    if (!target) return null;
+    return this.state.get(target.entity.key, target.index);
+  }
+
+  /* -------------------------------------------------------------- *
+   * Transactions (§9.3)
+   * -------------------------------------------------------------- */
+
+  /** Applies user input and runs a transaction (Spec-9.6). */
+  applyInput(assignments: readonly Assignment[]): TransactionResult {
+    const backup = this.state;
+    this.state = cloneState(backup);
+    const timestamp = this.beginTransaction();
+
+    const outcome = this.applyInputs(assignments);
+    if (outcome.aborted) {
+      this.state = backup;
+      this.graph = this.buildGraph();
+      return this.failedTransaction(outcome.diagnostics, outcome.notices);
+    }
+    if (outcome.holdersChanged) this.graph = this.buildGraph();
+
+    return this.runTransaction(timestamp, outcome.changed, outcome.diagnostics, outcome.notices);
+  }
+
+  /** Changes the shape of a repeat and runs a transaction (Spec-9.12). */
+  mutateRepeat(path: readonly string[], mutation: RepeatMutation): TransactionResult {
+    const key = path.join('.');
+    const entity = this.model.byKey.get(key);
+    if (!entity || entity.kind !== 'repeat') {
+      return this.failedTransaction(
+        [diagnostic('E-REF-01', { message: `'${key}' is not a repeat`, path: key })],
+        [],
+      );
+    }
+
+    const backup = this.state;
+    this.state = cloneState(backup);
+    const timestamp = this.beginTransaction();
+
+    const changed: string[] = [];
+    const count = this.state.repeatCount(key);
+    const max = entity.declaration?.max ?? null;
+
+    if (mutation.op === 'add') {
+      if (max !== null && count >= max) {
+        this.state = backup;
+        return this.failedTransaction(
+          [
+            diagnostic('E-BOUND-05', {
+              message: `'${key}' already holds its maximum of ${max} elements`,
+              path: key,
+            }),
+          ],
+          [],
+        );
+      }
+      this.state.setRepeatCount(key, count + 1);
+      this.growCells(entity, count + 1);
+    } else if (mutation.op === 'remove') {
+      if (mutation.index < 0 || mutation.index >= count) {
+        this.state = backup;
+        return this.failedTransaction(
+          [diagnostic('E-EVAL-04', { message: `no element at index ${mutation.index}`, path: key })],
+          [],
+        );
+      }
+      this.state.setRepeatCount(key, count - 1);
+      this.removeCellAt(entity, mutation.index);
+    } else if (mutation.from < 0 || mutation.from >= count || mutation.to < 0 || mutation.to >= count) {
+      this.state = backup;
+      return this.failedTransaction(
+        [diagnostic('E-EVAL-04', { message: 'the reorder is out of range', path: key })],
+        [],
+      );
+    } else {
+      this.swapCells(entity, mutation.from, mutation.to);
+    }
+
+    changed.push(collectionNodeId(key));
+    return this.runTransaction(timestamp, changed, [], []);
+  }
+
+  /** Validates and projects the form for submission (Spec-10.13). */
+  submit(): TransactionResult {
+    const timestamp = this.beginTransaction();
+    return this.runTransaction(timestamp, [], [], []);
+  }
+
+  private beginTransaction(): Date {
+    this.currentNow = this.options.now ? this.options.now() : new Date(0);
+    return this.currentNow;
+  }
+
+  private runTransaction(
+    timestamp: Date,
+    changed: readonly string[],
+    diagnostics: Diagnostic[],
+    notices: string[],
+  ): TransactionResult {
+    const allDiagnostics = [...diagnostics];
+
+    // Step 3 and 4: the dirty closure and the topological order.
+    const dirty = this.graph.dirtyFrom([...changed, FORM_VALID_NODE_ID]);
+    const order = this.graph.topologicalOrder(dirty);
+
+    // Step 5: a single evaluation pass (Spec-9.7).
+    for (const nodeId of order) {
+      const node = this.graph.nodeById.get(nodeId);
+      if (!node) continue;
+      const failure = this.evaluateNode(node, timestamp);
+      if (failure) {
+        allDiagnostics.push(failure);
+        return this.failedTransaction(allDiagnostics, notices);
+      }
+    }
+
+    // Step 6: validity.
+    const validity = this.judgeValidity();
+    for (const deferred of validity.deferred) {
+      allDiagnostics.push(
+        diagnostic('E-VAL-05', {
+          message: deferred.message,
+          severity: 'warning',
+          path: deferred.path.join('.'),
+        }),
+      );
+    }
+
+    // Step 7: the output projection.
+    const output = this.projectOutput();
+
+    // Step 8: commit.
+    this.formValidity = validity;
+    this.outputValue = output;
+
+    const effects = this.applyEffects(timestamp);
+
+    return {
+      committed: true,
+      diagnostics: allDiagnostics,
+      violations: validity.violations,
+      displayable: this.displayableViolations(validity),
+      deferred: validity.deferred,
+      validity,
+      output,
+      effects,
+      notices,
+    };
+  }
+
+  private failedTransaction(diagnostics: Diagnostic[], notices: readonly string[]): TransactionResult {
+    return {
+      committed: false,
+      diagnostics,
+      violations: [],
+      displayable: [],
+      deferred: [],
+      validity: this.formValidity,
+      output: this.outputValue,
+      effects: [],
+      notices,
+    };
+  }
+
+  private applyInputs(assignments: readonly Assignment[]): InputOutcome {
+    const changed: string[] = [];
+    const diagnostics: Diagnostic[] = [];
+    const notices: string[] = [];
+    const assignedMembers = new Map<string, string[]>();
+    let holdersChanged = false;
+
+    for (const assignment of assignments) {
+      const target = this.targetOf(assignment.path);
+      if (!target) {
+        diagnostics.push(
+          diagnostic('E-REF-01', {
+            message: `'${assignment.path.join('.')}' is not a declared field`,
+            path: assignment.path.join('.'),
+          }),
+        );
+        continue;
+      }
+      const entity = target.entity;
+      if (entity.kind !== 'field' && entity.kind !== 'choice') {
+        diagnostics.push(
+          diagnostic('E-REF-01', {
+            message: `'${entity.key}' does not hold a value`,
+            path: entity.key,
+          }),
+        );
+        continue;
+      }
+
+      const relation = this.relationOf(entity.key);
+      const derived = entity.valueExpression !== null;
+
+      if (derived && !entity.overridable && !relation) {
+        const notice = `'${entity.key}' is a derived field; the write was rejected`;
+        notices.push(notice);
+        diagnostics.push(
+          diagnostic('E-STATE-01', { message: notice, severity: 'warning', path: entity.key }),
+        );
+        continue;
+      }
+
+      if (relation) {
+        const members = assignedMembers.get(relation.name) ?? [];
+        members.push(entity.key);
+        assignedMembers.set(relation.name, members);
+        if (members.length > 1) {
+          diagnostics.push(
+            diagnostic('E-REL-02', {
+              message: `two members of the relation '${relation.name}' were assigned in one transaction`,
+              path: entity.key,
+            }),
+          );
+          return { changed, aborted: true, diagnostics, notices, holdersChanged };
+        }
+        if (this.state.holderOf(relation.name) !== entity.key) {
+          this.state.setHolder(relation.name, entity.key);
+          this.holders.set(relation.name, entity.key);
+          holdersChanged = true;
+        }
+        changed.push(relationNodeId(relation.name, entity.key));
+      }
+
+      const coerced = this.coerceInput(assignment.value, entity.type);
+      const runtime: FieldRuntime = {
+        content: coerced.ok ? contentOf(coerced.value) : 'unparsed',
+        touched: true,
+        applicability: this.state.get(entity.key, target.index).applicability,
+        value: coerced.ok ? coerced.value : UNKNOWN,
+        raw: assignment.raw ?? (coerced.ok ? null : String(assignment.value ?? '')),
+        source: entity.overridable ? 'manual' : 'computed',
+      };
+      this.state.set(entity.key, target.index, runtime);
+      changed.push(valueNodeId(entity.key));
+    }
+
+    return { changed, aborted: false, diagnostics, notices, holdersChanged };
+  }
+
+  /* -------------------------------------------------------------- *
+   * Evaluation (step 5)
+   * -------------------------------------------------------------- */
+
+  private evaluateNode(node: GraphNode, timestamp: Date): Diagnostic | null {
+    const entity = this.model.byKey.get(node.key) ?? null;
+    const count = entity ? this.instanceCount(entity) : 1;
+
+    for (let index = 0; index < count; index += 1) {
+      const context = this.contextFor(entity, index, timestamp);
+      const failure = this.evaluateNodeInstance(node, entity, index, context);
+      if (failure) return failure;
+    }
+    return null;
+  }
+
+  private evaluateNodeInstance(
+    node: GraphNode,
+    entity: FieldModel | null,
+    index: number,
+    context: EvaluationContext,
+  ): Diagnostic | null {
+    switch (node.kind) {
+      case 'applicability': {
+        if (!entity || !entity.when) return null;
+        const value = this.evaluate(entity.when, context);
+        if (isError(value)) {
+          return diagnostic('E-EVAL-07', {
+            message: `the 'when' expression of '${entity.key}' produced the error value`,
+            path: entity.key,
+          });
+        }
+        const applicable = value === true && this.enclosingApplicable(entity, index);
+        const runtime = this.state.get(entity.key, index);
+        this.state.set(entity.key, index, {
+          ...runtime,
+          applicability: applicable ? 'applicable' : 'inapplicable',
+        });
+        return null;
+      }
+
+      case 'derived': {
+        if (!entity) return null;
+        if (node.property === 'value') {
+          if (!entity.valueExpression) return null;
+          if (entity.overridable && this.state.get(entity.key, index).source === 'manual') return null;
+          const value = this.evaluate(entity.valueExpression, context);
+          this.applyDerivedContent(entity, index, value);
+          return null;
+        }
+        if (node.property === 'composition') {
+          const composed = this.composeGroup(entity, index);
+          const runtime = this.state.get(entity.key, index);
+          this.state.set(entity.key, index, {
+            ...runtime,
+            content: contentOf(composed),
+            value: composed,
+          });
+          return null;
+        }
+        return null;
+      }
+
+      case 'relation': {
+        const relation = this.relationOf(node.key);
+        if (!relation || !entity) return null;
+        const equation = relation.equations.find((entry) => entry.path.join('.') === node.key);
+        if (!equation) return null;
+        const value = this.evaluate(equation.value, context);
+        this.applyDerivedContent(entity, index, value);
+        return null;
+      }
+
+      case 'collection':
+      case 'value':
+        return null;
+
+      default:
+        return null;
+    }
+  }
+
+  private enclosingApplicable(entity: FieldModel | null, index: number): boolean {
+    let parent = entity?.parent ?? null;
+    while (parent) {
+      const runtime = this.state.get(parent.key, index);
+      if (runtime.applicability === 'inapplicable') return false;
+      parent = parent.parent;
+    }
+    return true;
+  }
+
+  private applyDerivedContent(entity: FieldModel | null, index: number, value: unknown): void {
+    if (!entity) return;
+    const runtime = this.state.get(entity.key, index);
+
+    if (isError(value)) {
+      this.state.set(entity.key, index, { ...runtime, content: 'failed', value: ERROR });
+      return;
+    }
+    if (value === UNKNOWN || value === INAPPLICABLE) {
+      this.state.set(entity.key, index, { ...runtime, content: 'empty', value });
+      return;
+    }
+    this.state.set(entity.key, index, { ...runtime, content: 'value', value });
+  }
+
+  private evaluate(expression: Expression, context: EvaluationContext): unknown {
+    return new Evaluator(this.environment(context)).evaluate(expression);
+  }
+
+  private environment(context: EvaluationContext): EvaluationEnvironment {
+    return {
+      resolve: (path) => this.resolve(path, context),
+      resolveNamespace: (namespace, path) => this.resolveNamespace(namespace, path),
+      now: () => context.now,
+      subject: () => context.subject,
+      locale: () => this.options.locale ?? 'en',
+      ...(this.options.text ? { text: this.options.text } : {}),
+      filledFields: () => this.filledFields(),
+      isActive: (path) => this.isActive(path),
+      shadow: (path) => this.shadow(path),
+      isOverridden: (path) => this.isOverridden(path),
+      formId: () => this.model.name,
+    };
+  }
+
+  private contextFor(entity: FieldModel | null, index: number, timestamp: Date): EvaluationContext {
+    return {
+      now: timestamp,
+      instance: index,
+      subject: entity ? this.subjectOf(entity, index) : null,
+    };
+  }
+
+  private subjectOf(entity: FieldModel, index: number): unknown {
+    if (entity.repeatPath) {
+      const repeat = this.model.byKey.get(entity.repeatPath.join('.'));
+      if (repeat) return this.composeRepeatElement(repeat, index);
+    }
+    return this.readValue(entity, index);
+  }
+
+  private resolve(path: readonly string[], context: EvaluationContext): unknown {
+    const entity = this.model.byKey.get(path.join('.'));
+    if (!entity) return UNKNOWN;
+    const index = this.indexFor(entity, context);
+    if (index === null) return UNKNOWN;
+    return this.readValue(entity, index);
+  }
+
+  /** The element index a path resolves to, or `null` when it is out of context. */
+  private indexFor(entity: FieldModel, context: EvaluationContext): number | null {
+    const repeat = enclosingRepeat(this.model, entity.path);
+    if (!repeat) return 0;
+    const count = this.state.repeatCount(repeat.key);
+    if (count <= 0) return null;
+    return Math.min(context.instance, count - 1);
+  }
+
+  /** The value an expression sees when it reads a field (Spec-5.8). */
+  private readValue(entity: FieldModel, index: number): unknown {
+    if (entity.kind === 'repeat') return this.composeRepeat(entity);
+
+    const runtime = this.state.get(entity.key, index);
+    if (runtime.applicability === 'inapplicable') return INAPPLICABLE;
+    if (!this.enclosingApplicable(entity, index)) return INAPPLICABLE;
+
+    switch (runtime.content) {
+      case 'value':
+        return runtime.value;
+      case 'unparsed':
+        return UNKNOWN;
+      case 'failed':
+        return ERROR;
+      case 'empty': {
+        if (entity.type?.name === 'array') return [];
+        if (entity.valueExpression) return runtime.value;
+        return UNKNOWN;
+      }
+      default:
+        return UNKNOWN;
+    }
+  }
+
+  /** Whether an entity is active: its own state, and every enclosing entity (Spec-5.8). */
+  private isApplicable(entity: FieldModel, index: number): boolean {
+    if (this.state.get(entity.key, index).applicability === 'inapplicable') return false;
+    return this.enclosingApplicable(entity, index);
+  }
+
+  private composeGroup(entity: FieldModel, index: number): Record<string, unknown> {
+    const composed: Record<string, unknown> = {};
+    for (const child of entity.children) {
+      composed[child.name] = this.readValue(child, index);
+    }
+    return composed;
+  }
+
+  private composeRepeatElement(repeat: FieldModel, index: number): Record<string, unknown> {
+    const composed: Record<string, unknown> = {};
+    for (const child of repeat.children) {
+      composed[child.name] = this.readValue(child, index);
+    }
+    return composed;
+  }
+
+  /** The element set of a repeat (Spec-9.3). */
+  private composeRepeat(repeat: FieldModel): Record<string, unknown>[] {
+    const count = this.state.repeatCount(repeat.key);
+    const elements: Record<string, unknown>[] = [];
+    for (let index = 0; index < count; index += 1) {
+      elements.push(this.composeRepeatElement(repeat, index));
+    }
+    return elements;
+  }
+
+  private resolveNamespace(namespace: string, path: readonly string[]): unknown {
+    if (namespace === 'env') {
+      return readPath(this.options.environment ?? {}, path) ?? UNKNOWN;
+    }
+    if (namespace === 'user') {
+      return readPath(this.options.user ?? {}, path) ?? UNKNOWN;
+    }
+    if (namespace === 'form') {
+      const first = path[0];
+      if (first === 'id') return this.model.name;
+      if (first === 'valid') return this.formValidity.valid;
+      if (first === 'output') return this.outputValue ?? UNKNOWN;
+      if (first === 'version') return this.model.version;
+      return UNKNOWN;
+    }
+    return UNKNOWN;
+  }
+
+  /* -------------------------------------------------------------- *
+   * Validity (step 6)
+   * -------------------------------------------------------------- */
+
+  private judgeValidity(): FormValidationResult {
+    const fields: FormFieldValidation[] = [];
+
+    for (const entity of this.model.entities) {
+      if (entity.kind !== 'field' && entity.kind !== 'choice') continue;
+      const count = this.instanceCount(entity);
+      for (let index = 0; index < count; index += 1) {
+        const runtime = this.state.get(entity.key, index);
+        const result = evaluateField(
+          {
+            path: entity.path,
+            type: entity.type,
+            state: {
+              content: runtime.content,
+              touched: runtime.touched,
+              applicability: runtime.applicability,
+            },
+            value: this.readValue(entity, index),
+            constraints: entity.constraints,
+          },
+          this.validationEnvironment(entity, index),
+        );
+        fields.push({ path: entity.path, result });
+      }
+    }
+
+    return judgeForm({ strict: this.model.strict, fields });
+  }
+
+  private validationEnvironment(entity: FieldModel, index: number): ValidationEnvironment {
+    return {
+      evaluate: (expression: Expression, context: ConstraintContext) =>
+        this.evaluate(expression, {
+          now: this.currentNow,
+          instance: index,
+          subject: context.value,
+        }),
+      read: (path: readonly string[]) => {
+        const target = this.model.byKey.get(path.join('.'));
+        if (!target) return UNKNOWN;
+        const targetIndex = this.indexFor(target, { now: this.currentNow, instance: index, subject: null });
+        if (targetIndex === null) return UNKNOWN;
+        return this.readValue(target, targetIndex);
+      },
+      peers: (path: readonly string[]) => {
+        const target = this.model.byKey.get(path.join('.'));
+        if (!target) return [];
+        const repeat = enclosingRepeat(this.model, target.path);
+        if (!repeat) return [];
+        const count = this.state.repeatCount(repeat.key);
+        const peers: unknown[] = [];
+        for (let peer = 0; peer < count; peer += 1) {
+          if (peer === index) continue;
+          peers.push(this.readValue(target, peer));
+        }
+        return peers;
+      },
+    };
+  }
+
+  private displayableViolations(validity: FormValidationResult): readonly Violation[] {
+    const displayable: Violation[] = [];
+    for (const violation of validity.violations) {
+      const entity = this.model.byKey.get(violation.path.join('.'));
+      if (!entity) continue;
+      const runtime = this.state.get(entity.key, 0);
+      if (runtime.touched || runtime.content === 'failed') displayable.push(violation);
+    }
+    return displayable;
+  }
+
+  /* -------------------------------------------------------------- *
+   * Output projection (step 7)
+   * -------------------------------------------------------------- */
+
+  private projectOutput(): Record<string, unknown> | null {
+    for (const entity of this.model.entities) {
+      if (entity.kind !== 'field' && entity.kind !== 'choice') continue;
+      const count = this.instanceCount(entity);
+      for (let index = 0; index < count; index += 1) {
+        const runtime = this.state.get(entity.key, index);
+        if (runtime.content === 'unparsed' || runtime.content === 'failed') return null;
+      }
+    }
+
+    const output: Record<string, unknown> = {};
+    for (const entry of this.model.output) {
+      const entity = this.model.byKey.get(entry.path.join('.'));
+      if (!entity) continue;
+      if (!this.isApplicable(entity, 0)) continue;
+      const key = entry.path.join('.');
+      if (entity.kind === 'repeat') {
+        output[key] = this.composeRepeat(entity);
+        continue;
+      }
+      if (entity.kind === 'group') {
+        output[key] = this.composeGroup(entity, 0);
+        continue;
+      }
+      const runtime = this.state.get(entity.key, 0);
+      if (runtime.content === 'empty') {
+        output[key] = null;
+        continue;
+      }
+      output[key] = serializeValue(runtime.value);
+    }
+    return output;
+  }
+
+  /* -------------------------------------------------------------- *
+   * Effects (step 8)
+   * -------------------------------------------------------------- */
+
+  private applyEffects(timestamp: Date): readonly AppliedEffect[] {
+    const effects: AppliedEffect[] = [];
+    for (const effect of this.model.effects) {
+      if (effect.kind === 'reset') {
+        const path = pathOfExpression(effect.expression);
+        if (path) {
+          this.applyReset(path);
+          effects.push({ kind: 'reset', value: path.join('.') });
+          continue;
+        }
+      }
+      const context: EvaluationContext = { now: timestamp, instance: 0, subject: null };
+      effects.push({ kind: effect.kind, value: this.evaluate(effect.expression, context) });
+    }
+    return effects;
+  }
+
+  private applyReset(path: readonly string[]): void {
+    const key = path.join('.');
+    const relation = this.relationOf(key);
+    if (relation) {
+      this.state.setHolder(relation.name, relation.hold.join('.'));
+      this.holders.set(relation.name, relation.hold.join('.'));
+      return;
+    }
+    const entity = this.model.byKey.get(key);
+    if (!entity) return;
+    const runtime = this.state.get(entity.key, 0);
+    this.state.set(entity.key, 0, { ...runtime, source: 'computed' });
+  }
+
+  /* -------------------------------------------------------------- *
+   * Repeats (§9.5)
+   * -------------------------------------------------------------- */
+
+  private instanceCount(entity: FieldModel): number {
+    const repeat = enclosingRepeat(this.model, entity.path);
+    if (!repeat) return 1;
+    return this.state.repeatCount(repeat.key);
+  }
+
+  private growCells(repeat: FieldModel, count: number): void {
+    for (const entity of this.model.entities) {
+      const inner = enclosingRepeat(this.model, entity.path);
+      if (!inner || inner.key !== repeat.key) continue;
+      this.state.resize(entity.key, count);
+    }
+  }
+
+  private removeCellAt(repeat: FieldModel, index: number): void {
+    for (const entity of this.model.entities) {
+      const inner = enclosingRepeat(this.model, entity.path);
+      if (!inner || inner.key !== repeat.key) continue;
+      this.state.splice(entity.key, index, 1);
+    }
+  }
+
+  private swapCells(repeat: FieldModel, from: number, to: number): void {
+    for (const entity of this.model.entities) {
+      const inner = enclosingRepeat(this.model, entity.path);
+      if (!inner || inner.key !== repeat.key) continue;
+      this.state.swap(entity.key, from, to);
+    }
+  }
+
+  private relationOf(key: string): RelationModel | null {
+    for (const relation of this.model.relations) {
+      for (const member of relation.members) {
+        if (member.join('.') === key) return relation;
+      }
+    }
+    return null;
+  }
+
+  private filledFields(): readonly string[] {
+    const filled: string[] = [];
+    for (const entity of this.model.entities) {
+      if (entity.kind !== 'field' && entity.kind !== 'choice') continue;
+      if (this.state.get(entity.key, 0).content === 'value') filled.push(entity.key);
+    }
+    return filled;
+  }
+
+  private isActive(path: readonly string[]): boolean {
+    const entity = this.model.byKey.get(path.join('.'));
+    if (!entity) return false;
+    return this.state.get(entity.key, 0).applicability === 'applicable';
+  }
+
+  private shadow(path: readonly string[]): unknown {
+    const entity = this.model.byKey.get(path.join('.'));
+    if (!entity) return UNKNOWN;
+    return this.state.shadowOf(entity.key, 0);
+  }
+
+  private isOverridden(path: readonly string[]): boolean {
+    const entity = this.model.byKey.get(path.join('.'));
+    if (!entity) return false;
+    return this.state.get(entity.key, 0).source === 'manual';
+  }
+
+  /* -------------------------------------------------------------- *
+   * Input coercion (§5.3)
+   * -------------------------------------------------------------- */
+
+  private coerceInput(
+    value: unknown,
+    type: TypeDescriptor | null,
+  ): { ok: true; value: unknown } | { ok: false } {
+    if (!type || type.name === 'any') return { ok: true, value };
+
+    switch (type.name) {
+      case 'string':
+        return typeof value === 'string' ? { ok: true, value } : { ok: false };
+      case 'boolean':
+        return typeof value === 'boolean' ? { ok: true, value } : { ok: false };
+      case 'number':
+      case 'integer': {
+        if (value instanceof Decimal) {
+          if (type.name === 'integer' && !value.isInteger()) return { ok: false };
+          return { ok: true, value };
+        }
+        if (typeof value === 'string' && /^-?\d+(\.\d+)?$/.test(value)) {
+          try {
+            const decimal = Decimal.fromString(value);
+            if (type.name === 'integer' && !decimal.isInteger()) return { ok: false };
+            return { ok: true, value: decimal };
+          } catch {
+            return { ok: false };
+          }
+        }
+        return { ok: false };
+      }
+      case 'enum': {
+        if (typeof value !== 'string') return { ok: false };
+        return (type.options ?? []).includes(value) ? { ok: true, value } : { ok: false };
+      }
+      case 'date':
+      case 'datetime': {
+        if (value instanceof Date) return { ok: true, value };
+        if (typeof value !== 'string') return { ok: false };
+        const pattern =
+          type.name === 'date'
+            ? /^\d{4}-\d{2}-\d{2}$/
+            : /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/;
+        return pattern.test(value) ? { ok: true, value } : { ok: false };
+      }
+      case 'array':
+        return Array.isArray(value) ? { ok: true, value } : { ok: false };
+      case 'object':
+        return typeof value === 'object' && value !== null && !Array.isArray(value)
+          ? { ok: true, value }
+          : { ok: false };
+      default:
+        return { ok: true, value };
+    }
+  }
+
+  /* -------------------------------------------------------------- *
+   * Snapshots (§8.10)
+   * -------------------------------------------------------------- */
+
+  exportSnapshot(): FormSnapshot {
+    const fields: SnapshotField[] = [];
+    for (const entity of this.model.entities) {
+      if (entity.kind !== 'field' && entity.kind !== 'choice') continue;
+      const count = this.instanceCount(entity);
+      for (let index = 0; index < count; index += 1) {
+        const runtime = this.state.get(entity.key, index);
+        fields.push({
+          path: entity.key,
+          index,
+          content: runtime.content,
+          touched: runtime.touched,
+          applicability: runtime.applicability,
+          source: runtime.source,
+          value: serializeValue(runtime.value),
+        });
+      }
+    }
+
+    return {
+      version: this.model.version,
+      profile: this.model.profile,
+      page: null,
+      fields,
+      relations: this.model.relations.map((relation) => ({
+        name: relation.name,
+        held: this.state.holderOf(relation.name) ?? relation.hold.join('.'),
+      })),
+      repeats: this.model.entities
+        .filter((entity) => entity.kind === 'repeat')
+        .map((entity) => ({ path: entity.key, count: this.state.repeatCount(entity.key) })),
+    };
+  }
+
+  restore(snapshot: FormSnapshot): TransactionResult {
+    if (snapshot.version !== this.model.version) {
+      return this.failedTransaction(
+        [
+          diagnostic('E-VER-01', {
+            message: `the snapshot's document version '${snapshot.version}' is not implemented`,
+          }),
+        ],
+        [],
+      );
+    }
+    if (snapshot.profile !== this.model.profile) {
+      return this.failedTransaction(
+        [
+          diagnostic('E-VER-01', {
+            message: `the snapshot's profile '${snapshot.profile}' is not implemented`,
+          }),
+        ],
+        [],
+      );
+    }
+
+    const backup = this.state;
+    this.state = cloneState(backup);
+    const timestamp = this.beginTransaction();
+
+    const changed: string[] = [];
+    for (const field of snapshot.fields) {
+      const entity = this.model.byKey.get(field.path);
+      if (!entity) continue;
+      this.state.resize(entity.key, field.index + 1);
+      this.state.set(entity.key, field.index, {
+        content: field.content,
+        touched: field.touched,
+        applicability: field.applicability,
+        value: deserializeValue(field.value, entity.type),
+        raw: null,
+        source: field.source,
+      });
+      changed.push(valueNodeId(entity.key));
+    }
+    for (const repeat of snapshot.repeats) {
+      this.state.setRepeatCount(repeat.path, repeat.count);
+      changed.push(collectionNodeId(repeat.path));
+    }
+    for (const relation of snapshot.relations) {
+      this.state.setHolder(relation.name, relation.held);
+      this.holders.set(relation.name, relation.held);
+    }
+    this.graph = this.buildGraph();
+
+    return this.runTransaction(timestamp, changed, [], []);
+  }
+
+  /* -------------------------------------------------------------- *
+   * Internals
+   * -------------------------------------------------------------- */
+
+  private buildGraph(): DependencyGraph {
+    const graph = buildDependencyGraph(this.model, { holders: this.holders });
+    const cycle = graph.findCycle();
+    if (cycle) {
+      const known = this.diagnostics.some((entry) => entry.code === 'E-CYCLE-01');
+      if (!known) {
+        this.diagnostics.push(
+          diagnostic('E-CYCLE-01', {
+            message: `computed cycle: ${cycle.join(' → ')}`,
+            path: this.model.name,
+            context: { cycle },
+          }),
+        );
+      }
+    }
+    return graph;
+  }
+
+  /** The entity a path names, and the element index it addresses. */
+  private targetOf(path: readonly string[]): { entity: FieldModel; index: number } | null {
+    const segments = path.filter((segment) => segment !== '');
+    if (segments.length === 0) return null;
+
+    let index = 0;
+    let key = '';
+    let entity: FieldModel | null = null;
+
+    for (let position = 0; position < segments.length; position += 1) {
+      const segment = segments[position] as string;
+      key = key.length === 0 ? segment : `${key}.${segment}`;
+      entity = this.model.byKey.get(key) ?? null;
+      if (!entity) return null;
+
+      const next = segments[position + 1];
+      if (next !== undefined && /^\d+$/.test(next) && entity.kind === 'repeat') {
+        index = Number(next);
+        position += 1;
+      }
+    }
+
+    if (!entity) return null;
+    return { entity, index };
+  }
+
+  private initialize(): void {
+    for (const entity of this.model.entities) {
+      if (entity.kind !== 'field' && entity.kind !== 'choice') continue;
+      this.state.resize(entity.key, Math.max(1, this.instanceCount(entity)));
+      if (!entity.defaultExpression) continue;
+      const context = this.contextFor(entity, 0, this.currentNow);
+      const value = this.evaluate(entity.defaultExpression, context);
+      this.applyDerivedContent(entity, 0, value);
+    }
+    // The initial state is the result of a transaction, so every node is dirty.
+    const timestamp = this.beginTransaction();
+    this.runTransaction(timestamp, this.graph.nodes.map((node) => node.id), [], []);
+  }
+}
+
+/** The path a `path_ref` expression names, or `null`. */
+export function pathOfExpression(expression: Expression): string[] | null {
+  switch (expression.kind) {
+    case 'identifier':
+      return [expression.name];
+    case 'selector': {
+      const base = pathOfExpression(expression.target);
+      return base ? [...base, expression.property] : null;
+    }
+    default:
+      return null;
+  }
+}
+
+function readPath(values: Readonly<Record<string, unknown>>, path: readonly string[]): unknown {
+  let current: unknown = values;
+  for (const segment of path) {
+    if (typeof current !== 'object' || current === null) return undefined;
+    const record = current as Record<string, unknown>;
+    if (!(segment in record)) return undefined;
+    current = record[segment];
+  }
+  return current;
+}
+
+/** The canonical decimal form of a number (Spec-4.36, Spec-5.33). */
+export function serializeValue(value: unknown): unknown {
+  if (value instanceof Decimal) return value.toString();
+  if (Array.isArray(value)) return value.map(serializeValue);
+  if (value instanceof Date) return value.toISOString();
+  if (value === UNKNOWN) return null;
+  if (value === INAPPLICABLE) return undefined;
+  if (typeof value === 'object' && value !== null) {
+    const result: Record<string, unknown> = {};
+    for (const [key, item] of Object.entries(value)) result[key] = serializeValue(item);
+    return result;
+  }
+  return value;
+}
+
+/** Restores a value to the data plane, using the field's declared type. */
+function deserializeValue(value: unknown, type: TypeDescriptor | null): unknown {
+  if (value === null) return UNKNOWN;
+  if (!type) return value;
+  if ((type.name === 'number' || type.name === 'integer') && typeof value === 'string') {
+    try {
+      return Decimal.fromString(value);
+    } catch {
+      return UNKNOWN;
+    }
+  }
+  if ((type.name === 'date' || type.name === 'datetime') && typeof value === 'string') {
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? UNKNOWN : date;
+  }
+  return value;
+}
+
+function cloneState(state: RuntimeState): RuntimeState {
+  const clone = new RuntimeState();
+  for (const key of state.keys()) {
+    const count = state.cellCount(key);
+    for (let index = 0; index < count; index += 1) {
+      clone.set(key, index, { ...state.get(key, index) });
+    }
+  }
+  for (const key of state.repeatKeys()) clone.setRepeatCount(key, state.repeatCount(key));
+  for (const [name, member] of state.holderEntries()) clone.setHolder(name, member);
+  return clone;
+}
