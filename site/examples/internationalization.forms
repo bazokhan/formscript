@@ -1,0 +1,39 @@
+// title: Internationalization
+// description: Text lives in a text block, never inline; a locale entry overrides the default, and `t` resolves it.
+
+form international version = "2.0" {
+  text {
+    "form.title": "Registration"
+    "field.name": { "default": "Full name", "ar": "الاسم الكامل", "fr": "Nom complet" }
+    "field.country": { "default": "Country", "fr": "Pays" }
+    "form.submit": { "default": "Create the account", "ar": "إنشاء الحساب" }
+    "errors.required": { "default": "This field is required", "fr": "Ce champ est obligatoire" }
+  }
+
+  field name {
+    type = string
+    label = t("field.name")
+    validate { required }
+  }
+
+  field country {
+    type = string
+    label = t("field.country")
+    default = "United Kingdom"
+  }
+
+  field accept_terms {
+    type = boolean
+    label = t("form.submit")
+    validate {
+      accepted
+      custom = accept_terms ? true : t("errors.required")
+    }
+  }
+
+  output {
+    name: string
+    country: string
+    accept_terms: boolean
+  }
+}

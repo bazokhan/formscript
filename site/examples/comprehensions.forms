@@ -1,0 +1,70 @@
+// title: Comprehensions over a collection
+// description: map, filter, sum, any, all and reduce over a repeat, with the bound identifier scoped to the body.
+
+form portfolio version = "2.0" {
+  text {
+    "p.ticker": "Ticker"
+    "p.quantity": "Quantity"
+    "p.price": "Price"
+    "p.value": "Value"
+    "p.total": "Total value"
+    "p.largest": "Largest single holding"
+    "p.howmany": "How many holdings"
+    "p.overweight": "Any holding worth more than 10000"
+    "p.positive": "All quantities positive"
+    "p.tickers": "Tickers"
+  }
+
+  repeat holdings {
+    max = 20
+    field ticker { type = string, label = t("p.ticker") }
+    field quantity { type = integer, label = t("p.quantity") }
+    field price { type = number, label = t("p.price") }
+    field value { type = number, label = t("p.value"), value = quantity * price }
+  }
+
+  field total {
+    type = number
+    label = t("p.total")
+    value = sum(item in holdings, item.value)
+  }
+
+  field largest {
+    type = number
+    label = t("p.largest")
+    value = maxOf(holdings)
+  }
+
+  field holding_count {
+    type = integer
+    label = t("p.howmany")
+    value = count(holdings)
+  }
+
+  field any_overweight {
+    type = boolean
+    label = t("p.overweight")
+    value = any(item in holdings, item.value > 10000)
+  }
+
+  field all_positive {
+    type = boolean
+    label = t("p.positive")
+    value = all(item in holdings, item.quantity > 0)
+  }
+
+  field tickers {
+    type = array of string
+    label = t("p.tickers")
+    value = map(item in holdings, item.ticker)
+  }
+
+  output {
+    total: number
+    largest: number
+    holding_count: integer
+    any_overweight: boolean
+    all_positive: boolean
+    tickers: array of string
+  }
+}

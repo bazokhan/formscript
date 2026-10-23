@@ -30,6 +30,27 @@ npm test             # run every package's tests
 npm run verify:all   # all of the above, in sequence
 ```
 
+## The documentation website
+
+The site in [`site/`](./site) is the documentation website: the guide, the
+examples, a reference page for every package with its complete public API, and
+every one of the 312 normative statements of the specification.
+
+```bash
+npm run build:site      # build it into site/dist
+npm run serve:site      # preview it at http://localhost:4321
+```
+
+The site is a static bundle, and the **playground runs the reference
+implementation itself**: the lexer, parser, analyser and engine are compiled
+from this repository to browser JavaScript and loaded as native ES modules, so
+a form typed into the page is lexed, parsed, analysed and executed in the
+browser. The build fails if that bundle does not work.
+
+It deploys as a static site — `Dockerfile` and `deploy/nginx.conf` build it
+and serve it with nginx, and the canonical URL is
+`https://formscript.trugraph.io`.
+
 ## The command line
 
 ```bash

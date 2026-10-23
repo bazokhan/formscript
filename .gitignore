@@ -21,6 +21,10 @@ coverage
 # Workspace build output
 packages/*/dist
 
+# Documentation site build output
+site/build
+site/dist
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

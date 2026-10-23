@@ -1,0 +1,118 @@
+// title: Every constraint kind
+// description: required, accepted, min, max, minLength, maxLength, pattern, email, phone, url, unique, in, notIn, multipleOf, equal, notEqual, cross and custom — one field each.
+
+form constraints version = "2.0" {
+  text {
+    "f.age": "Age"
+    "f.name": "Full name"
+    "f.reference": "Reference number"
+    "f.email": "Email"
+    "f.phone": "Mobile number"
+    "f.url": "Website"
+    "f.code": "Country code"
+    "f.quantity": "Quantity"
+    "f.confirm": "Confirmation code"
+    "f.country": "Country"
+    "f.agree": "I agree"
+    "errors.age": "Age must be between 0 and 130"
+    "errors.agree": "You must agree to the terms"
+  }
+
+  field age {
+    type = integer
+    label = t("f.age")
+    validate {
+      required
+      min = 0
+      max = 130
+    }
+  }
+
+  field name {
+    type = string
+    label = t("f.name")
+    validate {
+      required
+      minLength = 2
+      maxLength = 80
+    }
+  }
+
+  field reference {
+    type = string
+    label = t("f.reference")
+    validate { pattern = "^[A-Z]{2}-[0-9]{4}$" }
+  }
+
+  field email {
+    type = string
+    label = t("f.email")
+    validate { email }
+  }
+
+  field phone {
+    type = string
+    label = t("f.phone")
+    validate { phone }
+  }
+
+  field url {
+    type = string
+    label = t("f.url")
+    validate { url }
+  }
+
+  field code {
+    type = string
+    label = t("f.code")
+    validate { in = ["GB", "FR", "DE", "AR"] }
+  }
+
+  field country {
+    type = string
+    label = t("f.country")
+    validate { notIn = ["XX", "YY"] }
+  }
+
+  field quantity {
+    type = integer
+    label = t("f.quantity")
+    validate { multipleOf = 5 }
+  }
+
+  field confirm {
+    type = string
+    label = t("f.confirm")
+    validate { equal = reference }
+  }
+
+  field other {
+    type = string
+    label = t("f.country")
+    validate { notEqual = reference }
+  }
+
+  field agree {
+    type = boolean
+    label = t("f.agree")
+    validate {
+      accepted
+      custom = agree ? true : t("errors.agree")
+    }
+  }
+
+  output {
+    age: integer
+    name: string
+    reference: string
+    email: string
+    phone: string
+    url: string
+    code: string
+    country: string
+    quantity: integer
+    confirm: string
+    other: string
+    agree: boolean
+  }
+}

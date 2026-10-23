@@ -46,6 +46,10 @@ if (diagnostics.length > 0) {
   console.error('parse diagnostics:', diagnostics);
   process.exit(1);
 }
+if (document === null) {
+  console.error('the document did not parse');
+  process.exit(1);
+}
 
 const evaluator = new Evaluator({
   resolve: () => null,
