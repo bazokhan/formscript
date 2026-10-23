@@ -3,7 +3,7 @@ import { parse } from '@formscript/parser';
 import { analyze } from '@formscript/analyzer';
 import type { Diagnostic } from '@formscript/errors';
 import type { ConformanceSuite, EvaluationCase, MustParseCase, MustRejectCase } from './spec.js';
-import { runEvaluationCase } from './evaluation.js';
+import { runEvaluationCase, isPrimaryDiagnostic } from './evaluation.js';
 import { FLAGSHIP_ABSENT_KEYS, FLAGSHIP_OUTPUT, flattenOutput, runFlagship } from './flagship.js';
 
 export interface ConformanceFailure {
@@ -96,10 +96,7 @@ function runMustParse(
  * Spec-18.2/Spec-18.3: the stated code must be the first error reported for the row, not merely one of them.
  * "First" means the first diagnostic of the stage-filtered list, whose earliest-stage errors precede the warnings.
  */
-export function isPrimaryDiagnostic(reported: readonly Diagnostic[], code: string): boolean {
-  const first = reported.find((entry) => entry.severity === 'error');
-  return first?.code === code;
-}
+export { isPrimaryDiagnostic };
 
 /** Runs the §18.2 rows; the stated code must be the first error reported (Spec-18.2), in the document order of Spec-2.5. */
 export function runMustReject(
@@ -242,19 +239,57 @@ function sameOutputValue(actual: unknown, expected: unknown): boolean {
   return false;
 }
 
+/**
+ * A row the extractor could not read is a failure, not a row that quietly
+ * does not exist.
+ *
+ * A silently dropped row would let the suite report the same count while
+ * testing less than the specification states.
+ */
+function runUnreadable(
+  rows: readonly { readonly section: string; readonly row: string }[],
+  failures: ConformanceFailure[],
+): { passed: number; failed: number } {
+  let failed = 0;
+  for (const row of rows) {
+    failed += 1;
+    failures.push({
+      section: row.section,
+      case: row.row,
+      expected: 'a row the runner can execute',
+      actual: ['the row could not be read'],
+    });
+  }
+  return { passed: 0, failed };
+}
+
 /** Runs the suite of §18.1, §18.2, §18.3, §18.4 and §18.5. */
 export function runSuite(suite: ConformanceSuite): ConformanceReport {
   const failures: ConformanceFailure[] = [];
   const totals: Record<string, { passed: number; failed: number }> = {};
 
+  const unreadable = runUnreadable(suite.unreadable, failures);
+  for (const row of suite.unreadable) {
+    totals[row.section] = {
+      passed: (totals[row.section]?.passed ?? 0) + 0,
+      failed: (totals[row.section]?.failed ?? 0) + 1,
+    };
+  }
+
   const parse = runMustParse('18.1', suite.mustParse, failures);
   totals['18.1'] = parse;
 
   const reject = runMustReject(suite.mustReject, failures);
-  totals['18.2'] = reject;
+  totals['18.2'] = {
+    passed: reject.passed,
+    failed: reject.failed + (totals['18.2']?.failed ?? 0),
+  };
 
   const evaluation = runEvaluation(suite.evaluation, failures);
-  totals['18.3'] = evaluation;
+  totals['18.3'] = {
+    passed: evaluation.passed,
+    failed: evaluation.failed + (totals['18.3']?.failed ?? 0),
+  };
 
   const compile = runMustParse('18.4', suite.mustCompile, failures);
   totals['18.4'] = compile;
@@ -262,9 +297,17 @@ export function runSuite(suite: ConformanceSuite): ConformanceReport {
   const flagship = runFlagshipCase(suite.flagship, failures);
   totals['18.5'] = flagship;
 
+  const unreadableFailed = unreadable.failed;
+
   return {
     passed: parse.passed + reject.passed + evaluation.passed + compile.passed + flagship.passed,
-    failed: parse.failed + reject.failed + evaluation.failed + compile.failed + flagship.failed,
+    failed:
+      parse.failed +
+      reject.failed +
+      evaluation.failed +
+      compile.failed +
+      flagship.failed +
+      unreadableFailed,
     failures,
     totals,
   };

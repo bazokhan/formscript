@@ -15,6 +15,13 @@ No scores, no “10× faster,” no logos you have not tested against. If a cell
 | CEL | Sandboxed expressions with cost bounds | Forms, widgets, output projection, i18n of a document |
 | ICU MessageFormat | Plurals and gender in copy | The data plane; FormScript uses it on the presentation plane only |
 | PDF libraries, email templates | A presentation of a payload | They become wrong when the payload was a different form |
+| form-js | A JSON form with a viewer, a visual editor and a playground | The API still reimplements the rule — the schema is one renderer’s document, and nothing certifies that a second runtime reads it the same way |
+| JsonLogic | A rule as JSON, shared between front end and back end, never `eval()`ed | Everything around the decision — one rule is one decision; fields, applicability, output projection and render intents are not modelled at all |
+| DMN | Decision modelling: a notation, an expression language, decision tables | The form itself — fields, applicability, output projection, and the renderer that turns intents into controls |
+| OpenAPI | The contract of an HTTP API, in a language-agnostic description | The rules of the form — applicability, derived values, locale, render intents; it describes HTTP, not a form |
+
+Every claim about a third-party tool is taken from that tool's own documentation,
+and the page links to it. Do not publish a cell that has not been checked there.
 
 ## How to talk about “replacement”
 

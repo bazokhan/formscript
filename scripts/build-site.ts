@@ -365,7 +365,7 @@ function specPage(entries: readonly SpecEntry[]): Page {
           });
           return `<article class="spec-card" id="${item.id}">
 <header><code>${item.id}</code><span class="spec-subject">${escapeHtml(item.title)}</span></header>
-<p>${escapeHtml(item.text)}</p>
+${render(item.body)}
 </article>`;
         })
         .join('\n');

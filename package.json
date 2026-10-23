@@ -25,6 +25,7 @@
     "serve:site": "tsx scripts/serve-site.ts site/dist 4321",
     "verify:all": "npm run verify:spec && npm run typecheck && npm run lint && npm run test",
     "conformance": "tsx packages/formscript-conformance/src/cli.ts",
+    "generate:catalogue": "tsx packages/formscript-errors/scripts/generate-catalogue.ts",
     "formscript": "tsx packages/formscript-cli/src/bin.ts"
   },
   "devDependencies": {

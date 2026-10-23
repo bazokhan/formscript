@@ -110,17 +110,18 @@ function checkStatementSequence(model: SpecModel): Finding[] {
 
 function checkUnresolvedSectionReferences(model: SpecModel): Finding[] {
   const known = new Set(model.sections.map((s) => s.id));
-  const chapterIds = new Set(model.sections.filter((s) => s.sub === null).map((s) => s.id));
   const findings: Finding[] = [];
   const reported = new Set<string>();
   const lines = model.raw.split(/\r?\n/);
 
   lines.forEach((line, index) => {
-    for (const match of line.matchAll(SECTION_REF_RE)) {
+    // A citation inside a code span is a quotation, not a live reference: the
+    // revision history has to be able to name the citation it corrected.
+    for (const match of line.replace(/`[^`]*`/g, '').matchAll(SECTION_REF_RE)) {
       const chapter = match[1] ?? '';
       const sub = match[2];
       const id = sub ? `${chapter}.${sub}` : chapter;
-      if (known.has(id) || chapterIds.has(chapter)) continue;
+      if (known.has(id)) continue;
       if (reported.has(id)) continue;
       reported.add(id);
       findings.push({
@@ -128,6 +129,9 @@ function checkUnresolvedSectionReferences(model: SpecModel): Finding[] {
         severity: 'error',
         message: `Reference to undefined section §${id}`,
         line: index + 1,
+        detail: sub
+          ? `Chapter ${chapter} exists but has no subsection ${sub}`
+          : `There is no chapter ${chapter}`,
       });
     }
   });

@@ -48,16 +48,59 @@ export interface ConformanceSuite {
   readonly evaluation: readonly EvaluationCase[];
   /** The §17.2 flagship document. */
   readonly flagship: string | null;
+  /**
+   * Rows the tables contain that the extractors could not read.
+   *
+   * A row that is silently dropped is worse than a failing row: the suite
+   * would report the same count while testing less. The runner turns each
+   * of these into a failure.
+   */
+  readonly unreadable: readonly UnreadableRow[];
+}
+
+export interface UnreadableRow {
+  readonly section: string;
+  readonly row: string;
 }
 
 const FORMS_BLOCK = /```forms\r?\n([\s\S]*?)```/;
 
-function sectionBody(markdown: string, heading: string): string | null {
+/**
+ * Splits a markdown table row into its cells.
+ *
+ * A pipe inside a code span is part of the cell, not a delimiter — the row
+ * `value = 1 || 2` has four pipes in it and is still two cells.
+ */
+export function splitCells(line: string): string[] {
+  const cells: string[] = [];
+  let current = '';
+  let inCode = false;
+  for (const character of line) {
+    if (character === '`') inCode = !inCode;
+    if (character === '|' && !inCode) {
+      cells.push(current);
+      current = '';
+      continue;
+    }
+    current += character;
+  }
+  cells.push(current);
+  return cells;
+}
+
+/**
+ * The body of a section, up to the next heading of any level.
+ *
+ * Stopping only at `## ` would swallow every `### ` subsection that follows,
+ * and a table from the next subsection would be read as this one's rows.
+ */
+export function sectionBody(markdown: string, heading: string): string | null {
   const index = markdown.indexOf(heading);
   if (index === -1) return null;
   const start = index + heading.length;
-  const next = markdown.indexOf('\n## ', start);
-  return next === -1 ? markdown.slice(start) : markdown.slice(start, next);
+  const rest = markdown.slice(start);
+  const next = /^#{1,6}\s/m.exec(rest);
+  return next === null ? rest : rest.slice(0, next.index);
 }
 
 /** Splits a `forms` block into its documents. */
@@ -80,12 +123,15 @@ export function splitDocuments(block: string): string[] {
 }
 
 /** Reads the §18.2 table rows. */
-export function parseRejectTable(body: string): MustRejectCase[] {
+export function parseRejectTable(
+  body: string,
+): { readonly cases: readonly MustRejectCase[]; readonly unreadable: readonly string[] } {
   const cases: MustRejectCase[] = [];
+  const unreadable: string[] = [];
 
   for (const line of body.split(/\r?\n/)) {
     if (!line.startsWith('|')) continue;
-    const cells = line.split('|');
+    const cells = splitCells(line);
     if (cells.length < 4) continue;
 
     const rawInput = cells[1]?.trim() ?? '';
@@ -93,17 +139,23 @@ export function parseRejectTable(body: string): MustRejectCase[] {
     if (!rawInput.startsWith('`')) continue;
 
     const closing = rawInput.indexOf('`', 1);
-    if (closing === -1) continue;
+    if (closing === -1) {
+      unreadable.push(line);
+      continue;
+    }
 
     const input = rawInput.slice(1, closing);
     const note = rawInput.slice(closing + 1).trim();
     const code = rawCode.replace(/`/g, '');
-    if (!/^E-[A-Z]+-\d+$/.test(code)) continue;
+    if (!/^E-[A-Z]+-\d+$/.test(code)) {
+      unreadable.push(line);
+      continue;
+    }
 
     cases.push(note.length > 0 ? { input, code, note } : { input, code });
   }
 
-  return cases;
+  return { cases, unreadable };
 }
 
 const ERROR_CODE = /`([EW]-[A-Z]+-\d+)`/;
@@ -111,12 +163,15 @@ const BACKTICKED = /`([^`]*)`/;
 const ARITHMETIC_TYPE = /\((integer|number) arithmetic\)/;
 
 /** Reads the §18.3 table rows. */
-export function parseEvaluationTable(body: string): EvaluationCase[] {
+export function parseEvaluationTable(
+  body: string,
+): { readonly cases: readonly EvaluationCase[]; readonly unreadable: readonly string[] } {
   const cases: EvaluationCase[] = [];
+  const unreadable: string[] = [];
 
   for (const line of body.split(/\r?\n/)) {
     if (!line.startsWith('|')) continue;
-    const cells = line.split('|');
+    const cells = splitCells(line);
     if (cells.length < 4) continue;
 
     const expressionCell = cells[1]?.trim() ?? '';
@@ -124,7 +179,10 @@ export function parseEvaluationTable(body: string): EvaluationCase[] {
     if (!expressionCell.startsWith('`')) continue;
 
     const expressionEnd = expressionCell.indexOf('`', 1);
-    if (expressionEnd === -1) continue;
+    if (expressionEnd === -1) {
+      unreadable.push(line);
+      continue;
+    }
 
     const expression = expressionCell.slice(1, expressionEnd);
     const qualifier = expressionCell.slice(expressionEnd + 1).trim();
@@ -146,7 +204,7 @@ export function parseEvaluationTable(body: string): EvaluationCase[] {
     cases.push({ expression, bindings, emptyCollection, expected: expectationOf(expectedCell) });
   }
 
-  return cases;
+  return { cases, unreadable };
 }
 
 /** Classifies the expected cell of a §18.3 row. */
@@ -176,12 +234,21 @@ export function extractSuite(markdown: string): ConformanceSuite {
   const compileBlock = FORMS_BLOCK.exec(compileBody)?.[1] ?? '';
   const flagshipBlock = FORMS_BLOCK.exec(flagshipBody)?.[1] ?? null;
 
+  const reject = parseRejectTable(rejectBody);
+  const evaluation = parseEvaluationTable(evaluationBody);
+
+  const unreadable: UnreadableRow[] = [
+    ...reject.unreadable.map((row) => ({ section: '18.2', row })),
+    ...evaluation.unreadable.map((row) => ({ section: '18.3', row })),
+  ];
+
   return {
     mustParse: splitDocuments(parseBlock).map((source) => ({ source })),
-    mustReject: parseRejectTable(rejectBody),
+    mustReject: reject.cases,
     mustCompile: splitDocuments(compileBlock).map((source) => ({ source })),
-    evaluation: parseEvaluationTable(evaluationBody),
+    evaluation: evaluation.cases,
     flagship: flagshipBlock,
+    unreadable,
   };
 }
 
