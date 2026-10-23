@@ -8,15 +8,20 @@ FROM node:22-alpine AS build
 
 WORKDIR /app
 
+# The workspace packages are copied before the install so that npm links them
+# into node_modules; the site tooling imports them by package name.
 COPY package.json package-lock.json ./
+COPY packages/ ./packages/
 RUN npm ci --no-audit --no-fund
 
-COPY tsconfig.base.json tsconfig.site.json tsconfig.scripts.json ./
+COPY tsconfig.json tsconfig.base.json tsconfig.site.json tsconfig.scripts.json ./
 COPY scripts/ ./scripts/
-COPY packages/ ./packages/
 COPY site/ ./site/
 COPY FormScript-Language-Specification-v2_0_0-r7.md ./
 
+# The packages resolve each other through their built entry points, so the
+# workspace has to be compiled before the site tooling imports it.
+RUN npm run build
 RUN npm run build:site
 
 FROM nginx:1.27-alpine AS runtime
