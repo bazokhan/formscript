@@ -34,6 +34,9 @@ literally and in order:
 | §4.35 | The output projection |
 | §7.11 | Repeat element identity and reindexing |
 | §8.3, §8.8, §8.9, §8.10 | Applicability, effects, overridable fields, snapshots |
+| §8.5, §8.6, §8.7 | `state` declarations: the members of a state, the root scope they live in |
+| §6.3 | `$action_name.status` and `$source_name.status` |
+| §4.26, §4.27, §4.28 | The choice set of a field, declared or taken from a source |
 
 Validation itself lives in `@formscript/validation`; this package calls it and
 owns the transaction around it.
@@ -52,6 +55,7 @@ class Engine {
 
   valueOf(path: readonly string[]): unknown;
   stateOf(path: readonly string[]): FieldRuntime | null;
+  choiceSetOf(path: readonly string[]): ChoiceSet | null;
 
   applyInput(assignments: readonly Assignment[]): TransactionResult;
   mutateRepeat(path: readonly string[], mutation: RepeatMutation): TransactionResult;
@@ -82,8 +86,27 @@ interface DependencyGraph {
 ```
 
 Node ids are stable and readable: `value:<path>`, `applicability:<path>`,
-`derived:<path>:<property>`, `collection:<path>`, `relation:<name>:<path>` and
-`form:valid`.
+`derived:<path>:<property>`, `collection:<path>`, `relation:<name>:<path>`,
+`state:<name>` and `form:valid`.
+
+## The host supplies what the engine cannot fetch
+
+The engine is synchronous and performs no I/O (Spec-9.1). What only the host
+knows is passed through `EngineOptions`:
+
+```ts
+interface EngineOptions {
+  readonly actionStatus?: (name: string) => ActionStatus | undefined;
+  readonly sourceStatus?: (name: string) => SourceStatus | undefined;
+  readonly sourceValue?: (name: string) => unknown;
+}
+```
+
+`$action_name.status` reads `idle | pending | success | error` (Spec-6.3,
+Spec-11.2) and `$source_name.status` reads `idle | pending | ready | error`
+(Spec-6.3, Spec-11.7); a declared action or source with no provider reads
+`idle`. `sourceValue` is the value a source produced, from which the choice set
+of a field that declares `optionsFrom` is materialised (Spec-4.26).
 
 ## Judgement calls
 
@@ -135,15 +158,23 @@ Node ids are stable and readable: `value:<path>`, `applicability:<path>`,
     permits only one evaluation pass (Spec-9.7).
 12. **The `$now` value comes from `EngineOptions.now`.** The engine never reads
     the wall clock itself, so a run is reproducible (Spec-9.1, Spec-9.8).
+13. **A `state` is a declaration, not an entity.** It contributes no data level
+    and never appears in the output document (Spec-7.1). Its name is declared
+    in the form root scope, so a state that shadows a field name is `E-REF-02`
+    and the field keeps its place (Spec-8.7). Referencing the state evaluates
+    its members in the current transaction; a `state` node in the graph keeps
+    the consumers of a state ordered after the fields the state reads.
+14. **The choice set of a field is materialised on demand.** It comes from the
+    field's `options` attribute or from the value of the source it names
+    (Spec-4.26, Spec-4.27); a source that has not resolved leaves the set empty
+    and marks it pending rather than invalid (Spec-11.7). A value outside the
+    enum of the field is `E-TYPE-04` and aborts the transaction (Spec-4.28).
 
 ## Not implemented
 
 * `action` blocks are not executed. Their `when` guards are ordinary
   expressions and are evaluated like any other, but the action's remote
   effects belong to §11, which is outside §9.
-* `source` fetching is not implemented; a `source` is not resolved by the
-  engine, so a field that reads one sees `null`.
-* `optionsFrom` and computed option labels are modelled in the graph but the
-  option *set* is not materialised; only the derived node's expression reads
-  are tracked.
-* `state` blocks are parsed but are not exposed to expressions.
+* `source` fetching is not implemented; the host supplies a source's status and
+  its value through `EngineOptions`.
+

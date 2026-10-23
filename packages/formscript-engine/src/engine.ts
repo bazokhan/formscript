@@ -24,11 +24,15 @@ import {
 import {
   buildFormModel,
   enclosingRepeat,
+  type ChoiceOption,
+  type ChoiceSet,
   type FieldModel,
   type FormModel,
   type RelationModel,
+  type StateModel,
 } from './model.js';
 import { RuntimeState, type FieldRuntime } from './state.js';
+import type { ActionStatus, SourceStatus } from './status.js';
 
 export interface EngineOptions {
   /** The `$env` values (Spec-5.41). */
@@ -39,6 +43,12 @@ export interface EngineOptions {
   readonly now?: () => Date;
   readonly locale?: string;
   readonly text?: (key: string, args: readonly unknown[]) => string | null;
+  /** The status of an action, supplied by the host (Spec-6.3, Spec-11.2). */
+  readonly actionStatus?: (name: string) => ActionStatus | undefined;
+  /** The status of a source, supplied by the host (Spec-6.3, Spec-11.7). */
+  readonly sourceStatus?: (name: string) => SourceStatus | undefined;
+  /** The value a source produced, supplied by the host (Spec-4.26, Spec-11.7). */
+  readonly sourceValue?: (name: string) => unknown;
 }
 
 export interface Assignment {
@@ -129,6 +139,8 @@ export class Engine {
   };
   private outputValue: Record<string, unknown> | null = null;
   private readonly options: EngineOptions;
+  /** The states being read, so a self-referential state yields the unknown value. */
+  private readonly evaluatingStates = new Set<string>();
 
   constructor(document: Document, options: EngineOptions = {}) {
     this.options = options;
@@ -156,7 +168,15 @@ export class Engine {
   /** The content of a field, as an expression sees it (Spec-5.8). */
   valueOf(path: readonly string[]): unknown {
     const target = this.targetOf(path);
-    if (!target) return UNKNOWN;
+    if (!target) {
+      const state = this.model.statesByName.get(path[0] ?? '');
+      if (!state) return UNKNOWN;
+      return this.readState(state, path.slice(1), {
+        now: this.currentNow,
+        instance: 0,
+        subject: null,
+      });
+    }
     return this.readValue(target.entity, target.index);
   }
 
@@ -165,6 +185,35 @@ export class Engine {
     const target = this.targetOf(path);
     if (!target) return null;
     return this.state.get(target.entity.key, target.index);
+  }
+
+  /** The choice set of a field, materialised from its `options` or from its source (Spec-4.26). */
+  choiceSetOf(path: readonly string[]): ChoiceSet | null {
+    const target = this.targetOf(path);
+    if (!target) return null;
+    return this.choiceSetFor(target.entity);
+  }
+
+  private choiceSetFor(entity: FieldModel): ChoiceSet {
+    const source = entity.optionsFrom;
+    if (!source) {
+      return { options: this.declaredOptions(entity), source: null, pending: false };
+    }
+    const status = this.options.sourceStatus?.(source) ?? 'idle';
+    const value = this.options.sourceValue?.(source);
+    if (value === undefined) {
+      // Spec-11.7: the choice set is empty until the source resolves.
+      return { options: [], source, pending: status !== 'error' };
+    }
+    return { options: materialiseOptions(value), source, pending: false };
+  }
+
+  private declaredOptions(entity: FieldModel): ChoiceOption[] {
+    const context: EvaluationContext = { now: this.currentNow, instance: 0, subject: null };
+    return entity.options.map((option) => ({
+      key: option.key,
+      label: option.expression ? labelOf(this.evaluate(option.expression, context)) : option.label,
+    }));
   }
 
   /* -------------------------------------------------------------- *
@@ -281,6 +330,12 @@ export class Engine {
     }
 
     // Step 6: validity.
+    const choiceFailure = this.checkChoiceSets();
+    if (choiceFailure) {
+      allDiagnostics.push(choiceFailure);
+      return this.failedTransaction(allDiagnostics, notices);
+    }
+
     const validity = this.judgeValidity();
     for (const deferred of validity.deferred) {
       allDiagnostics.push(
@@ -551,10 +606,44 @@ export class Engine {
 
   private resolve(path: readonly string[], context: EvaluationContext): unknown {
     const entity = this.model.byKey.get(path.join('.'));
-    if (!entity) return UNKNOWN;
-    const index = this.indexFor(entity, context);
-    if (index === null) return UNKNOWN;
-    return this.readValue(entity, index);
+    if (entity) {
+      const index = this.indexFor(entity, context);
+      if (index === null) return UNKNOWN;
+      return this.readValue(entity, index);
+    }
+    const state = this.model.statesByName.get(path[0] ?? '');
+    if (state) return this.readState(state, path.slice(1), context);
+    return UNKNOWN;
+  }
+
+  /** The value a `state` reference yields (Spec-8.5, Spec-8.7). */
+  private readState(
+    state: StateModel,
+    rest: readonly string[],
+    context: EvaluationContext,
+  ): unknown {
+    if (this.evaluatingStates.has(state.name)) return UNKNOWN;
+    if (rest.length === 0) {
+      this.evaluatingStates.add(state.name);
+      try {
+        const object: Record<string, unknown> = {};
+        for (const member of state.members) {
+          object[member.name] = this.evaluate(member.expression, context);
+        }
+        return object;
+      } finally {
+        this.evaluatingStates.delete(state.name);
+      }
+    }
+    const name = rest[0] ?? '';
+    const member = state.members.find((entry) => entry.name === name);
+    if (!member || rest.length > 1) return UNKNOWN;
+    this.evaluatingStates.add(state.name);
+    try {
+      return this.evaluate(member.expression, context);
+    } finally {
+      this.evaluatingStates.delete(state.name);
+    }
   }
 
   /** The element index a path resolves to, or `null` when it is out of context. */
@@ -638,12 +727,41 @@ export class Engine {
       if (first === 'version') return this.model.version;
       return UNKNOWN;
     }
+    const declaration = this.model.rootScope.declarations.get(namespace);
+    if (declaration?.kind === 'action') {
+      const status = this.options.actionStatus?.(namespace) ?? 'idle';
+      return readStatus(status, path);
+    }
+    if (declaration?.kind === 'source') {
+      const status = this.options.sourceStatus?.(namespace) ?? 'idle';
+      return readStatus(status, path);
+    }
     return UNKNOWN;
   }
 
   /* -------------------------------------------------------------- *
    * Validity (step 6)
    * -------------------------------------------------------------- */
+
+  /** A value of a source outside the enum of the field it feeds is `E-TYPE-04` (Spec-4.28). */
+  private checkChoiceSets(): Diagnostic | null {
+    for (const entity of this.model.entities) {
+      if (entity.kind !== 'field' && entity.kind !== 'choice') continue;
+      const source = entity.optionsFrom;
+      if (!source) continue;
+      const type = entity.type;
+      if (!type || type.name !== 'enum') continue;
+      const allowed = type.options ?? [];
+      for (const option of this.choiceSetFor(entity).options) {
+        if (allowed.includes(option.key)) continue;
+        return diagnostic('E-TYPE-04', {
+          message: `the source '${source}' yields '${option.key}', which is not an option of the enum '${entity.key}'`,
+          path: entity.key,
+        });
+      }
+    }
+    return null;
+  }
 
   private judgeValidity(): FormValidationResult {
     const fields: FormFieldValidation[] = [];
@@ -1094,6 +1212,35 @@ function readPath(values: Readonly<Record<string, unknown>>, path: readonly stri
     current = record[segment];
   }
   return current;
+}
+
+/** The value a `$name.status` path reads; other paths do not resolve (Spec-6.3). */
+function readStatus(status: ActionStatus | SourceStatus, path: readonly string[]): unknown {
+  if (path.length === 1 && path[0] === 'status') return status;
+  return UNKNOWN;
+}
+
+/** The choice set a source yields (Spec-4.26). */
+function materialiseOptions(value: unknown): ChoiceOption[] {
+  if (!Array.isArray(value)) return [];
+  const options: ChoiceOption[] = [];
+  for (const entry of value) {
+    if (typeof entry === 'string') {
+      options.push({ key: entry, label: null });
+      continue;
+    }
+    if (typeof entry !== 'object' || entry === null) continue;
+    const record = entry as Record<string, unknown>;
+    const key = record['value'];
+    if (typeof key !== 'string') continue;
+    const label = record['label'];
+    options.push({ key, label: typeof label === 'string' ? label : null });
+  }
+  return options;
+}
+
+function labelOf(value: unknown): string | null {
+  return typeof value === 'string' ? value : null;
 }
 
 /** The canonical decimal form of a number (Spec-4.36, Spec-5.33). */

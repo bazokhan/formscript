@@ -27,6 +27,7 @@ import {
   resolveSource,
   retryDelayMs,
   SourceResolver,
+  SOURCE_STATUSES,
   type ActionDeclaration,
   type Clock,
   type OfflineStore,
@@ -436,7 +437,23 @@ describe('§11.2 the source declaration', () => {
     expect(resolver.status('countries')).toBe('pending');
     release?.();
     await pending;
-    expect(resolver.status('countries')).toBe('success');
+    expect(resolver.status('countries')).toBe('ready');
+  });
+
+  it('uses the source status vocabulary of Spec-6.3', () => {
+    expect(SOURCE_STATUSES).toEqual(['idle', 'pending', 'ready', 'error']);
+  });
+
+  it('reads the unknown value for a source that failed (Spec-4.28)', async () => {
+    const transport = new FakeTransport([{ status: 500 }]);
+    const resolver = new SourceResolver({
+      transport,
+      clock: new FakeClock(),
+      sources: new Map([['countries', source()]]),
+    });
+    const result = await resolver.resolve('countries');
+    expect(result.status).toBe('error');
+    expect(fieldReadAfterSource(result)).toBe('unknown');
   });
 });
 

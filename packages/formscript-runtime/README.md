@@ -76,6 +76,7 @@ import { SourceResolver } from '@formscript/runtime';
 const resolver = new SourceResolver({ transport, clock, sources });
 resolver.status('countries'); // 'idle' — nothing is fetched until it is referenced (Spec-11.5)
 await resolver.resolve('countries');
+resolver.status('countries'); // 'ready' — the source produced its value (Spec-6.3)
 ```
 
 A source is lazily evaluated and cached (Spec-11.5). Its cache lifetime is
@@ -142,10 +143,11 @@ its own, which is why nothing in this package opens a socket.
   host-supplied rather than document-declared. The runtime adds
   `content-type: application/json` when it sends a body and the host has not
   set one.
-- **The source status mirrors the action status.** Spec-11.2 defines
-  `idle | pending | success | error` for an action; Spec-11.7 requires a
-  pending state for a source but names no vocabulary, so the same four are
-  used.
+- **The source status has its own vocabulary.** Spec-6.3 names it:
+  `idle | pending | ready | error`. A source that has produced its value is
+  `ready`, which is what `fieldReadAfterSource` tests for; the runtime declares
+  the vocabulary itself, because the engine declares the same one and the
+  dependency must not run from the engine to the runtime (Spec-6.3, Spec-11.7).
 - **A failed source leaves the field unknown.** The diagnostic is `E-IO-01`
   ("source fetch failed"). The field keeps its content, so it reads `null`
   (Spec-5.8); it does not become inapplicable, because the question was asked,

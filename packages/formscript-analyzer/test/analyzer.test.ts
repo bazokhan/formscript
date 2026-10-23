@@ -364,6 +364,42 @@ describe('warnings', () => {
   });
 });
 
+describe('a state declaration (Spec-7.1, Spec-8.6, Spec-8.7)', () => {
+  it('resolves a member of a state', () => {
+    expect(
+      codesOf(
+        `${FORM} field x { type = string } state draft { page = "applicant" } field y { type = string, value = draft.page } }`,
+      ),
+    ).toEqual([]);
+  });
+
+  it('resolves a member of a state that reads a field (Spec-8.6)', () => {
+    expect(codesOf(`${FORM} field x { type = string } state draft { page = x } }`)).toEqual([]);
+  });
+
+  it('reports a state that shadows a field name', () => {
+    expect(
+      codesOf(`${FORM} field name { type = string } state name { page = "applicant" } }`),
+    ).toContain('E-REF-02');
+  });
+
+  it('keeps the field a state shadows in the output projection', () => {
+    expect(
+      codesOf(
+        `${FORM} field name { type = string } state name { page = "applicant" } output { name: string } }`,
+      ),
+    ).not.toContain('E-OUT-01');
+  });
+
+  it('reports an output path that names a state', () => {
+    expect(
+      codesOf(
+        `${FORM} field x { type = string } state draft { page = "applicant" } output { draft: string } }`,
+      ),
+    ).toContain('E-OUT-01');
+  });
+});
+
 describe('the reported set', () => {
   it('keeps every diagnostic it produced before the stage order is applied', () => {
     const codes = allCodesOf(`${FORM} field x { type = string, value = 42 } field y { } }`);

@@ -528,6 +528,264 @@ describe('§10.4 — form validity through the engine', () => {
   });
 });
 
+describe('§8.5 — a state declaration', () => {
+  const STATE = `
+    form demo version = "2.0.0" {
+      field name { type = string }
+      state draft { page = "applicant" }
+      field summary { type = string, value = draft.page }
+      output { name: string, summary: string }
+    }
+  `;
+
+  it('evaluates a member of a state (Spec-8.5, Spec-8.7)', () => {
+    const engine = engineOf(STATE);
+    const result = engine.applyInput([{ path: ['name'], value: 'Ada' }]);
+    expect(result.output).toEqual({ name: 'Ada', summary: 'applicant' });
+  });
+
+  it('yields the members of a state as an object (Spec-8.7)', () => {
+    const engine = engineOf(STATE);
+    expect(engine.valueOf(['draft'])).toEqual({ page: 'applicant' });
+  });
+
+  it('never puts a state in the output document (Spec-7.1, Spec-8.6)', () => {
+    const engine = engineOf(STATE);
+    const result = engine.applyInput([{ path: ['name'], value: 'Ada' }]);
+    expect(Object.keys(result.output ?? {})).toEqual(['name', 'summary']);
+  });
+
+  it('keeps a field a state shadows in the output document (Spec-8.7)', () => {
+    const engine = engineOf(`
+      form demo version = "2.0.0" {
+        field name { type = string }
+        state name { page = "applicant" }
+        output { name: string }
+      }
+    `);
+    const result = engine.applyInput([{ path: ['name'], value: 'Ada' }]);
+    expect(result.output).toEqual({ name: 'Ada' });
+  });
+
+  it('recomputes a field that reads a state when the state changes (Spec-9.3)', () => {
+    const engine = engineOf(`
+      form demo version = "2.0.0" {
+        field name { type = string }
+        state draft { page = name }
+        field summary { type = string, value = draft.page }
+        output { name: string, summary: string }
+      }
+    `);
+    const result = engine.applyInput([{ path: ['name'], value: 'Ada' }]);
+    expect(result.output).toEqual({ name: 'Ada', summary: 'Ada' });
+  });
+
+  it('yields the unknown value for a member a state does not declare (Spec-6.23)', () => {
+    const engine = engineOf(`
+      form demo version = "2.0.0" {
+        field name { type = string }
+        state draft { page = "applicant" }
+        field summary { type = string, value = draft.nonsense }
+        output { summary: string }
+      }
+    `);
+    const result = engine.applyInput([{ path: ['name'], value: 'Ada' }]);
+    expect(result.output).toEqual({ summary: null });
+  });
+});
+
+describe('§6.3 — the status of an action and of a source', () => {
+  const ACTION = `
+    form demo version = "2.0.0" {
+      field name { type = string }
+      action submit { method = "POST", url = "https://api.example.com/x" }
+      field summary { type = string, value = $submit.status }
+      output { name: string, summary: string }
+    }
+  `;
+
+  const SOURCE = `
+    form demo version = "2.0.0" {
+      field name { type = string }
+      source countries { url = "https://api.example.com/c" }
+      field summary { type = string, value = $countries.status }
+      output { name: string, summary: string }
+    }
+  `;
+
+  it('reads an action that has never run as idle (Spec-11.2)', () => {
+    const engine = engineOf(ACTION);
+    const result = engine.applyInput([{ path: ['name'], value: 'Ada' }]);
+    expect(result.output).toEqual({ name: 'Ada', summary: 'idle' });
+  });
+
+  it('reads the status the host supplies for an action (Spec-6.3, Spec-11.2)', () => {
+    const engine = new Engine(documentOf(ACTION), {
+      now: () => new Date(0),
+      actionStatus: (name) => (name === 'submit' ? 'pending' : undefined),
+    });
+    const result = engine.applyInput([{ path: ['name'], value: 'Ada' }]);
+    expect(result.output).toEqual({ name: 'Ada', summary: 'pending' });
+  });
+
+  it('reads a source that has never resolved as idle (Spec-11.7)', () => {
+    const engine = engineOf(SOURCE);
+    const result = engine.applyInput([{ path: ['name'], value: 'Ada' }]);
+    expect(result.output).toEqual({ name: 'Ada', summary: 'idle' });
+  });
+
+  it('reads a resolved source as ready (Spec-6.3, Spec-11.7)', () => {
+    const engine = new Engine(documentOf(SOURCE), {
+      now: () => new Date(0),
+      sourceStatus: (name) => (name === 'countries' ? 'ready' : undefined),
+    });
+    const result = engine.applyInput([{ path: ['name'], value: 'Ada' }]);
+    expect(result.output).toEqual({ name: 'Ada', summary: 'ready' });
+  });
+
+  it('yields the unknown value for a path that does not resolve (Spec-6.23)', () => {
+    const engine = engineOf(`
+      form demo version = "2.0.0" {
+        action submit { method = "POST", url = "https://api.example.com/x" }
+        field a { type = string, value = $submit.nonsense }
+        field b { type = string, value = $nosuchthing.status }
+        output { a: string, b: string }
+      }
+    `);
+    const result = engine.applyInput([]);
+    expect(result.output).toEqual({ a: null, b: null });
+  });
+});
+
+describe('§4.26 — the choice set of a field bound to a source', () => {
+  const OPTIONS_FROM = `
+    form demo version = "2.0.0" {
+      field name { type = string }
+      source countries {
+        url = "https://api.example.com/c"
+        type = array of object { value: string, label: string }
+      }
+      field country { type = string, optionsFrom = countries }
+      output { name: string, country: string }
+    }
+  `;
+
+  const COUNTRIES = [
+    { value: 'GB', label: 'United Kingdom' },
+    { value: 'FR', label: 'France' },
+  ];
+
+  it('materialises the choice set from the value of the source (Spec-4.26)', () => {
+    const engine = new Engine(documentOf(OPTIONS_FROM), {
+      now: () => new Date(0),
+      sourceValue: (name) => (name === 'countries' ? COUNTRIES : undefined),
+      sourceStatus: (name) => (name === 'countries' ? 'ready' : undefined),
+    });
+    expect(engine.choiceSetOf(['country'])).toEqual({
+      options: [
+        { key: 'GB', label: 'United Kingdom' },
+        { key: 'FR', label: 'France' },
+      ],
+      source: 'countries',
+      pending: false,
+    });
+  });
+
+  it('leaves the choice set empty while the source has not resolved (Spec-4.27, Spec-11.7)', () => {
+    const engine = new Engine(documentOf(OPTIONS_FROM), {
+      now: () => new Date(0),
+      sourceStatus: (name) => (name === 'countries' ? 'pending' : undefined),
+    });
+    expect(engine.choiceSetOf(['country'])).toEqual({
+      options: [],
+      source: 'countries',
+      pending: true,
+    });
+  });
+
+  it('reports no violation for a field whose source has not resolved (Spec-11.7)', () => {
+    const engine = new Engine(documentOf(OPTIONS_FROM), {
+      now: () => new Date(0),
+      sourceStatus: (name) => (name === 'countries' ? 'pending' : undefined),
+    });
+    const result = engine.applyInput([{ path: ['name'], value: 'Ada' }]);
+    expect(result.committed).toBe(true);
+    expect(result.violations).toEqual([]);
+  });
+
+  it('reads the declared options of a field (Spec-4.26)', () => {
+    const engine = engineOf(`
+      form demo version = "2.0.0" {
+        field country { type = string, options = ["GB" = "United Kingdom", "FR" = "France"] }
+        output { country: string }
+      }
+    `);
+    expect(engine.choiceSetOf(['country'])).toEqual({
+      options: [
+        { key: 'GB', label: 'United Kingdom' },
+        { key: 'FR', label: 'France' },
+      ],
+      source: null,
+      pending: false,
+    });
+  });
+
+  it('leaves the choice set of a field that declares neither empty (Spec-4.27)', () => {
+    const engine = engineOf(`
+      form demo version = "2.0.0" {
+        field country { type = string }
+        output { country: string }
+      }
+    `);
+    expect(engine.choiceSetOf(['country'])).toEqual({
+      options: [],
+      source: null,
+      pending: false,
+    });
+  });
+
+  it('leaves the choice set empty for a source that yields no values (Spec-4.28)', () => {    const engine = new Engine(documentOf(OPTIONS_FROM), {
+      now: () => new Date(0),
+      sourceValue: (name) => (name === 'countries' ? [] : undefined),
+      sourceStatus: (name) => (name === 'countries' ? 'ready' : undefined),
+    });
+    expect(engine.choiceSetOf(['country'])).toEqual({
+      options: [],
+      source: 'countries',
+      pending: false,
+    });
+  });
+
+  it('reports a value outside the enum of the field as E-TYPE-04 (Spec-4.28)', () => {
+    const engine = new Engine(
+      documentOf(`
+        form demo version = "2.0.0" {
+          field name { type = string }
+          source countries {
+            url = "https://api.example.com/c"
+            type = array of object { value: string, label: string }
+          }
+          field country { type = enum("GB" = "United Kingdom"), optionsFrom = countries }
+          output { name: string, country: enum("GB" = "United Kingdom") }
+        }
+      `),
+      {
+        now: () => new Date(0),
+        sourceValue: (name) =>
+          name === 'countries'
+            ? [
+                { value: 'GB', label: 'United Kingdom' },
+                { value: 'ZZ', label: 'Nowhere' },
+              ]
+            : undefined,
+        sourceStatus: (name) => (name === 'countries' ? 'ready' : undefined),
+      },
+    );
+    const result = engine.applyInput([{ path: ['name'], value: 'Ada' }]);
+    expect(result.diagnostics.map((entry) => entry.code)).toContain('E-TYPE-04');
+  });
+});
+
 describe('§8.10 — snapshots', () => {
   it('exports the content, touched flag and applicability of every field (Spec-8.25)', () => {
     const engine = engineOf(SIMPLE);

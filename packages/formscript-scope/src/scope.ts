@@ -1,5 +1,6 @@
 import type {
   Block,
+  BlockStatement,
   Document,
   Expression,
   SourceSpan,
@@ -14,6 +15,7 @@ export type DeclarationKind =
   | 'section'
   | 'choice'
   | 'state'
+  | 'state-member'
   | 'page'
   | 'action'
   | 'source'
@@ -78,9 +80,9 @@ const BLOCK_KIND_TO_DECLARATION: Readonly<Record<string, DeclarationKind>> = {
   page: 'page',
 };
 
-/** Whether a block kind introduces a data level (Spec-7.14). */
+/** Whether a block kind introduces a data level (Spec-7.1, Spec-7.14). */
 export function isDataBearing(kind: string): boolean {
-  return kind !== 'section' && kind !== 'page';
+  return kind !== 'section' && kind !== 'page' && kind !== 'state';
 }
 
 function attributeValue(block: Block, name: string): Expression | null {
@@ -111,17 +113,55 @@ export function buildScopes(document: Document): ScopeResult {
   const duplicates: DuplicateDeclaration[] = [];
 
   const declare = (scope: Scope, declaration: MutableDeclaration): void => {
-    if (scope.declarations.has(declaration.name)) {
-      duplicates.push({ name: declaration.name, span: declaration.span, path: declaration.path });
-    }
+    const existing = scope.declarations.get(declaration.name);
     declarations.push(declaration);
+    if (!existing) {
+      scope.declarations.set(declaration.name, declaration);
+      return;
+    }
+    duplicates.push({ name: declaration.name, span: declaration.span, path: declaration.path });
+    // Spec-8.7: a state name must not shadow a field name.
+    if (declaration.kind === 'state' && existing.kind !== 'state') return;
     scope.declarations.set(declaration.name, declaration);
+  };
+
+  /** Declares a `state` block: its name in the root scope, its members in its own (Spec-8.5). */
+  const declareState = (statement: BlockStatement): void => {
+    const memberScope = createScope(root, statement.span);
+    declare(root, {
+      name: statement.name,
+      kind: 'state',
+      path: [statement.name],
+      span: statement.span,
+      type: null,
+      max: null,
+      children: [],
+      scope: memberScope,
+    });
+    for (const member of statement.body.statements) {
+      if (member.kind !== 'attribute') continue;
+      declare(memberScope, {
+        name: member.name,
+        kind: 'state-member',
+        path: [statement.name, member.name],
+        span: member.span,
+        type: null,
+        max: null,
+        children: [],
+        scope: createScope(memberScope, member.span),
+      });
+    }
   };
 
   const visitBlock = (block: Block, scope: Scope, prefix: readonly string[]): void => {
     for (const statement of block.statements) {
       if (statement.kind === 'block') {
         const kind = BLOCK_KIND_TO_DECLARATION[statement.blockKind] ?? 'field';
+        if (kind === 'state') {
+          // Spec-8.7: the state name is a declaration in the form root scope.
+          declareState(statement);
+          continue;
+        }
         if (!isDataBearing(kind)) {
           // Spec-7.14: a section and a page are presentation-only and introduce no data level.
           visitBlock(statement.body, scope, prefix);

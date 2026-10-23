@@ -11,14 +11,18 @@ export type {
 
 export { buildFormModel, attributeExpression, literalBoolean, enclosingRepeat, ancestorsOf, dataEntities, entitiesOfKind } from './model.js';
 export type {
-  ComputedOption,
+  ChoiceOption,
+  ChoiceSet,
   EffectModel,
   EntityKind,
   FieldModel,
   FormModel,
+  OptionModel,
   OutputEntryModel,
   RelationEquationModel,
   RelationModel,
+  StateMemberModel,
+  StateModel,
 } from './model.js';
 
 export {
@@ -27,12 +31,17 @@ export {
   collectionNodeId,
   derivedNodeId,
   relationNodeId,
+  stateNodeId,
   valueNodeId,
   readPaths,
   referencePath,
   resolveLongest,
+  stateReads,
 } from './graph.js';
 export type { DependencyGraph, GraphNode, GraphOptions, NodeKind } from './graph.js';
+
+export { ACTION_STATUSES, isActionStatus, isSourceStatus, SOURCE_STATUSES } from './status.js';
+export type { ActionStatus, SourceStatus } from './status.js';
 
 export { RuntimeState, initialRuntime } from './state.js';
 export type { FieldRuntime, OverrideSource } from './state.js';

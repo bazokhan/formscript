@@ -150,7 +150,7 @@ export class Analyzer {
     const visit = (block: Block, scope: Scope): void => {
       for (const statement of block.statements) {
         if (statement.kind === 'block') {
-          const declaration = scope.declarations.get(statement.name);
+          const declaration = this.declarationOf(statement, scope);
           if (declaration) this.blockByDeclaration.set(declaration, statement);
           visit(statement.body, declaration?.scope ?? scope);
           continue;
@@ -196,6 +196,12 @@ export class Analyzer {
     );
   }
 
+  /** The declaration a block statement made; a `state` is declared in the root scope (Spec-8.7). */
+  private declarationOf(statement: BlockStatement, scope: Scope): Declaration | undefined {
+    if (statement.blockKind === 'state') return this.root.declarations.get(statement.name);
+    return scope.declarations.get(statement.name);
+  }
+
   /* ---------------------------------------------------------------- *
    * Walk
    * ---------------------------------------------------------------- */
@@ -219,6 +225,7 @@ export class Analyzer {
         const position = positionOf(statement.name);
         this.checkExpressionTree(statement.value, scope, position);
         if (
+          kind !== 'state' &&
           position === 'presentation' &&
           statement.value.kind === 'literal' &&
           statement.value.literalKind === 'string'
@@ -254,7 +261,7 @@ export class Analyzer {
 
       case 'block': {
         const childKind = statement.blockKind;
-        const declaration = scope.declarations.get(statement.name);
+        const declaration = this.declarationOf(statement, scope);
         const childScope = declaration?.scope ?? scope;
         // Spec-7.14: a section and a page introduce no data level, so the path does not grow.
         const childPath = isDataBearing(childKind) ? [...path, statement.name] : path;

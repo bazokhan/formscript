@@ -10,9 +10,41 @@ import {
 
 export type EntityKind = 'field' | 'choice' | 'group' | 'repeat' | 'section' | 'page';
 
-export interface ComputedOption {
+/** A declared option of a field's choice set (Spec-4.25). */
+export interface OptionModel {
   readonly key: string;
+  /** The static label, when the option is written `key = "label"` (Spec-4.25). */
+  readonly label: string | null;
+  /** The computed label, when the option is written `key -> expression` (Spec-4.25). */
+  readonly expression: Expression | null;
+}
+
+/** A member of a `state` block (Spec-8.5). */
+export interface StateMemberModel {
+  readonly name: string;
   readonly expression: Expression;
+}
+
+/** A `state` declaration; it contributes no data level (Spec-7.1, Spec-8.5). */
+export interface StateModel {
+  readonly name: string;
+  readonly members: readonly StateMemberModel[];
+  readonly scope: Scope;
+}
+
+/** An option of a materialised choice set (Spec-4.26). */
+export interface ChoiceOption {
+  readonly key: string;
+  readonly label: string | null;
+}
+
+/** The choice set of a field, materialised from its `options` or from its source (Spec-4.26, Spec-4.27). */
+export interface ChoiceSet {
+  readonly options: readonly ChoiceOption[];
+  /** The source the choice set came from, or `null` when the field declares `options`. */
+  readonly source: string | null;
+  /** True while the source has not resolved (Spec-11.7). */
+  readonly pending: boolean;
 }
 
 export interface FieldModel {
@@ -27,7 +59,10 @@ export interface FieldModel {
   readonly defaultExpression: Expression | null;
   readonly overridable: boolean;
   readonly readonlyExpression: Expression | null;
-  readonly computedOptions: readonly ComputedOption[];
+  /** The declared `options` entries, in document order (Spec-4.24). */
+  readonly options: readonly OptionModel[];
+  /** The source that supplies the choice set, when the field declares `optionsFrom` (Spec-4.26). */
+  readonly optionsFrom: string | null;
   readonly validateOn: ValidateOn;
   readonly span: SourceSpan;
   /** The order in which the entity appears in the document (Spec-9.9). */
@@ -74,6 +109,9 @@ export interface FormModel {
   /** Every entity, in document order. */
   readonly entities: readonly FieldModel[];
   readonly byKey: ReadonlyMap<string, FieldModel>;
+  /** The `state` declarations, in document order (Spec-8.5). */
+  readonly states: readonly StateModel[];
+  readonly statesByName: ReadonlyMap<string, StateModel>;
   readonly relations: readonly RelationModel[];
   readonly output: readonly OutputEntryModel[];
   readonly effects: readonly EffectModel[];
@@ -121,7 +159,9 @@ export function buildFormModel(document: Document): FormModel {
   ): void => {
     for (const statement of block.statements) {
       if (statement.kind === 'block') {
-        const kind = statement.blockKind === 'state' ? 'group' : (statement.blockKind as EntityKind);
+        // Spec-7.1: a state is not an entity and contributes no data level.
+        if (statement.blockKind === 'state') continue;
+        const kind = statement.blockKind as EntityKind;
         // Spec-7.14: a section and a page introduce no data level.
         const dataBearing = isDataBearing(kind);
         const path = dataBearing ? [...prefix, statement.name] : prefix;
@@ -129,13 +169,14 @@ export function buildFormModel(document: Document): FormModel {
         const declaration = declarations.get(key) ?? null;
         const scope = declaration ? (declaration.scope.parent ?? scopeResult.root) : scopeResult.root;
 
-        const computedOptions: ComputedOption[] = [];
+        const options: OptionModel[] = [];
         for (const inner of statement.body.statements) {
           if (inner.kind !== 'options-attribute') continue;
           for (const option of inner.options) {
-            if (option.computed) computedOptions.push({ key: option.key, expression: option.computed });
+            options.push({ key: option.key, label: option.label ?? null, expression: option.computed ?? null });
           }
         }
+        const optionsFrom = attributeExpression(statement.body, 'optionsFrom');
 
         const model: FieldModel = {
           path,
@@ -149,7 +190,8 @@ export function buildFormModel(document: Document): FormModel {
           defaultExpression: attributeExpression(statement.body, 'default'),
           overridable: literalBoolean(attributeExpression(statement.body, 'overridable')) === true,
           readonlyExpression: attributeExpression(statement.body, 'readonly'),
-          computedOptions,
+          options,
+          optionsFrom: optionsFrom?.kind === 'identifier' ? optionsFrom.name : null,
           validateOn: validateOnOf(statement.body),
           span: statement.span,
           order,
@@ -182,6 +224,25 @@ export function buildFormModel(document: Document): FormModel {
   };
 
   visit(document.form.body, [], [], null, null);
+
+  const states: StateModel[] = [];
+  const collectStates = (block: Block): void => {
+    for (const statement of block.statements) {
+      if (statement.kind !== 'block') continue;
+      if (statement.blockKind === 'state') {
+        const declaration = scopeResult.root.declarations.get(statement.name) ?? null;
+        const members: StateMemberModel[] = [];
+        for (const inner of statement.body.statements) {
+          if (inner.kind !== 'attribute') continue;
+          members.push({ name: inner.name, expression: inner.value });
+        }
+        states.push({ name: statement.name, members, scope: declaration?.scope ?? scopeResult.root });
+        continue;
+      }
+      collectStates(statement.body);
+    }
+  };
+  collectStates(document.form.body);
 
   const byKey = new Map<string, FieldModel>();
   const attach = (model: FieldModel): void => {
@@ -224,6 +285,8 @@ export function buildFormModel(document: Document): FormModel {
     strict: literalBoolean(attributeExpression(document.form.body, 'strict')) === true,
     entities,
     byKey,
+    states,
+    statesByName: new Map(states.map((state) => [state.name, state])),
     relations,
     output,
     effects,

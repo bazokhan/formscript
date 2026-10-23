@@ -80,6 +80,32 @@ describe('buildScopes', () => {
   });
 });
 
+describe('a state declaration (Spec-7.1, Spec-8.5, Spec-8.7)', () => {
+  it('declares the state in the root scope without a data level', () => {
+    const { declarations, root } = buildScopes(
+      parseOk('form a version = "2.0" { field x { type = string } state draft { page = "applicant" } }'),
+    );
+    expect(declarations.map((entry) => entry.path.join('.'))).toEqual(['x', 'draft', 'draft.page']);
+    expect(root.declarations.get('draft')?.kind).toBe('state');
+  });
+
+  it('declares the members of a state in its own scope', () => {
+    const { root } = buildScopes(
+      parseOk('form a version = "2.0" { state draft { page = "applicant" } }'),
+    );
+    const state = root.declarations.get('draft');
+    expect(state?.scope.declarations.get('page')?.kind).toBe('state-member');
+  });
+
+  it('reports a state that shadows a field name and keeps the field', () => {
+    const { duplicates, root } = buildScopes(
+      parseOk('form a version = "2.0" { field name { type = string } state name { page = "applicant" } }'),
+    );
+    expect(duplicates.map((entry) => entry.name)).toEqual(['name']);
+    expect(root.declarations.get('name')?.kind).toBe('field');
+  });
+});
+
 describe('resolveReference', () => {
   it('finds a declaration in the same scope', () => {
     const { root } = buildScopes(
