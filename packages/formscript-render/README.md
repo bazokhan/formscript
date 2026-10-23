@@ -1,7 +1,7 @@
 # `@formscript/render`
 
-Render intents, per [§15.2](../FormScript-Language-Specification-v2_0_0-r7.md)
-and [§15.3](../FormScript-Language-Specification-v2_0_0-r7.md) of the
+Render intents, per [§15.2](../FormScript-Language-Specification.md)
+and [§15.3](../FormScript-Language-Specification.md) of the
 specification.
 
 FormScript emits **intents, never markup** (§15.2). This package computes the

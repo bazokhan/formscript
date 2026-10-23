@@ -1,6 +1,6 @@
 # `@formscript/types`
 
-The type system of [§5](../FormScript-Language-Specification-v2_0_0-r7.md) of the
+The type system of [§5](../FormScript-Language-Specification.md) of the
 specification: the lattice, the coercion table, the absence model and the
 field state.
 

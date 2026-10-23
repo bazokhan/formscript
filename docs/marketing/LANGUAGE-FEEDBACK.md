@@ -1,6 +1,6 @@
 # Feedback from marketing into the language
 
-This file is a **backlog of questions**, not edits. Another agent owns the specification and the packages. Another agent may be planning the Kotlin runtime. Propose changes here; do not apply them in `FormScript-Language-Specification-v2_0_0-r7.md` or `packages/` from a marketing pass.
+This file is a **backlog of questions**, not edits. Another agent owns the specification and the packages. Another agent may be planning the Kotlin runtime. Propose changes here; do not apply them in `FormScript-Language-Specification.md` or `packages/` from a marketing pass.
 
 ## Claims the language already answers well
 

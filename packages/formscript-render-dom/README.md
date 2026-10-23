@@ -1,8 +1,8 @@
 # `@formscript/render-dom`
 
 The DOM binding of FormScript render intents, per
-[§15.2](../FormScript-Language-Specification-v2_0_0-r7.md) and
-[§15.3](../FormScript-Language-Specification-v2_0_0-r7.md) of the specification.
+[§15.2](../FormScript-Language-Specification.md) and
+[§15.3](../FormScript-Language-Specification.md) of the specification.
 
 `@formscript/render` computes *which* widget a field needs; this package turns
 that intent into a live HTML form. It is a host-side concern: FormScript emits

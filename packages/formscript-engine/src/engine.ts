@@ -800,9 +800,10 @@ export class Engine {
       const count = this.instanceCount(entity);
       for (let index = 0; index < count; index += 1) {
         const runtime = this.state.get(entity.key, index);
+        const path = instanceAddress(entity, index);
         const result = evaluateField(
           {
-            path: entity.path,
+            path,
             type: entity.type,
             state: {
               content: runtime.content,
@@ -814,7 +815,7 @@ export class Engine {
           },
           this.validationEnvironment(entity, index),
         );
-        fields.push({ path: entity.path, result });
+        fields.push({ path, result });
       }
     }
 
@@ -879,9 +880,10 @@ export class Engine {
   private displayableViolations(validity: FormValidationResult): readonly Violation[] {
     const displayable: Violation[] = [];
     for (const violation of validity.violations) {
-      const entity = this.model.byKey.get(violation.path.join('.'));
-      if (!entity) continue;
-      const runtime = this.state.get(entity.key, 0);
+      const target = this.targetOf(violation.path);
+      if (target === null) continue;
+      const runtime = this.state.get(target.entity.key, target.index);
+      // Spec-10.4: show only after interaction, or when the content is already failed.
       if (runtime.touched || runtime.content === 'failed') displayable.push(violation);
     }
     return displayable;
@@ -1245,6 +1247,19 @@ export class Engine {
     const timestamp = this.beginTransaction();
     this.runTransaction(timestamp, this.graph.nodes.map((node) => node.id), [], []);
   }
+}
+
+/**
+ * The address a field instance is validated under.
+ *
+ * A field outside a repeat keeps its model path. A field inside a repeat
+ * inserts the instance index after the repeat path, so `household.0.name`
+ * and `household.1.name` are distinct (Spec-10.4, Spec-7.11).
+ */
+function instanceAddress(entity: FieldModel, index: number): string[] {
+  const repeat = entity.repeatPath;
+  if (repeat === null || repeat.length === 0) return [...entity.path];
+  return [...repeat, String(index), ...entity.path.slice(repeat.length)];
 }
 
 /** The path a `path_ref` expression names, or `null`. */

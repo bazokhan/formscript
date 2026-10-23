@@ -1,7 +1,7 @@
 // title: Repeats, groups and choices
 // description: A group contributes an object to the output document, a repeat is bounded by `max`, and a section adds no data level at all.
 
-form household version = "2.0" {
+form household version = "1.0" {
   text {
     "h.address": "Address"
     "h.street": "Street"

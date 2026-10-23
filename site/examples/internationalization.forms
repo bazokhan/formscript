@@ -1,7 +1,7 @@
 // title: Internationalization
 // description: Text lives in a text block, never inline; a locale entry overrides the default, and `t` resolves it.
 
-form international version = "2.0" {
+form international version = "1.0" {
   text {
     "form.title": "Registration"
     "field.name": { "default": "Full name", "ar": "الاسم الكامل", "fr": "Nom complet" }

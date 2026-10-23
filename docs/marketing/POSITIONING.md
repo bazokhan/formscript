@@ -22,7 +22,7 @@ The rule currently lives in the web app, the phone, the API, and the PDF. They d
 
 ## What this repository actually is
 
-A reference implementation of FormScript Language Specification v2.0.0 (Draft r7), plus a documentation site.
+A reference implementation of FormScript Language Specification 1.0.0, plus a documentation site.
 
 | | |
 |---|---|

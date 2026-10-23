@@ -1,6 +1,6 @@
 # `@formscript/errors`
 
-The error catalogue of [§14](../FormScript-Language-Specification-v2_0_0-r7.md) of
+The error catalogue of [§14](../FormScript-Language-Specification.md) of
 the specification, and the diagnostic objects that carry it.
 
 Every error a FormScript runtime reports has a stable, machine-readable code.

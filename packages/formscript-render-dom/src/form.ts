@@ -88,12 +88,12 @@ function modelPathOf(instancePath: readonly string[]): string[] {
   return instancePath.filter((segment) => !/^\d+$/.test(segment));
 }
 
-/** The violations that belong to a field; the summary shows all of them (§13.4). */
-function violationsFor(ctx: RenderContext, modelPath: string): readonly Violation[] {
+/** The violations that belong to one field instance; the summary shows all of them (§13.4). */
+function violationsFor(ctx: RenderContext, instancePath: string): readonly Violation[] {
   const result = ctx.state.result;
   if (result === null) return [];
   const source = ctx.state.submitted ? result.violations : result.displayable;
-  return source.filter((violation) => violation.path.join('.') === modelPath);
+  return source.filter((violation) => violation.path.join('.') === instancePath);
 }
 
 function setDescribedBy(widget: FormWidget, ids: readonly string[]): void {
@@ -101,12 +101,27 @@ function setDescribedBy(widget: FormWidget, ids: readonly string[]): void {
   else widget.element.setAttribute('aria-describedby', ids.join(' '));
 }
 
+/**
+ * Marks a control as computed / not editable.
+ *
+ * Never uses `disabled`: a disabled control looks broken and drops out of the
+ * tab order. Text controls use `readOnly`; choice controls use `aria-readonly`
+ * and the change handler refuses the input (Spec-7.4, Spec-15.5).
+ */
 function describeControl(widget: FormWidget, lock: boolean): void {
   for (const input of widget.inputs) {
-    if (input.type === 'checkbox' || input.type === 'radio') input.disabled = lock;
-    else input.readOnly = lock;
+    input.disabled = false;
+    if (input.type === 'checkbox' || input.type === 'radio') {
+      input.readOnly = false;
+      input.setAttribute('aria-readonly', String(lock));
+    } else {
+      input.readOnly = lock;
+      if (lock) input.setAttribute('aria-readonly', 'true');
+      else input.removeAttribute('aria-readonly');
+    }
   }
   if (widget.inputs.length === 0) widget.element.setAttribute('aria-readonly', String(lock));
+  widget.element.toggleAttribute('data-fs-locked', lock);
 }
 
 /** The label of a field, with the marker that says it is required. */
@@ -182,7 +197,7 @@ function fieldSpec(
   const intent = node.intent;
   if (intent === undefined) return unmappedSpec(ctx, node, indices);
   const id = instancePath.join('.');
-  const modelPath = node.path.join('.');
+  const address = instancePath.join('.');
   const key = `${node.key}@${indices.join('.')}`;
 
   return {
@@ -207,7 +222,6 @@ function fieldSpec(
       const error = ctx.doc.createElement('p');
       error.className = 'fs-error';
       error.id = `${id}-error`;
-      error.setAttribute('role', 'alert');
       wrapper.append(label, control, hint, help, pending, error);
       return wrapper;
     },
@@ -242,12 +256,14 @@ function fieldSpec(
       pending.textContent = resolved.pending ? 'the options are still loading' : '';
       if (resolved.pending) described.push(`${id}-pending`);
 
-      const violations = violationsFor(ctx, modelPath);
+      const violations = violationsFor(ctx, address);
       error.textContent = violations.map((violation) => violation.message).join(' ');
       if (violations.length > 0) {
         described.push(`${id}-error`);
+        error.setAttribute('role', 'alert');
         widget.element.setAttribute('aria-invalid', 'true');
       } else {
+        error.removeAttribute('role');
         widget.element.removeAttribute('aria-invalid');
       }
       setDescribedBy(widget, described);
@@ -258,7 +274,7 @@ function fieldSpec(
 
       widget.write(currentValue(ctx.engine, instancePath));
 
-      if (!ctx.domIds.has(modelPath)) ctx.domIds.set(modelPath, id);
+      ctx.domIds.set(address, id);
     },
   };
 }
@@ -637,10 +653,12 @@ export function renderForm(options: RenderFormOptions): RenderedForm {
     if (live !== isLive) return;
     const field = input.closest('.fs-field') as HTMLElement | null;
     if (field === null) return;
+    if (field.hasAttribute('data-fs-locked')) return;
     const state = ctx.widgets.get(field);
     if (state === undefined) return;
     const node = nodeOf(field);
     if (node === undefined) return;
+    if (node.intent !== undefined && (node.intent.readOnly || !node.intent.editable)) return;
     assign(field, state.widget, node);
   }
 

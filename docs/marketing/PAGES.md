@@ -64,3 +64,12 @@ When someone implements these pages in `site/`, they should:
 - fix the stale “twenty packages / 718 tests” copy on the current homepage (21 packages, tests have grown)
 
 That implementation is out of scope for this folder while another agent owns the code.
+
+
+## Published URLs (1.0)
+
+- Product home: /`/
+- Docs home: /docs/
+- Campaigns: /one-rule/, /payload/, /money/, /stack/, /audit/, /a11y/, /i18n/, /offline/, /sandbox/, /drafts/, /compare/
+- Brand: FormScript specification 1.0 (not draft, not 2.0).
+

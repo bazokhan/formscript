@@ -1,6 +1,6 @@
 # @formscript/validation
 
-The validation model of the **FormScript Language Specification v2.0.0 (Draft r7), §10**.
+The validation model of the **FormScript Language Specification 1.0.0, §10**.
 
 The package is pure: it judges a field's constraints and a form's validity from
 the values it is given. It never fetches, never schedules and never reads the

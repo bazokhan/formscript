@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { lintSpec } from './checks.js';
 import { parseSpec } from './parse.js';
 
-const DEFAULT_SPEC = 'FormScript-Language-Specification-v2_0_0-r7.md';
+const DEFAULT_SPEC = 'FormScript-Language-Specification.md';
 
 function main(argv: string[]): number {
   const target = resolve(argv[0] ?? DEFAULT_SPEC);

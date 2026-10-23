@@ -1,7 +1,7 @@
 # @formscript/cli
 
-The command-line interface to the **FormScript Language Specification v2.0.0
-(Draft r7)** reference implementation.
+The command-line interface to the **FormScript Language Specification 1.0.0
+** reference implementation.
 
 Every command is a thin shell over a package: the CLI formats, the packages
 decide. Nothing here re-implements a rule of the specification.

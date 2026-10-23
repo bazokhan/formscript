@@ -1,7 +1,7 @@
 import { tokenize } from '@formscript/lexer';
 import { parse } from '../src/index.js';
 
-const source = process.argv[2] ?? 'form a version = "2.0" { field x { type = string } }';
+const source = process.argv[2] ?? 'form a version = "1.0" { field x { type = string } }';
 const lexed = tokenize(source);
 console.log('TOKENS:');
 for (const token of lexed.tokens) {

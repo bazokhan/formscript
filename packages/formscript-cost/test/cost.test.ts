@@ -30,7 +30,7 @@ function expressionOf(source: string): Expression {
 
 describe('the static cost (Spec-6.45)', () => {
   it('charges nothing for a literal', () => {
-    expect(costOf(expressionOf('form a version = "2.0" { field x { type = number, value = 1 } }'), UNBOUNDED)).toEqual({
+    expect(costOf(expressionOf('form a version = "1.0" { field x { type = number, value = 1 } }'), UNBOUNDED)).toEqual({
       kind: 'finite',
       cost: 0,
     });
@@ -38,14 +38,14 @@ describe('the static cost (Spec-6.45)', () => {
 
   it('charges one for a reference', () => {
     expect(
-      costOf(expressionOf('form a version = "2.0" { field x { type = number, value = y } }'), UNBOUNDED),
+      costOf(expressionOf('form a version = "1.0" { field x { type = number, value = y } }'), UNBOUNDED),
     ).toEqual({ kind: 'finite', cost: 1 });
   });
 
   it('charges one plus the operands for a binary operator', () => {
     expect(
       costOf(
-        expressionOf('form a version = "2.0" { field x { type = number, value = y + z } }'),
+        expressionOf('form a version = "1.0" { field x { type = number, value = y + z } }'),
         UNBOUNDED,
       ),
     ).toEqual({ kind: 'finite', cost: 3 });
@@ -54,7 +54,7 @@ describe('the static cost (Spec-6.45)', () => {
   it('charges the argument count for a call', () => {
     expect(
       costOf(
-        expressionOf('form a version = "2.0" { field x { type = number, value = count(list) } }'),
+        expressionOf('form a version = "1.0" { field x { type = number, value = count(list) } }'),
         UNBOUNDED,
       ),
     ).toEqual({ kind: 'finite', cost: 2 });
@@ -62,7 +62,7 @@ describe('the static cost (Spec-6.45)', () => {
 
   it('multiplies a comprehension by the collection size', () => {
     const expression = expressionOf(
-      'form a version = "2.0" { field x { type = array, value = map(i in list, i + 1) } }',
+      'form a version = "1.0" { field x { type = array, value = map(i in list, i + 1) } }',
     );
     const breakdown = costOf(expression, { maxIterations: () => 10 });
     expect(breakdown).toEqual({ kind: 'finite', cost: 20 });
@@ -70,7 +70,7 @@ describe('the static cost (Spec-6.45)', () => {
 
   it('reports an unbounded collection', () => {
     const expression = expressionOf(
-      'form a version = "2.0" { field x { type = array, value = map(i in list, i + 1) } }',
+      'form a version = "1.0" { field x { type = array, value = map(i in list, i + 1) } }',
     );
     const breakdown = costOf(expression, UNBOUNDED);
     expect(breakdown.kind).toBe('unbounded');

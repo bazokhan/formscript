@@ -140,7 +140,7 @@ These are completion-rate and complaint pains. Buyers pay; individuals do not re
 | They start on the phone and finish on a laptop; the draft has changed meaning | Snapshot is specified JSON: content, touched, applicability, overrides, page, version, profile; restore recomputes validity | Byte-stable across *conforming* runtimes — **Spec** until two exist | **Now** (contract); **Spec** (cross-runtime) |
 | A suggested value cannot be overridden, or the override is lost | `overridable` plus snapshot state | | **Now** |
 | An in-flight application is interpreted by a newer form that dropped a field | Snapshot whose version/profile is unimplemented is rejected, not partially restored | No automatic migration | **Now** |
-| Form “versioning” is confused with language versioning | Language `version = "2.0"` and profile pin the *function*. Git versions the *document*. The app binds a session to a file | See [`LIBRARIES.md`](./LIBRARIES.md) | **Now** |
+| Form “versioning” is confused with language versioning | Language `version = "1.0"` and profile pin the *function*. Git versions the *document*. The app binds a session to a file | See [`LIBRARIES.md`](./LIBRARIES.md) | **Now** |
 
 ---
 

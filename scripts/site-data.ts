@@ -126,7 +126,7 @@ function readPackageSections(path: string): readonly string[] {
 /** Every normative statement of the specification, with its text. */
 export function readSpecMap(root: string): { readonly entries: readonly SpecEntry[] } {
   const source = readFileSync(
-    join(root, 'FormScript-Language-Specification-v2_0_0-r7.md'),
+    join(root, 'FormScript-Language-Specification.md'),
     'utf8',
   );
   const lines = source.split(/\r?\n/);
@@ -191,9 +191,11 @@ function findSection(
   const best = candidates.sort((a, b) => b.length - a.length)[0] ?? chapter;
   return { number: best, title: sectionTitles.get(best) ?? '' };}
 
-/** The exported symbols of a package, by kind. */
-export function readApiSurface(directory: string): Map<string, string> {
-  const found = new Map<string, string>();
+export type ApiSymbol = { readonly kind: string; readonly doc: string };
+
+/** The exported symbols of a package, with kind and a short doc comment when present. */
+export function readApiSurface(directory: string): Map<string, ApiSymbol> {
+  const found = new Map<string, ApiSymbol>();
   const files = collectFiles(directory, '.ts');
 
   for (const file of files) {
@@ -205,19 +207,40 @@ export function readApiSurface(directory: string): Map<string, string> {
       const kind = (match[2] ?? '').replace(/\s/g, '');
       const name = match[3] ?? '';
       if (!name) continue;
-      if (!found.has(name)) found.set(name, kind);
+      const doc = docCommentBefore(source, match.index ?? 0);
+      if (!found.has(name)) found.set(name, { kind, doc });
     }
 
     for (const match of source.matchAll(/^export\s*\{([^}]*)\}/gm)) {
       for (const part of (match[1] ?? '').split(',')) {
         const name = part.trim().split(/\s+as\s+/).pop()?.trim();
         if (!name || name.length === 0) continue;
-        if (!found.has(name)) found.set(name, 're-export');
+        if (!found.has(name)) found.set(name, { kind: 're-export', doc: '' });
       }
     }
   }
 
   return found;
+}
+
+/** A JSDoc block with only whitespace between it and the export at `index`. */
+function docCommentBefore(source: string, index: number): string {
+  const window = source.slice(Math.max(0, index - 1200), index);
+  const match = /\/\*\*([^*]*\*+(?:[^/*][^*]*\*+)*)\/\s*$/.exec(window);
+  return match ? cleanDocComment(match[1] ?? '') : '';
+}
+
+function cleanDocComment(raw: string): string {
+  const text = raw
+    .split('\n')
+    .map((line) => line.replace(/^\s*\*\s?/, '').trim())
+    .filter((line) => line.length > 0 && !line.startsWith('@'))
+    .join(' ')
+    .replace(/\s+/g, ' ')
+    .replace(/\s*\*+\s*$/, '')
+    .trim();
+  if (text.length === 0) return '';
+  return text.length > 160 ? `${text.slice(0, 157)}…` : text;
 }
 
 function collectFiles(directory: string, extension: string): readonly string[] {

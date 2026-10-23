@@ -11,7 +11,7 @@ This repository contains two things:
 
 | | |
 |---|---|
-| [`FormScript-Language-Specification-v2_0_0-r7.md`](./FormScript-Language-Specification-v2_0_0-r7.md) | The normative specification. Self-contained, machine-checkable grammar, and a conformance suite that the implementation in this repository executes. |
+| [`FormScript-Language-Specification.md`](./FormScript-Language-Specification.md) | The normative specification. Self-contained, machine-checkable grammar, and a conformance suite that the implementation in this repository executes. |
 | [`packages/`](./packages) | The reference implementation, one package per concern. |
 
 Documentation lives in [`docs/`](./docs):

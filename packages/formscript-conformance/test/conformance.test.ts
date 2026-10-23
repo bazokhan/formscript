@@ -11,7 +11,7 @@ import {
 import type { ConformanceFailure } from '../src/index.js';
 
 const SPEC = fileURLToPath(
-  new URL('../../../FormScript-Language-Specification-v2_0_0-r7.md', import.meta.url),
+  new URL('../../../FormScript-Language-Specification.md', import.meta.url),
 );
 
 const suite = readSuite(SPEC);
@@ -82,7 +82,7 @@ describe('the whole suite', () => {
 
 /** The only §18.2 row that reports more than one code. */
 const TWO_CODE_ROW =
-  'form a version = "2.0" { field x { type = string, options = ["a" = "A"], optionsFrom = s } }';
+  'form a version = "1.0" { field x { type = string, options = ["a" = "A"], optionsFrom = s } }';
 
 describe('§18.2 must reject', () => {
   it('reports the stated code first for every row', () => {

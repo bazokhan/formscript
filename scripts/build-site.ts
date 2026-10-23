@@ -1,4 +1,4 @@
-import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { Marked } from 'marked';
 import hljs from 'highlight.js';
@@ -13,20 +13,27 @@ import {
   readApiSurface,
   readExamples,
   readFrontMatter,
+  type ApiSymbol,
   type Example,
 } from './site-data.js';
 import { renderRows, renderTable } from './site-render.js';
-import { layout, type Page, navHtml, footerHtml } from './site-layout.js';
+import {
+  layout,
+  type Page,
+  type SearchEntry,
+  docsSidebarHtml,
+  tocFromHtml,
+  escapeHtml,
+} from './site-layout.js';
 
 const ROOT = process.cwd();
 const SITE = join(ROOT, 'site');
 const OUT = join(SITE, 'dist');
 const CANONICAL = 'https://formscript.trugraph.io';
 
-/** The numbers the site quotes; they are filled in when the site is built. */
 const counts = { packages: 0, tests: 0, testFiles: 0, statements: 0 };
+const searchIndex: SearchEntry[] = [];
 
-/** Replaces the placeholders with the real numbers, so the site cannot drift. */
 function fill(text: string): string {
   return text
     .replace(/\{\{packages\}\}/g, String(counts.packages))
@@ -49,8 +56,16 @@ hljs.registerLanguage('forms', () => ({
     { className: 'comment', begin: '//', end: '$' },
     { className: 'string', begin: '"', end: '"' },
     { className: 'number', begin: '\\b\\d+(\\.\\d+)?([eE][+-]?\\d+)?\\b' },
-    { className: 'meta', begin: '\\b(version|label|default|type|value|options|optionsFrom|max|min|required|render|inline)\\b(?=\\s*=)' },
-    { className: 'keyword', begin: '\\b(?:form|field|group|repeat|choice|section|page|state|action|source|namespace|relation|text|output|validate|when|import|include)\\b' },
+    {
+      className: 'meta',
+      begin:
+        '\\b(version|label|default|type|value|options|optionsFrom|max|min|required|render|inline)\\b(?=\\s*=)',
+    },
+    {
+      className: 'keyword',
+      begin:
+        '\\b(?:form|field|group|repeat|choice|section|page|state|action|source|namespace|relation|text|output|validate|when|import|include)\\b',
+    },
   ],
 }));
 
@@ -83,12 +98,30 @@ marked.use({
   },
 });
 
-function render(markdown: string): string {
-  const html = marked.parse(markdown, { async: false }) as string;
-  return wrapTables(fill(html.replace('{{RENDER_TABLE}}', renderTable(renderRows(DEMO_FORM)))));
+function codeBlock(highlighted: string, language: string): string {
+  return `<div class="code-block"><div class="code-toolbar"><span class="code-lang">${escapeHtml(language)}</span><button type="button" class="copy-code" data-copy>Copy</button></div><pre><code class="hljs language-${escapeHtml(language)}">${highlighted}</code></pre></div>`;
 }
 
-/** Puts every table in a box that scrolls, so a wide table never pushes the page sideways. */
+/** Wraps highlighted <pre><code> blocks with a language label and copy button. */
+function wrapCodeBlocks(html: string): string {
+  return html.replace(
+    /<pre><code class="hljs language-([^"]+)">([\s\S]*?)<\/code><\/pre>/g,
+    (_match, language: string, body: string) =>
+      codeBlock(body, language),
+  );
+}
+
+function highlightForms(source: string): string {
+  return hljs.highlight(source, { language: 'forms', ignoreIllegals: true }).value;
+}
+
+function render(markdown: string): string {
+  const html = marked.parse(markdown, { async: false }) as string;
+  return wrapTables(
+    wrapCodeBlocks(fill(html.replace('{{RENDER_TABLE}}', renderTable(renderRows(DEMO_FORM))))),
+  );
+}
+
 function wrapTables(html: string): string {
   return html.replace(
     /<table(\s[^>]*)?>([\s\S]*?)<\/table>/g,
@@ -96,11 +129,7 @@ function wrapTables(html: string): string {
   );
 }
 
-/** The document whose render intents are shown in the language guide. */
-const DEMO_FORM = readFileSync(
-  join(process.cwd(), 'site', 'examples', 'loan-application.forms'),
-  'utf8',
-)
+const DEMO_FORM = readFileSync(join(SITE, 'examples', 'loan-application.forms'), 'utf8')
   .split(/\r?\n/)
   .filter((line) => !line.trimStart().startsWith('//'))
   .join('\n');
@@ -111,17 +140,60 @@ function writePage(page: Page): void {
   writeFileSync(join(directory, 'index.html'), layout(page, CANONICAL), 'utf8');
 }
 
-function page(
-  slug: string,
-  title: string,
-  description: string,
-  markdown: string,
-  group: Page['group'],
+function withDocsChrome(
+  page: Page,
+  packages: readonly PackageInfo[],
 ): Page {
-  return { slug, title, description, html: render(markdown), group };
+  const packageLinks = packages.map((info) => ({
+    href: `/reference/package/${info.directory}/`,
+    label: info.name.replace('@formscript/', ''),
+  }));
+  return {
+    ...page,
+    sidebar: docsSidebarHtml(page.slug, packageLinks),
+    toc: tocFromHtml(page.html),
+  };
 }
 
-function packagePage(info: PackageInfo, api: Map<string, string>): Page {
+function indexPage(page: Page): void {
+  searchIndex.push({
+    id: page.slug,
+    title: page.title,
+    url: page.slug,
+    group: page.group,
+    text: page.description,
+  });
+}
+
+const PACKAGE_GROUPS: readonly { readonly title: string; readonly match: (name: string) => boolean }[] = [
+  {
+    title: 'Lex, parse, AST',
+    match: (name) =>
+      ['errors', 'ast', 'lexer', 'parser', 'spec-lint'].some((part) => name.endsWith(part)),
+  },
+  {
+    title: 'Types and analysis',
+    match: (name) =>
+      ['types', 'scope', 'decimal', 'profile', 'cost', 'evaluator', 'analyzer'].some((part) =>
+        name.endsWith(part),
+      ),
+  },
+  {
+    title: 'Engine and validation',
+    match: (name) => ['validation', 'engine'].some((part) => name.endsWith(part)),
+  },
+  {
+    title: 'Render and runtime',
+    match: (name) =>
+      ['i18n', 'a11y', 'render', 'render-dom', 'runtime'].some((part) => name.endsWith(part)),
+  },
+  {
+    title: 'Tooling',
+    match: (name) => ['conformance', 'cli'].some((part) => name.endsWith(part)),
+  },
+];
+
+function packagePage(info: PackageInfo, api: Map<string, ApiSymbol>): Page {
   const readme = readFileSync(join(ROOT, 'packages', info.directory, 'README.md'), 'utf8');
   const sections = info.sections.length > 0 ? info.sections.join(', ') : '—';
 
@@ -141,65 +213,91 @@ function packagePage(info: PackageInfo, api: Map<string, string>): Page {
     api.size === 0
       ? ''
       : `<h2 id="api">Public API</h2>
-<table class="api">
-<thead><tr><th>Symbol</th><th>Kind</th></tr></thead>
-<tbody>
+<p class="muted">${api.size} exported symbols.</p>
+<nav class="api-nav" aria-label="API symbols">
+${[...api.keys()]
+  .sort((a, b) => a.localeCompare(b))
+  .map((name) => `<a href="#api-${escapeHtml(name)}"><code>${escapeHtml(name)}</code></a>`)
+  .join('\n')}
+</nav>
+<div class="api-list">
 ${[...api]
   .sort((a, b) => a[0].localeCompare(b[0]))
-  .map(([name, kind]) => `<tr><td><code>${name}</code></td><td>${kind}</td></tr>`)
+  .map(([name, symbol]) => {
+    const doc = symbol.doc.length > 0 ? `<p class="api-doc">${escapeHtml(symbol.doc)}</p>` : '';
+    return `<article class="api-symbol" id="api-${escapeHtml(name)}">
+<code>${escapeHtml(name)}</code>
+<span class="api-kind">${escapeHtml(symbol.kind)}</span>
+${doc}
+</article>`;
+  })
   .join('\n')}
-</tbody>
-</table>`;
+</div>`;
 
-  const markdown = `${facts}\n\n${readme}\n\n${apiList}\n`;
+  const html = render(`${facts}\n\n${readme}\n\n${apiList}\n`);
+  for (const [name, symbol] of api) {
+    searchIndex.push({
+      id: `${info.name}:${name}`,
+      title: `${name} — ${info.name}`,
+      url: `/reference/package/${info.directory}/#api-${name}`,
+      group: 'api',
+      text: `${symbol.kind} in ${info.name}${symbol.doc ? `: ${symbol.doc}` : ''}`,
+    });
+  }
+
   return {
     slug: `/reference/package/${info.directory}/`,
     title: `${info.name} — FormScript reference`,
     description: info.description,
-    html: render(markdown),
+    html,
     group: 'packages',
   };
 }
 
-function specPage(entries: readonly SpecEntry[]): Page {
-  const byChapter = new Map<string, SpecEntry[]>();
-  for (const entry of entries) {
-    const bucket = byChapter.get(entry.chapter);
-    if (bucket) bucket.push(entry);
-    else byChapter.set(entry.chapter, [entry]);
-  }
+function packageIndex(packages: readonly PackageInfo[]): Page {
+  const used = new Set<string>();
+  const sections = PACKAGE_GROUPS.map((group) => {
+    const rows = packages
+      .filter((info) => group.match(info.name) && !used.has(info.name))
+      .map((info) => {
+        used.add(info.name);
+        return `<a class="package-card" href="/reference/package/${info.directory}/">
+<span class="package-name"><code>${info.name}</code></span>
+<span class="package-desc">${escapeHtml(info.description)}</span>
+<span class="package-spec muted">${info.sections.join(', ') || '—'}</span>
+</a>`;
+      })
+      .join('\n');
+    return rows.length > 0 ? `<h2 id="${group.title.toLowerCase().replace(/\s+/g, '-')}">${group.title}</h2>\n<div class="package-grid">${rows}</div>` : '';
+  }).join('\n');
 
-  const body = [...byChapter]
-    .sort((a, b) => Number(a[0]) - Number(b[0]))
-    .map(([chapter, items]) => {
-      const rows = items
-        .map(
-          (item) =>
-            `<tr><td><code>${item.id}</code></td><td>${item.title}</td><td>${item.text}</td></tr>`,
-        )
-        .join('\n');
-      return `<h2 id="chapter-${chapter}">Chapter ${chapter} — ${chapterTitle(chapter)}</h2>
-<table class="spec">
-<thead><tr><th>Statement</th><th>Subject</th><th>Normative text</th></tr></thead>
-<tbody>
-${rows}
-</tbody>
-</table>`;
-    })
-    .join('\n\n');
+  const orphan = packages.filter((info) => !used.has(info.name));
+  const orphanHtml =
+    orphan.length === 0
+      ? ''
+      : `<h2 id="other">Other</h2><div class="package-grid">${orphan
+          .map(
+            (info) => `<a class="package-card" href="/reference/package/${info.directory}/">
+<span class="package-name"><code>${info.name}</code></span>
+<span class="package-desc">${escapeHtml(info.description)}</span>
+</a>`,
+          )
+          .join('\n')}</div>`;
 
-  const markdown = `Every normative statement of the **FormScript Language Specification
-v2.0.0 (Draft r7)**, with the text that binds an implementation. A statement is
-the unit the reference implementation is written against: each decision in each
-package cites one.
+  const markdown = `The reference implementation is {{packages}} packages, one concern each. The dependency
+direction is strictly downward, so every package can be read on its own.
 
-${body}
+Each page carries the package's own documentation, the specification sections it
+implements, its dependencies, and its complete public API.
+
+${sections}
+${orphanHtml}
 `;
   return {
-    slug: '/reference/specification/',
-    title: 'The specification, statement by statement — FormScript reference',
+    slug: '/reference/packages/',
+    title: 'The packages — FormScript reference',
     description:
-      'Every normative statement of the FormScript Language Specification v2.0.0, with the text that binds an implementation.',
+      'The {{packages}} packages of the FormScript reference implementation, with the specification sections each one implements.',
     html: render(markdown),
     group: 'reference',
   };
@@ -224,91 +322,127 @@ const CHAPTERS: Record<string, string> = {
   '16': 'Versioning and extensions',
   '17': 'A worked example',
   '18': 'The conformance suite',
-  '19': 'Reserved words',
-  '20': 'Bibliography',
+  '19': 'Migration from the legacy form format',
+  '20': 'Reserved words',
 };
 
 function chapterTitle(chapter: string): string {
   return CHAPTERS[chapter] ?? 'Specification';
 }
 
-function packageIndex(packages: readonly PackageInfo[]): Page {
-  const rows = packages
+function specPage(entries: readonly SpecEntry[]): Page {
+  const byChapter = new Map<string, SpecEntry[]>();
+  for (const entry of entries) {
+    const bucket = byChapter.get(entry.chapter);
+    if (bucket) bucket.push(entry);
+    else byChapter.set(entry.chapter, [entry]);
+  }
+
+  const nav = [...byChapter.keys()]
+    .sort((a, b) => Number(a) - Number(b))
     .map(
-      (info) => `<tr>
-<td><a href="/reference/package/${info.directory}/"><code>${info.name}</code></a></td>
-<td>${info.description}</td>
-<td>${info.sections.join(', ') || '—'}</td>
-</tr>`,
+      (chapter) =>
+        `<li><a href="#chapter-${chapter}">§${chapter} ${escapeHtml(chapterTitle(chapter))}</a></li>`,
     )
     .join('\n');
 
-  const markdown = `The reference implementation is {{packages}} packages, one concern each. The dependency
-direction is strictly downward, so every package can be read on its own.
+  const body = [...byChapter]
+    .sort((a, b) => Number(a[0]) - Number(b[0]))
+    .map(([chapter, items]) => {
+      const cards = items
+        .map((item) => {
+          searchIndex.push({
+            id: item.id,
+            title: item.id,
+            url: `/reference/specification/#${item.id}`,
+            group: 'spec',
+            text: `${item.title} ${item.text}`.slice(0, 240),
+          });
+          return `<article class="spec-card" id="${item.id}">
+<header><code>${item.id}</code><span class="spec-subject">${escapeHtml(item.title)}</span></header>
+<p>${escapeHtml(item.text)}</p>
+</article>`;
+        })
+        .join('\n');
+      return `<section class="spec-chapter" id="chapter-${chapter}">
+<h2>Chapter ${chapter} — ${escapeHtml(chapterTitle(chapter))}</h2>
+${cards}
+</section>`;
+    })
+    .join('\n\n');
 
-| Package | Owns | Specification |
-|---|---|---|
-${rows}
+  const html = `<h1>The specification</h1>
+<p>Every normative statement of the <strong>FormScript Language Specification 1.0.0</strong>,
+with the text that binds an implementation.</p>
+<div class="spec-toolbar">
+<label class="sr-only" for="spec-filter">Filter statements</label>
+<input type="search" id="spec-filter" placeholder="Filter by id or text…" autocomplete="off">
+</div>
+<div class="spec-layout">
+<nav class="spec-nav" aria-label="Chapters"><ul>${nav}</ul></nav>
+<div class="spec-body">${body}</div>
+</div>`;
 
-Each page carries the package's own documentation, the specification sections it
-implements, its dependencies, and its complete public API.
-`;
   return {
-    slug: '/reference/packages/',
-    title: 'The packages — FormScript reference',
+    slug: '/reference/specification/',
+    title: 'The specification, statement by statement — FormScript reference',
     description:
-      'The {{packages}} packages of the FormScript reference implementation, with the specification sections each one implements.',
-    html: render(markdown),
+      'Every normative statement of the FormScript Language Specification 1.0.0, with the text that binds an implementation.',
+    html,
     group: 'reference',
   };
 }
 
 function examplesPage(examples: readonly Example[]): Page {
   const blocks = examples
-    .map(
-      (example) => `<article class="example">
-<h3 id="${example.id}"><a class="anchor" href="#${example.id}">${example.title}</a></h3>
-<p>${example.description}</p>
-<pre><code class="language-forms">${escapeHtml(example.source)}</code></pre>
-<p><a class="play" href="/playground/#${example.id}">Run it in the playground</a></p>
-</article>`,
-    )
+    .map((example) => {
+      searchIndex.push({
+        id: `example:${example.id}`,
+        title: example.title,
+        url: `/guide/examples/#${example.id}`,
+        group: 'examples',
+        text: example.description,
+      });
+      const highlighted = highlightForms(example.source);
+      return `<article class="example-card" id="${example.id}" data-example="${example.id}">
+<div class="example-copy">
+<h3><a class="anchor" href="#${example.id}">${escapeHtml(example.title)}</a></h3>
+<p>${escapeHtml(example.description)}</p>
+<p><a class="button ghost" href="/playground/#${example.id}">Edit in playground</a></p>
+</div>
+<div class="example-source">
+${codeBlock(highlighted, 'forms')}
+</div>
+<div class="example-live">
+<div class="pane">
+<h4>Live form</h4>
+<div class="body example-form" data-source-id="${example.id}"></div>
+</div>
+</div>
+</article>`;
+    })
     .join('\n');
 
-  const markdown = `Every example below is a complete, valid FormScript document. Each one runs in the
-playground, and each one is checked by the conformance suite.
-
+  const html = `<h1>Examples</h1>
+<p>Every example below is a complete, valid FormScript document. Each one runs here and in the
+<a href="/playground/">playground</a>, and each one is checked by the conformance suite.</p>
 ${blocks}
-`;
+<script type="module" src="/assets/examples-live.js"></script>`;
+
   return {
     slug: '/guide/examples/',
     title: 'Examples — FormScript',
     description:
       'Complete FormScript documents: the loan application, a repeat, a choice, validation, internationalization, and more.',
-    html: render(markdown),
+    html,
     group: 'guide',
   };
 }
 
-function escapeHtml(text: string): string {
-  return text
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
-
 function playgroundPage(): Page {
   const body = `<h1>Playground</h1>
-<p>This is the reference implementation itself — the same lexer, parser, analyser and
-engine that the conformance suite runs, compiled from the repository to JavaScript and
-loaded in this page as a native ES module. Type a form and it is lexed, parsed, analysed
-and executed here.</p>
-
-<p>The <strong>live form</strong> is the point of it: your document becomes real inputs.
-Type in a field and the engine recomputes the derived values, the conditions open and
-close, the validation messages appear at the field, and the output document changes as
-you type. That is the whole language in one pane.</p>
+<p>The reference implementation itself — lexer, parser, analyser and engine — compiled for the
+browser. Edit a form on the left; fill it in the middle; read diagnostics and the output on the right.</p>
 
 <div class="playground" id="playground">
   <section class="pg-col pg-source">
@@ -318,12 +452,14 @@ you type. That is the whole language in one pane.</p>
       <button class="button ghost" type="button" id="reset">Reset</button>
       <label class="muted"><input type="checkbox" id="live-toggle" checked> live</label>
     </div>
-    <textarea id="source" spellcheck="false" aria-label="FormScript source"></textarea>
-    <p class="muted">Assignments, one per line: <code>name=Ada</code>. The value is raw
-    text, so the engine applies the coercions of §5.16 to it rather than to a
-    JavaScript value.</p>
-    <textarea id="assignments" spellcheck="false" style="min-height:6rem" aria-label="Assignments">applicant.first_name=Ada
+    <div id="editor" class="cm-host" aria-label="FormScript source"></div>
+    <textarea id="source" class="sr-only" spellcheck="false" aria-hidden="true"></textarea>
+    <details class="assignments-panel">
+      <summary>Seed assignments</summary>
+      <p class="muted">One per line: <code>name=Ada</code>. Raw text; the engine applies §5.16 coercions.</p>
+      <textarea id="assignments" spellcheck="false" aria-label="Assignments">applicant.first_name=Ada
 applicant.annual_income=25000</textarea>
+    </details>
   </section>
   <section class="pg-col pg-live">
     <div class="pane">
@@ -333,8 +469,12 @@ applicant.annual_income=25000</textarea>
   </section>
   <section class="pg-col pg-results">
     <div class="pane">
-      <h4>Diagnostics</h4>
+      <h4>Document</h4>
       <div class="body" id="diagnostics"></div>
+    </div>
+    <div class="pane" style="margin-top:1rem">
+      <h4>Validation</h4>
+      <div class="body" id="validation"><p class="muted">No validation messages yet.</p></div>
     </div>
     <div class="pane" style="margin-top:1rem">
       <h4>Output document</h4>
@@ -343,23 +483,127 @@ applicant.annual_income=25000</textarea>
   </section>
 </div>
 
-<p>The output document shows numbers as JSON strings, because the engine returns a
-value tree rather than JSON text and a JSON number cannot carry a canonical decimal
-(Spec-4.36).</p>
-`;
+<p class="muted">Numbers in the output are JSON strings so a canonical decimal never passes through binary floating point (Spec-4.36).</p>
+<script type="module" src="/assets/playground-boot.js"></script>`;
+
   return {
     slug: '/playground/',
-    title: 'Playground — FormScript 2.0',
+    title: 'Playground — FormScript',
     description:
-      'Run FormScript in your browser: the real lexer, parser, analyser and engine, compiled from the reference implementation.',
+      'Run FormScript in your browser: the real lexer, parser, analyser and engine, with a live form.',
     html: body,
     group: 'guide',
   };
 }
 
+function productHome(): Page {
+  const html = `<section class="hero">
+<p class="eyebrow">FormScript · Specification 1.0</p>
+<h1>The rules belong to the form, not to the screen.</h1>
+<p class="lede">A regulated form has one data model and several presentations: web, phone, API, PDF, email.
+In practice they drift. FormScript puts the rule in one document. Every conforming runtime returns
+the same values, the same validity, the same error codes, and the same output.</p>
+<div class="cta">
+  <a class="button" href="/playground/">Open the playground</a>
+  <a class="button ghost" href="/docs/">Read the docs</a>
+  <a class="button ghost" href="/one-rule/">See the proof</a>
+</div>
+</section>
+
+<section class="proof" id="proof">
+<h2>One document. Watch the guarantor leave.</h2>
+<p>Change the income. The live form, the output JSON, and a second evaluation of the same engine
+move together. Labels may follow locale. Inability is reported.</p>
+<div class="proof-grid" id="home-proof">
+  <div class="pane"><h4>Document</h4><div class="body"><pre class="proof-source" id="proof-source"></pre></div></div>
+  <div class="pane"><h4>Live form</h4><div class="body" id="proof-form"></div></div>
+  <div class="pane"><h4>Output</h4><div class="body" id="proof-output"></div></div>
+</div>
+<p class="muted">Second execution: the same TypeScript engine (Node and browser). Level 4 needs an
+independent runtime — not claimed yet.</p>
+</section>
+
+<section class="audience">
+<h2>Who it is for</h2>
+<p>Teams that already have the same regulated form on a website and an API, with a phone or a
+signed document next. Lending, insurance, onboarding, clinical intake.</p>
+<h2>What it is not</h2>
+<p>Not a form builder. Not a UI kit. Not a place to write arbitrary code. Expressions are total,
+pure, and bounded.</p>
+</section>
+
+<section class="facts-strip">
+<p>{{packages}} packages · {{statements}} statements · {{tests}} tests · {{tests}} over {{testFiles}} files · 101 conformance rows · level <strong>3</strong> of 5</p>
+</section>
+
+<section class="campaign-grid">
+<h2>Start from a pain</h2>
+<div class="card-grid">
+<a class="card" href="/one-rule/"><h3>One rule, web and API</h3><p>Stop writing the same validation twice.</p></a>
+<a class="card" href="/payload/"><h3>The payload is the contract</h3><p>Omitted means not asked. null means asked blank.</p></a>
+<a class="card" href="/money/"><h3>Money that matches</h3><p>0.1 + 0.2 == 0.3. Decimal128, pinned.</p></a>
+<a class="card" href="/stack/"><h3>Stop maintaining the form stack</h3><p>One document instead of five libraries.</p></a>
+<a class="card" href="/a11y/"><h3>Accessible by construction</h3><p>Error summary, labels, focus — required.</p></a>
+<a class="card" href="/compare/"><h3>Compared honestly</h3><p>What adjacent tools still own.</p></a>
+</div>
+</section>
+<script type="module" src="/assets/home-proof.js"></script>`;
+
+  return {
+    slug: '/',
+    title: 'FormScript — the rules belong to the form',
+    description:
+      'A specification-first language for forms. One document yields the same data, validity, and error codes on every conforming runtime.',
+    html: fill(html),
+    group: 'product',
+  };
+}
+
+function readProductPages(): Page[] {
+  const directory = join(SITE, 'content', 'product');
+  if (!existsSync(directory)) return [];
+  const pages: Page[] = [];
+  for (const file of readdirSync(directory).sort()) {
+    if (!file.endsWith('.md')) continue;
+    const name = file.replace(/\.md$/, '');
+    const source = readFileSync(join(directory, file), 'utf8');
+    const front = readFrontMatter(source);
+    const slug = name === 'compare' ? '/compare/' : `/${name}/`;
+    pages.push({
+      slug,
+      title: front.title ?? name,
+      description: fill(front.description ?? ''),
+      html: render(front.body),
+      group: 'product',
+    });
+  }
+  return pages;
+}
+
+function llmsTxt(pages: readonly Page[]): string {
+  const lines = [
+    '# FormScript',
+    '',
+    '> A specification-first language for forms that behave the same on every platform.',
+    '',
+    '## Docs',
+    '',
+  ];
+  for (const page of pages) {
+    lines.push(`- [${page.title}](${CANONICAL}${page.slug}): ${page.description || page.title}`);
+  }
+  lines.push('', '## Specification', '');
+  for (const entry of searchIndex.filter((item) => item.group === 'spec')) {
+    lines.push(`- [${entry.id}](${CANONICAL}${entry.url}): ${entry.text.replace(/\s+/g, ' ').slice(0, 160)}`);
+  }
+  lines.push('');
+  return lines.join('\n');
+}
+
 function main(): void {
   rmSync(OUT, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
+  searchIndex.length = 0;
 
   const packages = readPackages(ROOT);
   const spec = readSpecMap(ROOT);
@@ -370,16 +614,21 @@ function main(): void {
   counts.statements = spec.entries.length;
 
   const pages: Page[] = [];
+  pages.push(productHome());
 
   for (const file of readdirSync(join(SITE, 'content')).sort()) {
     if (!file.endsWith('.md')) continue;
     const name = file.replace(/\.md$/, '');
+    if (name === 'home') continue;
     const source = readFileSync(join(SITE, 'content', file), 'utf8');
     const front = readFrontMatter(source);
 
     let slug = `/guide/${name}/`;
     let group: Page['group'] = 'guide';
-    if (name === 'home') slug = '/';
+    if (name === 'docs') {
+      slug = '/docs/';
+      group = 'guide';
+    }
     if (name === 'conformance') {
       slug = '/reference/conformance/';
       group = 'reference';
@@ -394,6 +643,7 @@ function main(): void {
     });
   }
 
+  pages.push(...readProductPages());
   pages.push(playgroundPage());
   pages.push(packageIndex(packages));
   pages.push(specPage(spec.entries));
@@ -402,9 +652,19 @@ function main(): void {
   }
   pages.push(examplesPage(examples));
 
-  for (const entry of pages) writePage(entry);
+  for (const entry of pages) {
+    const chrome =
+      entry.group === 'product' || entry.slug === '/playground/'
+        ? entry
+        : withDocsChrome(entry, packages);
+    indexPage(chrome);
+    writePage(chrome);
+  }
+
   cpSync(join(SITE, 'static'), join(OUT, 'assets'), { recursive: true });
-  cpSync(join(SITE, 'build', 'js'), join(OUT, 'assets', 'js'), { recursive: true });
+  if (existsSync(join(SITE, 'build', 'js'))) {
+    cpSync(join(SITE, 'build', 'js'), join(OUT, 'assets', 'js'), { recursive: true });
+  }
   rewriteBareSpecifiers(join(OUT, 'assets'));
 
   writeFileSync(
@@ -412,19 +672,17 @@ function main(): void {
     `export const EXAMPLES = ${JSON.stringify(examples, null, 2)};\n`,
     'utf8',
   );
-
+  writeFileSync(join(OUT, 'assets', 'search-index.json'), JSON.stringify(searchIndex, null, 2), 'utf8');
+  writeFileSync(join(OUT, 'llms.txt'), llmsTxt(pages), 'utf8');
   writeFileSync(
     join(OUT, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages
-  .map((entry) => `  <url><loc>${CANONICAL}${entry.slug}</loc></url>`)
-  .join('\n')}
+${pages.map((entry) => `  <url><loc>${CANONICAL}${entry.slug}</loc></url>`).join('\n')}
 </urlset>
 `,
     'utf8',
   );
-
   writeFileSync(
     join(OUT, 'robots.txt'),
     `User-agent: *
@@ -434,28 +692,28 @@ Sitemap: ${CANONICAL}/sitemap.xml
 `,
     'utf8',
   );
-
   writeFileSync(
     join(OUT, '404.html'),
-    layout(page('/404', 'Not found', '', 'Not found.', 'guide'), CANONICAL),
+    layout(
+      {
+        slug: '/404',
+        title: 'Not found — FormScript',
+        description: 'Page not found.',
+        html: '<h1>Not found</h1><p><a href="/">Home</a> · <a href="/docs/">Docs</a></p>',
+        group: 'product',
+      },
+      CANONICAL,
+    ),
     'utf8',
   );
 
-  process.stdout.write(
-    `built ${pages.length} pages into ${OUT}\n`,
-  );
+  process.stdout.write(`built ${pages.length} pages into ${OUT}\n`);
 }
 
-/**
- * Rewrites the bare `@formscript/*` specifiers into relative paths.
- *
- * The browser bundle keeps the packages' own module boundaries, so the
- * cross-package specifiers have to be resolved. An import map would do it,
- * but import maps are not available everywhere, and a relative path is.
- */
 function rewriteBareSpecifiers(assetsRoot: string): void {
   const files: string[] = [];
   const walk = (directory: string): void => {
+    if (!existsSync(directory)) return;
     for (const entry of readdirSync(directory, { withFileTypes: true })) {
       const path = join(directory, entry.name);
       if (entry.isDirectory()) walk(path);
@@ -478,7 +736,5 @@ function rewriteBareSpecifiers(assetsRoot: string): void {
     if (rewritten !== source) writeFileSync(file, rewritten, 'utf8');
   }
 }
-
-export { navHtml, footerHtml };
 
 main();

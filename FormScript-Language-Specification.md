@@ -1,6 +1,6 @@
 # FormScript — Language Specification
 
-**Version 2.0.0 (Draft r7)** · Normative · Single-file, self-contained
+**Version 1.0.0** · Normative · Single-file, self-contained
 
 > FormScript is a declarative language for describing form experiences that behave
 > identically on any platform. One source file renders on web, mobile, and desktop,
@@ -38,7 +38,7 @@ normative text.
 16. [Versioning and extension](#16-versioning-and-extension)
 17. [Worked examples](#17-worked-examples)
 18. [Grammar conformance suite](#18-grammar-conformance-suite)
-19. [Migration from FormScript 1.x](#19-migration-from-formscript-1x)
+19. [Migration from the legacy form format](#19-migration-from-the-legacy-form-format)
 20. [Appendix: reserved words](#20-appendix-reserved-words)
 21. [Appendix: implementation checklist](#appendix-implementation-checklist)
 
@@ -501,7 +501,7 @@ be rejected (Spec-6.52).
 
 ## 4. Grammar
 
-The following is the **normative grammar of FormScript 2.0**. It is written in
+The following is the **normative grammar of FormScript**. It is written in
 EBNF per ISO/IEC 14977, extended with `(* … *)` comments.
 
 > **Completeness requirement.** Every block form that may appear in a document
@@ -2273,11 +2273,11 @@ block forms `text`, `output`, `action`, `source`, `relation`, `match`
 
 ### 8.2 The `when` property: applicability
 
-FormScript 1.x had `visible(if …)`, `required(if …)`, and `readonly(if …)` as
+The legacy editor had `visible(if …)`, `required(if …)`, and `readonly(if …)` as
 three separate relation constructs. In practice authors used them
 interchangeably and implementations disagreed about precedence.
 
-**Spec-8.1 (G5)** FormScript 2.0 has exactly one visibility gate: `when`.
+**Spec-8.1 (G5)** FormScript has exactly one visibility gate: `when`.
 Dynamic requiredness is `required = <expr>`, dynamic readonlyness is
 `readonly = <expr>`. All three are ordinary boolean-valued attributes evaluated
 by the same engine, with the same dependency tracking, in the same order.
@@ -2956,7 +2956,7 @@ action submit_application {
 ```
 
 **Spec-11.1** An `action` declaration describes a request. It is data, not code.
-The runtime owns transport, auth, and serialisation. FormScript 1.x's
+The runtime owns transport, auth, and serialisation. The legacy editor's
 `onSuccess(showSuccessSnackbar)` form — a directive naming an unregistered
 function — is removed; effects are handled by `match` over action status, which
 is typed and analysable.
@@ -3424,7 +3424,7 @@ validation error codes, and output documents.
 **Spec-16.1** The language is versioned `MAJOR.MINOR.PATCH` with SemVer
 semantics.
 
-**Spec-16.2** A document declares its target with `form name version = "2.0"`.
+**Spec-16.2** A document declares its target with `form name version = "1.0"`.
 A runtime MUST reject a document whose MAJOR version it does not implement, with
 `E-VER-01`.
 
@@ -3522,7 +3522,7 @@ All examples are normative-valid: they parse, type-check, and are acyclic under
 ### 17.1 Minimal
 
 ```forms
-form hello version = "2.0" {
+form hello version = "1.0" {
   text {
     "form.name_label":  "Your name"
     "form.consent_label": "I agree to the terms"
@@ -3549,7 +3549,7 @@ form hello version = "2.0" {
 ### 17.2 A loan application — the full feature set
 
 ```forms
-form loan_application version = "2.0", title = "Loan application" {
+form loan_application version = "1.0", title = "Loan application" {
 
   text {
     "form.title":            "Loan application"
@@ -3913,7 +3913,7 @@ must verify:
 ### 17.3 A conditional wizard
 
 ```forms
-form intake version = "2.0" {
+form intake version = "1.0" {
 
   text {
     "wiz.topic":        "Topic"
@@ -4000,55 +4000,55 @@ These MUST parse without a lexical or syntactic error. They are not required
 to be semantically valid; §18.4 covers that.
 
 ```forms
-form minimal version = "2.0" { }
-form a version = "2.0", title = "A", locale = "en-GB" { }
-form a version = "2.0" { field x { type = string } }
-form a version = "2.0" { field x { type = enum("a" = "A") } }
-form a version = "2.0" { field x { type = array(0..200) of string(1..200) } }
-form a version = "2.0" { field x { type = object { n: number } } }
-form a version = "2.0" { field x { type = array of string } }
-form a version = "2.0" { field x { type = number, validate { min = 1; max = 10 } } }
-form a version = "2.0" { match $x.status { "ok" -> { } default -> { } } }
-form a version = "2.0" { match $x.status { "ok" -> notify = "hi" } }
-form a version = "2.0" { text { "k": "v" "k2": { "fr": "V" } } }
-form a version = "2.0" { text { "k": { "default": "V" "fr": "V" } } }
-form a version = "2.0" { # comment
+form minimal version = "1.0" { }
+form a version = "1.0", title = "A", locale = "en-GB" { }
+form a version = "1.0" { field x { type = string } }
+form a version = "1.0" { field x { type = enum("a" = "A") } }
+form a version = "1.0" { field x { type = array(0..200) of string(1..200) } }
+form a version = "1.0" { field x { type = object { n: number } } }
+form a version = "1.0" { field x { type = array of string } }
+form a version = "1.0" { field x { type = number, validate { min = 1; max = 10 } } }
+form a version = "1.0" { match $x.status { "ok" -> { } default -> { } } }
+form a version = "1.0" { match $x.status { "ok" -> notify = "hi" } }
+form a version = "1.0" { text { "k": "v" "k2": { "fr": "V" } } }
+form a version = "1.0" { text { "k": { "default": "V" "fr": "V" } } }
+form a version = "1.0" { # comment
                          // comment
                          /* block
                             comment */ }
-form a version = "2.0" { include "./common.forms" }
-form a version = "2.0" { include "./common.forms" as common }
-form a version = "2.0" { field x { type = object, value = list.* } }
-form a version = "2.0" { field x { type = number, value = 1 + 2 * 3 - 4 / 5 % 6 } }
-form a version = "2.0" { field x { type = string, value = a ?? b ?? "fallback" } }
-form a version = "2.0" { field x { type = array, value = map(i in list, i * 2) } }
-form a version = "2.0" { field x { type = number, value = 1_000_000 } }
-form a version = "2.0" { field x { type = number, value = 1.5e-9 } }
-form a version = "2.0" { field x { type = string, value = "unicode \u{1F600}" } }
-form a version = "2.0" { field x { type = array, value = [1, 2, 3,] } }
-form a version = "2.0" { field x { type = object, value = { a: 1, "b": 2 } } }
-form a version = "2.0" { field x { type = string, value = list[0].name } }
-form a version = "2.0" { field x { type = string, value = self } }
-form a version = "2.0" { field x { type = datetime, value = $now } }
-form a version = "2.0" { field x { type = string, value = $env.foo.bar } }
-form a version = "2.0" { repeat r { min = 1, max = 10, field a { type = string } } }
-form a version = "2.0" { page "p" { section s { field x { type = string } } } }
-form a version = "2.0" { state d { currentPage = "p" } }
-form a version = "2.0" { output { a: string, b: string } }
-form a version = "2.0" { action a { method = "POST", url = $env.api } }
-form a version = "2.0" { source s { url = $env.api, cache = "1h" } }
-form a version = "2.0" { choice c { type = enum("a" = "A"), default = "a" } }
-form a version = "2.0" { field x { type = duration, value = 30d } }
-form a version = "2.0" { field x { type = duration, value = 6mo } }
-form a version = "2.0" { field x { type = string, value = "quote \" backslash \\ tab \t" } }
-form a version = "2.0" { field x { type = boolean, value = not y } }
-form a version = "2.0" { field x { type = boolean, value = not (a and b) } }
-form a version = "2.0" { field x { type = string, optionsFrom = s } }
-form a version = "2.0" { source s { url = $env.api } field x { type = string, optionsFrom = s } }
-form a version = "2.0" { field x { type = duration, value = PT30M } }
-form a version = "2.0" { field x { type = number, value = a-1 } }
-form a version = "2.0" { field page { type = string } }
-form a version = "2.0" { field type { type = string } }
+form a version = "1.0" { include "./common.forms" }
+form a version = "1.0" { include "./common.forms" as common }
+form a version = "1.0" { field x { type = object, value = list.* } }
+form a version = "1.0" { field x { type = number, value = 1 + 2 * 3 - 4 / 5 % 6 } }
+form a version = "1.0" { field x { type = string, value = a ?? b ?? "fallback" } }
+form a version = "1.0" { field x { type = array, value = map(i in list, i * 2) } }
+form a version = "1.0" { field x { type = number, value = 1_000_000 } }
+form a version = "1.0" { field x { type = number, value = 1.5e-9 } }
+form a version = "1.0" { field x { type = string, value = "unicode \u{1F600}" } }
+form a version = "1.0" { field x { type = array, value = [1, 2, 3,] } }
+form a version = "1.0" { field x { type = object, value = { a: 1, "b": 2 } } }
+form a version = "1.0" { field x { type = string, value = list[0].name } }
+form a version = "1.0" { field x { type = string, value = self } }
+form a version = "1.0" { field x { type = datetime, value = $now } }
+form a version = "1.0" { field x { type = string, value = $env.foo.bar } }
+form a version = "1.0" { repeat r { min = 1, max = 10, field a { type = string } } }
+form a version = "1.0" { page "p" { section s { field x { type = string } } } }
+form a version = "1.0" { state d { currentPage = "p" } }
+form a version = "1.0" { output { a: string, b: string } }
+form a version = "1.0" { action a { method = "POST", url = $env.api } }
+form a version = "1.0" { source s { url = $env.api, cache = "1h" } }
+form a version = "1.0" { choice c { type = enum("a" = "A"), default = "a" } }
+form a version = "1.0" { field x { type = duration, value = 30d } }
+form a version = "1.0" { field x { type = duration, value = 6mo } }
+form a version = "1.0" { field x { type = string, value = "quote \" backslash \\ tab \t" } }
+form a version = "1.0" { field x { type = boolean, value = not y } }
+form a version = "1.0" { field x { type = boolean, value = not (a and b) } }
+form a version = "1.0" { field x { type = string, optionsFrom = s } }
+form a version = "1.0" { source s { url = $env.api } field x { type = string, optionsFrom = s } }
+form a version = "1.0" { field x { type = duration, value = PT30M } }
+form a version = "1.0" { field x { type = number, value = a-1 } }
+form a version = "1.0" { field page { type = string } }
+form a version = "1.0" { field type { type = string } }
 ```
 
 ### 18.2 Must reject
@@ -4056,29 +4056,29 @@ form a version = "2.0" { field type { type = string } }
 | Input | Code |
 |---|---|
 | `form a { }` (no version) | `E-SYN-01` |
-| `form a version = "2.0" { field x { } }` (no type) | `E-PROP-07` |
-| `form a version = "2.0" { field x { type = strng } }` | `E-SYN-04` |
-| `form a version = "2.0" { field x { type = number, value = 1; default = 2 } }` | `E-CONFLICT-01` |
-| `form a version = "2.0" { field x { type = number, value = "a" } }` | `E-TYPE-02` |
-| `form a version = "2.0" { field x { type = number, value = "a" + 1 } }` | `E-TYPE-01` |
-| `form a version = "2.0" { field x { type = number, value = 1 && 2 } }` | `E-LEX-03` |
-| `form a version = "2.0" { field x { type = number, value = 1 || 2 } }` | `E-LEX-03` |
-| `form a version = "2.0" { field a { type = number, value = b } field b { type = number, value = a } }` | `E-CYCLE-01` |
-| `form a version = "2.0" { field x { type = string, value = undefined_ref } }` | `E-REF-01` |
-| `form a version = "2.0" { field x { type = number, validate { min = 10; max = 5 } } }` | `E-BOUND-01` |
-| `form a version = "2.0" { field x { type = string, validate { pattern = "[" } } }` | `E-BOUND-04` |
-| `form a version = "2.0" { field x { type = string, value = "unterminated } }` | `E-LEX-01` |
-| `form a version = "2.0" { field x { type = number, value = nosuchfn(1) } }` | `E-TYPE-06` |
-| `form a version = "2.0" { repeat r { min = 5, max = 2 } }` | `E-BOUND-05` |
-| `form a version = "2.0" { repeat r { field x { type = string } } }` (no max) | `E-PROP-07` |
-| `form a version = "2.0" { field big { type = array } field x { type = array, value = map(i in big, i) } }` (`big` unbounded) | `E-COST-01` |
-| `form a version = "2.0" { field big { type = array of string } field x { type = integer, value = count(i in big, i) } }` (`big` unbounded) | `E-COST-01` |
-| `form a version = "2.0" { field __x { type = string } }` | `E-SYN-06` |
-| `form a version = "2.0" { text { "k": "v" "k": "w" } }` | `E-SYN-08` |
-| `form a version = "2.0" { output { nosuchfield: string } }` | `E-OUT-01` |
-| `form a version = "2.0" { field x { type = string, value = "bad \q escape" } }` | `E-LEX-02` |
-| `form a version = "2.0" { field x { type = string, options = ["a" = "A"], optionsFrom = s } }` | `E-CONFLICT-06` |
-| `form a version = "2.0" { source s { url = $env.api } field x { type = number, optionsFrom = s } }` | `E-TYPE-02` |
+| `form a version = "1.0" { field x { } }` (no type) | `E-PROP-07` |
+| `form a version = "1.0" { field x { type = strng } }` | `E-SYN-04` |
+| `form a version = "1.0" { field x { type = number, value = 1; default = 2 } }` | `E-CONFLICT-01` |
+| `form a version = "1.0" { field x { type = number, value = "a" } }` | `E-TYPE-02` |
+| `form a version = "1.0" { field x { type = number, value = "a" + 1 } }` | `E-TYPE-01` |
+| `form a version = "1.0" { field x { type = number, value = 1 && 2 } }` | `E-LEX-03` |
+| `form a version = "1.0" { field x { type = number, value = 1 || 2 } }` | `E-LEX-03` |
+| `form a version = "1.0" { field a { type = number, value = b } field b { type = number, value = a } }` | `E-CYCLE-01` |
+| `form a version = "1.0" { field x { type = string, value = undefined_ref } }` | `E-REF-01` |
+| `form a version = "1.0" { field x { type = number, validate { min = 10; max = 5 } } }` | `E-BOUND-01` |
+| `form a version = "1.0" { field x { type = string, validate { pattern = "[" } } }` | `E-BOUND-04` |
+| `form a version = "1.0" { field x { type = string, value = "unterminated } }` | `E-LEX-01` |
+| `form a version = "1.0" { field x { type = number, value = nosuchfn(1) } }` | `E-TYPE-06` |
+| `form a version = "1.0" { repeat r { min = 5, max = 2 } }` | `E-BOUND-05` |
+| `form a version = "1.0" { repeat r { field x { type = string } } }` (no max) | `E-PROP-07` |
+| `form a version = "1.0" { field big { type = array } field x { type = array, value = map(i in big, i) } }` (`big` unbounded) | `E-COST-01` |
+| `form a version = "1.0" { field big { type = array of string } field x { type = integer, value = count(i in big, i) } }` (`big` unbounded) | `E-COST-01` |
+| `form a version = "1.0" { field __x { type = string } }` | `E-SYN-06` |
+| `form a version = "1.0" { text { "k": "v" "k": "w" } }` | `E-SYN-08` |
+| `form a version = "1.0" { output { nosuchfield: string } }` | `E-OUT-01` |
+| `form a version = "1.0" { field x { type = string, value = "bad \q escape" } }` | `E-LEX-02` |
+| `form a version = "1.0" { field x { type = string, options = ["a" = "A"], optionsFrom = s } }` | `E-CONFLICT-06` |
+| `form a version = "1.0" { source s { url = $env.api } field x { type = number, optionsFrom = s } }` | `E-TYPE-02` |
 
 ### 18.3 Evaluation semantics
 
@@ -4129,7 +4129,7 @@ incomplete data — which is the normal state of a partially filled form.
 These documents MUST parse **and** pass semantic analysis with no errors.
 
 ```forms
-form a version = "2.0" {
+form a version = "1.0" {
   field country { type = string }
   field postcode {
     type = string(2..10)
@@ -4138,7 +4138,7 @@ form a version = "2.0" {
   }
 }
 
-form b version = "2.0" {
+form b version = "1.0" {
   field amount { type = number(0..1000) }
   field monthly {
     type = number
@@ -4150,7 +4150,7 @@ form b version = "2.0" {
   }
 }
 
-form c version = "2.0" {
+form c version = "1.0" {
   field birthdate { type = date("YYYY-MM-DD") }
   field adult {
     type = boolean
@@ -4158,7 +4158,7 @@ form c version = "2.0" {
   }
 }
 
-form d version = "2.0" {
+form d version = "1.0" {
   source rates { url = $env.api + "/rates", type = object { annual_rate: number } }
   field rate { type = number, value = rates.annual_rate }
   field g { type = number, value = rate is known ? rate * 100 : null }
@@ -4207,11 +4207,11 @@ both halves.
 
 ---
 
-## 19. Migration from FormScript 1.x
+## 19. Migration from the legacy form format
 
-For anyone holding a 1.x document. The mapping is mechanical.
+For anyone holding a document from the pre-language JSON editor. The mapping is mechanical.
 
-| 1.x | 2.0 | Note |
+| Legacy | FormScript 1.0 | Note |
 |---|---|---|
 | `visible(if e)` | `when = e` | also gates output and validation |
 | `required(if e)` | `validate { required when e }` | |
@@ -4229,18 +4229,18 @@ For anyone holding a 1.x document. The mapping is mechanical.
 | `maxLength = 120` | `validate { maxLength = 120 }` or `type = string(..120)` | |
 | `min = 100` | `validate { min = 100 }` | |
 | `max = 100` | `validate { max = 100 }` | |
-| `visible(if e)` + `required` | `when = e` + `validate { required }` | 1.x did not tie requiredness to visibility; 2.0 does |
+| `visible(if e)` + `required` | `when = e` + `validate { required }` | the legacy format did not tie requiredness to visibility; FormScript 1.0 does |
 
-**Spec-19.1** A migration tool MUST be able to detect the 1.x
+**Spec-19.1** A migration tool MUST be able to detect the legacy
 `computed(from …)` pattern and MUST emit a diagnostic rather than a guess,
 because the original expression is not recoverable from the dependency list.
 
-**Spec-19.2** A migration tool MUST emit a diagnostic when a 1.x identifier
-contains a hyphen, because 2.0 identifiers may not (§3.6). The tool MUST
+**Spec-19.2** A migration tool MUST emit a diagnostic when a legacy identifier
+contains a hyphen, because FormScript 1.0 identifiers may not (§3.6). The tool MUST
 suggest an underscore-separated equivalent and MUST check the result for
 collisions.
 
-This is the honest answer: FormScript 1.x's `computed(from price, quantity)`
+This is the honest answer: The legacy editor's `computed(from price, quantity)`
 recorded that `total` depends on `price` and `quantity`, but there was no syntax
 anywhere in the nine parts for *what `total` equals*. The language's central
 feature was unexpressible. Any automated migration must therefore surface these
@@ -4334,4 +4334,4 @@ analysis over unbounded collections (§6.6), and the keyword-resolution table
 
 ---
 
-*End of specification. FormScript 2.0.0-draft r7.*
+*End of specification. FormScript.0-draft r7.*

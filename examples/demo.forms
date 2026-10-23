@@ -1,4 +1,4 @@
-form demo version = "2.0" {
+form demo version = "1.0" {
   text {
     "name.label": "Full name"
     "age.label": "Age"

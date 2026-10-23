@@ -4,7 +4,7 @@ import { analyze } from '@formscript/analyzer';
 import { Engine } from '@formscript/engine';
 import { renderForm } from '@formscript/render-dom';
 
-const DEFAULT_SOURCE = `form loan_application version = "2.0" {
+const DEFAULT_SOURCE = `form loan_application version = "1.0" {
   text {
     "applicant.first": "First name"
     "applicant.income": "Annual income"
@@ -56,6 +56,7 @@ const DEFAULT_SOURCE = `form loan_application version = "2.0" {
 
 let live = null;
 let reported = [];
+let formSubmitted = false;
 
 function element(id) {
   return document.getElementById(id);
@@ -98,9 +99,13 @@ function highlightJson(value) {
     .replace(/: null/g, ': <span class="output-null">null</span>');
 }
 
-/** The violations of a transaction, as the diagnostics pane shows them. */
-function violationRows(result) {
-  return result.violations.map((entry) => ({
+/**
+ * Validation the person is allowed to see (Spec-10.4).
+ * Until submit: only displayable violations. After submit: every violation.
+ */
+function validationRows(result, submitted) {
+  const source = submitted ? result.violations : result.displayable;
+  return source.map((entry) => ({
     code: entry.code ?? 'E-VAL-01',
     severity: 'error',
     message: entry.message,
@@ -110,14 +115,21 @@ function violationRows(result) {
   }));
 }
 
-/** Shows the diagnostics and the output document of a transaction. */
-function report(result) {
-  const rows = [
-    ...reported,
-    ...result.diagnostics.map((entry) => ({ ...entry, severity: entry.severity ?? 'error' })),
-    ...violationRows(result),
-  ];
-  renderDiagnostics('diagnostics', rows);
+/** Shows document diagnostics, visible validation, and the output document. */
+function report(result, submitted = false) {
+  renderDiagnostics('diagnostics', reported);
+  const validation = element('validation');
+  if (validation) {
+    const rows = [
+      ...result.diagnostics.map((entry) => ({ ...entry, severity: entry.severity ?? 'error' })),
+      ...validationRows(result, submitted),
+    ];
+    if (rows.length === 0) {
+      validation.innerHTML = '<p class="muted">No validation messages yet.</p>';
+    } else {
+      renderDiagnostics('validation', rows);
+    }
+  }
 
   if (result.output === null) {
     show('output', 'No output document — the transaction did not commit.');
@@ -132,18 +144,24 @@ function mountLive(form, engine) {
   const container = element('live-form');
   if (!container) return;
   if (live) live.destroy();
+  formSubmitted = false;
   live = renderForm({
     container,
     document: form,
     engine,
     submitLabel: 'Submit',
-    onTransaction: (result) => report(result),
+    onTransaction: (result) => report(result, formSubmitted),
+    onSubmit: (result) => {
+      formSubmitted = true;
+      report(result, true);
+    },
   });
 }
 
 function clearLive() {
   if (live) live.destroy();
   live = null;
+  formSubmitted = false;
   const container = element('live-form');
   if (container) container.replaceChildren();
 }

@@ -1,7 +1,7 @@
 // title: Every constraint kind
 // description: required, accepted, min, max, minLength, maxLength, pattern, email, phone, url, unique, in, notIn, multipleOf, equal, notEqual, cross and custom — one field each.
 
-form constraints version = "2.0" {
+form constraints version = "1.0" {
   text {
     "f.age": "Age"
     "f.name": "Full name"

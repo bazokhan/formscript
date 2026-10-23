@@ -1,7 +1,7 @@
 # `@formscript/profile`
 
-Profile pinning, per [§5.6](../FormScript-Language-Specification-v2_0_0-r7.md) and
-[§16](../FormScript-Language-Specification-v2_0_0-r7.md) of the specification.
+Profile pinning, per [§5.6](../FormScript-Language-Specification.md) and
+[§16](../FormScript-Language-Specification.md) of the specification.
 
 A profile is not a version label. It is the set of primitives and thresholds
 that two runtimes must agree on to be interchangeable: the same decimals, the

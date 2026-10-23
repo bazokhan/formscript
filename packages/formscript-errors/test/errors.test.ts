@@ -14,7 +14,7 @@ import {
 } from '../src/index.js';
 
 const SPEC_PATH = fileURLToPath(
-  new URL('../../../FormScript-Language-Specification-v2_0_0-r7.md', import.meta.url),
+  new URL('../../../FormScript-Language-Specification.md', import.meta.url),
 );
 const GENERATED_PATH = fileURLToPath(new URL('../src/catalogue.generated.ts', import.meta.url));
 

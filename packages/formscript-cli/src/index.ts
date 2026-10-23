@@ -11,9 +11,9 @@ export { parseAssignment } from './run.js';
 export { levelReport, readDeclaration, specBuiltinNames, missingBuiltins } from './level.js';
 export type { LevelDeclaration, LevelReport, LevelRequirement } from './level.js';
 
-const DEFAULT_SPEC = 'FormScript-Language-Specification-v2_0_0-r7.md';
+const DEFAULT_SPEC = 'FormScript-Language-Specification.md';
 
-const USAGE = `formscript — the FormScript 2.0 reference toolchain
+const USAGE = `formscript — the FormScript reference toolchain
 
 usage:
   formscript lint <file...>        lex, parse and analyse a document

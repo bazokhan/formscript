@@ -1,7 +1,7 @@
 # `@formscript/spec-lint`
 
 A static consistency checker for the FormScript specification itself, per
-[§1–§20](../FormScript-Language-Specification-v2_0_0-r7.md).
+[§1–§20](../FormScript-Language-Specification.md).
 
 The specification is the contract for everything else in this repository, so it
 is checked mechanically rather than by eye.

@@ -1,7 +1,7 @@
 # `@formscript/analyzer`
 
 Static analysis of a FormScript document — the commitment of
-[§2.3](../FormScript-Language-Specification-v2_0_0-r7.md) of the specification.
+[§2.3](../FormScript-Language-Specification.md) of the specification.
 
 The analyzer answers one question: *can this document ever be compiled?* It
 runs before any evaluation and reports every error the specification requires a

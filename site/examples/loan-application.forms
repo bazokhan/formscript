@@ -1,7 +1,7 @@
 // title: A loan application
 // description: A group contributes an object to the output document, a payment is computed from a rate, and a guarantor is asked for only when it is needed.
 
-form loan_application version = "2.0" {
+form loan_application version = "1.0" {
   text {
     "applicant.first": "First name"
     "applicant.last": "Last name"

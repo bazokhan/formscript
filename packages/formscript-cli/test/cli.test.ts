@@ -7,17 +7,17 @@ import { BufferedIo } from '../src/io.js';
 import { parseAssignment, runCli } from '../src/index.js';
 
 const SPEC = fileURLToPath(
-  new URL('../../../FormScript-Language-Specification-v2_0_0-r7.md', import.meta.url),
+  new URL('../../../FormScript-Language-Specification.md', import.meta.url),
 );
 
-const CLEAN = `form demo version = "2.0" {
+const CLEAN = `form demo version = "1.0" {
   field name { type = string }
   field age { type = integer }
   output { name: string; age: integer }
 }
 `;
 
-const BROKEN = `form demo version = "2.0" {
+const BROKEN = `form demo version = "1.0" {
   field x { type = string, value = missing }
 }
 `;

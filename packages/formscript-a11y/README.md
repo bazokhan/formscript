@@ -1,6 +1,6 @@
 # `@formscript/a11y`
 
-Accessibility metadata, per [§13](../FormScript-Language-Specification-v2_0_0-r7.md)
+Accessibility metadata, per [§13](../FormScript-Language-Specification.md)
 of the specification.
 
 ## The requirements
