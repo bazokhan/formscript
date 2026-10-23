@@ -102,13 +102,32 @@ ${link('/compare/', 'Compare')}
 }
 
 export function footerHtml(): string {
-  const campaign = PRODUCT_LINKS.map((item) => `<a href="${item.href}">${item.label}</a>`).join(' · ');
+  const campaign = PRODUCT_LINKS.map((item) => `<a href="${item.href}">${item.label}</a>`).join('');
   return `<footer class="footer">
-<p><strong>FormScript</strong> — a specification-first language for forms.
-The reference implementation, the specification and the conformance suite are one repository.</p>
-<p class="muted">Built from <a href="/reference/specification/">FormScript Language Specification 1.0.0</a>.
-Conformance level 3 of §15.1.</p>
-<p class="footer-links muted">${campaign}</p>
+<div class="footer-grid">
+  <div>
+    <p class="footer-brand">FormScript</p>
+    <p>The rule is the document. One runtime today; a second is not claimed.</p>
+  </div>
+  <div>
+    <p class="footer-label">Product</p>
+    <a href="/">Home</a>
+    <a href="/compare/">Compare</a>
+    <a href="/playground/">Playground</a>
+  </div>
+  <div>
+    <p class="footer-label">Docs</p>
+    <a href="/docs/">Start here</a>
+    <a href="/guide/examples/">Examples</a>
+    <a href="/reference/specification/">Specification 1.0</a>
+    <a href="/reference/conformance/">Conformance</a>
+  </div>
+  <div>
+    <p class="footer-label">Pains</p>
+    <div class="footer-pains">${campaign}</div>
+  </div>
+</div>
+<p class="footer-meta">Language specification 1.0.0 · level 3 of §15.1</p>
 </footer>`;
 }
 
@@ -145,10 +164,20 @@ export function layout(page: Page, canonicalOrigin: string): string {
       ? page.description
       : 'FormScript — a specification-first language for forms that behave the same on every platform.';
   const ogImage = `${canonicalOrigin}/assets/og.svg`;
+  const isPlayground = page.slug === '/playground/';
+  const isExamples = page.slug === '/guide/examples/';
   const isDocs =
     (page.group === 'guide' || page.group === 'reference' || page.group === 'packages') &&
-    page.slug !== '/playground/';
-  const shellClass = isDocs ? 'shell docs-shell' : 'shell product-shell';
+    !isPlayground &&
+    !isExamples;
+  const shellClass = [
+    'shell',
+    isDocs ? 'docs-shell' : 'product-shell',
+    isPlayground ? 'pg-page' : '',
+    isExamples ? 'examples-page' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
   const sidebar = page.sidebar ?? '';
   const toc =
     page.toc && page.toc.length > 0
@@ -184,6 +213,9 @@ ${toc}
 <meta name="twitter:description" content="${escapeHtml(description)}">
 <meta name="twitter:image" content="${ogImage}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,650;1,7..72,500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/styles.css">
 ${jsonLd(canonicalOrigin)}
 <script defer src="https://analytics.example.com/script.js" data-website-id="<analytics-website-id>"></script>

@@ -248,6 +248,7 @@ async function boot() {
       const chosen = examples.EXAMPLES.find((entry) => entry.id === picker.value);
       if (chosen) {
         editor.value = chosen.source;
+        editor.dispatchEvent(new Event('change'));
         execute();
       }
     });
@@ -264,9 +265,12 @@ async function boot() {
     if (picker) picker.value = '';
   }
 
+  editor.dispatchEvent(new Event('change'));
+
   element('run')?.addEventListener('click', execute);
   element('reset')?.addEventListener('click', () => {
     editor.value = DEFAULT_SOURCE;
+    editor.dispatchEvent(new Event('change'));
     execute();
   });
 

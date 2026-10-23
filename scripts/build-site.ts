@@ -404,29 +404,32 @@ function examplesPage(examples: readonly Example[]): Page {
         text: example.description,
       });
       const highlighted = highlightForms(example.source);
-      return `<article class="example-card" id="${example.id}" data-example="${example.id}">
-<div class="example-copy">
-<h3><a class="anchor" href="#${example.id}">${escapeHtml(example.title)}</a></h3>
+      return `<article class="studio" id="${example.id}" data-example="${example.id}">
+<header class="studio-copy">
+<h2><a class="anchor" href="#${example.id}">${escapeHtml(example.title)}</a></h2>
 <p>${escapeHtml(example.description)}</p>
 <p><a class="button ghost" href="/playground/#${example.id}">Edit in playground</a></p>
-</div>
-<div class="example-source">
-${codeBlock(highlighted, 'forms')}
-</div>
-<div class="example-live">
-<div class="pane">
-<h4>Live form</h4>
-<div class="body example-form" data-source-id="${example.id}"></div>
-</div>
+</header>
+<div class="studio-stage">
+  <div class="studio-source">${codeBlock(highlighted, 'forms')}</div>
+  <div class="studio-form">
+    <div class="pane">
+      <h4>Live form</h4>
+      <div class="body example-form" data-source-id="${example.id}"></div>
+    </div>
+  </div>
 </div>
 </article>`;
     })
     .join('\n');
 
-  const html = `<h1>Examples</h1>
-<p>Every example below is a complete, valid FormScript document. Each one runs here and in the
-<a href="/playground/">playground</a>, and each one is checked by the conformance suite.</p>
+  const html = `<header class="studio-intro">
+<h1>Examples</h1>
+<p>Complete documents. Each one runs here, in the playground, and in the conformance suite.</p>
+</header>
+<div class="studio-list">
 ${blocks}
+</div>
 <script type="module" src="/assets/examples-live.js"></script>`;
 
   return {
@@ -440,50 +443,53 @@ ${blocks}
 }
 
 function playgroundPage(): Page {
-  const body = `<h1>Playground</h1>
-<p>The reference implementation itself — lexer, parser, analyser and engine — compiled for the
-browser. Edit a form on the left; fill it in the middle; read diagnostics and the output on the right.</p>
-
-<div class="playground" id="playground">
-  <section class="pg-col pg-source">
-    <div class="toolbar">
+  const body = `<div class="pg-app" id="playground">
+  <header class="pg-bar">
+    <label class="pg-pick">
+      <span>Example</span>
       <select id="example" aria-label="Load an example"></select>
+    </label>
+    <div class="pg-bar-actions">
       <button class="button" type="button" id="run">Run</button>
       <button class="button ghost" type="button" id="reset">Reset</button>
-      <label class="muted"><input type="checkbox" id="live-toggle" checked> live</label>
+      <label class="pg-live"><input type="checkbox" id="live-toggle" checked> Live</label>
     </div>
-    <div id="editor" class="cm-host" aria-label="FormScript source"></div>
-    <textarea id="source" class="sr-only" spellcheck="false" aria-hidden="true"></textarea>
-    <details class="assignments-panel">
-      <summary>Seed assignments</summary>
-      <p class="muted">One per line: <code>name=Ada</code>. Raw text; the engine applies §5.16 coercions.</p>
-      <textarea id="assignments" spellcheck="false" aria-label="Assignments">applicant.first_name=Ada
+    <p class="pg-bar-note">Lexer, parser, analyser, engine — the same binary the suite runs.</p>
+  </header>
+  <div class="pg-work">
+    <section class="pg-col pg-source">
+      <div class="pg-col-head">Source</div>
+      <div id="editor" class="cm-host" aria-label="FormScript source"></div>
+      <textarea id="source" class="sr-only" spellcheck="false" aria-hidden="true"></textarea>
+      <details class="assignments-panel">
+        <summary>Seed assignments</summary>
+        <p class="muted">One per line: <code>name=Ada</code>. The engine applies §5.16 coercions.</p>
+        <textarea id="assignments" spellcheck="false" aria-label="Assignments">applicant.first_name=Ada
 applicant.annual_income=25000</textarea>
-    </details>
-  </section>
-  <section class="pg-col pg-live">
-    <div class="pane">
-      <h4>Live form</h4>
-      <div class="body" id="live-form"></div>
-    </div>
-  </section>
-  <section class="pg-col pg-results">
-    <div class="pane">
-      <h4>Document</h4>
-      <div class="body" id="diagnostics"></div>
-    </div>
-    <div class="pane" style="margin-top:1rem">
-      <h4>Validation</h4>
-      <div class="body" id="validation"><p class="muted">No validation messages yet.</p></div>
-    </div>
-    <div class="pane" style="margin-top:1rem">
-      <h4>Output document</h4>
-      <div class="body" id="output"></div>
-    </div>
-  </section>
+      </details>
+    </section>
+    <section class="pg-col pg-live">
+      <div class="pane">
+        <h4>Live form</h4>
+        <div class="body" id="live-form"></div>
+      </div>
+    </section>
+    <section class="pg-col pg-results">
+      <div class="pane">
+        <h4>Document</h4>
+        <div class="body" id="diagnostics"></div>
+      </div>
+      <div class="pane">
+        <h4>Validation</h4>
+        <div class="body" id="validation"><p class="muted">No validation messages yet.</p></div>
+      </div>
+      <div class="pane pane-grow">
+        <h4>Output</h4>
+        <div class="body" id="output"></div>
+      </div>
+    </section>
+  </div>
 </div>
-
-<p class="muted">Numbers in the output are JSON strings so a canonical decimal never passes through binary floating point (Spec-4.36).</p>
 <script type="module" src="/assets/playground-boot.js"></script>`;
 
   return {
@@ -497,8 +503,9 @@ applicant.annual_income=25000</textarea>
 }
 
 function productHome(): Page {
-  const html = `<section class="hero">
-<p class="eyebrow">FormScript · Specification 1.0</p>
+  const html = `<section class="band band-hero">
+<div class="wrap">
+<p class="hero-kicker">Specification 1.0</p>
 <h1>The rules belong to the form, not to the screen.</h1>
 <p class="lede">A regulated form has one data model and several presentations: web, phone, API, PDF, email.
 In practice they drift. FormScript puts the rule in one document. Every conforming runtime returns
@@ -506,45 +513,60 @@ the same values, the same validity, the same error codes, and the same output.</
 <div class="cta">
   <a class="button" href="/playground/">Open the playground</a>
   <a class="button ghost" href="/docs/">Read the docs</a>
-  <a class="button ghost" href="/one-rule/">See the proof</a>
+</div>
 </div>
 </section>
 
-<section class="proof" id="proof">
+<section class="band band-proof" id="proof">
+<div class="wrap wrap-wide">
 <h2>One document. Watch the guarantor leave.</h2>
-<p>Change the income. The live form, the output JSON, and a second evaluation of the same engine
-move together. Labels may follow locale. Inability is reported.</p>
+<p class="band-lead">Change the income. The live form, the output JSON, and a second evaluation of the same engine move together.</p>
 <div class="proof-grid" id="home-proof">
-  <div class="pane"><h4>Document</h4><div class="body"><pre class="proof-source" id="proof-source"></pre></div></div>
-  <div class="pane"><h4>Live form</h4><div class="body" id="proof-form"></div></div>
-  <div class="pane"><h4>Output</h4><div class="body" id="proof-output"></div></div>
+  <div class="pane pane-dark"><h4>Document</h4><div class="body"><pre class="proof-source" id="proof-source"></pre></div></div>
+  <div class="pane pane-paper"><h4>Live form</h4><div class="body" id="proof-form"></div></div>
+  <div class="pane pane-out"><h4>Output</h4><div class="body" id="proof-output"></div></div>
 </div>
-<p class="muted">Second execution: the same TypeScript engine (Node and browser). Level 4 needs an
-independent runtime — not claimed yet.</p>
+<p class="band-foot">Second execution: the same TypeScript engine. Level 4 needs an independent runtime — not claimed yet.</p>
+</div>
 </section>
 
-<section class="audience">
-<h2>Who it is for</h2>
-<p>Teams that already have the same regulated form on a website and an API, with a phone or a
-signed document next. Lending, insurance, onboarding, clinical intake.</p>
-<h2>What it is not</h2>
-<p>Not a form builder. Not a UI kit. Not a place to write arbitrary code. Expressions are total,
-pure, and bounded.</p>
+<section class="band band-split">
+<div class="wrap split">
+  <div>
+    <h2>Who it is for</h2>
+    <p>Teams that already have the same regulated form on a website and an API, with a phone or a signed document next. Lending, insurance, onboarding, clinical intake.</p>
+  </div>
+  <div>
+    <h2>What it is not</h2>
+    <p>Not a form builder. Not a UI kit. Not a place to write arbitrary code. Expressions are total, pure, and bounded.</p>
+  </div>
+</div>
 </section>
 
-<section class="facts-strip">
-<p>{{packages}} packages · {{statements}} statements · {{tests}} tests · {{tests}} over {{testFiles}} files · 101 conformance rows · level <strong>3</strong> of 5</p>
+<section class="band band-facts">
+<div class="wrap">
+<div class="facts-row">
+  <div><strong>{{packages}}</strong><span>packages</span></div>
+  <div><strong>{{statements}}</strong><span>statements</span></div>
+  <div><strong>{{tests}}</strong><span>tests</span></div>
+  <div><strong>101</strong><span>conformance rows</span></div>
+  <div><strong>3 / 5</strong><span>level claimed</span></div>
+</div>
+<p class="facts-sentence">{{packages}} packages · {{statements}} statements · {{tests}} tests · {{tests}} over {{testFiles}} files · 101 conformance rows · level 3 of 5</p>
+</div>
 </section>
 
-<section class="campaign-grid">
+<section class="band band-pains">
+<div class="wrap">
 <h2>Start from a pain</h2>
-<div class="card-grid">
-<a class="card" href="/one-rule/"><h3>One rule, web and API</h3><p>Stop writing the same validation twice.</p></a>
-<a class="card" href="/payload/"><h3>The payload is the contract</h3><p>Omitted means not asked. null means asked blank.</p></a>
-<a class="card" href="/money/"><h3>Money that matches</h3><p>0.1 + 0.2 == 0.3. Decimal128, pinned.</p></a>
-<a class="card" href="/stack/"><h3>Stop maintaining the form stack</h3><p>One document instead of five libraries.</p></a>
-<a class="card" href="/a11y/"><h3>Accessible by construction</h3><p>Error summary, labels, focus — required.</p></a>
-<a class="card" href="/compare/"><h3>Compared honestly</h3><p>What adjacent tools still own.</p></a>
+<nav class="pain-index" aria-label="Campaign pages">
+<a href="/one-rule/"><span>One rule, web and API</span><span>Stop writing the same validation twice.</span></a>
+<a href="/payload/"><span>The payload is the contract</span><span>Omitted means not asked. null means asked blank.</span></a>
+<a href="/money/"><span>Money that matches</span><span>0.1 + 0.2 == 0.3. Decimal128, pinned.</span></a>
+<a href="/stack/"><span>Stop maintaining the form stack</span><span>One document instead of five libraries.</span></a>
+<a href="/a11y/"><span>Accessible by construction</span><span>Error summary, labels, focus — required.</span></a>
+<a href="/compare/"><span>Compared honestly</span><span>What adjacent tools still own.</span></a>
+</nav>
 </div>
 </section>
 <script type="module" src="/assets/home-proof.js"></script>`;
@@ -573,7 +595,7 @@ function readProductPages(): Page[] {
       slug,
       title: front.title ?? name,
       description: fill(front.description ?? ''),
-      html: render(front.body),
+      html: `<article class="market">${render(front.body)}</article>`,
       group: 'product',
     });
   }
