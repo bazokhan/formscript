@@ -43,8 +43,8 @@ export function navHtml(current: string): string {
     return `<div class="nav-group"><p class="nav-title">${group.group}</p><ul>${items}</ul></div>`;
   }).join('\n');
 
-  return `<nav class="nav" aria-label="Main">
-<button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+  return `<button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="nav" id="site-nav" aria-label="Main">
 ${groups}
 </nav>`;
 }

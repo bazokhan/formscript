@@ -1,11 +1,31 @@
 const toggle = document.querySelector('.nav-toggle');
+const nav = document.querySelector('.nav');
 
-if (toggle) {
-  toggle.addEventListener('click', () => {
-    const nav = document.querySelector('.nav');
-    if (!nav) return;
-    const open = nav.classList.toggle('open');
+if (toggle && nav) {
+  const setOpen = (open) => {
+    nav.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+
+  toggle.addEventListener('click', () => {
+    setOpen(!nav.classList.contains('open'));
+  });
+
+  nav.addEventListener('click', (event) => {
+    if (event.target instanceof HTMLAnchorElement) setOpen(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!nav.classList.contains('open')) return;
+    if (nav.contains(event.target) || toggle.contains(event.target)) return;
+    setOpen(false);
   });
 }
 

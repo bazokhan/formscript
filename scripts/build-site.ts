@@ -71,7 +71,15 @@ marked.use({
 
 function render(markdown: string): string {
   const html = marked.parse(markdown, { async: false }) as string;
-  return html.replace('{{RENDER_TABLE}}', renderTable(renderRows(DEMO_FORM)));
+  return wrapTables(html.replace('{{RENDER_TABLE}}', renderTable(renderRows(DEMO_FORM))));
+}
+
+/** Puts every table in a box that scrolls, so a wide table never pushes the page sideways. */
+function wrapTables(html: string): string {
+  return html.replace(
+    /<table(\s[^>]*)?>([\s\S]*?)<\/table>/g,
+    '<div class="table-scroll"><table$1>$2</table></div>',
+  );
 }
 
 /** The document whose render intents are shown in the language guide. */
