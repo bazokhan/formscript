@@ -536,11 +536,13 @@ The playground's output on the deployed site is byte for byte the output of
 
 ### Open obligations carried into Cycle 6
 
-- **`formscript.trugraph.io` does not resolve yet.** The zone is served by
-  Namecheap, and the API key in `acme.sh` on the DNS host is rejected
-  (`1011102`). The record — an `A` record for `formscript` pointing at
-  `<server-ip>` — is one entry in the Namecheap dashboard, or one new API
-  key. Everything else about the canonical URL is already in place.
+- ~~`formscript.trugraph.io` does not resolve yet.~~ **Resolved.** The zone is
+  served by Namecheap; the API key in `acme.sh` on the DNS host is rejected
+  (`1011102`), so the record was added in the Namecheap dashboard instead — an
+  `A` record for `formscript` pointing at `<server-ip>`. The authoritative
+  nameserver and the public resolvers answer it, the proxy issued the
+  certificate, and every page of the site is served over TLS at the canonical
+  host.
 - The examples gallery is static. Each example links into the playground, but
   the gallery itself does not execute.
 - The §18.2 runner's strictness, and the engine's `action` and `source` gaps,

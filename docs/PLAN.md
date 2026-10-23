@@ -40,7 +40,7 @@ running log.
 | **P6** | Validation + reactive engine | §18.4 "must compile" rows pass; §17.2 flagship produces one output document | done |
 | **P7** | i18n, a11y, render intents, profile, runtime | §11–§15 obligations implemented and tested | done |
 | **P8** | Conformance suite + CLI + docs | `npm run verify:all` green; CLI usable end-to-end | done |
-| **P9** | Documentation website + deployment | The site builds from the repository and is served under its canonical URL | done — the site is deployed; the canonical host awaits its DNS record |
+| **P9** | Documentation website + deployment | The site builds from the repository and is served under its canonical URL | done — the site is live at `https://formscript.trugraph.io` |
 
 Phases are ordered by dependency, not by size. Each phase ends with a
 verification cycle before the next begins.
@@ -196,9 +196,9 @@ Dependency direction is strictly downward: `errors` ← `ast` ← `lexer`/`parse
 * The deployment is a static image: `Dockerfile` builds the site, nginx serves
   it, and `deploy/nginx.conf` gives clean URLs, gzip and security headers.
 * The site is deployed on Coolify — project *Websites*, server `<server-name>` —
-  and the canonical host `formscript.trugraph.io` is already wired to the
-  container's Traefik router, so the certificate is issued as soon as the
-  domain resolves.
+  and the canonical host `formscript.trugraph.io` is wired to the same
+  container's Traefik router, so the certificate is issued by the proxy's own
+  ACME resolver as soon as the domain resolves.
 
 ---
 
