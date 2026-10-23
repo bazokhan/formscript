@@ -548,3 +548,72 @@ The playground's output on the deployed site is byte for byte the output of
 - The §18.2 runner's strictness, and the engine's `action` and `source` gaps,
   are unchanged from Cycle 3.
 
+---
+
+## Cycle 6 — The specification decides, and the data plane follows
+
+**Status:** complete.
+
+### What was done
+
+**The §18.2 rule was decided, then enforced.** "Rejected with the stated code"
+did not say whether the code had to be the only one, and both readings were
+satisfiable at once. Measuring the twenty-four rows settled it: twenty-three
+yield exactly one code, and the one that declares `options` and `optionsFrom`
+together yields its conflict code *first* and the unresolved reference second,
+because the fragment names a source it never declares. So "exactly one code"
+would reject a correct implementation, and "among the codes reported" would
+accept one that reports the stated code last. Revision row 27 makes the
+primary diagnostic explicit — Spec-18.2, Spec-18.3 and Spec-2.7 now all say
+the stated code must be the **first** error — and the runner enforces it.
+Reverting the predicate to "among" fails two of the three new tests.
+
+**A `state` block is no longer a group.** The engine modelled a `state` as a
+data-bearing group, which meant a state could not be read (the analyser
+reported `E-REF-01` for `draft.page`), and a state that shared a name with a
+field *displaced the field* from the output projection. Now a state declares
+its name in the form root scope (Spec-8.7), its members are expressions
+evaluated in the current transaction (Spec-8.5), it contributes no data level
+(Spec-7.1) and never appears in the output (Spec-8.6); a state that shadows a
+field is `E-REF-02` and the field survives.
+
+**An action's and a source's status are readable.** `$submit.status` used to
+evaluate to `null`, because the engine's namespace resolver knew only `env`,
+`user` and `form`. The engine now resolves `$action_name.status` and
+`$source_name.status` for names the document declares, and the host supplies
+the value — the engine fetches nothing (Spec-6.3, Spec-11.2, Spec-11.7). The
+source's vocabulary was wrong in the runtime: it said `success` where §6.3 says
+`ready`.
+
+**`optionsFrom` materialises a choice set.** A field that named a source for
+its options had no options at all. The engine now takes the source's value
+from the host, exposes the materialised set (Spec-4.26, Spec-4.27), and
+reports `E-TYPE-04` when the source yields a value outside the field's enum
+(Spec-4.28) — while an unresolved source leaves the set empty and the field
+untrapped (Spec-11.7).
+
+### Verification performed
+
+| Check | Command | Result |
+|---|---|---|
+| Specification consistency | `npm run verify:spec` | 0 errors, 0 warnings, 19 notes |
+| Build, source, test and script typecheck | `npm run typecheck` | exit 0 |
+| Lint | `npm run lint` | 0 findings |
+| Unit tests | `npx vitest run` | 749 passed / 20 files |
+| Conformance suite | `npm run conformance` | 101 passed, 0 failed |
+| The site | `npm run build:site` | 28 pages; 990 coverage checks passed |
+| The canonical host | every URL in `sitemap.xml` | 28 / 28 returned 200 over TLS |
+| The canonical playground | a browser | `No diagnostics. The document is clean.`; `money` yields `subtotal 59.97` |
+| The certificate | the proxy | `CN = formscript.trugraph.io`, Let's Encrypt, valid to 2027-01-21 |
+
+### Open obligations carried into Cycle 7
+
+- The examples gallery is static. Each example links into the playground, but
+  the gallery itself does not execute.
+- Spec-8.7 puts a `state`'s name in the *form root scope* while every other
+  block declares in its enclosing scope. The implementation follows the text, so
+  a nested state is visible form-wide. Worth a look in a later revision.
+- Conformance level 4 is still not claimed: it needs two independent runtimes,
+  and there is one.
+
+

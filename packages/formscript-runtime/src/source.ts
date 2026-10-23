@@ -47,7 +47,7 @@ export class SourceResolver {
     const now = this.options.clock.now();
     const cached = this.cache.get(name);
     if (cached !== undefined && cached.expiresAt > now) {
-      return Promise.resolve({ status: 'success', value: cached.value });
+      return Promise.resolve({ status: 'ready', value: cached.value });
     }
 
     const inflight = this.inflight.get(name);
@@ -94,10 +94,10 @@ export class SourceResolver {
       }
       this.states.set(source.name, {
         name: source.name,
-        status: 'success',
+        status: 'ready',
         value: response.body,
       });
-      return { status: 'success', value: response.body };
+      return { status: 'ready', value: response.body };
     } catch {
       const failure = diagnostic('E-IO-01', {
         message: `the source '${source.name}' could not be fetched`,
@@ -112,5 +112,5 @@ export class SourceResolver {
 
 /** What a field bound with `optionsFrom` reads after a source outcome (Spec-5.8). */
 export function fieldReadAfterSource(result: SourceFetchResult): 'unknown' | 'value' {
-  return result.status === 'success' ? 'value' : 'unknown';
+  return result.status === 'ready' ? 'value' : 'unknown';
 }

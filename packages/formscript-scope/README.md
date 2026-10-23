@@ -28,7 +28,12 @@ scopeChain(scope);                                   // the scope and its ancest
   its kind, its declared type, and, for a `repeat`, its declared `max`;
 - `duplicates` — a name declared twice **in the same scope**. A declaration
   that shadows an outer one is not a duplicate; it is a shadow, and the scope
-  chain resolves it.
+  chain resolves it. A `state` that shadows a field name *is* a duplicate
+  (Spec-8.7), and the field keeps the name.
+
+A `state` block declares its name in the form root scope and contributes no
+data level (Spec-7.1, Spec-8.7); its members are declarations of kind
+`state-member` in the scope of the state.
 
 References under the `$` namespace (`$env`, `$user`, `$form`) are resolved by
 the runtime and are never checked statically (§2.4).

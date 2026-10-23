@@ -6,10 +6,10 @@ export type ActionStatus = 'idle' | 'pending' | 'success' | 'error';
 
 export const ACTION_STATUSES: readonly ActionStatus[] = ['idle', 'pending', 'success', 'error'];
 
-/** The status of a source; the vocabulary mirrors the action status of Spec-11.2. */
-export type SourceStatus = 'idle' | 'pending' | 'success' | 'error';
+/** The status of a source (Spec-6.3); a resolved source is `ready`. */
+export type SourceStatus = 'idle' | 'pending' | 'ready' | 'error';
 
-export const SOURCE_STATUSES: readonly SourceStatus[] = ['idle', 'pending', 'success', 'error'];
+export const SOURCE_STATUSES: readonly SourceStatus[] = ['idle', 'pending', 'ready', 'error'];
 
 export interface ActionState {
   readonly name: string;

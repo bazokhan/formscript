@@ -2,7 +2,7 @@ import { childExpressions, type Expression } from '@formscript/ast';
 import { resolveReference, type Declaration, type Scope } from '@formscript/scope';
 import type { FieldModel, FormModel } from './model.js';
 
-export type NodeKind = 'value' | 'applicability' | 'derived' | 'relation' | 'collection';
+export type NodeKind = 'value' | 'applicability' | 'derived' | 'relation' | 'collection' | 'state';
 
 export interface GraphNode {
   readonly id: string;
@@ -44,6 +44,11 @@ export function collectionNodeId(key: string): string {
 
 export function relationNodeId(name: string, key: string): string {
   return `relation:${name}:${key}`;
+}
+
+/** The node that holds a `state`'s members (Spec-8.5). */
+export function stateNodeId(name: string): string {
+  return `state:${name}`;
 }
 
 /** The node that holds `$form.valid` (Spec-10.17). */
@@ -105,6 +110,34 @@ export function readPaths(expression: Expression, scope: Scope): string[] {
 
   walk(expression);
   return found;
+}
+
+/** The states an expression reads (Spec-8.7). */
+export function stateReads(expression: Expression, scope: Scope): string[] {
+  const found: string[] = [];
+
+  const walk = (node: Expression): void => {
+    const path = referencePath(node);
+    if (path) {
+      const declaration = resolveLongest(scope, path);
+      const name = stateNameOf(declaration);
+      if (name !== null) {
+        found.push(name);
+        return;
+      }
+    }
+    for (const child of childExpressions(node)) walk(child);
+  };
+
+  walk(expression);
+  return found;
+}
+
+function stateNameOf(declaration: Declaration | null): string | null {
+  if (!declaration) return null;
+  if (declaration.kind === 'state') return declaration.name;
+  if (declaration.kind === 'state-member') return declaration.path[0] ?? null;
+  return null;
 }
 
 interface GraphBuilder {
@@ -199,6 +232,7 @@ export function buildDependencyGraph(model: FormModel, options: GraphOptions): D
 
   const addExpressionReads = (nodeId: string, expression: Expression, scope: Scope): void => {
     for (const key of readPaths(expression, scope)) addPathReads(nodeId, key);
+    for (const name of stateReads(expression, scope)) addRead(builder, nodeId, stateNodeId(name));
     if (readsFormValid(expression)) addRead(builder, nodeId, FORM_VALID_NODE_ID);
   };
 
@@ -217,6 +251,14 @@ export function buildDependencyGraph(model: FormModel, options: GraphOptions): D
   for (const entity of model.entities) {
     if (entity.kind !== 'repeat') continue;
     addNode(builder, collectionNodeId(entity.key), 'collection', entity.key, entity.path, 'elements');
+  }
+
+  // State nodes for the `state` declarations (Spec-8.5).
+  for (const state of model.states) {
+    const id = addNode(builder, stateNodeId(state.name), 'state', state.name, [state.name], 'state');
+    for (const member of state.members) {
+      addExpressionReads(id, member.expression, state.scope);
+    }
   }
 
   // Composition nodes for the groups.
@@ -254,13 +296,14 @@ export function buildDependencyGraph(model: FormModel, options: GraphOptions): D
       addExpressionReads(id, entity.readonlyExpression, entity.scope);
     }
 
-    if (entity.computedOptions.length > 0) {
+    const computedOptions = entity.options.filter((option) => option.expression !== null);
+    if (computedOptions.length > 0) {
       const id = addNode(builder, derivedNodeId(entity.key, 'options'), 'derived', entity.key, entity.path, 'options');
-      for (const option of entity.computedOptions) {
+      for (const option of computedOptions) {
+        if (!option.expression) continue;
         addExpressionReads(id, option.expression, entity.scope);
       }
     }
-
     for (let index = 0; index < entity.constraints.length; index += 1) {
       const spec = entity.constraints[index];
       if (!spec) continue;
