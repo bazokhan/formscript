@@ -1,0 +1,45 @@
+# Feedback from marketing into the language
+
+This file is a **backlog of questions**, not edits. Another agent owns the specification and the packages. Another agent may be planning the Kotlin runtime. Propose changes here; do not apply them in `FormScript-Language-Specification-v2_0_0-r7.md` or `packages/` from a marketing pass.
+
+## Claims the language already answers well
+
+Keep these; they are the commercial spine.
+
+- Spec-4.35 — omitted vs `null` on the wire (the PDF/email drift).
+- Spec-5.27 / Spec-15.6 — same document + profile + inputs ⇒ same data plane.
+- Spec-11.10 — default conflict `skip` (double-charge).
+- Spec-12.9 — two planes (locale must not change stored values).
+- Spec-16.4 — unknown newer constraints are rejected, not ignored.
+- Spec-8.24–8.27 — snapshots carry version and profile.
+- Spec-13.2–13.5 — placeholder ban, error summary, focus.
+
+## Gaps marketing will hit, which the language might need to name more loudly
+
+None of these are “add a visual builder.” They are places a buyer will ask “where is that in the spec?”
+
+1. **Form revision vs language version.** §16 versions the *language*. Git versions the *file*. Buyers will hear “versioning” and mean “application #482 was started on revision 12.” A short non-normative note in §16, or a worked example of binding a snapshot to a document hash, would make the marketing line in [`LIBRARIES.md`](./LIBRARIES.md) safer. Not a new feature: a named non-goal plus a recommended host practice.
+
+2. **Confirmation / PDF / email as projections.** §1.2 names the printable document and the email. The spec specifies the output document, not those projections. A one-paragraph “conforming confirmation is a function of `$form.output`” would let cluster 2 stay honest without promising a PDF engine.
+
+3. **Host obligations for the demo.** Engine does not fetch sources or run actions; the host supplies status and values. That split is correct (Spec-11.1) and invisible on the current site. A “minimal host” appendix (transport, clock, store, `sourceValue` / `actionStatus`) would give the flagship demo a spec hook.
+
+4. **Level 4 evidence command.** `formscript level` already refuses to claim 4 with one runtime. When Kotlin exists, marketing will want a single command that runs Spec-15.6 on the loan fixture against two binaries. That is a conformance/tooling request, not a language change.
+
+5. **Nested `state` visibility (already in PROGRESS).** Spec-8.7 puts a state’s name in the form root. Marketing should not promise “state is local to a page” until that is decided.
+
+6. **Homepage numbers vs reality.** Current site copy still says twenty packages and 718 tests while `@formscript/render-dom` exists and the test count has moved. That is a site-generation issue; it will undermine every **Now** claim if left stale. Track it here until the site agent fixes it — do not fight them in `site/`.
+
+## Language work that would *not* help marketing
+
+- A richer layout system (§1.4 non-goal).
+- User-defined functions (breaks G4 and the sandbox story).
+- A built-in PDF renderer in the spec (platform markup).
+- Back-compat with the deleted Vite/JSON v1 editor.
+
+## How to propose a spec tweak from this folder
+
+1. Write the buyer sentence that is currently untrue or slippery.
+2. Point at the nearest Spec-N.N.
+3. Say whether you want a normative rule, a non-normative note, or a host-obligation appendix.
+4. Leave the actual patch to the implementation agent.
