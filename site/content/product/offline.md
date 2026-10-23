@@ -1,6 +1,6 @@
 ---
-title: Offline without a double charge — FormScript
-description: Unsent submissions queue in order. The default conflict policy is skip — re-sending a payment must be chosen.
+title: Offline without a double charge — FormScript offline rules
+description: Unsent submissions queue in order, and the default conflict policy is skip, so a payment is never re-sent by accident. A failed source is not an empty one.
 ---
 
 # Offline without a double charge

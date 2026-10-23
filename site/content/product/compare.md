@@ -1,6 +1,6 @@
 ---
 title: FormScript compared — what adjacent tools still own
-description: An honest account of React Hook Form, Zod, JSON Schema, SurveyJS, XForms, and where FormScript starts.
+description: An honest comparison of React Hook Form, Zod, JSON Schema, SurveyJS and XForms: what each one still owns, and which copy of the rule it leaves behind.
 ---
 
 # Compared honestly

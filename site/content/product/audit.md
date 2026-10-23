@@ -1,6 +1,6 @@
 ---
-title: Legal can read the rule — FormScript
-description: The form document is the rule. Diagnostics have stable codes. Snapshots record version and profile.
+title: Legal can read the rule — auditable FormScript documents
+description: The form document is the rule, so it diffs in review. Diagnostics carry stable, translated codes, and a snapshot from a version you cannot implement is refused.
 ---
 
 # Legal can read the rule

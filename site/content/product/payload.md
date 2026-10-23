@@ -1,6 +1,6 @@
 ---
-title: The payload is the contract — FormScript
-description: The output block is the allowlist. Omitted means not asked; null means asked and left blank.
+title: The payload is the contract — FormScript output contracts
+description: Omitted means not asked. null means asked and left blank. The output block is the allowlist, so a PDF, an email and an API always agree on the same shape.
 ---
 
 # The payload is the contract
