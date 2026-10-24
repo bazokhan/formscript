@@ -4,12 +4,12 @@ Real questionnaires, published by real organisations, converted to FormScript by
 
 ## The headline
 
-- **73 sources** from **24 publishers**, covering **31 domains**.
+- **73 sources** from **24 publishers**, covering **31 domains**: **71 questionnaires** and **2 answer sets**.
 - **69 forms** converted from **4563 source questions** into **3079 FormScript fields**.
 - **69 of 69** parse and analyse with **no error**.
 - **69 of 69** evaluate: the engine builds a transaction and produces an output document from each one.
 - **5** carry an advisory from the language itself (see below).
-- **2** sources were rejected outright, with a code.
+- **2 questionnaires** rejected outright, with a code — so **69 + 2 + 2 = 73**.
 - **4624 gaps** were recorded, of which **274 lossy** — something the source said that FormScript cannot say.
 
 The lossy gaps are the interesting half. They are where the language stops.
@@ -300,6 +300,8 @@ The SDC implementation guide publishes the answers a real clinician gave in the 
 - **43** of them carried into the converted form
 - **0** could not be carried, and the reason is recorded
 - **42** output values matched the answers exactly, **0** did not
+
+The corpus holds **2** answer sets. This one is replayed because the questionnaire it answers is in the corpus; the other belongs to a form that is not, so there is nothing to push it through.
 
 ## Questions the corpus has raised for the specification
 

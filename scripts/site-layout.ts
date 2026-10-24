@@ -39,6 +39,7 @@ const DOCS_SIDEBAR: readonly { readonly title: string; readonly items: readonly 
       { href: '/reference/packages/', label: 'The packages' },
       { href: '/reference/specification/', label: 'The specification' },
       { href: '/reference/conformance/', label: 'Conformance' },
+      { href: '/reference/corpus/', label: 'The corpus' },
     ],
   },
 ];
@@ -94,7 +95,7 @@ function navLinksHtml(current: string): string {
 
   return [
     link('/', 'Product'),
-    link('/pains/', 'Why'),
+    link('/why/', 'Why'),
     link('/docs/', 'Docs'),
     link('/playground/', 'Playground'),
     link('/compare/', 'Compare'),
@@ -142,7 +143,7 @@ export function footerHtml(): string {
   <div>
     <p class="footer-label">Product</p>
     <a href="/">Home</a>
-    <a href="/pains/">Why FormScript</a>
+    <a href="/why/">Why FormScript</a>
     <a href="/compare/">Compare</a>
     <a href="/playground/">Playground</a>
   </div>
@@ -152,13 +153,14 @@ export function footerHtml(): string {
     <a href="/guide/examples/">Examples</a>
     <a href="/reference/specification/">Specification 1.0</a>
     <a href="/reference/conformance/">Conformance</a>
+    <a href="/reference/corpus/">The corpus</a>
   </div>
   <div>
-    <p class="footer-label">Pains</p>
+    <p class="footer-label">Problems</p>
     <div class="footer-pains">${campaign}</div>
   </div>
 </div>
-<p class="footer-meta">Language specification 1.0.0 · level 3 of §15.1</p>
+<p class="footer-meta">Language specification 1.0.0</p>
 </footer>`;
 }
 

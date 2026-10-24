@@ -1,6 +1,6 @@
 ---
 title: Conformance — what is checked, and what is claimed
-description: The conformance level of §15.1 that this implementation declares, the evidence behind it, and the 101 executed rows of the §18 suite.
+description: The conformance level of §15.1 that this implementation declares, the evidence behind it, and the {{conformanceRows}} executed rows of the §18 suite.
 ---
 
 # Conformance
@@ -89,6 +89,24 @@ The 19 remaining notes from the specification's own lint are all
 `unused-error-code`: a code that §14 defines and the prose does not yet
 mention. They are notes, not errors, and each one is a small piece of
 housekeeping the specification still owes its reader.
+
+## What the repository contains
+
+The numbers behind the claim, for anyone who wants to check them.
+
+| | |
+|---|---|
+| Packages | {{packages}} packages, one concern each, no cycles |
+| Specification statements | {{statements}}, all listed in [the reference](/reference/specification/) |
+| Unit tests | {{tests}} over {{testFiles}} files |
+| Conformance rows executed | {{conformanceRows}}, all five sections of §18 |
+| Error codes | {{errorCodes}}, every one with a stable identity |
+| Builtins | {{builtins}}, checked against §6.4 at build time |
+| Conformance level | **3** of 5 — the declaration, and its evidence |
+
+And the measurement that is not about the implementation at all: seventy-three
+real questionnaires published by health organisations, converted and run. That
+is [the corpus](/reference/corpus/).
 
 ## What the reference implementation does not yet do
 

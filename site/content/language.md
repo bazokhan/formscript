@@ -113,7 +113,7 @@ ifNull(name, "unknown")   // b if a is absent or empty, else a
 iif(age >= 18, "adult", "minor")
 ```
 
-**The builtin library has 67 members.** `toString`, `toNumber`, `toBoolean`,
+**The builtin library has {{builtins}} members.** `toString`, `toNumber`, `toBoolean`,
 `toDate`, `typeOf`, `isEmpty`, the four absence tests, `len`, `graphemeLen`,
 `lower`, `upper`, `trim`, `contains`, `startsWith`, `endsWith`, `replace`,
 `substring`, `indexOf`, `split`, `join`, `matches`, `slugify`, `abs`, `ceil`,
@@ -252,7 +252,7 @@ document above:
 ## The error catalogue
 
 Every diagnostic has a stable code and a fixed severity, so a tool can be
-written against them. There are 78, listed by `formscript errors` and in
+written against them. There are {{errorCodes}}, listed by `formscript errors` and in
 [the specification reference](/reference/specification/).
 
 The codes are grouped: `E-LEX` (lexical), `E-SYN` (syntactic), `E-SEM`
