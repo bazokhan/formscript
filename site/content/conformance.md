@@ -135,14 +135,16 @@ this real form and use it? The honest answer is a count of the forms that
 converted with **nothing lost** — every question, every rule and every
 calculated value carried over.
 
-| corpus | forms | converted with zero loss |
-|---|---|---|
-| FHIR questionnaires | {{corpusSources}} sources | {{corpusZeroLoss}} forms |
-| XForms | {{xformsSources}} sources | {{xformsZeroLoss}} forms |
+| corpus | sources | forms converted | of those, converted with zero loss |
+|---|---|---|---|
+| FHIR questionnaires | {{corpusSources}} | {{corpusConverted}} | {{corpusZeroLoss}} |
+| XForms | {{xformsSources}} | {{xformsConverted}} | {{xformsZeroLoss}} |
 
-Both counts come from the conversion log each converter wrote, not from a scan
-of the repository. A form that lost something is listed with the gap that says
-what was lost and where in the source it was.
+A source that the converter could not read at all is not a form and is not counted
+here; it is listed with its code in the corpus report. Every count comes from the
+conversion log each converter wrote, not from a scan of the repository. A form that
+lost something is listed with the gap that says what was lost and where in the source
+it was.
 
 ## What the reference implementation does not yet do
 
