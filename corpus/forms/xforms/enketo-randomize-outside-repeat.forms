@@ -1,0 +1,23 @@
+// title: Randomize outside repeat
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/randomize-outside-repeat.xml
+// converted-from: XForms
+
+form enketo_randomize_outside_repeat version = "1.0", title = "Randomize outside repeat" {
+  text {
+    "select_fruits1": "select fruits"
+    "repeat1": "Add or remove a repeat, the randomized itemset should not change"
+  }
+  field select_fruits1 {
+    type = string
+    label = t("select_fruits1")
+  }
+  group repeat1 {
+    label = t("repeat1")
+    repeat repeat1_2 {
+    }
+  }
+  output {
+    select_fruits1: string
+    repeat1.repeat1_2: array
+  }
+}

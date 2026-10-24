@@ -40,6 +40,7 @@ const DOCS_SIDEBAR: readonly { readonly title: string; readonly items: readonly 
       { href: '/reference/specification/', label: 'The specification' },
       { href: '/reference/conformance/', label: 'Conformance' },
       { href: '/reference/corpus/', label: 'The corpus' },
+      { href: '/reference/corpus/xforms/', label: 'The corpus: XForms' },
     ],
   },
 ];
@@ -154,6 +155,7 @@ export function footerHtml(): string {
     <a href="/reference/specification/">Specification 1.0</a>
     <a href="/reference/conformance/">Conformance</a>
     <a href="/reference/corpus/">The corpus</a>
+    <a href="/reference/corpus/xforms/">The corpus: XForms</a>
   </div>
   <div>
     <p class="footer-label">Problems</p>

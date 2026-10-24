@@ -120,9 +120,13 @@ corpus could not have found that: no converted questionnaire used `between`.
 §18.3 had tested it only with an absent operand, and the suite now has three
 more rows for it.
 
-And the measurement that is not about the implementation at all: seventy-three
+And the measurement that is not about the implementation at all: {{corpusSources}}
 real questionnaires published by health organisations, converted and run. That
 is [the corpus](/reference/corpus/).
+
+The same measurement against a different source language is
+[the second corpus](/reference/corpus/xforms/): {{xformsSources}} real XForms,
+converted and run, reporting where a language shaped by FHIR stops.
 
 ## What the reference implementation does not yet do
 

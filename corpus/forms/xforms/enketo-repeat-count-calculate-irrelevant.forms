@@ -1,0 +1,41 @@
+// title: Baseline
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-count-calculate-irrelevant.xml
+// converted-from: XForms
+
+form enketo_repeat_count_calculate_irrelevant version = "1.0", title = "Baseline" {
+  text {
+    "SHD": "History"
+    "SHD.SHD13": "13. Known Surgical Intervention Prior to Index Surgery:"
+    "SHD.SHD_RPT": "Complete a‐d below."
+    "SHD.SHD_RPT.SHD_RPT_2.SHD_NO": "#"
+  }
+  group SHD {
+    label = t("SHD")
+    choice SHD13 {
+      type = enum("1" = "Yes", "0" = "No")
+      label = t("SHD.SHD13")
+    }
+    group SHD_RPT {
+      label = t("SHD.SHD_RPT")
+      when = orDefault(toNumber(SHD13), 0) == 1
+      repeat SHD_RPT_2 {
+        when = orDefault(toNumber(SHD13), 0) == 1
+        field SHD_NO {
+          type = string
+          label = t("SHD.SHD_RPT.SHD_RPT_2.SHD_NO")
+          readonly = true
+          value = "something"
+        }
+      }
+    }
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    SHD.SHD13: enum("1" = "Yes", "0" = "No")
+    SHD.SHD_RPT.SHD_RPT_2: array
+    instanceID: string
+  }
+}

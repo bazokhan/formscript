@@ -1,0 +1,67 @@
+// title: calcs_in_repeats
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/calcs_in_repeats.xml
+// converted-from: XForms
+
+form enketo_calcs_in_repeats version = "1.0", title = "calcs_in_repeats" {
+  text {
+    "cond1": "enter 'yes' to make calc1 relevant"
+    "rep1.rep1_2.num1": "enter a number"
+    "rep1.rep1_2.grp.note": "just a note"
+    "note1": "value of num1 inside (first) repeat is:"
+  }
+  field cond1 {
+    type = string
+    label = t("cond1")
+  }
+  group rep1 {
+    repeat rep1_2 {
+      field num1 {
+        type = integer
+        label = t("rep1.rep1_2.num1")
+      }
+      group grp {
+        when = num1 > 5
+        field note {
+          type = string
+          label = t("rep1.rep1_2.grp.note")
+        }
+      }
+    }
+  }
+  field note1 {
+    type = string
+    label = t("note1")
+    readonly = true
+  }
+  field uuid {
+    type = string
+    value = "47eed988240249948e42aadfa6bcdb86"
+  }
+  field calc1 {
+    type = integer
+    when = cond1 == "yes"
+    value = 1 + 2
+  }
+  field calc2 {
+    type = string
+    value = toString("1") + toString("2")
+  }
+  field num1_2 {
+    type = integer
+    value = rep1.rep1_2.num1 * 20
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    cond1: string
+    rep1.rep1_2: array
+    note1: string
+    uuid: string
+    calc1: integer
+    calc2: string
+    num1_2: integer
+    instanceID: string
+  }
+}

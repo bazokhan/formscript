@@ -1,0 +1,34 @@
+// title: external-data
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/external-data-v2.xml
+// converted-from: XForms
+
+form enketo_external_data_v2 version = "1.0", title = "external-data" {
+  text {
+    "grp": "Select"
+    "internal_select": "Select"
+    "external_select": "Select"
+    "external_select_minimal": "Select"
+  }
+  choice grp {
+    type = enum("a" = "a", "b" = "b")
+    label = t("grp")
+  }
+  field internal_select {
+    type = array(0..100) of string
+    label = t("internal_select")
+  }
+  field external_select {
+    type = array(0..100) of string
+    label = t("external_select")
+  }
+  field external_select_minimal {
+    type = array(0..100) of string
+    label = t("external_select_minimal")
+  }
+  output {
+    grp: enum("a" = "a", "b" = "b")
+    internal_select: array(0..100) of string
+    external_select: array(0..100) of string
+    external_select_minimal: array(0..100) of string
+  }
+}

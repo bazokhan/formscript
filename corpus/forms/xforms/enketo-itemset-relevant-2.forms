@@ -1,0 +1,96 @@
+// title: itemset-relevant
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/itemset-relevant-2.xml
+// converted-from: XForms
+
+form enketo_itemset_relevant_2 version = "1.0", title = "itemset-relevant" {
+  text {
+    "start": "Capitalized start character, e.g. A"
+    "grp1": "itemset cases with group relevant"
+    "grp1.one": "select"
+    "grp1.two": "select"
+    "grp1.three": "select"
+    "grp1.four": "select"
+    "grp1.five": "select"
+    "rep": "itemset cases with static options in repeat"
+    "rep.rep_2.six": "select"
+    "grp2": "itemset cases with individual relevant"
+    "grp2.seven": "select"
+    "grp2.eight": "select"
+    "grp2.nine": "select"
+    "grp2.ten": "select"
+    "grp2.eleven": "select"
+  }
+  field start {
+    type = string
+    label = t("start")
+  }
+  group grp1 {
+    label = t("grp1")
+    field one {
+      type = string
+      label = t("grp1.one")
+    }
+    field two {
+      type = array(0..100) of string
+      label = t("grp1.two")
+    }
+    field three {
+      type = string
+      label = t("grp1.three")
+    }
+    field four {
+      type = array(0..100) of string
+      label = t("grp1.four")
+    }
+    field five {
+      type = string
+      label = t("grp1.five")
+    }
+  }
+  group rep {
+    label = t("rep")
+    repeat rep_2 {
+      field six {
+        type = string
+        label = t("rep.rep_2.six")
+      }
+    }
+  }
+  group grp2 {
+    label = t("grp2")
+    field seven {
+      type = string
+      label = t("grp2.seven")
+    }
+    field eight {
+      type = array(0..100) of string
+      label = t("grp2.eight")
+    }
+    field nine {
+      type = string
+      label = t("grp2.nine")
+    }
+    field ten {
+      type = array(0..100) of string
+      label = t("grp2.ten")
+    }
+    field eleven {
+      type = string
+      label = t("grp2.eleven")
+    }
+  }
+  output {
+    start: string
+    grp1.one: string
+    grp1.two: array(0..100) of string
+    grp1.three: string
+    grp1.four: array(0..100) of string
+    grp1.five: string
+    rep.rep_2: array
+    grp2.seven: string
+    grp2.eight: array(0..100) of string
+    grp2.nine: string
+    grp2.ten: array(0..100) of string
+    grp2.eleven: string
+  }
+}

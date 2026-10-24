@@ -1,0 +1,66 @@
+// title: brac referral
+// source: https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/fromcchq/ff.xml
+// converted-from: XForms
+
+form vellum_cchq_ff version = "1.0", title = "brac referral" {
+  text {
+    "referralCompleted": "Je Rufaa imekamilika?"
+    "why_not_completed": "Kwa nini haijakamilika?"
+    "when_to_be_completed": "Mgonjwa anategemea kwenda kuhudhuria rufaa lini?"
+    "remarks": "Andika maoni yako"
+    "how_did_you_find_result": "Umepataje majibu ya rufaa ya mgonjwa?"
+    "method_to_get_feedback": "Umepata majibu ya rufaa kwa njia gani?"
+    "referral_Results": "Je majibu ya rufaa yakoje?"
+    "confirmed_result_on_card": "Je umehakikisha majibu kwenye cheti cha mgonjwa?"
+  }
+  field referralCompleted {
+    type = enum("yes" = "yes", "no" = "no")
+    label = t("referralCompleted")
+    required = true
+  }
+  choice why_not_completed {
+    type = enum("no_Time" = "no_Time", "didnt_come_back" = "didnt_come_back", "other" = "other", "Unsure" = "Unsure")
+    label = t("why_not_completed")
+    when = referralCompleted == "no"
+  }
+  field when_to_be_completed {
+    type = date
+    label = t("when_to_be_completed")
+    when = referralCompleted == "no"
+  }
+  field remarks {
+    type = string
+    label = t("remarks")
+    when = referralCompleted == "no"
+  }
+  choice how_did_you_find_result {
+    type = enum("went_to_client" = "went_to_client", "came_to_me" = "came_to_me")
+    label = t("how_did_you_find_result")
+    when = referralCompleted == "yes"
+  }
+  choice method_to_get_feedback {
+    type = enum("Verbal" = "Verbal", "doctors_Note" = "doctors_Note")
+    label = t("method_to_get_feedback")
+    when = referralCompleted == "yes"
+  }
+  field referral_Results {
+    type = array(0..100) of enum("malaria" = "malaria", "diarrhea" = "diarrhea", "cough" = "cough", "TB_positive" = "TB_positive", "fever" = "fever", "skin_infection" = "skin_infection", "wound_infection" = "wound_infection", "hiv_positive" = "hiv_positive", "BP" = "BP", "diabetes" = "diabetes", "danger_sign_preg_mother" = "danger_sign_preg_mother", "preg_mother-TT" = "preg_mother-TT", "preg_mother-ante_natal" = "preg_mother-ante_natal", "birth_registration" = "birth_registration", "received_care" = "received_care", "other" = "other")
+    label = t("referral_Results")
+    when = referralCompleted == "yes"
+  }
+  choice confirmed_result_on_card {
+    type = enum("Yes" = "Yes", "No" = "No")
+    label = t("confirmed_result_on_card")
+    when = referralCompleted == "yes"
+  }
+  output {
+    referralCompleted: enum("yes" = "yes", "no" = "no")
+    why_not_completed: enum("no_Time" = "no_Time", "didnt_come_back" = "didnt_come_back", "other" = "other", "Unsure" = "Unsure")
+    when_to_be_completed: date
+    remarks: string
+    how_did_you_find_result: enum("went_to_client" = "went_to_client", "came_to_me" = "came_to_me")
+    method_to_get_feedback: enum("Verbal" = "Verbal", "doctors_Note" = "doctors_Note")
+    referral_Results: array(0..100) of enum("malaria" = "malaria", "diarrhea" = "diarrhea", "cough" = "cough", "TB_positive" = "TB_positive", "fever" = "fever", "skin_infection" = "skin_infection", "wound_infection" = "wound_infection", "hiv_positive" = "hiv_positive", "BP" = "BP", "diabetes" = "diabetes", "danger_sign_preg_mother" = "danger_sign_preg_mother", "preg_mother-TT" = "preg_mother-TT", "preg_mother-ante_natal" = "preg_mother-ante_natal", "birth_registration" = "birth_registration", "received_care" = "received_care", "other" = "other")
+    confirmed_result_on_card: enum("Yes" = "Yes", "No" = "No")
+  }
+}

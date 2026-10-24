@@ -1,0 +1,26 @@
+// title: repeat-dot
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-dot.xml
+// converted-from: XForms
+
+form enketo_repeat_dot version = "1.0", title = "repeat-dot" {
+  text {
+    "rep_dot.rep_dot_2.a": "Enter text"
+  }
+  group rep_dot {
+    repeat rep_dot_2 {
+      field a {
+        type = string
+        label = t("rep_dot.rep_dot_2.a")
+        default = "2"
+      }
+    }
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    rep_dot.rep_dot_2: array
+    instanceID: string
+  }
+}

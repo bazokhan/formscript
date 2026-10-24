@@ -1,0 +1,246 @@
+// title: widgets
+// source: https://raw.githubusercontent.com/XLSForm/pyxform/5f5f683069b65296f0535c2d645cec69a1b1b185/tests/test_expected_output/widgets.xml
+// converted-from: XForms
+
+form pyxform_widgets version = "1.0", title = "widgets" {
+  text {
+    "my_string": "string widget"
+    "my_int": "integer widget"
+    "my_decimal": "decimal widget"
+    "my_date": "date widget"
+    "my_time": "time widget"
+    "my_select": "select multiple widget"
+    "my_select1": "select one widget"
+    "my_output": "review widget. is your email still ?"
+    "my_geopoint": "geopoint widget"
+    "my_barcode": "barcode widget"
+    "my_image": "image widget"
+    "my_audio": "audio widget"
+    "my_video": "video widget"
+    "numberAsString": "String field that uses only numbers (plus a couple extra)"
+    "locationMap": "Geopoint with map Widget"
+    "dateTime": "Date and Time Widget"
+    "spinner": "Spinner Widget: Select 1"
+    "spinner_all": "Spinner Widget: Select All"
+    "selectadvance": "Select Widget - Auto Advance"
+    "grid_test": "Grid test"
+    "grid_test_audio": "Grid auto-advance test"
+    "table_list_test": "List Group"
+    "table_list_test.table_list_test_label": "Labeled Choices"
+    "table_list_test.table_list_1": "Q1"
+    "table_list_test.table_list_2": "Question 2"
+    "table_list_test2.generated_table_list_label_29": "(An easier to specify list group)"
+    "table_list_test2.table_list_3": "Q1"
+    "table_list_test2.table_list_4": "Question 2"
+    "happy_sad_table_2": "Multi List Group"
+    "happy_sad_table_2.happy_sad_second_method": "Multi Choice List"
+    "happy_sad_table_2.happy_sad_brian2": "Brian"
+    "happy_sad_table_2.happy_sad_michael2": "Michael"
+    "happy_sad_table.generated_table_list_label_38": "(An easier to specify multi list group)"
+    "happy_sad_table.happy_sad_brian": "Brian"
+    "happy_sad_table.happy_sad_michael": "Michael"
+  }
+  field my_string {
+    type = string
+    label = t("my_string")
+  }
+  field my_int {
+    type = integer
+    label = t("my_int")
+    validate {
+      custom = self < 10
+    }
+  }
+  field my_decimal {
+    type = number
+    label = t("my_decimal")
+    default = 18.31
+    validate {
+      custom = self > 10.51 and self < 18.39
+    }
+  }
+  field my_date {
+    type = date
+    label = t("my_date")
+    default = "2010-06-15"
+    validate {
+      custom = self >= today()
+    }
+  }
+  field my_time {
+    type = string
+    label = t("my_time")
+  }
+  field my_select {
+    type = array(0..100) of string
+    label = t("my_select")
+    validate {
+      custom = !(any(answer in my_select, answer == "c") and any(answer in my_select, answer == "d"))
+    }
+  }
+  field my_select1 {
+    type = string
+    label = t("my_select1")
+    default = "8"
+  }
+  field my_output {
+    type = string
+    label = t("my_output")
+    readonly = true
+  }
+  field my_geopoint {
+    type = geo
+    label = t("my_geopoint")
+  }
+  field my_barcode {
+    type = string
+    label = t("my_barcode")
+  }
+  field my_image {
+    type = file("application/octet-stream")
+    label = t("my_image")
+  }
+  field my_audio {
+    type = file("application/octet-stream")
+    label = t("my_audio")
+  }
+  field my_video {
+    type = file("application/octet-stream")
+    label = t("my_video")
+  }
+  field numberAsString {
+    type = string
+    label = t("numberAsString")
+  }
+  field locationMap {
+    type = geo
+    label = t("locationMap")
+  }
+  field dateTime {
+    type = datetime
+    label = t("dateTime")
+  }
+  field spinner {
+    type = string
+    label = t("spinner")
+  }
+  field spinner_all {
+    type = array(0..100) of string
+    label = t("spinner_all")
+  }
+  field selectadvance {
+    type = string
+    label = t("selectadvance")
+  }
+  field grid_test {
+    type = string
+    label = t("grid_test")
+  }
+  field grid_test_audio {
+    type = string
+    label = t("grid_test_audio")
+  }
+  group table_list_test {
+    label = t("table_list_test")
+    field table_list_test_label {
+      type = string
+      label = t("table_list_test.table_list_test_label")
+    }
+    field table_list_1 {
+      type = string
+      label = t("table_list_test.table_list_1")
+    }
+    field table_list_2 {
+      type = string
+      label = t("table_list_test.table_list_2")
+    }
+  }
+  group table_list_test2 {
+    field generated_table_list_label_29 {
+      type = string
+      label = t("table_list_test2.generated_table_list_label_29")
+      readonly = true
+    }
+    field reserved_name_for_field_list_labels_30 {
+      type = string
+    }
+    field table_list_3 {
+      type = string
+      label = t("table_list_test2.table_list_3")
+    }
+    field table_list_4 {
+      type = string
+      label = t("table_list_test2.table_list_4")
+    }
+  }
+  group happy_sad_table_2 {
+    label = t("happy_sad_table_2")
+    field happy_sad_second_method {
+      type = array(0..100) of string
+      label = t("happy_sad_table_2.happy_sad_second_method")
+    }
+    field happy_sad_brian2 {
+      type = array(0..100) of string
+      label = t("happy_sad_table_2.happy_sad_brian2")
+    }
+    field happy_sad_michael2 {
+      type = array(0..100) of string
+      label = t("happy_sad_table_2.happy_sad_michael2")
+    }
+  }
+  group happy_sad_table {
+    field generated_table_list_label_38 {
+      type = string
+      label = t("happy_sad_table.generated_table_list_label_38")
+      readonly = true
+    }
+    field reserved_name_for_field_list_labels_39 {
+      type = array(0..100) of string
+    }
+    field happy_sad_brian {
+      type = array(0..100) of string
+      label = t("happy_sad_table.happy_sad_brian")
+    }
+    field happy_sad_michael {
+      type = array(0..100) of string
+      label = t("happy_sad_table.happy_sad_michael")
+    }
+  }
+  output {
+    my_string: string
+    my_int: integer
+    my_decimal: number
+    my_date: date
+    my_time: string
+    my_select: array(0..100) of string
+    my_select1: string
+    my_output: string
+    my_geopoint: geo
+    my_barcode: string
+    my_image: file("application/octet-stream")
+    my_audio: file("application/octet-stream")
+    my_video: file("application/octet-stream")
+    numberAsString: string
+    locationMap: geo
+    dateTime: datetime
+    spinner: string
+    spinner_all: array(0..100) of string
+    selectadvance: string
+    grid_test: string
+    grid_test_audio: string
+    table_list_test.table_list_test_label: string
+    table_list_test.table_list_1: string
+    table_list_test.table_list_2: string
+    table_list_test2.generated_table_list_label_29: string
+    table_list_test2.reserved_name_for_field_list_labels_30: string
+    table_list_test2.table_list_3: string
+    table_list_test2.table_list_4: string
+    happy_sad_table_2.happy_sad_second_method: array(0..100) of string
+    happy_sad_table_2.happy_sad_brian2: array(0..100) of string
+    happy_sad_table_2.happy_sad_michael2: array(0..100) of string
+    happy_sad_table.generated_table_list_label_38: string
+    happy_sad_table.reserved_name_for_field_list_labels_39: array(0..100) of string
+    happy_sad_table.happy_sad_brian: array(0..100) of string
+    happy_sad_table.happy_sad_michael: array(0..100) of string
+  }
+}

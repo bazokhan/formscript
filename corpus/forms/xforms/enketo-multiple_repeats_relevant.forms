@@ -1,0 +1,38 @@
+// title: multiple default repeats with relevant questions
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/multiple_repeats_relevant.xml
+// converted-from: XForms
+
+form enketo_multiple_repeats_relevant version = "1.0", title = "multiple default repeats with relevant questions" {
+  text {
+    "something": "something with a relevant that will be cached"
+    "rep.rep_2.val": "enter value"
+    "rep.rep_2.skipq": "enter number"
+  }
+  field something {
+    type = string
+    label = t("something")
+    when = 1 + 1 == 2
+  }
+  group rep {
+    repeat rep_2 {
+      field val {
+        type = string
+        label = t("rep.rep_2.val")
+      }
+      field skipq {
+        type = integer
+        label = t("rep.rep_2.skipq")
+        when = val == "diarrhea"
+      }
+    }
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    something: string
+    rep.rep_2: array
+    instanceID: string
+  }
+}

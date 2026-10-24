@@ -1,0 +1,36 @@
+// title: output in irrelevant group
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/output-irrelevant.xml
+// converted-from: XForms
+
+form enketo_output_irrelevant version = "1.0", title = "output in irrelevant group" {
+  text {
+    "consent": "Enter \"yes\""
+    "name1": "Name"
+    "age_": "group"
+    "age_.q8b_1": "hey"
+  }
+  field consent {
+    type = string
+    label = t("consent")
+  }
+  field name1 {
+    type = string
+    label = t("name1")
+    readonly = true
+    default = "mr"
+  }
+  group age_ {
+    label = t("age_")
+    when = consent == "yes"
+    field q8b_1 {
+      type = integer
+      label = t("age_.q8b_1")
+      when = !(name1 == "")
+    }
+  }
+  output {
+    consent: string
+    name1: string
+    age_.q8b_1: integer
+  }
+}

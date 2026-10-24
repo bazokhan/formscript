@@ -1,0 +1,326 @@
+// title: Flat test
+// source: https://raw.githubusercontent.com/XLSForm/pyxform/5f5f683069b65296f0535c2d645cec69a1b1b185/tests/test_expected_output/flat_xlsform_test.xml
+// converted-from: XForms
+
+form pyxform_flat_xlsform_test version = "1.0", title = "Flat test" {
+  text {
+    "skip_to_end": "-"
+    "email_note": "-"
+    "number_label": "-"
+    "group.my_name": "-"
+    "group.invalid_variable": "-"
+    "group.address": "-"
+    "group.text_image_audio_video_test": "-"
+    "group.display_image_test": "jr://images/img_test.jpg"
+    "group.autocomplete_test": "-"
+    "group.autocomplete_chars_test": "-"
+    "group.a_integer": "-"
+    "group.a_decimal": "-"
+    "group.group_2.required_text": "-"
+    "group.group_2.select_multiple_test": "-"
+    "group.group_3": "-"
+    "group.group_3.label_test": "-"
+    "group.group_3.list_nolabel_test": "-"
+    "group.group_4.table_list_question": "-"
+    "group.compact_test": "-"
+    "group.compact_2_test": "-"
+    "group.date_test": "-"
+    "group.time_test": "-"
+    "group.datetime_test": "-"
+    "group.geopoint_test": "-"
+    "group.barcode_test": "-"
+    "group.image_test": "-"
+    "group.audio_test": "-"
+    "group.video_test": "-"
+    "group.note_test": "-"
+    "group.calculate_test_output": "-"
+    "group.start_test_output": "-"
+    "group.end_test_output": "-"
+    "group.today_test_output": "-"
+    "group.deviceid_test_output": "-"
+    "group.uri_deviceid_test_output": "-"
+    "group.simserial_test_output": "-"
+    "group.phonenumber_test_output": "-"
+    "group._1": "-"
+    "group.FALSE": "-"
+    "launch": "-"
+  }
+  field skip_to_end {
+    type = string
+    label = t("skip_to_end")
+  }
+  field email_note {
+    type = string
+    label = t("email_note")
+    readonly = true
+  }
+  field number_label {
+    type = string
+    label = t("number_label")
+    readonly = true
+  }
+  group group {
+    field my_name {
+      type = string
+      label = t("group.my_name")
+      when = !(skip_to_end == "yes")
+    }
+    field invalid_variable {
+      type = string
+      label = t("group.invalid_variable")
+      readonly = true
+      when = !(skip_to_end == "yes")
+    }
+    field address {
+      type = string
+      label = t("group.address")
+      when = !(skip_to_end == "yes")
+    }
+    field text_image_audio_video_test {
+      type = string
+      label = t("group.text_image_audio_video_test")
+      when = !(skip_to_end == "yes")
+    }
+    field display_image_test {
+      type = string
+      label = t("group.display_image_test")
+      readonly = true
+      when = !(skip_to_end == "yes")
+    }
+    field autocomplete_test {
+      type = string
+      label = t("group.autocomplete_test")
+      when = !(skip_to_end == "yes")
+    }
+    field autocomplete_chars_test {
+      type = string
+      label = t("group.autocomplete_chars_test")
+      when = !(skip_to_end == "yes")
+    }
+    field a_integer {
+      type = integer
+      label = t("group.a_integer")
+      when = !(skip_to_end == "yes")
+    }
+    field a_decimal {
+      type = number
+      label = t("group.a_decimal")
+      when = !(skip_to_end == "yes")
+      validate {
+        custom = self <= a_integer
+      }
+    }
+    group group_2 {
+      field required_text {
+        type = string
+        label = t("group.group_2.required_text")
+        when = !(skip_to_end == "yes")
+        required = true
+      }
+      field select_multiple_test {
+        type = array(0..100) of string
+        label = t("group.group_2.select_multiple_test")
+        when = !(skip_to_end == "yes")
+        validate {
+          custom = !(any(answer in select_multiple_test, answer == "yes") and any(answer in select_multiple_test, answer == "no"))
+        }
+      }
+    }
+    group group_3 {
+      label = t("group.group_3")
+      field label_test {
+        type = string
+        label = t("group.group_3.label_test")
+        when = !(skip_to_end == "yes")
+      }
+      field list_nolabel_test {
+        type = string
+        label = t("group.group_3.list_nolabel_test")
+        when = !(skip_to_end == "yes")
+        required = true
+      }
+    }
+    group group_4 {
+      field reserved_name_for_field_list_labels_25 {
+        type = string
+        when = !(skip_to_end == "yes")
+      }
+      field table_list_question {
+        type = string
+        label = t("group.group_4.table_list_question")
+        when = !(skip_to_end == "yes")
+      }
+    }
+    field compact_test {
+      type = string
+      label = t("group.compact_test")
+      when = !(skip_to_end == "yes")
+    }
+    field compact_2_test {
+      type = string
+      label = t("group.compact_2_test")
+      when = !(skip_to_end == "yes")
+    }
+    field date_test {
+      type = date
+      label = t("group.date_test")
+      when = !(skip_to_end == "yes")
+    }
+    field time_test {
+      type = string
+      label = t("group.time_test")
+      when = !(skip_to_end == "yes")
+    }
+    field datetime_test {
+      type = datetime
+      label = t("group.datetime_test")
+      when = !(skip_to_end == "yes")
+    }
+    field geopoint_test {
+      type = geo
+      label = t("group.geopoint_test")
+      when = !(skip_to_end == "yes")
+    }
+    field barcode_test {
+      type = string
+      label = t("group.barcode_test")
+      when = !(skip_to_end == "yes")
+    }
+    field image_test {
+      type = file("application/octet-stream")
+      label = t("group.image_test")
+      when = !(skip_to_end == "yes")
+    }
+    field audio_test {
+      type = file("application/octet-stream")
+      label = t("group.audio_test")
+      when = !(skip_to_end == "yes")
+    }
+    field video_test {
+      type = file("application/octet-stream")
+      label = t("group.video_test")
+      when = !(skip_to_end == "yes")
+    }
+    field note_test {
+      type = string
+      label = t("group.note_test")
+      readonly = true
+      when = !(skip_to_end == "yes")
+    }
+    field calculate_test_output {
+      type = string
+      label = t("group.calculate_test_output")
+      readonly = true
+      when = !(skip_to_end == "yes")
+    }
+    field start_test_output {
+      type = string
+      label = t("group.start_test_output")
+      readonly = true
+      when = !(skip_to_end == "yes")
+    }
+    field end_test_output {
+      type = string
+      label = t("group.end_test_output")
+      readonly = true
+      when = !(skip_to_end == "yes")
+    }
+    field today_test_output {
+      type = string
+      label = t("group.today_test_output")
+      readonly = true
+      when = !(skip_to_end == "yes")
+    }
+    field deviceid_test_output {
+      type = string
+      label = t("group.deviceid_test_output")
+      readonly = true
+      when = !(skip_to_end == "yes")
+    }
+    field uri_deviceid_test_output {
+      type = string
+      label = t("group.uri_deviceid_test_output")
+      readonly = true
+      when = !(skip_to_end == "yes")
+    }
+    field simserial_test_output {
+      type = string
+      label = t("group.simserial_test_output")
+      readonly = true
+      when = !(skip_to_end == "yes")
+    }
+    field phonenumber_test_output {
+      type = string
+      label = t("group.phonenumber_test_output")
+      readonly = true
+      when = !(skip_to_end == "yes")
+    }
+    field _1 {
+      type = string
+      label = t("group._1")
+      when = !(skip_to_end == "yes")
+    }
+    field FALSE {
+      type = string
+      label = t("group.FALSE")
+      when = !(skip_to_end == "yes")
+    }
+  }
+  field launch {
+    type = integer
+    label = t("launch")
+  }
+  field calculate_test {
+    type = integer
+    when = !(skip_to_end == "yes")
+    value = 2 + 2
+  }
+  field instanceName {
+    type = string
+    value = group.my_name
+  }
+  output {
+    skip_to_end: string
+    email_note: string
+    number_label: string
+    group.my_name: string
+    group.invalid_variable: string
+    group.address: string
+    group.text_image_audio_video_test: string
+    group.display_image_test: string
+    group.autocomplete_test: string
+    group.autocomplete_chars_test: string
+    group.a_integer: integer
+    group.a_decimal: number
+    group.group_2.required_text: string
+    group.group_2.select_multiple_test: array(0..100) of string
+    group.group_3.label_test: string
+    group.group_3.list_nolabel_test: string
+    group.group_4.reserved_name_for_field_list_labels_25: string
+    group.group_4.table_list_question: string
+    group.compact_test: string
+    group.compact_2_test: string
+    group.date_test: date
+    group.time_test: string
+    group.datetime_test: datetime
+    group.geopoint_test: geo
+    group.barcode_test: string
+    group.image_test: file("application/octet-stream")
+    group.audio_test: file("application/octet-stream")
+    group.video_test: file("application/octet-stream")
+    group.note_test: string
+    group.calculate_test_output: string
+    group.start_test_output: string
+    group.end_test_output: string
+    group.today_test_output: string
+    group.deviceid_test_output: string
+    group.uri_deviceid_test_output: string
+    group.simserial_test_output: string
+    group.phonenumber_test_output: string
+    group._1: string
+    group.FALSE: string
+    launch: integer
+    calculate_test: integer
+    instanceName: string
+  }
+}

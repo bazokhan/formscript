@@ -1,0 +1,23 @@
+// title: repeat-multiple-shared-datalist-itemsets
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-multiple-shared-datalist-itemsets.xml
+// converted-from: XForms
+
+form enketo_repeat_multiple_shared_datalist_itemsets version = "1.0", title = "repeat-multiple-shared-datalist-itemsets" {
+  text {
+    "rep": "Repeat with multiple shared itemsets which render shared `datalist` elements"
+  }
+  group rep {
+    label = t("rep")
+    repeat rep_2 {
+      field item_0 {
+        type = string
+      }
+      field item_1 {
+        type = string
+      }
+    }
+  }
+  output {
+    rep.rep_2: array
+  }
+}

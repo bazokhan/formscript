@@ -1,0 +1,18 @@
+// title: Filter Test
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/select-dynamic-readonly.xml
+// converted-from: XForms
+
+form enketo_select_dynamic_readonly version = "1.0", title = "Filter Test" {
+  text {
+    "a": "Units"
+  }
+  field a {
+    type = string
+    label = t("a")
+    readonly = true
+    default = "0.018"
+  }
+  output {
+    a: string
+  }
+}

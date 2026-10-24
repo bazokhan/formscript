@@ -1,0 +1,32 @@
+// title: calcs-cascade
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/calcs-cascade.xml
+// converted-from: XForms
+
+form enketo_calcs_cascade version = "1.0", title = "calcs-cascade" {
+  text {
+    "first_": "Enter the first number"
+    "second": "Should be the first number + 2"
+    "third": "Should be the second number + 3"
+  }
+  field first_ {
+    type = integer
+    label = t("first_")
+  }
+  field second {
+    type = integer
+    label = t("second")
+    readonly = true
+    value = first_ + 2
+  }
+  field third {
+    type = integer
+    label = t("third")
+    readonly = true
+    value = second + 3
+  }
+  output {
+    first_: integer
+    second: integer
+    third: integer
+  }
+}

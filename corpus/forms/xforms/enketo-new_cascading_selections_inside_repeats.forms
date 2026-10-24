@@ -1,0 +1,37 @@
+// title: cascading selections inside repeats
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/new_cascading_selections_inside_repeats.xml
+// converted-from: XForms
+
+form enketo_new_cascading_selections_inside_repeats version = "1.0", title = "cascading selections inside repeats" {
+  text {
+    "group1": "Cascading Selects with Radio Buttons"
+    "group1.group1_2.country": "Country"
+    "group1.group1_2.city": "City"
+    "group1.group1_2.neighborhood": "Neighborhood"
+  }
+  group group1 {
+    label = t("group1")
+    repeat group1_2 {
+      choice country {
+        type = enum("nl" = "nl", "usa" = "usa")
+        label = t("group1.group1_2.country")
+      }
+      field city {
+        type = string
+        label = t("group1.group1_2.city")
+      }
+      field neighborhood {
+        type = string
+        label = t("group1.group1_2.neighborhood")
+      }
+    }
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    group1.group1_2: array
+    instanceID: string
+  }
+}

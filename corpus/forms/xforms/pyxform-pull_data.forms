@@ -1,0 +1,21 @@
+// title: pull_data
+// source: https://raw.githubusercontent.com/XLSForm/pyxform/5f5f683069b65296f0535c2d645cec69a1b1b185/tests/test_expected_output/pull_data.xml
+// converted-from: XForms
+
+form pyxform_pull_data version = "1.0", title = "pull_data" {
+  text {
+    "note_fruite": "The fruit pulled from csv"
+  }
+  field note_fruite {
+    type = string
+    label = t("note_fruite")
+    readonly = true
+  }
+  field fruit {
+    type = string
+  }
+  output {
+    note_fruite: string
+    fruit: string
+  }
+}

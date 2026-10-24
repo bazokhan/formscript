@@ -1,0 +1,18 @@
+// title: Choice name enketo
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/jr-choice-name-external.xml
+// converted-from: XForms
+
+form enketo_jr_choice_name_external version = "1.0", title = "Choice name enketo" {
+  field question {
+    type = string
+    default = "a"
+    required = true
+  }
+  field questionname {
+    type = string
+  }
+  output {
+    question: string
+    questionname: string
+  }
+}

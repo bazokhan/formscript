@@ -1,0 +1,29 @@
+// title: Dynamic Required Fields
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/dynamic-required.xml
+// converted-from: XForms
+
+form enketo_dynamic_required version = "1.0", title = "Dynamic Required Fields" {
+  text {
+    "txt": "Enter text"
+    "num": "Enter number"
+  }
+  field txt {
+    type = string
+    label = t("txt")
+    required = true
+  }
+  field num {
+    type = integer
+    label = t("num")
+    required = len(txt) > 0
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    txt: string
+    num: integer
+    instanceID: string
+  }
+}

@@ -1,0 +1,22 @@
+// title: setvalue-order
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/setvalue-order.xml
+// converted-from: XForms
+
+form enketo_setvalue_order version = "1.0", title = "setvalue-order" {
+  text {
+    "two": "Enter text"
+    "three": "Enter text"
+  }
+  field two {
+    type = string
+    label = t("two")
+  }
+  field three {
+    type = string
+    label = t("three")
+  }
+  output {
+    two: string
+    three: string
+  }
+}

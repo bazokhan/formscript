@@ -1,0 +1,22 @@
+// title: autocomplete-cascade with lang
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/autocomplete-cascade.xml
+// converted-from: XForms
+
+form enketo_autocomplete_cascade version = "1.0", title = "autocomplete-cascade with lang" {
+  text {
+    "list1": "List1"
+    "list2": "List2"
+  }
+  choice list1 {
+    type = enum("a" = "a", "b" = "b", "c" = "c")
+    label = t("list1")
+  }
+  field list2 {
+    type = string
+    label = t("list2")
+  }
+  output {
+    list1: enum("a" = "a", "b" = "b", "c" = "c")
+    list2: string
+  }
+}

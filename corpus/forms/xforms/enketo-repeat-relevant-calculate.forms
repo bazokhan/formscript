@@ -1,0 +1,29 @@
+// title: Vital Signs
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-relevant-calculate.xml
+// converted-from: XForms
+
+form enketo_repeat_relevant_calculate version = "1.0", title = "Vital Signs" {
+  text {
+    "yn": "Was blood pressure measured?"
+    "rg.rg_2.row": "This is Repeating Group entry:"
+  }
+  choice yn {
+    type = enum("1" = "Yes")
+    label = t("yn")
+  }
+  group rg {
+    when = orDefault(toNumber(yn), 0) == 1
+    repeat rg_2 {
+      when = orDefault(toNumber(yn), 0) == 1
+      field row {
+        type = integer
+        label = t("rg.rg_2.row")
+        readonly = true
+      }
+    }
+  }
+  output {
+    yn: enum("1" = "Yes")
+    rg.rg_2: array
+  }
+}

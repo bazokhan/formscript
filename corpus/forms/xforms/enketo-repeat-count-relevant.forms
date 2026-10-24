@@ -1,0 +1,32 @@
+// title: Repeat Count 0 with relevant
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-count-relevant.xml
+// converted-from: XForms
+
+form enketo_repeat_count_relevant version = "1.0", title = "Repeat Count 0 with relevant" {
+  text {
+    "q1": "Number:"
+    "rep": "label (count: )"
+    "rep.rep_2.q2": "Name:"
+  }
+  field q1 {
+    type = integer
+    label = t("q1")
+    required = true
+  }
+  group rep {
+    label = t("rep")
+    when = q1 > 0
+    repeat rep_2 {
+      when = q1 > 0
+      field q2 {
+        type = string
+        label = t("rep.rep_2.q2")
+        required = true
+      }
+    }
+  }
+  output {
+    q1: integer
+    rep.rep_2: array
+  }
+}

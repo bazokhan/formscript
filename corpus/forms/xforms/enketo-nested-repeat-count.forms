@@ -1,0 +1,76 @@
+// title: nested-repeat-count
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/nested-repeat-count.xml
+// converted-from: XForms
+
+form enketo_nested_repeat_count version = "1.0", title = "nested-repeat-count" {
+  text {
+    "top_level": "Top level"
+    "top_level.top_level_2.top_level_question": "Top level question ›"
+    "top_level.top_level_2.nested": "Nested"
+    "top_level.top_level_2.nested.nested_2.nested_question": "Nested"
+    "top_level.top_level_2.nested.nested_2.deep_nested": "Deep nested"
+    "top_level.top_level_2.nested.nested_2.deep_nested.deep_nested_2.deep_nested_question": "Deep nested"
+  }
+  group top_level {
+    label = t("top_level")
+    repeat top_level_2 {
+      field top_level_question {
+        type = string
+        label = t("top_level.top_level_2.top_level_question")
+      }
+      group nested {
+        label = t("top_level.top_level_2.nested")
+        repeat nested_2 {
+          field nested_question {
+            type = integer
+            label = t("top_level.top_level_2.nested.nested_2.nested_question")
+          }
+          group deep_nested {
+            label = t("top_level.top_level_2.nested.nested_2.deep_nested")
+            repeat deep_nested_2 {
+              field deep_nested_question {
+                type = integer
+                label = t("top_level.top_level_2.nested.nested_2.deep_nested.deep_nested_2.deep_nested_question")
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  field top_level_count {
+    type = integer
+    readonly = true
+    value = 2
+  }
+  field top_level_position {
+    type = string
+  }
+  field nested_count {
+    type = number
+    readonly = true
+    value = orDefault(toNumber(top_level_count), 0) + 1
+  }
+  field nested_position {
+    type = string
+  }
+  field deep_nested_count {
+    type = number
+    readonly = true
+    value = orDefault(toNumber(nested_count), 0) + 2
+  }
+  field deep_nested_position {
+    type = string
+  }
+  output {
+    top_level.top_level_2.nested.nested_2.deep_nested.deep_nested_2: array
+    top_level.top_level_2.nested.nested_2: array
+    top_level.top_level_2: array
+    top_level_count: integer
+    top_level_position: string
+    nested_count: number
+    nested_position: string
+    deep_nested_count: number
+    deep_nested_position: string
+  }
+}

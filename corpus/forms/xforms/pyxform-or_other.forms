@@ -1,0 +1,29 @@
+// title: or_other
+// source: https://raw.githubusercontent.com/XLSForm/pyxform/5f5f683069b65296f0535c2d645cec69a1b1b185/tests/test_expected_output/or_other.xml
+// converted-from: XForms
+
+form pyxform_or_other version = "1.0", title = "or_other" {
+  text {
+    "fav_color": "What is your favorite color?"
+    "fav_color_other": "Specify other."
+    "fav_pastel": "What is your favorite pastel?"
+  }
+  field fav_color {
+    type = string
+    label = t("fav_color")
+  }
+  field fav_color_other {
+    type = string
+    label = t("fav_color_other")
+    when = fav_color == "other"
+  }
+  field fav_pastel {
+    type = string
+    label = t("fav_pastel")
+  }
+  output {
+    fav_color: string
+    fav_color_other: string
+    fav_pastel: string
+  }
+}

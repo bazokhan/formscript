@@ -1,0 +1,73 @@
+// title: Nutrition and Health
+// source: https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/fromcchq/NutritionAndHealth.xml
+// converted-from: XForms
+
+form vellum_cchq_NutritionAndHealth version = "1.0", title = "Nutrition and Health" {
+  text {
+    "MUAC": "Measure the child's Mid-Upper-Arm-Circumference"
+    "Complications": "Health Complications"
+    "Edema": "Pitting Edema?"
+    "fever": "Does the child have a fever?"
+    "fever_days": "Fever for how many days?"
+    "Cough": "Is the child coughing?"
+    "cough_days": "Cough how many days?"
+    "infection": "Is there a skin infection?"
+    "infection_days": "how many days?"
+  }
+  field MUAC {
+    type = number
+    label = t("MUAC")
+    required = true
+  }
+  field Complications {
+    type = array(0..100) of enum("Yes" = "Yes", "No" = "No")
+    label = t("Complications")
+    required = true
+  }
+  field Edema {
+    type = array(0..100) of enum("Yes" = "Yes", "No" = "No")
+    label = t("Edema")
+    required = true
+  }
+  field fever {
+    type = array(0..100) of enum("yes" = "yes", "no" = "no")
+    label = t("fever")
+    required = true
+  }
+  field fever_days {
+    type = integer
+    label = t("fever_days")
+    when = any(answer in fever, answer == "yes")
+  }
+  field Cough {
+    type = array(0..100) of enum("yes" = "yes", "no" = "no")
+    label = t("Cough")
+    required = true
+  }
+  field cough_days {
+    type = integer
+    label = t("cough_days")
+    when = any(answer in Cough, answer == "yes")
+  }
+  field infection {
+    type = array(0..100) of enum("yes" = "yes", "no" = "no")
+    label = t("infection")
+    required = true
+  }
+  field infection_days {
+    type = integer
+    label = t("infection_days")
+    when = any(answer in infection, answer == "yes")
+  }
+  output {
+    MUAC: number
+    Complications: array(0..100) of enum("Yes" = "Yes", "No" = "No")
+    Edema: array(0..100) of enum("Yes" = "Yes", "No" = "No")
+    fever: array(0..100) of enum("yes" = "yes", "no" = "no")
+    fever_days: integer
+    Cough: array(0..100) of enum("yes" = "yes", "no" = "no")
+    cough_days: integer
+    infection: array(0..100) of enum("yes" = "yes", "no" = "no")
+    infection_days: integer
+  }
+}

@@ -1,0 +1,60 @@
+// title: Register Client Household
+// source: https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/fromcchq/Register%20a%20household.xml
+// converted-from: XForms
+
+form vellum_cchq_Register_a_household version = "1.0", title = "Register Client Household" {
+  text {
+    "client_name": "Enter Client Name"
+    "client_age": "How old are you?"
+    "marital_status": "Martial status?"
+    "client_children": "Number of children?"
+    "household_id": "Please enter the household ID."
+    "dup_reg": "This household ID is already registered. Please check to make sure you aren't making a duplicate registration!"
+  }
+  field client_name {
+    type = string
+    label = t("client_name")
+    required = true
+  }
+  field client_age {
+    type = integer
+    label = t("client_age")
+    validate {
+      custom = self > 14 and self < 110
+    }
+  }
+  field marital_status {
+    type = enum("Married" = "Married", "Single" = "Single", "Divorced" = "Divorced", "Widow or Widower" = "Widow or Widower", "Cohabitating" = "Cohabitating", "Minor" = "Minor")
+    label = t("marital_status")
+    required = true
+  }
+  field client_children {
+    type = integer
+    label = t("client_children")
+    validate {
+      custom = self < 12
+    }
+  }
+  field household_id {
+    type = integer
+    label = t("household_id")
+    validate {
+      custom = self > 0 and self <= 300
+    }
+  }
+  field dup_reg {
+    type = enum("OK" = "Press back, not the center button")
+    label = t("dup_reg")
+    validate {
+      custom = !(self == "OK")
+    }
+  }
+  output {
+    client_name: string
+    client_age: integer
+    marital_status: enum("Married" = "Married", "Single" = "Single", "Divorced" = "Divorced", "Widow or Widower" = "Widow or Widower", "Cohabitating" = "Cohabitating", "Minor" = "Minor")
+    client_children: integer
+    household_id: integer
+    dup_reg: enum("OK" = "Press back, not the center button")
+  }
+}

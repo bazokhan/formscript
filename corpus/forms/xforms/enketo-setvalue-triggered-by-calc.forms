@@ -1,0 +1,30 @@
+// title: triggered-by-calc
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/setvalue-triggered-by-calc.xml
+// converted-from: XForms
+
+form enketo_setvalue_triggered_by_calc version = "1.0", title = "triggered-by-calc" {
+  text {
+    "a": "Enter"
+    "a_copy": "Copy:"
+    "triggered": "Triggered:"
+  }
+  field a {
+    type = string
+    label = t("a")
+  }
+  field a_copy {
+    type = string
+    label = t("a_copy")
+    value = a
+  }
+  field triggered {
+    type = string
+    label = t("triggered")
+    readonly = true
+  }
+  output {
+    a: string
+    a_copy: string
+    triggered: string
+  }
+}

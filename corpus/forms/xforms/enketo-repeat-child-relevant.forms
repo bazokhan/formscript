@@ -1,0 +1,33 @@
+// title: bug748m
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-child-relevant.xml
+// converted-from: XForms
+
+form enketo_repeat_child_relevant version = "1.0", title = "bug748m" {
+  text {
+    "nested": "Repeat"
+    "nested.nested_2.txt": "Name"
+  }
+  group nested {
+    label = t("nested")
+    repeat nested_2 {
+      field txt {
+        type = string
+        label = t("nested.nested_2.txt")
+        when = 1 == 1
+      }
+    }
+  }
+  field cal {
+    type = integer
+    value = 1 + 1
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    nested.nested_2: array
+    cal: integer
+    instanceID: string
+  }
+}

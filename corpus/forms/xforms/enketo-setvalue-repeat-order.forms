@@ -1,0 +1,25 @@
+// title: setvalue-repeat-order
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/setvalue-repeat-order.xml
+// converted-from: XForms
+
+form enketo_setvalue_repeat_order version = "1.0", title = "setvalue-repeat-order" {
+  text {
+    "rep.rep_2.two": "Enter text"
+    "rep.rep_2.three": "Enter text"
+  }
+  group rep {
+    repeat rep_2 {
+      field two {
+        type = string
+        label = t("rep.rep_2.two")
+      }
+      field three {
+        type = string
+        label = t("rep.rep_2.three")
+      }
+    }
+  }
+  output {
+    rep.rep_2: array
+  }
+}

@@ -1,0 +1,28 @@
+// title: Global init of widgets in repeat count (default=0)
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-count-widget-global-init.xml
+// converted-from: XForms
+
+form enketo_repeat_count_widget_global_init version = "1.0", title = "Global init of widgets in repeat count (default=0)" {
+  text {
+    "rep_count": "Repeat count"
+    "rep": "Rep"
+    "rep.rep_2.dec": "Decimal input"
+  }
+  field rep_count {
+    type = integer
+    label = t("rep_count")
+  }
+  group rep {
+    label = t("rep")
+    repeat rep_2 {
+      field dec {
+        type = number
+        label = t("rep.rep_2.dec")
+      }
+    }
+  }
+  output {
+    rep_count: integer
+    rep.rep_2: array
+  }
+}

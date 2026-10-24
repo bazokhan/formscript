@@ -1,0 +1,49 @@
+// title: thedata
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/thedata.xml
+// converted-from: XForms
+
+form enketo_thedata version = "1.0", title = "thedata" {
+  text {
+    "nodeA": "mylabel"
+    "nodeB": "mylabel"
+    "repeatGroup.repeatGroup_2.nodeC": "mylabel"
+    "nodeF": "mylabel"
+  }
+  field nodeA {
+    type = datetime
+    label = t("nodeA")
+  }
+  field nodeB {
+    type = string
+    label = t("nodeB")
+    default = "b"
+    validate {
+      custom = self != "c"
+    }
+  }
+  group repeatGroup {
+    repeat repeatGroup_2 {
+      field nodeC {
+        type = string
+        label = t("repeatGroup.repeatGroup_2.nodeC")
+        default = "c3"
+      }
+    }
+  }
+  field nodeF {
+    type = string
+    label = t("nodeF")
+    required = true
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    nodeA: datetime
+    nodeB: string
+    repeatGroup.repeatGroup_2: array
+    nodeF: string
+    instanceID: string
+  }
+}

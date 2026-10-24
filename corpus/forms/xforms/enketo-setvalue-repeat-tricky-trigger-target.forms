@@ -1,0 +1,27 @@
+// title: RGSV1
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/setvalue-repeat-tricky-trigger-target.xml
+// converted-from: XForms
+
+form enketo_setvalue_repeat_tricky_trigger_target version = "1.0", title = "RGSV1" {
+  text {
+    "itemx": "itemx"
+    "rg1.rg1_2.item3": "item3"
+  }
+  field itemx {
+    type = string
+    label = t("itemx")
+    default = "initial default"
+  }
+  group rg1 {
+    repeat rg1_2 {
+      field item3 {
+        type = string
+        label = t("rg1.rg1_2.item3")
+      }
+    }
+  }
+  output {
+    itemx: string
+    rg1.rg1_2: array
+  }
+}

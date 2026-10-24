@@ -1,0 +1,28 @@
+// title: numbers-missing-after-language-switch
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/numbers-missing-after-language-switch.xml
+// converted-from: XForms
+
+form enketo_numbers_missing_after_language_switch version = "1.0", title = "numbers-missing-after-language-switch" {
+  text {
+    "int_q": "."
+    "dec_q": "."
+    "txt_q": "."
+  }
+  field int_q {
+    type = integer
+    label = t("int_q")
+  }
+  field dec_q {
+    type = number
+    label = t("dec_q")
+  }
+  field txt_q {
+    type = string
+    label = t("txt_q")
+  }
+  output {
+    int_q: integer
+    dec_q: number
+    txt_q: string
+  }
+}

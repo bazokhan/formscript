@@ -1,0 +1,44 @@
+// title: Clearing of irrelevant fields
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/relevant-default.xml
+// converted-from: XForms
+
+form enketo_relevant_default version = "1.0", title = "Clearing of irrelevant fields" {
+  text {
+    "one": "Enter text"
+    "two": "Enter text"
+    "grp.three": "Enter number"
+  }
+  field one {
+    type = string
+    label = t("one")
+  }
+  field two {
+    type = string
+    label = t("two")
+    when = len(one) > 0
+    default = "two"
+  }
+  group grp {
+    when = len(one) > 0
+    field three {
+      type = string
+      label = t("grp.three")
+      default = "three"
+    }
+  }
+  field four {
+    type = string
+    value = toString("fo") + toString("ur")
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    one: string
+    two: string
+    grp.three: string
+    four: string
+    instanceID: string
+  }
+}

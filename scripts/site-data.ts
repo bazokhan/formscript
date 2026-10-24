@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
@@ -397,6 +397,19 @@ function listVitest(root: string, args: readonly string[]): readonly string[] {
     .split('\n')
     .map((line) => line.trim())
     .filter((line) => line.length > 0);
+}
+
+/**
+ * The number of sources a corpus holds.
+ *
+ * The count comes from the manifest the fetcher wrote, so the site cannot
+ * claim a number the corpus does not have.
+ */
+export function countCorpusSources(root: string, corpus: 'fhir' | 'xforms'): number {
+  const path = join(root, 'corpus', 'manifest', `${corpus}-sources.json`);
+  if (!existsSync(path)) return 0;
+  const manifest = JSON.parse(readFileSync(path, 'utf8')) as { sources?: unknown[] };
+  return manifest.sources?.length ?? 0;
 }
 
 /** The example documents of the gallery. */

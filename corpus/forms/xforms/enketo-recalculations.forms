@@ -1,0 +1,43 @@
+// title: recalculations
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/recalculations.xml
+// converted-from: XForms
+
+form enketo_recalculations version = "1.0", title = "recalculations" {
+  text {
+    "q1": "Enter a number"
+    "q2": "Should be the first number * 7"
+    "q3": "Enter a number > 0 to toggle a group below"
+    "grp": "A group"
+    "grp.gq1": "Q 1"
+  }
+  field q1 {
+    type = integer
+    label = t("q1")
+    when = 1 == 1
+  }
+  field q2 {
+    type = integer
+    label = t("q2")
+    when = 2 == 2
+    value = q1 * 7
+  }
+  field q3 {
+    type = integer
+    label = t("q3")
+    when = 3 == 3
+  }
+  group grp {
+    label = t("grp")
+    when = q3 > 0
+    field gq1 {
+      type = string
+      label = t("grp.gq1")
+    }
+  }
+  output {
+    q1: integer
+    q2: integer
+    q3: integer
+    grp.gq1: string
+  }
+}

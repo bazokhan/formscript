@@ -1,0 +1,61 @@
+// title: New Form1
+// source: https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/form3.xml
+// converted-from: XForms
+
+form vellum_form3 version = "1.0", title = "New Form1" {
+  text {
+    "question1wwww": "SW asdasdasaaaaaa"
+    "question2": "Question2"
+    "question3": "SW asdasdasds"
+    "Group1": "SW Group1's default Itext"
+    "Group1.question5": "Question5"
+    "group": "SW the repeat's unique itext"
+    "group.repeat.question7": "Question7"
+    "group.repeat.question8": "Question8"
+    "long_question": "SW Enter Your Phone Number Localized EN"
+  }
+  field question1wwww {
+    type = string
+    label = t("question1wwww")
+  }
+  field question2 {
+    type = string
+    label = t("question2")
+  }
+  field question3 {
+    type = string
+    label = t("question3")
+  }
+  group Group1 {
+    label = t("Group1")
+    field question5 {
+      type = string
+      label = t("Group1.question5")
+    }
+  }
+  group group {
+    label = t("group")
+    repeat repeat {
+      field question7 {
+        type = string
+        label = t("group.repeat.question7")
+      }
+      field question8 {
+        type = string
+        label = t("group.repeat.question8")
+      }
+    }
+  }
+  field long_question {
+    type = integer
+    label = t("long_question")
+  }
+  output {
+    question1wwww: string
+    question2: string
+    question3: string
+    Group1.question5: string
+    group.repeat: array
+    long_question: integer
+  }
+}

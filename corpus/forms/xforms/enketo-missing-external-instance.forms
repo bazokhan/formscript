@@ -1,0 +1,8 @@
+// title: missing-external-instance
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/missing-external-instance.xml
+// converted-from: XForms
+
+form enketo_missing_external_instance version = "1.0", title = "missing-external-instance" {
+  output {
+  }
+}

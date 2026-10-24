@@ -1,0 +1,16 @@
+// title: svg-test
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/svg-xss-test.xml
+// converted-from: XForms
+
+form enketo_svg_xss_test version = "1.0", title = "svg-test" {
+  text {
+    "something": "select safe-path"
+  }
+  field something {
+    type = string
+    label = t("something")
+  }
+  output {
+    something: string
+  }
+}

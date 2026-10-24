@@ -1,0 +1,40 @@
+// title: Enketo_tests
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-relevant-select1.xml
+// converted-from: XForms
+
+form enketo_repeat_relevant_select1 version = "1.0", title = "Enketo_tests" {
+  text {
+    "details": "Details"
+    "details.details_2.fruits": "Fruits"
+    "details.details_2.location": "Location"
+  }
+  group details {
+    label = t("details")
+    repeat details_2 {
+      field fruits {
+        type = enum("mango" = "mango", "pear" = "pear", "banana" = "banana", "passion" = "passion")
+        label = t("details.details_2.fruits")
+        required = true
+      }
+      field location {
+        type = enum("nairobi" = "nairobi", "kisumu" = "kisumu", "kisii" = "kisii", "kakamega" = "kakamega")
+        label = t("details.details_2.location")
+        when = fruits == "mango"
+        required = true
+      }
+    }
+  }
+  field uuid {
+    type = string
+    value = "65b585404b4c47cc921d142d219c5368"
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    details.details_2: array
+    uuid: string
+    instanceID: string
+  }
+}

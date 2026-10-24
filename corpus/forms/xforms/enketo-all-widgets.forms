@@ -1,0 +1,491 @@
+// title: All widgets
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/all-widgets.xml
+// converted-from: XForms
+
+form enketo_all_widgets version = "1.0", title = "All widgets" {
+  text {
+    "intro": "Welcome to ODK Collect! This form showcases the different available question types (_widgets_)."
+    "text_widgets": "Text widgets"
+    "text_widgets.string_widget": "String widget"
+    "text_widgets.string_number_widget": "String number widget"
+    "text_widgets.url_widget": "URL widget"
+    "text_widgets.ex_string_widget": "Ex string widget"
+    "text_widgets.ex_printer_widget": "Ex printer widget"
+    "number_widgets": "Numerical widgets"
+    "number_widgets.integer_widget": "Integer widget"
+    "number_widgets.integer_thousands_sep_widget": "Integer widget with thousands separators"
+    "number_widgets.ex_integer_widget": "Ex integer widget"
+    "number_widgets.decimal_widget": "Decimal widget"
+    "number_widgets.ex_decimal_widget": "Ex decimal widget"
+    "number_widgets.bearing_widget": "Bearing widget"
+    "range_widgets": "Range widgets"
+    "image_widgets": "Image widgets"
+    "image_widgets.image_widget": "Image widget"
+    "image_widgets.image_widget_no_choose": "Image widget without Choose button"
+    "image_widgets.selfie_image_widget": "Selfie widget"
+    "image_widgets.ex_image_widget": "External image widget"
+    "image_widgets.draw_image_widget": "Draw widget"
+    "image_widgets.annotate_image_widget": "Annotate widget"
+    "image_widgets.signature_widget": "Signature widget"
+    "media_widgets": "Media widgets"
+    "media_widgets.barcode_widget": "Barcode widget"
+    "media_widgets.audio_widget": "Audio widget"
+    "media_widgets.ex_audio_widget": "External audio widget"
+    "media_widgets.video_widget": "Video widget"
+    "media_widgets.ex_video_widget": "External video widget"
+    "media_widgets.file_widget": "File widget"
+    "media_widgets.ex_file_widget": "External file widget"
+    "date_time_widgets": "Date and time widgets"
+    "date_time_widgets.date_widget": "Date widget"
+    "date_time_widgets.date_widget_nocalendar": "Date Widget"
+    "date_time_widgets.date_widget_month_year": "Date widget"
+    "date_time_widgets.date_widget_year": "Date widget"
+    "date_time_widgets.time_widget": "Time widget"
+    "date_time_widgets.date_time_widget": "Date time widget"
+    "date_time_widgets.date_time_widget_nocalendar": "Date time widget"
+    "date_time_widgets.ethiopian_date_widget": "Ethiopian date widget"
+    "date_time_widgets.coptic_date_widget": "Coptic date widget"
+    "date_time_widgets.islamic_date_widget": "Islamic date widget"
+    "date_time_widgets.bikram_sambat_date_widget": "Bikram Sambat date widget"
+    "date_time_widgets.myanmar_date_widget": "Myanmar date widget"
+    "date_time_widgets.persian_date_widget": "Persian date widget"
+    "geopoint_widgets": "Geo widgets"
+    "geopoint_widgets.geopoint_widget": "Geopoint widget"
+    "geopoint_widgets.geopoint_widget_placementmap": "Geopoint widget"
+    "geopoint_widgets.geopoint_widget_maps": "Geopoint widget"
+    "geopoint_widgets.geotrace_widget": "Geotrace widget"
+    "geopoint_widgets.geoshape_widget": "Geoshape widget"
+    "geopoint_widgets.osm_building": "OSM integration"
+    "select_one_widgets": "Select one widgets"
+    "select_one_widgets.select_one_widget": "Select one widget"
+    "select_one_widgets.select_one_minimal_widget": "Select one minimal widget"
+    "select_one_widgets.select_one_autoadvance_widget": "Select one autoadvance widget"
+    "select_one_widgets.select_one_autocomplete_widget": "Select one search widget"
+    "select_one_widgets.grid_widget_columns_pack": "Select one widget with packed columns"
+    "select_one_widgets.grid_widget_columns": "Select one widget with fixed columns"
+    "select_one_widgets.grid_widget_columns2": "Select one widget with fixed column count"
+    "select_one_widgets.grid_widget_columns_no_buttons": "Select one widget with packed columns and no buttons"
+    "select_one_widgets.select_one_image_map": "Image select one widget"
+    "select_one_widgets.likert_widget": "Likert widget"
+    "select_one_widgets.map_widget": "Map widget"
+    "select_one_widgets.select_one_final_note": "You can mix multiple appearances together. It's difficult to present all possible combinations because it would make this form huge so we showed you just those basic ones. For example you can even use a combination like:"
+    "select_multi_widgets": "Select multi widgets"
+    "select_multi_widgets.select_multi_widget": "Multi select widget"
+    "select_multi_widgets.select_multi_widget_autocomplete": "Multi select autocomplete widget"
+    "select_multi_widgets.grid_multi_widget_columns_pack": "Select multiple widget with packed columns"
+    "select_multi_widgets.grid_multi_widget_columns": "Select multiple widget with fixed columns"
+    "select_multi_widgets.grid_multi_widget_columns2": "Select multiple widget with fixed column count"
+    "select_multi_widgets.grid_multi_widget_columns_no_buttons": "Select multiple widget with packed columns and no buttons"
+    "select_multi_widgets.select_multi_minimal_widget": "Select multiple minimal widget"
+    "select_multi_widgets.select_multi_image_map": "Image select multiple widget"
+    "select_multi_widgets.select_multiple_final_note": "You can mix multiple appearances together. It's difficult to present all possible combinations because it would make this form huge so we showed you just those basic ones. For example you can even use a combination like:"
+    "table_list_test": "List group"
+    "table_list_test.table_list_test_label": "Label widget"
+    "table_list_test.table_list_test_label_2": "Label multi widget"
+    "table_list_test.table_list_1": "List widget"
+    "table_list_test.table_list_2": "List multi widget"
+    "table_list_test.list_widget": "List widget"
+    "table_list_test.list_multi_widget": "List multi widget"
+    "other_widgets": "Other widgets"
+  }
+  field intro {
+    type = string
+    label = t("intro")
+    readonly = true
+  }
+  group text_widgets {
+    label = t("text_widgets")
+    field string_widget {
+      type = string
+      label = t("text_widgets.string_widget")
+    }
+    field string_number_widget {
+      type = string
+      label = t("text_widgets.string_number_widget")
+    }
+    field url_widget {
+      type = string
+      label = t("text_widgets.url_widget")
+      default = "http://getodk.org/"
+    }
+    field ex_string_widget {
+      type = string
+      label = t("text_widgets.ex_string_widget")
+    }
+    field ex_printer_widget {
+      type = string
+      label = t("text_widgets.ex_printer_widget")
+      value = toString("123456789") + toString("<br>") + toString("QRCODE") + toString("<br>") + toString("Text")
+    }
+  }
+  group number_widgets {
+    label = t("number_widgets")
+    field integer_widget {
+      type = integer
+      label = t("number_widgets.integer_widget")
+    }
+    field integer_thousands_sep_widget {
+      type = integer
+      label = t("number_widgets.integer_thousands_sep_widget")
+    }
+    field ex_integer_widget {
+      type = integer
+      label = t("number_widgets.ex_integer_widget")
+    }
+    field decimal_widget {
+      type = number
+      label = t("number_widgets.decimal_widget")
+    }
+    field ex_decimal_widget {
+      type = number
+      label = t("number_widgets.ex_decimal_widget")
+    }
+    field bearing_widget {
+      type = number
+      label = t("number_widgets.bearing_widget")
+    }
+  }
+  group range_widgets {
+    label = t("range_widgets")
+  }
+  group image_widgets {
+    label = t("image_widgets")
+    field image_widget {
+      type = file("application/octet-stream")
+      label = t("image_widgets.image_widget")
+    }
+    field image_widget_no_choose {
+      type = file("application/octet-stream")
+      label = t("image_widgets.image_widget_no_choose")
+    }
+    field selfie_image_widget {
+      type = file("application/octet-stream")
+      label = t("image_widgets.selfie_image_widget")
+    }
+    field ex_image_widget {
+      type = file("application/octet-stream")
+      label = t("image_widgets.ex_image_widget")
+    }
+    field draw_image_widget {
+      type = file("application/octet-stream")
+      label = t("image_widgets.draw_image_widget")
+    }
+    field annotate_image_widget {
+      type = file("application/octet-stream")
+      label = t("image_widgets.annotate_image_widget")
+    }
+    field signature_widget {
+      type = file("application/octet-stream")
+      label = t("image_widgets.signature_widget")
+    }
+  }
+  group media_widgets {
+    label = t("media_widgets")
+    field barcode_widget {
+      type = string
+      label = t("media_widgets.barcode_widget")
+    }
+    field audio_widget {
+      type = file("application/octet-stream")
+      label = t("media_widgets.audio_widget")
+    }
+    field ex_audio_widget {
+      type = file("application/octet-stream")
+      label = t("media_widgets.ex_audio_widget")
+    }
+    field video_widget {
+      type = file("application/octet-stream")
+      label = t("media_widgets.video_widget")
+    }
+    field ex_video_widget {
+      type = file("application/octet-stream")
+      label = t("media_widgets.ex_video_widget")
+    }
+    field file_widget {
+      type = file("application/octet-stream")
+      label = t("media_widgets.file_widget")
+    }
+    field ex_file_widget {
+      type = file("application/octet-stream")
+      label = t("media_widgets.ex_file_widget")
+    }
+  }
+  group date_time_widgets {
+    label = t("date_time_widgets")
+    field date_widget {
+      type = date
+      label = t("date_time_widgets.date_widget")
+    }
+    field date_widget_nocalendar {
+      type = date
+      label = t("date_time_widgets.date_widget_nocalendar")
+    }
+    field date_widget_month_year {
+      type = date
+      label = t("date_time_widgets.date_widget_month_year")
+    }
+    field date_widget_year {
+      type = date
+      label = t("date_time_widgets.date_widget_year")
+    }
+    field time_widget {
+      type = string
+      label = t("date_time_widgets.time_widget")
+    }
+    field date_time_widget {
+      type = datetime
+      label = t("date_time_widgets.date_time_widget")
+    }
+    field date_time_widget_nocalendar {
+      type = datetime
+      label = t("date_time_widgets.date_time_widget_nocalendar")
+    }
+    field ethiopian_date_widget {
+      type = date
+      label = t("date_time_widgets.ethiopian_date_widget")
+    }
+    field coptic_date_widget {
+      type = date
+      label = t("date_time_widgets.coptic_date_widget")
+    }
+    field islamic_date_widget {
+      type = date
+      label = t("date_time_widgets.islamic_date_widget")
+    }
+    field bikram_sambat_date_widget {
+      type = date
+      label = t("date_time_widgets.bikram_sambat_date_widget")
+    }
+    field myanmar_date_widget {
+      type = date
+      label = t("date_time_widgets.myanmar_date_widget")
+    }
+    field persian_date_widget {
+      type = date
+      label = t("date_time_widgets.persian_date_widget")
+    }
+  }
+  group geopoint_widgets {
+    label = t("geopoint_widgets")
+    field geopoint_widget {
+      type = geo
+      label = t("geopoint_widgets.geopoint_widget")
+    }
+    field geopoint_widget_placementmap {
+      type = geo
+      label = t("geopoint_widgets.geopoint_widget_placementmap")
+    }
+    field geopoint_widget_maps {
+      type = geo
+      label = t("geopoint_widgets.geopoint_widget_maps")
+    }
+    field geotrace_widget {
+      type = string
+      label = t("geopoint_widgets.geotrace_widget")
+    }
+    field geoshape_widget {
+      type = string
+      label = t("geopoint_widgets.geoshape_widget")
+    }
+    field osm_building {
+      type = file("application/octet-stream")
+      label = t("geopoint_widgets.osm_building")
+    }
+  }
+  group select_one_widgets {
+    label = t("select_one_widgets")
+    field select_one_widget {
+      type = string
+      label = t("select_one_widgets.select_one_widget")
+    }
+    field select_one_minimal_widget {
+      type = string
+      label = t("select_one_widgets.select_one_minimal_widget")
+    }
+    field select_one_autoadvance_widget {
+      type = string
+      label = t("select_one_widgets.select_one_autoadvance_widget")
+    }
+    field select_one_autocomplete_widget {
+      type = string
+      label = t("select_one_widgets.select_one_autocomplete_widget")
+    }
+    field grid_widget_columns_pack {
+      type = string
+      label = t("select_one_widgets.grid_widget_columns_pack")
+    }
+    field grid_widget_columns {
+      type = string
+      label = t("select_one_widgets.grid_widget_columns")
+    }
+    field grid_widget_columns2 {
+      type = string
+      label = t("select_one_widgets.grid_widget_columns2")
+    }
+    field grid_widget_columns_no_buttons {
+      type = string
+      label = t("select_one_widgets.grid_widget_columns_no_buttons")
+    }
+    field select_one_image_map {
+      type = string
+      label = t("select_one_widgets.select_one_image_map")
+    }
+    field likert_widget {
+      type = string
+      label = t("select_one_widgets.likert_widget")
+    }
+    field map_widget {
+      type = string
+      label = t("select_one_widgets.map_widget")
+    }
+    field select_one_final_note {
+      type = string
+      label = t("select_one_widgets.select_one_final_note")
+      readonly = true
+    }
+  }
+  group select_multi_widgets {
+    label = t("select_multi_widgets")
+    field select_multi_widget {
+      type = array(0..100) of string
+      label = t("select_multi_widgets.select_multi_widget")
+    }
+    field select_multi_widget_autocomplete {
+      type = array(0..100) of string
+      label = t("select_multi_widgets.select_multi_widget_autocomplete")
+    }
+    field grid_multi_widget_columns_pack {
+      type = array(0..100) of string
+      label = t("select_multi_widgets.grid_multi_widget_columns_pack")
+    }
+    field grid_multi_widget_columns {
+      type = array(0..100) of string
+      label = t("select_multi_widgets.grid_multi_widget_columns")
+    }
+    field grid_multi_widget_columns2 {
+      type = array(0..100) of string
+      label = t("select_multi_widgets.grid_multi_widget_columns2")
+    }
+    field grid_multi_widget_columns_no_buttons {
+      type = array(0..100) of string
+      label = t("select_multi_widgets.grid_multi_widget_columns_no_buttons")
+    }
+    field select_multi_minimal_widget {
+      type = array(0..100) of string
+      label = t("select_multi_widgets.select_multi_minimal_widget")
+    }
+    field select_multi_image_map {
+      type = array(0..100) of string
+      label = t("select_multi_widgets.select_multi_image_map")
+    }
+    field select_multiple_final_note {
+      type = string
+      label = t("select_multi_widgets.select_multiple_final_note")
+      readonly = true
+    }
+  }
+  group table_list_test {
+    label = t("table_list_test")
+    field table_list_test_label {
+      type = string
+      label = t("table_list_test.table_list_test_label")
+    }
+    field table_list_test_label_2 {
+      type = array(0..100) of string
+      label = t("table_list_test.table_list_test_label_2")
+    }
+    field table_list_1 {
+      type = string
+      label = t("table_list_test.table_list_1")
+    }
+    field table_list_2 {
+      type = array(0..100) of string
+      label = t("table_list_test.table_list_2")
+    }
+    field list_widget {
+      type = string
+      label = t("table_list_test.list_widget")
+    }
+    field list_multi_widget {
+      type = array(0..100) of string
+      label = t("table_list_test.list_multi_widget")
+    }
+  }
+  group other_widgets {
+    label = t("other_widgets")
+  }
+  output {
+    intro: string
+    text_widgets.string_widget: string
+    text_widgets.string_number_widget: string
+    text_widgets.url_widget: string
+    text_widgets.ex_string_widget: string
+    text_widgets.ex_printer_widget: string
+    number_widgets.integer_widget: integer
+    number_widgets.integer_thousands_sep_widget: integer
+    number_widgets.ex_integer_widget: integer
+    number_widgets.decimal_widget: number
+    number_widgets.ex_decimal_widget: number
+    number_widgets.bearing_widget: number
+    image_widgets.image_widget: file("application/octet-stream")
+    image_widgets.image_widget_no_choose: file("application/octet-stream")
+    image_widgets.selfie_image_widget: file("application/octet-stream")
+    image_widgets.ex_image_widget: file("application/octet-stream")
+    image_widgets.draw_image_widget: file("application/octet-stream")
+    image_widgets.annotate_image_widget: file("application/octet-stream")
+    image_widgets.signature_widget: file("application/octet-stream")
+    media_widgets.barcode_widget: string
+    media_widgets.audio_widget: file("application/octet-stream")
+    media_widgets.ex_audio_widget: file("application/octet-stream")
+    media_widgets.video_widget: file("application/octet-stream")
+    media_widgets.ex_video_widget: file("application/octet-stream")
+    media_widgets.file_widget: file("application/octet-stream")
+    media_widgets.ex_file_widget: file("application/octet-stream")
+    date_time_widgets.date_widget: date
+    date_time_widgets.date_widget_nocalendar: date
+    date_time_widgets.date_widget_month_year: date
+    date_time_widgets.date_widget_year: date
+    date_time_widgets.time_widget: string
+    date_time_widgets.date_time_widget: datetime
+    date_time_widgets.date_time_widget_nocalendar: datetime
+    date_time_widgets.ethiopian_date_widget: date
+    date_time_widgets.coptic_date_widget: date
+    date_time_widgets.islamic_date_widget: date
+    date_time_widgets.bikram_sambat_date_widget: date
+    date_time_widgets.myanmar_date_widget: date
+    date_time_widgets.persian_date_widget: date
+    geopoint_widgets.geopoint_widget: geo
+    geopoint_widgets.geopoint_widget_placementmap: geo
+    geopoint_widgets.geopoint_widget_maps: geo
+    geopoint_widgets.geotrace_widget: string
+    geopoint_widgets.geoshape_widget: string
+    geopoint_widgets.osm_building: file("application/octet-stream")
+    select_one_widgets.select_one_widget: string
+    select_one_widgets.select_one_minimal_widget: string
+    select_one_widgets.select_one_autoadvance_widget: string
+    select_one_widgets.select_one_autocomplete_widget: string
+    select_one_widgets.grid_widget_columns_pack: string
+    select_one_widgets.grid_widget_columns: string
+    select_one_widgets.grid_widget_columns2: string
+    select_one_widgets.grid_widget_columns_no_buttons: string
+    select_one_widgets.select_one_image_map: string
+    select_one_widgets.likert_widget: string
+    select_one_widgets.map_widget: string
+    select_one_widgets.select_one_final_note: string
+    select_multi_widgets.select_multi_widget: array(0..100) of string
+    select_multi_widgets.select_multi_widget_autocomplete: array(0..100) of string
+    select_multi_widgets.grid_multi_widget_columns_pack: array(0..100) of string
+    select_multi_widgets.grid_multi_widget_columns: array(0..100) of string
+    select_multi_widgets.grid_multi_widget_columns2: array(0..100) of string
+    select_multi_widgets.grid_multi_widget_columns_no_buttons: array(0..100) of string
+    select_multi_widgets.select_multi_minimal_widget: array(0..100) of string
+    select_multi_widgets.select_multi_image_map: array(0..100) of string
+    select_multi_widgets.select_multiple_final_note: string
+    table_list_test.table_list_test_label: string
+    table_list_test.table_list_test_label_2: array(0..100) of string
+    table_list_test.table_list_1: string
+    table_list_test.table_list_2: array(0..100) of string
+    table_list_test.list_widget: string
+    table_list_test.list_multi_widget: array(0..100) of string
+  }
+}

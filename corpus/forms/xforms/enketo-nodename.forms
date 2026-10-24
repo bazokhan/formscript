@@ -1,0 +1,21 @@
+// title: Nodename Bug
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/nodename.xml
+// converted-from: XForms
+
+form enketo_nodename version = "1.0", title = "Nodename Bug" {
+  text {
+    "hh.hh_2.hh_3": "Enter text"
+  }
+  group hh {
+    repeat hh_2 {
+      field hh_3 {
+        type = string
+        label = t("hh.hh_2.hh_3")
+        default = "hi"
+      }
+    }
+  }
+  output {
+    hh.hh_2: array
+  }
+}

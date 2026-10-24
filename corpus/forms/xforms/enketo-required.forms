@@ -1,0 +1,23 @@
+// title: dynamic required
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/required.xml
+// converted-from: XForms
+
+form enketo_required version = "1.0", title = "dynamic required" {
+  text {
+    "a": "yes?"
+    "b": "This q is required if previous q = yes"
+  }
+  field a {
+    type = string
+    label = t("a")
+  }
+  field b {
+    type = string
+    label = t("b")
+    required = a == "yes"
+  }
+  output {
+    a: string
+    b: string
+  }
+}

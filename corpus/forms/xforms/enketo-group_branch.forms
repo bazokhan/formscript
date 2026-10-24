@@ -1,0 +1,37 @@
+// title: Test: Group Branching NEW
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/group_branch.xml
+// converted-from: XForms
+
+form enketo_group_branch version = "1.0", title = "Test: Group Branching NEW" {
+  text {
+    "group.nodeA": "Enter 'yes' to reveal group"
+    "group_2": "Group with relevant binding"
+    "group_2.nodeB": "Enter '2' to reveal select1"
+    "nodeC": "Select 1 option"
+  }
+  group group {
+    field nodeA {
+      type = string
+      label = t("group.nodeA")
+    }
+  }
+  group group_2 {
+    label = t("group_2")
+    when = group.nodeA == "yes"
+    field nodeB {
+      type = integer
+      label = t("group_2.nodeB")
+      required = true
+    }
+  }
+  choice nodeC {
+    type = enum("..." = "...", "r" = "r", "g" = "g", "b" = "b")
+    label = t("nodeC")
+    when = group_2.nodeB == 2
+  }
+  output {
+    group.nodeA: string
+    group_2.nodeB: integer
+    nodeC: enum("..." = "...", "r" = "r", "g" = "g", "b" = "b")
+  }
+}

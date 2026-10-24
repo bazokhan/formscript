@@ -1,0 +1,16 @@
+// title: New Form
+// source: https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/form8.xml
+// converted-from: XForms
+
+form vellum_form8 version = "1.0", title = "New Form" {
+  text {
+    "question1": "question1 label"
+  }
+  field question1 {
+    type = string
+    label = t("question1")
+  }
+  output {
+    question1: string
+  }
+}

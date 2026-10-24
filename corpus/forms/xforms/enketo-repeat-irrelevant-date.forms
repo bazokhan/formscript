@@ -1,0 +1,31 @@
+// title: repeat
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-irrelevant-date.xml
+// converted-from: XForms
+
+form enketo_repeat_irrelevant_date version = "1.0", title = "repeat" {
+  text {
+    "rep.rep_2.a": "Enter text to make next question relevant"
+    "rep.rep_2.b": "Enter date"
+  }
+  group rep {
+    repeat rep_2 {
+      field a {
+        type = string
+        label = t("rep.rep_2.a")
+      }
+      field b {
+        type = date
+        label = t("rep.rep_2.b")
+        when = len(a) > 0
+      }
+    }
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    rep.rep_2: array
+    instanceID: string
+  }
+}

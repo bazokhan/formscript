@@ -1,0 +1,20 @@
+// title: Cascading Triple Select Form
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/cascading_mixture_itext_noitext.xml
+// converted-from: XForms
+
+form enketo_cascading_mixture_itext_noitext version = "1.0", title = "Cascading Triple Select Form" {
+  field state {
+    type = string
+  }
+  field county {
+    type = string
+  }
+  field city {
+    type = string
+  }
+  output {
+    state: string
+    county: string
+    city: string
+  }
+}

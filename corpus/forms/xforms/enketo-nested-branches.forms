@@ -1,0 +1,38 @@
+// title: nested-branches
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/nested-branches.xml
+// converted-from: XForms
+
+form enketo_nested_branches version = "1.0", title = "nested-branches" {
+  text {
+    "a": "text"
+    "b": "text"
+    "group.c": "number"
+  }
+  field a {
+    type = string
+    label = t("a")
+  }
+  field b {
+    type = string
+    label = t("b")
+    default = "1"
+  }
+  group group {
+    when = orDefault(toNumber(a), 0) > 0
+    field c {
+      type = integer
+      label = t("group.c")
+      when = orDefault(toNumber(b), 0) > 0
+    }
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    a: string
+    b: string
+    group.c: integer
+    instanceID: string
+  }
+}
