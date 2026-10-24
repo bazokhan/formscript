@@ -167,7 +167,7 @@ export function footerHtml(): string {
 export function searchDialogHtml(): string {
   return `<dialog class="search-dialog" id="search-dialog" aria-label="Search the documentation">
 <form method="dialog" class="search-form">
-  <input type="search" id="search-input" placeholder="Search guides, packages, symbols, Spec-…" autocomplete="off" aria-label="Search">
+  <input type="search" id="search-input" placeholder="Search the guides, the language, the reference…" autocomplete="off" aria-label="Search">
   <button type="submit" class="button ghost" value="cancel">Close</button>
 </form>
 <div class="search-results" id="search-results" role="listbox" aria-label="Search results"></div>
