@@ -14,6 +14,10 @@
  *     document this implementation produces for it. The corpus is the
  *     *differential* instrument: two implementations that disagree on a
  *     converted form disagree about the language.
+ *   - `fixtures/corpus-forms.json` — the converted forms themselves, with the
+ *     errors this implementation reports for them. A second implementation
+ *     runs its own analyzer over the same forms and must reach the same
+ *     verdict.
  *   - `fixtures/manifest.json` — the revision of the specification the
  *     fixtures were taken from, and the hash of every file.
  *
@@ -57,6 +61,19 @@ interface CorpusFixture {
   readonly output: Record<string, unknown> | null;
 }
 
+/** One converted form, with the errors this implementation reports for it. */
+interface CorpusFormFixture {
+  readonly corpus: 'fhir' | 'xforms';
+  readonly id: string;
+  readonly title: string;
+  /** The hash of the converted form. */
+  readonly sha256: string;
+  /** The converted form, as FormScript. */
+  readonly source: string;
+  /** The errors the analyzer reports, in the order the specification states. */
+  readonly errors: readonly { readonly code: string; readonly severity: string }[];
+}
+
 function sha256(content: string | Buffer): string {
   return createHash('sha256').update(content).digest('hex');
 }
@@ -83,6 +100,24 @@ function outputOf(source: string, path: string): Record<string, unknown> | null 
   return result.output;
 }
 
+/** The errors this implementation reports for a converted form. */
+function errorsOf(source: string, path: string): { code: string; severity: string }[] {
+  const lexed = tokenize(source, { file: path });
+  if (lexed.diagnostics.length > 0) {
+    return lexed.diagnostics
+      .filter((entry) => entry.severity === 'error')
+      .map((entry) => ({ code: entry.code, severity: entry.severity }));
+  }
+  const parsed = parse(lexed.tokens, { file: path });
+  if (parsed.document === null) {
+    return parsed.diagnostics
+      .filter((entry) => entry.severity === 'error')
+      .map((entry) => ({ code: entry.code, severity: entry.severity }));
+  }
+  const analysis = analyze(parsed.document, { file: path });
+  return analysis.errors.map((entry) => ({ code: entry.code, severity: entry.severity }));
+}
+
 function corpusFixture(
   corpus: 'fhir' | 'xforms',
   document: CorpusDocument,
@@ -98,6 +133,24 @@ function corpusFixture(
     path: `${corpus}/forms/${corpus}/${document.id}.forms`,
     sha256: sha256(source),
     output: outputOf(source, path),
+  };
+}
+
+function corpusFormFixture(
+  corpus: 'fhir' | 'xforms',
+  document: CorpusDocument,
+  formsDirectory: string,
+): CorpusFormFixture | null {
+  const path = join(formsDirectory, `${document.id}.forms`);
+  if (!existsSync(path)) return null;
+  const source = readFileSync(path, 'utf8');
+  return {
+    corpus,
+    id: document.id,
+    title: document.title ?? document.id,
+    sha256: sha256(source),
+    source,
+    errors: errorsOf(source, path),
   };
 }
 
@@ -150,6 +203,31 @@ function main(): void {
     'utf8',
   );
 
+  // The converted forms themselves, with the errors this implementation reports.
+  const forms: CorpusFormFixture[] = [];
+  for (const corpus of ['fhir', 'xforms'] as const) {
+    const conversionPath = join(ROOT, 'corpus', 'reports', `${corpus}-conversion.json`);
+    if (!existsSync(conversionPath)) continue;
+    const conversion = JSON.parse(readFileSync(conversionPath, 'utf8')) as CorpusConversion;
+    const formsDirectory = join(ROOT, 'corpus', 'forms', corpus);
+    if (!existsSync(formsDirectory)) continue;
+    for (const document of conversion.documents) {
+      const fixture = corpusFormFixture(corpus, document, formsDirectory);
+      if (fixture !== null) forms.push(fixture);
+    }
+  }
+  writeFileSync(
+    join(OUT, 'corpus-forms.json'),
+    `${JSON.stringify({
+      description:
+        'The converted forms of the corpus, with the errors this implementation reports for them. A second ' +
+        'implementation runs its own analyzer over the same forms and has to reach the same verdict.',
+      specRevision: revision,
+      documents: forms,
+    })}\n`,
+    'utf8',
+  );
+
   // The manifest: what the fixtures are and what they hash to.
   const files = readdirSync(OUT)
     .filter((name) => name.endsWith('.json') && name !== 'manifest.json')
@@ -172,7 +250,8 @@ function main(): void {
   process.stdout.write(
     `fixtures: revision r${revision}, ${suite.mustParse.length} parse rows, ` +
       `${suite.mustReject.length} reject rows, ${suite.evaluation.length} evaluation rows, ` +
-      `${suite.mustCompile.length} compile rows, ${fixtures.length} corpus documents\n`,
+      `${suite.mustCompile.length} compile rows, ${fixtures.length} corpus documents, ` +
+      `${forms.length} converted forms\n`,
   );
 }
 
