@@ -431,6 +431,19 @@ export function countZeroLossForms(root: string, corpus: 'fhir' | 'xforms'): num
   ).length;
 }
 
+/**
+ * The forms a corpus converted, whether they lost something or not.
+ *
+ * This is the denominator the zero-loss count is measured against, so that the two
+ * numbers are never confused with the number of sources.
+ */
+export function countConvertedForms(root: string, corpus: 'fhir' | 'xforms'): number {
+  const path = join(root, 'corpus', 'reports', `${corpus}-conversion.json`);
+  if (!existsSync(path)) return 0;
+  const conversion = JSON.parse(readFileSync(path, 'utf8')) as { documents?: readonly unknown[] };
+  return (conversion.documents ?? []).length;
+}
+
 /** The example documents of the gallery. */
 export function readExamples(root: string): readonly Example[] {
   const directory = join(root, 'site', 'examples');
