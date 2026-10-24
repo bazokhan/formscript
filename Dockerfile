@@ -14,9 +14,11 @@ COPY package.json package-lock.json ./
 COPY packages/ ./packages/
 RUN npm ci --no-audit --no-fund
 
-COPY tsconfig.json tsconfig.base.json tsconfig.site.json tsconfig.scripts.json ./
+COPY tsconfig.json tsconfig.base.json tsconfig.site.json tsconfig.scripts.json vitest.config.ts ./
 COPY scripts/ ./scripts/
 COPY site/ ./site/
+COPY corpus/ ./corpus/
+COPY conformance.json ./
 COPY FormScript-Language-Specification.md ./
 
 # The packages resolve each other through their built entry points, so the

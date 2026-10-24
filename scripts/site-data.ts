@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
 
 export interface PackageInfo {
   readonly name: string;
@@ -364,19 +365,38 @@ function collectFiles(directory: string, extension: string): readonly string[] {
   return files;
 }
 
-/** The number of test cases the workspace holds. */
+/**
+ * The number of test cases the workspace holds.
+ *
+ * The count comes from vitest itself, not from a scan of the test sources: a
+ * scan cannot see a parameterised case expand, so it would quietly claim a
+ * smaller number than the suite runs.
+ */
 export function countTests(root: string): number {
-  let total = 0;
-  for (const file of collectFiles(join(root, 'packages'), '.test.ts')) {
-    const source = readFileSync(file, 'utf8');
-    total += (source.match(/^\s*(?:it|test)\s*\(/gm) ?? []).length;
-  }
-  return total;
+  return listVitest(root, []).filter((line) => line.includes(' > ')).length;
 }
 
 /** The number of test files the workspace holds. */
 export function countTestFiles(root: string): number {
-  return collectFiles(join(root, 'packages'), '.test.ts').length;
+  return listVitest(root, ['--filesOnly']).length;
+}
+
+/** The lines `vitest list` prints. */
+function listVitest(root: string, args: readonly string[]): readonly string[] {
+  const vitest = join(root, 'node_modules', 'vitest', 'vitest.mjs');
+  const result = spawnSync(process.execPath, [vitest, 'list', ...args], {
+    cwd: root,
+    encoding: 'utf8',
+  });
+  if (result.status !== 0) {
+    throw new Error(
+      `vitest list failed (${result.status ?? 'no status'}): ${result.stderr.trim() || 'no output'}`,
+    );
+  }
+  return result.stdout
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0);
 }
 
 /** The example documents of the gallery. */
