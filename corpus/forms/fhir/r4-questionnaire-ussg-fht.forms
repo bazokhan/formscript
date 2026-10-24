@@ -131,7 +131,7 @@ form f_54127_6 version = "1.0", title = "US Surgeon General - Family Health Port
         }
       }
       field f_1_1_11 {
-        type = array of string
+        type = array(0..100) of string
         label = t("f_1.f_1_1.f_1_1_11")
       }
     }
@@ -209,11 +209,11 @@ form f_54127_6 version = "1.0", title = "US Surgeon General - Family Health Port
         label = t("f_2.f_2_1.f_2_1_1_6")
       }
       field f_2_1_1_7 {
-        type = array of string
+        type = array(0..100) of string
         label = t("f_2.f_2_1.f_2_1_1_7")
       }
       field f_2_1_1_8 {
-        type = array of string
+        type = array(0..100) of string
         label = t("f_2.f_2_1.f_2_1_1_8")
       }
       repeat f_2_1_2 {
@@ -260,7 +260,7 @@ form f_54127_6 version = "1.0", title = "US Surgeon General - Family Health Port
     f_1.f_1_1.f_1_1_8.f_1_1_8_1_1: string
     f_1.f_1_1.f_1_1_9: number
     f_1.f_1_1.f_1_1_10: string
-    f_1.f_1_1.f_1_1_11: array of string
+    f_1.f_1_1.f_1_1_11: array(0..100) of string
     f_1.f_1_2: array
     f_2.f_2_1.f_2_1_2: array
     f_2: array

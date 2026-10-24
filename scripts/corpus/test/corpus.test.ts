@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -137,6 +137,46 @@ describe('the gap log', () => {
     const report = readFileSync(join(ROOT, 'corpus', 'reports', 'corpus-report.md'), 'utf8');
     for (const document of conversion.documents) {
       expect(report).toContain(`\`${document.id}\``);
+    }
+  });
+});
+
+describe('the replayed answer set', () => {
+  const path = join(ROOT, 'corpus', 'reports', 'response-replay.json');
+
+  it('exists', () => {
+    expect(existsSync(path)).toBe(true);
+  });
+
+  it('carries the answers and matches every output value', () => {
+    const replay = JSON.parse(readFileSync(path, 'utf8')) as {
+      answersRead: number;
+      answersCarried: number;
+      carriedQuestions: number;
+      outputMatches: number;
+      outputMismatches: number;
+      mismatches: readonly unknown[];
+    };
+    expect(replay.answersRead).toBeGreaterThan(0);
+    expect(replay.answersCarried).toBeGreaterThan(0);
+    expect(replay.answersCarried).toBeLessThanOrEqual(replay.answersRead);
+    expect(replay.outputMismatches).toBe(0);
+    expect(replay.mismatches).toEqual([]);
+    expect(replay.outputMatches).toBe(replay.carriedQuestions);
+  });
+
+  it('names every answer it could not carry', () => {
+    const replay = JSON.parse(readFileSync(path, 'utf8')) as {
+      answersRead: number;
+      answersCarried: number;
+      answersLost: number;
+      gaps: readonly { code: string; linkId: string }[];
+    };
+    expect(replay.answersLost).toBe(replay.answersRead - replay.answersCarried);
+    expect(replay.gaps.length).toBeGreaterThan(0);
+    for (const gap of replay.gaps) {
+      expect(gap.code).toMatch(/^REPLAY-[A-Z-]+$/);
+      expect(gap.linkId.length).toBeGreaterThan(0);
     }
   });
 });

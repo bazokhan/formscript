@@ -192,6 +192,65 @@ function check(document: ConvertedDocument, path: string): Check {
   };
 }
 
+interface SpecQuestion {
+  readonly title: string;
+  readonly where: string;
+  readonly probe: string;
+  readonly finding: string;
+  readonly whatTheCorpusDid: string;
+}
+
+/**
+ * A question the corpus has raised for the specification.
+ *
+ * Each one is checked here, by running the probe, so the report states what
+ * the toolchain does rather than what somebody remembers it doing. These are
+ * not defects the corpus fixes: they are design questions the corpus found,
+ * and the specification settles them.
+ */
+function specQuestions(): SpecQuestion[] {
+  const probe = [
+    'form probe version = "1.0" {',
+    '  field parent {',
+    '    type = string',
+    '    field child {',
+    '      type = string',
+    '    }',
+    '  }',
+    '  output {',
+    '    parent: string',
+    '    parent.child: string',
+    '  }',
+    '}',
+    '',
+  ].join('\n');
+
+  const parsed = parse(tokenize(probe, { file: 'probe' }).tokens, { file: 'probe' });
+  if (parsed.document === null) {
+    return [];
+  }
+  const analysis = analyze(parsed.document, { file: 'probe' });
+  const engine = new Engine(parsed.document, { now: () => new Date(0) });
+  const result = engine.applyInput([]);
+
+  const finding =
+    `the analyzer reports ${analysis.errors.length} errors and ${analysis.warnings.length} warnings; ` +
+    `the engine evaluates it and projects ${result.output === null ? 0 : Object.keys(result.output).length} output keys`;
+
+  return [
+    {
+      title: 'Does a `field` have to be a leaf?',
+      where: 'Spec-7.1',
+      probe: 'a `field` that contains another `field`',
+      finding,
+      whatTheCorpusDid:
+        'The corpus stayed on the safe side: a source question that had child questions was converted to a ' +
+        '`group`, and the question\'s own answer was dropped and recorded as `GAP-NESTED-LEAF`. If the ' +
+        'specification allows a composite question, those answers come back and the gap closes.',
+    },
+  ];
+}
+
 function main(): void {
   if (!existsSync(MANIFEST) || !existsSync(CONVERSION)) {
     throw new Error('the corpus is incomplete; run `npm run corpus:fetch` and `npm run corpus:convert` first');
@@ -326,11 +385,65 @@ function main(): void {
     lines.push('');
   }
 
+  lines.push('## A real answer set, replayed');
+  lines.push('');
+  const replayPath = join(ROOT, 'corpus', 'reports', 'response-replay.json');
+  if (existsSync(replayPath)) {
+    const replay = JSON.parse(readFileSync(replayPath, 'utf8')) as {
+      response: string;
+      form: string;
+      subject: string;
+      answersRead: number;
+      answersCarried: number;
+      answersLost: number;
+      outputMatches: number;
+      outputMismatches: number;
+      gaps: readonly { code: string; linkId: string; detail: string }[];
+    };
+    lines.push(
+      `The SDC implementation guide publishes the answers a real clinician gave in the cardiology form — ` +
+        `**${replay.subject}**. This script pushes those answers through the FormScript document the converter ` +
+        'produced and checks the output document against the answers that went in.',
+    );
+    lines.push('');
+    lines.push(`- **${replay.answersRead}** answers in the response`);
+    lines.push(`- **${replay.answersCarried}** of them carried into the converted form`);
+    lines.push(`- **${replay.answersLost}** could not be carried, and the reason is recorded`);
+    lines.push(`- **${replay.outputMatches}** output values matched the answers exactly, **${replay.outputMismatches}** did not`);
+    lines.push('');
+    if (replay.gaps.length > 0) {
+      lines.push('What could not be carried:');
+      lines.push('');
+      for (const gap of replay.gaps) {
+        lines.push(`- \`${gap.code}\` at \`${gap.linkId}\` — ${gap.detail}`);
+      }
+      lines.push('');
+    }
+  }
+
+  lines.push('## Questions the corpus has raised for the specification');
+  lines.push('');
+  lines.push(
+    'These are not defects the corpus fixes. They are design questions the corpus found, and each one is ' +
+      'checked when this report is written rather than asserted from memory.',
+  );
+  lines.push('');
+  for (const question of specQuestions()) {
+    lines.push(`### ${question.title}`);
+    lines.push('');
+    lines.push(`- the specification says: ${question.where}`);
+    lines.push(`- the probe is: ${question.probe}`);
+    lines.push(`- what the toolchain does: ${question.finding}`);
+    lines.push(`- what the corpus did: ${question.whatTheCorpusDid}`);
+    lines.push('');
+  }
+
   lines.push('## Reproducing this');
   lines.push('');
   lines.push('```text');
   lines.push('npm run corpus:fetch     # read the upstream files, refresh the manifest');
   lines.push('npm run corpus:convert   # convert them, write the gap log');
+  lines.push('npm run corpus:replay    # push a real answer set through a converted form');
   lines.push('npm run corpus:report    # re-check every document and write this report');
   lines.push('```');
   lines.push('');

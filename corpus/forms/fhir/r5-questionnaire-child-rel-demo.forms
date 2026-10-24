@@ -19,7 +19,7 @@ form child_rel_demo version = "1.0", title = "Demo form on R5 spec QR page" {
     group grp2 {
       label = t("grp1.grp2")
       field Q1 {
-        type = array of string
+        type = array(0..100) of string
         label = t("grp1.grp2.Q1")
       }
       field Q2 {

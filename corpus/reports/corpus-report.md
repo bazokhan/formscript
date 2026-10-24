@@ -4,10 +4,10 @@ Eleven questionnaires published by HL7, converted to FormScript by `scripts/corp
 
 ## The headline
 
-- **11 documents** converted from **267 source questions** into **198 FormScript fields**.
+- **11 documents** converted from **267 source questions** into **205 FormScript fields**.
 - **11 of 11** parse and analyse with **no error and no warning**.
 - **11 of 11** evaluate: the engine builds a transaction and produces an output document from each one.
-- **253 gaps** were recorded, of which **141 lossy** — something the source said that FormScript cannot say.
+- **365 gaps** were recorded, of which **153 lossy** — something the source said that FormScript cannot say.
 
 The lossy gaps are the interesting half. They are where the language stops.
 
@@ -24,7 +24,7 @@ The lossy gaps are the interesting half. They are where the language stops.
 | `r4-questionnaire-phq9` | FHIR R4 (v4.0.1) | 10 | 10 | 10 | `bcb46e8e566f` |
 | `r5-questionnaire-practitioner-info` | FHIR R5 (v5.0.0) | 12 | 10 | 7 | `76d79254c986` |
 | `r5-questionnaire-child-rel-demo` | FHIR R5 (v5.0.0) | 8 | 4 | 2 | `58584b63a6ae` |
-| `sdc-questionnaire-cardiology` | HL7 SDC implementation guide | 142 | 109 | 109 | `dc18be5e68ae` |
+| `sdc-questionnaire-cardiology` | HL7 SDC implementation guide | 142 | 116 | 116 | `dc18be5e68ae` |
 | `sdc-questionnaire-rxterms` | HL7 SDC implementation guide | 4 | 3 | 1 | `edcd7d258ee6` |
 
 The upstream files are not redistributed. `corpus/manifest/fhir-sources.json` pins each one by URL and SHA-256;
@@ -43,7 +43,7 @@ The upstream files are not redistributed. `corpus/manifest/fhir-sources.json` pi
 | `r4-questionnaire-phq9` | ok | ok | ok | 0 | committed | 10 |
 | `r5-questionnaire-practitioner-info` | ok | ok | ok | 0 | committed | 7 |
 | `r5-questionnaire-child-rel-demo` | ok | ok | ok | 0 | committed | 2 |
-| `sdc-questionnaire-cardiology` | ok | ok | ok | 0 | committed | 63 |
+| `sdc-questionnaire-cardiology` | ok | ok | ok | 0 | committed | 69 |
 | `sdc-questionnaire-rxterms` | ok | ok | ok | 0 | committed | 1 |
 
 The output document holds fewer keys than the form declares outputs in some documents. That is the language working: a field that is inapplicable — its `when` did not hold — is *omitted* from the output document, because "not asked" and "asked and left blank" are different facts (Spec-4.35). The Zika assessment and the cardiology form are the two with conditional questions.
@@ -54,21 +54,23 @@ The rejects come first, because they are the measurement.
 
 | code | what it means | times | lossy | documents |
 |---|---|---|---|---|
-| `GAP-REPEATS-LEAF` | A question that takes several answers became an array field. The answer set survives; the way a person picks several answers is the renderer's business. | 66 | 66 | 4 |
-| `GAP-CHOICE-SYSTEM` | An option was qualified by a coding system in FHIR. FormScript's option keys are bare strings, so the system was dropped and the code alone is the key. | 60 | 0 | 1 |
+| `GAP-ARRAY-BOUND` | No description has been written for this code yet. | 69 | 0 | 4 |
+| `GAP-REPEATS-LEAF` | A question that takes several answers became an array field. The answer set survives; the way a person picks several answers is the renderer's business. | 69 | 69 | 4 |
+| `GAP-CHOICE-SYSTEM` | An option was qualified by a coding system in FHIR. FormScript's option keys are bare strings, so the system was dropped and the code alone is the key. | 68 | 0 | 1 |
 | `GAP-VALUESET` | A question drew its options from a value set. Resolving a value set needs a terminology server, so the field was left open. | 33 | 33 | 5 |
-| `GAP-NESTED-LEAF` | A question had child questions. FormScript has no composite question, so it became a group and the question's own answer was dropped. | 16 | 16 | 5 |
+| `GAP-ENABLEWHEN-ARRAY` | No description has been written for this code yet. | 23 | 0 | 1 |
+| `GAP-NESTED-LEAF` | A question had child questions. FormScript has no composite question, so it became a group and the question's own answer was dropped. | 20 | 20 | 5 |
 | `GAP-MIMETYPE` | An item declared a mime type. FormScript carries that on the file type, which this item does not use. | 15 | 0 | 1 |
 | `GAP-ENABLEWHEN-CODING` | A condition compared against a coded answer. The code was kept; the coding system was dropped. | 10 | 0 | 1 |
 | `GAP-EXTENSION` | The item carried an extension with no FormScript equivalent. | 8 | 0 | 3 |
+| `GAP-ENABLEWHEN-ON-CONTAINER` | A condition asked whether a question had an answer, but that question had child questions and became a group, so the condition could not be carried over. | 7 | 7 | 3 |
 | `GAP-REPEAT-MAX` | A group repeated without an upper bound. FormScript requires one, so a bound was chosen and the choice is recorded here. | 7 | 7 | 4 |
 | `GAP-CONSTRAINT-REGEX-DIALECT` | A FHIRPath regular-expression constraint became a pattern constraint. The source expression is ECMA-flavoured; the pattern is read as RE2. | 6 | 0 | 1 |
-| `GAP-ITEM-SKIPPED` | The item was a control rather than a question, so it was not converted. | 6 | 0 | 1 |
+| `GAP-ITEMCONTROL-UNKNOWN` | No description has been written for this code yet. | 6 | 0 | 1 |
 | `GAP-PREFIX` | The item carried a prefix, which was folded into its label. | 5 | 0 | 1 |
 | `GAP-CALCULATED` | The item carried a calculated expression in FHIRPath. FormScript's expression language is not FHIRPath, so the computed value was dropped. | 3 | 3 | 3 |
 | `GAP-CONSTRAINT-REGEX` | A FHIRPath constraint used a regular expression that RE2 — the dialect FormScript's pattern constraint uses — cannot express. | 3 | 3 | 1 |
 | `GAP-CHOICE-EMPTY` | A choice question had no options, so it became an open string field. | 2 | 2 | 2 |
-| `GAP-ENABLEWHEN-ON-CONTAINER` | A condition asked whether a question had an answer, but that question had child questions and became a group, so the condition could not be carried over. | 2 | 2 | 2 |
 | `GAP-TYPE-QUANTITY` | A quantity question kept its magnitude and lost its unit. FormScript has no quantity type. | 2 | 2 | 1 |
 | `GAP-ANSWER-EXPRESSION` | The item carried an answer expression in FHIRPath, which was dropped. | 1 | 1 | 1 |
 | `GAP-ENTRYFORMAT` | The item declared an entry format. FormScript has no equivalent property. | 1 | 0 | 1 |
@@ -222,22 +224,34 @@ The rejects come first, because they are the measurement.
 
 - source: `https://raw.githubusercontent.com/HL7/sdc/9812d03f3f21def0e2115d368030be53d7186c67/input/resources/Questionnaire-CardiologyForm.json`
 - sha256: `dc18be5e68ae930c4e448f289a290244394eb288a1556ca305041558663f169c`
-- 142 source questions → 109 fields, 109 output entries
+- 142 source questions → 116 fields, 116 output entries
 - toolchain: parsed, analysed and evaluated cleanly, the transaction committed
 - what was lost:
   - `GAP-NESTED-LEAF` at `item[0].item[4]` — item 'patient_hc_pc' declares type 'string' and has 2 child item(s); the children were converted and the item's own answer was dropped
   - `GAP-NESTED-LEAF` at `item[0].item[5]` — item 'patient_address_line1' declares type 'string' and has 4 child item(s); the children were converted and the item's own answer was dropped
   - `GAP-CONSTRAINT-REGEX` at `item[0].item[5].item[3]` — the constraint 'Must be a valid Canadian postal-code' uses a regular expression that RE2 — the dialect FormScript's 'pattern' constraint uses — cannot express; it was dropped
   - `GAP-CONSTRAINT-REGEX` at `item[0].item[9]` — the constraint 'Must be a valid email address' is a FHIRPath expression that FormScript cannot express; it was dropped
+  - `GAP-NESTED-LEAF` at `item[1].item[1]` — item 'additionalinfo_pronouns' declares type 'choice' and has 1 child item(s); the children were converted and the item's own answer was dropped
+  - `GAP-ENABLEWHEN-ON-CONTAINER` at `item[1].item[1].item[0]` — the condition asks whether 'additionalinfo_pronouns' has an answer, but that question was converted to a group because it had child questions; the condition could not be carried over, so the item is always applicable
+  - `GAP-NESTED-LEAF` at `item[1].item[2]` — item 'additionalinfo_preferredlanguage' declares type 'choice' and has 2 child item(s); the children were converted and the item's own answer was dropped
+  - `GAP-ENABLEWHEN-ON-CONTAINER` at `item[1].item[2].item[0]` — the condition asks whether 'additionalinfo_preferredlanguage' has an answer, but that question was converted to a group because it had child questions; the condition could not be carried over, so the item is always applicable
+  - `GAP-REPEATS-LEAF` at `item[1].item[2].item[1]` — item 'additionalinfo_preferredlanguage_translatorrequired' accepts several answers; it became a field of type 'array of string'
+  - `GAP-ENABLEWHEN-ON-CONTAINER` at `item[1].item[2].item[1]` — the condition asks whether 'additionalinfo_preferredlanguage' has an answer, but that question was converted to a group because it had child questions; the condition could not be carried over, so the item is always applicable
+  - `GAP-NESTED-LEAF` at `item[1].item[3]` — item 'additionalinfo_bestmethodofcontact' declares type 'choice' and has 1 child item(s); the children were converted and the item's own answer was dropped
+  - `GAP-REPEATS-LEAF` at `item[1].item[3].item[0]` — item 'additionalinfo_bestmethodofcontact_voicemails' accepts several answers; it became a field of type 'array of string'
+  - `GAP-ENABLEWHEN-ON-CONTAINER` at `item[1].item[3].item[0]` — the condition asks whether 'additionalinfo_bestmethodofcontact' has an answer, but that question was converted to a group because it had child questions; the condition could not be carried over, so the item is always applicable
   - `GAP-REPEATS-LEAF` at `item[1].item[4]` — item 'additionalinfo_preferredname_select' accepts several answers; it became a field of type 'array of string'
   - `GAP-REPEATS-LEAF` at `item[1].item[6]` — item 'additionalinfo_alternatecontact_select' accepts several answers; it became a field of type 'array of string'
   - `GAP-REPEATS-LEAF` at `item[1].item[11]` — item 'additionalinfo_unsafecontacts_select' accepts several answers; it became a field of type 'array of string'
   - `GAP-REPEATS-LEAF` at `item[1].item[12]` — item 'additionalinfo_unsafecontacts_speakwithpatientdirectly' accepts several answers; it became a field of type 'array of string'
   - `GAP-REPEATS-LEAF` at `item[1].item[14]` — item 'additionalinfo_accessibilityconcernsordisability_selectt' accepts several answers; it became a field of type 'array of string'
+  - `GAP-REPEATS-LEAF` at `item[1].item[15]` — item 'additionalinfo_accessibilityconcernsordisability' accepts several answers; it became a field of type 'array of enum'
   - `GAP-REPEATS-LEAF` at `item[1].item[16]` — item 'additionalinfo_specialconsiderations_select' accepts several answers; it became a field of type 'array of string'
   - `GAP-REPEATS-LEAF` at `item[1].item[18]` — item 'additionalinfo_sendcopiestoadditionalproviders' accepts several answers; it became a field of type 'array of string'
   - `GAP-NESTED-LEAF` at `item[1].item[19]` — item 'additionalinfo_sendcopiestoadditionalproviders_names' declares type 'string' and has 2 child item(s); the children were converted and the item's own answer was dropped
   - `GAP-REPEATS-LEAF` at `item[1].item[19].item[1]` — item 'additionalinfo_sendcopiestoadditionalproviders_ispcp' accepts several answers; it became a field of type 'array of string'
+  - `GAP-NESTED-LEAF` at `item[2].item[0].item[0]` — item 'referral_requestedpriority' declares type 'choice' and has 1 child item(s); the children were converted and the item's own answer was dropped
+  - `GAP-ENABLEWHEN-ON-CONTAINER` at `item[2].item[0].item[0].item[0]` — the condition asks whether 'referral_requestedpriority' has an answer, but that question was converted to a group because it had child questions; the condition could not be carried over, so the item is always applicable
   - `GAP-REPEATS-LEAF` at `item[2].item[0].item[1]` — item 'referral_secondopinion' accepts several answers; it became a field of type 'array of enum'
   - `GAP-CALCULATED` at `item[2].item[1].item[0]` — the item carries a calculated expression in FHIRPath; FormScript's expression language is not FHIRPath, so the computed value was dropped
   - `GAP-HIDDEN` at `item[2].item[1].item[0]` — the item is marked hidden; FormScript has no hidden state, so it was converted as an ordinary question
@@ -311,11 +325,42 @@ The rejects come first, because they are the measurement.
   - `GAP-ANSWER-EXPRESSION` at `item[0].item[1]` — the item carries an answer expression in FHIRPath; it was dropped
   - `GAP-CALCULATED` at `item[0].item[2]` — the item carries a calculated expression in FHIRPath; FormScript's expression language is not FHIRPath, so the computed value was dropped
 
+## A real answer set, replayed
+
+The SDC implementation guide publishes the answers a real clinician gave in the cardiology form — **MOMO ABBAS**. This script pushes those answers through the FormScript document the converter produced and checks the output document against the answers that went in.
+
+- **43** answers in the response
+- **36** of them carried into the converted form
+- **7** could not be carried, and the reason is recorded
+- **35** output values matched the answers exactly, **0** did not
+
+What could not be carried:
+
+- `REPLAY-NESTED-ANSWER` at `patient_hc_pc` — the question had child questions, so the conversion made it a group; its own answer has nowhere to go
+- `REPLAY-NESTED-ANSWER` at `patient_address_line1` — the question had child questions, so the conversion made it a group; its own answer has nowhere to go
+- `REPLAY-NESTED-ANSWER` at `additionalinfo_pronouns` — the question had child questions, so the conversion made it a group; its own answer has nowhere to go
+- `REPLAY-NESTED-ANSWER` at `additionalinfo_preferredlanguage` — the question had child questions, so the conversion made it a group; its own answer has nowhere to go
+- `REPLAY-NESTED-ANSWER` at `additionalinfo_bestmethodofcontact` — the question had child questions, so the conversion made it a group; its own answer has nowhere to go
+- `REPLAY-NESTED-ANSWER` at `referral_requestedpriority` — the question had child questions, so the conversion made it a group; its own answer has nowhere to go
+- `REPLAY-NESTED-ANSWER` at `referrer_address_line1` — the question had child questions, so the conversion made it a group; its own answer has nowhere to go
+
+## Questions the corpus has raised for the specification
+
+These are not defects the corpus fixes. They are design questions the corpus found, and each one is checked when this report is written rather than asserted from memory.
+
+### Does a `field` have to be a leaf?
+
+- the specification says: Spec-7.1
+- the probe is: a `field` that contains another `field`
+- what the toolchain does: the analyzer reports 0 errors and 0 warnings; the engine evaluates it and projects 2 output keys
+- what the corpus did: The corpus stayed on the safe side: a source question that had child questions was converted to a `group`, and the question's own answer was dropped and recorded as `GAP-NESTED-LEAF`. If the specification allows a composite question, those answers come back and the gap closes.
+
 ## Reproducing this
 
 ```text
 npm run corpus:fetch     # read the upstream files, refresh the manifest
 npm run corpus:convert   # convert them, write the gap log
+npm run corpus:replay    # push a real answer set through a converted form
 npm run corpus:report    # re-check every document and write this report
 ```
 

@@ -34,7 +34,7 @@ form example_practitioner_info version = "1.0", title = "Untitled questionnaire"
       label = t("core_props.Practitioner_name_text")
     }
     field Practitioner_address_line {
-      type = array of string
+      type = array(0..100) of string
       label = t("core_props.Practitioner_address_line")
     }
     field Practitioner_address_postalCode {
@@ -67,7 +67,7 @@ form example_practitioner_info version = "1.0", title = "Untitled questionnaire"
     core_props.Practitioner_gender: string
     core_props.Practitioner_birthDate: date
     core_props.Practitioner_name_text: string
-    core_props.Practitioner_address_line: array of string
+    core_props.Practitioner_address_line: array(0..100) of string
     core_props.Practitioner_address_postalCode: string
     Practitioner_qualification: array
   }

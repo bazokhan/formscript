@@ -9,6 +9,24 @@
       "itemCount": 10,
       "fieldCount": 4,
       "outputCount": 4,
+      "paths": {
+        "1": "f_1",
+        "2": "f_2",
+        "1.1": "f_1.f_1_1",
+        "1.1.1": "f_1.f_1_1.f_1_1_1",
+        "1.1.1.1": "f_1.f_1_1.f_1_1_1.f_1_1_1_1",
+        "1.1.1.1.1": "f_1.f_1_1.f_1_1_1.f_1_1_1_1.f_1_1_1_1_1",
+        "1.1.1.1.2": "f_1.f_1_1.f_1_1_1.f_1_1_1_1.f_1_1_1_1_2",
+        "1.1.1.2": "f_1.f_1_1.f_1_1_1.f_1_1_1_2",
+        "2.1": "f_2.f_2_1",
+        "2.1.2": "f_2.f_2_1.f_2_1_2"
+      },
+      "types": {
+        "1.1.1.1.1": "string",
+        "1.1.1.1.2": "string",
+        "1.1.1.2": "string",
+        "2.1.2": "string"
+      },
       "gaps": [
         {
           "code": "GAP-NESTED-LEAF",
@@ -92,6 +110,26 @@
       "itemCount": 9,
       "fieldCount": 7,
       "outputCount": 7,
+      "paths": {
+        "1": "f_1",
+        "2": "f_2",
+        "3": "f_3",
+        "2.1": "f_2.f_2_1",
+        "2.2": "f_2.f_2_2",
+        "2.3": "f_2.f_2_3",
+        "2.4": "f_2.f_2_4",
+        "3.1": "f_3.f_3_1",
+        "3.2": "f_3.f_3_2"
+      },
+      "types": {
+        "1": "boolean",
+        "2.1": "string",
+        "2.2": "date",
+        "2.3": "string",
+        "2.4": "string",
+        "3.1": "boolean",
+        "3.2": "boolean"
+      },
       "gaps": []
     },
     {
@@ -102,6 +140,32 @@
       "itemCount": 14,
       "fieldCount": 8,
       "outputCount": 8,
+      "paths": {
+        "birthDetails": "birthDetails",
+        "group": "birthDetails.group",
+        "nameOfChild": "birthDetails.group.nameOfChild",
+        "sex": "birthDetails.group.sex",
+        "neonatalInformation": "birthDetails.neonatalInformation",
+        "birthWeight": "birthDetails.neonatalInformation.birthWeight",
+        "birthLength": "birthDetails.neonatalInformation.birthLength",
+        "vitaminKgiven": "birthDetails.neonatalInformation.vitaminKgiven",
+        "vitaminKgivenDoses": "birthDetails.neonatalInformation.vitaminKgiven.vitaminKgivenDoses",
+        "vitaminiKDose1": "birthDetails.neonatalInformation.vitaminKgiven.vitaminKgivenDoses.vitaminiKDose1",
+        "vitaminiKDose2": "birthDetails.neonatalInformation.vitaminKgiven.vitaminKgivenDoses.vitaminiKDose2",
+        "hepBgiven": "birthDetails.neonatalInformation.hepBgiven",
+        "hepBgivenDate": "birthDetails.neonatalInformation.hepBgiven.hepBgivenDate",
+        "abnormalitiesAtBirth": "birthDetails.neonatalInformation.abnormalitiesAtBirth"
+      },
+      "types": {
+        "nameOfChild": "string",
+        "sex": "enum(\"F\" = \"F\", \"M\" = \"M\")",
+        "birthWeight": "number",
+        "birthLength": "number",
+        "vitaminiKDose1": "datetime",
+        "vitaminiKDose2": "datetime",
+        "hepBgivenDate": "date",
+        "abnormalitiesAtBirth": "string"
+      },
       "gaps": [
         {
           "code": "GAP-NESTED-LEAF",
@@ -131,6 +195,16 @@
       "itemCount": 3,
       "fieldCount": 3,
       "outputCount": 3,
+      "paths": {
+        "1.1": "f_1_1",
+        "1.2": "f_1_2",
+        "1.3": "f_1_3"
+      },
+      "types": {
+        "1.1": "string",
+        "1.2": "string",
+        "1.3": "string"
+      },
       "gaps": [
         {
           "code": "GAP-VALUESET",
@@ -160,6 +234,22 @@
       "itemCount": 6,
       "fieldCount": 6,
       "outputCount": 6,
+      "paths": {
+        "1": "f_1",
+        "2": "f_2",
+        "3": "f_3",
+        "4": "f_4",
+        "5": "f_5",
+        "6": "f_6"
+      },
+      "types": {
+        "1": "boolean",
+        "2": "boolean",
+        "3": "number",
+        "4": "boolean",
+        "5": "number",
+        "6": "boolean"
+      },
       "gaps": [
         {
           "code": "GAP-EXTENSION",
@@ -207,6 +297,93 @@
       "itemCount": 49,
       "fieldCount": 34,
       "outputCount": 18,
+      "paths": {
+        "0": "f_0",
+        "1": "f_1",
+        "2": "f_2",
+        "0.1": "f_0.f_0_1",
+        "0.2": "f_0.f_0_2",
+        "0.3": "f_0.f_0_3",
+        "0.4": "f_0.f_0_4",
+        "1.1": "f_1.f_1_1",
+        "1.1.1": "f_1.f_1_1.f_1_1_1",
+        "1.1.2": "f_1.f_1_1.f_1_1_2",
+        "1.1.2.1.1": "f_1.f_1_1.f_1_1_2.f_1_1_2_1_1",
+        "1.1.3": "f_1.f_1_1.f_1_1_3",
+        "1.1.4": "f_1.f_1_1.f_1_1_4",
+        "1.1.5": "f_1.f_1_1.f_1_1_5",
+        "1.1.6": "f_1.f_1_1.f_1_1_6",
+        "1.1.7": "f_1.f_1_1.f_1_1_7",
+        "1.1.7.1.1": "f_1.f_1_1.f_1_1_7.f_1_1_7_1_1",
+        "1.1.8": "f_1.f_1_1.f_1_1_8",
+        "1.1.8.1.1": "f_1.f_1_1.f_1_1_8.f_1_1_8_1_1",
+        "1.1.9": "f_1.f_1_1.f_1_1_9",
+        "1.1.10": "f_1.f_1_1.f_1_1_10",
+        "1.1.11": "f_1.f_1_1.f_1_1_11",
+        "1.2": "f_1.f_1_2",
+        "1.2.1": "f_1.f_1_2.f_1_2_1",
+        "1.2.2": "f_1.f_1_2.f_1_2_2",
+        "2.1": "f_2.f_2_1",
+        "2.1.1.0": "f_2.f_2_1.f_2_1_1_0",
+        "2.1.1.1": "f_2.f_2_1.f_2_1_1_1",
+        "2.1.1.2": "f_2.f_2_1.f_2_1_1_2",
+        "2.1.1.3": "f_2.f_2_1.f_2_1_1_3",
+        "2.1.1.3.1.1": "f_2.f_2_1.f_2_1_1_3.f_2_1_1_3_1_1",
+        "2.1.1.4": "f_2.f_2_1.f_2_1_1_4",
+        "2.1.1.4.1": "f_2.f_2_1.f_2_1_1_4.f_2_1_1_4_1",
+        "2.1.1.4.1.1": "f_2.f_2_1.f_2_1_1_4.f_2_1_1_4_1.f_2_1_1_4_1_1",
+        "2.1.1.4.1.1.1": "f_2.f_2_1.f_2_1_1_4.f_2_1_1_4_1.f_2_1_1_4_1_1.f_2_1_1_4_1_1_1",
+        "2.1.1.4.1.2": "f_2.f_2_1.f_2_1_1_4.f_2_1_1_4_1.f_2_1_1_4_1_2",
+        "2.1.1.4.2": "f_2.f_2_1.f_2_1_1_4.f_2_1_1_4_2",
+        "2.1.1.4.2.1": "f_2.f_2_1.f_2_1_1_4.f_2_1_1_4_2.f_2_1_1_4_2_1",
+        "2.1.1.4.2.2": "f_2.f_2_1.f_2_1_1_4.f_2_1_1_4_2.f_2_1_1_4_2_2",
+        "2.1.1.5": "f_2.f_2_1.f_2_1_1_5",
+        "2.1.1.6": "f_2.f_2_1.f_2_1_1_6",
+        "2.1.1.7": "f_2.f_2_1.f_2_1_1_7",
+        "2.1.1.8": "f_2.f_2_1.f_2_1_1_8",
+        "2.1.2": "f_2.f_2_1.f_2_1_2",
+        "2.1.2.1": "f_2.f_2_1.f_2_1_2.f_2_1_2_1",
+        "2.1.2.2": "f_2.f_2_1.f_2_1_2.f_2_1_2_2",
+        "2.1.2.3": "f_2.f_2_1.f_2_1_2.f_2_1_2_3",
+        "2.1.2.4": "f_2.f_2_1.f_2_1_2.f_2_1_2_4",
+        "2.1.2.5": "f_2.f_2_1.f_2_1_2.f_2_1_2_5"
+      },
+      "types": {
+        "0.1": "date",
+        "0.2": "string",
+        "0.3": "string",
+        "0.4": "string",
+        "1.1.1": "string",
+        "1.1.2.1.1": "string",
+        "1.1.3": "date",
+        "1.1.4": "string",
+        "1.1.5": "string",
+        "1.1.6": "string",
+        "1.1.7.1.1": "string",
+        "1.1.8.1.1": "string",
+        "1.1.9": "number",
+        "1.1.10": "string",
+        "1.1.11": "array(0..100) of string",
+        "1.2.1": "string",
+        "1.2.2": "string",
+        "2.1.1.0": "string",
+        "2.1.1.1": "string",
+        "2.1.1.2": "string",
+        "2.1.1.3.1.1": "string",
+        "2.1.1.4.1.1.1": "string",
+        "2.1.1.4.1.2": "string",
+        "2.1.1.4.2.1": "date",
+        "2.1.1.4.2.2": "number",
+        "2.1.1.5": "string",
+        "2.1.1.6": "string",
+        "2.1.1.7": "array(0..100) of string",
+        "2.1.1.8": "array(0..100) of string",
+        "2.1.2.1": "string",
+        "2.1.2.2": "string",
+        "2.1.2.3": "number",
+        "2.1.2.4": "number",
+        "2.1.2.5": "number"
+      },
       "gaps": [
         {
           "code": "GAP-TYPE-TIME",
@@ -279,6 +456,12 @@
           "severity": "lossy",
           "where": "item[1].item[0].item[10]",
           "detail": "item '1.1.11' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[1].item[0].item[10]",
+          "detail": "FHIR does not bound how many answers '1.1.11' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
         },
         {
           "code": "GAP-REPEAT-MAX",
@@ -371,6 +554,12 @@
           "detail": "item '2.1.1.7' accepts several answers; it became a field of type 'array of string'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[0].item[7]",
+          "detail": "FHIR does not bound how many answers '2.1.1.7' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-VALUESET",
           "severity": "lossy",
           "where": "item[2].item[0].item[8]",
@@ -381,6 +570,12 @@
           "severity": "lossy",
           "where": "item[2].item[0].item[8]",
           "detail": "item '2.1.1.8' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[0].item[8]",
+          "detail": "FHIR does not bound how many answers '2.1.1.8' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
         },
         {
           "code": "GAP-REPEAT-MAX",
@@ -410,6 +605,30 @@
       "itemCount": 10,
       "fieldCount": 10,
       "outputCount": 10,
+      "paths": {
+        "LittleInterest": "LittleInterest",
+        "FeelingDown": "FeelingDown",
+        "TroubleSleeping": "TroubleSleeping",
+        "FeelingTired": "FeelingTired",
+        "BadAppetite": "BadAppetite",
+        "FeelingBadAboutSelf": "FeelingBadAboutSelf",
+        "TroubleConcentrating": "TroubleConcentrating",
+        "MovingSpeaking": "MovingSpeaking",
+        "TotalScore": "TotalScore",
+        "Difficulty": "Difficulty"
+      },
+      "types": {
+        "LittleInterest": "string",
+        "FeelingDown": "string",
+        "TroubleSleeping": "string",
+        "FeelingTired": "string",
+        "BadAppetite": "string",
+        "FeelingBadAboutSelf": "string",
+        "TroubleConcentrating": "string",
+        "MovingSpeaking": "string",
+        "TotalScore": "integer",
+        "Difficulty": "string"
+      },
       "gaps": [
         {
           "code": "GAP-VALUESET",
@@ -481,6 +700,32 @@
       "itemCount": 12,
       "fieldCount": 10,
       "outputCount": 7,
+      "paths": {
+        "core-props": "core_props",
+        "Practitioner.active": "core_props.Practitioner_active",
+        "Practitioner.gender": "core_props.Practitioner_gender",
+        "Practitioner.birthDate": "core_props.Practitioner_birthDate",
+        "Practitioner.name.text": "core_props.Practitioner_name_text",
+        "Practitioner.address.line": "core_props.Practitioner_address_line",
+        "Practitioner.address.postalCode": "core_props.Practitioner_address_postalCode",
+        "Practitioner.qualification": "Practitioner_qualification",
+        "Practitioner.qualification.code.coding.code": "Practitioner_qualification.Practitioner_qualification_code_coding_code",
+        "Practitioner.qualification.code.coding.display": "Practitioner_qualification.Practitioner_qualification_code_coding_display",
+        "Practitioner.qualification.period.end": "Practitioner_qualification.Practitioner_qualification_period_end",
+        "Practitioner.qualification.issuer.display": "Practitioner_qualification.Practitioner_qualification_issuer_display"
+      },
+      "types": {
+        "Practitioner.active": "boolean",
+        "Practitioner.gender": "string",
+        "Practitioner.birthDate": "date",
+        "Practitioner.name.text": "string",
+        "Practitioner.address.line": "array(0..100) of string",
+        "Practitioner.address.postalCode": "string",
+        "Practitioner.qualification.code.coding.code": "string",
+        "Practitioner.qualification.code.coding.display": "string",
+        "Practitioner.qualification.period.end": "datetime",
+        "Practitioner.qualification.issuer.display": "string"
+      },
       "gaps": [
         {
           "code": "GAP-TYPE-CODING",
@@ -493,6 +738,12 @@
           "severity": "lossy",
           "where": "item[0].item[4]",
           "detail": "item 'Practitioner.address.line' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[0].item[4]",
+          "detail": "FHIR does not bound how many answers 'Practitioner.address.line' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
         },
         {
           "code": "GAP-REPEAT-MAX",
@@ -510,6 +761,22 @@
       "itemCount": 8,
       "fieldCount": 4,
       "outputCount": 2,
+      "paths": {
+        "grp1": "grp1",
+        "grp2": "grp1.grp2",
+        "Q1": "grp1.grp2.Q1",
+        "Q2": "grp1.grp2.Q2",
+        "Q3": "grp1.Q3",
+        "Q4": "grp1.Q3.Q4",
+        "grp3": "grp1.Q3.grp3",
+        "Q5": "grp1.Q3.grp3.Q5"
+      },
+      "types": {
+        "Q1": "array(0..100) of string",
+        "Q2": "string",
+        "Q4": "string",
+        "Q5": "string"
+      },
       "gaps": [
         {
           "code": "GAP-REPEAT-MAX",
@@ -522,6 +789,12 @@
           "severity": "lossy",
           "where": "item[0].item[0].item[0]",
           "detail": "item 'Q1' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[0].item[0].item[0]",
+          "detail": "FHIR does not bound how many answers 'Q1' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
         },
         {
           "code": "GAP-NESTED-LEAF",
@@ -549,8 +822,270 @@
       "title": "Cardiology Form",
       "status": "active",
       "itemCount": 142,
-      "fieldCount": 109,
-      "outputCount": 109,
+      "fieldCount": 116,
+      "outputCount": 116,
+      "paths": {
+        "patient_header": "patient_header",
+        "patient_surname": "patient_header.patient_surname",
+        "patient_firstname": "patient_header.patient_firstname",
+        "patient_date_of_birth": "patient_header.patient_date_of_birth",
+        "patient_gender": "patient_header.patient_gender",
+        "patient_hc_pc": "patient_header.patient_hc_pc",
+        "patient_hc_number": "patient_header.patient_hc_pc.patient_hc_number",
+        "patient_hc_vc": "patient_header.patient_hc_pc.patient_hc_vc",
+        "patient_address_line1": "patient_header.patient_address_line1",
+        "patient_address_line2": "patient_header.patient_address_line1.patient_address_line2",
+        "patient_address_city": "patient_header.patient_address_line1.patient_address_city",
+        "patient_address_province": "patient_header.patient_address_line1.patient_address_province",
+        "patient_address_postalcode": "patient_header.patient_address_line1.patient_address_postalcode",
+        "patient_phone_mobile": "patient_header.patient_phone_mobile",
+        "patient_phone_home": "patient_header.patient_phone_home",
+        "patient_phone_business": "patient_header.patient_phone_business",
+        "patient_email": "patient_header.patient_email",
+        "additionalinfo_header": "additionalinfo_header",
+        "additionalinfo_sexassignedatbirth": "additionalinfo_header.additionalinfo_sexassignedatbirth",
+        "additionalinfo_pronouns": "additionalinfo_header.additionalinfo_pronouns",
+        "additionalinfo_pronouns_other": "additionalinfo_header.additionalinfo_pronouns.additionalinfo_pronouns_other",
+        "additionalinfo_preferredlanguage": "additionalinfo_header.additionalinfo_preferredlanguage",
+        "additionalinfo_preferredlanguage_specify": "additionalinfo_header.additionalinfo_preferredlanguage.additionalinfo_preferredlanguage_specify",
+        "additionalinfo_preferredlanguage_translatorrequired": "additionalinfo_header.additionalinfo_preferredlanguage.additionalinfo_preferredlanguage_translatorrequired",
+        "additionalinfo_bestmethodofcontact": "additionalinfo_header.additionalinfo_bestmethodofcontact",
+        "additionalinfo_bestmethodofcontact_voicemails": "additionalinfo_header.additionalinfo_bestmethodofcontact.additionalinfo_bestmethodofcontact_voicemails",
+        "additionalinfo_preferredname_select": "additionalinfo_header.additionalinfo_preferredname_select",
+        "additionalinfo_preferredname": "additionalinfo_header.additionalinfo_preferredname",
+        "additionalinfo_alternatecontact_select": "additionalinfo_header.additionalinfo_alternatecontact_select",
+        "additionalinfo_alternatecontact_name": "additionalinfo_header.additionalinfo_alternatecontact_name",
+        "additionalinfo_alternatecontact_phone": "additionalinfo_header.additionalinfo_alternatecontact_phone",
+        "additionalinfo_alternatecontact_relationship": "additionalinfo_header.additionalinfo_alternatecontact_relationship",
+        "additionalinfo_alternatecontact_bookingcontact": "additionalinfo_header.additionalinfo_alternatecontact_bookingcontact",
+        "additionalinfo_unsafecontacts_select": "additionalinfo_header.additionalinfo_unsafecontacts_select",
+        "additionalinfo_unsafecontacts_speakwithpatientdirectly": "additionalinfo_header.additionalinfo_unsafecontacts_speakwithpatientdirectly",
+        "additionalinfo_unsafecontacts_donotspeakwith": "additionalinfo_header.additionalinfo_unsafecontacts_donotspeakwith",
+        "additionalinfo_accessibilityconcernsordisability_selectt": "additionalinfo_header.additionalinfo_accessibilityconcernsordisability_selectt",
+        "additionalinfo_accessibilityconcernsordisability": "additionalinfo_header.additionalinfo_accessibilityconcernsordisability",
+        "additionalinfo_specialconsiderations_select": "additionalinfo_header.additionalinfo_specialconsiderations_select",
+        "additionalinfo_specialconsiderations": "additionalinfo_header.additionalinfo_specialconsiderations",
+        "additionalinfo_sendcopiestoadditionalproviders": "additionalinfo_header.additionalinfo_sendcopiestoadditionalproviders",
+        "additionalinfo_sendcopiestoadditionalproviders_names": "additionalinfo_header.additionalinfo_sendcopiestoadditionalproviders_names",
+        "additionalinfo_sendcopiestoadditionalproviders_contactinfo": "additionalinfo_header.additionalinfo_sendcopiestoadditionalproviders_names.additionalinfo_sendcopiestoadditionalproviders_contactinfo",
+        "additionalinfo_sendcopiestoadditionalproviders_ispcp": "additionalinfo_header.additionalinfo_sendcopiestoadditionalproviders_names.additionalinfo_sendcopiestoadditionalproviders_ispcp",
+        "102173268919": "f_102173268919",
+        "cardio_triagecons": "f_102173268919.cardio_triagecons",
+        "referral_requestedpriority": "f_102173268919.cardio_triagecons.referral_requestedpriority",
+        "referral_requestedpriority_urgentreason": "f_102173268919.cardio_triagecons.referral_requestedpriority.referral_requestedpriority_urgentreason",
+        "referral_secondopinion": "f_102173268919.cardio_triagecons.referral_secondopinion",
+        "referral_secondopinion_reason": "f_102173268919.cardio_triagecons.referral_secondopinion_reason",
+        "695991571585": "f_102173268919.f_695991571585",
+        "referralService": "f_102173268919.f_695991571585.referralService",
+        "223886162384": "f_102173268919.f_695991571585.f_223886162384",
+        "660331267409": "f_102173268919.f_695991571585.f_660331267409",
+        "720409326878": "f_102173268919.f_695991571585.f_660331267409.f_720409326878",
+        "960455115596": "f_102173268919.f_695991571585.f_660331267409.f_960455115596",
+        "297634898828": "f_102173268919.f_695991571585.f_660331267409.f_297634898828",
+        "443484577720": "f_102173268919.f_695991571585.f_660331267409.f_443484577720",
+        "165530569567": "f_102173268919.f_695991571585.f_660331267409.f_443484577720.f_165530569567",
+        "286552421895": "f_102173268919.f_695991571585.f_660331267409.f_443484577720.f_286552421895",
+        "910527687300": "f_102173268919.f_695991571585.f_660331267409.f_443484577720.f_910527687300",
+        "657824763133": "f_102173268919.f_695991571585.f_660331267409.f_443484577720.f_657824763133",
+        "992743200182": "f_102173268919.f_695991571585.f_660331267409.f_443484577720.f_992743200182",
+        "894277763438": "f_102173268919.f_695991571585.f_660331267409.f_894277763438",
+        "279226023495": "f_102173268919.f_695991571585.f_660331267409.f_279226023495",
+        "440449731882": "f_102173268919.f_695991571585.f_660331267409.f_440449731882",
+        "671328703851": "f_102173268919.f_695991571585.f_660331267409.f_440449731882.f_671328703851",
+        "423992261841": "f_102173268919.f_695991571585.f_660331267409.f_440449731882.f_423992261841",
+        "419924239187": "f_102173268919.f_695991571585.f_660331267409.f_440449731882.f_419924239187",
+        "731054417270": "f_102173268919.f_695991571585.f_660331267409.f_440449731882.f_731054417270",
+        "235876421044": "f_102173268919.f_695991571585.f_660331267409.f_440449731882.f_235876421044",
+        "374742834400": "f_102173268919.f_695991571585.f_660331267409.f_374742834400",
+        "159161544747": "f_102173268919.f_695991571585.f_660331267409.f_159161544747",
+        "370275060390": "f_102173268919.f_695991571585.f_660331267409.f_370275060390",
+        "814218498309": "f_102173268919.f_695991571585.f_660331267409.f_370275060390.f_814218498309",
+        "307107493993": "f_102173268919.f_695991571585.f_660331267409.f_370275060390.f_307107493993",
+        "805303414102": "f_102173268919.f_695991571585.f_660331267409.f_370275060390.f_805303414102",
+        "193586908489": "f_102173268919.f_695991571585.f_660331267409.f_370275060390.f_193586908489",
+        "918517139023": "f_102173268919.f_695991571585.f_660331267409.f_918517139023",
+        "222686221935": "f_102173268919.f_695991571585.f_660331267409.f_222686221935",
+        "924189648184": "f_102173268919.f_695991571585.f_660331267409.f_222686221935.f_924189648184",
+        "857163514910": "f_102173268919.f_695991571585.f_660331267409.f_222686221935.f_857163514910",
+        "892165959617": "f_102173268919.f_695991571585.f_660331267409.f_222686221935.f_892165959617",
+        "538288549138": "f_102173268919.f_695991571585.f_660331267409.f_222686221935.f_538288549138",
+        "373435981917": "f_102173268919.f_695991571585.f_660331267409.f_222686221935.f_538288549138.f_373435981917",
+        "434394942688": "f_102173268919.f_695991571585.f_660331267409.f_222686221935.f_538288549138.f_434394942688",
+        "913594478162": "f_102173268919.f_695991571585.f_660331267409.f_222686221935.f_538288549138.f_913594478162",
+        "992682216482": "f_102173268919.f_695991571585.f_660331267409.f_992682216482",
+        "cardiology_referral_services_cardiactesting_other": "f_102173268919.f_695991571585.f_660331267409.cardiology_referral_services_cardiactesting_other",
+        "cardiology_referral_services_cardiactesting_other_specify": "f_102173268919.f_695991571585.f_660331267409.cardiology_referral_services_cardiactesting_other_specify",
+        "785727177547": "f_102173268919.f_695991571585.f_785727177547",
+        "186952778859": "f_102173268919.f_186952778859",
+        "219569805461": "f_102173268919.f_186952778859.f_219569805461",
+        "571934328499": "f_102173268919.f_186952778859.f_571934328499",
+        "459737733395": "f_102173268919.f_186952778859.f_459737733395",
+        "929919815516": "f_102173268919.f_186952778859.f_929919815516",
+        "832263816528": "f_102173268919.f_186952778859.f_832263816528",
+        "803760213460": "f_102173268919.f_186952778859.f_803760213460",
+        "129767162379": "f_102173268919.f_186952778859.f_129767162379",
+        "116150628533": "f_102173268919.f_186952778859.f_116150628533",
+        "513825527027": "f_102173268919.f_186952778859.f_513825527027",
+        "975075898688": "f_102173268919.f_186952778859.f_975075898688",
+        "704148928571": "f_102173268919.f_186952778859.f_704148928571",
+        "886489617115": "f_102173268919.f_186952778859.f_886489617115",
+        "621745958993": "f_102173268919.f_186952778859.f_621745958993",
+        "873024527134": "f_102173268919.f_186952778859.f_873024527134",
+        "197975129599": "f_102173268919.f_186952778859.f_197975129599",
+        "675849150752": "f_102173268919.f_186952778859.f_675849150752",
+        "721982740516": "f_102173268919.f_186952778859.f_721982740516",
+        "720594942482": "f_102173268919.f_186952778859.f_720594942482",
+        "Descriptionofclinicalquestion": "f_102173268919.Descriptionofclinicalquestion",
+        "cpp_header": "cpp_header",
+        "cpp_separate": "cpp_header.cpp_separate",
+        "cpp_currentprob": "cpp_header.cpp_currentprob",
+        "cpp_pastmedicalhistory": "cpp_header.cpp_pastmedicalhistory",
+        "cpp_currentmedications": "cpp_header.cpp_currentmedications",
+        "cpp_familyhistory": "cpp_header.cpp_familyhistory",
+        "cpp_allergies": "cpp_header.cpp_allergies",
+        "preferredconsultlocation_header": "preferredconsultlocation_header",
+        "preferredconsultlocation_selector": "preferredconsultlocation_header.preferredconsultlocation_selector",
+        "preferredconsultlocation_specify": "preferredconsultlocation_header.preferredconsultlocation_specify",
+        "preferredconsultlocation_consultant": "preferredconsultlocation_header.preferredconsultlocation_specify.preferredconsultlocation_consultant",
+        "preferredconsultlocation_location": "preferredconsultlocation_header.preferredconsultlocation_specify.preferredconsultlocation_location",
+        "preferredconsultlocation_willingtotravel": "preferredconsultlocation_header.preferredconsultlocation_willingtotravel",
+        "preferredconsultlocation_otherconsiderations": "preferredconsultlocation_header.preferredconsultlocation_otherconsiderations",
+        "supportingdocumentation_header": "supportingdocumentation_header",
+        "supportingdocumentation_details": "supportingdocumentation_header.supportingdocumentation_details",
+        "supportingdocumentation_attachment": "supportingdocumentation_attachment",
+        "feedbacksurvey_cardiology": "feedbacksurvey_cardiology",
+        "referrer_header": "referrer_header",
+        "referrer_sitename": "referrer_header.referrer_sitename",
+        "referrer_address_line1": "referrer_header.referrer_address_line1",
+        "referrer_address_line2": "referrer_header.referrer_address_line1.referrer_address_line2",
+        "referrer_address_city": "referrer_header.referrer_address_line1.referrer_address_city",
+        "referrer_address_province": "referrer_header.referrer_address_line1.referrer_address_province",
+        "referrer_address_postalcode": "referrer_header.referrer_address_line1.referrer_address_postalcode",
+        "referrer_phone": "referrer_header.referrer_phone",
+        "referrer_fax": "referrer_header.referrer_fax",
+        "referrer_billing": "referrer_header.referrer_billing",
+        "referrer_professionalid": "referrer_header.referrer_professionalid",
+        "referrer_signature": "referrer_header.referrer_signature",
+        "referrer_role": "referrer_header.referrer_role"
+      },
+      "types": {
+        "patient_surname": "string",
+        "patient_firstname": "string",
+        "patient_date_of_birth": "date",
+        "patient_gender": "enum(\"male\" = \"Male\", \"female\" = \"Female\", \"other\" = \"Other\")",
+        "patient_hc_number": "string",
+        "patient_hc_vc": "string",
+        "patient_address_line2": "string",
+        "patient_address_city": "string",
+        "patient_address_province": "string",
+        "patient_address_postalcode": "string",
+        "patient_phone_mobile": "string",
+        "patient_phone_home": "string",
+        "patient_phone_business": "string",
+        "patient_email": "string",
+        "additionalinfo_sexassignedatbirth": "enum(\"LA3-6\" = \"Female\", \"LA2-8\" = \"Male\", \"Intersex\" = \"Intersex\", \"LA4489-6\" = \"Unknown\")",
+        "additionalinfo_pronouns_other": "string",
+        "additionalinfo_preferredlanguage_specify": "string",
+        "additionalinfo_preferredlanguage_translatorrequired": "array(0..100) of string",
+        "additionalinfo_bestmethodofcontact_voicemails": "array(0..100) of string",
+        "additionalinfo_preferredname_select": "array(0..100) of string",
+        "additionalinfo_preferredname": "string",
+        "additionalinfo_alternatecontact_select": "array(0..100) of string",
+        "additionalinfo_alternatecontact_name": "string",
+        "additionalinfo_alternatecontact_phone": "string",
+        "additionalinfo_alternatecontact_relationship": "string",
+        "additionalinfo_alternatecontact_bookingcontact": "enum(\"Y\" = \"Yes\", \"N\" = \"No\")",
+        "additionalinfo_unsafecontacts_select": "array(0..100) of string",
+        "additionalinfo_unsafecontacts_speakwithpatientdirectly": "array(0..100) of string",
+        "additionalinfo_unsafecontacts_donotspeakwith": "string",
+        "additionalinfo_accessibilityconcernsordisability_selectt": "array(0..100) of string",
+        "additionalinfo_accessibilityconcernsordisability": "array(0..100) of enum(\"129839007\" = \"Falls risk\", \"301621006\" = \"Patient requires lift\", \"105503008\" = \"Wheelchair\", \"15188001\" = \"Hearing impaired\")",
+        "additionalinfo_specialconsiderations_select": "array(0..100) of string",
+        "additionalinfo_specialconsiderations": "string",
+        "additionalinfo_sendcopiestoadditionalproviders": "array(0..100) of string",
+        "additionalinfo_sendcopiestoadditionalproviders_contactinfo": "string",
+        "additionalinfo_sendcopiestoadditionalproviders_ispcp": "array(0..100) of string",
+        "referral_requestedpriority_urgentreason": "string",
+        "referral_secondopinion": "array(0..100) of enum(\"77406008\" = \"Second or third medical opinion\")",
+        "referral_secondopinion_reason": "string",
+        "referralService": "string",
+        "223886162384": "array(0..100) of enum(\"20001\" = \"Cardiac Testing\")",
+        "720409326878": "array(0..100) of enum(\"20003\" = \"24 Hour Ambulatory Blood Pressure Monitoring\")",
+        "960455115596": "array(0..100) of enum(\"20004\" = \"Coronary Angiogram\")",
+        "297634898828": "array(0..100) of enum(\"20005\" = \"Echocardiogram - Resting\")",
+        "165530569567": "array(0..100) of enum(\"20012\" = \"Echocardiogram (2D)\")",
+        "286552421895": "array(0..100) of enum(\"20013\" = \"Echocardiogram with Contrast\")",
+        "910527687300": "array(0..100) of enum(\"20014\" = \"Echocardiogram with Saline (Bubble)\")",
+        "657824763133": "array(0..100) of enum(\"20015\" = \"Pediatric Echocardiogram\")",
+        "992743200182": "array(0..100) of enum(\"20016\" = \"Transesophageal Echocardiogram (TEE)\")",
+        "894277763438": "array(0..100) of enum(\"20006\" = \"Electrocardiogram (ECG)\")",
+        "279226023495": "array(0..100) of enum(\"20007\" = \"Holter Monitoring\")",
+        "671328703851": "array(0..100) of enum(\"20017\" = \"24 Hours\")",
+        "423992261841": "array(0..100) of enum(\"20018\" = \"48 Hours\")",
+        "419924239187": "array(0..100) of enum(\"20019\" = \"72 Hours\")",
+        "731054417270": "array(0..100) of enum(\"20020\" = \"7 Days\")",
+        "235876421044": "array(0..100) of enum(\"20021\" = \"14 Days\")",
+        "374742834400": "array(0..100) of enum(\"20008\" = \"Loop / Event Monitor\")",
+        "159161544747": "array(0..100) of enum(\"20009\" = \"Stress Testing\")",
+        "814218498309": "array(0..100) of enum(\"20022\" = \"ECG - Exercise Stress Test\")",
+        "307107493993": "array(0..100) of enum(\"20023\" = \"ECG - Dobutamine/Persantine Stress Test\")",
+        "805303414102": "array(0..100) of enum(\"20024\" = \"Echocardiogram - Exercise Stress Test\")",
+        "193586908489": "array(0..100) of enum(\"20025\" = \"Echocardiogram - Dobutamine/Persantine Stress Test\")",
+        "918517139023": "array(0..100) of enum(\"20010\" = \"Nuclear Medicine\")",
+        "924189648184": "array(0..100) of enum(\"20026\" = \"MUGA - Resting\")",
+        "857163514910": "array(0..100) of enum(\"20027\" = \"Cardiac Pyrophosphate\")",
+        "892165959617": "array(0..100) of enum(\"20028\" = \"MIBI Scans / Myocardial Perfusion Imaging (MPI):\")",
+        "373435981917": "array(0..100) of string",
+        "434394942688": "array(0..100) of string",
+        "913594478162": "array(0..100) of string",
+        "992682216482": "array(0..100) of enum(\"20011\" = \"Tilt Table Testing\")",
+        "cardiology_referral_services_cardiactesting_other": "array(0..100) of enum(\"OTH\" = \"other\")",
+        "cardiology_referral_services_cardiactesting_other_specify": "string",
+        "785727177547": "array(0..100) of enum(\"20002\" = \"Cardiology Consultation\")",
+        "219569805461": "array(0..100) of enum(\"698247007\" = \"Arrhythmias or Palpitations\")",
+        "571934328499": "array(0..100) of enum(\"20033\" = \"Cardiovascular Risk Assessment\")",
+        "459737733395": "array(0..100) of enum(\"20034\" = \"Chest Pain or Angina\")",
+        "929919815516": "array(0..100) of enum(\"20035\" = \"Congenital Heart Disease\")",
+        "832263816528": "array(0..100) of enum(\"20036\" = \"Congestive Heart Failure\")",
+        "803760213460": "array(0..100) of enum(\"20037\" = \"Coronary Artery Disease\")",
+        "129767162379": "array(0..100) of enum(\"20038\" = \"Dyspnea\")",
+        "116150628533": "array(0..100) of enum(\"20039\" = \"Hypertension\")",
+        "513825527027": "array(0..100) of enum(\"20040\" = \"Murmur\")",
+        "975075898688": "array(0..100) of enum(\"20041\" = \"Pericardial Disease\")",
+        "704148928571": "array(0..100) of enum(\"20042\" = \"Peripheral Edema\")",
+        "886489617115": "array(0..100) of enum(\"20043\" = \"Post-Myocardial Infarction\")",
+        "621745958993": "array(0..100) of enum(\"20044\" = \"Pre-operative Consultation\")",
+        "873024527134": "date",
+        "197975129599": "array(0..100) of enum(\"20045\" = \"Syncope\")",
+        "675849150752": "array(0..100) of enum(\"368009\" = \"Valvular Heart Disease or Prosthetic Heart Valve\")",
+        "721982740516": "array(0..100) of enum(\"OTH\" = \"other\")",
+        "720594942482": "string",
+        "Descriptionofclinicalquestion": "string",
+        "cpp_separate": "array(0..100) of string",
+        "cpp_currentprob": "string",
+        "cpp_pastmedicalhistory": "string",
+        "cpp_currentmedications": "string",
+        "cpp_familyhistory": "string",
+        "cpp_allergies": "string",
+        "preferredconsultlocation_selector": "array(0..100) of string",
+        "preferredconsultlocation_consultant": "string",
+        "preferredconsultlocation_location": "string",
+        "preferredconsultlocation_willingtotravel": "array(0..100) of string",
+        "preferredconsultlocation_otherconsiderations": "string",
+        "supportingdocumentation_details": "array(0..100) of string",
+        "supportingdocumentation_attachment": "file(\"application/octet-stream\")",
+        "referrer_sitename": "string",
+        "referrer_address_line2": "string",
+        "referrer_address_city": "string",
+        "referrer_address_province": "string",
+        "referrer_address_postalcode": "string",
+        "referrer_phone": "string",
+        "referrer_fax": "string",
+        "referrer_billing": "integer",
+        "referrer_professionalid": "integer",
+        "referrer_signature": "string",
+        "referrer_role": "enum(\"309398001\" = \"Allied Health Professional\", \"62247001\" = \"Family Physician\", \"449161006\" = \"Physician Assistant\", \"398130009\" = \"Medical Student\", \"106292003\" = \"Nurse\", \"224571005\" = \"Nurse Practitioner\", \"405277009\" = \"Resident\", \"69280009\" = \"Specialist\", \"OTH\" = \"other\")"
+      },
       "gaps": [
         {
           "code": "GAP-ENTRYFORMAT",
@@ -619,28 +1154,118 @@
           "detail": "the constraint 'Must be a valid email address' is a FHIRPath expression that FormScript cannot express; it was dropped"
         },
         {
-          "code": "GAP-ITEM-SKIPPED",
+          "code": "GAP-ITEMCONTROL-UNKNOWN",
           "severity": "informational",
           "where": "item[1].item[0]",
-          "detail": "item 'additionalinfo_sexassignedatbirth' is a push-button, not a question; it was not converted"
+          "detail": "item 'additionalinfo_sexassignedatbirth' is marked as a 'push-button' but carries answers, so it was converted as an ordinary question"
         },
         {
-          "code": "GAP-ITEM-SKIPPED",
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[1].item[0]",
+          "detail": "option 'LA3-6' is qualified by the system 'http://loinc.org'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[1].item[0]",
+          "detail": "option 'LA2-8' is qualified by the system 'http://loinc.org'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[1].item[0]",
+          "detail": "option 'Intersex' is qualified by the system 'http://example.com/CodeSystem/exampleCS'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[1].item[0]",
+          "detail": "option 'LA4489-6' is qualified by the system 'http://loinc.org'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-ITEMCONTROL-UNKNOWN",
           "severity": "informational",
           "where": "item[1].item[1]",
-          "detail": "item 'additionalinfo_pronouns' is a push-button, not a question; it was not converted"
+          "detail": "item 'additionalinfo_pronouns' is marked as a 'push-button' but carries answers, so it was converted as an ordinary question"
         },
         {
-          "code": "GAP-ITEM-SKIPPED",
+          "code": "GAP-NESTED-LEAF",
+          "severity": "lossy",
+          "where": "item[1].item[1]",
+          "detail": "item 'additionalinfo_pronouns' declares type 'choice' and has 1 child item(s); the children were converted and the item's own answer was dropped"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-ON-CONTAINER",
+          "severity": "lossy",
+          "where": "item[1].item[1].item[0]",
+          "detail": "the condition asks whether 'additionalinfo_pronouns' has an answer, but that question was converted to a group because it had child questions; the condition could not be carried over, so the item is always applicable"
+        },
+        {
+          "code": "GAP-ITEMCONTROL-UNKNOWN",
           "severity": "informational",
           "where": "item[1].item[2]",
-          "detail": "item 'additionalinfo_preferredlanguage' is a push-button, not a question; it was not converted"
+          "detail": "item 'additionalinfo_preferredlanguage' is marked as a 'push-button' but carries answers, so it was converted as an ordinary question"
         },
         {
-          "code": "GAP-ITEM-SKIPPED",
+          "code": "GAP-NESTED-LEAF",
+          "severity": "lossy",
+          "where": "item[1].item[2]",
+          "detail": "item 'additionalinfo_preferredlanguage' declares type 'choice' and has 2 child item(s); the children were converted and the item's own answer was dropped"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-ON-CONTAINER",
+          "severity": "lossy",
+          "where": "item[1].item[2].item[0]",
+          "detail": "the condition asks whether 'additionalinfo_preferredlanguage' has an answer, but that question was converted to a group because it had child questions; the condition could not be carried over, so the item is always applicable"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[1].item[2].item[1]",
+          "detail": "item 'additionalinfo_preferredlanguage_translatorrequired' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[1].item[2].item[1]",
+          "detail": "FHIR does not bound how many answers 'additionalinfo_preferredlanguage_translatorrequired' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-ON-CONTAINER",
+          "severity": "lossy",
+          "where": "item[1].item[2].item[1]",
+          "detail": "the condition asks whether 'additionalinfo_preferredlanguage' has an answer, but that question was converted to a group because it had child questions; the condition could not be carried over, so the item is always applicable"
+        },
+        {
+          "code": "GAP-ITEMCONTROL-UNKNOWN",
           "severity": "informational",
           "where": "item[1].item[3]",
-          "detail": "item 'additionalinfo_bestmethodofcontact' is a push-button, not a question; it was not converted"
+          "detail": "item 'additionalinfo_bestmethodofcontact' is marked as a 'push-button' but carries answers, so it was converted as an ordinary question"
+        },
+        {
+          "code": "GAP-NESTED-LEAF",
+          "severity": "lossy",
+          "where": "item[1].item[3]",
+          "detail": "item 'additionalinfo_bestmethodofcontact' declares type 'choice' and has 1 child item(s); the children were converted and the item's own answer was dropped"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[1].item[3].item[0]",
+          "detail": "item 'additionalinfo_bestmethodofcontact_voicemails' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[1].item[3].item[0]",
+          "detail": "FHIR does not bound how many answers 'additionalinfo_bestmethodofcontact_voicemails' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-ON-CONTAINER",
+          "severity": "lossy",
+          "where": "item[1].item[3].item[0]",
+          "detail": "the condition asks whether 'additionalinfo_bestmethodofcontact' has an answer, but that question was converted to a group because it had child questions; the condition could not be carried over, so the item is always applicable"
         },
         {
           "code": "GAP-REPEATS-LEAF",
@@ -649,16 +1274,52 @@
           "detail": "item 'additionalinfo_preferredname_select' accepts several answers; it became a field of type 'array of string'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[1].item[4]",
+          "detail": "FHIR does not bound how many answers 'additionalinfo_preferredname_select' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-ARRAY",
+          "severity": "informational",
+          "where": "item[1].item[5]",
+          "detail": "the condition asks whether any of the answers of 'additionalinfo_preferredname_select' equals the value; it was written as a membership test because FHIR's '=' means 'at least one answer equals'"
+        },
+        {
           "code": "GAP-REPEATS-LEAF",
           "severity": "lossy",
           "where": "item[1].item[6]",
           "detail": "item 'additionalinfo_alternatecontact_select' accepts several answers; it became a field of type 'array of string'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[1].item[6]",
+          "detail": "FHIR does not bound how many answers 'additionalinfo_alternatecontact_select' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-ARRAY",
+          "severity": "informational",
+          "where": "item[1].item[7]",
+          "detail": "the condition asks whether any of the answers of 'additionalinfo_alternatecontact_select' equals the value; it was written as a membership test because FHIR's '=' means 'at least one answer equals'"
+        },
+        {
           "code": "GAP-CONSTRAINT-REGEX-DIALECT",
           "severity": "informational",
           "where": "item[1].item[8]",
           "detail": "the constraint 'Must be a valid phone number' became a 'pattern' constraint; the source expression is ECMA-flavoured and the pattern is interpreted as RE2"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-ARRAY",
+          "severity": "informational",
+          "where": "item[1].item[8]",
+          "detail": "the condition asks whether any of the answers of 'additionalinfo_alternatecontact_select' equals the value; it was written as a membership test because FHIR's '=' means 'at least one answer equals'"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-ARRAY",
+          "severity": "informational",
+          "where": "item[1].item[9]",
+          "detail": "the condition asks whether any of the answers of 'additionalinfo_alternatecontact_select' equals the value; it was written as a membership test because FHIR's '=' means 'at least one answer equals'"
         },
         {
           "code": "GAP-CHOICE-SYSTEM",
@@ -673,10 +1334,22 @@
           "detail": "option 'N' is qualified by the system 'http://terminology.hl7.org/CodeSystem/v2-0532'; FormScript's option keys are bare strings"
         },
         {
+          "code": "GAP-ENABLEWHEN-ARRAY",
+          "severity": "informational",
+          "where": "item[1].item[10]",
+          "detail": "the condition asks whether any of the answers of 'additionalinfo_alternatecontact_select' equals the value; it was written as a membership test because FHIR's '=' means 'at least one answer equals'"
+        },
+        {
           "code": "GAP-REPEATS-LEAF",
           "severity": "lossy",
           "where": "item[1].item[11]",
           "detail": "item 'additionalinfo_unsafecontacts_select' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[1].item[11]",
+          "detail": "FHIR does not bound how many answers 'additionalinfo_unsafecontacts_select' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
         },
         {
           "code": "GAP-REPEATS-LEAF",
@@ -685,16 +1358,82 @@
           "detail": "item 'additionalinfo_unsafecontacts_speakwithpatientdirectly' accepts several answers; it became a field of type 'array of string'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[1].item[12]",
+          "detail": "FHIR does not bound how many answers 'additionalinfo_unsafecontacts_speakwithpatientdirectly' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-ARRAY",
+          "severity": "informational",
+          "where": "item[1].item[12]",
+          "detail": "the condition asks whether any of the answers of 'additionalinfo_unsafecontacts_select' equals the value; it was written as a membership test because FHIR's '=' means 'at least one answer equals'"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-ARRAY",
+          "severity": "informational",
+          "where": "item[1].item[13]",
+          "detail": "the condition asks whether any of the answers of 'additionalinfo_unsafecontacts_select' equals the value; it was written as a membership test because FHIR's '=' means 'at least one answer equals'"
+        },
+        {
           "code": "GAP-REPEATS-LEAF",
           "severity": "lossy",
           "where": "item[1].item[14]",
           "detail": "item 'additionalinfo_accessibilityconcernsordisability_selectt' accepts several answers; it became a field of type 'array of string'"
         },
         {
-          "code": "GAP-ITEM-SKIPPED",
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[1].item[14]",
+          "detail": "FHIR does not bound how many answers 'additionalinfo_accessibilityconcernsordisability_selectt' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
+          "code": "GAP-ITEMCONTROL-UNKNOWN",
           "severity": "informational",
           "where": "item[1].item[15]",
-          "detail": "item 'additionalinfo_accessibilityconcernsordisability' is a push-button, not a question; it was not converted"
+          "detail": "item 'additionalinfo_accessibilityconcernsordisability' is marked as a 'push-button' but carries answers, so it was converted as an ordinary question"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[1].item[15]",
+          "detail": "option '129839007' is qualified by the system 'http://snomed.info/sct'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[1].item[15]",
+          "detail": "option '301621006' is qualified by the system 'http://snomed.info/sct'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[1].item[15]",
+          "detail": "option '105503008' is qualified by the system 'http://snomed.info/sct'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[1].item[15]",
+          "detail": "option '15188001' is qualified by the system 'http://snomed.info/sct'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[1].item[15]",
+          "detail": "item 'additionalinfo_accessibilityconcernsordisability' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[1].item[15]",
+          "detail": "FHIR does not bound how many answers 'additionalinfo_accessibilityconcernsordisability' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-ARRAY",
+          "severity": "informational",
+          "where": "item[1].item[15]",
+          "detail": "the condition asks whether any of the answers of 'additionalinfo_accessibilityconcernsordisability_selectt' equals the value; it was written as a membership test because FHIR's '=' means 'at least one answer equals'"
         },
         {
           "code": "GAP-REPEATS-LEAF",
@@ -703,10 +1442,28 @@
           "detail": "item 'additionalinfo_specialconsiderations_select' accepts several answers; it became a field of type 'array of string'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[1].item[16]",
+          "detail": "FHIR does not bound how many answers 'additionalinfo_specialconsiderations_select' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-ARRAY",
+          "severity": "informational",
+          "where": "item[1].item[17]",
+          "detail": "the condition asks whether any of the answers of 'additionalinfo_specialconsiderations_select' equals the value; it was written as a membership test because FHIR's '=' means 'at least one answer equals'"
+        },
+        {
           "code": "GAP-REPEATS-LEAF",
           "severity": "lossy",
           "where": "item[1].item[18]",
           "detail": "item 'additionalinfo_sendcopiestoadditionalproviders' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[1].item[18]",
+          "detail": "FHIR does not bound how many answers 'additionalinfo_sendcopiestoadditionalproviders' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
         },
         {
           "code": "GAP-NESTED-LEAF",
@@ -715,16 +1472,52 @@
           "detail": "item 'additionalinfo_sendcopiestoadditionalproviders_names' declares type 'string' and has 2 child item(s); the children were converted and the item's own answer was dropped"
         },
         {
+          "code": "GAP-ENABLEWHEN-ARRAY",
+          "severity": "informational",
+          "where": "item[1].item[19]",
+          "detail": "the condition asks whether any of the answers of 'additionalinfo_sendcopiestoadditionalproviders' equals the value; it was written as a membership test because FHIR's '=' means 'at least one answer equals'"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-ARRAY",
+          "severity": "informational",
+          "where": "item[1].item[19].item[0]",
+          "detail": "the condition asks whether any of the answers of 'additionalinfo_sendcopiestoadditionalproviders' equals the value; it was written as a membership test because FHIR's '=' means 'at least one answer equals'"
+        },
+        {
           "code": "GAP-REPEATS-LEAF",
           "severity": "lossy",
           "where": "item[1].item[19].item[1]",
           "detail": "item 'additionalinfo_sendcopiestoadditionalproviders_ispcp' accepts several answers; it became a field of type 'array of string'"
         },
         {
-          "code": "GAP-ITEM-SKIPPED",
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[1].item[19].item[1]",
+          "detail": "FHIR does not bound how many answers 'additionalinfo_sendcopiestoadditionalproviders_ispcp' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-ARRAY",
+          "severity": "informational",
+          "where": "item[1].item[19].item[1]",
+          "detail": "the condition asks whether any of the answers of 'additionalinfo_sendcopiestoadditionalproviders' equals the value; it was written as a membership test because FHIR's '=' means 'at least one answer equals'"
+        },
+        {
+          "code": "GAP-ITEMCONTROL-UNKNOWN",
           "severity": "informational",
           "where": "item[2].item[0].item[0]",
-          "detail": "item 'referral_requestedpriority' is a push-button, not a question; it was not converted"
+          "detail": "item 'referral_requestedpriority' is marked as a 'push-button' but carries answers, so it was converted as an ordinary question"
+        },
+        {
+          "code": "GAP-NESTED-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[0].item[0]",
+          "detail": "item 'referral_requestedpriority' declares type 'choice' and has 1 child item(s); the children were converted and the item's own answer was dropped"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-ON-CONTAINER",
+          "severity": "lossy",
+          "where": "item[2].item[0].item[0].item[0]",
+          "detail": "the condition asks whether 'referral_requestedpriority' has an answer, but that question was converted to a group because it had child questions; the condition could not be carried over, so the item is always applicable"
         },
         {
           "code": "GAP-CHOICE-SYSTEM",
@@ -739,6 +1532,12 @@
           "detail": "item 'referral_secondopinion' accepts several answers; it became a field of type 'array of enum'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[0].item[1]",
+          "detail": "FHIR does not bound how many answers 'referral_secondopinion' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-EXTENSION",
           "severity": "informational",
           "where": "item[2].item[0].item[1]",
@@ -749,6 +1548,12 @@
           "severity": "informational",
           "where": "item[2].item[0].item[2]",
           "detail": "the condition compares against the coding '77406008' from the system 'http://snomed.info/sct'; the system was dropped"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-ARRAY",
+          "severity": "informational",
+          "where": "item[2].item[0].item[2]",
+          "detail": "the condition asks whether any of the answers of 'referral_secondopinion' equals the value; it was written as a membership test because FHIR's '=' means 'at least one answer equals'"
         },
         {
           "code": "GAP-CALCULATED",
@@ -781,10 +1586,22 @@
           "detail": "item '223886162384' accepts several answers; it became a field of type 'array of enum'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[1]",
+          "detail": "FHIR does not bound how many answers '223886162384' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-ENABLEWHEN-CODING",
           "severity": "informational",
           "where": "item[2].item[1].item[2]",
           "detail": "the condition compares against the coding '20001' from the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; the system was dropped"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-ARRAY",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2]",
+          "detail": "the condition asks whether any of the answers of '223886162384' equals the value; it was written as a membership test because FHIR's '=' means 'at least one answer equals'"
         },
         {
           "code": "GAP-CHOICE-SYSTEM",
@@ -799,6 +1616,12 @@
           "detail": "item '720409326878' accepts several answers; it became a field of type 'array of enum'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[0]",
+          "detail": "FHIR does not bound how many answers '720409326878' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-CHOICE-SYSTEM",
           "severity": "informational",
           "where": "item[2].item[1].item[2].item[1]",
@@ -809,6 +1632,12 @@
           "severity": "lossy",
           "where": "item[2].item[1].item[2].item[1]",
           "detail": "item '960455115596' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[1]",
+          "detail": "FHIR does not bound how many answers '960455115596' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
         },
         {
           "code": "GAP-CHOICE-SYSTEM",
@@ -823,10 +1652,22 @@
           "detail": "item '297634898828' accepts several answers; it became a field of type 'array of enum'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[2]",
+          "detail": "FHIR does not bound how many answers '297634898828' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-ENABLEWHEN-CODING",
           "severity": "informational",
           "where": "item[2].item[1].item[2].item[3]",
           "detail": "the condition compares against the coding '20005' from the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; the system was dropped"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-ARRAY",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[3]",
+          "detail": "the condition asks whether any of the answers of '297634898828' equals the value; it was written as a membership test because FHIR's '=' means 'at least one answer equals'"
         },
         {
           "code": "GAP-CHOICE-SYSTEM",
@@ -841,6 +1682,12 @@
           "detail": "item '165530569567' accepts several answers; it became a field of type 'array of enum'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[3].item[0]",
+          "detail": "FHIR does not bound how many answers '165530569567' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-CHOICE-SYSTEM",
           "severity": "informational",
           "where": "item[2].item[1].item[2].item[3].item[1]",
@@ -851,6 +1698,12 @@
           "severity": "lossy",
           "where": "item[2].item[1].item[2].item[3].item[1]",
           "detail": "item '286552421895' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[3].item[1]",
+          "detail": "FHIR does not bound how many answers '286552421895' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
         },
         {
           "code": "GAP-CHOICE-SYSTEM",
@@ -865,6 +1718,12 @@
           "detail": "item '910527687300' accepts several answers; it became a field of type 'array of enum'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[3].item[2]",
+          "detail": "FHIR does not bound how many answers '910527687300' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-CHOICE-SYSTEM",
           "severity": "informational",
           "where": "item[2].item[1].item[2].item[3].item[3]",
@@ -875,6 +1734,12 @@
           "severity": "lossy",
           "where": "item[2].item[1].item[2].item[3].item[3]",
           "detail": "item '657824763133' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[3].item[3]",
+          "detail": "FHIR does not bound how many answers '657824763133' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
         },
         {
           "code": "GAP-CHOICE-SYSTEM",
@@ -889,6 +1754,12 @@
           "detail": "item '992743200182' accepts several answers; it became a field of type 'array of enum'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[3].item[4]",
+          "detail": "FHIR does not bound how many answers '992743200182' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-CHOICE-SYSTEM",
           "severity": "informational",
           "where": "item[2].item[1].item[2].item[4]",
@@ -899,6 +1770,12 @@
           "severity": "lossy",
           "where": "item[2].item[1].item[2].item[4]",
           "detail": "item '894277763438' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[4]",
+          "detail": "FHIR does not bound how many answers '894277763438' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
         },
         {
           "code": "GAP-CHOICE-SYSTEM",
@@ -913,10 +1790,22 @@
           "detail": "item '279226023495' accepts several answers; it became a field of type 'array of enum'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[5]",
+          "detail": "FHIR does not bound how many answers '279226023495' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-ENABLEWHEN-CODING",
           "severity": "informational",
           "where": "item[2].item[1].item[2].item[6]",
           "detail": "the condition compares against the coding '20007' from the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; the system was dropped"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-ARRAY",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[6]",
+          "detail": "the condition asks whether any of the answers of '279226023495' equals the value; it was written as a membership test because FHIR's '=' means 'at least one answer equals'"
         },
         {
           "code": "GAP-CHOICE-SYSTEM",
@@ -931,6 +1820,12 @@
           "detail": "item '671328703851' accepts several answers; it became a field of type 'array of enum'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[6].item[0]",
+          "detail": "FHIR does not bound how many answers '671328703851' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-CHOICE-SYSTEM",
           "severity": "informational",
           "where": "item[2].item[1].item[2].item[6].item[1]",
@@ -941,6 +1836,12 @@
           "severity": "lossy",
           "where": "item[2].item[1].item[2].item[6].item[1]",
           "detail": "item '423992261841' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[6].item[1]",
+          "detail": "FHIR does not bound how many answers '423992261841' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
         },
         {
           "code": "GAP-CHOICE-SYSTEM",
@@ -955,6 +1856,12 @@
           "detail": "item '419924239187' accepts several answers; it became a field of type 'array of enum'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[6].item[2]",
+          "detail": "FHIR does not bound how many answers '419924239187' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-CHOICE-SYSTEM",
           "severity": "informational",
           "where": "item[2].item[1].item[2].item[6].item[3]",
@@ -965,6 +1872,12 @@
           "severity": "lossy",
           "where": "item[2].item[1].item[2].item[6].item[3]",
           "detail": "item '731054417270' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[6].item[3]",
+          "detail": "FHIR does not bound how many answers '731054417270' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
         },
         {
           "code": "GAP-CHOICE-SYSTEM",
@@ -979,6 +1892,12 @@
           "detail": "item '235876421044' accepts several answers; it became a field of type 'array of enum'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[6].item[4]",
+          "detail": "FHIR does not bound how many answers '235876421044' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-CHOICE-SYSTEM",
           "severity": "informational",
           "where": "item[2].item[1].item[2].item[7]",
@@ -989,6 +1908,12 @@
           "severity": "lossy",
           "where": "item[2].item[1].item[2].item[7]",
           "detail": "item '374742834400' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[7]",
+          "detail": "FHIR does not bound how many answers '374742834400' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
         },
         {
           "code": "GAP-CHOICE-SYSTEM",
@@ -1003,10 +1928,22 @@
           "detail": "item '159161544747' accepts several answers; it became a field of type 'array of enum'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[8]",
+          "detail": "FHIR does not bound how many answers '159161544747' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-ENABLEWHEN-CODING",
           "severity": "informational",
           "where": "item[2].item[1].item[2].item[9]",
           "detail": "the condition compares against the coding '20009' from the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; the system was dropped"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-ARRAY",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[9]",
+          "detail": "the condition asks whether any of the answers of '159161544747' equals the value; it was written as a membership test because FHIR's '=' means 'at least one answer equals'"
         },
         {
           "code": "GAP-CHOICE-SYSTEM",
@@ -1021,6 +1958,12 @@
           "detail": "item '814218498309' accepts several answers; it became a field of type 'array of enum'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[9].item[0]",
+          "detail": "FHIR does not bound how many answers '814218498309' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-CHOICE-SYSTEM",
           "severity": "informational",
           "where": "item[2].item[1].item[2].item[9].item[1]",
@@ -1031,6 +1974,12 @@
           "severity": "lossy",
           "where": "item[2].item[1].item[2].item[9].item[1]",
           "detail": "item '307107493993' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[9].item[1]",
+          "detail": "FHIR does not bound how many answers '307107493993' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
         },
         {
           "code": "GAP-CHOICE-SYSTEM",
@@ -1045,6 +1994,12 @@
           "detail": "item '805303414102' accepts several answers; it became a field of type 'array of enum'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[9].item[2]",
+          "detail": "FHIR does not bound how many answers '805303414102' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-CHOICE-SYSTEM",
           "severity": "informational",
           "where": "item[2].item[1].item[2].item[9].item[3]",
@@ -1055,6 +2010,12 @@
           "severity": "lossy",
           "where": "item[2].item[1].item[2].item[9].item[3]",
           "detail": "item '193586908489' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[9].item[3]",
+          "detail": "FHIR does not bound how many answers '193586908489' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
         },
         {
           "code": "GAP-CHOICE-SYSTEM",
@@ -1069,10 +2030,22 @@
           "detail": "item '918517139023' accepts several answers; it became a field of type 'array of enum'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[10]",
+          "detail": "FHIR does not bound how many answers '918517139023' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-ENABLEWHEN-CODING",
           "severity": "informational",
           "where": "item[2].item[1].item[2].item[11]",
           "detail": "the condition compares against the coding '20010' from the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; the system was dropped"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-ARRAY",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[11]",
+          "detail": "the condition asks whether any of the answers of '918517139023' equals the value; it was written as a membership test because FHIR's '=' means 'at least one answer equals'"
         },
         {
           "code": "GAP-CHOICE-SYSTEM",
@@ -1087,6 +2060,12 @@
           "detail": "item '924189648184' accepts several answers; it became a field of type 'array of enum'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[11].item[0]",
+          "detail": "FHIR does not bound how many answers '924189648184' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-CHOICE-SYSTEM",
           "severity": "informational",
           "where": "item[2].item[1].item[2].item[11].item[1]",
@@ -1097,6 +2076,12 @@
           "severity": "lossy",
           "where": "item[2].item[1].item[2].item[11].item[1]",
           "detail": "item '857163514910' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[11].item[1]",
+          "detail": "FHIR does not bound how many answers '857163514910' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
         },
         {
           "code": "GAP-CHOICE-SYSTEM",
@@ -1111,10 +2096,22 @@
           "detail": "item '892165959617' accepts several answers; it became a field of type 'array of enum'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[11].item[2]",
+          "detail": "FHIR does not bound how many answers '892165959617' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-ENABLEWHEN-CODING",
           "severity": "informational",
           "where": "item[2].item[1].item[2].item[11].item[3]",
           "detail": "the condition compares against the coding '20028' from the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; the system was dropped"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-ARRAY",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[11].item[3]",
+          "detail": "the condition asks whether any of the answers of '892165959617' equals the value; it was written as a membership test because FHIR's '=' means 'at least one answer equals'"
         },
         {
           "code": "GAP-REPEATS-LEAF",
@@ -1123,16 +2120,34 @@
           "detail": "item '373435981917' accepts several answers; it became a field of type 'array of string'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[11].item[3].item[0]",
+          "detail": "FHIR does not bound how many answers '373435981917' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-REPEATS-LEAF",
           "severity": "lossy",
           "where": "item[2].item[1].item[2].item[11].item[3].item[1]",
           "detail": "item '434394942688' accepts several answers; it became a field of type 'array of string'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[11].item[3].item[1]",
+          "detail": "FHIR does not bound how many answers '434394942688' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-REPEATS-LEAF",
           "severity": "lossy",
           "where": "item[2].item[1].item[2].item[11].item[3].item[2]",
           "detail": "item '913594478162' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[11].item[3].item[2]",
+          "detail": "FHIR does not bound how many answers '913594478162' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
         },
         {
           "code": "GAP-CHOICE-SYSTEM",
@@ -1147,6 +2162,12 @@
           "detail": "item '992682216482' accepts several answers; it became a field of type 'array of enum'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[12]",
+          "detail": "FHIR does not bound how many answers '992682216482' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-CHOICE-SYSTEM",
           "severity": "informational",
           "where": "item[2].item[1].item[2].item[13]",
@@ -1159,10 +2180,22 @@
           "detail": "item 'cardiology_referral_services_cardiactesting_other' accepts several answers; it became a field of type 'array of enum'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[13]",
+          "detail": "FHIR does not bound how many answers 'cardiology_referral_services_cardiactesting_other' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-ENABLEWHEN-CODING",
           "severity": "informational",
           "where": "item[2].item[1].item[2].item[14]",
           "detail": "the condition compares against the coding 'OTH' from the system 'http://terminology.hl7.org/CodeSystem/v3-NullFlavor'; the system was dropped"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-ARRAY",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[14]",
+          "detail": "the condition asks whether any of the answers of 'cardiology_referral_services_cardiactesting_other' equals the value; it was written as a membership test because FHIR's '=' means 'at least one answer equals'"
         },
         {
           "code": "GAP-CHOICE-SYSTEM",
@@ -1177,6 +2210,12 @@
           "detail": "item '785727177547' accepts several answers; it became a field of type 'array of enum'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[1].item[3]",
+          "detail": "FHIR does not bound how many answers '785727177547' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-CHOICE-SYSTEM",
           "severity": "informational",
           "where": "item[2].item[2].item[0]",
@@ -1187,6 +2226,12 @@
           "severity": "lossy",
           "where": "item[2].item[2].item[0]",
           "detail": "item '219569805461' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[2].item[0]",
+          "detail": "FHIR does not bound how many answers '219569805461' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
         },
         {
           "code": "GAP-CHOICE-SYSTEM",
@@ -1201,6 +2246,12 @@
           "detail": "item '571934328499' accepts several answers; it became a field of type 'array of enum'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[2].item[1]",
+          "detail": "FHIR does not bound how many answers '571934328499' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-CHOICE-SYSTEM",
           "severity": "informational",
           "where": "item[2].item[2].item[2]",
@@ -1211,6 +2262,12 @@
           "severity": "lossy",
           "where": "item[2].item[2].item[2]",
           "detail": "item '459737733395' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[2].item[2]",
+          "detail": "FHIR does not bound how many answers '459737733395' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
         },
         {
           "code": "GAP-CHOICE-SYSTEM",
@@ -1225,6 +2282,12 @@
           "detail": "item '929919815516' accepts several answers; it became a field of type 'array of enum'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[2].item[3]",
+          "detail": "FHIR does not bound how many answers '929919815516' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-CHOICE-SYSTEM",
           "severity": "informational",
           "where": "item[2].item[2].item[4]",
@@ -1235,6 +2298,12 @@
           "severity": "lossy",
           "where": "item[2].item[2].item[4]",
           "detail": "item '832263816528' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[2].item[4]",
+          "detail": "FHIR does not bound how many answers '832263816528' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
         },
         {
           "code": "GAP-CHOICE-SYSTEM",
@@ -1249,6 +2318,12 @@
           "detail": "item '803760213460' accepts several answers; it became a field of type 'array of enum'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[2].item[5]",
+          "detail": "FHIR does not bound how many answers '803760213460' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-CHOICE-SYSTEM",
           "severity": "informational",
           "where": "item[2].item[2].item[6]",
@@ -1259,6 +2334,12 @@
           "severity": "lossy",
           "where": "item[2].item[2].item[6]",
           "detail": "item '129767162379' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[2].item[6]",
+          "detail": "FHIR does not bound how many answers '129767162379' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
         },
         {
           "code": "GAP-CHOICE-SYSTEM",
@@ -1273,6 +2354,12 @@
           "detail": "item '116150628533' accepts several answers; it became a field of type 'array of enum'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[2].item[7]",
+          "detail": "FHIR does not bound how many answers '116150628533' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-CHOICE-SYSTEM",
           "severity": "informational",
           "where": "item[2].item[2].item[8]",
@@ -1283,6 +2370,12 @@
           "severity": "lossy",
           "where": "item[2].item[2].item[8]",
           "detail": "item '513825527027' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[2].item[8]",
+          "detail": "FHIR does not bound how many answers '513825527027' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
         },
         {
           "code": "GAP-CHOICE-SYSTEM",
@@ -1297,6 +2390,12 @@
           "detail": "item '975075898688' accepts several answers; it became a field of type 'array of enum'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[2].item[9]",
+          "detail": "FHIR does not bound how many answers '975075898688' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-CHOICE-SYSTEM",
           "severity": "informational",
           "where": "item[2].item[2].item[10]",
@@ -1307,6 +2406,12 @@
           "severity": "lossy",
           "where": "item[2].item[2].item[10]",
           "detail": "item '704148928571' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[2].item[10]",
+          "detail": "FHIR does not bound how many answers '704148928571' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
         },
         {
           "code": "GAP-CHOICE-SYSTEM",
@@ -1321,6 +2426,12 @@
           "detail": "item '886489617115' accepts several answers; it became a field of type 'array of enum'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[2].item[11]",
+          "detail": "FHIR does not bound how many answers '886489617115' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-CHOICE-SYSTEM",
           "severity": "informational",
           "where": "item[2].item[2].item[12]",
@@ -1333,10 +2444,22 @@
           "detail": "item '621745958993' accepts several answers; it became a field of type 'array of enum'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[2].item[12]",
+          "detail": "FHIR does not bound how many answers '621745958993' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-ENABLEWHEN-CODING",
           "severity": "informational",
           "where": "item[2].item[2].item[13]",
           "detail": "the condition compares against the coding '20044' from the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; the system was dropped"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-ARRAY",
+          "severity": "informational",
+          "where": "item[2].item[2].item[13]",
+          "detail": "the condition asks whether any of the answers of '621745958993' equals the value; it was written as a membership test because FHIR's '=' means 'at least one answer equals'"
         },
         {
           "code": "GAP-CHOICE-SYSTEM",
@@ -1351,6 +2474,12 @@
           "detail": "item '197975129599' accepts several answers; it became a field of type 'array of enum'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[2].item[14]",
+          "detail": "FHIR does not bound how many answers '197975129599' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-CHOICE-SYSTEM",
           "severity": "informational",
           "where": "item[2].item[2].item[15]",
@@ -1361,6 +2490,12 @@
           "severity": "lossy",
           "where": "item[2].item[2].item[15]",
           "detail": "item '675849150752' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[2].item[15]",
+          "detail": "FHIR does not bound how many answers '675849150752' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
         },
         {
           "code": "GAP-CHOICE-SYSTEM",
@@ -1375,10 +2510,22 @@
           "detail": "item '721982740516' accepts several answers; it became a field of type 'array of enum'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[2].item[2].item[16]",
+          "detail": "FHIR does not bound how many answers '721982740516' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-ENABLEWHEN-CODING",
           "severity": "informational",
           "where": "item[2].item[2].item[17]",
           "detail": "the condition compares against the coding 'OTH' from the system 'http://terminology.hl7.org/CodeSystem/v3-NullFlavor'; the system was dropped"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-ARRAY",
+          "severity": "informational",
+          "where": "item[2].item[2].item[17]",
+          "detail": "the condition asks whether any of the answers of '721982740516' equals the value; it was written as a membership test because FHIR's '=' means 'at least one answer equals'"
         },
         {
           "code": "GAP-REPEATS-LEAF",
@@ -1387,10 +2534,28 @@
           "detail": "item 'cpp_separate' accepts several answers; it became a field of type 'array of string'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[3].item[0]",
+          "detail": "FHIR does not bound how many answers 'cpp_separate' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-REPEATS-LEAF",
           "severity": "lossy",
           "where": "item[4].item[0]",
           "detail": "item 'preferredconsultlocation_selector' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[4].item[0]",
+          "detail": "FHIR does not bound how many answers 'preferredconsultlocation_selector' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-ARRAY",
+          "severity": "informational",
+          "where": "item[4].item[1]",
+          "detail": "the condition asks whether any of the answers of 'preferredconsultlocation_selector' equals the value; it was written as a membership test because FHIR's '=' means 'at least one answer equals'"
         },
         {
           "code": "GAP-REPEATS-LEAF",
@@ -1399,10 +2564,22 @@
           "detail": "item 'preferredconsultlocation_willingtotravel' accepts several answers; it became a field of type 'array of string'"
         },
         {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[4].item[2]",
+          "detail": "FHIR does not bound how many answers 'preferredconsultlocation_willingtotravel' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
+        },
+        {
           "code": "GAP-REPEATS-LEAF",
           "severity": "lossy",
           "where": "item[5].item[0]",
           "detail": "item 'supportingdocumentation_details' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-ARRAY-BOUND",
+          "severity": "informational",
+          "where": "item[5].item[0]",
+          "detail": "FHIR does not bound how many answers 'supportingdocumentation_details' may take; FormScript's cost model needs a bound on any iterated collection, so the array was declared as array(0..100)"
         },
         {
           "code": "GAP-TYPE-ATTACHMENT",
@@ -1600,6 +2777,17 @@
       "itemCount": 4,
       "fieldCount": 3,
       "outputCount": 1,
+      "paths": {
+        "medications_table": "medications_table",
+        "medication": "medications_table.medication",
+        "strength": "medications_table.strength",
+        "rxcui": "medications_table.rxcui"
+      },
+      "types": {
+        "medication": "string",
+        "strength": "string",
+        "rxcui": "string"
+      },
       "gaps": [
         {
           "code": "GAP-REPEAT-MAX",
