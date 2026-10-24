@@ -21,11 +21,15 @@ export function isAbsent(value: unknown): value is Absence {
 }
 
 /**
- * Whether a value is `empty` (Spec-5.4): `null`, a zero-length string, an
- * empty array, or an empty choice. `0` and `false` are **not** empty.
+ * Whether a value is `empty` (Spec-6.28): an absent value — `null` or
+ * `inapplicable` — a zero-length string, or an empty array. `0` and `false` are
+ * **not** empty.
+ *
+ * Both absences are empty, because a question that does not apply holds nothing.
+ * `isAbsent` answers the same question for the absences alone.
  */
 export function isEmpty(value: unknown): boolean {
-  if (value === UNKNOWN) return true;
+  if (value === UNKNOWN || value === INAPPLICABLE) return true;
   if (typeof value === 'string') return value.length === 0;
   if (Array.isArray(value)) return value.length === 0;
   if (value !== null && typeof value === 'object' && 'length' in value) {

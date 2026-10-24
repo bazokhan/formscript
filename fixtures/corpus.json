@@ -1,6 +1,6 @@
 {
   "description": "Every converted questionnaire in the corpus, with the output document this implementation produces for it, and the filled run that gives every field a value. Two implementations that disagree here disagree about the language.",
-  "specRevision": 13,
+  "specRevision": 14,
   "documents": [
     {
       "corpus": "fhir",
@@ -14646,20 +14646,6 @@
         "nme1.nme1_4": null,
         "nme7.nme7_1.nme7_1_8": null,
         "nme7.nme7_1.ExternalDataFor_nme7_1_9": null,
-        "nme7.nme7_1.nme7_1_1": null,
-        "nme7.nme7_1.nme7_1_2": null,
-        "nme7.nme7_1.nme7_1_3": null,
-        "nme7.nme7_1.nme7_1_4": null,
-        "nme7.nme7_2.nme7_2_1": null,
-        "nme7.nme7_2.nme7_2_2": null,
-        "nme7.nme7_2.nme7_2_3": null,
-        "nme7.nme7_2.nme7_2_4": null,
-        "nme8.nme8_1": null,
-        "nme8.nme8_4": null,
-        "nme8.nme8_5": null,
-        "nme8.nme8_6": null,
-        "nme8.nme8_2": null,
-        "nme8.nme8_3": null,
         "nme3.nme3_1": null,
         "nme3.nme3_2": null,
         "nme3.nme3_3.nme3_3_4": null,
