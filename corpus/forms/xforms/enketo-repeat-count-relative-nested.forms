@@ -33,14 +33,9 @@ form enketo_repeat_count_relative_nested version = "1.0", title = "relative repe
       }
     }
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     count_: integer
     rep1.rep1_2.rep2.rep2_2: array
     rep1.rep1_2: array
-    instanceID: string
   }
 }

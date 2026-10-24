@@ -17,13 +17,8 @@ form enketo_dynamic_required version = "1.0", title = "Dynamic Required Fields" 
     label = t("num")
     required = len(txt) > 0
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     txt: string
     num: integer
-    instanceID: string
   }
 }

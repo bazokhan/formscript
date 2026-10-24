@@ -1076,3 +1076,32 @@ describe('Spec-7.9 — the default maximum of a repeat', () => {
     expect(overflow.diagnostics.map((entry) => entry.code)).toContain('E-BOUND-05');
   });
 });
+
+describe('Spec-6.54 — the position of the current element', () => {
+  it('numbers the elements of a repeat from one', () => {
+    const engine = engineOf(`
+      form demo version = "1.0" {
+        repeat rows {
+          max = 4
+          field name { type = string }
+          field index { type = integer, value = position() }
+        }
+      }
+    `);
+    engine.mutateRepeat(['rows'], { op: 'add' });
+    engine.mutateRepeat(['rows'], { op: 'add' });
+    engine.mutateRepeat(['rows'], { op: 'add' });
+    expect(engine.valueOf(['rows', '0', 'index'])).toEqual(Decimal.fromInt(1n));
+    expect(engine.valueOf(['rows', '1', 'index'])).toEqual(Decimal.fromInt(2n));
+    expect(engine.valueOf(['rows', '2', 'index'])).toEqual(Decimal.fromInt(3n));
+  });
+
+  it('has no position outside a repeat', () => {
+    const engine = engineOf(`
+      form demo version = "1.0" {
+        field index { type = integer, value = position() }
+      }
+    `);
+    expect(engine.valueOf(['index'])).toBe(ERROR);
+  });
+});

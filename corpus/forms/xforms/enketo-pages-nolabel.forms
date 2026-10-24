@@ -14,13 +14,8 @@ form enketo_pages_nolabel version = "1.0", title = "test survey" {
       type = string
     }
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     page1.note1: string
     page2.text1: string
-    instanceID: string
   }
 }

@@ -27,12 +27,7 @@ form enketo_itemset_repeat_relevant_current_old version = "1.0", title = "repeat
       }
     }
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     rep.rep_2: array
-    instanceID: string
   }
 }

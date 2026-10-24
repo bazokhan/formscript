@@ -18,6 +18,8 @@ export interface BuiltinContext {
   isActive?(path: readonly string[]): boolean;
   shadow?(path: readonly string[]): unknown;
   isOverridden?(path: readonly string[]): boolean;
+  /** The 1-based position of the current element within its repeat (Spec-6.54). */
+  position?(): number | null;
 }
 
 export type Builtin = (args: readonly unknown[]) => unknown;
@@ -592,6 +594,13 @@ export function builtinsFor(context: BuiltinContext): Record<string, Builtin> {
     isActive: (args) => context.isActive?.(args[0] as string[]) ?? true,
     shadow: (args) => normalizeValue(context.shadow?.(args[0] as string[]) ?? UNKNOWN),
     isOverridden: (args) => context.isOverridden?.(args[0] as string[]) ?? false,
+
+    /* CONTEXT */
+    position: () => {
+      const position = context.position?.() ?? null;
+      if (position === null) return ERROR;
+      return Decimal.fromInt(BigInt(position));
+    },
 
     /* PRESENTATION */
     t: (args) => {

@@ -15,13 +15,8 @@ form enketo_select_from_selected version = "1.0", title = "select-from-selected"
     type = array(0..100) of string
     label = t("crop")
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     crops: array(0..100) of enum("banana" = "banana", "beans" = "beans", "cacao" = "cacao", "coffee" = "coffee", "foddergrass" = "foddergrass", "foddertree" = "foddertree", "fruittree" = "fruittree", "legume" = "legume", "maize" = "maize", "nuttree" = "nuttree", "plantain" = "plantain", "peanut" = "peanut", "sorghummillet" = "sorghummillet", "vegetables" = "vegetables", "yucacasava" = "yucacasava", "other1" = "other1", "other2" = "other2", "other3" = "other3")
     crop: array(0..100) of string
-    instanceID: string
   }
 }

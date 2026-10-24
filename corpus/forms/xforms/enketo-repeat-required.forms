@@ -24,13 +24,8 @@ form enketo_repeat_required version = "1.0", title = "repeat-required" {
       custom = count(rep) % 2 == 0
     }
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     rep.rep_2: array
     d: string
-    instanceID: string
   }
 }

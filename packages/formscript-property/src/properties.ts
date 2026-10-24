@@ -51,6 +51,7 @@ export function propertiesFor(specPath: string): Property[] {
     arithmeticCommutes(),
     arithmeticIsExact(),
     betweenIsTwoComparisons(),
+    repeatPosition(),
     roundTrip(),
   ];
 }
@@ -452,9 +453,70 @@ function betweenIsTwoComparisons(): Property {
 }
 
 /* ------------------------------------------------------------------ *
- * The projection of the output document
+ * The position of an element (Spec-6.54)
  * ------------------------------------------------------------------ */
 
+/**
+ * The elements of a repeat are numbered from one.
+ *
+ * The property holds for a repeat of any length: the element at index `i`
+ * reports `i + 1`, no two elements report the same position, and removing an
+ * element renumbers the ones after it — because the position is a property of
+ * the element's place, not of the element.
+ */
+function repeatPosition(): Property {
+  const source = [
+    'form positions version = "1.0" {',
+    '  repeat rows {',
+    '    max = 12',
+    '    field name { type = string }',
+    '    field position { type = integer, value = position() }',
+    '  }',
+    '}',
+  ].join('\n');
+
+  return {
+    id: 'repeat-position',
+    spec: 'Spec-6.54',
+    title: 'The elements of a repeat are numbered from one',
+    what:
+      'For a repeat of any length, the element at index `i` reports the position `i + 1`, no two elements ' +
+      'report the same position, and removing an element renumbers the elements after it.',
+    run: ({ numRuns, seed }) => {
+      fc.assert(
+        fc.property(fc.integer({ min: 1, max: 12 }), (length) => {
+          const engine = engineFor(source);
+          for (let index = 0; index < length; index += 1) {
+            engine.mutateRepeat(['rows'], { op: 'add' });
+          }
+
+          const positions = positionsOf(engine, length);
+          const seen = new Set<string>();
+          for (let index = 0; index < length; index += 1) {
+            const reported = positions[index];
+            if (reported === undefined) throw new Error(`element ${index} reported no position`);
+            expectSame(reported, String(index + 1), `element ${index} reported the wrong position`);
+            if (seen.has(reported)) throw new Error(`two elements reported the position ${reported}`);
+            seen.add(reported);
+          }
+
+          engine.mutateRepeat(['rows'], { op: 'remove', index: 0 });
+          const after = positionsOf(engine, length - 1);
+          for (let index = 0; index < length - 1; index += 1) {
+            const reported = after[index];
+            if (reported === undefined) throw new Error(`element ${index} reported no position after a removal`);
+            expectSame(reported, String(index + 1), 'the elements after a removal were not renumbered');
+          }
+        }),
+        { numRuns, seed },
+      );
+    },
+  };
+}
+
+/* ------------------------------------------------------------------ *
+ * The projection of the output document
+ * ------------------------------------------------------------------ */
 /** What the output says, put back in, says the same (Spec-10.6). */
 function roundTrip(): Property {
   return {
@@ -590,6 +652,24 @@ function evaluateDocument(source: string, assignments: readonly Assignment[], lo
   const engine = new Engine(parsed.document, { now: () => new Date(0), locale });
   const result = engine.applyInput(assignments);
   return { output: result.output, snapshot: engine.exportSnapshot() };
+}
+
+function engineFor(source: string): Engine {
+  const lexed = tokenize(source, { file: 'generated.forms' });
+  const parsed = parse(lexed.tokens, { file: 'generated.forms' });
+  if (!parsed.document) {
+    throw new Error(`the generated document did not parse: ${parsed.diagnostics.map((d) => d.code).join(', ')}`);
+  }
+  return new Engine(parsed.document, { now: () => new Date(0) });
+}
+
+/** The positions the elements of a repeat report. */
+function positionsOf(engine: Engine, count: number): readonly string[] {
+  const positions: string[] = [];
+  for (let index = 0; index < count; index += 1) {
+    positions.push(describe(engine.valueOf(['rows', String(index), 'position'])));
+  }
+  return positions;
 }
 
 function assignmentsFor(fields: readonly string[]): Assignment[] {

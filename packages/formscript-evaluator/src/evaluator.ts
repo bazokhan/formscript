@@ -35,6 +35,8 @@ export interface EvaluationEnvironment {
   isOverridden?(path: readonly string[]): boolean;
   /** The form's own identifier, for `$form.id`. */
   formId?(): string;
+  /** The 1-based position of the current element within its repeat, for `position()`. */
+  position?(): number | null;
 }
 
 const ABSENCE_TESTS = new Set(['known', 'unknown', 'absent', 'empty', 'inapplicable']);

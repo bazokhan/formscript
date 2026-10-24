@@ -415,7 +415,9 @@ form enketo_SOAR_facilitysurvey_full_2017May11_Kenya version = "1.0", title = "P
   field S0Q5 {
     type = string
     label = t("S0Q5")
-    required = true
+    validate {
+      custom = matches(self, "^[0]{1}[0-9]{9}$")
+    }
   }
   field S0Q6 {
     type = enum("1" = "Private", "2" = "Public", "3" = "Private not for profit", "4" = "Other (Specify)")
@@ -490,7 +492,9 @@ form enketo_SOAR_facilitysurvey_full_2017May11_Kenya version = "1.0", title = "P
   field S0Q7_7 {
     type = string
     label = t("S0Q7_7")
-    required = true
+    validate {
+      custom = matches(self, "^[0]{1}[0-9]{9}$")
+    }
   }
   field S0Q8 {
     type = string
@@ -536,6 +540,9 @@ form enketo_SOAR_facilitysurvey_full_2017May11_Kenya version = "1.0", title = "P
   field S0Q8_6 {
     type = string
     label = t("S0Q8_6")
+    validate {
+      custom = matches(self, "^[0]{1}[0-9]{9}$")
+    }
   }
   field save0 {
     type = string
@@ -2514,132 +2521,143 @@ form enketo_SOAR_facilitysurvey_full_2017May11_Kenya version = "1.0", title = "P
     label = t("final_comments")
   }
   field S1Q1_12_repeat_count {
-    type = integer
+    type = string
     readonly = true
-    value = 3
+    value = toString(3)
   }
   field position_repeat_S1Q1_12 {
     type = string
+    value = toString(position())
   }
   field row_type_S1Q1_12 {
     type = string
     value = (orDefault(toNumber(position_repeat_S1Q1_12), 0) == 1) ? ("Cash support") : ((orDefault(toNumber(position_repeat_S1Q1_12), 0) == 2) ? ("Training") : ("Technical Assistance"))
   }
   field S2Q1_repeat_a_count {
-    type = integer
+    type = string
     readonly = true
-    value = 4
+    value = toString(4)
   }
   field position_repeat_S2Q1_A {
     type = string
+    value = toString(position())
   }
   field row_type_S2Q1_A {
     type = string
     value = (orDefault(toNumber(position_repeat_S2Q1_A), 0) == 1) ? ("ART") : ((orDefault(toNumber(position_repeat_S2Q1_A), 0) == 2) ? ("Outreach") : ((orDefault(toNumber(position_repeat_S2Q1_A), 0) == 3) ? ("PMTCT") : ("HCT/VCT")))
   }
   field S2Q1_repeat_b_count {
-    type = integer
+    type = string
     readonly = true
-    value = 5
+    value = toString(5)
   }
   field position_repeat_S2Q1_B {
     type = string
+    value = toString(position())
   }
   field row_type_S2Q1_B {
     type = string
     value = (orDefault(toNumber(position_repeat_S2Q1_B), 0) == 1) ? ("Antenatal Care") : ((orDefault(toNumber(position_repeat_S2Q1_B), 0) == 2) ? ("Delivery") : ((orDefault(toNumber(position_repeat_S2Q1_B), 0) == 3) ? ("Immunization") : ((orDefault(toNumber(position_repeat_S2Q1_B), 0) == 4) ? ("Nutrition") : ("Child Welfare Clinic"))))
   }
   field S3Q1_repeat_count {
-    type = integer
+    type = string
     readonly = true
-    value = 4
+    value = toString(4)
   }
   field position_repeat_S3Q1 {
     type = string
+    value = toString(position())
   }
   field row_type_S3Q1 {
     type = string
     value = (orDefault(toNumber(position_repeat_S3Q1), 0) == 1) ? ("APHIA Programs") : ((orDefault(toNumber(position_repeat_S3Q1), 0) == 2) ? ("the MoH (National)") : ((orDefault(toNumber(position_repeat_S3Q1), 0) == 3) ? ("the County Government") : ("Other Sources")))
   }
   field S3Q2_repeat_count {
-    type = integer
+    type = string
     readonly = true
-    value = 4
+    value = toString(4)
   }
   field position_repeat_S3Q2 {
     type = string
+    value = toString(position())
   }
   field row_type_S3Q2 {
     type = string
     value = (orDefault(toNumber(position_repeat_S3Q2), 0) == 1) ? ("APHIA Programs") : ((orDefault(toNumber(position_repeat_S3Q2), 0) == 2) ? ("the MoH (National)") : ((orDefault(toNumber(position_repeat_S3Q2), 0) == 3) ? ("the County Government") : ("Other Sources")))
   }
   field S3Q3_repeat_a_count {
-    type = integer
+    type = string
     readonly = true
-    value = 6
+    value = toString(6)
   }
   field position_repeat_S3Q3_A {
     type = string
+    value = toString(position())
   }
   field row_type_S3Q3_A {
     type = string
     value = (orDefault(toNumber(position_repeat_S3Q3_A), 0) == 1) ? ("ARV 1st Line: TDF/3TC/EFV or NVP") : ((orDefault(toNumber(position_repeat_S3Q3_A), 0) == 2) ? ("ARV 1st Line: AZT/3TC/NVP") : ((orDefault(toNumber(position_repeat_S3Q3_A), 0) == 3) ? ("1st Line Anti-TB Medicine: HRZE") : ((orDefault(toNumber(position_repeat_S3Q3_A), 0) == 4) ? ("1st Line Anti-TB Medicine: RH") : ((orDefault(toNumber(position_repeat_S3Q3_A), 0) == 5) ? ("Condoms (male)") : ("Condoms (female)")))))
   }
   field S3Q3_repeat_b_count {
-    type = integer
+    type = string
     readonly = true
-    value = 6
+    value = toString(6)
   }
   field position_repeat_S3Q3_B {
     type = string
+    value = toString(position())
   }
   field row_type_S3Q3_B {
     type = string
     value = (orDefault(toNumber(position_repeat_S3Q3_B), 0) == 1) ? ("First Line Drugs for Malaria: AL") : ((orDefault(toNumber(position_repeat_S3Q3_B), 0) == 2) ? ("Cotrim (Cotrimoxazole)") : ((orDefault(toNumber(position_repeat_S3Q3_B), 0) == 3) ? ("Amoxycillin (respiratory tract infections)") : ((orDefault(toNumber(position_repeat_S3Q3_B), 0) == 4) ? ("DPT/Pentavalent (Immunization)") : ((orDefault(toNumber(position_repeat_S3Q3_B), 0) == 5) ? ("Iron Folic Acid") : ("Depo or other injectibles")))))
   }
   field S3Q4_repeat_count {
-    type = integer
+    type = string
     readonly = true
-    value = 9
+    value = toString(9)
   }
   field position_repeat_S3Q4 {
     type = string
+    value = toString(position())
   }
   field row_type_S3Q4 {
     type = string
     value = (orDefault(toNumber(position_repeat_S3Q4), 0) == 1) ? ("Rapid HIV Antibody Tests") : ((orDefault(toNumber(position_repeat_S3Q4), 0) == 2) ? ("Viral Load Counts (blood draw only)") : ((orDefault(toNumber(position_repeat_S3Q4), 0) == 3) ? ("Sputum for Smear Microscopy (TB diagnosis)") : ((orDefault(toNumber(position_repeat_S3Q4), 0) == 4) ? ("RDTs for Malaria") : ((orDefault(toNumber(position_repeat_S3Q4), 0) == 5) ? ("Peripheral Blood Smears (malaria diagnosis)") : ((orDefault(toNumber(position_repeat_S3Q4), 0) == 6) ? ("Rapid Syphilis Tests") : ((orDefault(toNumber(position_repeat_S3Q4), 0) == 7) ? ("Urine Microscopies") : ((orDefault(toNumber(position_repeat_S3Q4), 0) == 8) ? ("ANC Profiles") : ("Chest X-rays"))))))))
   }
   field S3Q5_repeat_count {
-    type = integer
+    type = string
     readonly = true
-    value = 4
+    value = toString(4)
   }
   field position_repeat_S3Q5 {
     type = string
+    value = toString(position())
   }
   field row_type_S3Q5 {
     type = string
     value = (orDefault(toNumber(position_repeat_S3Q5), 0) == 1) ? ("APHIA Programs") : ((orDefault(toNumber(position_repeat_S3Q5), 0) == 2) ? ("the MoH (National)") : ((orDefault(toNumber(position_repeat_S3Q5), 0) == 3) ? ("the County Government") : ("Other Sources")))
   }
   field S3Q6_repeat_count {
-    type = integer
+    type = string
     readonly = true
-    value = 4
+    value = toString(4)
   }
   field position_repeat_S3Q6 {
     type = string
+    value = toString(position())
   }
   field row_type_S3Q6 {
     type = string
     value = (orDefault(toNumber(position_repeat_S3Q6), 0) == 1) ? ("APHIA Programs") : ((orDefault(toNumber(position_repeat_S3Q6), 0) == 2) ? ("the MoH (National)") : ((orDefault(toNumber(position_repeat_S3Q6), 0) == 3) ? ("the County Government") : ("Other Sources")))
   }
   field S4Q1_repeat_count {
-    type = integer
+    type = string
     readonly = true
-    value = 2
+    value = toString(2)
   }
   field position_repeat_S4Q1 {
     type = string
+    value = toString(position())
   }
   field row_type_S4Q1 {
     type = string
@@ -2654,76 +2672,81 @@ form enketo_SOAR_facilitysurvey_full_2017May11_Kenya version = "1.0", title = "P
     value = toString("All staff listed:<br>") + toString(toString(S5C1))
   }
   field S6Q2_repeat_A_count {
-    type = integer
+    type = string
     readonly = true
-    value = 5
+    value = toString(5)
   }
   field position_repeat_S6Q2_A {
     type = string
+    value = toString(position())
   }
   field row_type_S6Q2_A {
     type = string
     value = (orDefault(toNumber(position_repeat_S6Q2_A), 0) == 1) ? ("Q3 (Jan-Mar 2016)") : ((orDefault(toNumber(position_repeat_S6Q2_A), 0) == 2) ? ("Q4 (Apr-Jun 2016)") : ((orDefault(toNumber(position_repeat_S6Q2_A), 0) == 3) ? ("Q1 (Jul-Sept 2016)") : ((orDefault(toNumber(position_repeat_S6Q2_A), 0) == 4) ? ("Q2 (Oct-Dec 2016)") : ("Q3 (Jan-Mar 2017)"))))
   }
   field S6Q2_2_a_calc {
-    type = number
-    value = S6Q2_repeat_A.S6Q2_repeat_A_2.S6Q2_A.S6Q2_2_a_county + S6Q2_repeat_A.S6Q2_repeat_A_2.S6Q2_A.S6Q2_2_a_moh + S6Q2_repeat_A.S6Q2_repeat_A_2.S6Q2_A.S6Q2_2_a_nhif + S6Q2_repeat_A.S6Q2_repeat_A_2.S6Q2_A.S6Q2_2_a_fees + S6Q2_repeat_A.S6Q2_repeat_A_2.S6Q2_A.S6Q2_2_a_private + S6Q2_repeat_A.S6Q2_repeat_A_2.S6Q2_A.S6Q2_2_a_pepfar + S6Q2_repeat_A.S6Q2_repeat_A_2.S6Q2_A.S6Q2_2_a_other + S6Q2_repeat_A.S6Q2_repeat_A_2.S6Q2_A.S6Q2_2_a_ngo
+    type = string
+    value = toString(S6Q2_repeat_A.S6Q2_repeat_A_2.S6Q2_A.S6Q2_2_a_county + S6Q2_repeat_A.S6Q2_repeat_A_2.S6Q2_A.S6Q2_2_a_moh + S6Q2_repeat_A.S6Q2_repeat_A_2.S6Q2_A.S6Q2_2_a_nhif + S6Q2_repeat_A.S6Q2_repeat_A_2.S6Q2_A.S6Q2_2_a_fees + S6Q2_repeat_A.S6Q2_repeat_A_2.S6Q2_A.S6Q2_2_a_private + S6Q2_repeat_A.S6Q2_repeat_A_2.S6Q2_A.S6Q2_2_a_pepfar + S6Q2_repeat_A.S6Q2_repeat_A_2.S6Q2_A.S6Q2_2_a_other + S6Q2_repeat_A.S6Q2_repeat_A_2.S6Q2_A.S6Q2_2_a_ngo)
   }
   field S6Q2_repeat_B_count {
-    type = integer
+    type = string
     readonly = true
-    value = 15
+    value = toString(15)
   }
   field position_repeat_S6Q2_B {
     type = string
+    value = toString(position())
   }
   field row_type_S6Q2_B {
     type = string
     value = (orDefault(toNumber(position_repeat_S6Q2_B), 0) == 1) ? ("January (2016)") : ((orDefault(toNumber(position_repeat_S6Q2_B), 0) == 2) ? ("February (2016)") : ((orDefault(toNumber(position_repeat_S6Q2_B), 0) == 3) ? ("March (2016)") : ((orDefault(toNumber(position_repeat_S6Q2_B), 0) == 4) ? ("April (2016)") : ((orDefault(toNumber(position_repeat_S6Q2_B), 0) == 5) ? ("May (2016)") : ((orDefault(toNumber(position_repeat_S6Q2_B), 0) == 6) ? ("June (2016)") : ((orDefault(toNumber(position_repeat_S6Q2_B), 0) == 7) ? ("July (2016)") : ((orDefault(toNumber(position_repeat_S6Q2_B), 0) == 8) ? ("August (2016)") : ((orDefault(toNumber(position_repeat_S6Q2_B), 0) == 9) ? ("September (2016)") : ((orDefault(toNumber(position_repeat_S6Q2_B), 0) == 10) ? ("October (2016)") : ((orDefault(toNumber(position_repeat_S6Q2_B), 0) == 11) ? ("November (2016)") : ((orDefault(toNumber(position_repeat_S6Q2_B), 0) == 12) ? ("December (2016)") : ((orDefault(toNumber(position_repeat_S6Q2_B), 0) == 13) ? ("January (2017)") : ((orDefault(toNumber(position_repeat_S6Q2_B), 0) == 14) ? ("February (2017)") : ("March (2017)"))))))))))))))
   }
   field S6Q2_2_b_calc {
-    type = number
-    value = S6Q2_repeat_B.S6Q2_repeat_B_2.S6Q2_B.S6Q2_2_b_county + S6Q2_repeat_B.S6Q2_repeat_B_2.S6Q2_B.S6Q2_2_b_moh + S6Q2_repeat_B.S6Q2_repeat_B_2.S6Q2_B.S6Q2_2_b_nhif + S6Q2_repeat_B.S6Q2_repeat_B_2.S6Q2_B.S6Q2_2_b_fees + S6Q2_repeat_B.S6Q2_repeat_B_2.S6Q2_B.S6Q2_2_b_private + S6Q2_repeat_B.S6Q2_repeat_B_2.S6Q2_B.S6Q2_2_b_pepfar + S6Q2_repeat_B.S6Q2_repeat_B_2.S6Q2_B.S6Q2_2_b_other + S6Q2_repeat_B.S6Q2_repeat_B_2.S6Q2_B.S6Q2_2_b_ngo
+    type = string
+    value = toString(S6Q2_repeat_B.S6Q2_repeat_B_2.S6Q2_B.S6Q2_2_b_county + S6Q2_repeat_B.S6Q2_repeat_B_2.S6Q2_B.S6Q2_2_b_moh + S6Q2_repeat_B.S6Q2_repeat_B_2.S6Q2_B.S6Q2_2_b_nhif + S6Q2_repeat_B.S6Q2_repeat_B_2.S6Q2_B.S6Q2_2_b_fees + S6Q2_repeat_B.S6Q2_repeat_B_2.S6Q2_B.S6Q2_2_b_private + S6Q2_repeat_B.S6Q2_repeat_B_2.S6Q2_B.S6Q2_2_b_pepfar + S6Q2_repeat_B.S6Q2_repeat_B_2.S6Q2_B.S6Q2_2_b_other + S6Q2_repeat_B.S6Q2_repeat_B_2.S6Q2_B.S6Q2_2_b_ngo)
   }
   field S6Q3_repeat_A_count {
-    type = integer
+    type = string
     readonly = true
-    value = 5
+    value = toString(5)
   }
   field position_repeat_S6Q3_A {
     type = string
+    value = toString(position())
   }
   field row_type_S6Q3_A {
     type = string
     value = (orDefault(toNumber(position_repeat_S6Q3_A), 0) == 1) ? ("Q3 (Jan-Mar 2016)") : ((orDefault(toNumber(position_repeat_S6Q3_A), 0) == 2) ? ("Q4 (Apr-Jun 2016)") : ((orDefault(toNumber(position_repeat_S6Q3_A), 0) == 3) ? ("Q1 (Jul-Sept 2016)") : ((orDefault(toNumber(position_repeat_S6Q3_A), 0) == 4) ? ("Q2 (Oct-Dec 2016)") : ("Q3 (Jan-Mar 2017)"))))
   }
   field S6Q3_1_a_total {
-    type = number
-    value = S6Q3_repeat_A.S6Q3_repeat_A_2.S6Q3_A.S6Q3_1_a_salary + S6Q3_repeat_A.S6Q3_repeat_A_2.S6Q3_A.S6Q3_1_a_bonus + S6Q3_repeat_A.S6Q3_repeat_A_2.S6Q3_A.S6Q3_1_a_allowance + S6Q3_repeat_A.S6Q3_repeat_A_2.S6Q3_A.S6Q3_1_a_utilities + S6Q3_repeat_A.S6Q3_repeat_A_2.S6Q3_A.S6Q3_1_a_maintenance + S6Q3_repeat_A.S6Q3_repeat_A_2.S6Q3_A.S6Q3_1_a_drugs + S6Q3_repeat_A.S6Q3_repeat_A_2.S6Q3_A.S6Q3_1_a_equipment + S6Q3_repeat_A.S6Q3_repeat_A_2.S6Q3_A.S6Q3_1_a_supplies + S6Q3_repeat_A.S6Q3_repeat_A_2.S6Q3_A.S6Q3_1_a_taxes + S6Q3_repeat_A.S6Q3_repeat_A_2.S6Q3_A.S6Q3_1_a_other + S6Q3_repeat_A.S6Q3_repeat_A_2.S6Q3_A.S6Q3_1_a_invest + S6Q3_repeat_A.S6Q3_repeat_A_2.S6Q3_A.S6Q3_1_a_food
+    type = string
+    value = toString(S6Q3_repeat_A.S6Q3_repeat_A_2.S6Q3_A.S6Q3_1_a_salary + S6Q3_repeat_A.S6Q3_repeat_A_2.S6Q3_A.S6Q3_1_a_bonus + S6Q3_repeat_A.S6Q3_repeat_A_2.S6Q3_A.S6Q3_1_a_allowance + S6Q3_repeat_A.S6Q3_repeat_A_2.S6Q3_A.S6Q3_1_a_utilities + S6Q3_repeat_A.S6Q3_repeat_A_2.S6Q3_A.S6Q3_1_a_maintenance + S6Q3_repeat_A.S6Q3_repeat_A_2.S6Q3_A.S6Q3_1_a_drugs + S6Q3_repeat_A.S6Q3_repeat_A_2.S6Q3_A.S6Q3_1_a_equipment + S6Q3_repeat_A.S6Q3_repeat_A_2.S6Q3_A.S6Q3_1_a_supplies + S6Q3_repeat_A.S6Q3_repeat_A_2.S6Q3_A.S6Q3_1_a_taxes + S6Q3_repeat_A.S6Q3_repeat_A_2.S6Q3_A.S6Q3_1_a_other + S6Q3_repeat_A.S6Q3_repeat_A_2.S6Q3_A.S6Q3_1_a_invest + S6Q3_repeat_A.S6Q3_repeat_A_2.S6Q3_A.S6Q3_1_a_food)
   }
   field S6Q3_repeat_B_count {
-    type = integer
+    type = string
     readonly = true
-    value = 15
+    value = toString(15)
   }
   field position_repeat_S6Q3_B {
     type = string
+    value = toString(position())
   }
   field row_type_S6Q3_B {
     type = string
     value = (orDefault(toNumber(position_repeat_S6Q3_B), 0) == 1) ? ("January (2016)") : ((orDefault(toNumber(position_repeat_S6Q3_B), 0) == 2) ? ("February (2016)") : ((orDefault(toNumber(position_repeat_S6Q3_B), 0) == 3) ? ("March (2016)") : ((orDefault(toNumber(position_repeat_S6Q3_B), 0) == 4) ? ("April (2016)") : ((orDefault(toNumber(position_repeat_S6Q3_B), 0) == 5) ? ("May (2016)") : ((orDefault(toNumber(position_repeat_S6Q3_B), 0) == 6) ? ("June (2016)") : ((orDefault(toNumber(position_repeat_S6Q3_B), 0) == 7) ? ("July (2016)") : ((orDefault(toNumber(position_repeat_S6Q3_B), 0) == 8) ? ("August (2016)") : ((orDefault(toNumber(position_repeat_S6Q3_B), 0) == 9) ? ("September (2016)") : ((orDefault(toNumber(position_repeat_S6Q3_B), 0) == 10) ? ("October (2016)") : ((orDefault(toNumber(position_repeat_S6Q3_B), 0) == 11) ? ("November (2016)") : ((orDefault(toNumber(position_repeat_S6Q3_B), 0) == 12) ? ("December (2016)") : ((orDefault(toNumber(position_repeat_S6Q3_B), 0) == 13) ? ("January (2017)") : ((orDefault(toNumber(position_repeat_S6Q3_B), 0) == 14) ? ("February (2017)") : ("March (2017)"))))))))))))))
   }
   field S6Q3_1_b_total {
-    type = number
-    value = S6Q3_repeat_B.S6Q3_repeat_B_2.S6Q3_B.S6Q3_1_b_salary + S6Q3_repeat_B.S6Q3_repeat_B_2.S6Q3_B.S6Q3_1_b_bonus + S6Q3_repeat_B.S6Q3_repeat_B_2.S6Q3_B.S6Q3_1_b_allowance + S6Q3_repeat_B.S6Q3_repeat_B_2.S6Q3_B.S6Q3_1_b_utilities + S6Q3_repeat_B.S6Q3_repeat_B_2.S6Q3_B.S6Q3_1_b_maintenance + S6Q3_repeat_B.S6Q3_repeat_B_2.S6Q3_B.S6Q3_1_b_drugs + S6Q3_repeat_B.S6Q3_repeat_B_2.S6Q3_B.S6Q3_1_b_equipment + S6Q3_repeat_B.S6Q3_repeat_B_2.S6Q3_B.S6Q3_1_b_supplies + S6Q3_repeat_B.S6Q3_repeat_B_2.S6Q3_B.S6Q3_1_b_taxes + S6Q3_repeat_B.S6Q3_repeat_B_2.S6Q3_B.S6Q3_1_b_other + S6Q3_repeat_B.S6Q3_repeat_B_2.S6Q3_B.S6Q3_1_b_invest + S6Q3_repeat_B.S6Q3_repeat_B_2.S6Q3_B.S6Q3_1_b_food
+    type = string
+    value = toString(S6Q3_repeat_B.S6Q3_repeat_B_2.S6Q3_B.S6Q3_1_b_salary + S6Q3_repeat_B.S6Q3_repeat_B_2.S6Q3_B.S6Q3_1_b_bonus + S6Q3_repeat_B.S6Q3_repeat_B_2.S6Q3_B.S6Q3_1_b_allowance + S6Q3_repeat_B.S6Q3_repeat_B_2.S6Q3_B.S6Q3_1_b_utilities + S6Q3_repeat_B.S6Q3_repeat_B_2.S6Q3_B.S6Q3_1_b_maintenance + S6Q3_repeat_B.S6Q3_repeat_B_2.S6Q3_B.S6Q3_1_b_drugs + S6Q3_repeat_B.S6Q3_repeat_B_2.S6Q3_B.S6Q3_1_b_equipment + S6Q3_repeat_B.S6Q3_repeat_B_2.S6Q3_B.S6Q3_1_b_supplies + S6Q3_repeat_B.S6Q3_repeat_B_2.S6Q3_B.S6Q3_1_b_taxes + S6Q3_repeat_B.S6Q3_repeat_B_2.S6Q3_B.S6Q3_1_b_other + S6Q3_repeat_B.S6Q3_repeat_B_2.S6Q3_B.S6Q3_1_b_invest + S6Q3_repeat_B.S6Q3_repeat_B_2.S6Q3_B.S6Q3_1_b_food)
   }
   field S7Q3_repeat_count {
-    type = integer
+    type = string
     readonly = true
-    value = 3
+    value = toString(3)
   }
   field position_repeat_S7Q3 {
     type = string
+    value = toString(position())
   }
   field row_type_S7Q3 {
     type = string
@@ -2920,58 +2943,58 @@ form enketo_SOAR_facilitysurvey_full_2017May11_Kenya version = "1.0", title = "P
     S7_repeat.S7_repeat_2.S7Q3_repeat.S7Q3_repeat_2: array
     S7_repeat.S7_repeat_2: array
     final_comments: string
-    S1Q1_12_repeat_count: integer
+    S1Q1_12_repeat_count: string
     position_repeat_S1Q1_12: string
     row_type_S1Q1_12: string
-    S2Q1_repeat_a_count: integer
+    S2Q1_repeat_a_count: string
     position_repeat_S2Q1_A: string
     row_type_S2Q1_A: string
-    S2Q1_repeat_b_count: integer
+    S2Q1_repeat_b_count: string
     position_repeat_S2Q1_B: string
     row_type_S2Q1_B: string
-    S3Q1_repeat_count: integer
+    S3Q1_repeat_count: string
     position_repeat_S3Q1: string
     row_type_S3Q1: string
-    S3Q2_repeat_count: integer
+    S3Q2_repeat_count: string
     position_repeat_S3Q2: string
     row_type_S3Q2: string
-    S3Q3_repeat_a_count: integer
+    S3Q3_repeat_a_count: string
     position_repeat_S3Q3_A: string
     row_type_S3Q3_A: string
-    S3Q3_repeat_b_count: integer
+    S3Q3_repeat_b_count: string
     position_repeat_S3Q3_B: string
     row_type_S3Q3_B: string
-    S3Q4_repeat_count: integer
+    S3Q4_repeat_count: string
     position_repeat_S3Q4: string
     row_type_S3Q4: string
-    S3Q5_repeat_count: integer
+    S3Q5_repeat_count: string
     position_repeat_S3Q5: string
     row_type_S3Q5: string
-    S3Q6_repeat_count: integer
+    S3Q6_repeat_count: string
     position_repeat_S3Q6: string
     row_type_S3Q6: string
-    S4Q1_repeat_count: integer
+    S4Q1_repeat_count: string
     position_repeat_S4Q1: string
     row_type_S4Q1: string
     S5C1: string
     S5C2: string
-    S6Q2_repeat_A_count: integer
+    S6Q2_repeat_A_count: string
     position_repeat_S6Q2_A: string
     row_type_S6Q2_A: string
-    S6Q2_2_a_calc: number
-    S6Q2_repeat_B_count: integer
+    S6Q2_2_a_calc: string
+    S6Q2_repeat_B_count: string
     position_repeat_S6Q2_B: string
     row_type_S6Q2_B: string
-    S6Q2_2_b_calc: number
-    S6Q3_repeat_A_count: integer
+    S6Q2_2_b_calc: string
+    S6Q3_repeat_A_count: string
     position_repeat_S6Q3_A: string
     row_type_S6Q3_A: string
-    S6Q3_1_a_total: number
-    S6Q3_repeat_B_count: integer
+    S6Q3_1_a_total: string
+    S6Q3_repeat_B_count: string
     position_repeat_S6Q3_B: string
     row_type_S6Q3_B: string
-    S6Q3_1_b_total: number
-    S7Q3_repeat_count: integer
+    S6Q3_1_b_total: string
+    S7Q3_repeat_count: string
     position_repeat_S7Q3: string
     row_type_S7Q3: string
     instanceName: string

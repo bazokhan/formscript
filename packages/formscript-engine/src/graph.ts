@@ -1,6 +1,6 @@
 import { childExpressions, type Expression } from '@formscript/ast';
 import { resolveReference, type Declaration, type Scope } from '@formscript/scope';
-import type { FieldModel, FormModel } from './model.js';
+import { enclosingRepeat, type FieldModel, type FormModel } from './model.js';
 
 export type NodeKind = 'value' | 'applicability' | 'derived' | 'relation' | 'collection' | 'state';
 
@@ -42,6 +42,17 @@ export function collectionNodeId(key: string): string {
   return `collection:${key}`;
 }
 
+/**
+ * The node that holds the number of elements in a repeat.
+ *
+ * It is separate from the collection node because the collection holds the
+ * repeat's *value*, which is composed of its elements, and an element that
+ * reads `position()` would then depend on the value that contains it.
+ */
+export function countNodeId(key: string): string {
+  return `count:${key}`;
+}
+
 export function relationNodeId(name: string, key: string): string {
   return `relation:${name}:${key}`;
 }
@@ -60,6 +71,27 @@ export function readsFormValid(expression: Expression): boolean {
   const walk = (node: Expression): void => {
     if (found) return;
     if (node.kind === 'namespace' && node.namespace === 'form' && node.path[0] === 'valid') {
+      found = true;
+      return;
+    }
+    for (const child of childExpressions(node)) walk(child);
+  };
+  walk(expression);
+  return found;
+}
+
+/**
+ * Whether an expression reads `position()` (Spec-6.54).
+ *
+ * The answer to `position()` is a property of the element the expression is
+ * evaluated for, so an expression that reads it changes when the enclosing
+ * repeat gains or loses an element — even when it reads no field at all.
+ */
+export function readsPosition(expression: Expression): boolean {
+  let found = false;
+  const walk = (node: Expression): void => {
+    if (found) return;
+    if (node.kind === 'call' && node.callee.kind === 'identifier' && node.callee.name === 'position') {
       found = true;
       return;
     }
@@ -230,10 +262,22 @@ export function buildDependencyGraph(model: FormModel, options: GraphOptions): D
     }
   };
 
-  const addExpressionReads = (nodeId: string, expression: Expression, scope: Scope): void => {
+  const addExpressionReads = (
+    nodeId: string,
+    expression: Expression,
+    scope: Scope,
+    entity?: FieldModel,
+  ): void => {
     for (const key of readPaths(expression, scope)) addPathReads(nodeId, key);
     for (const name of stateReads(expression, scope)) addRead(builder, nodeId, stateNodeId(name));
     if (readsFormValid(expression)) addRead(builder, nodeId, FORM_VALID_NODE_ID);
+    if (entity && readsPosition(expression)) {
+      // The answer to `position()` changes when the repeat gains or loses an
+      // element, so the expression reads the repeat's element count, and not
+      // the repeat's value, which is composed of the elements themselves.
+      const repeat = enclosingRepeat(model, entity.path);
+      if (repeat) addRead(builder, nodeId, countNodeId(repeat.key));
+    }
   };
 
   addNode(builder, FORM_VALID_NODE_ID, 'derived', '', [], 'form-valid');
@@ -251,6 +295,7 @@ export function buildDependencyGraph(model: FormModel, options: GraphOptions): D
   for (const entity of model.entities) {
     if (entity.kind !== 'repeat') continue;
     addNode(builder, collectionNodeId(entity.key), 'collection', entity.key, entity.path, 'elements');
+    addNode(builder, countNodeId(entity.key), 'collection', entity.key, entity.path, 'count');
   }
 
   // State nodes for the `state` declarations (Spec-8.5).
@@ -278,22 +323,22 @@ export function buildDependencyGraph(model: FormModel, options: GraphOptions): D
         entity.path,
         'when',
       );
-      addExpressionReads(id, entity.when, entity.scope);
+      addExpressionReads(id, entity.when, entity.scope, entity);
     }
 
     if (entity.valueExpression) {
       const id = addNode(builder, derivedNodeId(entity.key, 'value'), 'derived', entity.key, entity.path, 'value');
-      addExpressionReads(id, entity.valueExpression, entity.scope);
+      addExpressionReads(id, entity.valueExpression, entity.scope, entity);
     }
 
     if (entity.defaultExpression) {
       const id = addNode(builder, valueNodeId(entity.key), 'value', entity.key, entity.path, 'content');
-      addExpressionReads(id, entity.defaultExpression, entity.scope);
+      addExpressionReads(id, entity.defaultExpression, entity.scope, entity);
     }
 
     if (entity.readonlyExpression) {
       const id = addNode(builder, derivedNodeId(entity.key, 'readonly'), 'derived', entity.key, entity.path, 'readonly');
-      addExpressionReads(id, entity.readonlyExpression, entity.scope);
+      addExpressionReads(id, entity.readonlyExpression, entity.scope, entity);
     }
 
     const computedOptions = entity.options.filter((option) => option.expression !== null);
@@ -301,7 +346,7 @@ export function buildDependencyGraph(model: FormModel, options: GraphOptions): D
       const id = addNode(builder, derivedNodeId(entity.key, 'options'), 'derived', entity.key, entity.path, 'options');
       for (const option of computedOptions) {
         if (!option.expression) continue;
-        addExpressionReads(id, option.expression, entity.scope);
+        addExpressionReads(id, option.expression, entity.scope, entity);
       }
     }
     for (let index = 0; index < entity.constraints.length; index += 1) {
@@ -317,7 +362,7 @@ export function buildDependencyGraph(model: FormModel, options: GraphOptions): D
         entity.path,
         'constraint-guard',
       );
-      addExpressionReads(id, guard, entity.scope);
+      addExpressionReads(id, guard, entity.scope, entity);
     }
 
     for (let index = 0; index < entity.constraints.length; index += 1) {
@@ -331,7 +376,7 @@ export function buildDependencyGraph(model: FormModel, options: GraphOptions): D
         entity.path,
         'validate',
       );
-      addExpressionReads(id, spec.constraint.value, entity.scope);
+      addExpressionReads(id, spec.constraint.value, entity.scope, entity);
     }
   }
 
@@ -344,7 +389,7 @@ export function buildDependencyGraph(model: FormModel, options: GraphOptions): D
       const entity = model.byKey.get(key);
       if (!entity) continue;
       const id = addNode(builder, relationNodeId(relation.name, key), 'relation', key, entity.path, 'equation');
-      addExpressionReads(id, equation.value, entity.scope);
+      addExpressionReads(id, equation.value, entity.scope, entity);
       for (const member of relation.members) {
         const memberKey = member.join('.');
         if (memberKey === key) continue;

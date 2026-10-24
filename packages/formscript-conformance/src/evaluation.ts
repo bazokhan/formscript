@@ -146,6 +146,7 @@ export function runEvaluationCase(testCase: EvaluationCase): EvaluationOutcome {
     now: () => new Date(0),
     subject: () => null,
     locale: () => 'en',
+    position: () => testCase.position,
   });
 
   const actual = evaluator.evaluate(probe.expression);

@@ -171,7 +171,7 @@ describe('the XForms converter', () => {
   it('records a gap for a behaviour it cannot say', () => {
     const source = FORM.replace(
       '<bind nodeset="/data/age" type="int" constraint=". &gt; 0 and . &lt; 120"/>',
-      '<bind nodeset="/data/age" type="int" constraint="position(..) = 1"/>',
+      '<bind nodeset="/data/age" type="int" constraint="last() = 1"/>',
     );
     const gaps = convert(source).gaps;
     expect(gaps.map((gap) => gap.code)).toContain('XFORM-XPATH-UNSUPPORTED');

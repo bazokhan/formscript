@@ -17,12 +17,12 @@ form enketo_repeat_relevant_on_calculate version = "1.0", title = "Relevant on c
     }
   }
   field q1_x2 {
-    type = integer
+    type = string
     when = repeat.repeat_2.q1 > 0
-    value = repeat.repeat_2.q1 * 2
+    value = toString(repeat.repeat_2.q1 * 2)
   }
   output {
     repeat.repeat_2: array
-    q1_x2: integer
+    q1_x2: string
   }
 }

@@ -94,9 +94,37 @@ describe('the XPath translator', () => {
   });
 
   it('refuses a function FormScript has no counterpart for', () => {
-    const result = renderXPath('position(..)', [], resolverFor(NODES));
+    const result = renderXPath('last()', [], resolverFor(NODES));
     expect(result.expression).toBeNull();
-    expect(result.reason).toContain('position');
+    expect(result.reason).toContain('last');
+    expect(result.unsupportedFunction).toBe('last');
+  });
+
+  it('writes the position of the current element', () => {
+    expect(render('position()')).toBe('position()');
+    expect(render('position(..)')).toBe('position()');
+    expect(renderXPath('position(..)', [], resolverFor(NODES)).type).toBe('integer');
+  });
+
+  it('writes a regular expression as a match', () => {
+    expect(render("regex(/data/name, '^[a-z]+$')")).toBe('matches(name, "^[a-z]+$")');
+  });
+
+  it('writes an integer conversion as a truncation', () => {
+    const result = renderXPath('int(/data/age)', [], resolverFor(NODES));
+    expect(result.expression).toBe('floor(toNumber(age))');
+    expect(result.notes).toHaveLength(1);
+    expect(result.notes[0]?.code).toBe('XFORM-INT-TRUNCATION');
+  });
+
+  it('counts the values a node holds', () => {
+    expect(render('count-selected(/data/tags)')).toBe('count(tags)');
+    expect(render("count-selected(/data/tags, 'x')")).toBe('count(filter(answer in tags, answer == "x"))');
+  });
+
+  it('refuses to count the values of a node that holds one', () => {
+    const result = renderXPath('count-selected(/data/name)', [], resolverFor(NODES));
+    expect(result.expression).toBeNull();
   });
 
   it('refuses a predicate', () => {

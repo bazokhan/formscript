@@ -26,14 +26,9 @@ form enketo_readonly version = "1.0", title = "readonly" {
     readonly = true
     default = "nuts"
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     a: string
     b: string
     c: string
-    instanceID: string
   }
 }

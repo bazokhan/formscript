@@ -12,11 +12,7 @@ form enketo_XSS_test version = "1.0", title = "test_title2" {
     default = "<img src=x onerror=alert(window.origin)>"
     required = true
   }
-  field instanceName {
-    type = string
-  }
   output {
     fname: string
-    instanceName: string
   }
 }

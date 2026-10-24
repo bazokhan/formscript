@@ -389,6 +389,35 @@ export function parseXPath(source: string): XPathNode {
   return new Parser(tokens).parse();
 }
 
+/**
+ * Whether an expression calls `uuid()`.
+ *
+ * `uuid()` in an XForms calculation means "mint an identity", and an identity
+ * belongs to the runtime that sends the submission, not to the document
+ * (Spec-11.12). The converter has to know which calculations mint one.
+ */
+export function callsUuid(source: string): boolean {
+  let node: XPathNode;
+  try {
+    node = parseXPath(source);
+  } catch {
+    return false;
+  }
+  const walk = (current: XPathNode): boolean => {
+    switch (current.kind) {
+      case 'call':
+        return current.name === 'uuid' || current.args.some(walk);
+      case 'binary':
+        return walk(current.left) || walk(current.right);
+      case 'unary':
+        return walk(current.operand);
+      default:
+        return false;
+    }
+  };
+  return walk(node);
+}
+
 /* ------------------------------------------------------------------ *
  * Rendering
  * ------------------------------------------------------------------ */
@@ -445,6 +474,14 @@ export function xpathTypeOf(typeName: string | undefined): XPathType {
   return 'unknown';
 }
 
+/** A note about an expression that was carried over, but not exactly. */
+export interface XPathNote {
+  /** The corpus code for the note. */
+  readonly code: string;
+  /** What was done. */
+  readonly detail: string;
+}
+
 export interface XPathRender {
   /** The FormScript expression, or null when it cannot be carried over. */
   readonly expression: string | null;
@@ -456,12 +493,18 @@ export interface XPathRender {
   readonly paths: readonly (readonly string[])[];
   /** The instance paths the expression could not name. */
   readonly unresolved: readonly (readonly string[])[];
+  /** What the expression was carried over as, when it was carried over differently. */
+  readonly notes: readonly XPathNote[];
+  /** The function with no FormScript counterpart, when that is why it could not be carried. */
+  readonly unsupportedFunction: string | null;
 }
 
 interface RenderState {
   readonly paths: string[][];
   readonly unresolved: string[][];
+  readonly notes: XPathNote[];
   reason: string | null;
+  unsupportedFunction: string | null;
 }
 
 function fail(state: RenderState, reason: string): null {
@@ -493,6 +536,7 @@ const DIRECT_FUNCTIONS: Readonly<Record<string, { readonly name: string; readonl
   today: { name: 'today', min: 0, max: 0 },
   now: { name: 'now', min: 0, max: 0 },
   matches: { name: 'matches', min: 2, max: 2 },
+  regex: { name: 'matches', min: 2, max: 2 },
   boolean: { name: 'toBoolean', min: 1, max: 1 },
   number: { name: 'toNumber', min: 1, max: 1 },
   string: { name: 'toString', min: 1, max: 1 },
@@ -533,7 +577,6 @@ const FUNCTION_TYPES: Readonly<Record<string, XPathType>> = {
 const UNSUPPORTED_FUNCTIONS: Readonly<Record<string, string>> = {
   current: 'it reads the node the expression was written against',
   instance: 'it reads a secondary instance',
-  position: 'it reads the position of a node',
   last: 'it reads the position of a node',
   'node-name': 'it reads the name of a node',
   'local-name': 'it reads the name of a node',
@@ -696,7 +739,26 @@ function renderCall(
 
   const unsupported = UNSUPPORTED_FUNCTIONS[name];
   if (unsupported !== undefined) {
+    state.unsupportedFunction = name;
     return fail(state, `the XPath function '${name}' has no FormScript counterpart: ${unsupported}`);
+  }
+
+  if (name === 'position') {
+    // `position()` and `position(..)` both ask which element of the repeat the
+    // expression is evaluated for, which is what FormScript's `position()`
+    // answers (Spec-6.54).
+    if (node.args.length > 1) return fail(state, `'position' takes at most one argument`);
+    const argument = node.args[0];
+    if (argument !== undefined && !isParentStep(argument)) {
+      return fail(state, `the XPath function 'position' was called with an argument FormScript cannot answer`);
+    }
+    return {
+      text: 'position()',
+      path: null,
+      kind: 'reference',
+      raw: null,
+      type: 'integer',
+    };
   }
 
   const args: Operand[] = [];
@@ -781,8 +843,51 @@ function renderCall(
     };
   }
 
+  if (name === 'int') {
+    if (args.length !== 1) return fail(state, `'int' takes one argument`);
+    const argument = args[0];
+    if (argument === undefined) return fail(state, `'int' is malformed`);
+    // ODK's `int` truncates towards zero and FormScript's `floor` rounds
+    // down. The two agree for every value that is not negative, and the
+    // source does not say that the value cannot be negative.
+    state.notes.push({
+      code: 'XFORM-INT-TRUNCATION',
+      detail:
+        "ODK's 'int' truncates towards zero and FormScript's 'floor' rounds down, so the two agree only for a value that is not negative",
+    });
+    return {
+      text: `floor(toNumber(${argument.text}))`,
+      path: null,
+      kind: 'reference',
+      raw: null,
+      type: 'number',
+    };
+  }
+
+  if (name === 'count-selected') {
+    if (args.length < 1 || args.length > 2) return fail(state, `'count-selected' takes one or two arguments`);
+    const set = args[0];
+    if (set === undefined) return fail(state, `'count-selected' is malformed`);
+    const multiValued = set.path === null || resolver.multiValuedAt(set.path);
+    if (!multiValued) {
+      return fail(state, `'count-selected' counts the selected values of a node that holds several values`);
+    }
+    const value = args[1];
+    return {
+      text:
+        value === undefined
+          ? `count(${set.text})`
+          : `count(filter(answer in ${set.text}, answer == ${value.text}))`,
+      path: null,
+      kind: 'reference',
+      raw: null,
+      type: 'integer',
+    };
+  }
+
   const direct = DIRECT_FUNCTIONS[name];
   if (direct === undefined) {
+    state.unsupportedFunction = name;
     return fail(state, `the XPath function '${name}' has no FormScript counterpart`);
   }
   if (args.length < direct.min || args.length > direct.max) {
@@ -816,7 +921,19 @@ const STRING_ARGUMENTS: Readonly<Record<string, readonly number[]>> = {
   contains: [0, 1],
   startsWith: [0, 1],
   trim: [0],
+  matches: [0],
 };
+
+/** Whether a node is the parent step, `..`. */
+function isParentStep(node: XPathNode): boolean {
+  return (
+    node.kind === 'path' &&
+    !node.absolute &&
+    node.steps.length === 1 &&
+    node.steps[0]?.name === '..' &&
+    node.steps[0]?.predicate === null
+  );
+}
 
 function renderBinary(
   node: Extract<XPathNode, { kind: 'binary' }>,
@@ -927,6 +1044,11 @@ function coerceOperands(
     return { left: asBoolean(left), right: asBoolean(right) };
   }
 
+  // XPath's arithmetic operators convert their operands to numbers. FormScript's
+  // are typed, and a choice set is not a number, so the conversion is written
+  // out. `+` joins two strings in FormScript, but in XPath it adds two
+  // numbers, so it is converted as well: a source that meant to join text says
+  // so with `concat`.
   const asNumber = (operand: Operand): Operand => {
     if (operand.kind === 'string' && operand.raw !== null) {
       const value = Number(operand.raw);
@@ -936,6 +1058,13 @@ function coerceOperands(
     }
     return { ...operand, text: `orDefault(toNumber(${operand.text}), 0)`, type: 'number' };
   };
+
+  if (op === '+' || op === '-' || op === '*' || op === '/' || op === '%') {
+    return {
+      left: left.type === 'string' ? asNumber(left) : left,
+      right: right.type === 'string' ? asNumber(right) : right,
+    };
+  }
 
   if (numeric(left.type) && right.type === 'string') {
     return { left, right: asNumber(right) };
@@ -980,10 +1109,18 @@ export function renderXPath(
       type: 'unknown' as XPathType,
       paths: [],
       unresolved: [],
+      notes: [],
+      unsupportedFunction: null,
     };
   }
 
-  const state: RenderState = { paths: [], unresolved: [], reason: null };
+  const state: RenderState = {
+    paths: [],
+    unresolved: [],
+    notes: [],
+    reason: null,
+    unsupportedFunction: null,
+  };
   const rendered = render(node, basePath, resolver, state);
 
   if (rendered === null) {
@@ -993,6 +1130,8 @@ export function renderXPath(
       type: 'unknown' as XPathType,
       paths: state.paths,
       unresolved: state.unresolved,
+      notes: state.notes,
+      unsupportedFunction: state.unsupportedFunction,
     };
   }
 
@@ -1002,5 +1141,7 @@ export function renderXPath(
     type: rendered.type,
     paths: state.paths,
     unresolved: state.unresolved,
+    notes: state.notes,
+    unsupportedFunction: state.unsupportedFunction,
   };
 }

@@ -26,13 +26,8 @@ form enketo_multiple_repeats_relevant version = "1.0", title = "multiple default
       }
     }
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     something: string
     rep.rep_2: array
-    instanceID: string
   }
 }

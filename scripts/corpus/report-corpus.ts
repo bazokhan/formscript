@@ -328,6 +328,12 @@ function main(): void {
   lines.push('');
   lines.push('## The headline');
   lines.push('');
+  const zeroLoss = conversion.documents.filter(
+    (document) => !document.gaps.some((gap) => gap.severity === 'lossy'),
+  ).length;
+  lines.push(
+    `- **${zeroLoss} of ${conversion.documents.length}** real-world questionnaires converted with **zero loss** — every question, every rule and every calculated value carried over.`,
+  );
   lines.push(
     `- **${manifest.sources.length} sources** from **${publishers.size} publishers**, covering **${domains.size} domains**: ` +
       `**${questionnaires} questionnaires** and **${responses} answer sets**.`,

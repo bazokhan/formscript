@@ -35,15 +35,10 @@ form enketo_thedata version = "1.0", title = "thedata" {
     label = t("nodeF")
     required = true
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     nodeA: datetime
     nodeB: string
     repeatGroup.repeatGroup_2: array
     nodeF: string
-    instanceID: string
   }
 }

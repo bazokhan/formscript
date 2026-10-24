@@ -13,6 +13,7 @@ form enketo_output_dynamic_itemset_no_repeat version = "1.0", title = "Dynamic C
   }
   field select_name {
     type = string
+    options = ["mr" = "Mr.", "mrs" = "Mrs."]
     label = t("select_name")
   }
   output {

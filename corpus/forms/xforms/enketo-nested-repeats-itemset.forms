@@ -27,13 +27,8 @@ form enketo_nested_repeats_itemset version = "1.0", title = "bug747" {
       }
     }
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     name_of_region.name_of_region_2.name_of_zone.name_of_zone_2: array
     name_of_region.name_of_region_2: array
-    instanceID: string
   }
 }

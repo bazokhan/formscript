@@ -15,12 +15,12 @@ form enketo_calcs_in_repeats_2 version = "1.0", title = "data" {
     }
   }
   field calc {
-    type = integer
+    type = string
     when = 2 > 1
-    value = 1 + 2
+    value = toString(1 + 2)
   }
   output {
     rep.rep_2: array
-    calc: integer
+    calc: string
   }
 }

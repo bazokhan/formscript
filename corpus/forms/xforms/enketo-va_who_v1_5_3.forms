@@ -771,19 +771,25 @@ form enketo_va_who_v1_5_3 version = "1.0", title = "2022 WHO Verbal Autopsy inst
         type = array(0..100) of enum("Chronic_kidney_disease" = "Chronic_kidney_disease", "Dialysis" = "Dialysis", "Fever" = "Fever", "Heart_attack" = "Heart_attack", "Heart_problem" = "Heart_problem", "Jaundice" = "Jaundice", "Liver_failure" = "Liver_failure", "Malaria" = "Malaria", "Pneumonia" = "Pneumonia", "Renal_kidney_failure" = "Renal_kidney_failure", "Suicide" = "Suicide", "None" = "None", "dk" = "dk")
         label = t("consented.narrat.Id10477")
         when = isAdult == "1"
-        required = true
+        validate {
+          custom = !(any(answer in Id10477, answer == "dk") or any(answer in Id10477, answer == "None") and count(Id10477) > 1)
+        }
       }
       field Id10478 {
         type = array(0..100) of enum("abdomen" = "abdomen", "cancer" = "cancer", "dehydration" = "dehydration", "dengue" = "dengue", "diarrhea" = "diarrhea", "fever" = "fever", "heart_problem" = "heart_problem", "jaundice" = "jaundice", "pneumonia" = "pneumonia", "rash" = "rash", "None" = "None", "dk" = "dk")
         label = t("consented.narrat.Id10478")
         when = isChild == "1"
-        required = true
+        validate {
+          custom = !(any(answer in Id10478, answer == "dk") or any(answer in Id10478, answer == "None") and count(Id10478) > 1)
+        }
       }
       field Id10479 {
         type = array(0..100) of enum("asphyxia" = "asphyxia", "incubator" = "incubator", "lung_problem" = "lung_problem", "pneumonia" = "pneumonia", "preterm_delivery" = "preterm_delivery", "respiratory_distress" = "respiratory_distress", "None" = "None", "dk" = "dk")
         label = t("consented.narrat.Id10479")
         when = isNeonatal == "1"
-        required = true
+        validate {
+          custom = !(any(answer in Id10479, answer == "dk") or any(answer in Id10479, answer == "None") and count(Id10479) > 1)
+        }
       }
       field notenarr {
         type = string
@@ -1421,7 +1427,9 @@ form enketo_va_who_v1_5_3 version = "1.0", title = "2022 WHO Verbal Autopsy inst
           type = array(0..100) of enum("stridor" = "stridor", "grunting" = "grunting", "wheezing" = "wheezing", "no" = "no", "dk" = "dk", "ref" = "ref")
           label = t("consented.illhistory.signs_symptoms_final_illness.Id10173_nc")
           when = isNeonatal == "1" or isChild == "1"
-          required = true
+          validate {
+            custom = !(any(answer in Id10173_nc, answer == "dk") and count(Id10173_nc) > 1) and !(any(answer in Id10173_nc, answer == "ref") and count(Id10173_nc) > 1) and !(any(answer in Id10173_nc, answer == "no") and count(Id10173_nc) > 1)
+          }
         }
         field Id10173_a {
           type = enum("yes" = "yes", "no" = "no", "dk" = "dk", "ref" = "ref")
@@ -1649,7 +1657,9 @@ form enketo_va_who_v1_5_3 version = "1.0", title = "2022 WHO Verbal Autopsy inst
           type = array(0..100) of enum("upper_right" = "upper_right", "upper_left" = "upper_left", "lower_right" = "lower_right", "lower_left" = "lower_left", "all_over" = "all_over", "dk" = "dk", "ref" = "ref")
           label = t("consented.illhistory.signs_symptoms_final_illness.Id10199")
           when = isChild == "1" and Id10195 == "yes" or isAdult == "1" and Id10194 == "yes"
-          required = true
+          validate {
+            custom = !(any(answer in Id10199, answer == "all_over") and count(Id10199) > 1)
+          }
         }
         field Id10200 {
           type = enum("yes" = "yes", "no" = "no", "dk" = "dk", "ref" = "ref")
@@ -1914,7 +1924,9 @@ form enketo_va_who_v1_5_3 version = "1.0", title = "2022 WHO Verbal Autopsy inst
           type = array(0..100) of enum("face" = "face", "trunk" = "trunk", "extremities" = "extremities", "everywhere" = "everywhere", "DK" = "DK", "Ref" = "Ref")
           label = t("consented.illhistory.signs_symptoms_final_illness.Id10235")
           when = isChild == "1" or isAdult == "1" and Id10233 == "yes"
-          required = true
+          validate {
+            custom = !(any(answer in Id10235, answer == "DK") or any(answer in Id10235, answer == "Ref") and count(Id10235) > 1)
+          }
         }
         field Id10236 {
           type = enum("yes" = "yes", "no" = "no", "dk" = "dk", "ref" = "ref")
@@ -3008,28 +3020,32 @@ form enketo_va_who_v1_5_3 version = "1.0", title = "2022 WHO Verbal Autopsy inst
     }
   }
   field Id10023 {
-    type = date
-    value = (consented.deceased_CRVS.info_on_deceased.Id10022 == "yes" and consented.deceased_CRVS.info_on_deceased.Id10020 == "yes") ? (consented.deceased_CRVS.info_on_deceased.Id10023_a) : (consented.deceased_CRVS.info_on_deceased.Id10023_b)
+    type = string
+    value = toString((consented.deceased_CRVS.info_on_deceased.Id10022 == "yes" and consented.deceased_CRVS.info_on_deceased.Id10020 == "yes") ? (consented.deceased_CRVS.info_on_deceased.Id10023_a) : (consented.deceased_CRVS.info_on_deceased.Id10023_b))
   }
   field ageInDays {
     type = string
+    value = toString(orDefault(toNumber(Id10023), 0) - consented.deceased_CRVS.info_on_deceased.Id10021)
   }
   field ageInDays2 {
-    type = number
-    value = consented.deceased_CRVS.info_on_deceased.Id10024 - consented.deceased_CRVS.info_on_deceased.Id10021
+    type = string
+    value = toString(consented.deceased_CRVS.info_on_deceased.Id10024 - consented.deceased_CRVS.info_on_deceased.Id10021)
   }
   field ageInYears {
     type = string
+    value = toString(floor(toNumber(orDefault(toNumber(ageInDays), 0) / 365.25)))
   }
   field ageInYearsRemain {
-    type = number
-    value = orDefault(toNumber(ageInDays), 0) % 365.25
+    type = string
+    value = toString(orDefault(toNumber(ageInDays), 0) % 365.25)
   }
   field ageInMonths {
     type = string
+    value = toString(floor(toNumber(orDefault(toNumber(ageInYearsRemain), 0) / 30.4375)))
   }
   field ageInMonthsRemain {
     type = string
+    value = toString(floor(toNumber(orDefault(toNumber(ageInYearsRemain), 0) % 30.4375)))
   }
   field isNeonatal1 {
     type = string
@@ -3045,9 +3061,11 @@ form enketo_va_who_v1_5_3 version = "1.0", title = "2022 WHO Verbal Autopsy inst
   }
   field ageInMonthsByYear {
     type = string
+    value = toString((ageInYears != "NaN" and len(ageInYears) > 0) ? (floor(toNumber(orDefault(toNumber(ageInYears), 0) * 12 + orDefault(toNumber(ageInMonths), 0)))) : ((consented.deceased_CRVS.info_on_deceased.age_group == "adult") ? (floor(toNumber(consented.deceased_CRVS.info_on_deceased.age_adult * 12))) : ((consented.deceased_CRVS.info_on_deceased.age_child_unit == "months") ? (consented.deceased_CRVS.info_on_deceased.age_child_months) : (floor(toNumber(consented.deceased_CRVS.info_on_deceased.age_child_years * 12))))))
   }
   field ageInYears2 {
     type = string
+    value = toString((consented.deceased_CRVS.info_on_deceased.age_group == "adult") ? (consented.deceased_CRVS.info_on_deceased.age_adult) : (floor(toNumber(orDefault(toNumber(ageInMonthsByYear), 0) / 12))))
   }
   field isNeonatal2 {
     type = string
@@ -3080,47 +3098,50 @@ form enketo_va_who_v1_5_3 version = "1.0", title = "2022 WHO Verbal Autopsy inst
     required = true
   }
   field ageInDaysNeonate {
-    type = integer
-    value = (ageInDays == "NaN" or ageInDays == "Invalid Date" or len(ageInDays) == 0) ? (consented.deceased_CRVS.info_on_deceased.age_neonate_days) : (ageInDays)
+    type = string
+    value = toString((ageInDays == "NaN" or ageInDays == "Invalid Date" or len(ageInDays) == 0) ? (consented.deceased_CRVS.info_on_deceased.age_neonate_days) : (ageInDays))
     required = true
   }
   field Id10120 {
-    type = integer
+    type = string
     readonly = true
-    value = (isNeonatal == "1") ? (consented.illhistory.illdur.Id10120_0) : ((consented.illhistory.illdur.id10120_unit == "days") ? (consented.illhistory.illdur.Id10120_1) : ((consented.illhistory.illdur.id10120_unit == "months") ? (consented.illhistory.illdur.Id10121 * 30) : (consented.illhistory.illdur.Id10122 * 365)))
+    value = toString((isNeonatal == "1") ? (consented.illhistory.illdur.Id10120_0) : ((consented.illhistory.illdur.id10120_unit == "days") ? (consented.illhistory.illdur.Id10120_1) : ((consented.illhistory.illdur.id10120_unit == "months") ? (consented.illhistory.illdur.Id10121 * 30) : (consented.illhistory.illdur.Id10122 * 365))))
     required = true
   }
   field Id10148 {
     type = string
     when = consented.illhistory.signs_symptoms_final_illness.Id10147 == "yes"
+    value = toString((isNeonatal == "1") ? (consented.illhistory.signs_symptoms_final_illness.Id10148_a) : ((consented.illhistory.signs_symptoms_final_illness.Id10148_units == "days") ? (consented.illhistory.signs_symptoms_final_illness.Id10148_b) : (floor(toNumber(consented.illhistory.signs_symptoms_final_illness.Id10148_c * 30)))))
   }
   field Id10154 {
     type = string
     when = isChild == "1" or isAdult == "1" and consented.illhistory.signs_symptoms_final_illness.Id10153 == "yes"
+    value = toString((consented.illhistory.signs_symptoms_final_illness.Id10154_units == "days") ? (consented.illhistory.signs_symptoms_final_illness.Id10154_a) : (floor(toNumber(consented.illhistory.signs_symptoms_final_illness.Id10154_b * 30))))
   }
   field Id10161 {
-    type = integer
+    type = string
     readonly = true
-    value = (isNeonatal == "1") ? (consented.illhistory.signs_symptoms_final_illness.breathdur.Id10161_0) : ((consented.illhistory.signs_symptoms_final_illness.breathdur.id10161_unit == "days") ? (consented.illhistory.signs_symptoms_final_illness.breathdur.Id10161_1) : ((consented.illhistory.signs_symptoms_final_illness.breathdur.id10161_unit == "months") ? (consented.illhistory.signs_symptoms_final_illness.breathdur.Id10162 * 30) : (consented.illhistory.signs_symptoms_final_illness.breathdur.Id10163 * 365)))
+    value = toString((isNeonatal == "1") ? (consented.illhistory.signs_symptoms_final_illness.breathdur.Id10161_0) : ((consented.illhistory.signs_symptoms_final_illness.breathdur.id10161_unit == "days") ? (consented.illhistory.signs_symptoms_final_illness.breathdur.Id10161_1) : ((consented.illhistory.signs_symptoms_final_illness.breathdur.id10161_unit == "months") ? (consented.illhistory.signs_symptoms_final_illness.breathdur.Id10162 * 30) : (consented.illhistory.signs_symptoms_final_illness.breathdur.Id10163 * 365))))
     required = true
   }
   field Id10167 {
-    type = integer
+    type = string
     when = consented.illhistory.signs_symptoms_final_illness.Id10166 == "yes"
-    value = (isNeonatal == "1") ? (consented.illhistory.signs_symptoms_final_illness.Id10167_a) : ((consented.illhistory.signs_symptoms_final_illness.Id10167_units == "days") ? (consented.illhistory.signs_symptoms_final_illness.Id10167_b) : (consented.illhistory.signs_symptoms_final_illness.Id10167_c * 30))
+    value = toString((isNeonatal == "1") ? (consented.illhistory.signs_symptoms_final_illness.Id10167_a) : ((consented.illhistory.signs_symptoms_final_illness.Id10167_units == "days") ? (consented.illhistory.signs_symptoms_final_illness.Id10167_b) : (consented.illhistory.signs_symptoms_final_illness.Id10167_c * 30)))
   }
   field Id10173 {
     type = string
     value = (isAdult == "1") ? (consented.illhistory.signs_symptoms_final_illness.Id10173_a) : (consented.illhistory.signs_symptoms_final_illness.Id10173_nc)
   }
   field Id10182 {
-    type = integer
+    type = string
     when = isChild == "1" or isAdult == "1" and consented.illhistory.signs_symptoms_final_illness.Id10181 == "yes"
-    value = (consented.illhistory.signs_symptoms_final_illness.Id10182_units == "days") ? (consented.illhistory.signs_symptoms_final_illness.Id10182_a) : (consented.illhistory.signs_symptoms_final_illness.Id10182_b * 30)
+    value = toString((consented.illhistory.signs_symptoms_final_illness.Id10182_units == "days") ? (consented.illhistory.signs_symptoms_final_illness.Id10182_a) : (consented.illhistory.signs_symptoms_final_illness.Id10182_b * 30))
   }
   field Id10197 {
     type = string
     readonly = true
+    value = toString((consented.illhistory.signs_symptoms_final_illness.abdominal_pain.id10196_unit == "days") ? (consented.illhistory.signs_symptoms_final_illness.abdominal_pain.Id10197_a) : ((consented.illhistory.signs_symptoms_final_illness.abdominal_pain.id10196_unit == "months") ? (consented.illhistory.signs_symptoms_final_illness.abdominal_pain.Id10198 * 30) : (floor(toNumber(consented.illhistory.signs_symptoms_final_illness.abdominal_pain.Id10196 / 24)))))
     required = true
   }
   field Id10201 {
@@ -3136,49 +3157,49 @@ form enketo_va_who_v1_5_3 version = "1.0", title = "2022 WHO Verbal Autopsy inst
     required = true
   }
   field Id10209 {
-    type = integer
+    type = string
     when = isChild == "1" or isAdult == "1" and consented.illhistory.signs_symptoms_final_illness.Id10208 == "yes"
-    value = (consented.illhistory.signs_symptoms_final_illness.Id10209_units == "days") ? (consented.illhistory.signs_symptoms_final_illness.Id10209_a) : (consented.illhistory.signs_symptoms_final_illness.Id10209_b * 30)
+    value = toString((consented.illhistory.signs_symptoms_final_illness.Id10209_units == "days") ? (consented.illhistory.signs_symptoms_final_illness.Id10209_a) : (consented.illhistory.signs_symptoms_final_illness.Id10209_b * 30))
   }
   field Id10213 {
-    type = integer
+    type = string
     when = isAdult == "1" and consented.illhistory.signs_symptoms_final_illness.Id10212 == "yes"
-    value = (consented.illhistory.signs_symptoms_final_illness.Id10213_units == "days") ? (consented.illhistory.signs_symptoms_final_illness.Id10213_a / 30) : (consented.illhistory.signs_symptoms_final_illness.Id10213_b)
+    value = toString((consented.illhistory.signs_symptoms_final_illness.Id10213_units == "days") ? (consented.illhistory.signs_symptoms_final_illness.Id10213_a / 30) : (consented.illhistory.signs_symptoms_final_illness.Id10213_b))
   }
   field Id10216 {
-    type = integer
+    type = string
     when = isChild == "1" or isAdult == "1"
-    value = (consented.illhistory.signs_symptoms_final_illness.Id10216_units == "days") ? (consented.illhistory.signs_symptoms_final_illness.Id10216_b * 24) : (consented.illhistory.signs_symptoms_final_illness.Id10216_a)
+    value = toString((consented.illhistory.signs_symptoms_final_illness.Id10216_units == "days") ? (consented.illhistory.signs_symptoms_final_illness.Id10216_b * 24) : (consented.illhistory.signs_symptoms_final_illness.Id10216_a))
   }
   field Id10232 {
-    type = integer
+    type = string
     when = isChild == "1" or isAdult == "1" and consented.illhistory.signs_symptoms_final_illness.Id10231 == "yes"
-    value = (consented.illhistory.signs_symptoms_final_illness.Id10232_units == "days") ? (consented.illhistory.signs_symptoms_final_illness.Id10232_a) : (consented.illhistory.signs_symptoms_final_illness.Id10232_b * 30)
+    value = toString((consented.illhistory.signs_symptoms_final_illness.Id10232_units == "days") ? (consented.illhistory.signs_symptoms_final_illness.Id10232_a) : (consented.illhistory.signs_symptoms_final_illness.Id10232_b * 30))
   }
   field Id10248 {
-    type = integer
+    type = string
     when = isChild == "1" or isAdult == "1" and consented.illhistory.signs_symptoms_final_illness.Id10247 == "yes"
-    value = (consented.illhistory.signs_symptoms_final_illness.Id10248_units == "days") ? (consented.illhistory.signs_symptoms_final_illness.Id10248_a) : (consented.illhistory.signs_symptoms_final_illness.Id10248_b * 30)
+    value = toString((consented.illhistory.signs_symptoms_final_illness.Id10248_units == "days") ? (consented.illhistory.signs_symptoms_final_illness.Id10248_a) : (consented.illhistory.signs_symptoms_final_illness.Id10248_b * 30))
   }
   field Id10250 {
-    type = integer
+    type = string
     when = isChild == "1" or isAdult == "1" and consented.illhistory.signs_symptoms_final_illness.Id10249 == "yes"
-    value = (consented.illhistory.signs_symptoms_final_illness.Id10250_units == "days") ? (consented.illhistory.signs_symptoms_final_illness.Id10250_a) : (consented.illhistory.signs_symptoms_final_illness.Id10250_b * 30)
+    value = toString((consented.illhistory.signs_symptoms_final_illness.Id10250_units == "days") ? (consented.illhistory.signs_symptoms_final_illness.Id10250_a) : (consented.illhistory.signs_symptoms_final_illness.Id10250_b * 30))
   }
   field Id10262 {
-    type = integer
+    type = string
     when = isChild == "1" or isAdult == "1" and consented.illhistory.signs_symptoms_final_illness.Id10261 == "yes"
-    value = (consented.illhistory.signs_symptoms_final_illness.Id10262_units == "days") ? (consented.illhistory.signs_symptoms_final_illness.Id10262_a) : (consented.illhistory.signs_symptoms_final_illness.Id10262_b * 30)
+    value = toString((consented.illhistory.signs_symptoms_final_illness.Id10262_units == "days") ? (consented.illhistory.signs_symptoms_final_illness.Id10262_a) : (consented.illhistory.signs_symptoms_final_illness.Id10262_b * 30))
   }
   field Id10266 {
-    type = integer
+    type = string
     when = isChild == "1" or isAdult == "1" and consented.illhistory.signs_symptoms_final_illness.Id10265 == "yes"
-    value = (consented.illhistory.signs_symptoms_final_illness.Id10266_units == "days") ? (consented.illhistory.signs_symptoms_final_illness.Id10266_a) : (consented.illhistory.signs_symptoms_final_illness.Id10266_b * 30)
+    value = toString((consented.illhistory.signs_symptoms_final_illness.Id10266_units == "days") ? (consented.illhistory.signs_symptoms_final_illness.Id10266_a) : (consented.illhistory.signs_symptoms_final_illness.Id10266_b * 30))
   }
   field Id10274 {
-    type = integer
+    type = string
     when = consented.illhistory.signs_symptoms_final_illness.Id10273 == "yes"
-    value = (isNeonatal == "1") ? (consented.illhistory.signs_symptoms_final_illness.Id10274_a) : ((consented.illhistory.signs_symptoms_final_illness.Id10274_units == "days") ? (consented.illhistory.signs_symptoms_final_illness.Id10274_b) : (consented.illhistory.signs_symptoms_final_illness.Id10274_c * 30))
+    value = toString((isNeonatal == "1") ? (consented.illhistory.signs_symptoms_final_illness.Id10274_a) : ((consented.illhistory.signs_symptoms_final_illness.Id10274_units == "days") ? (consented.illhistory.signs_symptoms_final_illness.Id10274_b) : (consented.illhistory.signs_symptoms_final_illness.Id10274_c * 30)))
   }
   output {
     Interviewer.Id10010: string
@@ -3587,11 +3608,11 @@ form enketo_va_who_v1_5_3 version = "1.0", title = "2022 WHO Verbal Autopsy inst
     consented.deathcert.Id10473: string
     consented.noteend: string
     consented.comment: string
-    Id10023: date
+    Id10023: string
     ageInDays: string
-    ageInDays2: number
+    ageInDays2: string
     ageInYears: string
-    ageInYearsRemain: number
+    ageInYearsRemain: string
     ageInMonths: string
     ageInMonthsRemain: string
     isNeonatal1: string
@@ -3605,25 +3626,25 @@ form enketo_va_who_v1_5_3 version = "1.0", title = "2022 WHO Verbal Autopsy inst
     isNeonatal: string
     isChild: string
     isAdult: string
-    ageInDaysNeonate: integer
-    Id10120: integer
+    ageInDaysNeonate: string
+    Id10120: string
     Id10148: string
     Id10154: string
-    Id10161: integer
-    Id10167: integer
+    Id10161: string
+    Id10167: string
     Id10173: string
-    Id10182: integer
+    Id10182: string
     Id10197: string
     Id10201: string
     Id10205: string
-    Id10209: integer
-    Id10213: integer
-    Id10216: integer
-    Id10232: integer
-    Id10248: integer
-    Id10250: integer
-    Id10262: integer
-    Id10266: integer
-    Id10274: integer
+    Id10209: string
+    Id10213: string
+    Id10216: string
+    Id10232: string
+    Id10248: string
+    Id10250: string
+    Id10262: string
+    Id10266: string
+    Id10274: string
   }
 }

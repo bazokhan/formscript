@@ -28,14 +28,9 @@ form enketo_repeat_count_nested_3 version = "1.0", title = "Repeat count in nest
       }
     }
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     number: integer
     repeat_A.repeat_A_2.repeat_B.repeat_B_2: array
     repeat_A.repeat_A_2: array
-    instanceID: string
   }
 }

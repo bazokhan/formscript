@@ -15,12 +15,7 @@ form enketo_repeat_calc version = "1.0", title = "Count() and Sum() demo" {
       }
     }
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     rep.rep_2: array
-    instanceID: string
   }
 }

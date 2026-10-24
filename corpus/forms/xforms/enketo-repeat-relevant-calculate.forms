@@ -19,6 +19,7 @@ form enketo_repeat_relevant_calculate version = "1.0", title = "Vital Signs" {
         type = integer
         label = t("rg.rg_2.row")
         readonly = true
+        value = position()
       }
     }
   }

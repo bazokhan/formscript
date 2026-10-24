@@ -32,14 +32,9 @@ form enketo_repeat_count_relative version = "1.0", title = "relative repeat coun
       }
     }
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     count_: integer
     rep1.rep1_2: array
     rep2.rep2_2: array
-    instanceID: string
   }
 }

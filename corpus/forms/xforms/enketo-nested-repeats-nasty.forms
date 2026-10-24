@@ -26,13 +26,8 @@ form enketo_nested_repeats_nasty version = "1.0", title = "Test2" {
       }
     }
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     PROGRAMME.PROJECT.Partner.Partner_2.INFORMATION.Camp.Camp_2: array
     PROGRAMME.PROJECT.Partner.Partner_2: array
-    instanceID: string
   }
 }

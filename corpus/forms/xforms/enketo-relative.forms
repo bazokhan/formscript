@@ -23,14 +23,9 @@ form enketo_relative version = "1.0", title = "Relative nodes used in branch log
     readonly = true
     when = len(a) > 3
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     a: string
     b: string
     c: string
-    instanceID: string
   }
 }

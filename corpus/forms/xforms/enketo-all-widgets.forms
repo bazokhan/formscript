@@ -296,42 +296,52 @@ form enketo_all_widgets version = "1.0", title = "All widgets" {
     label = t("select_one_widgets")
     field select_one_widget {
       type = string
+      options = ["a" = "A", "b" = "B", "c" = "C", "d" = "D"]
       label = t("select_one_widgets.select_one_widget")
     }
     field select_one_minimal_widget {
       type = string
+      options = ["a" = "A", "b" = "B", "c" = "C", "d" = "D"]
       label = t("select_one_widgets.select_one_minimal_widget")
     }
     field select_one_autoadvance_widget {
       type = string
+      options = ["a" = "A", "b" = "B", "c" = "C", "d" = "D"]
       label = t("select_one_widgets.select_one_autoadvance_widget")
     }
     field select_one_autocomplete_widget {
       type = string
+      options = ["a" = "A", "b" = "B", "c" = "C", "d" = "D"]
       label = t("select_one_widgets.select_one_autocomplete_widget")
     }
     field grid_widget_columns_pack {
       type = string
+      options = ["a" = "A", "b" = "B", "c" = "C", "d" = "D"]
       label = t("select_one_widgets.grid_widget_columns_pack")
     }
     field grid_widget_columns {
       type = string
+      options = ["a" = "A", "b" = "B", "c" = "C", "d" = "D"]
       label = t("select_one_widgets.grid_widget_columns")
     }
     field grid_widget_columns2 {
       type = string
+      options = ["a" = "A", "b" = "B", "c" = "C", "d" = "D"]
       label = t("select_one_widgets.grid_widget_columns2")
     }
     field grid_widget_columns_no_buttons {
       type = string
+      options = ["a" = "A", "b" = "B", "c" = "C", "d" = "D"]
       label = t("select_one_widgets.grid_widget_columns_no_buttons")
     }
     field select_one_image_map {
       type = string
+      options = ["head" = "Head", "neck" = "Neck", "lungs" = "Lungs", "left_proximal_arm" = "Left proximal arm", "left_distal_arm" = "Left distal arm", "right_proximal_arm" = "Right proximal arm", "right_distal_arm" = "Right distal arm", "left_proximal_leg" = "Left proximal leg", "left_distal_leg" = "Left distal leg", "right_proximal_leg" = "Right proximal leg", "right_distal_leg" = "Right distal leg"]
       label = t("select_one_widgets.select_one_image_map")
     }
     field likert_widget {
       type = string
+      options = ["strongly_disagree" = "Strongly Disagree", "disagree" = "Disagree", "neutral" = "Neutral", "agree" = "Agree", "strongly_agree" = "Strongly Agree"]
       label = t("select_one_widgets.likert_widget")
     }
     field map_widget {
@@ -347,35 +357,35 @@ form enketo_all_widgets version = "1.0", title = "All widgets" {
   group select_multi_widgets {
     label = t("select_multi_widgets")
     field select_multi_widget {
-      type = array(0..100) of string
+      type = array(0..100) of enum("a" = "A", "b" = "B", "c" = "C", "d" = "D")
       label = t("select_multi_widgets.select_multi_widget")
     }
     field select_multi_widget_autocomplete {
-      type = array(0..100) of string
+      type = array(0..100) of enum("a" = "A", "b" = "B", "c" = "C", "d" = "D")
       label = t("select_multi_widgets.select_multi_widget_autocomplete")
     }
     field grid_multi_widget_columns_pack {
-      type = array(0..100) of string
+      type = array(0..100) of enum("a" = "A", "b" = "B", "c" = "C", "d" = "D")
       label = t("select_multi_widgets.grid_multi_widget_columns_pack")
     }
     field grid_multi_widget_columns {
-      type = array(0..100) of string
+      type = array(0..100) of enum("a" = "A", "b" = "B", "c" = "C", "d" = "D")
       label = t("select_multi_widgets.grid_multi_widget_columns")
     }
     field grid_multi_widget_columns2 {
-      type = array(0..100) of string
+      type = array(0..100) of enum("a" = "A", "b" = "B", "c" = "C", "d" = "D")
       label = t("select_multi_widgets.grid_multi_widget_columns2")
     }
     field grid_multi_widget_columns_no_buttons {
-      type = array(0..100) of string
+      type = array(0..100) of enum("a" = "A", "b" = "B", "c" = "C", "d" = "D")
       label = t("select_multi_widgets.grid_multi_widget_columns_no_buttons")
     }
     field select_multi_minimal_widget {
-      type = array(0..100) of string
+      type = array(0..100) of enum("a" = "A", "b" = "B", "c" = "C", "d" = "D")
       label = t("select_multi_widgets.select_multi_minimal_widget")
     }
     field select_multi_image_map {
-      type = array(0..100) of string
+      type = array(0..100) of enum("head" = "Head", "neck" = "Neck", "lungs" = "Lungs", "left_proximal_arm" = "Left proximal arm", "left_distal_arm" = "Left distal arm", "right_proximal_arm" = "Right proximal arm", "right_distal_arm" = "Right distal arm", "left_proximal_leg" = "Left proximal leg", "left_distal_leg" = "Left distal leg", "right_proximal_leg" = "Right proximal leg", "right_distal_leg" = "Right distal leg")
       label = t("select_multi_widgets.select_multi_image_map")
     }
     field select_multiple_final_note {
@@ -388,26 +398,29 @@ form enketo_all_widgets version = "1.0", title = "All widgets" {
     label = t("table_list_test")
     field table_list_test_label {
       type = string
+      options = ["yes" = "Yes", "no" = "No", "dk" = "Don't Know", "na" = "Not Applicable"]
       label = t("table_list_test.table_list_test_label")
     }
     field table_list_test_label_2 {
-      type = array(0..100) of string
+      type = array(0..100) of enum("yes" = "Yes", "no" = "No", "dk" = "Don't Know", "na" = "Not Applicable")
       label = t("table_list_test.table_list_test_label_2")
     }
     field table_list_1 {
       type = string
+      options = ["yes" = "Yes", "no" = "No", "dk" = "Don't Know", "na" = "Not Applicable"]
       label = t("table_list_test.table_list_1")
     }
     field table_list_2 {
-      type = array(0..100) of string
+      type = array(0..100) of enum("yes" = "Yes", "no" = "No", "dk" = "Don't Know", "na" = "Not Applicable")
       label = t("table_list_test.table_list_2")
     }
     field list_widget {
       type = string
+      options = ["yes" = "Yes", "no" = "No", "dk" = "Don't Know", "na" = "Not Applicable"]
       label = t("table_list_test.list_widget")
     }
     field list_multi_widget {
-      type = array(0..100) of string
+      type = array(0..100) of enum("yes" = "Yes", "no" = "No", "dk" = "Don't Know", "na" = "Not Applicable")
       label = t("table_list_test.list_multi_widget")
     }
   }
@@ -472,20 +485,20 @@ form enketo_all_widgets version = "1.0", title = "All widgets" {
     select_one_widgets.likert_widget: string
     select_one_widgets.map_widget: string
     select_one_widgets.select_one_final_note: string
-    select_multi_widgets.select_multi_widget: array(0..100) of string
-    select_multi_widgets.select_multi_widget_autocomplete: array(0..100) of string
-    select_multi_widgets.grid_multi_widget_columns_pack: array(0..100) of string
-    select_multi_widgets.grid_multi_widget_columns: array(0..100) of string
-    select_multi_widgets.grid_multi_widget_columns2: array(0..100) of string
-    select_multi_widgets.grid_multi_widget_columns_no_buttons: array(0..100) of string
-    select_multi_widgets.select_multi_minimal_widget: array(0..100) of string
-    select_multi_widgets.select_multi_image_map: array(0..100) of string
+    select_multi_widgets.select_multi_widget: array(0..100) of enum("a" = "A", "b" = "B", "c" = "C", "d" = "D")
+    select_multi_widgets.select_multi_widget_autocomplete: array(0..100) of enum("a" = "A", "b" = "B", "c" = "C", "d" = "D")
+    select_multi_widgets.grid_multi_widget_columns_pack: array(0..100) of enum("a" = "A", "b" = "B", "c" = "C", "d" = "D")
+    select_multi_widgets.grid_multi_widget_columns: array(0..100) of enum("a" = "A", "b" = "B", "c" = "C", "d" = "D")
+    select_multi_widgets.grid_multi_widget_columns2: array(0..100) of enum("a" = "A", "b" = "B", "c" = "C", "d" = "D")
+    select_multi_widgets.grid_multi_widget_columns_no_buttons: array(0..100) of enum("a" = "A", "b" = "B", "c" = "C", "d" = "D")
+    select_multi_widgets.select_multi_minimal_widget: array(0..100) of enum("a" = "A", "b" = "B", "c" = "C", "d" = "D")
+    select_multi_widgets.select_multi_image_map: array(0..100) of enum("head" = "Head", "neck" = "Neck", "lungs" = "Lungs", "left_proximal_arm" = "Left proximal arm", "left_distal_arm" = "Left distal arm", "right_proximal_arm" = "Right proximal arm", "right_distal_arm" = "Right distal arm", "left_proximal_leg" = "Left proximal leg", "left_distal_leg" = "Left distal leg", "right_proximal_leg" = "Right proximal leg", "right_distal_leg" = "Right distal leg")
     select_multi_widgets.select_multiple_final_note: string
     table_list_test.table_list_test_label: string
-    table_list_test.table_list_test_label_2: array(0..100) of string
+    table_list_test.table_list_test_label_2: array(0..100) of enum("yes" = "Yes", "no" = "No", "dk" = "Don't Know", "na" = "Not Applicable")
     table_list_test.table_list_1: string
-    table_list_test.table_list_2: array(0..100) of string
+    table_list_test.table_list_2: array(0..100) of enum("yes" = "Yes", "no" = "No", "dk" = "Don't Know", "na" = "Not Applicable")
     table_list_test.list_widget: string
-    table_list_test.list_multi_widget: array(0..100) of string
+    table_list_test.list_multi_widget: array(0..100) of enum("yes" = "Yes", "no" = "No", "dk" = "Don't Know", "na" = "Not Applicable")
   }
 }

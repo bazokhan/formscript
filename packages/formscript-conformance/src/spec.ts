@@ -38,6 +38,8 @@ export interface EvaluationCase {
   readonly bindings: readonly EvaluationBinding[];
   /** The row says "on empty": the indexed collection is empty. */
   readonly emptyCollection: boolean;
+  /** The row says "at position N": the expression is evaluated for that element. */
+  readonly position: number | null;
   readonly expected: EvaluationExpectation;
 }
 
@@ -189,6 +191,7 @@ export function parseEvaluationTable(
 
     let bindings: EvaluationBinding[] = [];
     let emptyCollection = false;
+    let position: number | null = null;
 
     if (qualifier.startsWith('with `')) {
       const closing = qualifier.indexOf('`', 6);
@@ -199,9 +202,25 @@ export function parseEvaluationTable(
       }
     } else if (qualifier === 'on empty') {
       emptyCollection = true;
+    } else if (qualifier.startsWith('at position `')) {
+      const closing = qualifier.indexOf('`', 13);
+      const inner = closing === -1 ? '' : qualifier.slice(13, closing);
+      const parsed = Number.parseInt(inner, 10);
+      if (closing === -1 || !Number.isInteger(parsed) || parsed < 1) {
+        unreadable.push(line);
+        continue;
+      }
+      position = parsed;
+    } else if (qualifier === 'outside a repeat') {
+      position = null;
+    } else if (qualifier.length > 0) {
+      // A qualifier the reader does not understand would silently change what
+      // the row tests, so the row fails instead.
+      unreadable.push(line);
+      continue;
     }
 
-    cases.push({ expression, bindings, emptyCollection, expected: expectationOf(expectedCell) });
+    cases.push({ expression, bindings, emptyCollection, position, expected: expectationOf(expectedCell) });
   }
 
   return { cases, unreadable };

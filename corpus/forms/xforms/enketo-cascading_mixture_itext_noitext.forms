@@ -5,6 +5,7 @@
 form enketo_cascading_mixture_itext_noitext version = "1.0", title = "Cascading Triple Select Form" {
   field state {
     type = string
+    options = ["washington" = "Washington State", "illinois" = "Illinois State"]
   }
   field county {
     type = string

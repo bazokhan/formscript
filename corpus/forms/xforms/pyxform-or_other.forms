@@ -10,6 +10,7 @@ form pyxform_or_other version = "1.0", title = "or_other" {
   }
   field fav_color {
     type = string
+    options = ["red" = "red", "green" = "green", "blue" = "blue", "mauve" = "mauve", "apricot" = "apricot", "other" = "Other"]
     label = t("fav_color")
   }
   field fav_color_other {

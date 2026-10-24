@@ -4,6 +4,7 @@ Real questionnaires, published by real organisations, converted to FormScript by
 
 ## The headline
 
+- **34 of 69** real-world questionnaires converted with **zero loss** — every question, every rule and every calculated value carried over.
 - **73 sources** from **24 publishers**, covering **31 domains**: **71 questionnaires** and **2 answer sets**.
 - **69 forms** converted from **4563 source questions** into **3079 FormScript fields**.
 - **69 of 69** parse and analyse with **no error**.

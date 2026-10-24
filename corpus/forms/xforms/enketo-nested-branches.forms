@@ -25,14 +25,9 @@ form enketo_nested_branches version = "1.0", title = "nested-branches" {
       when = orDefault(toNumber(b), 0) > 0
     }
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     a: string
     b: string
     group.c: integer
-    instanceID: string
   }
 }

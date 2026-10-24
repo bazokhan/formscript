@@ -39,19 +39,14 @@ form enketo_exclude_non_relevant_repeat_count version = "1.0", title = "exclude-
     default = "yes"
   }
   field rep_count {
-    type = integer
-    readonly = true
-    value = count_
-  }
-  field instanceID {
     type = string
     readonly = true
+    value = toString(count_)
   }
   output {
     count_: integer
     rep.rep_2: array
     is_repeat_relevant: enum("yes" = "Yes", "no" = "No")
-    rep_count: integer
-    instanceID: string
+    rep_count: string
   }
 }

@@ -15,6 +15,7 @@ import {
 import {
   buildDependencyGraph,
   collectionNodeId,
+  countNodeId,
   FORM_VALID_NODE_ID,
   relationNodeId,
   valueNodeId,
@@ -107,6 +108,8 @@ export interface FormSnapshot {
 interface EvaluationContext {
   readonly now: Date;
   readonly instance: number;
+  /** The 1-based position of the current element within its repeat (Spec-6.54). */
+  readonly position: number | null;
   readonly subject: unknown;
   /** The scope the expression is written in; a reference walks outward from it (Spec-6.20). */
   readonly scope: Scope;
@@ -177,6 +180,7 @@ export class Engine {
       return this.readState(state, path.slice(1), {
         now: this.currentNow,
         instance: 0,
+        position: null,
         subject: null,
         scope: this.model.rootScope,
       });
@@ -222,6 +226,7 @@ export class Engine {
     const context: EvaluationContext = {
       now: this.currentNow,
       instance: 0,
+      position: null,
       subject: null,
       scope: entity.scope,
     };
@@ -306,7 +311,7 @@ export class Engine {
       this.swapCells(entity, mutation.from, mutation.to);
     }
 
-    changed.push(collectionNodeId(key));
+    changed.push(collectionNodeId(key), countNodeId(key));
     return this.runTransaction(timestamp, changed, [], []);
   }
 
@@ -604,6 +609,7 @@ export class Engine {
       shadow: (path) => this.shadow(path),
       isOverridden: (path) => this.isOverridden(path),
       formId: () => this.model.name,
+      position: () => context.position,
     };
   }
 
@@ -611,9 +617,20 @@ export class Engine {
     return {
       now: timestamp,
       instance: index,
+      position: this.positionOf(entity, index),
       subject: entity ? this.subjectOf(entity, index) : null,
       scope: entity?.scope ?? this.model.rootScope,
     };
+  }
+
+  /** The 1-based position of an entity's instance within its repeat (Spec-6.54). */
+  private positionOf(entity: FieldModel | null, index: number): number | null {
+    if (entity === null) return null;
+    const repeat = enclosingRepeat(this.model, entity.path);
+    if (!repeat) return null;
+    const count = this.state.repeatCount(repeat.key);
+    if (count <= 0) return null;
+    return Math.min(index, count - 1) + 1;
   }
 
   private subjectOf(entity: FieldModel, index: number): unknown {
@@ -878,6 +895,7 @@ export class Engine {
         this.evaluate(expression, {
           now: this.currentNow,
           instance: index,
+          position: this.positionOf(entity, index),
           subject: context.value,
           scope: entity.scope,
         }),
@@ -887,6 +905,7 @@ export class Engine {
           const targetIndex = this.indexFor(target.entity, {
             now: this.currentNow,
             instance: index,
+            position: this.positionOf(entity, index),
             subject: null,
             scope: entity.scope,
           });
@@ -896,6 +915,7 @@ export class Engine {
         const scoped = this.scopedEntity(path, {
           now: this.currentNow,
           instance: index,
+          position: this.positionOf(entity, index),
           subject: null,
           scope: entity.scope,
         });
@@ -903,6 +923,7 @@ export class Engine {
           const scopedIndex = this.indexFor(scoped, {
             now: this.currentNow,
             instance: index,
+            position: this.positionOf(entity, index),
             subject: null,
             scope: entity.scope,
           });
@@ -995,6 +1016,7 @@ export class Engine {
       const context: EvaluationContext = {
         now: timestamp,
         instance: 0,
+        position: null,
         subject: null,
         scope: this.model.rootScope,
       };
@@ -1229,7 +1251,7 @@ export class Engine {
     }
     for (const repeat of snapshot.repeats) {
       this.state.setRepeatCount(repeat.path, repeat.count);
-      changed.push(collectionNodeId(repeat.path));
+      changed.push(collectionNodeId(repeat.path), countNodeId(repeat.path));
     }
     for (const relation of snapshot.relations) {
       this.state.setHolder(relation.name, relation.held);

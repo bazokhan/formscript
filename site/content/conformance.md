@@ -128,6 +128,22 @@ The same measurement against a different source language is
 [the second corpus](/reference/corpus/xforms/): {{xformsSources}} real XForms,
 converted and run, reporting where a language shaped by FHIR stops.
 
+## The measurement that matters: forms that lose nothing
+
+A gap count is an internal number. What a buyer asks is narrower: can I take
+this real form and use it? The honest answer is a count of the forms that
+converted with **nothing lost** — every question, every rule and every
+calculated value carried over.
+
+| corpus | forms | converted with zero loss |
+|---|---|---|
+| FHIR questionnaires | {{corpusSources}} sources | {{corpusZeroLoss}} forms |
+| XForms | {{xformsSources}} sources | {{xformsZeroLoss}} forms |
+
+Both counts come from the conversion log each converter wrote, not from a scan
+of the repository. A form that lost something is listed with the gap that says
+what was lost and where in the source it was.
+
 ## What the reference implementation does not yet do
 
 The level is a claim about conformance, and the honest version of it says what

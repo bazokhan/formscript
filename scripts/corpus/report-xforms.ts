@@ -92,11 +92,15 @@ const GAP_MEANING: Readonly<Record<string, string>> = {
   'XFORM-UNCONTROLLED-VALUE':
     'The instance held a node the body never shows, and the node held a value. FormScript has fields, and a field is something the form shows or computes, so the value had nowhere to go.',
   'XFORM-TYPE-MISMATCH':
-    "The source declared a node one type and calculated a value of another. An XForms bind's type is a hint for the user interface; FormScript's types are static, so the field took the type of the calculation.",
+    "The source declared a node one type and calculated a value of another, and the declared type was not a string. FormScript's types are static, so the field took the type of the calculation.",
   'XFORM-DEFAULT-TYPE':
     'The instance held an initial value that was not of the kind the field holds, so the initial value was dropped.',
   'XFORM-ITEMSET':
-    "The control's options came from a secondary instance rather than from the form. FormScript's choices are written down or fetched from a source, and a secondary instance is neither.",
+    "The control's options were computed when the form opened — a filter, a random order, a dependent list — so they were not in the document to carry over.",
+  'XFORM-IDENTITY':
+    'The source computed the identity of the submission inside the form. FormScript assigns that identity to the runtime that sends the submission, so the form does not mint one.',
+  'XFORM-INT-TRUNCATION':
+    "ODK's 'int' truncates towards zero and FormScript's 'floor' rounds down, so the two agree only for a value that is not negative.",
   'XFORM-XPATH-UNSUPPORTED':
     'The behaviour was written in XPath and used something FormScript cannot say — an extension function, a node position, a predicate. The expression was dropped, so the behaviour it carried was lost.',
   'XFORM-XPATH-UNRESOLVED':
@@ -267,6 +271,9 @@ lines.push('');
   lines.push('## The headline');
   lines.push('');
   lines.push(
+    `- **${cleanDocuments.length} of ${conversion.documents.length}** real-world forms converted with **zero loss** — every question, every rule and every calculated value carried over.`,
+  );
+  lines.push(
     `- **${manifest.sources.length} sources** from **${publishers.size} publishers**, covering **${domains.size} domains**.`,
   );
   lines.push(
@@ -284,7 +291,7 @@ lines.push('');
     `- **${totalGaps} gaps** were recorded, of which **${totalLossy} lossy** — something the source said that FormScript cannot say.`,
   );
   lines.push(
-    `- **${cleanDocuments.length} of ${conversion.documents.length}** forms lost nothing at all; **${lost.length}** lost something.`,
+    `- **${lost.length} of ${conversion.documents.length}** forms lost something; the rest lost nothing at all.`,
   );
   lines.push('');
 
@@ -362,13 +369,13 @@ lines.push('');
   lines.push('');
   const countOf = (code: string): number => summaries.get(code)?.count ?? 0;
   lines.push(
-    `**1. The model holds; the expression language does not.** All ${checks.length} forms parse, ` +
+    `**1. The model holds; the expression language nearly does.** All ${checks.length} forms parse, ` +
       `analyse and evaluate. The shape of an XForm — groups, repeats, questions, choices, ` +
       `calculated values, relevance, constraints — maps onto FormScript almost entirely. What does ` +
-      `not map is XPath. ${countOf('XFORM-XPATH-UNSUPPORTED')} expressions used something FormScript ` +
-      'cannot say: extension functions (`uuid`, `int`, `regex`, `household-exists`, `indexed-repeat`), ' +
-      'node positions (`position()`, `current()`), and predicates. Every one of those is a behaviour ' +
-      'the form had.',
+      `not map is the tail of XPath: ${countOf('XFORM-XPATH-UNSUPPORTED')} expressions used something ` +
+      'FormScript cannot say — extension functions (`jr:choice-name`, `household-exists`, ' +
+      '`indexed-repeat`, `pulldata`), the current node (`current()`), and predicates. Every one of ' +
+      'those is a behaviour the form had.',
   );
   lines.push('');
   lines.push(
@@ -379,10 +386,11 @@ lines.push('');
   );
   lines.push('');
   lines.push(
-    `**3. Options from elsewhere are not options.** ${countOf('XFORM-ITEMSET')} controls took their ` +
-      'options from a secondary instance rather than from the form — how ODK builds cascading and ' +
-      'dynamic choice lists. FormScript has `optionsFrom` for a list fetched from a server, but the ' +
-      'list is not in the document, and an XForm carries its list inside itself.',
+    `**3. Options computed at run time are not options.** ${countOf('XFORM-ITEMSET')} controls took their ` +
+      'options from a secondary instance **and computed them there** — a filter, a random order, a ' +
+      'dependent list. A list that is written down is carried over as the options of a field; a list ' +
+      'that is computed when the form opens is not in the document, and FormScript has no place to ' +
+      'put it.',
   );
   lines.push('');
 

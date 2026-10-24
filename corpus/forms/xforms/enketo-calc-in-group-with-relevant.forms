@@ -43,10 +43,6 @@ form enketo_calc_in_group_with_relevant version = "1.0", title = "calc-in-group-
     when = cond != "hide"
     value = toString("3") + toString("4")
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     cond: string
     grp.groupReadonlyCalc: string
@@ -54,6 +50,5 @@ form enketo_calc_in_group_with_relevant version = "1.0", title = "calc-in-group-
     readonlyCalc: string
     groupCalc: string
     calc: string
-    instanceID: string
   }
 }

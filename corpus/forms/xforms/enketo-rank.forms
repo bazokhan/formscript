@@ -11,12 +11,7 @@ form enketo_rank version = "1.0", title = "rank" {
     label = t("s1")
     required = true
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     s1: string
-    instanceID: string
   }
 }

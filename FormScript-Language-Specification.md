@@ -46,6 +46,21 @@ normative text.
 
 ## Revision history
 
+### r11 — 2026-10-24
+
+Defects found by converting the same real questionnaires into FormScript a
+second time and asking what the sources were actually saying. The first pass
+recorded what could not be carried over; this one asks whether the language
+*should* be able to say it, and where the answer is that the language is right
+and the converter was wrong.
+
+| # | Change | Reason |
+|---|---|---|
+| 1 | §6.4: `position()` added to the builtin list, and new Spec-6.54 added at the end of §6 | the corpus holds 30 expressions that ask which element of a repeating group they are in. A language that can repeat a group but cannot number its elements cannot carry a household roster: every row was the same row as far as the language was concerned |
+| 2 | §9: new Spec-9.14 added at the end of §9 | an element that asks for its own position would depend on the repeat's value, which is composed of the elements themselves, and the graph would have had a cycle where the language has none |
+| 3 | §11: new Spec-11.12 added at the end of §11 | the corpus holds 52 calculations that mint the identity of a submission inside the form. A document that computes its own identity cannot keep it stable across a retry, and two runtimes evaluating the same document can compute different identities for it. The identity of a submission belongs to the runtime that sends it |
+| 4 | §18.3: three rows added for `position()` | the suite had no row that asked an expression about the element it is evaluated for, so a runtime that answered `1` everywhere, or that answered the count of the repeat, passed every row it had |
+
 ### r10 — 2026-10-24
 
 Defects found by stating properties of the language and checking them against
@@ -1870,6 +1885,9 @@ COLLECTION
 FORM
   filledFields() isActive(path) shadow(path) isOverridden(path)
 
+CONTEXT
+  position()             the 1-based position of the current element in its repeat
+
 PRESENTATION   (these return `display`; Spec-12.9)
   t(key [, args…]) formatDate(d, pattern) formatMoney(n, currency)
 
@@ -2100,6 +2118,24 @@ spelling is the one that drifts out of style guides.
 members, of the cost of the equations retained when that member is held,
 because only one holder is active in any transaction. Applicability (`when`)
 expressions are ordinary expressions and are costed as such.
+
+**Spec-6.54 (the position of the current element).** `position()` is a builtin
+that takes no argument and evaluates to the **1-based position** of the current
+element within the enclosing `repeat`: the first element is `1`, the second is
+`2`, and so on. When the entity being evaluated is inside more than one
+`repeat`, the position is that of the innermost one. An expression evaluated
+where there is no enclosing `repeat` has no current element, and `position()`
+then evaluates to the error value.
+
+> **Rationale.** A repeating group is a list, and a list without a position
+> cannot say "the third row" — to the language every row of a roster is the
+> same row. `position()` is the one question that can be asked about a list
+> element which is not about its value, and it is asked in the same shape in
+> every language that has repeats. The 1-based convention is the one XPath
+> uses, so an expression carried over from XPath keeps its meaning. Outside a
+> repeat the question has no answer, and the error value is the same treatment
+> `self` receives in a context that does not define it (Spec-6.24): saying
+> that it cannot be answered is better than answering `1`.
 
 
 ---
@@ -2811,6 +2847,21 @@ element. This is the Spec-7.11 requirement stated as an engine rule.
 **Spec-9.13** A runtime MUST NOT evaluate a comprehension over a `repeat`
 whose element set is mid-mutation. Structural changes are atomic.
 
+**Spec-9.14 (the count node of a repeat).** A runtime MUST maintain, for each
+`repeat`, a node holding the **number of elements** in that repeat, separate
+from the collection node, which holds the repeat's *value*. An expression that
+reads `position()` (Spec-6.54) reads the count node of its enclosing repeat,
+and not the collection node.
+
+> **Rationale.** The collection node holds the value composed of the repeat's
+> elements, so a collection node reads the value of each element. An element
+> that asks for its own position would then depend on a value that contains it,
+> and the graph would have a cycle where the language has none — the position
+> of an element does not depend on what the other elements hold. Keeping the
+> count apart from the collection keeps the graph acyclic (Spec-9.4) and keeps
+> the answer to "which element is this?" independent of the answers to "what do
+> the elements hold?".
+
 ---
 
 ## 10. Validation model
@@ -3159,6 +3210,22 @@ does not.
 > This is inherited from ODK, where offline field collection is not an edge
 > case but the primary case. A forms language that is silent about replay
 > semantics will eventually be used to build something that double-submits.
+
+**Spec-11.12 (the identity of a submission).** A document MUST NOT mint the
+identity of a submission. The identity of a submission is assigned by the
+runtime that sends it; it is not a field, a `state`, or an output entry. A
+runtime MUST assign each submission an identity that differs from every other
+submission it has sent, and MUST preserve that identity across a retry of the
+same submission.
+
+> **Rationale.** An identity that a document computes cannot be trusted to be
+> stable. The document is evaluated again in every transaction, so a computed
+> identity changes each time the form is opened, and two runtimes evaluating
+> the same document can compute different values for it. A retry that recomputes
+> the identity produces a second submission rather than a repeat of the first,
+> and a server that keys on the identity sees two records where there was one.
+> The identity belongs to the act of sending, which is outside the document —
+> the same place the offline queue of Spec-11.9 keeps it.
 
 ---
 
@@ -4250,6 +4317,9 @@ form a version = "1.0" { choice c { type = enum("a" = "A"), readonly = true } }
 | `x is between 18 and 75` with `x = 18` | `true` — the bounds are inclusive |
 | `x is between 18 and 75` with `x = 80` | `false` |
 | `a-1` | subtraction — identifiers cannot contain hyphens (§3.6) |
+| `position()` at position `1` | `1` (integer) |
+| `position()` at position `3` | `3` (integer) |
+| `position()` outside a repeat | error value (Spec-6.54) |
 
 > **Note on the `between` row.** `is between` is sugar for `x >= a and x <= b`
 > under the three-valued logic of Spec-6.12. With `x = null`, each comparison

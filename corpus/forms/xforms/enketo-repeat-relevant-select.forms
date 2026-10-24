@@ -28,13 +28,8 @@ form enketo_repeat_relevant_select version = "1.0", title = "data" {
     type = string
     value = "65b585404b4c47cc921d142d219c5368"
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     details.details_2: array
     uuid: string
-    instanceID: string
   }
 }
