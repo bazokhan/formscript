@@ -522,7 +522,38 @@ describe('the numeric builtins (Spec-5.31)', () => {
   it('counts days between two dates', () => {
     const from = lit('date', '"2026-01-01"', '2026-01-01');
     const to = lit('date', '"2026-01-11"', '2026-01-11');
-    expect(shown(evaluate(call('dateDiff', from, to, lit('string', '"day"', 'day'))))).toBe('10');
+    expect(shown(evaluate(call('dateDiff', from, to, lit('string', '"d"', 'd'))))).toBe('10');
+  });
+
+  it('clamps the day of a month to the last valid day (Spec-5.38)', () => {
+    const from = lit('date', '"2026-01-31"', '2026-01-31');
+    const month = lit('string', '"mo"', 'mo');
+    expect(shown(evaluate(call('dateAdd', from, lit('integer', '1'), month)))).toBe(
+      '2026-02-28T00:00:00.000Z',
+    );
+  });
+
+  it('refuses a unit it does not know (Spec-5.46)', () => {
+    const from = lit('date', '"2026-01-01"', '2026-01-01');
+    const to = lit('date', '"2026-01-11"', '2026-01-11');
+    const unit = lit('string', '"day"', 'day');
+    expect(evaluate(call('dateDiff', from, to, unit))).toBe(ERROR);
+    expect(evaluate(call('dateAdd', from, lit('integer', '1'), unit))).toBe(ERROR);
+  });
+
+  it('counts the age in whole calendar years (Spec-5.46)', () => {
+    const birth = lit('date', '"2000-06-15"', '2000-06-15');
+    expect(shown(evaluate(call('age', birth)))).toBe('26');
+    const beforeBirthday = new Evaluator({ ...env, now: () => new Date('2026-06-14T00:00:00Z') });
+    expect(shown(beforeBirthday.evaluate(call('age', birth)))).toBe('25');
+  });
+
+  it('reaches a 29 February anniversary on 1 March (Spec-5.38)', () => {
+    const birth = lit('date', '"2000-02-29"', '2000-02-29');
+    const endOfFebruary = new Evaluator({ ...env, now: () => new Date('2026-02-28T00:00:00Z') });
+    expect(shown(endOfFebruary.evaluate(call('age', birth)))).toBe('25');
+    const firstOfMarch = new Evaluator({ ...env, now: () => new Date('2026-03-01T00:00:00Z') });
+    expect(shown(firstOfMarch.evaluate(call('age', birth)))).toBe('26');
   });
 });
 

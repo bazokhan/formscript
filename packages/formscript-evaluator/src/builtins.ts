@@ -116,64 +116,86 @@ function slugify(text: string): string {
 
 type RoundMode = 'half_up' | 'half_even';
 
-function dateAdd(date: Date, amount: number, unit: string): Date {
+function dateAdd(date: Date, amount: number, unit: string): Date | null {
   const result = new Date(date.getTime());
   switch (unit) {
-    case 'year':
-      result.setUTCFullYear(result.getUTCFullYear() + amount);
+    case 'y': {
+      // The day is clamped to the last valid day of the month the years land in.
+      const year = result.getUTCFullYear() + amount;
+      const month = result.getUTCMonth();
+      const day = Math.min(result.getUTCDate(), daysInMonth(year, month));
+      result.setUTCFullYear(year, month, day);
       break;
-    case 'month':
-      result.setUTCMonth(result.getUTCMonth() + amount);
+    }
+    case 'mo': {
+      const months = result.getUTCFullYear() * 12 + result.getUTCMonth() + amount;
+      const year = Math.floor(months / 12);
+      const month = ((months % 12) + 12) % 12;
+      const day = Math.min(result.getUTCDate(), daysInMonth(year, month));
+      result.setUTCFullYear(year, month, day);
       break;
-    case 'week':
+    }
+    case 'w':
       result.setTime(result.getTime() + amount * 7 * DAY);
       break;
-    case 'day':
+    case 'd':
       result.setTime(result.getTime() + amount * DAY);
       break;
-    case 'hour':
+    case 'h':
       result.setTime(result.getTime() + amount * 3_600_000);
       break;
-    case 'minute':
+    case 'm':
       result.setTime(result.getTime() + amount * 60_000);
       break;
-    case 'second':
+    case 's':
       result.setTime(result.getTime() + amount * 1_000);
       break;
     default:
-      return result;
+      return null;
   }
   return result;
 }
 
-function dateDiff(from: Date, to: Date, unit: string): number {
+function dateDiff(from: Date, to: Date, unit: string): number | null {
   switch (unit) {
-    case 'year':
+    case 'y':
       return to.getUTCFullYear() - from.getUTCFullYear();
-    case 'month':
+    case 'mo':
       return (
         (to.getUTCFullYear() - from.getUTCFullYear()) * 12 + (to.getUTCMonth() - from.getUTCMonth())
       );
-    case 'week':
-      return Math.floor((to.getTime() - from.getTime()) / (7 * DAY));
-    case 'day':
-      return Math.floor((to.getTime() - from.getTime()) / DAY);
-    case 'hour':
-      return Math.floor((to.getTime() - from.getTime()) / 3_600_000);
-    case 'minute':
-      return Math.floor((to.getTime() - from.getTime()) / 60_000);
-    case 'second':
-      return Math.floor((to.getTime() - from.getTime()) / 1_000);
+    case 'w':
+      return Math.trunc((to.getTime() - from.getTime()) / (7 * DAY));
+    case 'd':
+      return Math.trunc((to.getTime() - from.getTime()) / DAY);
+    case 'h':
+      return Math.trunc((to.getTime() - from.getTime()) / 3_600_000);
+    case 'm':
+      return Math.trunc((to.getTime() - from.getTime()) / 60_000);
+    case 's':
+      return Math.trunc((to.getTime() - from.getTime()) / 1_000);
     default:
-      return 0;
+      return null;
   }
 }
 
+/**
+ * The age in whole calendar years (Spec-5.46).
+ *
+ * The anniversary is the birth month and day in the current year, except that a 29
+ * February birth date reaches its anniversary on 1 March in a non-leap year
+ * (Spec-5.38).
+ */
 function ageInYears(birth: Date, today: Date): number {
-  let years = today.getUTCFullYear() - birth.getUTCFullYear();
-  const month = today.getUTCMonth() - birth.getUTCMonth();
-  if (month < 0 || (month === 0 && today.getUTCDate() < birth.getUTCDate())) years -= 1;
-  return years;
+  const years = today.getUTCFullYear() - birth.getUTCFullYear();
+  if (years < 0) return years;
+  const birthMonth = birth.getUTCMonth();
+  const birthDay = birth.getUTCDate();
+  const year = today.getUTCFullYear();
+  // A 29 February birth date reaches its anniversary on 1 March in a non-leap year.
+  const leap = !(birthMonth === 1 && birthDay === 29 && !isLeapYear(year));
+  const anniversary = Date.UTC(year, leap ? birthMonth : 2, leap ? birthDay : 1);
+  return anniversary > today.getTime() ? years - 1 : years;
 }
 
 function isLeapYear(year: number): boolean {
@@ -454,14 +476,16 @@ export function builtinsFor(context: BuiltinContext): Record<string, Builtin> {
       const amount = indexValue(args[1]);
       const unit = strictString(args[2]);
       if (date === null || amount === null || unit === null) return ERROR;
-      return dateAdd(date, amount, unit);
+      const result = dateAdd(date, amount, unit);
+      return result === null ? ERROR : result;
     },
     dateDiff: (args) => {
       const from = strictDate(args[0]);
       const to = strictDate(args[1]);
       const unit = strictString(args[2]);
       if (from === null || to === null || unit === null) return ERROR;
-      return Decimal.fromInt(BigInt(dateDiff(from, to, unit)));
+      const count = dateDiff(from, to, unit);
+      return count === null ? ERROR : Decimal.fromInt(BigInt(count));
     },
     year: (args) => {
       const date = strictDate(args[0]);
@@ -496,16 +520,7 @@ export function builtinsFor(context: BuiltinContext): Record<string, Builtin> {
       if (birth === null) return ERROR;
       const now = context.now();
       const today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
-      const birthDay = birth.getUTCDate();
-      const birthMonth = birth.getUTCMonth();
-      const years = ageInYears(birth, today);
-      if (years >= 0) {
-        const anniversary = new Date(
-          Date.UTC(today.getUTCFullYear(), birthMonth, Math.min(birthDay, daysInMonth(today.getUTCFullYear(), birthMonth))),
-        );
-        if (anniversary.getTime() > today.getTime()) return Decimal.fromInt(BigInt(years - 1));
-      }
-      return Decimal.fromInt(BigInt(years));
+      return Decimal.fromInt(BigInt(ageInYears(birth, today)));
     },
 
     /* COLLECTION */
