@@ -1,0 +1,78 @@
+// title: NSW Government My Personal Health Record
+// source: http://hl7.org/fhir/Questionnaire/bb
+// converted-from: FHIR Questionnaire (draft)
+
+form bb version = "1.0", title = "NSW Government My Personal Health Record" {
+  text {
+    "birthDetails": "Birth details - To be completed by health professional"
+    "birthDetails.group.nameOfChild": "Name of child"
+    "birthDetails.group.sex": "Sex"
+    "birthDetails.neonatalInformation": "Neonatal Information"
+    "birthDetails.neonatalInformation.birthWeight": "Birth weight (kg)"
+    "birthDetails.neonatalInformation.birthLength": "Birth length (cm)"
+    "birthDetails.neonatalInformation.vitaminKgiven": "Vitamin K given"
+    "birthDetails.neonatalInformation.vitaminKgiven.vitaminKgivenDoses.vitaminiKDose1": "1st dose"
+    "birthDetails.neonatalInformation.vitaminKgiven.vitaminKgivenDoses.vitaminiKDose2": "2nd dose"
+    "birthDetails.neonatalInformation.hepBgiven": "Hep B given y / n"
+    "birthDetails.neonatalInformation.hepBgiven.hepBgivenDate": "Date given"
+    "birthDetails.neonatalInformation.abnormalitiesAtBirth": "Abnormalities noted at birth"
+  }
+  group birthDetails {
+    label = t("birthDetails")
+    group group {
+      field nameOfChild {
+        type = string
+        label = t("birthDetails.group.nameOfChild")
+      }
+      choice sex {
+        type = enum("F" = "F", "M" = "M")
+        label = t("birthDetails.group.sex")
+      }
+    }
+    group neonatalInformation {
+      label = t("birthDetails.neonatalInformation")
+      field birthWeight {
+        type = number
+        label = t("birthDetails.neonatalInformation.birthWeight")
+      }
+      field birthLength {
+        type = number
+        label = t("birthDetails.neonatalInformation.birthLength")
+      }
+      group vitaminKgiven {
+        label = t("birthDetails.neonatalInformation.vitaminKgiven")
+        group vitaminKgivenDoses {
+          field vitaminiKDose1 {
+            type = datetime
+            label = t("birthDetails.neonatalInformation.vitaminKgiven.vitaminKgivenDoses.vitaminiKDose1")
+          }
+          field vitaminiKDose2 {
+            type = datetime
+            label = t("birthDetails.neonatalInformation.vitaminKgiven.vitaminKgivenDoses.vitaminiKDose2")
+          }
+        }
+      }
+      group hepBgiven {
+        label = t("birthDetails.neonatalInformation.hepBgiven")
+        field hepBgivenDate {
+          type = date
+          label = t("birthDetails.neonatalInformation.hepBgiven.hepBgivenDate")
+        }
+      }
+      field abnormalitiesAtBirth {
+        type = string
+        label = t("birthDetails.neonatalInformation.abnormalitiesAtBirth")
+      }
+    }
+  }
+  output {
+    birthDetails.group.nameOfChild: string
+    birthDetails.group.sex: enum("F" = "F", "M" = "M")
+    birthDetails.neonatalInformation.birthWeight: number
+    birthDetails.neonatalInformation.birthLength: number
+    birthDetails.neonatalInformation.vitaminKgiven.vitaminKgivenDoses.vitaminiKDose1: datetime
+    birthDetails.neonatalInformation.vitaminKgiven.vitaminKgivenDoses.vitaminiKDose2: datetime
+    birthDetails.neonatalInformation.hepBgiven.hepBgivenDate: date
+    birthDetails.neonatalInformation.abnormalitiesAtBirth: string
+  }
+}

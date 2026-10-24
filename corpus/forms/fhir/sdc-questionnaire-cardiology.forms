@@ -1,0 +1,932 @@
+// title: Cardiology Form
+// source: http://hl7.org/fhir/uv/sdc/Questionnaire/CardiologyForm
+// converted-from: FHIR Questionnaire (active)
+
+form CardiologyForm version = "1.0", title = "Cardiology Form" {
+  text {
+    "patient_header": "Patient Information"
+    "patient_header.patient_surname": "Surname:"
+    "patient_header.patient_firstname": "First Name:"
+    "patient_header.patient_date_of_birth": "DOB:"
+    "patient_header.patient_gender": "Gender:"
+    "patient_header.patient_hc_pc": "HN PC:"
+    "patient_header.patient_hc_pc.patient_hc_number": "HN:"
+    "patient_header.patient_hc_pc.patient_hc_vc": "HN VC:"
+    "patient_header.patient_address_line1": "Address (Line 1):"
+    "patient_header.patient_address_line1.patient_address_line2": "Address (Line 2):"
+    "patient_header.patient_address_line1.patient_address_city": "City:"
+    "patient_header.patient_address_line1.patient_address_province": "Province:"
+    "patient_header.patient_address_line1.patient_address_postalcode": "Postal Code:"
+    "patient_header.patient_phone_mobile": "Mobile #:"
+    "patient_header.patient_phone_home": "Home #:"
+    "patient_header.patient_phone_business": "Business #:"
+    "patient_header.patient_email": "Email:"
+    "additionalinfo_header": "[Optional] Additional Patient Information"
+    "additionalinfo_header.additionalinfo_preferredname_select": "Preferred name"
+    "additionalinfo_header.additionalinfo_preferredname": "Prefered name String"
+    "additionalinfo_header.additionalinfo_alternatecontact_select": "Alternate contact"
+    "additionalinfo_header.additionalinfo_alternatecontact_name": "Name:"
+    "additionalinfo_header.additionalinfo_alternatecontact_phone": "Alternate contact phone #:"
+    "additionalinfo_header.additionalinfo_alternatecontact_relationship": "Relationship:"
+    "additionalinfo_header.additionalinfo_alternatecontact_bookingcontact": "Is Alternate contact the appointment booking contact?:"
+    "additionalinfo_header.additionalinfo_unsafecontacts_select": "Unsafe contact persons (do not speak with)"
+    "additionalinfo_header.additionalinfo_unsafecontacts_speakwithpatientdirectly": "Only speak with patient directly"
+    "additionalinfo_header.additionalinfo_unsafecontacts_donotspeakwith": "Do not speak with:"
+    "additionalinfo_header.additionalinfo_accessibilityconcernsordisability_selectt": "Accessibility concerns or disability"
+    "additionalinfo_header.additionalinfo_specialconsiderations_select": "Special considerations (e.g. barriers, tips for care delivery, 3rd party insurance, patient requires escort, cognitive issues)"
+    "additionalinfo_header.additionalinfo_specialconsiderations": "Details of special considerations:"
+    "additionalinfo_header.additionalinfo_sendcopiestoadditionalproviders": "Send copies of reports to additional providers"
+    "additionalinfo_header.additionalinfo_sendcopiestoadditionalproviders_names": "Name(s):"
+    "additionalinfo_header.additionalinfo_sendcopiestoadditionalproviders_names.additionalinfo_sendcopiestoadditionalproviders_contactinfo": "Contact information:"
+    "additionalinfo_header.additionalinfo_sendcopiestoadditionalproviders_names.additionalinfo_sendcopiestoadditionalproviders_ispcp": "This is the Primary Care Provider"
+    "f_102173268919": "Referral Details"
+    "f_102173268919.cardio_triagecons": "Triage Considerations"
+    "f_102173268919.cardio_triagecons.referral_secondopinion": "Second Opinion"
+    "f_102173268919.cardio_triagecons.referral_secondopinion_reason": "Reason for second opinion:"
+    "f_102173268919.f_695991571585": "Service(s) Requested Select all that apply:"
+    "f_102173268919.f_695991571585.referralService": "HSCs Assigned:"
+    "f_102173268919.f_695991571585.f_223886162384": "Cardiac Testing"
+    "f_102173268919.f_695991571585.f_660331267409": "Exam(s) Requested"
+    "f_102173268919.f_695991571585.f_660331267409.f_720409326878": "24 Hour Ambulatory Blood Pressure Monitoring"
+    "f_102173268919.f_695991571585.f_660331267409.f_960455115596": "Coronary Angiogram"
+    "f_102173268919.f_695991571585.f_660331267409.f_297634898828": "Echocardiogram - Resting"
+    "f_102173268919.f_695991571585.f_660331267409.f_443484577720": "sub Echocardiogram - Resting"
+    "f_102173268919.f_695991571585.f_660331267409.f_443484577720.f_165530569567": "Echocardiogram (2D)"
+    "f_102173268919.f_695991571585.f_660331267409.f_443484577720.f_286552421895": "Echocardiogram with Contrast"
+    "f_102173268919.f_695991571585.f_660331267409.f_443484577720.f_910527687300": "Echocardiogram with Saline (Bubble)"
+    "f_102173268919.f_695991571585.f_660331267409.f_443484577720.f_657824763133": "Pediatric Echocardiogram"
+    "f_102173268919.f_695991571585.f_660331267409.f_443484577720.f_992743200182": "Transesophageal Echocardiogram (TEE)"
+    "f_102173268919.f_695991571585.f_660331267409.f_894277763438": "Electrocardiogram (ECG)"
+    "f_102173268919.f_695991571585.f_660331267409.f_279226023495": "Holter Monitoring"
+    "f_102173268919.f_695991571585.f_660331267409.f_440449731882": "sub holter monitoring"
+    "f_102173268919.f_695991571585.f_660331267409.f_440449731882.f_671328703851": "24 Hours"
+    "f_102173268919.f_695991571585.f_660331267409.f_440449731882.f_423992261841": "48 Hours"
+    "f_102173268919.f_695991571585.f_660331267409.f_440449731882.f_419924239187": "72 Hours"
+    "f_102173268919.f_695991571585.f_660331267409.f_440449731882.f_731054417270": "7 Days"
+    "f_102173268919.f_695991571585.f_660331267409.f_440449731882.f_235876421044": "14 Days"
+    "f_102173268919.f_695991571585.f_660331267409.f_374742834400": "Loop / Event Monitor"
+    "f_102173268919.f_695991571585.f_660331267409.f_159161544747": "Cardiovascular stress testing"
+    "f_102173268919.f_695991571585.f_660331267409.f_370275060390": "Sub Stress Testing"
+    "f_102173268919.f_695991571585.f_660331267409.f_370275060390.f_814218498309": "ECG - Exercise Stress Test"
+    "f_102173268919.f_695991571585.f_660331267409.f_370275060390.f_307107493993": "ECG - Dobutamine/Persantine Stress Test"
+    "f_102173268919.f_695991571585.f_660331267409.f_370275060390.f_805303414102": "Echocardiogram - Exercise Stress Test"
+    "f_102173268919.f_695991571585.f_660331267409.f_370275060390.f_193586908489": "Echocardiogram - Dobutamine/Persantine Stress Test"
+    "f_102173268919.f_695991571585.f_660331267409.f_918517139023": "Nuclear Medicine"
+    "f_102173268919.f_695991571585.f_660331267409.f_222686221935": "sub Nuclear Medicine"
+    "f_102173268919.f_695991571585.f_660331267409.f_222686221935.f_924189648184": "MUGA - Resting"
+    "f_102173268919.f_695991571585.f_660331267409.f_222686221935.f_857163514910": "Cardiac Pyrophosphate"
+    "f_102173268919.f_695991571585.f_660331267409.f_222686221935.f_892165959617": "Myocardial perfusion scan"
+    "f_102173268919.f_695991571585.f_660331267409.f_222686221935.f_538288549138": "sub MIBI"
+    "f_102173268919.f_695991571585.f_660331267409.f_222686221935.f_538288549138.f_373435981917": "MIBI Scan - Exercise Stress Test"
+    "f_102173268919.f_695991571585.f_660331267409.f_222686221935.f_538288549138.f_434394942688": "MIBI Scan - Dobutamine/Persantine Stress Test"
+    "f_102173268919.f_695991571585.f_660331267409.f_222686221935.f_538288549138.f_913594478162": "Thallium Viability Test"
+    "f_102173268919.f_695991571585.f_660331267409.f_992682216482": "Tilt Table Testing"
+    "f_102173268919.f_695991571585.f_660331267409.cardiology_referral_services_cardiactesting_other": "Other"
+    "f_102173268919.f_695991571585.f_660331267409.cardiology_referral_services_cardiactesting_other_specify": "Specify"
+    "f_102173268919.f_695991571585.f_785727177547": "Cardiology Consultation"
+    "f_102173268919.f_186952778859": "Concern(s) / Indication(s) Triggering Referral Select all that apply:"
+    "f_102173268919.f_186952778859.f_219569805461": "Arrhythmias or Palpitations"
+    "f_102173268919.f_186952778859.f_571934328499": "Cardiovascular Risk Assessment"
+    "f_102173268919.f_186952778859.f_459737733395": "Chest Pain or Angina"
+    "f_102173268919.f_186952778859.f_929919815516": "Congenital Heart Disease"
+    "f_102173268919.f_186952778859.f_832263816528": "Congestive Heart Failure"
+    "f_102173268919.f_186952778859.f_803760213460": "Coronary Artery Disease"
+    "f_102173268919.f_186952778859.f_129767162379": "Dyspnea"
+    "f_102173268919.f_186952778859.f_116150628533": "Hypertension"
+    "f_102173268919.f_186952778859.f_513825527027": "Murmur"
+    "f_102173268919.f_186952778859.f_975075898688": "Pericardial Disease"
+    "f_102173268919.f_186952778859.f_704148928571": "Peripheral Edema"
+    "f_102173268919.f_186952778859.f_886489617115": "Post-Myocardial Infarction"
+    "f_102173268919.f_186952778859.f_621745958993": "Pre-operative Consultation"
+    "f_102173268919.f_186952778859.f_873024527134": "Procedure Date (if known)"
+    "f_102173268919.f_186952778859.f_197975129599": "Syncope"
+    "f_102173268919.f_186952778859.f_675849150752": "Valvular Heart Disease or Prosthetic Heart Valve"
+    "f_102173268919.f_186952778859.f_721982740516": "Other"
+    "f_102173268919.f_186952778859.f_720594942482": "Specify"
+    "f_102173268919.Descriptionofclinicalquestion": "Clinical Question / Goal(s) of Referral with Relevant History, Management and Investigations"
+    "cpp_header": "Cumulative Patient Profile Please delete any sensitive information you do not intend to share from the CPP"
+    "cpp_header.cpp_separate": "CPP attached separately (if not entered below)"
+    "cpp_header.cpp_currentprob": "Current Problem List:"
+    "cpp_header.cpp_pastmedicalhistory": "Past Medical History:"
+    "cpp_header.cpp_currentmedications": "Current Medications :"
+    "cpp_header.cpp_familyhistory": "Family History:"
+    "cpp_header.cpp_allergies": "Allergies:"
+    "preferredconsultlocation_header": "Preferred Consultant or Location All patients will be triaged to the shortest wait time unless a preferred consultant or location is entered."
+    "preferredconsultlocation_header.preferredconsultlocation_selector": "Preferred consultant or location"
+    "preferredconsultlocation_header.preferredconsultlocation_specify": "Please specify either a preferred consultant or location"
+    "preferredconsultlocation_header.preferredconsultlocation_specify.preferredconsultlocation_consultant": "Consultant:"
+    "preferredconsultlocation_header.preferredconsultlocation_specify.preferredconsultlocation_location": "Location:"
+    "preferredconsultlocation_header.preferredconsultlocation_willingtotravel": "Patient willing to travel for shorter wait time"
+    "preferredconsultlocation_header.preferredconsultlocation_otherconsiderations": "Other considerations:"
+    "supportingdocumentation_header": "Supporting Documentation Please attach all relevant laboratory and diagnostic investigations."
+    "supportingdocumentation_header.supportingdocumentation_details": "Personal Health Information that is medically relevant has not been disclosed at the request of the patient."
+    "supportingdocumentation_attachment": "Add Attachments"
+    "feedbacksurvey_cardiology": "Click here to provide feedback on this form"
+    "referrer_header": "Referrer's Information"
+    "referrer_header.referrer_sitename": "Site Name:"
+    "referrer_header.referrer_address_line1": "Address (Line 1):"
+    "referrer_header.referrer_address_line1.referrer_address_line2": "Address (Line 2):"
+    "referrer_header.referrer_address_line1.referrer_address_city": "City:"
+    "referrer_header.referrer_address_line1.referrer_address_province": "Province:"
+    "referrer_header.referrer_address_line1.referrer_address_postalcode": "Postal Code:"
+    "referrer_header.referrer_phone": "Phone #:"
+    "referrer_header.referrer_fax": "Fax #:"
+    "referrer_header.referrer_billing": "Billing Number:"
+    "referrer_header.referrer_professionalid": "Professional ID:"
+    "referrer_header.referrer_signature": "Signed:"
+    "referrer_header.referrer_role": "Role:"
+  }
+  group patient_header {
+    label = t("patient_header")
+    field patient_surname {
+      type = string
+      label = t("patient_header.patient_surname")
+      validate {
+        required
+      }
+    }
+    field patient_firstname {
+      type = string
+      label = t("patient_header.patient_firstname")
+      validate {
+        required
+      }
+    }
+    field patient_date_of_birth {
+      type = date
+      label = t("patient_header.patient_date_of_birth")
+      validate {
+        required
+      }
+    }
+    choice patient_gender {
+      type = enum("male" = "Male", "female" = "Female", "other" = "Other")
+      label = t("patient_header.patient_gender")
+      render = "radio"
+      validate {
+        required
+      }
+    }
+    group patient_hc_pc {
+      label = t("patient_header.patient_hc_pc")
+      field patient_hc_number {
+        type = string
+        label = t("patient_header.patient_hc_pc.patient_hc_number")
+        validate {
+          maxLength = 10
+        }
+      }
+      field patient_hc_vc {
+        type = string
+        label = t("patient_header.patient_hc_pc.patient_hc_vc")
+        validate {
+          minLength = 2
+        }
+      }
+    }
+    group patient_address_line1 {
+      label = t("patient_header.patient_address_line1")
+      field patient_address_line2 {
+        type = string
+        label = t("patient_header.patient_address_line1.patient_address_line2")
+      }
+      field patient_address_city {
+        type = string
+        label = t("patient_header.patient_address_line1.patient_address_city")
+        validate {
+          required
+        }
+      }
+      field patient_address_province {
+        type = string
+        label = t("patient_header.patient_address_line1.patient_address_province")
+        validate {
+          required
+          maxLength = 2
+        }
+      }
+      field patient_address_postalcode {
+        type = string
+        label = t("patient_header.patient_address_line1.patient_address_postalcode")
+        validate {
+          required
+        }
+      }
+    }
+    field patient_phone_mobile {
+      type = string
+      label = t("patient_header.patient_phone_mobile")
+      validate {
+        pattern = "^(\\+\\d{1,2}\\s?)?\\(?\\d{3}\\)?[\\s.-]?\\d{3}[\\s.-]?\\d{4}$"
+      }
+    }
+    field patient_phone_home {
+      type = string
+      label = t("patient_header.patient_phone_home")
+      validate {
+        pattern = "^(\\+\\d{1,2}\\s?)?\\(?\\d{3}\\)?[\\s.-]?\\d{3}[\\s.-]?\\d{4}$"
+      }
+    }
+    field patient_phone_business {
+      type = string
+      label = t("patient_header.patient_phone_business")
+      validate {
+        pattern = "^(\\+\\d{1,2}\\s?)?\\(?\\d{3}\\)?[\\s.-]?\\d{3}[\\s.-]?\\d{4}$"
+      }
+    }
+    field patient_email {
+      type = string
+      label = t("patient_header.patient_email")
+    }
+  }
+  group additionalinfo_header {
+    label = t("additionalinfo_header")
+    field additionalinfo_preferredname_select {
+      type = array of string
+      label = t("additionalinfo_header.additionalinfo_preferredname_select")
+      render = "checkbox"
+    }
+    field additionalinfo_preferredname {
+      type = string
+      label = t("additionalinfo_header.additionalinfo_preferredname")
+      when = additionalinfo_header.additionalinfo_preferredname_select == "Preferred Name"
+    }
+    field additionalinfo_alternatecontact_select {
+      type = array of string
+      label = t("additionalinfo_header.additionalinfo_alternatecontact_select")
+      render = "checkbox"
+    }
+    field additionalinfo_alternatecontact_name {
+      type = string
+      label = t("additionalinfo_header.additionalinfo_alternatecontact_name")
+      when = additionalinfo_header.additionalinfo_alternatecontact_select == "Alternate contact"
+      validate {
+        required
+      }
+    }
+    field additionalinfo_alternatecontact_phone {
+      type = string
+      label = t("additionalinfo_header.additionalinfo_alternatecontact_phone")
+      when = additionalinfo_header.additionalinfo_alternatecontact_select == "Alternate contact"
+      validate {
+        pattern = "^(\\+\\d{1,2}\\s?)?\\(?\\d{3}\\)?[\\s.-]?\\d{3}[\\s.-]?\\d{4}$"
+      }
+    }
+    field additionalinfo_alternatecontact_relationship {
+      type = string
+      label = t("additionalinfo_header.additionalinfo_alternatecontact_relationship")
+      when = additionalinfo_header.additionalinfo_alternatecontact_select == "Alternate contact"
+    }
+    choice additionalinfo_alternatecontact_bookingcontact {
+      type = enum("Y" = "Yes", "N" = "No")
+      label = t("additionalinfo_header.additionalinfo_alternatecontact_bookingcontact")
+      when = additionalinfo_header.additionalinfo_alternatecontact_select == "Alternate contact"
+      render = "radio"
+    }
+    field additionalinfo_unsafecontacts_select {
+      type = array of string
+      label = t("additionalinfo_header.additionalinfo_unsafecontacts_select")
+      render = "checkbox"
+    }
+    field additionalinfo_unsafecontacts_speakwithpatientdirectly {
+      type = array of string
+      label = t("additionalinfo_header.additionalinfo_unsafecontacts_speakwithpatientdirectly")
+      when = additionalinfo_header.additionalinfo_unsafecontacts_select == "Unsafe contact persons (do not speak with)"
+      render = "checkbox"
+    }
+    field additionalinfo_unsafecontacts_donotspeakwith {
+      type = string
+      label = t("additionalinfo_header.additionalinfo_unsafecontacts_donotspeakwith")
+      when = additionalinfo_header.additionalinfo_unsafecontacts_select == "Unsafe contact persons (do not speak with)"
+    }
+    field additionalinfo_accessibilityconcernsordisability_selectt {
+      type = array of string
+      label = t("additionalinfo_header.additionalinfo_accessibilityconcernsordisability_selectt")
+      render = "checkbox"
+    }
+    field additionalinfo_specialconsiderations_select {
+      type = array of string
+      label = t("additionalinfo_header.additionalinfo_specialconsiderations_select")
+      render = "checkbox"
+    }
+    field additionalinfo_specialconsiderations {
+      type = string
+      label = t("additionalinfo_header.additionalinfo_specialconsiderations")
+      when = additionalinfo_header.additionalinfo_specialconsiderations_select == "Special considerations (e.g. barriers, tips for care delivery, 3rd party insurance, patient requires escort, cognitive issues)"
+      render = "textarea"
+      validate {
+        required
+      }
+    }
+    field additionalinfo_sendcopiestoadditionalproviders {
+      type = array of string
+      label = t("additionalinfo_header.additionalinfo_sendcopiestoadditionalproviders")
+      render = "checkbox"
+    }
+    group additionalinfo_sendcopiestoadditionalproviders_names {
+      label = t("additionalinfo_header.additionalinfo_sendcopiestoadditionalproviders_names")
+      when = additionalinfo_header.additionalinfo_sendcopiestoadditionalproviders == "Send copies of reports to additional providers"
+      field additionalinfo_sendcopiestoadditionalproviders_contactinfo {
+        type = string
+        label = t("additionalinfo_header.additionalinfo_sendcopiestoadditionalproviders_names.additionalinfo_sendcopiestoadditionalproviders_contactinfo")
+        when = additionalinfo_header.additionalinfo_sendcopiestoadditionalproviders == "Send copies of reports to additional providers"
+        validate {
+          required
+        }
+      }
+      field additionalinfo_sendcopiestoadditionalproviders_ispcp {
+        type = array of string
+        label = t("additionalinfo_header.additionalinfo_sendcopiestoadditionalproviders_names.additionalinfo_sendcopiestoadditionalproviders_ispcp")
+        when = additionalinfo_header.additionalinfo_sendcopiestoadditionalproviders == "Send copies of reports to additional providers"
+        render = "checkbox"
+      }
+    }
+  }
+  group f_102173268919 {
+    label = t("f_102173268919")
+    group cardio_triagecons {
+      label = t("f_102173268919.cardio_triagecons")
+      field referral_secondopinion {
+        type = array of enum("77406008" = "Second or third medical opinion")
+        label = t("f_102173268919.cardio_triagecons.referral_secondopinion")
+        render = "checkbox"
+      }
+      field referral_secondopinion_reason {
+        type = string
+        label = t("f_102173268919.cardio_triagecons.referral_secondopinion_reason")
+        when = f_102173268919.cardio_triagecons.referral_secondopinion == "77406008"
+        render = "textarea"
+      }
+    }
+    group f_695991571585 {
+      label = t("f_102173268919.f_695991571585")
+      field referralService {
+        type = string
+        label = t("f_102173268919.f_695991571585.referralService")
+        readonly = true
+      }
+      field f_223886162384 {
+        type = array of enum("20001" = "Cardiac Testing")
+        label = t("f_102173268919.f_695991571585.f_223886162384")
+        render = "checkbox"
+      }
+      group f_660331267409 {
+        label = t("f_102173268919.f_695991571585.f_660331267409")
+        when = f_102173268919.f_695991571585.f_223886162384 == "20001"
+        field f_720409326878 {
+          type = array of enum("20003" = "24 Hour Ambulatory Blood Pressure Monitoring")
+          label = t("f_102173268919.f_695991571585.f_660331267409.f_720409326878")
+          render = "checkbox"
+        }
+        field f_960455115596 {
+          type = array of enum("20004" = "Coronary Angiogram")
+          label = t("f_102173268919.f_695991571585.f_660331267409.f_960455115596")
+          render = "checkbox"
+        }
+        field f_297634898828 {
+          type = array of enum("20005" = "Echocardiogram - Resting")
+          label = t("f_102173268919.f_695991571585.f_660331267409.f_297634898828")
+          render = "checkbox"
+        }
+        group f_443484577720 {
+          label = t("f_102173268919.f_695991571585.f_660331267409.f_443484577720")
+          when = f_102173268919.f_695991571585.f_660331267409.f_297634898828 == "20005"
+          field f_165530569567 {
+            type = array of enum("20012" = "Echocardiogram (2D)")
+            label = t("f_102173268919.f_695991571585.f_660331267409.f_443484577720.f_165530569567")
+            render = "checkbox"
+          }
+          field f_286552421895 {
+            type = array of enum("20013" = "Echocardiogram with Contrast")
+            label = t("f_102173268919.f_695991571585.f_660331267409.f_443484577720.f_286552421895")
+            render = "checkbox"
+          }
+          field f_910527687300 {
+            type = array of enum("20014" = "Echocardiogram with Saline (Bubble)")
+            label = t("f_102173268919.f_695991571585.f_660331267409.f_443484577720.f_910527687300")
+            render = "checkbox"
+          }
+          field f_657824763133 {
+            type = array of enum("20015" = "Pediatric Echocardiogram")
+            label = t("f_102173268919.f_695991571585.f_660331267409.f_443484577720.f_657824763133")
+            render = "checkbox"
+          }
+          field f_992743200182 {
+            type = array of enum("20016" = "Transesophageal Echocardiogram (TEE)")
+            label = t("f_102173268919.f_695991571585.f_660331267409.f_443484577720.f_992743200182")
+            render = "checkbox"
+          }
+        }
+        field f_894277763438 {
+          type = array of enum("20006" = "Electrocardiogram (ECG)")
+          label = t("f_102173268919.f_695991571585.f_660331267409.f_894277763438")
+          render = "checkbox"
+        }
+        field f_279226023495 {
+          type = array of enum("20007" = "Holter Monitoring")
+          label = t("f_102173268919.f_695991571585.f_660331267409.f_279226023495")
+          render = "checkbox"
+        }
+        group f_440449731882 {
+          label = t("f_102173268919.f_695991571585.f_660331267409.f_440449731882")
+          when = f_102173268919.f_695991571585.f_660331267409.f_279226023495 == "20007"
+          field f_671328703851 {
+            type = array of enum("20017" = "24 Hours")
+            label = t("f_102173268919.f_695991571585.f_660331267409.f_440449731882.f_671328703851")
+            render = "checkbox"
+          }
+          field f_423992261841 {
+            type = array of enum("20018" = "48 Hours")
+            label = t("f_102173268919.f_695991571585.f_660331267409.f_440449731882.f_423992261841")
+            render = "checkbox"
+          }
+          field f_419924239187 {
+            type = array of enum("20019" = "72 Hours")
+            label = t("f_102173268919.f_695991571585.f_660331267409.f_440449731882.f_419924239187")
+            render = "checkbox"
+          }
+          field f_731054417270 {
+            type = array of enum("20020" = "7 Days")
+            label = t("f_102173268919.f_695991571585.f_660331267409.f_440449731882.f_731054417270")
+            render = "checkbox"
+          }
+          field f_235876421044 {
+            type = array of enum("20021" = "14 Days")
+            label = t("f_102173268919.f_695991571585.f_660331267409.f_440449731882.f_235876421044")
+            render = "checkbox"
+          }
+        }
+        field f_374742834400 {
+          type = array of enum("20008" = "Loop / Event Monitor")
+          label = t("f_102173268919.f_695991571585.f_660331267409.f_374742834400")
+          render = "checkbox"
+        }
+        field f_159161544747 {
+          type = array of enum("20009" = "Stress Testing")
+          label = t("f_102173268919.f_695991571585.f_660331267409.f_159161544747")
+          render = "checkbox"
+        }
+        group f_370275060390 {
+          label = t("f_102173268919.f_695991571585.f_660331267409.f_370275060390")
+          when = f_102173268919.f_695991571585.f_660331267409.f_159161544747 == "20009"
+          field f_814218498309 {
+            type = array of enum("20022" = "ECG - Exercise Stress Test")
+            label = t("f_102173268919.f_695991571585.f_660331267409.f_370275060390.f_814218498309")
+            render = "checkbox"
+          }
+          field f_307107493993 {
+            type = array of enum("20023" = "ECG - Dobutamine/Persantine Stress Test")
+            label = t("f_102173268919.f_695991571585.f_660331267409.f_370275060390.f_307107493993")
+            render = "checkbox"
+          }
+          field f_805303414102 {
+            type = array of enum("20024" = "Echocardiogram - Exercise Stress Test")
+            label = t("f_102173268919.f_695991571585.f_660331267409.f_370275060390.f_805303414102")
+            render = "checkbox"
+          }
+          field f_193586908489 {
+            type = array of enum("20025" = "Echocardiogram - Dobutamine/Persantine Stress Test")
+            label = t("f_102173268919.f_695991571585.f_660331267409.f_370275060390.f_193586908489")
+            render = "checkbox"
+          }
+        }
+        field f_918517139023 {
+          type = array of enum("20010" = "Nuclear Medicine")
+          label = t("f_102173268919.f_695991571585.f_660331267409.f_918517139023")
+          render = "checkbox"
+        }
+        group f_222686221935 {
+          label = t("f_102173268919.f_695991571585.f_660331267409.f_222686221935")
+          when = f_102173268919.f_695991571585.f_660331267409.f_918517139023 == "20010"
+          field f_924189648184 {
+            type = array of enum("20026" = "MUGA - Resting")
+            label = t("f_102173268919.f_695991571585.f_660331267409.f_222686221935.f_924189648184")
+            render = "checkbox"
+          }
+          field f_857163514910 {
+            type = array of enum("20027" = "Cardiac Pyrophosphate")
+            label = t("f_102173268919.f_695991571585.f_660331267409.f_222686221935.f_857163514910")
+            render = "checkbox"
+          }
+          field f_892165959617 {
+            type = array of enum("20028" = "MIBI Scans / Myocardial Perfusion Imaging (MPI):")
+            label = t("f_102173268919.f_695991571585.f_660331267409.f_222686221935.f_892165959617")
+            render = "checkbox"
+          }
+          group f_538288549138 {
+            label = t("f_102173268919.f_695991571585.f_660331267409.f_222686221935.f_538288549138")
+            when = f_102173268919.f_695991571585.f_660331267409.f_222686221935.f_892165959617 == "20028"
+            field f_373435981917 {
+              type = array of string
+              label = t("f_102173268919.f_695991571585.f_660331267409.f_222686221935.f_538288549138.f_373435981917")
+              render = "checkbox"
+            }
+            field f_434394942688 {
+              type = array of string
+              label = t("f_102173268919.f_695991571585.f_660331267409.f_222686221935.f_538288549138.f_434394942688")
+              render = "checkbox"
+            }
+            field f_913594478162 {
+              type = array of string
+              label = t("f_102173268919.f_695991571585.f_660331267409.f_222686221935.f_538288549138.f_913594478162")
+              render = "checkbox"
+            }
+          }
+        }
+        field f_992682216482 {
+          type = array of enum("20011" = "Tilt Table Testing")
+          label = t("f_102173268919.f_695991571585.f_660331267409.f_992682216482")
+          render = "checkbox"
+        }
+        field cardiology_referral_services_cardiactesting_other {
+          type = array of enum("OTH" = "other")
+          label = t("f_102173268919.f_695991571585.f_660331267409.cardiology_referral_services_cardiactesting_other")
+          render = "checkbox"
+        }
+        field cardiology_referral_services_cardiactesting_other_specify {
+          type = string
+          label = t("f_102173268919.f_695991571585.f_660331267409.cardiology_referral_services_cardiactesting_other_specify")
+          when = f_102173268919.f_695991571585.f_660331267409.cardiology_referral_services_cardiactesting_other == "OTH"
+          render = "textarea"
+          validate {
+            required
+          }
+        }
+      }
+      field f_785727177547 {
+        type = array of enum("20002" = "Cardiology Consultation")
+        label = t("f_102173268919.f_695991571585.f_785727177547")
+        render = "checkbox"
+      }
+    }
+    group f_186952778859 {
+      label = t("f_102173268919.f_186952778859")
+      field f_219569805461 {
+        type = array of enum("698247007" = "Arrhythmias or Palpitations")
+        label = t("f_102173268919.f_186952778859.f_219569805461")
+        render = "checkbox"
+      }
+      field f_571934328499 {
+        type = array of enum("20033" = "Cardiovascular Risk Assessment")
+        label = t("f_102173268919.f_186952778859.f_571934328499")
+        render = "checkbox"
+      }
+      field f_459737733395 {
+        type = array of enum("20034" = "Chest Pain or Angina")
+        label = t("f_102173268919.f_186952778859.f_459737733395")
+        render = "checkbox"
+      }
+      field f_929919815516 {
+        type = array of enum("20035" = "Congenital Heart Disease")
+        label = t("f_102173268919.f_186952778859.f_929919815516")
+        render = "checkbox"
+      }
+      field f_832263816528 {
+        type = array of enum("20036" = "Congestive Heart Failure")
+        label = t("f_102173268919.f_186952778859.f_832263816528")
+        render = "checkbox"
+      }
+      field f_803760213460 {
+        type = array of enum("20037" = "Coronary Artery Disease")
+        label = t("f_102173268919.f_186952778859.f_803760213460")
+        render = "checkbox"
+      }
+      field f_129767162379 {
+        type = array of enum("20038" = "Dyspnea")
+        label = t("f_102173268919.f_186952778859.f_129767162379")
+        render = "checkbox"
+      }
+      field f_116150628533 {
+        type = array of enum("20039" = "Hypertension")
+        label = t("f_102173268919.f_186952778859.f_116150628533")
+        render = "checkbox"
+      }
+      field f_513825527027 {
+        type = array of enum("20040" = "Murmur")
+        label = t("f_102173268919.f_186952778859.f_513825527027")
+        render = "checkbox"
+      }
+      field f_975075898688 {
+        type = array of enum("20041" = "Pericardial Disease")
+        label = t("f_102173268919.f_186952778859.f_975075898688")
+        render = "checkbox"
+      }
+      field f_704148928571 {
+        type = array of enum("20042" = "Peripheral Edema")
+        label = t("f_102173268919.f_186952778859.f_704148928571")
+        render = "checkbox"
+      }
+      field f_886489617115 {
+        type = array of enum("20043" = "Post-Myocardial Infarction")
+        label = t("f_102173268919.f_186952778859.f_886489617115")
+        render = "checkbox"
+      }
+      field f_621745958993 {
+        type = array of enum("20044" = "Pre-operative Consultation")
+        label = t("f_102173268919.f_186952778859.f_621745958993")
+        render = "checkbox"
+      }
+      field f_873024527134 {
+        type = date
+        label = t("f_102173268919.f_186952778859.f_873024527134")
+        when = f_102173268919.f_186952778859.f_621745958993 == "20044"
+      }
+      field f_197975129599 {
+        type = array of enum("20045" = "Syncope")
+        label = t("f_102173268919.f_186952778859.f_197975129599")
+        render = "checkbox"
+      }
+      field f_675849150752 {
+        type = array of enum("368009" = "Valvular Heart Disease or Prosthetic Heart Valve")
+        label = t("f_102173268919.f_186952778859.f_675849150752")
+        render = "checkbox"
+      }
+      field f_721982740516 {
+        type = array of enum("OTH" = "other")
+        label = t("f_102173268919.f_186952778859.f_721982740516")
+        render = "checkbox"
+      }
+      field f_720594942482 {
+        type = string
+        label = t("f_102173268919.f_186952778859.f_720594942482")
+        when = f_102173268919.f_186952778859.f_721982740516 == "OTH"
+        render = "textarea"
+        validate {
+          required
+        }
+      }
+    }
+    field Descriptionofclinicalquestion {
+      type = string
+      label = t("f_102173268919.Descriptionofclinicalquestion")
+      render = "textarea"
+      validate {
+        required
+      }
+    }
+  }
+  group cpp_header {
+    label = t("cpp_header")
+    field cpp_separate {
+      type = array of string
+      label = t("cpp_header.cpp_separate")
+      render = "checkbox"
+    }
+    field cpp_currentprob {
+      type = string
+      label = t("cpp_header.cpp_currentprob")
+      when = isEmpty(cpp_header.cpp_separate)
+      render = "textarea"
+    }
+    field cpp_pastmedicalhistory {
+      type = string
+      label = t("cpp_header.cpp_pastmedicalhistory")
+      when = isEmpty(cpp_header.cpp_separate)
+      render = "textarea"
+    }
+    field cpp_currentmedications {
+      type = string
+      label = t("cpp_header.cpp_currentmedications")
+      when = isEmpty(cpp_header.cpp_separate)
+      render = "textarea"
+    }
+    field cpp_familyhistory {
+      type = string
+      label = t("cpp_header.cpp_familyhistory")
+      when = isEmpty(cpp_header.cpp_separate)
+      render = "textarea"
+    }
+    field cpp_allergies {
+      type = string
+      label = t("cpp_header.cpp_allergies")
+      when = isEmpty(cpp_header.cpp_separate)
+      render = "textarea"
+    }
+  }
+  group preferredconsultlocation_header {
+    label = t("preferredconsultlocation_header")
+    field preferredconsultlocation_selector {
+      type = array of string
+      label = t("preferredconsultlocation_header.preferredconsultlocation_selector")
+      render = "checkbox"
+    }
+    group preferredconsultlocation_specify {
+      label = t("preferredconsultlocation_header.preferredconsultlocation_specify")
+      when = preferredconsultlocation_header.preferredconsultlocation_selector == "Preferred consultant or location"
+      field preferredconsultlocation_consultant {
+        type = string
+        label = t("preferredconsultlocation_header.preferredconsultlocation_specify.preferredconsultlocation_consultant")
+      }
+      field preferredconsultlocation_location {
+        type = string
+        label = t("preferredconsultlocation_header.preferredconsultlocation_specify.preferredconsultlocation_location")
+      }
+    }
+    field preferredconsultlocation_willingtotravel {
+      type = array of string
+      label = t("preferredconsultlocation_header.preferredconsultlocation_willingtotravel")
+      render = "checkbox"
+    }
+    field preferredconsultlocation_otherconsiderations {
+      type = string
+      label = t("preferredconsultlocation_header.preferredconsultlocation_otherconsiderations")
+    }
+  }
+  group supportingdocumentation_header {
+    label = t("supportingdocumentation_header")
+    field supportingdocumentation_details {
+      type = array of string
+      label = t("supportingdocumentation_header.supportingdocumentation_details")
+      render = "checkbox"
+    }
+  }
+  field supportingdocumentation_attachment {
+    type = file("application/octet-stream")
+    label = t("supportingdocumentation_attachment")
+  }
+  section feedbacksurvey_cardiology {
+    label = t("feedbacksurvey_cardiology")
+  }
+  group referrer_header {
+    label = t("referrer_header")
+    field referrer_sitename {
+      type = string
+      label = t("referrer_header.referrer_sitename")
+    }
+    group referrer_address_line1 {
+      label = t("referrer_header.referrer_address_line1")
+      field referrer_address_line2 {
+        type = string
+        label = t("referrer_header.referrer_address_line1.referrer_address_line2")
+      }
+      field referrer_address_city {
+        type = string
+        label = t("referrer_header.referrer_address_line1.referrer_address_city")
+        validate {
+          required
+        }
+      }
+      field referrer_address_province {
+        type = string
+        label = t("referrer_header.referrer_address_line1.referrer_address_province")
+        validate {
+          required
+          maxLength = 2
+        }
+      }
+      field referrer_address_postalcode {
+        type = string
+        label = t("referrer_header.referrer_address_line1.referrer_address_postalcode")
+        validate {
+          required
+        }
+      }
+    }
+    field referrer_phone {
+      type = string
+      label = t("referrer_header.referrer_phone")
+      validate {
+        pattern = "^(\\+\\d{1,2}\\s?)?\\(?\\d{3}\\)?[\\s.-]?\\d{3}[\\s.-]?\\d{4}$"
+      }
+    }
+    field referrer_fax {
+      type = string
+      label = t("referrer_header.referrer_fax")
+      validate {
+        pattern = "^(\\+\\d{1,2}\\s?)?\\(?\\d{3}\\)?[\\s.-]?\\d{3}[\\s.-]?\\d{4}$"
+      }
+    }
+    field referrer_billing {
+      type = integer
+      label = t("referrer_header.referrer_billing")
+    }
+    field referrer_professionalid {
+      type = integer
+      label = t("referrer_header.referrer_professionalid")
+    }
+    field referrer_signature {
+      type = string
+      label = t("referrer_header.referrer_signature")
+      render = "textarea"
+      validate {
+        required
+      }
+    }
+    choice referrer_role {
+      type = enum("309398001" = "Allied Health Professional", "62247001" = "Family Physician", "449161006" = "Physician Assistant", "398130009" = "Medical Student", "106292003" = "Nurse", "224571005" = "Nurse Practitioner", "405277009" = "Resident", "69280009" = "Specialist", "OTH" = "other")
+      label = t("referrer_header.referrer_role")
+      render = "select"
+    }
+  }
+  output {
+    patient_header.patient_surname: string
+    patient_header.patient_firstname: string
+    patient_header.patient_date_of_birth: date
+    patient_header.patient_gender: enum("male" = "Male", "female" = "Female", "other" = "Other")
+    patient_header.patient_hc_pc.patient_hc_number: string
+    patient_header.patient_hc_pc.patient_hc_vc: string
+    patient_header.patient_address_line1.patient_address_line2: string
+    patient_header.patient_address_line1.patient_address_city: string
+    patient_header.patient_address_line1.patient_address_province: string
+    patient_header.patient_address_line1.patient_address_postalcode: string
+    patient_header.patient_phone_mobile: string
+    patient_header.patient_phone_home: string
+    patient_header.patient_phone_business: string
+    patient_header.patient_email: string
+    additionalinfo_header.additionalinfo_preferredname_select: array of string
+    additionalinfo_header.additionalinfo_preferredname: string
+    additionalinfo_header.additionalinfo_alternatecontact_select: array of string
+    additionalinfo_header.additionalinfo_alternatecontact_name: string
+    additionalinfo_header.additionalinfo_alternatecontact_phone: string
+    additionalinfo_header.additionalinfo_alternatecontact_relationship: string
+    additionalinfo_header.additionalinfo_alternatecontact_bookingcontact: enum("Y" = "Yes", "N" = "No")
+    additionalinfo_header.additionalinfo_unsafecontacts_select: array of string
+    additionalinfo_header.additionalinfo_unsafecontacts_speakwithpatientdirectly: array of string
+    additionalinfo_header.additionalinfo_unsafecontacts_donotspeakwith: string
+    additionalinfo_header.additionalinfo_accessibilityconcernsordisability_selectt: array of string
+    additionalinfo_header.additionalinfo_specialconsiderations_select: array of string
+    additionalinfo_header.additionalinfo_specialconsiderations: string
+    additionalinfo_header.additionalinfo_sendcopiestoadditionalproviders: array of string
+    additionalinfo_header.additionalinfo_sendcopiestoadditionalproviders_names.additionalinfo_sendcopiestoadditionalproviders_contactinfo: string
+    additionalinfo_header.additionalinfo_sendcopiestoadditionalproviders_names.additionalinfo_sendcopiestoadditionalproviders_ispcp: array of string
+    f_102173268919.cardio_triagecons.referral_secondopinion: array of enum("77406008" = "Second or third medical opinion")
+    f_102173268919.cardio_triagecons.referral_secondopinion_reason: string
+    f_102173268919.f_695991571585.referralService: string
+    f_102173268919.f_695991571585.f_223886162384: array of enum("20001" = "Cardiac Testing")
+    f_102173268919.f_695991571585.f_660331267409.f_720409326878: array of enum("20003" = "24 Hour Ambulatory Blood Pressure Monitoring")
+    f_102173268919.f_695991571585.f_660331267409.f_960455115596: array of enum("20004" = "Coronary Angiogram")
+    f_102173268919.f_695991571585.f_660331267409.f_297634898828: array of enum("20005" = "Echocardiogram - Resting")
+    f_102173268919.f_695991571585.f_660331267409.f_443484577720.f_165530569567: array of enum("20012" = "Echocardiogram (2D)")
+    f_102173268919.f_695991571585.f_660331267409.f_443484577720.f_286552421895: array of enum("20013" = "Echocardiogram with Contrast")
+    f_102173268919.f_695991571585.f_660331267409.f_443484577720.f_910527687300: array of enum("20014" = "Echocardiogram with Saline (Bubble)")
+    f_102173268919.f_695991571585.f_660331267409.f_443484577720.f_657824763133: array of enum("20015" = "Pediatric Echocardiogram")
+    f_102173268919.f_695991571585.f_660331267409.f_443484577720.f_992743200182: array of enum("20016" = "Transesophageal Echocardiogram (TEE)")
+    f_102173268919.f_695991571585.f_660331267409.f_894277763438: array of enum("20006" = "Electrocardiogram (ECG)")
+    f_102173268919.f_695991571585.f_660331267409.f_279226023495: array of enum("20007" = "Holter Monitoring")
+    f_102173268919.f_695991571585.f_660331267409.f_440449731882.f_671328703851: array of enum("20017" = "24 Hours")
+    f_102173268919.f_695991571585.f_660331267409.f_440449731882.f_423992261841: array of enum("20018" = "48 Hours")
+    f_102173268919.f_695991571585.f_660331267409.f_440449731882.f_419924239187: array of enum("20019" = "72 Hours")
+    f_102173268919.f_695991571585.f_660331267409.f_440449731882.f_731054417270: array of enum("20020" = "7 Days")
+    f_102173268919.f_695991571585.f_660331267409.f_440449731882.f_235876421044: array of enum("20021" = "14 Days")
+    f_102173268919.f_695991571585.f_660331267409.f_374742834400: array of enum("20008" = "Loop / Event Monitor")
+    f_102173268919.f_695991571585.f_660331267409.f_159161544747: array of enum("20009" = "Stress Testing")
+    f_102173268919.f_695991571585.f_660331267409.f_370275060390.f_814218498309: array of enum("20022" = "ECG - Exercise Stress Test")
+    f_102173268919.f_695991571585.f_660331267409.f_370275060390.f_307107493993: array of enum("20023" = "ECG - Dobutamine/Persantine Stress Test")
+    f_102173268919.f_695991571585.f_660331267409.f_370275060390.f_805303414102: array of enum("20024" = "Echocardiogram - Exercise Stress Test")
+    f_102173268919.f_695991571585.f_660331267409.f_370275060390.f_193586908489: array of enum("20025" = "Echocardiogram - Dobutamine/Persantine Stress Test")
+    f_102173268919.f_695991571585.f_660331267409.f_918517139023: array of enum("20010" = "Nuclear Medicine")
+    f_102173268919.f_695991571585.f_660331267409.f_222686221935.f_924189648184: array of enum("20026" = "MUGA - Resting")
+    f_102173268919.f_695991571585.f_660331267409.f_222686221935.f_857163514910: array of enum("20027" = "Cardiac Pyrophosphate")
+    f_102173268919.f_695991571585.f_660331267409.f_222686221935.f_892165959617: array of enum("20028" = "MIBI Scans / Myocardial Perfusion Imaging (MPI):")
+    f_102173268919.f_695991571585.f_660331267409.f_222686221935.f_538288549138.f_373435981917: array of string
+    f_102173268919.f_695991571585.f_660331267409.f_222686221935.f_538288549138.f_434394942688: array of string
+    f_102173268919.f_695991571585.f_660331267409.f_222686221935.f_538288549138.f_913594478162: array of string
+    f_102173268919.f_695991571585.f_660331267409.f_992682216482: array of enum("20011" = "Tilt Table Testing")
+    f_102173268919.f_695991571585.f_660331267409.cardiology_referral_services_cardiactesting_other: array of enum("OTH" = "other")
+    f_102173268919.f_695991571585.f_660331267409.cardiology_referral_services_cardiactesting_other_specify: string
+    f_102173268919.f_695991571585.f_785727177547: array of enum("20002" = "Cardiology Consultation")
+    f_102173268919.f_186952778859.f_219569805461: array of enum("698247007" = "Arrhythmias or Palpitations")
+    f_102173268919.f_186952778859.f_571934328499: array of enum("20033" = "Cardiovascular Risk Assessment")
+    f_102173268919.f_186952778859.f_459737733395: array of enum("20034" = "Chest Pain or Angina")
+    f_102173268919.f_186952778859.f_929919815516: array of enum("20035" = "Congenital Heart Disease")
+    f_102173268919.f_186952778859.f_832263816528: array of enum("20036" = "Congestive Heart Failure")
+    f_102173268919.f_186952778859.f_803760213460: array of enum("20037" = "Coronary Artery Disease")
+    f_102173268919.f_186952778859.f_129767162379: array of enum("20038" = "Dyspnea")
+    f_102173268919.f_186952778859.f_116150628533: array of enum("20039" = "Hypertension")
+    f_102173268919.f_186952778859.f_513825527027: array of enum("20040" = "Murmur")
+    f_102173268919.f_186952778859.f_975075898688: array of enum("20041" = "Pericardial Disease")
+    f_102173268919.f_186952778859.f_704148928571: array of enum("20042" = "Peripheral Edema")
+    f_102173268919.f_186952778859.f_886489617115: array of enum("20043" = "Post-Myocardial Infarction")
+    f_102173268919.f_186952778859.f_621745958993: array of enum("20044" = "Pre-operative Consultation")
+    f_102173268919.f_186952778859.f_873024527134: date
+    f_102173268919.f_186952778859.f_197975129599: array of enum("20045" = "Syncope")
+    f_102173268919.f_186952778859.f_675849150752: array of enum("368009" = "Valvular Heart Disease or Prosthetic Heart Valve")
+    f_102173268919.f_186952778859.f_721982740516: array of enum("OTH" = "other")
+    f_102173268919.f_186952778859.f_720594942482: string
+    f_102173268919.Descriptionofclinicalquestion: string
+    cpp_header.cpp_separate: array of string
+    cpp_header.cpp_currentprob: string
+    cpp_header.cpp_pastmedicalhistory: string
+    cpp_header.cpp_currentmedications: string
+    cpp_header.cpp_familyhistory: string
+    cpp_header.cpp_allergies: string
+    preferredconsultlocation_header.preferredconsultlocation_selector: array of string
+    preferredconsultlocation_header.preferredconsultlocation_specify.preferredconsultlocation_consultant: string
+    preferredconsultlocation_header.preferredconsultlocation_specify.preferredconsultlocation_location: string
+    preferredconsultlocation_header.preferredconsultlocation_willingtotravel: array of string
+    preferredconsultlocation_header.preferredconsultlocation_otherconsiderations: string
+    supportingdocumentation_header.supportingdocumentation_details: array of string
+    supportingdocumentation_attachment: file("application/octet-stream")
+    referrer_header.referrer_sitename: string
+    referrer_header.referrer_address_line1.referrer_address_line2: string
+    referrer_header.referrer_address_line1.referrer_address_city: string
+    referrer_header.referrer_address_line1.referrer_address_province: string
+    referrer_header.referrer_address_line1.referrer_address_postalcode: string
+    referrer_header.referrer_phone: string
+    referrer_header.referrer_fax: string
+    referrer_header.referrer_billing: integer
+    referrer_header.referrer_professionalid: integer
+    referrer_header.referrer_signature: string
+    referrer_header.referrer_role: enum("309398001" = "Allied Health Professional", "62247001" = "Family Physician", "449161006" = "Physician Assistant", "398130009" = "Medical Student", "106292003" = "Nurse", "224571005" = "Nurse Practitioner", "405277009" = "Resident", "69280009" = "Specialist", "OTH" = "other")
+  }
+}

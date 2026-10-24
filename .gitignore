@@ -25,6 +25,9 @@ packages/*/dist
 site/build
 site/dist
 
+# Corpus: upstream artefacts are fetched, never redistributed
+corpus/cache
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

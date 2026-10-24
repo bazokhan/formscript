@@ -1,0 +1,74 @@
+// title: Untitled questionnaire
+// source: https://hl7.org/fhir/R4/questionnaire-examples.html
+// converted-from: FHIR Questionnaire (draft)
+
+form example_practitioner_info version = "1.0", title = "Untitled questionnaire" {
+  text {
+    "core_props.Practitioner_active": "Active"
+    "core_props.Practitioner_gender": "Gender"
+    "core_props.Practitioner_birthDate": "Birth Date"
+    "core_props.Practitioner_name_text": "Name"
+    "core_props.Practitioner_address_line": "Address"
+    "core_props.Practitioner_address_postalCode": "Post Code"
+    "Practitioner_qualification": "Qualifications"
+    "Practitioner_qualification.Practitioner_qualification_code_coding_code": "Code"
+    "Practitioner_qualification.Practitioner_qualification_code_coding_display": "Display"
+    "Practitioner_qualification.Practitioner_qualification_period_end": "Completion Year"
+    "Practitioner_qualification.Practitioner_qualification_issuer_display": "Issued by"
+  }
+  group core_props {
+    field Practitioner_active {
+      type = boolean
+      label = t("core_props.Practitioner_active")
+    }
+    field Practitioner_gender {
+      type = string
+      label = t("core_props.Practitioner_gender")
+    }
+    field Practitioner_birthDate {
+      type = date
+      label = t("core_props.Practitioner_birthDate")
+    }
+    field Practitioner_name_text {
+      type = string
+      label = t("core_props.Practitioner_name_text")
+    }
+    field Practitioner_address_line {
+      type = array of string
+      label = t("core_props.Practitioner_address_line")
+    }
+    field Practitioner_address_postalCode {
+      type = string
+      label = t("core_props.Practitioner_address_postalCode")
+    }
+  }
+  repeat Practitioner_qualification {
+    label = t("Practitioner_qualification")
+    max = 100
+    field Practitioner_qualification_code_coding_code {
+      type = string
+      label = t("Practitioner_qualification.Practitioner_qualification_code_coding_code")
+    }
+    field Practitioner_qualification_code_coding_display {
+      type = string
+      label = t("Practitioner_qualification.Practitioner_qualification_code_coding_display")
+    }
+    field Practitioner_qualification_period_end {
+      type = datetime
+      label = t("Practitioner_qualification.Practitioner_qualification_period_end")
+    }
+    field Practitioner_qualification_issuer_display {
+      type = string
+      label = t("Practitioner_qualification.Practitioner_qualification_issuer_display")
+    }
+  }
+  output {
+    core_props.Practitioner_active: boolean
+    core_props.Practitioner_gender: string
+    core_props.Practitioner_birthDate: date
+    core_props.Practitioner_name_text: string
+    core_props.Practitioner_address_line: array of string
+    core_props.Practitioner_address_postalCode: string
+    Practitioner_qualification: array
+  }
+}

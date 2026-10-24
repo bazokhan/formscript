@@ -1,0 +1,50 @@
+// title: Demo form on R5 spec QR page
+// source: http://example.org/Questionnaire/child-rel-demo
+// converted-from: FHIR Questionnaire (draft)
+
+form child_rel_demo version = "1.0", title = "Demo form on R5 spec QR page" {
+  text {
+    "grp1": "grp1"
+    "grp1.grp2": "grp2"
+    "grp1.grp2.Q1": "Q1"
+    "grp1.grp2.Q2": "Q2"
+    "grp1.Q3": "Q3"
+    "grp1.Q3.Q4": "Q4"
+    "grp1.Q3.grp3": "grp3"
+    "grp1.Q3.grp3.Q5": "Q5"
+  }
+  repeat grp1 {
+    label = t("grp1")
+    max = 100
+    group grp2 {
+      label = t("grp1.grp2")
+      field Q1 {
+        type = array of string
+        label = t("grp1.grp2.Q1")
+      }
+      field Q2 {
+        type = string
+        label = t("grp1.grp2.Q2")
+      }
+    }
+    repeat Q3 {
+      label = t("grp1.Q3")
+      max = 100
+      field Q4 {
+        type = string
+        label = t("grp1.Q3.Q4")
+      }
+      group grp3 {
+        label = t("grp1.Q3.grp3")
+        field Q5 {
+          type = string
+          label = t("grp1.Q3.grp3.Q5")
+        }
+      }
+    }
+  }
+  output {
+    grp1.Q3: array
+    grp1: array
+  }
+}

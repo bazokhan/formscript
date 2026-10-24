@@ -31,7 +31,7 @@ export default defineConfig({
     ],
   },
   test: {
-    include: ['packages/*/test/**/*.test.ts'],
+    include: ['packages/*/test/**/*.test.ts', 'scripts/*/test/**/*.test.ts'],
     environment: 'node',
     globals: false,
     reporters: ['default'],

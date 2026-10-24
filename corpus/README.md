@@ -1,0 +1,68 @@
+# The FormScript corpus
+
+Real-world forms, converted to FormScript and checked by the reference
+toolchain. The corpus is the instrument: it is how we find out where the
+language stops being able to say what a form says.
+
+## What is in here
+
+| path | what it is |
+|---|---|
+| `manifest/fhir-sources.json` | every upstream form, pinned by URL and SHA-256 |
+| `forms/fhir/*.forms` | the converted FormScript documents |
+| `reports/fhir-conversion.json` | every gap the converter recorded, with the FHIR path that caused it |
+| `reports/corpus-report.md` | the human-readable report, regenerated from the documents themselves |
+| `cache/` | the upstream files, fetched fresh. **Not committed.** |
+
+The upstream questionnaires are published by HL7 and are not redistributed
+here. `npm run corpus:fetch` reads them from the pinned URLs and checks the
+bytes it receives against the hash in the manifest.
+
+## The tiers
+
+The corpus grows in two tiers.
+
+**Tier 1 — the FHIR tier (here now).** Eleven questionnaires published by HL7:
+the seven examples in the FHIR R4 specification, two more from R5, and two
+from the SDC implementation guide. They are converted mechanically by
+`scripts/corpus/convert-fhir.ts`, which records a *gap* everywhere FormScript
+cannot carry over what the source said.
+
+**Tier 2 — the sweep.** A mechanical pass over hundreds of real form
+definitions from other ecosystems, published as a count: *N in, M parsed, K
+rejected with a code*. It comes later.
+
+## The rules
+
+1. **The upstream files are never committed.** Only the manifest travels.
+2. **Every loss is recorded.** A conversion that silently drops a constraint
+   is worse than no conversion at all.
+3. **The report is generated from the documents, not from the converter's
+   own account of them.** `npm run corpus:report` re-reads every converted
+   document and runs it through the lexer, the parser, the analyzer and the
+   engine before it writes a word.
+4. **The corpus is a gate.** `scripts/corpus/test/corpus.test.ts` checks
+   every converted document on every `npm test`.
+
+## The commands
+
+```text
+npm run corpus:fetch     # read the upstream files, refresh the manifest
+npm run corpus:convert   # convert them, write the gap log
+npm run corpus:report    # re-check every document and write the report
+npm run corpus           # all three, in order
+```
+
+## The gap vocabulary
+
+A gap is a place where the source form said something and FormScript could
+not say it. Gaps come in two kinds:
+
+- **lossy** — something meaningful was dropped. The converted form is a
+  faithful form that is missing a piece.
+- **informational** — something was dropped that does not change what the
+  form means, such as a coding system that qualified an option key.
+
+The vocabulary and the counts are in `reports/corpus-report.md`. The codes
+are stable: `GAP-TYPE-QUANTITY` always means the same thing, so a gap count
+can be compared over time.

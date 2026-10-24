@@ -1,0 +1,137 @@
+{
+  "description": "Upstream form definitions the corpus is built from. The artefacts themselves are not redistributed; fetch them from `url` and check `sha256` against the bytes you receive.",
+  "sources": [
+    {
+      "id": "r4-questionnaire-example",
+      "name": "General questionnaire example (FHIR R4, id 3141)",
+      "url": "https://hl7.org/fhir/R4/questionnaire-example.json",
+      "kind": "questionnaire",
+      "release": "FHIR R4 (v4.0.1)",
+      "licence": "HL7 FHIR licence (CC0 for the FHIR specification content)",
+      "sha256": "5c8adb2de88ad6e54bc1e923821b3f57aceae98465fc33f7954ca43f3431badc",
+      "bytes": 4958,
+      "cacheFile": "corpus/cache/r4-questionnaire-example.json"
+    },
+    {
+      "id": "r4-questionnaire-lifelines",
+      "name": "Real-world lifelines questionnaire, taken from the patient (FHIR R4, id f201)",
+      "url": "https://hl7.org/fhir/R4/questionnaire-example-f201-lifelines.json",
+      "kind": "questionnaire",
+      "release": "FHIR R4 (v4.0.1)",
+      "licence": "HL7 FHIR licence (CC0 for the FHIR specification content)",
+      "sha256": "e1247d40bb0d3bc7a756e228d7bb1a1fbe0d062030764ad64ac66f069003cacf",
+      "bytes": 1876,
+      "cacheFile": "corpus/cache/r4-questionnaire-lifelines.json"
+    },
+    {
+      "id": "r4-questionnaire-bluebook",
+      "name": "Neonate record from New South Wales, Australia \"My Personal Health Record\" (FHIR R4, id bb)",
+      "url": "https://hl7.org/fhir/R4/questionnaire-example-bluebook.json",
+      "kind": "questionnaire",
+      "release": "FHIR R4 (v4.0.1)",
+      "licence": "HL7 FHIR licence (CC0 for the FHIR specification content)",
+      "sha256": "5665f56932e79747104a788d9aed052bf4a72586e851f67112d1ab21e509c315",
+      "bytes": 4268,
+      "cacheFile": "corpus/cache/r4-questionnaire-bluebook.json"
+    },
+    {
+      "id": "r4-questionnaire-gcs",
+      "name": "Glasgow Coma Score example form (FHIR R4, id gcs)",
+      "url": "https://hl7.org/fhir/R4/questionnaire-example-gcs.json",
+      "kind": "questionnaire",
+      "release": "FHIR R4 (v4.0.1)",
+      "licence": "HL7 FHIR licence (CC0 for the FHIR specification content)",
+      "sha256": "5ac030e6715b3f34a74bfbc78fa6c7df2900c5c8610d7ed87e712415660b5f6d",
+      "bytes": 5595,
+      "cacheFile": "corpus/cache/r4-questionnaire-gcs.json"
+    },
+    {
+      "id": "r4-questionnaire-zika",
+      "name": "Example instrument for assessing Zika virus exposure potential (FHIR R4)",
+      "url": "https://hl7.org/fhir/R4/questionnaire-zika-virus-exposure-assessment.json",
+      "kind": "questionnaire",
+      "release": "FHIR R4 (v4.0.1)",
+      "licence": "HL7 FHIR licence (CC0 for the FHIR specification content)",
+      "sha256": "4532c3a694d15428a93d03ae435a2641d6846af210c951e6c1a0fb5dc73fd701",
+      "bytes": 4374,
+      "cacheFile": "corpus/cache/r4-questionnaire-zika.json"
+    },
+    {
+      "id": "r4-questionnaire-ussg-fht",
+      "name": "LOINC US Surgeon General family history, including value sets (FHIR R4)",
+      "url": "https://hl7.org/fhir/R4/questionnaire-profile-example-ussg-fht.json",
+      "kind": "questionnaire",
+      "release": "FHIR R4 (v4.0.1)",
+      "licence": "HL7 FHIR licence (CC0 for the FHIR specification content)",
+      "sha256": "1ff31f327f073ed5124662e60fa0af2ebc652f0094ec86f0229f7a84ded2d7e7",
+      "bytes": 86770,
+      "cacheFile": "corpus/cache/r4-questionnaire-ussg-fht.json"
+    },
+    {
+      "id": "r4-questionnaire-phq9",
+      "name": "Questions involved in the PHQ-9 health questionnaire (FHIR R4)",
+      "url": "https://hl7.org/fhir/R4/questionnaire-cqf-example.json",
+      "kind": "questionnaire",
+      "release": "FHIR R4 (v4.0.1)",
+      "licence": "HL7 FHIR licence (CC0 for the FHIR specification content)",
+      "sha256": "bcb46e8e566f7e1d9de62cdde21d4e3610ded4a228f6a3d370ae405a2ad2b8ae",
+      "bytes": 4565,
+      "cacheFile": "corpus/cache/r4-questionnaire-phq9.json"
+    },
+    {
+      "id": "r5-questionnaire-practitioner-info",
+      "name": "Practitioner information questionnaire (FHIR R5)",
+      "url": "https://hl7.org/fhir/R5/questionnaire-example-practitioner-info.json",
+      "kind": "questionnaire",
+      "release": "FHIR R5 (v5.0.0)",
+      "licence": "HL7 FHIR licence (CC0 for the FHIR specification content)",
+      "sha256": "76d79254c986907cf64135a9e4b69f220ef50e6a975a7b85d28a1f06a71f99bd",
+      "bytes": 5492,
+      "cacheFile": "corpus/cache/r5-questionnaire-practitioner-info.json"
+    },
+    {
+      "id": "r5-questionnaire-child-rel-demo",
+      "name": "Child relationship demonstration questionnaire (FHIR R5)",
+      "url": "https://hl7.org/fhir/R5/questionnaire-child-rel-demo.json",
+      "kind": "questionnaire",
+      "release": "FHIR R5 (v5.0.0)",
+      "licence": "HL7 FHIR licence (CC0 for the FHIR specification content)",
+      "sha256": "58584b63a6aecbb56a733707b5c425f6f0cd8f020f93418f0443a85167d4a3b9",
+      "bytes": 2529,
+      "cacheFile": "corpus/cache/r5-questionnaire-child-rel-demo.json"
+    },
+    {
+      "id": "sdc-questionnaire-cardiology",
+      "name": "Cardiology form (SDC implementation guide)",
+      "url": "https://raw.githubusercontent.com/HL7/sdc/9812d03f3f21def0e2115d368030be53d7186c67/input/resources/Questionnaire-CardiologyForm.json",
+      "kind": "questionnaire",
+      "release": "HL7 SDC implementation guide",
+      "licence": "HL7 SDC IG licence (CC0)",
+      "sha256": "dc18be5e68ae930c4e448f289a290244394eb288a1556ca305041558663f169c",
+      "bytes": 242743,
+      "cacheFile": "corpus/cache/sdc-questionnaire-cardiology.json"
+    },
+    {
+      "id": "sdc-questionnaire-rxterms",
+      "name": "RxTerms questionnaire (SDC implementation guide)",
+      "url": "https://raw.githubusercontent.com/HL7/sdc/11f050cb801b6602ab9acb8c5bce72e56a256849/input/resources/Questionnaire-rxterms.json",
+      "kind": "questionnaire",
+      "release": "HL7 SDC implementation guide",
+      "licence": "HL7 SDC IG licence (CC0)",
+      "sha256": "edcd7d258ee64a2ab2135d0c7dba8a40cbc660312b76620a8daa7d4f6944b561",
+      "bytes": 4314,
+      "cacheFile": "corpus/cache/sdc-questionnaire-rxterms.json"
+    },
+    {
+      "id": "sdc-response-cardiology-maria-santos",
+      "name": "Cardiology answers: Maria Santos (SDC implementation guide)",
+      "url": "https://raw.githubusercontent.com/HL7/sdc/9812d03f3f21def0e2115d368030be53d7186c67/input/resources/QuestionnaireResponse-Cardiology-MariaSantos.json",
+      "kind": "response",
+      "release": "HL7 SDC implementation guide",
+      "licence": "HL7 SDC IG licence (CC0)",
+      "sha256": "6cb01be1bb312fd980f327fc6e794749c4acce958932b1d406bebc98d4f8c75f",
+      "bytes": 15530,
+      "cacheFile": "corpus/cache/sdc-response-cardiology-maria-santos.json"
+    }
+  ]
+}
