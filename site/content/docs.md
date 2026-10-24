@@ -1,6 +1,6 @@
 ---
 title: FormScript — a specification-first language for forms
-description: FormScript is a declarative language for building forms: a 4,300-line specification, {{packages}} packages, {{tests}} tests and 101 executed conformance rows. Start here.
+description: FormScript is a declarative language for building forms: the rules live in one document, and every platform answers the same way. Start here.
 ---
 
 # FormScript
@@ -85,17 +85,13 @@ been answered holds **unknown**. Logic is three-valued — `true`, `false`, and
 *unknown* — so a question whose answer is not yet known does not silently
 become a "no".
 
-## The numbers
+## The numbers, if you want them
 
-| | |
-|---|---|
-| Packages | {{packages}}, one concern each, no cycles |
-| Specification statements | {{statements}}, all listed in the reference |
-| Unit tests | {{tests}} over {{testFiles}} files |
-| Conformance rows executed | 101, all five sections of §18 |
-| Error codes | 78, every one with a stable identity |
-| Builtins | 67, checked against §6.4 at build time |
-| Conformance level | **3** of 5 — [the declaration, and its evidence](/reference/conformance/) |
+Everything this site claims is checked by a command you can run. The
+[conformance page](/reference/conformance/) lists the gates and what each one
+reports, and the [corpus page](/reference/corpus/) shows what happened when
+seventy-three real questionnaires published by health organisations were
+converted and run through the engine.
 
 ## Everything runs in your browser
 

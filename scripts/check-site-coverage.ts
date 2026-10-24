@@ -103,19 +103,38 @@ if (homePage === null) {
   problems.push('the home page is missing');
 } else {
   const tests = countTests(ROOT);
+  // The landing page is for buyers. The numbers behind the claim live on the
+  // conformance page, where they are explained.
+  expect_(
+    !homePage.includes(`${packages.length} packages`),
+    'the home page states the number of packages',
+  );
+  expect_(!homePage.includes(`${tests} tests`), 'the home page states the number of tests');
+}
+
+const conformancePage = page('reference/conformance/index.html');
+if (conformancePage === null) {
+  problems.push('the conformance page is missing');
+} else {
+  const tests = countTests(ROOT);
   const files = countTestFiles(ROOT);
   expect_(
-    homePage.includes(`${packages.length} packages`),
-    'the home page does not state the number of packages',
+    conformancePage.includes(`${packages.length} packages`),
+    'the conformance page does not state the number of packages',
   );
   expect_(
-    homePage.includes(`${tests} tests`),
-    'the home page does not state the number of tests',
+    conformancePage.includes(`${tests} over ${files} files`),
+    'the conformance page does not state the number of tests',
   );
-  expect_(
-    homePage.includes(`${tests} over ${files} files`),
-    'the home page does not state the number of test files',
-  );
+}
+
+const corpusPage = page('reference/corpus/index.html');
+if (corpusPage === null) {
+  problems.push('the corpus page is missing');
+} else {
+  for (const heading of ['The rejects', 'What could not be carried over', 'A real answer set, replayed']) {
+    expect_(corpusPage.includes(heading), `the corpus page does not carry "${heading}"`);
+  }
 }
 
 /**

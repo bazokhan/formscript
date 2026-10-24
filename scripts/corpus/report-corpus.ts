@@ -313,6 +313,8 @@ function main(): void {
   const rejected = conversion.rejected ?? [];
   const publishers = new Set(manifest.sources.map((s) => s.release));
   const domains = new Set(manifest.sources.map((s) => s.domain).filter(Boolean));
+  const responses = manifest.sources.filter((s) => s.kind === 'response').length;
+  const questionnaires = manifest.sources.length - responses;
 
   const lines: string[] = [];
   lines.push('# The FormScript corpus');
@@ -326,12 +328,18 @@ function main(): void {
   lines.push('');
   lines.push('## The headline');
   lines.push('');
-  lines.push(`- **${manifest.sources.length} sources** from **${publishers.size} publishers**, covering **${domains.size} domains**.`);
+  lines.push(
+    `- **${manifest.sources.length} sources** from **${publishers.size} publishers**, covering **${domains.size} domains**: ` +
+      `**${questionnaires} questionnaires** and **${responses} answer sets**.`,
+  );
   lines.push(`- **${conversion.documents.length} forms** converted from **${totalItems} source questions** into **${totalFields} FormScript fields**.`);
   lines.push(`- **${clean.length} of ${checks.length}** parse and analyse with **no error**.`);
   lines.push(`- **${committed.length} of ${checks.length}** evaluate: the engine builds a transaction and produces an output document from each one.`);
   lines.push(`- **${advisory.length}** carry an advisory from the language itself (see below).`);
-  lines.push(`- **${rejected.length}** source${rejected.length === 1 ? ' was' : 's were'} rejected outright, with a code.`);
+  lines.push(
+    `- **${rejected.length} questionnaire${rejected.length === 1 ? '' : 's'}** rejected outright, with a code — so ` +
+      `**${conversion.documents.length} + ${rejected.length} + ${responses} = ${manifest.sources.length}**.`,
+  );
   lines.push(`- **${totalGaps} gaps** were recorded, of which **${totalLossy} lossy** — something the source said that FormScript cannot say.`);
   lines.push('');
   lines.push('The lossy gaps are the interesting half. They are where the language stops.');
@@ -477,6 +485,14 @@ function main(): void {
     lines.push(`- **${replay.answersLost}** could not be carried, and the reason is recorded`);
     lines.push(`- **${replay.outputMatches}** output values matched the answers exactly, **${replay.outputMismatches}** did not`);
     lines.push('');
+    if (responses > 1) {
+      lines.push(
+        `The corpus holds **${responses}** answer sets. This one is replayed because the questionnaire it ` +
+          `answers is in the corpus; the other belongs to a form that is not, so there is nothing to push it ` +
+          'through.',
+      );
+      lines.push('');
+    }
     if (replay.gaps.length > 0) {
       lines.push('What could not be carried:');
       lines.push('');

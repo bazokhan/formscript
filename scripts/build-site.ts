@@ -417,7 +417,7 @@ with the text that binds an implementation.</p>
 }
 
 /**
- * The campaign pages — "start from a pain".
+ * The campaign pages — one per problem a team already has.
  *
  * Each one is a marketing page with its own accent colour, so the set reads
  * as a series rather than eleven variations of the same template.
@@ -728,7 +728,7 @@ function productHome(): Page {
 <div class="wrap">
 <div class="hero-grid">
 <div class="hero-copy">
-<p class="hero-kicker">Specification 1.0 · level 3 of 5</p>
+<p class="hero-kicker">Specification 1.0 · for regulated forms</p>
 <h1>The rules belong to the form, not to the screen.</h1>
 <p class="lede">A regulated form has one data model and several presentations: web, phone, API, PDF, email.
 In practice they drift. FormScript puts the rule in one document, so every conforming runtime returns
@@ -747,9 +747,9 @@ the same values, the same validity, the same error codes and the same output.</p
 <pre><code class="hljs language-forms">${heroSource}</code></pre>
 </div>
 <div class="hero-panel-foot">
-<span><b>{{packages}}</b> packages</span>
-<span><b>{{statements}}</b> normative statements</span>
-<span><b>{{tests}}</b> tests</span>
+<span><b>One file</b></span>
+<span><b>Reviewed</b> like code</span>
+<span><b>Runs</b> on every platform</span>
 </div>
 </div>
 </div>
@@ -820,25 +820,26 @@ the same values, the same validity, the same error codes and the same output.</p
 <section class="band band-facts">
 <div class="wrap">
 <div class="facts-row">
-  <div><strong>{{packages}}</strong><span>packages</span></div>
-  <div><strong>{{statements}}</strong><span>statements</span></div>
-  <div><strong>{{tests}}</strong><span>tests</span></div>
-  <div><strong>{{conformanceRows}}</strong><span>conformance rows</span></div>
-  <div><strong>3 / 5</strong><span>level claimed</span></div>
+  <div><strong>One rule</strong><span>not four copies of it</span></div>
+  <div><strong>Same answer</strong><span>on web, mobile and API</span></div>
+  <div><strong>Auditable</strong><span>the rule is readable text</span></div>
+  <div><strong>Exact money</strong><span>decimal, never floating point</span></div>
+  <div><strong>Accessible</strong><span>checked by construction</span></div>
 </div>
-<p class="facts-sentence">{{packages}} packages · {{statements}} statements · {{tests}} tests · {{tests}} over {{testFiles}} files · {{conformanceRows}} conformance rows · level 3 of 5</p>
+<p class="facts-sentence">Every claim on this page is checked by a command you can run — see the
+<a href="/reference/corpus/">corpus</a> and the <a href="/reference/conformance/">conformance report</a>.</p>
 </div>
 </section>
 
-<section class="band band-pains" id="pains">
+<section class="band band-pains" id="problems">
 <div class="wrap">
-<h2>Start from a pain</h2>
-<p class="band-lede">Every page below starts with a failure you already know, then shows the promise and the boundary.</p>
+<h2>Start from a problem you already have</h2>
+<p class="band-lead">Every page below starts with a failure you already know, then shows the promise and the boundary.</p>
 <div class="pain-grid">
 ${painCards}
 </div>
 <div class="cta">
-  <a class="button ghost" href="/pains/">All eleven pains</a>
+  <a class="button ghost" href="/why/">All eleven problems</a>
 </div>
 </div>
 </section>
@@ -982,7 +983,7 @@ ${campaign.claims
   .join('\n')}
 </ul>
 <div class="hero-panel-foot">
-<span>Language specification <b>1.0</b> · level <b>3 of 5</b></span>
+<span>Language specification <b>1.0</b></span>
 </div>
 </div>`
     : ''
@@ -1011,7 +1012,7 @@ ${next}
   return pages;
 }
 
-/** The index of the campaign pages — the way into "start from a pain". */
+/** The index of the campaign pages — the way into them. */
 function painsIndex(): Page {
   const cards = CAMPAIGNS.map(
     (campaign) => `<a class="pain-card" href="${campaign.href}" style="--pain: ${campaign.accent}">
@@ -1026,7 +1027,7 @@ function painsIndex(): Page {
 <div class="wrap">
 <div class="hero-grid">
 <div class="hero-copy">
-<p class="hero-kicker">Start from a pain</p>
+<p class="hero-kicker">Start from a problem you already have</p>
 <h1>Pick the failure you already have.</h1>
 <p class="lede">FormScript is not a product category. It is a claim that the rule of a regulated form belongs in the
 document, and that every runtime should be able to read it. Each page below starts from one failure that
@@ -1049,7 +1050,7 @@ teams actually have.</p>
 <li><span class="claim-tick" aria-hidden="true">✓</span><span>Same <b>output</b></span></li>
 </ul>
 <div class="hero-panel-foot">
-<span>Language specification <b>1.0</b> · level <b>3 of 5</b></span>
+<span>Language specification <b>1.0</b></span>
 </div>
 </div>
 </div>
@@ -1065,8 +1066,8 @@ ${cards}
 </section>`;
 
   return {
-    slug: '/pains/',
-    title: 'Start from a pain — FormScript for regulated form rules',
+    slug: '/why/',
+    title: 'Start from a problem you already have — FormScript for regulated form rules',
     description:
       'Eleven failures FormScript is built against: duplicated rules, ambiguous payloads, drifting money, an unmaintainable stack, and forms nobody can audit.',
     html,
@@ -1106,6 +1107,30 @@ function countRevisionRows(specPath: string): number {
     if (/^\|\s*\d+\s*\|/.test(line)) rows += 1;
   }
   return rows;
+}
+
+/**
+ * The corpus page — the generated report, published as it stands.
+ *
+ * The report is written by `npm run corpus:report`, which re-reads every
+ * converted document and runs it through the lexer, the parser, the analyser
+ * and the engine before writing a word of it. The page renders that file, so
+ * the site cannot drift from the measurement.
+ */
+function corpusPage(): Page {
+  const path = join(ROOT, 'corpus', 'reports', 'corpus-report.md');
+  if (!existsSync(path)) {
+    throw new Error('the corpus report is missing; run `npm run corpus:report`');
+  }
+  const markdown = readFileSync(path, 'utf8');
+  return {
+    slug: '/reference/corpus/',
+    title: 'The corpus — FormScript reference',
+    description:
+      'Real questionnaires published by health organisations, converted to FormScript and checked: the rejects, the gaps, and the answers a clinician really gave.',
+    html: render(markdown),
+    group: 'reference',
+  };
 }
 
 function main(): void {
@@ -1180,6 +1205,7 @@ function main(): void {
   pages.push(playgroundPage());
   pages.push(packageIndex(packages));
   pages.push(specPage(spec.entries));
+  pages.push(corpusPage());
   for (const info of packages) {
     pages.push(packagePage(info, readApiSurface(join(ROOT, 'packages', info.directory, 'src'))));
   }
