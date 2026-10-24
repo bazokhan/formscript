@@ -1,0 +1,897 @@
+// title: Unanticipated Problems Involving Risk to Subjects or Others (UPIRTSO)/Adverse Non-Medical Event Questionnaire
+// source: http://hl7.org/fhir/us/sirb/Questionnaire/sirb-nonmedicalevent-questionnaire-populate
+// converted-from: FHIR Questionnaire (draft)
+
+form sirb_nonmedicalevent_questionnaire_populate version = "1.0", title = "Unanticipated Problems Involving Risk to Subjects or Others (UPIRTSO)/Adverse Non-Medical Event Questionnaire" {
+  text {
+    "nme1": "Research Study"
+    "nme1.nme1_1": "Study Title"
+    "nme1.nme1_1.nme1_1_help": "Study Title from the Informed Consent"
+    "nme1.nme1_3": "IRB Protocol Number"
+    "nme1.nme1_3.nme1_3_help": "Number assigned by IRB; this number is the same as that on the Consent Form"
+    "nme1.nme1_4": "Status"
+    "nme1.nme1_4.nme1_4_help": "Status of study research activities"
+    "nme1.nme1_5": "If partial, please explain:"
+    "nme1.nme1_5.nme1_5_help": "Explanation for voluntary hold on new participant enrollment."
+    "nme7": "Organization/Site"
+    "nme7.nme7_1": "Where Adverse Non-Medical Event Occurred"
+    "nme7.nme7_1.nme7_1_8": "Did the Adverse Non-Medical Event occur at the lead principal investigator site?"
+    "nme7.nme7_1.nme7_1_8.nme7_1_8_help": "Select \"Yes\" if the Adverse Non-Medical Event occurred at the lead principal investigator site, the study coordinating center or other administrative unit for the overall study."
+    "nme7.nme7_1.nme7_1_11": "Did the Adverse Non-Medical Event occur at one of the relying sites?"
+    "nme7.nme7_1.ExternalDataFor_nme7_1_9": "External Data For linkId nme7.1.9"
+    "nme7.nme7_1.nme7_1_9": "If the Adverse Non-Medical Event occurred at one of the relying sites, select the relying site in order to pre-populate the relying institution and relying site principal investigator details below."
+    "nme7.nme7_1.nme7_1_9.nme7_1_9_help": "This question and its answer will not print on the Adverse Non-Medical Event Form but are necessary for the form logic. If you do not want pre-population to occur, leave this question blank and manually fill in the relying institution and relying site principal investigator details."
+    "nme7.nme7_1.nme7_1_12": "If the Adverse Non-Medical Event occurred at another organization (unrelated to the lead principal investigator organization/site or relying sites), fill in the details below."
+    "nme7.nme7_1.nme7_1_1": "Name of organization/site where the Adverse Non-Medical Event occurred"
+    "nme7.nme7_1.nme7_1_2": "City"
+    "nme7.nme7_1.nme7_1_3": "State"
+    "nme7.nme7_1.nme7_1_4": "Country"
+    "nme7.nme7_2": "Responsibility for Adverse Non-Medical Event Reporting"
+    "nme7.nme7_2.nme7_2_8": "If the Adverse Non-Medical Event occurred at a relying site or at another organization (unrelated to the lead principal investigator organization/site or relying sites), will the lead principal investigator site be recording the Adverse Non-Medical Event?"
+    "nme7.nme7_2.nme7_2_8.nme7_2_8_help": "Select \"Yes\" if the Adverse Non-Medical Event is being recorded by the lead principal investigator site, the study coordinating center or other administrative unit for the overall study."
+    "nme7.nme7_2.nme7_2_1": "Name of organization/site which is recording the Adverse Non-Medical Event"
+    "nme7.nme7_2.nme7_2_2": "City"
+    "nme7.nme7_2.nme7_2_3": "State"
+    "nme7.nme7_2.nme7_2_4": "Country"
+    "nme7.nme7_help": "Location where Adverse Non-Medical Event occurred. Adverse non-medical events are: unexpected, related or possibly related to participation in the research, and place the participants or others at a greater risk of harm than was previously known or recognized."
+    "nme8": "Site Principal Investigator for the site where Adverse Non-Medical Event occurred"
+    "nme8.nme8_1": "First Name"
+    "nme8.nme8_1.nme8_1_help": "First or given name of the site PI"
+    "nme8.nme8_4": "Last Name"
+    "nme8.nme8_4.nme8_4_help": "Surname or family name"
+    "nme8.nme8_5": "Suffix"
+    "nme8.nme8_5.nme8_5_help": "Suffix such as Junior (Jr.), Senior (Sr.), I, II, III, IV, etc."
+    "nme8.nme8_6": "Degree(s)"
+    "nme8.nme8_6.nme8_6_help": "Professional and Academic degrees of the site principal investigator"
+    "nme8.nme8_2": "Phone"
+    "nme8.nme8_2.nme8_2_help": "10 digit phone number, including area code"
+    "nme8.nme8_3": "Email"
+    "nme8.nme8_help": "Principal Investigator at Relying Site conducting the study"
+    "nme3": "Report"
+    "nme3.nme3_help": "Non-medical adverse event report"
+    "nme3.nme3_1": "Report Date"
+    "nme3.nme3_1.nme3_1_help": "Date report is created"
+    "nme3.nme3_2": "Report Status"
+    "nme3.nme3_2.nme3_2_help": "Indicator if report is the Initial report or follow-up report"
+    "nme3.nme3_3": "Select at least one of the following criteria:"
+    "nme3.nme3_3.nme3_3_help": "Details about adverse non-medical event"
+    "nme3.nme3_3.nme3_3_4": "New information resulted in unexpected change in risks of the research"
+    "nme3.nme3_3.nme3_3_4.nme3_3_4_help": "Indicator if new information resulted in unexpected change in risks of research"
+    "nme3.nme3_3.nme3_3_5": "New or increased risk"
+    "nme3.nme3_3.nme3_3_5.nme3_3_5_1": "Date:"
+    "nme3.nme3_3.nme3_3_5.nme3_3_5_1.nme3_3_5_1_help": "Date new or increased risk first documented"
+    "nme3.nme3_3.nme3_3_5.nme3_3_5_2": "Date discovered:"
+    "nme3.nme3_3.nme3_3_5.nme3_3_5_2.nme3_3_5_2_help": "Date new or increased risk discovered"
+    "nme3.nme3_3.nme3_3_5.nme3_3_5_3": "Description:"
+    "nme3.nme3_3.nme3_3_5.nme3_3_5_3.nme3_3_5_3_help": "Description of new or increased risk"
+    "nme3.nme3_3.nme3_3_6": "Unanticipated Problem Involving Risk to Participants or Others"
+    "nme3.nme3_3.nme3_3_6.nme3_3_6_help": "Indicator if problem Involved risk to participants or others"
+    "nme3.nme3_3.nme3_3_7": "Unanticipated Problem"
+    "nme3.nme3_3.nme3_3_7.nme3_3_7_1": "Event date:"
+    "nme3.nme3_3.nme3_3_7.nme3_3_7_1.nme3_3_7_1_help": "Date event occurred"
+    "nme3.nme3_3.nme3_3_7.nme3_3_7_2": "Date event became aware to study team:"
+    "nme3.nme3_3.nme3_3_7.nme3_3_7_2.nme3_3_7_2_help": "Date site research team first became aware of unanticipated problem"
+    "nme3.nme3_3.nme3_3_7.nme3_3_7_3": "Event Summary:"
+    "nme3.nme3_3.nme3_3_7.nme3_3_7_3.nme3_3_7_3_help": "Summary description of unanticipated problem"
+    "nme3.nme3_3.nme3_3_7.nme3_3_7_4": "Was this event Unexpected?"
+    "nme3.nme3_3.nme3_3_7.nme3_3_7_4.nme3_3_7_4_help": "Indicator if unanticipated problem was unexpected"
+    "nme3.nme3_3.nme3_3_7.nme3_3_7_5": "If yes, please explain:"
+    "nme3.nme3_3.nme3_3_7.nme3_3_7_5.nme3_3_7_5_help": "Explanation for why unanticipated problem was unexpected"
+    "nme3.nme3_3.nme3_3_7.nme3_3_7_6": "Was this event Related or Possibly Related to participation in the research?"
+    "nme3.nme3_3.nme3_3_7.nme3_3_7_6.nme3_3_7_6_help": "Unanticipated problem associated with participation in the research study"
+    "nme3.nme3_3.nme3_3_7.nme3_3_7_7": "If yes, please explain:"
+    "nme3.nme3_3.nme3_3_7.nme3_3_7_7.nme3_3_7_7_help": "Explanation for why unanticipated problem is associated with participation in this research"
+    "nme3.nme3_3.nme3_3_7.nme3_3_7_8": "Does this event suggest that the research places participant(s) or others at a greater Risk of harm than was previously known?"
+    "nme3.nme3_3.nme3_3_7.nme3_3_7_8.nme3_3_7_8_help": "Indicator if unanticipated problem increased risk of harm to  participants"
+    "nme3.nme3_3.nme3_3_7.nme3_3_7_9": "If yes, please explain:"
+    "nme3.nme3_3.nme3_3_7.nme3_3_7_9.nme3_3_7_9_help": "Explanation for why unanticipated problem is associated with increased risk of harm for research participants"
+    "nme3.nme3_3.nme3_3_8": "Protocol Deviation (accidental or unintentional)"
+    "nme3.nme3_3.nme3_3_8.nme3_3_8_help": "Indicator protocol  deviation was accidental or unintentional"
+    "nme3.nme3_3.nme3_3_9": "Protocol Deviation (Non-Compliance)"
+    "nme3.nme3_3.nme3_3_9.nme3_3_9_1": "Date:"
+    "nme3.nme3_3.nme3_3_9.nme3_3_9_1.nme3_3_9_1_help": "Date non-compliance first identified"
+    "nme3.nme3_3.nme3_3_9.nme3_3_9_2": "Date discovered:"
+    "nme3.nme3_3.nme3_3_9.nme3_3_9_2.nme3_3_9_2_help": "Date site research team first discovered non-compliance protocol deviation"
+    "nme3.nme3_3.nme3_3_9.nme3_3_9_3": "Description:"
+    "nme3.nme3_3.nme3_3_9.nme3_3_9_3.nme3_3_9_3_help": "Description of non-compliance protocol deviation"
+    "nme3.nme3_3.nme3_3_9.nme3_3_9_4": "Does the deviation involve any of the following? (Select all that apply)"
+    "nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_1": "Failure to obtain informed consent when IRB deemed required"
+    "nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_1.nme3_3_9_4_1_help": "Informed consent not obtained when required by IRB"
+    "nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_2": "Modifying the protocol without IRB approval, except to avoid hazard to participants"
+    "nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_2.nme3_3_9_4_2_help": "Protocol modified without IRB approval"
+    "nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_3": "Conducting research prior to IRB approval, during an IRB suspension or after IRB approval ends"
+    "nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_3.nme3_3_9_4_3_help": "Conducting research without IRB approval"
+    "nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_4": "Explain any Checked items"
+    "nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_4.nme3_3_9_4_4_help": "Explanation for why protocol deviation category checked"
+    "nme3.nme3_3.nme3_3_9.nme3_3_9_5": "Was the deviation a substantive change from the protocol adversely affecting any of the following? (Select all that apply)"
+    "nme3.nme3_3.nme3_3_9.nme3_3_9_5.nme3_3_9_5_1": "The rights, welfare, or safety of the participants"
+    "nme3.nme3_3.nme3_3_9.nme3_3_9_5.nme3_3_9_5_2": "The integrity of the research area"
+    "nme3.nme3_3.nme3_3_9.nme3_3_9_5.nme3_3_9_5_3": "The participants' willingness to continue participation"
+    "nme3.nme3_3.nme3_3_9.nme3_3_9_5.nme3_3_9_5_4": "Explain any Checked items"
+    "nme3.nme3_3.nme3_3_10": "A breach of Confidentiality"
+    "nme3.nme3_3.nme3_3_10.nme3_3_10_help": "Indicator of breach of confidentiality"
+    "nme3.nme3_3.nme3_3_11": "Breach of Confidentiality"
+    "nme3.nme3_3.nme3_3_11.nme3_3_11_1": "Date breach occurred"
+    "nme3.nme3_3.nme3_3_11.nme3_3_11_1.nme3_3_11_1_help": "Date breach of confidentiality first documented"
+    "nme3.nme3_3.nme3_3_11.nme3_3_11_2": "Date discovered:"
+    "nme3.nme3_3.nme3_3_11.nme3_3_11_2.nme3_3_11_2_help": "Date site study team discovered breach of confidentiality"
+    "nme3.nme3_3.nme3_3_11.nme3_3_11_3": "Description:"
+    "nme3.nme3_3.nme3_3_11.nme3_3_11_3.nme3_3_11_3_help": "Breach of confidentiality description"
+    "nme3.nme3_3.nme3_3_12": "Incarceration of a participant in a protocol not approved to enroll prisoners"
+    "nme3.nme3_3.nme3_3_12.nme3_3_12_help": "Indicator of a study participant incarcerated when the protocol is not approved for prisoner enrollment"
+    "nme3.nme3_3.nme3_3_13": "Incarceration"
+    "nme3.nme3_3.nme3_3_13.nme3_3_13_1": "Date:"
+    "nme3.nme3_3.nme3_3_13.nme3_3_13_1.nme3_3_13_1_help": "Date site first documented participant incarceration."
+    "nme3.nme3_3.nme3_3_13.nme3_3_13_2": "Date incarceration was discovered:"
+    "nme3.nme3_3.nme3_3_13.nme3_3_13_2.nme3_3_13_2_help": "Data site study team discovered patient incarceration"
+    "nme3.nme3_3.nme3_3_13.nme3_3_13_3": "Description:"
+    "nme3.nme3_3.nme3_3_13.nme3_3_13_3.nme3_3_13_3_help": "Description of patient incarceration"
+    "nme3.nme3_3.nme3_3_14": "Complaint of a participant indicating unexpected risks or the compliant cannot be resolved by team"
+    "nme3.nme3_3.nme3_3_14.nme3_3_14_help": "Indicator if participant complaint of unexpected risks was not resolved by study team. Complaint information is related to study site."
+    "nme3.nme3_3.nme3_3_15": "Participant Complaint"
+    "nme3.nme3_3.nme3_3_15.nme3_3_15_1": "Complaint Date:"
+    "nme3.nme3_3.nme3_3_15.nme3_3_15_1.nme3_3_15_1_help": "Date a participant complaint was first documented"
+    "nme3.nme3_3.nme3_3_15.nme3_3_15_2": "Date received:"
+    "nme3.nme3_3.nme3_3_15.nme3_3_15_2.nme3_3_15_2_help": "Date site personnel first received a participant complaint"
+    "nme3.nme3_3.nme3_3_15.nme3_3_15_3": "Description:"
+    "nme3.nme3_3.nme3_3_15.nme3_3_15_3.nme3_3_15_3_help": "Description of participant unexpected risk complaint"
+    "nme3.nme3_3.nme3_3_16": "Other Type of Adverse Non-Medical Event"
+    "nme3.nme3_3.nme3_3_16.nme3_3_16_help": "Indicator for other type of Adverse Non-Medical Event"
+    "nme3.nme3_3.nme3_3_17": "Other Type"
+    "nme3.nme3_3.nme3_3_17.nme3_3_17_1": "Event date:"
+    "nme3.nme3_3.nme3_3_17.nme3_3_17_1.nme3_3_17_1_help": "Date event occurred"
+    "nme3.nme3_3.nme3_3_17.nme3_3_17_2": "Date study team became aware of event:"
+    "nme3.nme3_3.nme3_3_17.nme3_3_17_2.nme3_3_17_2_help": "Date site research team first became aware of the event"
+    "nme3.nme3_3.nme3_3_17.nme3_3_17_3": "Event Summary:"
+    "nme3.nme3_3.nme3_3_17.nme3_3_17_3.nme3_3_17_3_help": "Summary description of the event"
+    "nme3.nme3_3.nme3_3_17.nme3_3_17_4": "Was this Adverse Non-Medical Event Unexpected?"
+    "nme3.nme3_3.nme3_3_17.nme3_3_17_4.nme3_3_17_4_help": "Indicator if event was unexpected"
+    "nme3.nme3_3.nme3_3_17.nme3_3_17_5": "If yes, please explain:"
+    "nme3.nme3_3.nme3_3_17.nme3_3_17_5.nme3_3_17_5_help": "Explanation for why event was unexpected"
+    "nme3.nme3_3.nme3_3_17.nme3_3_17_6": "Was this event Related or Possibly Related to participation in the research?"
+    "nme3.nme3_3.nme3_3_17.nme3_3_17_6.nme3_3_17_6_help": "Adverse Non-Medical Event association with participation in the research study"
+    "nme3.nme3_3.nme3_3_17.nme3_3_17_7": "If yes, please explain:"
+    "nme3.nme3_3.nme3_3_17.nme3_3_17_7.nme3_3_17_7_help": "Explanation for why the event is associated with participation in this research"
+    "nme4": "Reporting"
+    "nme4.nme4_help": "Reporting information to Sponsor and both relying and reviewing IRBs"
+    "nme4.nme4_1": "Was the Sponsor notified?"
+    "nme4.nme4_1.nme4_1_help": "Indicator if Sponsor was notified of non-medical adverse event"
+    "nme4.nme4_2": "Notification date:"
+    "nme4.nme4_2.nme4_2_help": "Date sponsor notified of non-medical adverse event"
+    "nme4.nme4_3": "Was the IRB notified?"
+    "nme4.nme4_3.nme4_3_help": "Indicator if study site IRB notified of non-medical adverse event"
+    "nme4.nme4_4": "Notification date:"
+    "nme4.nme4_4.nme4_4_help": "Date study site IRB notified of non-medical adverse event"
+    "nme4.nme4_5": "Were any Other Parties notified?"
+    "nme4.nme4_5.nme4_5_help": "Other parties notified of non-medical adverse event (such as coordinating center, other study sites, FDA)"
+    "nme4.nme4_6": "List other notified parties"
+    "nme5": "Corrective and Preventative Action Plan"
+    "nme5.nme5_1": "Was a Root Cause analysis performed?"
+    "nme5.nme5_1.nme5_1_help": "Indicataor if analysis of underlying causes or problems that led to the non-medical adverse event was performed"
+    "nme5.nme5_2a": "If yes, provide determination:"
+    "nme5.nme5_2a.nme5_2a_help": "Description of what the root cause analysis determined the adverse event was caused by"
+    "nme5.nme5_2b": "If pending, describe status and interim findings, if any:"
+    "nme5.nme5_2b.nme5_2b_help": "Describe status and any interim findings of the root cause analysis"
+    "nme5.nme5_3": "Was Corrective Action implemented?"
+    "nme5.nme5_3.nme5_3_help": "Indicator if corrective action is implemented for non-medical adverse event"
+    "nme5.nme5_4": "If Corrective Action was implemented or is pending, provide a summary:"
+    "nme5.nme5_4.nme5_4_help": "Summary of corrective action implemented for non-medical adverse event. If still pending, provide a status of the corrective action plan"
+    "nme5.nme5_5": "Was Preventitive Action implemented?"
+    "nme5.nme5_5.nme5_5_help": "Indicator if preventative action for non-medical adverse event is implemented"
+    "nme5.nme5_6": "If Preventitive Action was implemented or is pending, provide a summary:"
+    "nme5.nme5_6.nme5_6_help": "Summary of preventative action implemented for non-medical adverse event. If still pending, provide status."
+    "nme6": "Study Protocol and Informed Consent"
+    "nme6.nme6_help": "Description of protocol and informed consent changes"
+    "nme6.nme6_1a": "Are changes required to the Study Protocol as a result of this report?"
+    "nme6.nme6_1a.nme6_1a_help": "Indicator if changes are required in study protocol resulting from the non-medical adverse event report"
+    "nme6.nme6_1b": "Reason(s) why changes are not required in the Study Protocol:"
+    "nme6.nme6_2": "Justify your decision to not change the Study Protocol (for reasons other than Adverse Non-Medical Event consisted of a missed lab/assessment or missed treatment/dose):"
+    "nme6.nme6_2.nme6_2_help": "Justification for decision not to change study protocol based upon non-medical adverse event report"
+    "nme6.nme6_3a": "Are changes required to the Informed Consent as a result of this report?"
+    "nme6.nme6_3a.nme6_3a_help": "Indicator if changes are required to the informed consent as a result of the non-medical adverse event report"
+    "nme6.nme6_3b": "Reason(s) why changes are not required in the Informed Consent:"
+    "nme6.nme6_4": "Justify your decision to not change the Informed Consent (for reasons other than Adverse Non-Medical Event consisted of a missed lab/assessment or missed treatment/dose):"
+    "nme6.nme6_4.nme6_4_help": "Justification for decision not to change informed consent based upon non-medical adverse event report"
+    "nme6.nme6_5": "Are notifications or re-consenting of participants required as a result of changes in Study Protocol or Informed Consent?"
+    "nme6.nme6_5.nme6_5_help": "Indicator if notification or reconsenting of participants is required due to changes in Study Protocol or Informed Consent"
+    "nme6.nme6_6": "If yes, detail how the notification and/or re-consent will occur:"
+    "nme6.nme6_6.nme6_6_help": "Description of how notification or re-consent will occur"
+    "nme6.nme6_7": "If no, justify your decision to not notify (re-consent) participants:"
+    "nme6.nme6_7.nme6_7_help": "Rationale for not notifying (re-consenting) study participants"
+    "nme11": "Optional Attachments"
+    "nme11.nme11_1": "Describe the file that is being attached (optional)"
+    "nme11.nme11_2": "Attachment"
+    "nme11.nme11_help": "Attachments related to the Adverse Non-Medical Event can be included here."
+    "ADMIN00": "Administrative Use Only"
+    "ADMIN00.ADMIN01": "Link ID prefix"
+    "ADMIN00.ADMIN02": "Questionnaire Response ID for the parent Questionnaire Response (such as the Initiate a Study Questionnaire Response), if any"
+    "ADMIN00.ADMIN03": "ID of the Research Study FHIR Resource associated with the study Questionnaire Responses"
+    "ADMIN00.ADMIN04": "Questionnaire Response ID of the local considerations Questionnaire Response, if any"
+  }
+  group nme1 {
+    label = t("nme1")
+    group nme1_1 {
+      label = t("nme1.nme1_1")
+      section nme1_1_help {
+        label = t("nme1.nme1_1.nme1_1_help")
+      }
+    }
+    group nme1_3 {
+      label = t("nme1.nme1_3")
+      section nme1_3_help {
+        label = t("nme1.nme1_3.nme1_3_help")
+      }
+    }
+    group nme1_4 {
+      label = t("nme1.nme1_4")
+      section nme1_4_help {
+        label = t("nme1.nme1_4.nme1_4_help")
+      }
+    }
+    group nme1_5 {
+      label = t("nme1.nme1_5")
+      section nme1_5_help {
+        label = t("nme1.nme1_5.nme1_5_help")
+      }
+    }
+  }
+  group nme7 {
+    label = t("nme7")
+    group nme7_1 {
+      label = t("nme7.nme7_1")
+      group nme7_1_8 {
+        label = t("nme7.nme7_1.nme7_1_8")
+        section nme7_1_8_help {
+          label = t("nme7.nme7_1.nme7_1_8.nme7_1_8_help")
+        }
+      }
+      choice nme7_1_11 {
+        type = enum("Y" = "Yes", "N" = "No")
+        label = t("nme7.nme7_1.nme7_1_11")
+        render = "select"
+        validate {
+          required
+        }
+      }
+      field ExternalDataFor_nme7_1_9 {
+        type = array(0..100) of string
+        label = t("nme7.nme7_1.ExternalDataFor_nme7_1_9")
+      }
+      group nme7_1_9 {
+        label = t("nme7.nme7_1.nme7_1_9")
+        when = nme7.nme7_1.nme7_1_11 == "Y"
+        section nme7_1_9_help {
+          label = t("nme7.nme7_1.nme7_1_9.nme7_1_9_help")
+        }
+      }
+      section nme7_1_12 {
+        label = t("nme7.nme7_1.nme7_1_12")
+      }
+      field nme7_1_1 {
+        type = string
+        label = t("nme7.nme7_1.nme7_1_1")
+        when = !isEmpty(nme7.nme7_1.nme7_1_11)
+      }
+      field nme7_1_2 {
+        type = string
+        label = t("nme7.nme7_1.nme7_1_2")
+        when = !isEmpty(nme7.nme7_1.nme7_1_11)
+      }
+      field nme7_1_3 {
+        type = string
+        label = t("nme7.nme7_1.nme7_1_3")
+        when = !isEmpty(nme7.nme7_1.nme7_1_11)
+      }
+      field nme7_1_4 {
+        type = string
+        label = t("nme7.nme7_1.nme7_1_4")
+        when = !isEmpty(nme7.nme7_1.nme7_1_11)
+      }
+    }
+    group nme7_2 {
+      label = t("nme7.nme7_2")
+      when = !isEmpty(nme7.nme7_1.nme7_1_11)
+      group nme7_2_8 {
+        label = t("nme7.nme7_2.nme7_2_8")
+        section nme7_2_8_help {
+          label = t("nme7.nme7_2.nme7_2_8.nme7_2_8_help")
+        }
+      }
+      field nme7_2_1 {
+        type = string
+        label = t("nme7.nme7_2.nme7_2_1")
+      }
+      field nme7_2_2 {
+        type = string
+        label = t("nme7.nme7_2.nme7_2_2")
+      }
+      field nme7_2_3 {
+        type = string
+        label = t("nme7.nme7_2.nme7_2_3")
+      }
+      field nme7_2_4 {
+        type = string
+        label = t("nme7.nme7_2.nme7_2_4")
+      }
+    }
+    section nme7_help {
+      label = t("nme7.nme7_help")
+    }
+  }
+  group nme8 {
+    label = t("nme8")
+    when = !isEmpty(nme7.nme7_1.nme7_1_11)
+    group nme8_1 {
+      label = t("nme8.nme8_1")
+      section nme8_1_help {
+        label = t("nme8.nme8_1.nme8_1_help")
+      }
+    }
+    group nme8_4 {
+      label = t("nme8.nme8_4")
+      section nme8_4_help {
+        label = t("nme8.nme8_4.nme8_4_help")
+      }
+    }
+    group nme8_5 {
+      label = t("nme8.nme8_5")
+      section nme8_5_help {
+        label = t("nme8.nme8_5.nme8_5_help")
+      }
+    }
+    group nme8_6 {
+      label = t("nme8.nme8_6")
+      section nme8_6_help {
+        label = t("nme8.nme8_6.nme8_6_help")
+      }
+    }
+    group nme8_2 {
+      label = t("nme8.nme8_2")
+      section nme8_2_help {
+        label = t("nme8.nme8_2.nme8_2_help")
+      }
+    }
+    field nme8_3 {
+      type = string
+      label = t("nme8.nme8_3")
+    }
+    section nme8_help {
+      label = t("nme8.nme8_help")
+    }
+  }
+  group nme3 {
+    label = t("nme3")
+    section nme3_help {
+      label = t("nme3.nme3_help")
+    }
+    group nme3_1 {
+      label = t("nme3.nme3_1")
+      section nme3_1_help {
+        label = t("nme3.nme3_1.nme3_1_help")
+      }
+    }
+    group nme3_2 {
+      label = t("nme3.nme3_2")
+      section nme3_2_help {
+        label = t("nme3.nme3_2.nme3_2_help")
+      }
+    }
+    group nme3_3 {
+      label = t("nme3.nme3_3")
+      section nme3_3_help {
+        label = t("nme3.nme3_3.nme3_3_help")
+      }
+      group nme3_3_4 {
+        label = t("nme3.nme3_3.nme3_3_4")
+        section nme3_3_4_help {
+          label = t("nme3.nme3_3.nme3_3_4.nme3_3_4_help")
+        }
+      }
+      group nme3_3_5 {
+        label = t("nme3.nme3_3.nme3_3_5")
+        group nme3_3_5_1 {
+          label = t("nme3.nme3_3.nme3_3_5.nme3_3_5_1")
+          section nme3_3_5_1_help {
+            label = t("nme3.nme3_3.nme3_3_5.nme3_3_5_1.nme3_3_5_1_help")
+          }
+        }
+        group nme3_3_5_2 {
+          label = t("nme3.nme3_3.nme3_3_5.nme3_3_5_2")
+          section nme3_3_5_2_help {
+            label = t("nme3.nme3_3.nme3_3_5.nme3_3_5_2.nme3_3_5_2_help")
+          }
+        }
+        group nme3_3_5_3 {
+          label = t("nme3.nme3_3.nme3_3_5.nme3_3_5_3")
+          section nme3_3_5_3_help {
+            label = t("nme3.nme3_3.nme3_3_5.nme3_3_5_3.nme3_3_5_3_help")
+          }
+        }
+      }
+      group nme3_3_6 {
+        label = t("nme3.nme3_3.nme3_3_6")
+        section nme3_3_6_help {
+          label = t("nme3.nme3_3.nme3_3_6.nme3_3_6_help")
+        }
+      }
+      group nme3_3_7 {
+        label = t("nme3.nme3_3.nme3_3_7")
+        group nme3_3_7_1 {
+          label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_1")
+          section nme3_3_7_1_help {
+            label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_1.nme3_3_7_1_help")
+          }
+        }
+        group nme3_3_7_2 {
+          label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_2")
+          section nme3_3_7_2_help {
+            label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_2.nme3_3_7_2_help")
+          }
+        }
+        group nme3_3_7_3 {
+          label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_3")
+          section nme3_3_7_3_help {
+            label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_3.nme3_3_7_3_help")
+          }
+        }
+        group nme3_3_7_4 {
+          label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_4")
+          section nme3_3_7_4_help {
+            label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_4.nme3_3_7_4_help")
+          }
+        }
+        group nme3_3_7_5 {
+          label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_5")
+          section nme3_3_7_5_help {
+            label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_5.nme3_3_7_5_help")
+          }
+        }
+        group nme3_3_7_6 {
+          label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_6")
+          section nme3_3_7_6_help {
+            label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_6.nme3_3_7_6_help")
+          }
+        }
+        group nme3_3_7_7 {
+          label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_7")
+          section nme3_3_7_7_help {
+            label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_7.nme3_3_7_7_help")
+          }
+        }
+        group nme3_3_7_8 {
+          label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_8")
+          section nme3_3_7_8_help {
+            label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_8.nme3_3_7_8_help")
+          }
+        }
+        group nme3_3_7_9 {
+          label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_9")
+          section nme3_3_7_9_help {
+            label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_9.nme3_3_7_9_help")
+          }
+        }
+      }
+      group nme3_3_8 {
+        label = t("nme3.nme3_3.nme3_3_8")
+        section nme3_3_8_help {
+          label = t("nme3.nme3_3.nme3_3_8.nme3_3_8_help")
+        }
+      }
+      group nme3_3_9 {
+        label = t("nme3.nme3_3.nme3_3_9")
+        group nme3_3_9_1 {
+          label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_1")
+          section nme3_3_9_1_help {
+            label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_1.nme3_3_9_1_help")
+          }
+        }
+        group nme3_3_9_2 {
+          label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_2")
+          section nme3_3_9_2_help {
+            label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_2.nme3_3_9_2_help")
+          }
+        }
+        group nme3_3_9_3 {
+          label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_3")
+          section nme3_3_9_3_help {
+            label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_3.nme3_3_9_3_help")
+          }
+        }
+        group nme3_3_9_4 {
+          label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_4")
+          group nme3_3_9_4_1 {
+            label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_1")
+            section nme3_3_9_4_1_help {
+              label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_1.nme3_3_9_4_1_help")
+            }
+          }
+          group nme3_3_9_4_2 {
+            label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_2")
+            section nme3_3_9_4_2_help {
+              label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_2.nme3_3_9_4_2_help")
+            }
+          }
+          group nme3_3_9_4_3 {
+            label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_3")
+            section nme3_3_9_4_3_help {
+              label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_3.nme3_3_9_4_3_help")
+            }
+          }
+          group nme3_3_9_4_4 {
+            label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_4")
+            section nme3_3_9_4_4_help {
+              label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_4.nme3_3_9_4_4_help")
+            }
+          }
+        }
+        group nme3_3_9_5 {
+          label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_5")
+          field nme3_3_9_5_1 {
+            type = boolean
+            label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_5.nme3_3_9_5_1")
+          }
+          field nme3_3_9_5_2 {
+            type = boolean
+            label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_5.nme3_3_9_5_2")
+          }
+          field nme3_3_9_5_3 {
+            type = boolean
+            label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_5.nme3_3_9_5_3")
+          }
+          field nme3_3_9_5_4 {
+            type = string
+            label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_5.nme3_3_9_5_4")
+            when = (nme3.nme3_3.nme3_3_9.nme3_3_9_5.nme3_3_9_5_1 == true) or (nme3.nme3_3.nme3_3_9.nme3_3_9_5.nme3_3_9_5_2 == true) or (nme3.nme3_3.nme3_3_9.nme3_3_9_5.nme3_3_9_5_3 == true)
+            render = "textarea"
+          }
+        }
+      }
+      group nme3_3_10 {
+        label = t("nme3.nme3_3.nme3_3_10")
+        section nme3_3_10_help {
+          label = t("nme3.nme3_3.nme3_3_10.nme3_3_10_help")
+        }
+      }
+      group nme3_3_11 {
+        label = t("nme3.nme3_3.nme3_3_11")
+        group nme3_3_11_1 {
+          label = t("nme3.nme3_3.nme3_3_11.nme3_3_11_1")
+          section nme3_3_11_1_help {
+            label = t("nme3.nme3_3.nme3_3_11.nme3_3_11_1.nme3_3_11_1_help")
+          }
+        }
+        group nme3_3_11_2 {
+          label = t("nme3.nme3_3.nme3_3_11.nme3_3_11_2")
+          section nme3_3_11_2_help {
+            label = t("nme3.nme3_3.nme3_3_11.nme3_3_11_2.nme3_3_11_2_help")
+          }
+        }
+        group nme3_3_11_3 {
+          label = t("nme3.nme3_3.nme3_3_11.nme3_3_11_3")
+          section nme3_3_11_3_help {
+            label = t("nme3.nme3_3.nme3_3_11.nme3_3_11_3.nme3_3_11_3_help")
+          }
+        }
+      }
+      group nme3_3_12 {
+        label = t("nme3.nme3_3.nme3_3_12")
+        section nme3_3_12_help {
+          label = t("nme3.nme3_3.nme3_3_12.nme3_3_12_help")
+        }
+      }
+      group nme3_3_13 {
+        label = t("nme3.nme3_3.nme3_3_13")
+        group nme3_3_13_1 {
+          label = t("nme3.nme3_3.nme3_3_13.nme3_3_13_1")
+          section nme3_3_13_1_help {
+            label = t("nme3.nme3_3.nme3_3_13.nme3_3_13_1.nme3_3_13_1_help")
+          }
+        }
+        group nme3_3_13_2 {
+          label = t("nme3.nme3_3.nme3_3_13.nme3_3_13_2")
+          section nme3_3_13_2_help {
+            label = t("nme3.nme3_3.nme3_3_13.nme3_3_13_2.nme3_3_13_2_help")
+          }
+        }
+        group nme3_3_13_3 {
+          label = t("nme3.nme3_3.nme3_3_13.nme3_3_13_3")
+          section nme3_3_13_3_help {
+            label = t("nme3.nme3_3.nme3_3_13.nme3_3_13_3.nme3_3_13_3_help")
+          }
+        }
+      }
+      group nme3_3_14 {
+        label = t("nme3.nme3_3.nme3_3_14")
+        section nme3_3_14_help {
+          label = t("nme3.nme3_3.nme3_3_14.nme3_3_14_help")
+        }
+      }
+      group nme3_3_15 {
+        label = t("nme3.nme3_3.nme3_3_15")
+        group nme3_3_15_1 {
+          label = t("nme3.nme3_3.nme3_3_15.nme3_3_15_1")
+          section nme3_3_15_1_help {
+            label = t("nme3.nme3_3.nme3_3_15.nme3_3_15_1.nme3_3_15_1_help")
+          }
+        }
+        group nme3_3_15_2 {
+          label = t("nme3.nme3_3.nme3_3_15.nme3_3_15_2")
+          section nme3_3_15_2_help {
+            label = t("nme3.nme3_3.nme3_3_15.nme3_3_15_2.nme3_3_15_2_help")
+          }
+        }
+        group nme3_3_15_3 {
+          label = t("nme3.nme3_3.nme3_3_15.nme3_3_15_3")
+          section nme3_3_15_3_help {
+            label = t("nme3.nme3_3.nme3_3_15.nme3_3_15_3.nme3_3_15_3_help")
+          }
+        }
+      }
+      group nme3_3_16 {
+        label = t("nme3.nme3_3.nme3_3_16")
+        section nme3_3_16_help {
+          label = t("nme3.nme3_3.nme3_3_16.nme3_3_16_help")
+        }
+      }
+      group nme3_3_17 {
+        label = t("nme3.nme3_3.nme3_3_17")
+        group nme3_3_17_1 {
+          label = t("nme3.nme3_3.nme3_3_17.nme3_3_17_1")
+          section nme3_3_17_1_help {
+            label = t("nme3.nme3_3.nme3_3_17.nme3_3_17_1.nme3_3_17_1_help")
+          }
+        }
+        group nme3_3_17_2 {
+          label = t("nme3.nme3_3.nme3_3_17.nme3_3_17_2")
+          section nme3_3_17_2_help {
+            label = t("nme3.nme3_3.nme3_3_17.nme3_3_17_2.nme3_3_17_2_help")
+          }
+        }
+        group nme3_3_17_3 {
+          label = t("nme3.nme3_3.nme3_3_17.nme3_3_17_3")
+          section nme3_3_17_3_help {
+            label = t("nme3.nme3_3.nme3_3_17.nme3_3_17_3.nme3_3_17_3_help")
+          }
+        }
+        group nme3_3_17_4 {
+          label = t("nme3.nme3_3.nme3_3_17.nme3_3_17_4")
+          section nme3_3_17_4_help {
+            label = t("nme3.nme3_3.nme3_3_17.nme3_3_17_4.nme3_3_17_4_help")
+          }
+        }
+        group nme3_3_17_5 {
+          label = t("nme3.nme3_3.nme3_3_17.nme3_3_17_5")
+          section nme3_3_17_5_help {
+            label = t("nme3.nme3_3.nme3_3_17.nme3_3_17_5.nme3_3_17_5_help")
+          }
+        }
+        group nme3_3_17_6 {
+          label = t("nme3.nme3_3.nme3_3_17.nme3_3_17_6")
+          section nme3_3_17_6_help {
+            label = t("nme3.nme3_3.nme3_3_17.nme3_3_17_6.nme3_3_17_6_help")
+          }
+        }
+        group nme3_3_17_7 {
+          label = t("nme3.nme3_3.nme3_3_17.nme3_3_17_7")
+          section nme3_3_17_7_help {
+            label = t("nme3.nme3_3.nme3_3_17.nme3_3_17_7.nme3_3_17_7_help")
+          }
+        }
+      }
+    }
+  }
+  group nme4 {
+    label = t("nme4")
+    section nme4_help {
+      label = t("nme4.nme4_help")
+    }
+    group nme4_1 {
+      label = t("nme4.nme4_1")
+      section nme4_1_help {
+        label = t("nme4.nme4_1.nme4_1_help")
+      }
+    }
+    group nme4_2 {
+      label = t("nme4.nme4_2")
+      section nme4_2_help {
+        label = t("nme4.nme4_2.nme4_2_help")
+      }
+    }
+    group nme4_3 {
+      label = t("nme4.nme4_3")
+      section nme4_3_help {
+        label = t("nme4.nme4_3.nme4_3_help")
+      }
+    }
+    group nme4_4 {
+      label = t("nme4.nme4_4")
+      section nme4_4_help {
+        label = t("nme4.nme4_4.nme4_4_help")
+      }
+    }
+    group nme4_5 {
+      label = t("nme4.nme4_5")
+      section nme4_5_help {
+        label = t("nme4.nme4_5.nme4_5_help")
+      }
+    }
+    field nme4_6 {
+      type = string
+      label = t("nme4.nme4_6")
+      render = "textarea"
+    }
+  }
+  group nme5 {
+    label = t("nme5")
+    group nme5_1 {
+      label = t("nme5.nme5_1")
+      section nme5_1_help {
+        label = t("nme5.nme5_1.nme5_1_help")
+      }
+    }
+    group nme5_2a {
+      label = t("nme5.nme5_2a")
+      section nme5_2a_help {
+        label = t("nme5.nme5_2a.nme5_2a_help")
+      }
+    }
+    group nme5_2b {
+      label = t("nme5.nme5_2b")
+      section nme5_2b_help {
+        label = t("nme5.nme5_2b.nme5_2b_help")
+      }
+    }
+    group nme5_3 {
+      label = t("nme5.nme5_3")
+      section nme5_3_help {
+        label = t("nme5.nme5_3.nme5_3_help")
+      }
+    }
+    group nme5_4 {
+      label = t("nme5.nme5_4")
+      section nme5_4_help {
+        label = t("nme5.nme5_4.nme5_4_help")
+      }
+    }
+    group nme5_5 {
+      label = t("nme5.nme5_5")
+      section nme5_5_help {
+        label = t("nme5.nme5_5.nme5_5_help")
+      }
+    }
+    group nme5_6 {
+      label = t("nme5.nme5_6")
+      section nme5_6_help {
+        label = t("nme5.nme5_6.nme5_6_help")
+      }
+    }
+  }
+  group nme6 {
+    label = t("nme6")
+    section nme6_help {
+      label = t("nme6.nme6_help")
+    }
+    group nme6_1a {
+      label = t("nme6.nme6_1a")
+      section nme6_1a_help {
+        label = t("nme6.nme6_1a.nme6_1a_help")
+      }
+    }
+    field nme6_1b {
+      type = array(0..100) of enum("mla" = "Adverse Non-Medical Event consisted of a missed lab or assessment by a participant (which does not jeopardize the study or increase risks to other participants)", "mtd" = "Adverse Non-Medical Event consisted of a missed treatment or dose by a participant (which does not jeopardize the study or increase risks to other participants", "otherreason" = "Other reason")
+      label = t("nme6.nme6_1b")
+      render = "checkbox"
+      validate {
+        required
+      }
+    }
+    group nme6_2 {
+      label = t("nme6.nme6_2")
+      when = any(answer in nme6.nme6_1b, answer == "otherreason")
+      section nme6_2_help {
+        label = t("nme6.nme6_2.nme6_2_help")
+      }
+    }
+    group nme6_3a {
+      label = t("nme6.nme6_3a")
+      section nme6_3a_help {
+        label = t("nme6.nme6_3a.nme6_3a_help")
+      }
+    }
+    field nme6_3b {
+      type = array(0..100) of enum("mla" = "Adverse Non-Medical Event consisted of a missed lab or assessment by a participant (which does not jeopardize the study or increase risks to other participants)", "mtd" = "Adverse Non-Medical Event consisted of a missed treatment or dose by a participant (which does not jeopardize the study or increase risks to other participants", "otherreason" = "Other reason")
+      label = t("nme6.nme6_3b")
+      render = "checkbox"
+      validate {
+        required
+      }
+    }
+    group nme6_4 {
+      label = t("nme6.nme6_4")
+      when = any(answer in nme6.nme6_3b, answer == "otherreason")
+      section nme6_4_help {
+        label = t("nme6.nme6_4.nme6_4_help")
+      }
+    }
+    group nme6_5 {
+      label = t("nme6.nme6_5")
+      section nme6_5_help {
+        label = t("nme6.nme6_5.nme6_5_help")
+      }
+    }
+    group nme6_6 {
+      label = t("nme6.nme6_6")
+      section nme6_6_help {
+        label = t("nme6.nme6_6.nme6_6_help")
+      }
+    }
+    group nme6_7 {
+      label = t("nme6.nme6_7")
+      section nme6_7_help {
+        label = t("nme6.nme6_7.nme6_7_help")
+      }
+    }
+  }
+  repeat nme11 {
+    label = t("nme11")
+    max = 100
+    field nme11_1 {
+      type = string
+      label = t("nme11.nme11_1")
+    }
+    field nme11_2 {
+      type = file("application/octet-stream")
+      label = t("nme11.nme11_2")
+    }
+    section nme11_help {
+      label = t("nme11.nme11_help")
+    }
+  }
+  group ADMIN00 {
+    label = t("ADMIN00")
+    field ADMIN01 {
+      type = string
+      label = t("ADMIN00.ADMIN01")
+      default = "nme"
+    }
+    field ADMIN02 {
+      type = string
+      label = t("ADMIN00.ADMIN02")
+      default = "temporarily unavailable"
+    }
+    field ADMIN03 {
+      type = string
+      label = t("ADMIN00.ADMIN03")
+      default = "temporarily unavailable"
+    }
+    field ADMIN04 {
+      type = string
+      label = t("ADMIN00.ADMIN04")
+    }
+  }
+  output {
+    nme7.nme7_1.nme7_1_11: enum("Y" = "Yes", "N" = "No")
+    nme7.nme7_1.ExternalDataFor_nme7_1_9: array(0..100) of string
+    nme7.nme7_1.nme7_1_1: string
+    nme7.nme7_1.nme7_1_2: string
+    nme7.nme7_1.nme7_1_3: string
+    nme7.nme7_1.nme7_1_4: string
+    nme7.nme7_2.nme7_2_1: string
+    nme7.nme7_2.nme7_2_2: string
+    nme7.nme7_2.nme7_2_3: string
+    nme7.nme7_2.nme7_2_4: string
+    nme8.nme8_3: string
+    nme3.nme3_3.nme3_3_9.nme3_3_9_5.nme3_3_9_5_1: boolean
+    nme3.nme3_3.nme3_3_9.nme3_3_9_5.nme3_3_9_5_2: boolean
+    nme3.nme3_3.nme3_3_9.nme3_3_9_5.nme3_3_9_5_3: boolean
+    nme3.nme3_3.nme3_3_9.nme3_3_9_5.nme3_3_9_5_4: string
+    nme4.nme4_6: string
+    nme6.nme6_1b: array(0..100) of enum("mla" = "Adverse Non-Medical Event consisted of a missed lab or assessment by a participant (which does not jeopardize the study or increase risks to other participants)", "mtd" = "Adverse Non-Medical Event consisted of a missed treatment or dose by a participant (which does not jeopardize the study or increase risks to other participants", "otherreason" = "Other reason")
+    nme6.nme6_3b: array(0..100) of enum("mla" = "Adverse Non-Medical Event consisted of a missed lab or assessment by a participant (which does not jeopardize the study or increase risks to other participants)", "mtd" = "Adverse Non-Medical Event consisted of a missed treatment or dose by a participant (which does not jeopardize the study or increase risks to other participants", "otherreason" = "Other reason")
+    nme11: array
+    ADMIN00.ADMIN01: string
+    ADMIN00.ADMIN02: string
+    ADMIN00.ADMIN03: string
+    ADMIN00.ADMIN04: string
+  }
+}

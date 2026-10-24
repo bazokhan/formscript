@@ -1,0 +1,50 @@
+// title: Example Questionnaire
+// source: http://hl7.org/fhir/test/multi-lang/Questionnaire/example
+// converted-from: FHIR Questionnaire (draft)
+
+form example version = "1.0", title = "Example Questionnaire" {
+  text {
+    "f_1.f_1_1": "1"
+    "f_1.f_1_1.f_1_1_1.f_1_1_1_1": "1.1"
+    "f_1.f_1_1.f_1_1_1.f_1_1_1_1.f_1_1_1_1_1": "1.1.1 Angina Pectoris"
+    "f_1.f_1_1.f_1_1_1.f_1_1_1_1.f_1_1_1_1_2": "1.1.2 Myocardial infarction (disorder)"
+    "f_1.f_1_1.f_1_1_1.f_1_1_1_2": "1.2"
+    "f_2.f_2_1.f_2_1_2": "pT category"
+  }
+  group f_1 {
+    group f_1_1 {
+      label = t("f_1.f_1_1")
+      group f_1_1_1 {
+        group f_1_1_1_1 {
+          label = t("f_1.f_1_1.f_1_1_1.f_1_1_1_1")
+          field f_1_1_1_1_1 {
+            type = string
+            label = t("f_1.f_1_1.f_1_1_1.f_1_1_1_1.f_1_1_1_1_1")
+          }
+          field f_1_1_1_1_2 {
+            type = string
+            label = t("f_1.f_1_1.f_1_1_1.f_1_1_1_1.f_1_1_1_1_2")
+          }
+        }
+        field f_1_1_1_2 {
+          type = string
+          label = t("f_1.f_1_1.f_1_1_1.f_1_1_1_2")
+        }
+      }
+    }
+  }
+  group f_2 {
+    group f_2_1 {
+      field f_2_1_2 {
+        type = string
+        label = t("f_2.f_2_1.f_2_1_2")
+      }
+    }
+  }
+  output {
+    f_1.f_1_1.f_1_1_1.f_1_1_1_1.f_1_1_1_1_1: string
+    f_1.f_1_1.f_1_1_1.f_1_1_1_1.f_1_1_1_1_2: string
+    f_1.f_1_1.f_1_1_1.f_1_1_1_2: string
+    f_2.f_2_1.f_2_1_2: string
+  }
+}

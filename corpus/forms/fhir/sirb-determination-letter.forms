@@ -1,0 +1,319 @@
+// title: sIRB Determination Questionnaire
+// source: http://hl7.org/fhir/us/sirb/Questionnaire/sirb-determination-letter-questionnaire-populate
+// converted-from: FHIR Questionnaire (draft)
+
+form sirb_determination_letter_questionnaire_populate version = "1.0", title = "sIRB Determination Questionnaire" {
+  text {
+    "dl1": "Research Study"
+    "dl1.dl1_1": "Study Title"
+    "dl1.dl1_1.dl1_1_help": "Short Title of the Research Study"
+    "dl1.dl1_2": "IRB Protocol Number"
+    "dl1.dl1_2.dl1_2_help": "IRB number assigned by the site institution"
+    "dl2": "Reliance Determination"
+    "dl2.dl2_1": "sIRB (Reviewing Institution)"
+    "dl2.dl2_1.dl2_1_1": "Institution"
+    "dl2.dl2_1.dl2_1_1.dl2_1_1_1": "sIRB (Reviewing Institution) Name"
+    "dl2.dl2_1.dl2_1_1.dl2_1_1_2": "Federal Wide Assurance (FWA)"
+    "dl2.dl2_1.dl2_1_1.dl2_1_1_2.dl2_1_1_2_help": "DHHS assigned number indicating Assurance of Compliance with the Office of Human Research Protections. Enter just the numeric value of the FWA."
+    "dl2.dl2_1.dl2_1_1.dl2_1_1_help": "Institution providing overall review of research study activities for most sites enrolling participants in a researach study. Its role is to protect the rights and welfare of human research participants. It has the authority to approve and require modifications of all research activities that fall within its jurisdiction for all relying sites."
+    "dl2.dl2_1.dl2_1_help": "IRB responsible for the overall approval of the study, and whose approval will then stand for the relying institutions in the network."
+    "dl2.dl2_2": "Determination Decision"
+    "dl5": "Lead Principal Investigator Responsible for Overall Study"
+    "dl5.dl5_1": "First Name"
+    "dl5.dl5_1.dl5_1_help": "First or Given name of the lead principal investigator"
+    "dl5.dl5_2": "Last Name"
+    "dl5.dl5_2.dl5_2_help": "Surname or family name"
+    "dl5.dl5_4": "Suffix"
+    "dl5.dl5_4.dl5_4_help": "Suffix such as Junior (Jr.), Senior (Sr.), I, II, III, IV, etc."
+    "dl5.dl5_5": "Degree(s)"
+    "dl5.dl5_5.dl5_5_help": "Professional and Academic degrees of the lead principal investigator"
+    "dl5.dl5_3": "Email"
+    "dl5.dl5_help": "Prinicpal investigator leading the study, ultimately responsible for the overall conduct of the study"
+    "dl11": "Lead Principal Investigator Institution"
+    "dl11.dl11_1": "Lead Principal Investigator Institution Name"
+    "dl7": "Relying IRB"
+    "dl7.dl7_5": "Relying institution and Relying Site Principal Investigator for this Determination Letter"
+    "dl7.dl7_5.ExternalDataFor_dl7_5_1": "External Data For linkId dl7.5.1"
+    "dl7.dl7_5.dl7_5_1": "Select the relying site in order to pre-populate the relying institution and relying site principal investigator details below."
+    "dl7.dl7_5.dl7_5_1.dl7_5_1_help": "This question and its answer will not print on the Determination Letter but are necessary for the form logic. If you do not want pre-population to occur, leave this question blank and manually fill in the relying institution and relying site principal investigator details."
+    "dl7.dl7_1": "Relying Institution"
+    "dl7.dl7_1.dl7_1_1": "Name"
+    "dl7.dl7_1.dl7_1_2": "Federal Wide Assurance (FWA)"
+    "dl7.dl7_1.dl7_1_2.dl7_1_2_help": "DHHS assigned number indicating Assurance of Compliance with the Office of Human Research Protections. Enter just the numeric value of the FWA."
+    "dl7.dl7_1.dl7_1_help": "Name of Institution where its IRB has agreed to IRB oversite by the reviewing IRB (sIRB)"
+    "dl7.dl7_2": "Relying Site Principal Investigator"
+    "dl7.dl7_2.dl7_2_1": "First Name"
+    "dl7.dl7_2.dl7_2_1.dl7_2_1_help": "First or Given name of the site investigator"
+    "dl7.dl7_2.dl7_2_2": "Last Name"
+    "dl7.dl7_2.dl7_2_2.dl7_2_2_help": "Surname or family name"
+    "dl7.dl7_2.dl7_2_4": "Suffix"
+    "dl7.dl7_2.dl7_2_4.dl7_2_4_help": "Suffix such as Junior (Jr.), Senior (Sr.), I, II, III, IV, etc."
+    "dl7.dl7_2.dl7_2_5": "Professional Degree(s)"
+    "dl7.dl7_2.dl7_2_5.dl7_2_5_help": "Professional and Academic degrees of the site investigator"
+    "dl7.dl7_2.dl7_2_3": "Email"
+    "dl7.dl7_2.dl7_2_help": "Site principal investigator responsible for the conduct of the study at the relying site research location for which this Determination Letter is being created"
+    "dl7.dl7_help": "IRB at relying institution that has agreed to IRB oversite by the reviewing IRB (sIRB)"
+    "dl9": "Point of Contact for Study Participants"
+    "dl9.dl9_help": "Primary person with whom a study participant will interact: may be PI or study coordinator or other designated personnel."
+    "dl9.dl9_1": "First Name"
+    "dl9.dl9_1.dl9_1_help": "First or given name of the point of contact"
+    "dl9.dl9_2": "Last Name"
+    "dl9.dl9_2.dl9_2_help": "Surname or family name"
+    "dl9.dl9_4": "Suffix"
+    "dl9.dl9_4.dl9_4_help": "Suffix such as Junior (Jr.), Senior (Sr.), I, II, III, IV, etc."
+    "dl9.dl9_5": "Professional Degree(s)"
+    "dl9.dl9_5.dl9_5_help": "Professional and Academic degrees of the point of contact"
+    "dl9.dl9_3": "Email"
+    "ADMIN00": "Administrative Use Only"
+    "ADMIN00.ADMIN01": "Link ID prefix"
+    "ADMIN00.ADMIN02": "Questionnaire Response ID for the parent Questionnaire Response (such as the Initiate a Study Questionnaire Response), if any"
+    "ADMIN00.ADMIN03": "ID of the Research Study FHIR Resource associated with the study Questionnaire Responses, if any"
+    "ADMIN00.ADMIN04": "Questionnaire Response ID of the local considerations Questionnaire Response, if any"
+  }
+  group dl1 {
+    label = t("dl1")
+    group dl1_1 {
+      label = t("dl1.dl1_1")
+      section dl1_1_help {
+        label = t("dl1.dl1_1.dl1_1_help")
+      }
+    }
+    group dl1_2 {
+      label = t("dl1.dl1_2")
+      section dl1_2_help {
+        label = t("dl1.dl1_2.dl1_2_help")
+      }
+    }
+  }
+  group dl2 {
+    label = t("dl2")
+    group dl2_1 {
+      label = t("dl2.dl2_1")
+      group dl2_1_1 {
+        label = t("dl2.dl2_1.dl2_1_1")
+        field dl2_1_1_1 {
+          type = string
+          label = t("dl2.dl2_1.dl2_1_1.dl2_1_1_1")
+          validate {
+            required
+          }
+        }
+        group dl2_1_1_2 {
+          label = t("dl2.dl2_1.dl2_1_1.dl2_1_1_2")
+          section dl2_1_1_2_help {
+            label = t("dl2.dl2_1.dl2_1_1.dl2_1_1_2.dl2_1_1_2_help")
+          }
+        }
+        section dl2_1_1_help {
+          label = t("dl2.dl2_1.dl2_1_1.dl2_1_1_help")
+        }
+      }
+      section dl2_1_help {
+        label = t("dl2.dl2_1.dl2_1_help")
+      }
+    }
+    choice dl2_2 {
+      type = enum("AR" = "Accepts Review", "DR" = "Denies Review")
+      label = t("dl2.dl2_2")
+      render = "select"
+      validate {
+        required
+      }
+    }
+  }
+  group dl5 {
+    label = t("dl5")
+    group dl5_1 {
+      label = t("dl5.dl5_1")
+      section dl5_1_help {
+        label = t("dl5.dl5_1.dl5_1_help")
+      }
+    }
+    group dl5_2 {
+      label = t("dl5.dl5_2")
+      section dl5_2_help {
+        label = t("dl5.dl5_2.dl5_2_help")
+      }
+    }
+    group dl5_4 {
+      label = t("dl5.dl5_4")
+      section dl5_4_help {
+        label = t("dl5.dl5_4.dl5_4_help")
+      }
+    }
+    group dl5_5 {
+      label = t("dl5.dl5_5")
+      section dl5_5_help {
+        label = t("dl5.dl5_5.dl5_5_help")
+      }
+    }
+    field dl5_3 {
+      type = string
+      label = t("dl5.dl5_3")
+      validate {
+        required
+      }
+    }
+    section dl5_help {
+      label = t("dl5.dl5_help")
+    }
+  }
+  group dl11 {
+    label = t("dl11")
+    field dl11_1 {
+      type = string
+      label = t("dl11.dl11_1")
+      validate {
+        required
+      }
+    }
+  }
+  group dl7 {
+    label = t("dl7")
+    group dl7_5 {
+      label = t("dl7.dl7_5")
+      field ExternalDataFor_dl7_5_1 {
+        type = array(0..100) of string
+        label = t("dl7.dl7_5.ExternalDataFor_dl7_5_1")
+      }
+      group dl7_5_1 {
+        label = t("dl7.dl7_5.dl7_5_1")
+        section dl7_5_1_help {
+          label = t("dl7.dl7_5.dl7_5_1.dl7_5_1_help")
+        }
+      }
+    }
+    group dl7_1 {
+      label = t("dl7.dl7_1")
+      field dl7_1_1 {
+        type = string
+        label = t("dl7.dl7_1.dl7_1_1")
+        validate {
+          required
+        }
+      }
+      group dl7_1_2 {
+        label = t("dl7.dl7_1.dl7_1_2")
+        section dl7_1_2_help {
+          label = t("dl7.dl7_1.dl7_1_2.dl7_1_2_help")
+        }
+      }
+      section dl7_1_help {
+        label = t("dl7.dl7_1.dl7_1_help")
+      }
+    }
+    group dl7_2 {
+      label = t("dl7.dl7_2")
+      group dl7_2_1 {
+        label = t("dl7.dl7_2.dl7_2_1")
+        section dl7_2_1_help {
+          label = t("dl7.dl7_2.dl7_2_1.dl7_2_1_help")
+        }
+      }
+      group dl7_2_2 {
+        label = t("dl7.dl7_2.dl7_2_2")
+        section dl7_2_2_help {
+          label = t("dl7.dl7_2.dl7_2_2.dl7_2_2_help")
+        }
+      }
+      group dl7_2_4 {
+        label = t("dl7.dl7_2.dl7_2_4")
+        section dl7_2_4_help {
+          label = t("dl7.dl7_2.dl7_2_4.dl7_2_4_help")
+        }
+      }
+      group dl7_2_5 {
+        label = t("dl7.dl7_2.dl7_2_5")
+        section dl7_2_5_help {
+          label = t("dl7.dl7_2.dl7_2_5.dl7_2_5_help")
+        }
+      }
+      field dl7_2_3 {
+        type = string
+        label = t("dl7.dl7_2.dl7_2_3")
+        validate {
+          required
+        }
+      }
+      section dl7_2_help {
+        label = t("dl7.dl7_2.dl7_2_help")
+      }
+    }
+    section dl7_help {
+      label = t("dl7.dl7_help")
+    }
+  }
+  group dl9 {
+    label = t("dl9")
+    section dl9_help {
+      label = t("dl9.dl9_help")
+    }
+    group dl9_1 {
+      label = t("dl9.dl9_1")
+      section dl9_1_help {
+        label = t("dl9.dl9_1.dl9_1_help")
+      }
+    }
+    group dl9_2 {
+      label = t("dl9.dl9_2")
+      section dl9_2_help {
+        label = t("dl9.dl9_2.dl9_2_help")
+      }
+    }
+    group dl9_4 {
+      label = t("dl9.dl9_4")
+      section dl9_4_help {
+        label = t("dl9.dl9_4.dl9_4_help")
+      }
+    }
+    group dl9_5 {
+      label = t("dl9.dl9_5")
+      section dl9_5_help {
+        label = t("dl9.dl9_5.dl9_5_help")
+      }
+    }
+    field dl9_3 {
+      type = string
+      label = t("dl9.dl9_3")
+      validate {
+        required
+      }
+    }
+  }
+  group ADMIN00 {
+    label = t("ADMIN00")
+    field ADMIN01 {
+      type = string
+      label = t("ADMIN00.ADMIN01")
+      default = "dl"
+    }
+    field ADMIN02 {
+      type = string
+      label = t("ADMIN00.ADMIN02")
+      default = "temporarily unavailable"
+    }
+    field ADMIN03 {
+      type = string
+      label = t("ADMIN00.ADMIN03")
+      default = "temporarily unavailable"
+    }
+    field ADMIN04 {
+      type = string
+      label = t("ADMIN00.ADMIN04")
+    }
+  }
+  output {
+    dl2.dl2_1.dl2_1_1.dl2_1_1_1: string
+    dl2.dl2_2: enum("AR" = "Accepts Review", "DR" = "Denies Review")
+    dl5.dl5_3: string
+    dl11.dl11_1: string
+    dl7.dl7_5.ExternalDataFor_dl7_5_1: array(0..100) of string
+    dl7.dl7_1.dl7_1_1: string
+    dl7.dl7_2.dl7_2_3: string
+    dl9.dl9_3: string
+    ADMIN00.ADMIN01: string
+    ADMIN00.ADMIN02: string
+    ADMIN00.ADMIN03: string
+    ADMIN00.ADMIN04: string
+  }
+}

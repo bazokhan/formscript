@@ -93,7 +93,11 @@ describe('the converted corpus', () => {
 
     const analysis = analyze(parsed.document!, { file: path });
     expect(analysis.errors.map((d) => `${d.code} ${d.message}`)).toEqual([]);
-    expect(analysis.warnings.map((d) => `${d.code} ${d.message}`)).toEqual([]);
+    // The one advisory the corpus deliberately provokes: Spec-10.11 requires a
+    // `required` constraint on a boolean to be reported, and the source asks
+    // for a mandatory yes/no in a handful of forms.
+    const unexpected = analysis.warnings.filter((d) => d.code !== 'W-VAL-01');
+    expect(unexpected.map((d) => `${d.code} ${d.message}`)).toEqual([]);
   });
 
   it.each(documents)('%s evaluates and produces an output document', (path) => {
@@ -112,6 +116,7 @@ describe('the converted corpus', () => {
 describe('the gap log', () => {
   const conversion = JSON.parse(readFileSync(CONVERSION, 'utf8')) as {
     documents: readonly ConvertedDocument[];
+    rejected?: readonly { id: string; code: string; detail: string }[];
   };
 
   it('records a gap for every document that lost something', () => {
@@ -133,10 +138,23 @@ describe('the gap log', () => {
     }
   });
 
+  it('gives every gap code a description, not a placeholder', () => {
+    const report = readFileSync(join(ROOT, 'corpus', 'reports', 'corpus-report.md'), 'utf8');
+    expect(report).not.toContain('No description has been written for this code yet.');
+  });
+
   it('covers every converted document with a report entry', () => {
     const report = readFileSync(join(ROOT, 'corpus', 'reports', 'corpus-report.md'), 'utf8');
     for (const document of conversion.documents) {
       expect(report).toContain(`\`${document.id}\``);
+    }
+  });
+
+  it('lists every rejected source with its code', () => {
+    const report = readFileSync(join(ROOT, 'corpus', 'reports', 'corpus-report.md'), 'utf8');
+    for (const rejection of conversion.rejected ?? []) {
+      expect(report).toContain(`\`${rejection.id}\``);
+      expect(report).toContain(`\`${rejection.code}\``);
     }
   });
 });

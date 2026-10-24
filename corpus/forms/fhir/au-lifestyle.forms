@@ -1,0 +1,100 @@
+// title: My Alcohol, Tobacco and Other Drug screening Questionnaire
+// source: https://hl7.org/fhir/R4/questionnaire-examples.html
+// converted-from: FHIR Questionnaire (active)
+
+form antenatal_visit_alc_tob_drug_screening_qa_en_s1 version = "1.0", title = "My Alcohol, Tobacco and Other Drug screening Questionnaire" {
+  text {
+    "f_1": "Medication Changes"
+    "f_1.f_1_1.f_1_1_1": "Comments"
+    "f_2": "Brief Smoking intervention"
+    "f_2.f_2_1.f_2_1_1": "Cigarettes per day"
+    "f_2.f_2_1.f_2_1_2": "Smoking - Quit date"
+    "f_3": "Brief Alcohol intervention"
+    "f_3.f_3_1.f_3_1_1": "Average standard drinks per day"
+    "f_3.f_3_1.f_3_1_2": "Alcohol - Quit date"
+    "f_4": "Other Brief intervention"
+    "f_4.f_4_1.f_4_1_1": "Intervention type"
+    "f_4.f_4_1.f_4_1_2": "Additional comments"
+    "f_5": "Illicit drugs"
+    "f_5.f_5_1.f_5_1_1": "Drug type"
+    "f_5.f_5_1.f_5_1_2": "Number of weeks"
+    "f_5.f_5_1.f_5_1_3": "Illicit drugs - Quit date"
+  }
+  group f_1 {
+    label = t("f_1")
+    group f_1_1 {
+      field f_1_1_1 {
+        type = string
+        label = t("f_1.f_1_1.f_1_1_1")
+      }
+    }
+  }
+  group f_2 {
+    label = t("f_2")
+    group f_2_1 {
+      field f_2_1_1 {
+        type = string
+        label = t("f_2.f_2_1.f_2_1_1")
+      }
+      field f_2_1_2 {
+        type = datetime
+        label = t("f_2.f_2_1.f_2_1_2")
+      }
+    }
+  }
+  group f_3 {
+    label = t("f_3")
+    group f_3_1 {
+      field f_3_1_1 {
+        type = string
+        label = t("f_3.f_3_1.f_3_1_1")
+      }
+      field f_3_1_2 {
+        type = datetime
+        label = t("f_3.f_3_1.f_3_1_2")
+      }
+    }
+  }
+  group f_4 {
+    label = t("f_4")
+    group f_4_1 {
+      field f_4_1_1 {
+        type = string
+        label = t("f_4.f_4_1.f_4_1_1")
+      }
+      field f_4_1_2 {
+        type = string
+        label = t("f_4.f_4_1.f_4_1_2")
+      }
+    }
+  }
+  group f_5 {
+    label = t("f_5")
+    group f_5_1 {
+      field f_5_1_1 {
+        type = string
+        label = t("f_5.f_5_1.f_5_1_1")
+      }
+      field f_5_1_2 {
+        type = string
+        label = t("f_5.f_5_1.f_5_1_2")
+      }
+      field f_5_1_3 {
+        type = datetime
+        label = t("f_5.f_5_1.f_5_1_3")
+      }
+    }
+  }
+  output {
+    f_1.f_1_1.f_1_1_1: string
+    f_2.f_2_1.f_2_1_1: string
+    f_2.f_2_1.f_2_1_2: datetime
+    f_3.f_3_1.f_3_1_1: string
+    f_3.f_3_1.f_3_1_2: datetime
+    f_4.f_4_1.f_4_1_1: string
+    f_4.f_4_1.f_4_1_2: string
+    f_5.f_5_1.f_5_1_1: string
+    f_5.f_5_1.f_5_1_2: string
+    f_5.f_5_1.f_5_1_3: datetime
+  }
+}

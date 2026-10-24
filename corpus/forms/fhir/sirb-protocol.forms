@@ -1,0 +1,3603 @@
+// title: Protocol Questionnaire
+// source: http://hl7.org/fhir/us/sirb/Questionnaire/sirb-protocol-questionnaire-populate
+// converted-from: FHIR Questionnaire (draft)
+
+form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Questionnaire" {
+  text {
+    "p1": "Research Study"
+    "p1.p1_1": "Study Type"
+    "p1.p1_1.p1_1_help": "Select the study type, either Interventional (Clinical Trial) or Observational (Non-Interventional)"
+    "p1.p1_2": "Intervention"
+    "p1.p1_2.p1_2_help": "A process or action that is the focus of a clinical study. Interventions include drugs, medical devices, procedures, vaccines, and other products that are either investigational or already available. Interventions can also include noninvasive approaches, such as education or modifying diet and exercise."
+    "p1.p1_3": "Does this protocol require a FDA exemption?"
+    "p1.p1_30": "Is an IND or IDE being used in this study?"
+    "p1.p1_30.p1_30_help": "Is an Investigational New Drug (IND) or Investigational Device Exemption (IDE) being used?"
+    "p1.p1_4": "Type of exemption"
+    "p1.p1_4.p1_4_help": "Select Investigational New Drug (IND) or Investigational Device Exemption (IDE)"
+    "p1.p1_5": "Study Title"
+    "p1.p1_5.p1_5_help": "The official title of a protocol used to identify a clinical study.Include phase (e.g. pilot proof of concept study, phase I, phase II, etc.), design (e.g. randomized, double blind, placebo controlled, etc.), if the study is multi-center, the investigational agent (drug, device, biologic, vaccine, procedural and/or behavioral etc., and target disease(s)"
+    "p1.p1_6": "Study Title (Short)"
+    "p1.p1_6.p1_6_help": "A short study title written in language intended for the lay public."
+    "p1.p1_61": "Lead Principal Investigator"
+    "p1.p1_61.p1_61_1": "First Name"
+    "p1.p1_61.p1_61_1.p1_61_1_help": "First or given name of the lead principal investigator"
+    "p1.p1_61.p1_61_2": "Last Name"
+    "p1.p1_61.p1_61_2.p1_61_2_help": "Surname or family name"
+    "p1.p1_61.p1_61_7": "Suffix"
+    "p1.p1_61.p1_61_7.p1_61_7_help": "Suffix such as Junior (Jr.), Senior (Sr.), I, II, III, IV, etc."
+    "p1.p1_61.p1_61_8": "Degree(s)"
+    "p1.p1_61.p1_61_8.p1_61_8_help": "Professional and Academic degrees of the lead principal investigator"
+    "p1.p1_61.p1_61_3": "Department Name"
+    "p1.p1_61.p1_61_4": "Address"
+    "p1.p1_61.p1_61_4.p1_61_4_1": "Street Address"
+    "p1.p1_61.p1_61_4.p1_61_4_2": "City"
+    "p1.p1_61.p1_61_4.p1_61_4_3": "State"
+    "p1.p1_61.p1_61_4.p1_61_4_4": "Zip Code"
+    "p1.p1_61.p1_61_4.p1_61_4_5": "Country"
+    "p1.p1_61.p1_61_5": "Phone"
+    "p1.p1_61.p1_61_5.p1_61_5_help": "10-digit phone number, including area code"
+    "p1.p1_61.p1_61_6": "Email"
+    "p1.p1_61.p1_61_help": "The individual(s) designated by the applicant organization/recipient to have the appropriate level of authority and responsibility to direct the project or program to be supported by the award. The applicant organization may designate multiple individuals as program directors/principal investigators (PD/PIs) who share the authority and responsibility for leading and directing the project, intellectually and logistically. When multiple PD/PIs are named, each is responsible and accountable to the official(s) at the applicant organization/recipient, or as appropriate, to a collaborating organization for the proper conduct of the project, program, or activity including the submission of all required reports. The presence of more than one PD/PI on an application or award diminishes neither the responsibility nor the accountability of any individual PD/PI. (NIH Definition). https://grants.nih.gov/grants/policy/nihgps/html5/section_1/1.2_definition_of_terms.htm"
+    "p1.p1_7": "Additional Investigator"
+    "p1.p1_7.p1_7_help": "Person(s) designated as the lead PI(s) for the multisite clinical trial; has the appropriate level of authority and responsibility to direct the research being conducted at all sites participating in the clinical trial."
+    "p1.p1_8": "Additional Investigator"
+    "p1.p1_8.p1_8_1": "Additional Investigator Role"
+    "p1.p1_8.p1_8_2": "First Name"
+    "p1.p1_8.p1_8_2.p1_8_2_help": "First or given name of the additional investigator"
+    "p1.p1_8.p1_8_3": "Last Name"
+    "p1.p1_8.p1_8_3.p1_8_3_help": "Surname or family name"
+    "p1.p1_8.p1_8_8": "Suffix"
+    "p1.p1_8.p1_8_8.p1_8_8_help": "Suffix such as Junior (Jr.), Senior (Sr.), I, II, III, IV, etc."
+    "p1.p1_8.p1_8_9": "Degree(s)"
+    "p1.p1_8.p1_8_9.p1_8_9_help": "Professional and Academic degrees of the additional investigator"
+    "p1.p1_8.p1_8_4": "Department Name"
+    "p1.p1_8.p1_8_5": "Address"
+    "p1.p1_8.p1_8_5.p1_8_5_1": "Street Address"
+    "p1.p1_8.p1_8_5.p1_8_5_2": "City"
+    "p1.p1_8.p1_8_5.p1_8_5_3": "State"
+    "p1.p1_8.p1_8_5.p1_8_5_4": "Zip Code"
+    "p1.p1_8.p1_8_5.p1_8_5_5": "Country"
+    "p1.p1_8.p1_8_6": "Phone"
+    "p1.p1_8.p1_8_6.p1_8_6_help": "10-digit phone number, including area code"
+    "p1.p1_8.p1_8_7": "Email"
+    "p1.p1_9": "IRB Protocol Number"
+    "p1.p1_9.p1_9_help": "Provided by the sIRB. Will not be available at the time of initial submission."
+    "p1.p1_10": "Sponsor Name(s) and Protocol Number"
+    "p1.p1_10.ExternalDataFor_p1_10_1_1": "External Data For linkId p1.10.1.1"
+    "p1.p1_10.p1_10_1": "Sponsor"
+    "p1.p1_10.p1_10_1.p1_10_1_1": "Sponsor Name"
+    "p1.p1_10.p1_10_1.p1_10_1_2": "Sponsor Protocol Number"
+    "p1.p1_10.p1_10_1.p1_10_1_2.p1_10_1_2_help": "Unique Protocol Identification Number used by the sponsor."
+    "p1.p1_11": "ClinicalTrials.Gov Identifier"
+    "p1.p1_11.p1_11_help": "The unique identification code given to each clinical study upon registration at ClinicalTrials.gov. The format is \"NCT\" followed by an 8-digit number (for example, NCT00000419)."
+    "p1.p1_12": "Grant Title"
+    "p1.p1_12.p1_12_help": "Funding Opportunity Title"
+    "p1.p1_13": "NIH Grant Number"
+    "p1.p1_14": "IND Number"
+    "p1.p1_15": "IDE Number"
+    "p1.p1_16": "Study Product Name"
+    "p1.p1_16.p1_16_help": "Generic, followed by marketed name if applicable"
+    "p1.p1_17": "Study Product Provider"
+    "p1.p1_17.p1_17_help": "e.g. NIH, or company"
+    "p1.p1_18": "Funding Organization(s), Address and Contact Information"
+    "p1.p1_18.ExternalDataFor_p1_18_1_1": "External Data For linkId p1.18.1.1"
+    "p1.p1_18.p1_18_1": "Funding Organization"
+    "p1.p1_18.p1_18_1.p1_18_1_1": "Name"
+    "p1.p1_18.p1_18_1.p1_18_1_2": "Address"
+    "p1.p1_18.p1_18_1.p1_18_1_2.p1_18_1_2_1": "Street Address"
+    "p1.p1_18.p1_18_1.p1_18_1_2.p1_18_1_2_2": "City"
+    "p1.p1_18.p1_18_1.p1_18_1_2.p1_18_1_2_3": "State"
+    "p1.p1_18.p1_18_1.p1_18_1_2.p1_18_1_2_4": "Zip Code"
+    "p1.p1_18.p1_18_1.p1_18_1_2.p1_18_1_2_5": "Country"
+    "p1.p1_18.p1_18_1.p1_18_1_5": "Phone"
+    "p1.p1_18.p1_18_1.p1_18_1_5.p1_18_1_5_help": "10-digit phone number, including area code"
+    "p1.p1_18.p1_18_1.p1_18_1_4": "Email"
+    "p1.p1_18.p1_18_help": "e.g. NIH, or company"
+    "p1.p1_19": "Sponsor(s), Address and Contact Information"
+    "p1.p1_19.ExternalDataFor_p1_19_1_1": "External Data For linkId p1.19.1.1"
+    "p1.p1_19.p1_19_1": "Sponsor"
+    "p1.p1_19.p1_19_1.p1_19_1_1": "Name"
+    "p1.p1_19.p1_19_1.p1_19_1_2": "Department Name"
+    "p1.p1_19.p1_19_1.p1_19_1_3": "Address"
+    "p1.p1_19.p1_19_1.p1_19_1_3.p1_19_1_3_1": "Street Address"
+    "p1.p1_19.p1_19_1.p1_19_1_3.p1_19_1_3_2": "City"
+    "p1.p1_19.p1_19_1.p1_19_1_3.p1_19_1_3_3": "State"
+    "p1.p1_19.p1_19_1.p1_19_1_3.p1_19_1_3_4": "Zip Code"
+    "p1.p1_19.p1_19_1.p1_19_1_3.p1_19_1_3_5": "Country"
+    "p1.p1_19.p1_19_1.p1_19_1_4": "Email"
+    "p1.p1_19.p1_19_1.p1_19_1_5": "Phone"
+    "p1.p1_19.p1_19_1.p1_19_1_5.p1_19_1_5_help": "10-digit phone number, including area code"
+    "p1.p1_19.p1_19_help": "Individual or pharmaceutical company, governmental agency, academic institution, private organization, or other organization taking responsibility for and investing in a clinical investigation."
+    "p1.p1_20": "Medical Monitor"
+    "p1.p1_20.p1_20_help": "Medical expert for the clinical trial"
+    "p1.p1_20.p1_20_1": "First Name"
+    "p1.p1_20.p1_20_1.p1_20_1_help": "First or given name of the medical monitor"
+    "p1.p1_20.p1_20_2": "Last Name"
+    "p1.p1_20.p1_20_2.p1_20_2_help": "Surname or family name"
+    "p1.p1_20.p1_20_6": "Suffix"
+    "p1.p1_20.p1_20_6.p1_20_6_help": "Suffix such as Junior (Jr.), Senior (Sr.), I, II, III, IV, etc."
+    "p1.p1_20.p1_20_7": "Degree(s)"
+    "p1.p1_20.p1_20_7.p1_20_7_help": "Professional and Academic degrees of the medical monitor"
+    "p1.p1_20.p1_20_3": "Phone"
+    "p1.p1_20.p1_20_3.p1_20_3_help": "10-digit phone number, including area code"
+    "p1.p1_20.p1_20_4": "Email"
+    "p1.p1_20.p1_20_5": "Address"
+    "p1.p1_20.p1_20_5.p1_20_5_1": "Street Address"
+    "p1.p1_20.p1_20_5.p1_20_5_2": "City"
+    "p1.p1_20.p1_20_5.p1_20_5_3": "State"
+    "p1.p1_20.p1_20_5.p1_20_5_4": "Zip Code"
+    "p1.p1_20.p1_20_5.p1_20_5_5": "Country"
+    "p1.p1_21": "Confidentialty Statement"
+    "p1.p1_23": "Protocol Version Number"
+    "p1.p1_24": "Protocol Version Date"
+    "p2": "Protocol Amendment Summary of Changes Table"
+    "p2.p2_1": "Affected Section(s)"
+    "p2.p2_2": "Summary of Revisions Made"
+    "p2.p2_3": "Rationale"
+    "p2_4": "Statement of Compliance"
+    "p2_4.p2_4_help": "Select one of the two statements below. If the study is an intramural NIH study, use the second statement below"
+    "p3": "Protocol Summary"
+    "p3.p3_1": "Synopsis"
+    "p3.p3_1.p3_1_1": "Title (Full)"
+    "p3.p3_1.p3_1_2": "Title (Short)"
+    "p3.p3_1.p3_1_3": "Study Description"
+    "p3.p3_1.p3_1_3.p3_1_3_help": "Short description of the protocol, including a brief statement of the study hypothesis. This should be only a few sentences in length. A detailed schematic describing all visits and a schedule of assessments should be included in the Schema and Schedule of Activities"
+    "p3.p3_1.p3_1_4": "Objectives"
+    "p3.p3_1.p3_1_4.p3_1_4_help": "Include the primary and secondary objectives.Theseobjectives should be thesame as the objectives contained in the body of the protocol. These align with Primary Purpose in clinicaltrials.gov"
+    "p3.p3_1.p3_1_5": "End Points"
+    "p3.p3_1.p3_1_5.p3_1_5_help": "Primary endpoint and secondary endpoints.These endpoints should be the same as the endpoints contained in the body of the protocol. These align with Outcome Measures in clinicaltrials.gov"
+    "p3.p3_1.p3_1_6": "Accrual Ceiling/Number of Participants (projected-for all sites)"
+    "p3.p3_1.p3_1_6.p3_1_6_help": "The total number of  subjects expected to complete the study. This includes expected sample size and estimated ineligible persons after signing a screening consent."
+    "p3.p3_1.p3_1_7": "Study Population"
+    "p3.p3_1.p3_1_7.p3_1_7_help": "Specify sample size, gender, age, demographic group, general health status, and geographic location."
+    "p3.p3_1.p3_1_8": "Phase"
+    "p3.p3_1.p3_1_8.p3_1_8_help": "Applies to drugs and biologics."
+    "p3.p3_1.p3_1_9": "Description of Sites/Facilities Enrolling Participants"
+    "p3.p3_1.p3_1_9.p3_1_9_help": "Brief description of planned facilities/participating sites enrolling participants. Indicate number of sites and if the study is intended to include sites outside  the United States."
+    "p3.p3_1.p3_1_10": "Description of Study Intervention ( Agent/Procedure)/Investigational Product"
+    "p3.p3_1.p3_1_10.p3_1_10_help": "Describe the study intervention. If the study interventionis a drug or biologic, include dose and route of administration. For devices,provide a description ofeach important component, ingredient,property and the principle of operation of the device."
+    "p3.p3_1.p3_1_11": "Study Duration"
+    "p3.p3_1.p3_1_11.p3_1_11_help": "Estimated time (in months) from when the study opens to enrollment until completion of data analyses"
+    "p3.p3_1.p3_1_12": "Participant Duration"
+    "p3.p3_1.p3_1_12.p3_1_12_help": "Time (e.g., in months) it will take for each individual participant to complete all participant visits."
+    "p3.p3_1.p3_1_13": "Methodology"
+    "p3.p3_1.p3_1_13.p3_1_13_help": "Design attributes such as single blind, double blind or open label; Randomized, placebo or active placebo control; cross-over design, etc."
+    "p3.p3_1.p3_1_14": "Duration of Investigational Product Administration"
+    "p3.p3_1.p3_1_14.p3_1_14_help": "Total duration of investigational product administration (including any open-label lead-in, if applicable)."
+    "p3.p3_1.p3_1_15": "Key Procedures"
+    "p3.p3_1.p3_1_15.p3_1_15_help": "Procedures that are required for the study (e.g. harvesting of tumor, vaccine, tumor biopsy and blood draws)"
+    "p3.p3_1.p3_1_16": "Main Inclusion/Exclusion Criteria"
+    "p3.p3_1.p3_1_16.p3_1_16_help": "Entire list of inclusion and exclusion criteria will appear later in the protocol. Only include the key inclusion and exclusion criteria in this section."
+    "p3.p3_1.p3_1_17": "Reference Therapy"
+    "p3.p3_1.p3_1_17.p3_1_17_help": "Note if there is a standard reference therapy against which the investigational product is being compared, or if the reference is a placebo"
+    "p3.p3_1.p3_1_18": "Statistical Analysis"
+    "p3.p3_1.p3_1_18.p3_1_18_help": "A very brief description of the main elements of the statistical methodology to be used in the study. Limit this section to discussion of the analysis of the primary endpoint and perhaps the main secondary endpoint."
+    "p3.p3_2": "Schema"
+    "p3.p3_2.p3_2_1": "Attach schema here"
+    "p3.p3_2.p3_2_help": "This section is optional. If a schematic is used, it should provide a quick \"snapshot\" of the study and ideally be limited to one page.\r\n\r\nPlease see the NIH Protocol Templates for Clinical Trials page for the protocol template which contains examples of schematics.\r\n\r\nA schematic shows the level of detail needed to convey an overview of study design with study-specific information about the study design (e.g., changing method of assignment to study group, adding study arms, visits, etc.) The  time point(s) indicated in the schematic should correspond to the time point(s) in Section 7.3,  the Study Schedule, e.g., Visit 1, Day 0; Visit 2, Day 30 +/- 7; etc."
+    "p3.p3_3": "Schedule of Activities"
+    "p3.p3_3.p3_3_1": "Schedule of Activities"
+    "p3.p3_3.p3_3_1.p3_3_1_help": "Describe the schedule of activities in the text box here or attach a copy of the Schedule of Activities below."
+    "p3.p3_3.p3_3_3": "Schedule of Activities Attachment"
+    "p3.p3_3.p3_3_3.p3_3_3_1": "Describe the file that is being attached (optional)"
+    "p3.p3_3.p3_3_3.p3_3_3_2": "Attachment"
+    "p3.p3_3.p3_3_help": "The schedule of activities must capture the procedures that will be accomplished at each study visit, and all contact, with study participants e.g., telephone contacts. This includes any tests that are used for eligibility, participant randomization or stratification, or decisions on study intervention discontinuation. Only include procedures that contribute to participant eligibility and study objectives and endpoints. Other procedures should be done sparingly and with consideration, as they may add unnecessary complexity and detract from recruitment. Either describe in the text box here or attach a copy of the Schedule of Activities."
+    "p4": "Introduction, Background Information and Scientific Rational"
+    "p4.p4_1": "Background"
+    "p4.p4_1.p4_1_1": "Describe the relevant literature and the specific gaps in current knowledge that this study intends to address"
+    "p4.p4_1.p4_1_1.p4_1_1_help": "Gaps that this study intends to address based on literature"
+    "p4.p4_1.p4_1_2": "Provide the scientific or scholarly background for, rationale for, and significance of the research based on the existing literature and how it will add to existing knowledge"
+    "p4.p4_1.p4_1_2.p4_1_2_help": "Based on the existing literature and how it will add to existing knowledge"
+    "p4.p4_1.p4_1_3": "Describe the relevance and usefulness of the objectives"
+    "p4.p4_1.p4_1_4": "Is this the first time the study drug, device, or intervention/procedure will be used in humans."
+    "p4.p4_1.p4_1_5": "If there has been experience with the study drug, device, or intervention/procedure in humans, detail the experience to date"
+    "p4.p4_1.p4_1_5.p4_1_5_help": "Details If the intervention/drug/device is not the first time used."
+    "p4.p4_1.p4_1_6": "Investigational Product"
+    "p4.p4_1.p4_1_6.p4_1_6_help": "In this section include the name and description of the study intervention (drug, device, biologic, etc.) This section should contain a description of the investigational agent, its make-up, chemical properties and any relevant physical properties, including any available pharmacologic data.Specify the FDA approval status and include the IND Number or justify how the drug meets the IND Exemption criteria if applicable.For device studies this section should include a description of the device, including category of the device, and overview of its intended use or purpose in the research study. Specify the FDA approval status and include the IDE Number or Non-Significant Risk rationale if applicable."
+    "p4.p4_1.p4_1_6.p4_1_6_1": "Name and Description"
+    "p4.p4_1.p4_1_6.p4_1_6_2": "Preclinical Data"
+    "p4.p4_1.p4_1_6.p4_1_6_3": "Clinical Data to Date"
+    "p4.p4_1.p4_1_6.p4_1_6_3.p4_1_6_3_1": "Human Pharmacokinetics"
+    "p4.p4_1.p4_1_6.p4_1_6_3.p4_1_6_3_2": "Clinical Studies in adults"
+    "p4.p4_1.p4_1_6.p4_1_6_3.p4_1_6_3_3": "Clinical Studies in Children"
+    "p4.p4_1.p4_1_7": "Is there an active control group?"
+    "p4.p4_1.p4_1_8": "Active Control Group"
+    "p4.p4_1.p4_1_8.p4_1_8_1": "Describe any potential bias in the selection of the active control such that there will be an unfair advantage for the investigational intervention. For example, is the active control treatment known to be significantly less effective in this study population than another treatment"
+    "p4.p4_1.p4_1_8.p4_1_8_2": "Is the sample size and the randomization ratio for this active control study ethically justified with regard to the number of participants who will be exposed to the risks of the study."
+    "p4.p4_1.p4_1_8.p4_1_8_3": "Is the active control an established effective intervention?"
+    "p4.p4_1.p4_1_8.p4_1_8_4": "If no, clarify how it is ethically justified to use this control in the study"
+    "p4.p4_2": "Study Rationale"
+    "p4.p4_2.p4_2_help": "The problems or question and reason for conducting the study. E.g. explain the population, disease, standard of care (if there is one),  and limitations of knowledge or available therapy."
+    "p4.p4_3": "Risk/Benefit Assessment"
+    "p4.p4_3.p4_3_1": "Potential Risks"
+    "p4.p4_3.p4_3_1.p4_3_1_1": "List the reasonably foreseeable risks, discomforts, hazards, and/or inconveniences to the participants related to their participation in the research, including risk of unintentional loss of confidentiality. Include a description of the probability, magnitude, duration, reversibility, and potential consequences of the risks. Consider physical, psychological, social, legal, and economic risks"
+    "p4.p4_3.p4_3_1.p4_3_1_2": "State which study interventions may have unknown risks"
+    "p4.p4_3.p4_3_1.p4_3_1_3": "State which study interventions may have risks to an embryo or fetus (if a participant is or becomes pregnant) or to a nursing infant of a study participant"
+    "p4.p4_3.p4_3_1.p4_3_1_4": "Describe risks to people other than the participating participant, e.g., risks to family members, friends, others or risks to the community"
+    "p4.p4_3.p4_3_1.p4_3_1_5": "Are there any risks to study investigators or staff performing the study procedures due to research with high risk populations (e.g. prisoners, intravenous drug users, patients with major psychiatric issues, etc.):?"
+    "p4.p4_3.p4_3_1.p4_3_1_6": "Risks to study investigators or staff performing the study procedures due to research with high risk populations (e.g. prisoners, intravenous drug users, patients with major psychiatric issues, etc.)"
+    "p4.p4_3.p4_3_1.p4_3_1_6.p4_3_1_6_1": "Describe these risks"
+    "p4.p4_3.p4_3_1.p4_3_1_6.p4_3_1_6_2": "Describe the procedures that will be put in place to minimize these risks"
+    "p4.p4_3.p4_3_1.p4_3_1_6.p4_3_1_6_3": "Describe how these procedures are adequate for the location where study procedures will be performed"
+    "p4.p4_3.p4_3_1.p4_3_1_7": "Other risks"
+    "p4.p4_3.p4_3_2": "Potential Benefits"
+    "p4.p4_3.p4_3_2.p4_3_2_1": "Describe the potential benefits that individual participants may experience from taking part in the research. Include the probability, magnitude, and duration of the potential benefits"
+    "p4.p4_3.p4_3_2.p4_3_2_1.p4_3_2_1_help": "Note: Payments and incentives are not considered benbefits."
+    "p4.p4_3.p4_3_2.p4_3_2_2": "Describe any benefit to the population from which the participant is drawn"
+    "p4.p4_3.p4_3_2.p4_3_2_3": "Describe any benefit to science, society, and humanity in general"
+    "p4.p4_3.p4_3_2.p4_3_2_4": "Other benefits"
+    "p4.p4_3.p4_3_3": "Alternatives to Study Participation"
+    "p4.p4_3.p4_3_3.p4_3_3_1": "Describe alternatives to participating in this research study (e.g. to decide not participate in the study, alternative treatments, no treatment (palliative care), etc.)"
+    "p4.p4_3.p4_3_3.p4_3_3_2": "Describe the standard clinical care that may be an alternative"
+    "p4.p4_3.p4_3_3.p4_3_3_3": "Describe how the participant can receive the research procedures/drug/device used in this study in a non-research setting"
+    "p4.p4_3.p4_3_3.p4_3_3_4": "Other alternatives to study participation"
+    "p5": "Study Purpose, Objectives or Specific Aims"
+    "p5.p5_help": "Describe the purpose, specific aims, or objectives of the study"
+    "p5.p5_1": "Hypothesis"
+    "p5.p5_2": "Primary Objectives"
+    "p5.p5_2.p5_2_help": "The main question the study seeks to answer."
+    "p5.p5_3": "Secondary Objectives"
+    "p5.p5_3.p5_3_help": "The secondary objective(s) are goals that will provide further information on the use of the intervention."
+    "p5.p5_4": "Tertiary/Exploratory Objectives"
+    "p5.p5_4.p5_4_help": "Tertiary/exploratory objective(s) serve as a basis for explaining or supporting findings of primary analyses and for suggesting further hypotheses for later research."
+    "p6": "Study Endpoints"
+    "p6.p6_help": "Precise definitions of the study endpoints and criteria for evaluation"
+    "p6.p6_1": "Primary Endpoints"
+    "p6.p6_1.p6_1_help": "Description of primary endpoints identified in the primary Study Protocol."
+    "p6.p6_1.p6_1_1": "Justification for Endpoints"
+    "p6.p6_1.p6_1_1.p6_1_1_help": "Briefly explain why the endpoint(s) were chosen."
+    "p6.p6_2": "Secondary Endpoints"
+    "p6.p6_2.p6_2_1": "Justification for Secondary Endpoints"
+    "p6.p6_2.p6_2_1.p6_2_1_help": "Briefly explain why the endpoint(s) were chosen."
+    "p6.p6_3": "Tertiary Endpoints"
+    "p6.p6_3.p6_3_help": "Exploratory endpoints should be specified. Exploratory endpoints may include clinically important events that are expected to occur too infrequently to show a treatment effect or endpoints that for other reasons are thought to be less likely to show an effect but are included to explore new hypotheses."
+    "p6.p6_3.p6_3_1": "Justification for Tertiary Endpoints"
+    "p6.p6_3.p6_3_1.p6_3_1_help": "Briefly explain why the endpoint(s) were chosen."
+    "p6.p6_4": "Primary Safety endpoints"
+    "p6.p6_5": "Secondary Safety endpoints"
+    "p6.p6_6": "Predictors and/or comparison groups as appropriate for the stated study objectives/specific aims."
+    "p7": "Study Design"
+    "p7.p7_1": "Overall Design"
+    "p7.p7_1.p7_1_help": "The scientific integrity of the trial and the credibility of the data from the trial depend substantially on the trial design. A description of the trial design should be consistent with the Protocol Synopsis and Protocol Schema."
+    "p7.p7_2": "Scientific Rationale for Study Design"
+    "p7.p7_2.p7_2_help": "Describe the rationale for the type and selection of control (e.g. placebo, active drug, dose-response, historical) and study design (e.g., non-inferiority as opposed to superiority). Discuss known or potential problems associated with the control  chosen in light of the specific disease and intervention(s) being studied."
+    "p7.p7_3": "Justification for Dose"
+    "p7.p7_4": "Justification for Intervention"
+    "p7.p7_4.p7_4_help": "Provide a justification for the route of administration, planned maximum dosage, and dosing regimen, including starting dose, of the study intervention(s) and control product(s)."
+    "p7.p7_5": "End of Study Definition"
+    "p7.p7_5.p7_5_help": "A clinical trial is considered completed when participants are no longer being examined or the last participant's last study visit has occurred."
+    "p7.p7_6": "Screening Activities"
+    "p7.p7_7": "Study Intervention Activities"
+    "p7.p7_8": "Follow Up Activities"
+    "p7.p7_9": "Allocation to Interventional Group"
+    "p7.p7_10": "Study/Data Collection Instruments"
+    "p7.p7_11": "Research Setting"
+    "p7.p7_15": "Study Design Attachments"
+    "p7.p7_15.p7_15_help": "Attach documents related to the Study Design here such as Study Intervention Activities descriptions, Follow Up plans and Study/Data Collection Instruments"
+    "p7.p7_15.p7_15_1": "Describe the file that is being attached"
+    "p7.p7_15.p7_15_2": "Attachment"
+    "p8": "Study Population"
+    "p8.p8_1": "Participant Selection"
+    "p8.p8_1.p8_1_1": "Category/Group (eg. Adults, controls, parents, children)"
+    "p8.p8_1.p8_1_2": "Age Range"
+    "p8.p8_1.p8_1_3": "Maximum Number to be Consented or Reviewed/Collected(include withdrawals and screen failures)"
+    "p8.p8_1.p8_1_4": "Number Expected to Complete the Study or Needed to Address the Research Question"
+    "p8.p8_1.p8_1_5": "Total Number of participants"
+    "p8.p8_1.p8_1_6": "Overall study sample size (if multisite)"
+    "p9": "Study Enrollment and Withdrawal"
+    "p9.p9_1": "Eligibility Criteria"
+    "p9.p9_1.p9_1_1": "Inclusion and Exclusion Criteria"
+    "p9.p9_1.p9_1_1.p9_1_1_1": "Inclusion Criteria"
+    "p9.p9_1.p9_1_1.p9_1_1_1.p9_1_1_1_help": "Description of criteria that define participants  to include in study"
+    "p9.p9_1.p9_1_1.p9_1_1_2": "Exclusion Criteria"
+    "p9.p9_1.p9_1_1.p9_1_1_2.p9_1_1_2_help": "Description of criteria that define participants  to exclude in study"
+    "p9.p9_1.p9_1_2": "Describe in detail how the eligibility criteria will be assessed and satisfied (e.g., medical record review, physical examination)"
+    "p9.p9_1.p9_1_3": "State who will determine eligibility. Note that those who are designated to determine eligibility must have appropriate training, expertise, and oversight, for example a physician PI or Co-I on a biomedical study"
+    "p9.p9_1.p9_1_4": "Can study participants participate in another research study while participating in this research study"
+    "p9.p9_1.p9_1_5": "Screen Failures"
+    "p9.p9_1.p9_1_5.p9_1_5_help": "Participants who are consented to participate in the clinical trial, who do not meet one or more criteria required for participation in the trial during the screening procedures, are considered screen failures. Indicate how screen failures will be handled in the trial, including conditions and criteria upon which re-screening is acceptable, when applicable."
+    "p9.p9_1.p9_1_6": "Lifestyle Considerations"
+    "p9.p9_1.p9_1_6.p9_1_6_help": "Describe any restrictions during any parts of the study pertaining to lifestyle and/or diet (e.g., food and drink restrictions, timing of meals relative to dosing, intake of caffeine, alcohol, or tobacco, or limits on activity), and considerations for household contacts. Describe what action will be taken if prohibited medications, treatments or procedures are indicated for care (e.g., early withdrawal)."
+    "p9.p9_1.p9_1_7": "Vulnerable Populations"
+    "p9.p9_1.p9_1_7.p9_1_7_1": "Can or will pregnant women be enrolled"
+    "p9.p9_1.p9_1_7.p9_1_7_2": "Enrollment of Pregnant Women"
+    "p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_1": "Describe any preclinical studies, including studies on pregnant animals, and clinical studies, including studies on non-pregnant women, that have been conducted that provide data for assessing potential risks to pregnant women and fetuses"
+    "p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_2": "Are there any risk to the fetus from the study interventions or procedures."
+    "p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_3": "Risks to Fetus"
+    "p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_4": "Do the study interventions or procedures hold out the prospect of direct benefit for the woman or the fetus"
+    "p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_5": "Describe benefit for the women or fetus"
+    "p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_6": "If there is no prospect of benefit to the fetus, clarify whether the risk to the fetus is NOT greater than Minimal Risk, and whether the purpose of the research is the development of important biomedical knowledge which cannot be obtained by any other means"
+    "p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_7": "Describe the biomedical knowledge that is expected to result from this research for this population"
+    "p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_8": "Describe how any risk of this research is the least possible for achieving the objectives of the research"
+    "p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_9": "Describe how mothers providing consent are informed of the reasonably foreseeable impact of the research on the fetus or neonate"
+    "p9.p9_1.p9_1_7.p9_1_7_3": "Can or will the research involve neonates of uncertain viability or non-viable neonates?"
+    "p9.p9_1.p9_1_7.p9_1_7_31": "Research involving neonates of uncertain viability or non-viable neonates"
+    "p9.p9_1.p9_1_7.p9_1_7_31.p9_1_7_31_1": "Describe any preclinical and clinical studies that have been conducted that provide data for assessing potential risks to neonates"
+    "p9.p9_1.p9_1_7.p9_1_7_31.p9_1_7_31_2": "Describe the important biomedical knowledge that will be developed from this research and why it cannot be obtained by other means"
+    "p9.p9_1.p9_1_7.p9_1_7_31.p9_1_7_31_3": "Describe whether there will be added risk to the neonate resulting from the research"
+    "p9.p9_1.p9_1_7.p9_1_7_31.p9_1_7_31_4": "Describe how individuals providing consent are informed of the reasonably foreseeable impact of the research on the neonate"
+    "p9.p9_1.p9_1_7.p9_1_7_31.p9_1_7_31_5": "No person shall perform or offer to perform an abortion where part or all of the consideration for said performance is that the fetal remains may be used for experimentation or other kind of research or study"
+    "p9.p9_1.p9_1_7.p9_1_7_31.p9_1_7_31_6": "Individuals engaged in the research will have no part in determining the viability of a neonate"
+    "p9.p9_1.p9_1_7.p9_1_7_31.p9_1_7_31_7": "For non-viable neonates, the vital functions of the neonate will not be artificially maintained and that the research will not terminate the heartbeat or respiration of the neonate"
+    "p9.p9_1.p9_1_7.p9_1_7_31.p9_1_7_31_8": "For neonates of uncertain viability, the research holds out the prospect of enhancing the probability of survival of the neonate to the point of viability, and any risk is the least possible for achieving that objective"
+    "p9.p9_1.p9_1_7.p9_1_7_4": "Can or will participants who are not yet adults (neonates, children, teenagers) be enrolled?"
+    "p9.p9_1.p9_1_7.p9_1_7_5": "Enrollment of participants who are not yet adults (neonates, children, teenagers)"
+    "p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_1": "I will follow the SOP: Legally Authorized Representatives, Children, and Guardians (HRP-013)  to determine whether a prospective participant has or has not attained the legal age for consent to treatments or procedures involved in the research under the applicable law of the jurisdiction in which the research will be conducted. (e.g., individuals under the age of 18 years)."
+    "p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_1.p9_1_7_5_1_1": "If this SOP will not be followed, describe how this (attainment of legal age for consent or not) will be determined"
+    "p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_2": "Describe how permission to participate in the study will be obtained from the parents or legal guardians"
+    "p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3": "Assent process of children"
+    "p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_1": "Describe waiting period between informing the prospective participant and obtaining the assent"
+    "p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_2": "Describe any process to ensure ongoing assent"
+    "p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_3": "Describe Research team members involved in the assent process"
+    "p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_4": "Describe how long children will have to consider study participation"
+    "p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_5": "Describe steps that will be taken to minimize the possibility of coercion or undue influence"
+    "p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_6": "Describe steps that will be taken to ensure the participants's understanding"
+    "p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_7": "If assent will not be obtained from children, specify why"
+    "p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_8": "Will children reach 18 years of age while in the study?"
+    "p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_9": "Children reaching 18 years of age while in the study"
+    "p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_9.p9_1_7_5_3_9_1": "Describe the plan to obtain written informed consent from the participant at age 18 years"
+    "p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_9.p9_1_7_5_3_9_2": "Describe who will be responsible for managing the plan"
+    "p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_9.p9_1_7_5_3_9_3": "Describe where the consent discussion will take place"
+    "p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_9.p9_1_7_5_3_9_4": "Describe what will happen if the participant cannot be located to provide consent at age 18 years"
+    "p9.p9_1.p9_1_7.p9_1_7_6": "Can or will minors who are: i)married, widowed, divorced; or ii)Parent of a child; or iii)a member of any of the armed forces; or    iv)pregnant or believes herself to be pregnant; or v)living separate and apart from his/her parent or legal guardian, and is managing his/her own financial affairs  be approached for study participation for either themselves or their child?"
+    "p9.p9_1.p9_1_7.p9_1_7_7": "Enrollment of minors who are: i)married, widowed, divorced; or ii)Parent of a child; or iii)a member of any of the armed forces; or    iv)pregnant or believes herself to be pregnant; or v)living separate and apart from his/her parent or legal guardian, and is managing his/her own financial affairs  be approached for study participation for either themselves or their child."
+    "p9.p9_1.p9_1_7.p9_1_7_7.p9_1_7_7_1": "Describe how will it be determined that this population has the capacity to consent for this study.  Please note that the circumstance of parenthood, pregnancy, etc. may not mean that the person has the same capacity of an adult who can understand the risks, benefits, and alternatives for indicated care. Thus, sound and sensitive clinical judgment that is attentive to both the minorrights and the minoractual competence and needs must be considered, and is to include a determination as to whether involvement of family or other adults familiar to the minor is necessary and appropriate"
+    "p9.p9_1.p9_1_7.p9_1_7_7.p9_1_7_7_2": "Describe how informed consent will be executed with this population in a way that allows for independent and thoughtful decision-making"
+    "p9.p9_1.p9_1_7.p9_1_7_7.p9_1_7_7_3": "Describe any additional steps or procedures that will be used when performing informed consent with this population"
+    "p9.p9_1.p9_1_7.p9_1_7_8": "Can or will cognitively impaired adults (adults with impaired-decision making capacity) or adults who may lose the capacity to consent be enrolled?"
+    "p9.p9_1.p9_1_7.p9_1_7_9": "Enrollment of cognitively impaired adults (adults with impaired-decision making capacity) or adults who may lose the capacity to consent"
+    "p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_1": "Describe whether the research holds out a prospect of direct benefit to the individual participant that is unavailable outside the research context"
+    "p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_2": "Describe why the objectives of the study cannot be met by enrolling participants who are able to give consent"
+    "p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_4": "Describe the process to determine whether or not the individual is capable of consent"
+    "p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_5": "Describe who will determine if the participant is able to provide informed consent"
+    "p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_6": "Describe how it will be determined whether the participant is able to provide informed consent"
+    "p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_7": "Describe when and how often (even after obtaining informed consent) it will be determined whether the participant is able to provide informed consent"
+    "p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_8": "List the individuals from whom permission will be obtained if the participant cannot provide informed consent. Prioritize the list (e.g., durable power of attorney for health care, court appointed guardian for health care decisions, spouse, and adult child.)"
+    "p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_9": "If it is possible that participants may regain capacity to provide informed consent during the study, describe how frequently this will be assessed and state that participants will be consented to the study in the event that they regain capacity to provide informed consent"
+    "p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_10": "Process for assent of participants"
+    "p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_10.p9_1_7_9_10_1": "Describe whether assent will be required of all, some, or none of the participants. If some, specify which participants will be required to assent and which will not"
+    "p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_10.p9_1_7_9_10_2": "If assent will not be obtained from some or all participants, an explanation of why not"
+    "p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_10.p9_1_7_9_10_3": "Describe whether assent of the participants will be documented and the process to document assent. The IRB allows the person obtaining assent to document assent on the consent document and does not routinely require assent documents and does not routinely require participants to sign assent documents"
+    "p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_11": "Provide a description of how the patient will be informed of the potential risks and benefits of the study and any procedures associated with its use"
+    "p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_12": "Participants will be withdrawn if they appear to be unduly distressed at any time during the study."
+    "p9.p9_1.p9_1_7.p9_1_7_10": "Can or will prisoners be enrolled?"
+    "p9.p9_1.p9_1_7.p9_1_7_11": "Enrollment of  prisoners"
+    "p9.p9_1.p9_1_7.p9_1_7_11.p9_1_7_11_1": "Describe any possible advantages accruing to the Prisoner through his or her participation in the research, when compared to the general living conditions, medical care, quality of food, amenities and opportunity for earnings in the prison, are not of such a magnitude that his or her ability to weigh the risks of the research against the value of such advantages in the limited choice environment of the prison is impaired"
+    "p9.p9_1.p9_1_7.p9_1_7_11.p9_1_7_11_2": "Describe whether the risks involved in the research are commensurate with risks that would be accepted by non-Prisoner volunteers"
+    "p9.p9_1.p9_1_7.p9_1_7_11.p9_1_7_11_3": "Describe procedures for the selection of participants within the prison which are fair to all Prisoners and immune from arbitrary intervention by prison authorities or Prisoners. Unless the Principal Investigator provides to the Board justification in writing for following some other procedures, control participants must be selected randomly from the group of available Prisoners who meet the characteristics needed for that particular research project"
+    "p9.p9_1.p9_1_7.p9_1_7_11.p9_1_7_11_4": "Parole boards will not take into account a Prisoner participation in the research in making decisions regarding parole, and each Prisoner is clearly informed in advance that participation in the research will have no effect on his or her parole."
+    "p9.p9_1.p9_1_7.p9_1_7_11.p9_1_7_11_6": "If follow-up examination or care of participants after the end of their participation is required, describe the provision for such examination or care, taking into account the varying lengths of individual Prisoners  sentences, and for informing participants of this fact"
+    "p9.p9_1.p9_1_7.p9_1_7_12": "Can or will students and/or employees be enrolled in this research?"
+    "p9.p9_1.p9_1_7.p9_1_7_13": "Enrollment of students and/or employees"
+    "p9.p9_1.p9_1_7.p9_1_7_13.p9_1_7_13_1": "Describe the justification for specifically targeting recruitment efforts to enroll students and/or employees"
+    "p9.p9_1.p9_1_7.p9_1_7_13.p9_1_7_13_2": "Describe how potential coercion will be eliminated"
+    "p9.p9_1.p9_1_7.p9_1_7_13.p9_1_7_13_3": "Describe the recruitment methods to be applied specifically to students and/or employees. If the same recruitment methods previously described in the protocol will be used, then state that"
+    "p9.p9_1.p9_1_7.p9_1_7_13.p9_1_7_13_4": "Describe additional safeguards included to protect the rights and welfare of students and employees"
+    "p9.p9_1.p9_1_7.p9_1_7_13.p9_1_7_13_5": "Describe protections to ensure that a participant's decision about participation and/or early withdrawal from the study will not affect his/her status as a student or employee"
+    "p9.p9_1.p9_1_7.p9_1_7_13.p9_1_7_13_6": "Submitted a letter from the appropriate institutional official (e.g., Department Chair, Dean, Vice-President) who oversees the students and/or employees attesting to the fact that the employeeor studentparticipation in the research is acceptable and that coercion has been minimized."
+    "p9.p9_1.p9_1_7.p9_1_7_14": "Can or will wards of the state and/or children at risk of becoming wards of the state be enrolled (this includes foster children or any child that is in state custody)?"
+    "p9.p9_1.p9_1_7.p9_1_7_15": "Enrollment of  wards of the state and/or children at risk of becoming wards of the state be enrolled (this includes foster children or any child that is in state custody)."
+    "p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_1": "Describe the justification for recruiting and enrolling this population"
+    "p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_2": "Describe any additional details about the recruitment methods to be used. If the same recruitment methods previously described in the protocol will be used, then state that"
+    "p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_3": "Describe any additional details about the informed consent process to be used. If the same informed consent process for enrolling minors previously described in the protocol will be used, then state that"
+    "p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_4": "Describe how it will be ensured that the appropriate person(s) grants permission for each ward to participate in the research"
+    "p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_5": "Describe how the research team will know if there has been a change in guardianship status during the course of the research and how permission will be obtained from the new guardian"
+    "p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_6": "Is the study is greater than minimal risk?"
+    "p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_7": "Greater than minimal risk study"
+    "p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_7.p9_1_7_15_7_1": "Describe whether the research is related to their status as wards OR if the research is conducted in schools, camps, hospitals, institutions, or similar settings in which the majority of children involved as participants are not wards"
+    "p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_7.p9_1_7_15_7_2": "Describe how an advocate will be appointed for each child who is a ward, in addition to any other individual acting on behalf of the child as guardian or in loco parentis"
+    "p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_7.p9_1_7_15_7_3": "Describe the background and experience of the advocate to act in the best interests of the child for the duration of the childparticipation in the research"
+    "p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_7.p9_1_7_15_7_4": "The advocate will not be associated in any way (except in the role as advocate or member of the IRB) with the research, the investigator(s), or the guardian organization."
+    "p9.p9_2": "Strategies for Recruitment and Retention"
+    "p9.p9_2.p9_2_1": "Recruitment Methods"
+    "p9.p9_2.p9_2_1.p9_2_1_1": "Describe when, where, and how potential participants will be recruited"
+    "p9.p9_2.p9_2_1.p9_2_1_1.p9_2_1_1_help": "Provide a broad overview of the recruitment activities. Specific media, content, duration and scripts will be gathered on the Recruitment Materials Questionnaire."
+    "p9.p9_2.p9_2_1.p9_2_1_2": "When participants respond to recruitment material, describe the information that will be collected from participants (e.g. name, telephone number, etc.)."
+    "p9.p9_2.p9_2_1.p9_2_1_3": "Describe source of participants (for example, patient population, local community, etc.)"
+    "p9.p9_2.p9_2_1.p9_2_1_4": "Describe methods that will be used to identify potential participants"
+    "p9.p9_2.p9_2_1.p9_2_1_5": "Describe how the recruitment methods described will be effective in attracting the targeted participant population"
+    "p9.p9_3": "Duration of Study Participation (If there are sub-studies, include duration of participation in each sub-study.)"
+    "p10": "Study Intervention"
+    "p10.p10_1": "Study Agent"
+    "p10.p10_1.p10_1_1": "Study Agent and Control Description"
+    "p10.p10_1.p10_1_2": "Receipts/Acquisition"
+    "p10.p10_1.p10_1_2.p10_1_2_help": "State how the study intervention and control product will be provided to the investigator, including who will be supplying the investigational product and any other protocol dictated medications/devices. If investigational product(s) will be purchased through commercial sources, state this."
+    "p10.p10_1.p10_1_3": "Study Agent Accountability/ Return or Destruction of Investigational Product"
+    "p10.p10_1.p10_1_3.p10_1_3_help": "Describe plans about how and by whom the study intervention will be distributed, including participation of a drug repository or pharmacy, and plans for disposal of expired or return of unused product."
+    "p10.p10_1.p10_1_4": "Formulation and appearance of Control Product"
+    "p10.p10_1.p10_1_4.p10_1_4_help": "Describe the formulation and appearance the study intervention. This section should include the name of the manufacturer of the control product."
+    "p10.p10_1.p10_1_5": "Formulation and appearance of Test Product"
+    "p10.p10_1.p10_1_5.p10_1_5_help": "Describe the formulation and appearance the study intervention. This section should include the name of the manufacturer of the control product."
+    "p10.p10_1.p10_1_6": "Packaging and Labeling"
+    "p10.p10_1.p10_1_6.p10_1_6_help": "Describe the packaging and labeling of the study intervention and control product, as supplied. Information in this section can usually be obtained from the IB or the package insert, or device labeling."
+    "p10.p10_1.p10_1_7": "Product Storage and Stability"
+    "p10.p10_1.p10_1_7.p10_1_7_help": "Describe storage and stability requirements (e.g., protection from light, temperature, humidity) for the study intervention and control product. For studies in which multi-dose vials are utilized, provide additional information regarding stability and expiration time after initial use (e.g., the seal is broken)."
+    "p10.p10_1.p10_1_8": "Preparation"
+    "p10.p10_1.p10_1_8.p10_1_8_help": "Description of the preparation of the study intervention and control product, including any preparation required by study staff and/or study participants. Include thawing, diluting, mixing, and reconstitution/preparation instructions, as appropriate. For devices, include any relevant assembly or use instructions."
+    "p10.p10_1.p10_1_9": "Administration and/or Dosing"
+    "p10.p10_1.p10_1_9.p10_1_9_help": "Describe the procedures for selecting each participant's dose of study intervention and control product. For drugs, that includes the timing of dosing (e.g., time of day, interval), the duration (e.g., the length of time study participants will be administered the study intervention), the planned route of administration (e.g., oral, nasal, intramuscular), and the relation of dosing to meals."
+    "p10.p10_1.p10_1_10": "Route of Administration"
+    "p10.p10_1.p10_1_11": "Starting Dose and Dose Escalation Schedule"
+    "p10.p10_1.p10_1_11.p10_1_11_help": "State the starting dose and schedule of the study intervention and control product, including the maximum and minimum duration for those participants who continue in the study. For example, in some oncology trials for participants with no available therapeutic alternatives, intervention continues even after disease progression. In this instance, consider alternative designs that enable participants to rollover to a continued treatment arm and include appropriate instructions to guide this implementation."
+    "p10.p10_1.p10_1_12": "Dose Adjustments/Modifications/Delays"
+    "p10.p10_1.p10_1_13": "Duration of Therapy"
+    "p10.p10_1.p10_1_14": "Tracking Dose"
+    "p10.p10_1.p10_1_15": "Device Specific Considerations"
+    "p10.p10_1.p10_1_16": "Administration Instructions"
+    "p10.p10_1.p10_1_17": "Dispensing [authority, requirements]"
+    "p10.p10_1.p10_1_18": "Supply of Study Drug at the Site"
+    "p10.p10_2": "Study Behavioral or Social Intervention(s)"
+    "p10.p10_2.p10_2_1": "Administration of Intervention"
+    "p10.p10_2.p10_2_2": "Procedures for Training Interventionalists and Monitoring Intervention Fidelity"
+    "p10.p10_2.p10_2_3": "Assessment of participant Compliance with Study Intervention"
+    "p10.p10_3": "Study Procedural Intervention(s) Description"
+    "p10.p10_3.p10_3_1": "Administration of Procedural Intervention"
+    "p10.p10_3.p10_3_2": "Procedures for Training of Clinicians on Procedural Intervention"
+    "p10.p10_3.p10_3_3": "Assessment of Clinician and/or Participant Compliance with Study Procedural Intervention"
+    "p10.p10_3.p10_3_3.p10_3_3_help": "Define how adherence to the protocol (e.g., administration of study intervention, use of device,) will be assessed, and verified (if applicable, e.g., plasma assays, electronic monitoring devices, daily diaries). Include a discussion of what documents are mandatory to complete (e.g., participant drug log) and what source documents/records will be used to calculate study intervention compliance."
+    "p10.p10_4": "Participant Compliance and Monitoring"
+    "p10.p10_5": "Study Intervention/Experimental Manipulation Adherence"
+    "p11": "Study Intervention Discontinuation and Participant Discontinuation/Withdrawal"
+    "p11.p11_1": "Discontinuation of Study Intervention"
+    "p11.p11_1.p11_1_help": "Participants may withdraw voluntarily from the study or the PI may discontinue a participant from the study. This section should state which adverse events would result in discontinuation of study intervention or participant discontinuation/withdrawal. In addition, participants may discontinue the study intervention, but remain in the study for follow-up, especially for safety and efficacy study endpoints (if applicable). A  Case Report Form (CRF)  should capture the date and the specific underlying reason for discontinuation of study intervention or participant discontinuation/withdrawal."
+    "p11.p11_2": "Participant withdrawal and Termination"
+    "p11.p11_2.p11_2_1": "Reasons for Withdrawal  or Termination"
+    "p11.p11_2.p11_2_2": "Handling of Participant Withdrawal or Termination"
+    "p11.p11_2.p11_2_3": "Replacement of participants"
+    "p11.p11_3": "Lost to Follow-Up"
+    "p11.p11_3.p11_3_help": "The protocol should describe the nature and duration of study follow-up. Participants are considered lost to follow-up when they stop reporting to scheduled study visits and cannot be reached to complete all protocol-required study procedures. Describe the plans to minimize loss to follow-up and missing data."
+    "p12": "Study Procedures"
+    "p12.p12_1": "Study Procedures/Evaluations"
+    "p12.p12_1.p12_1_1": "Study Specific Procedures"
+    "p12.p12_1.p12_1_2": "Standard of Care Study Procedures"
+    "p12.p12_2": "Laboratory Procedures/Evaluations"
+    "p12.p12_2.p12_2_1": "Clinical Laboratory Evaluations"
+    "p12.p12_2.p12_2_2": "Research Laboratory Evaluations"
+    "p12.p12_2.p12_2_3": "Other Assays or Procedures"
+    "p12.p12_2.p12_2_4": "Specimen Preparation, Handling, and Storage"
+    "p12.p12_2.p12_2_5": "Specimen Shipment"
+    "p12.p12_3": "Data Collection and Follow Up for Withdrawn participants"
+    "p12.p12_4": "Justification for Sensitive Procedures (e.g., use of placebo, medication withdrawal, provocative testing, and deception)."
+    "p12.p12_5": "Precautionary Medications, Treatments, and Procedures"
+    "p12.p12_6": "Prohibited Medications, Treatments, and Procedures"
+    "p12.p12_7": "Prophylactic Medications, Treatments, and Procedures"
+    "p12.p12_8": "Rescue Medications, Treatments, and Procedures"
+    "p12.p12_8.p12_8_help": "List all medications, treatments, and/or procedures that may be provided during the study for \"rescue therapy\" and relevant instructions about administration of rescue medications."
+    "p12.p12_9": "Participant Access to Study Agent at Study Closure"
+    "p12.p12_10": "Concomitant Medications, Treatments , and Procedures"
+    "p12.p12_10.p12_10_help": "This section should be consistent with the medication restrictions in the inclusion/exclusion criteria previously listed. Describe the data that will be recorded related to permitted concomitant medications, supplements, complementary and alternative therapies, treatments, and/or procedures. Include details about when the information will be collected (e.g., screening, all study visits). Describe how allowed concomitant therapy might affect the outcome (e.g., drug-drug interaction, direct effects on the study endpoints) and how the independent effects of concomitant and study interventions could be ascertained."
+    "p13": "Schedule of Study Procedures"
+    "p13.p13_1": "Screening"
+    "p13.p13_2": "Enrollment/Visit 1/Baseline Visit"
+    "p13.p13_3": "Intermediate Visits"
+    "p13.p13_4": "Final Study Visit"
+    "p13.p13_5": "Withdrawal/Early Termination Visit"
+    "p13.p13_6": "Unscheduled Visit"
+    "p13.p13_7": "Follow Up Phase of the Study"
+    "p13.p13_7.p13_7_1": "Visit"
+    "p13.p13_7.p13_7_2": "End of Study Visit"
+    "p13.p13_15": "Schedule of Study Procedures Attachments"
+    "p13.p13_15.p13_15_help": "Attachments regarding the Schedule of Study Procedures can be attached here."
+    "p13.p13_15.p13_15_1": "Describe the file that is being attached (optional)"
+    "p13.p13_15.p13_15_2": "Attachment"
+    "p14": "Assessment of Safety"
+    "p14.p14_help": "Assessments related to safety and the aspects of the study which are proposed to ensure the safety of trial participants, the risks of the study intervention, and other study procedures and the characteristics of the study population (e.g., vulnerable populations such as children)."
+    "p14.p14_1": "Specification of Safety Parameters"
+    "p14.p14_1.p14_1_1": "Definition of Adverse Events(AE)"
+    "p14.p14_1.p14_1_1.p14_1_1_help": "Provide the definition of an AE being used for the clinical trial."
+    "p14.p14_1.p14_1_2": "Definition of Serious Adverse Events (SAE)"
+    "p14.p14_1.p14_1_2.p14_1_2_help": "Provide the definition of an SAE being used for the clinical trial."
+    "p14.p14_1.p14_1_3": "Definition of Unanticipated Problems"
+    "p14.p14_1.p14_1_3.p14_1_3_help": "This includes any incident or outcome that is not expected in terms of nature, frequency, or severity related to the research procedures and participants."
+    "p14.p14_2": "Classification of an Adverse Event"
+    "p14.p14_2.p14_2_1": "Severity of an Event"
+    "p14.p14_2.p14_2_1.p14_2_1_help": "All AEs are assessed by the study clinician using a protocol defined grading system. Describe the method of grading an AE for severity. For example, many toxicity tables are available for use and are adaptable to various study designs."
+    "p14.p14_2.p14_2_2": "Relationship to Study Intervention/Experimental Manipulation"
+    "p14.p14_2.p14_2_2.p14_2_2_help": "Description of the method of determining the relationship of an AE to a study intervention. If there is any doubt as to whether a clinical observation is an AE, the event should be reported. Some protocols may use a binary assessment (related/not related); others may have a scale of relatedness."
+    "p14.p14_2.p14_2_3": "Expectedness"
+    "p14.p14_2.p14_2_3.p14_2_3_help": "Description of an adverse event,  the nature or severity is not  in Investigator Brochure or has been observed, or, if an investigator brochure is not required or available, is not consistent with the risk information described in the general investigational plan or elsewhere"
+    "p14.p14_3": "Time Period and Frequencey for Event Assessment and Follow-Up"
+    "p14.p14_4": "Reporting Procedures"
+    "p14.p14_4.p14_4_1": "Notifying the IRB"
+    "p14.p14_4.p14_4_1.p14_4_1_1": "Adverse Event Reporting"
+    "p14.p14_4.p14_4_1.p14_4_1_1.p14_4_1_1_help": "Description of the AE reporting procedures, including timeframes"
+    "p14.p14_4.p14_4_1.p14_4_1_2": "Serious Adverse Event Reporting"
+    "p14.p14_4.p14_4_1.p14_4_1_2.p14_4_1_2_help": "Description of the SAE reporting procedures, including timeframes"
+    "p14.p14_4.p14_4_1.p14_4_1_3": "Unanticipated Problem Reporting"
+    "p14.p14_4.p14_4_1.p14_4_1_3.p14_4_1_3_help": "This section addresses responsibilities of investigators for reporting of UPs. Describe the UP reporting procedures, including timeframes. Further details should be included in a MOP or SOP including a description and a flow chart of when events are reported to various oversight (e.g., DSMB, safety monitoring committee, independent safety monitor) and regulatory s, and what study staff are responsible for completing and signing off on the UP report forms. Institutions engaged in human subjects research conducted or supported by Department of Health and Human Services (DHHS) must have written procedures for ensuring prompt reporting to the IRB, appropriate institutional officials, and any supporting department or agency head of any unanticipated problem involving risks to subjects or others (45 CFR 46.103(b)(5)). Furthermore, for research covered by an assurance approved for federal wide use by OHRP, DHHS regulations at 45 CFR 46.103(a) require that institutions promptly report any unanticipated problems to OHRP. Refer to the Reportable Events guidance in IRBear for further details."
+    "p14.p14_4.p14_4_1.p14_4_1_4": "Reporting of Pregnancy"
+    "p14.p14_4.p14_4_1.p14_4_1_4.p14_4_1_4_help": "State the study's pregnancy-related policy and procedure. Include appropriate mechanisms for reporting to the DCC or NIH, the IND or IDE sponsor, study leadership, IRB, and regulatory agencies. Provide appropriate modifications to study procedures (e.g., discontinuation of study intervention, while continuing safety follow-up, requesting permission to follow pregnant women to pregnancy outcome)."
+    "p14.p14_4.p14_4_2": "Notifyiing the Study Sponsor"
+    "p14.p14_4.p14_4_3": "Notifying the FDA"
+    "p14.p14_4.p14_4_4": "Notifying Participating Investigators"
+    "p14.p14_4.p14_4_5": "Reporting Events to Participants"
+    "p14.p14_4.p14_4_5.p14_4_5_help": "Describe how participants will be informed about AEs and SAEs, and study-related results on an individual or aggregate level. In addition, describe plans for detecting and managing incidental findings associated with study procedures"
+    "p14.p14_4.p14_4_6": "Events of Special Interest"
+    "p14.p14_4.p14_4_6.p14_4_6_help": "Describe any other events that merit reporting to the sponsor, study leadership, IRB, and regulatory agencies. For example, in oncology trials, secondary malignancies are often captured."
+    "p14.p14_5": "Follow Up Report"
+    "p14.p14_6": "Study Halting/Stopping Rules"
+    "p15": "Statistical Considerations"
+    "p15.p15_1": "Statistical and Analytical Plans(SAP)"
+    "p15.p15_2": "Statistical Hypotheses"
+    "p15.p15_2.p15_2_help": "State the formal and testable null and alternative hypotheses for primary and key secondary endpoints, specifying the type of comparison (e.g., superiority, equivalence or non-inferiority, dose response) and time period for which each endpoint will be analyzed."
+    "p15.p15_3": "Analysis Datasets"
+    "p15.p15_3.p15_3_help": "Clearly identify and describe the analysis datasets (e.g., which participants will be included in each)."
+    "p15.p15_4": "Populations for Analysis"
+    "p15.p15_5": "Sample Size Determination"
+    "p15.p15_5.p15_5_help": "Include number of participants to recruit, screen, and enroll to have adequate power to test the key hypotheses for the study. Provide all information needed to validate and judge the feasibility of enrolling and following the necessary number of participants. Discuss whether the sample size provides sufficient power for addressing secondary endpoints or exploratory analyses (e.g., sub analyses or moderator analyses involving an interaction term)"
+    "p15.p15_6": "Description of Statistical Methods"
+    "p15.p15_6.p15_6_1": "General Approach"
+    "p15.p15_6.p15_6_2": "Analysis of Primary Efficacy Endpoints(s)"
+    "p15.p15_6.p15_6_3": "Analysis of Secondary Endpoint(s)"
+    "p15.p15_6.p15_6_4": "Safety Analyses"
+    "p15.p15_6.p15_6_4.p15_6_4_help": "Describe how safety endpoints will be analyzed (e.g., as summary statistics during treatment and/or as change scores from baselines such as shift tables). The information included here should be consistent with the information contained within Assessment of Safety section."
+    "p15.p15_6.p15_6_5": "Adherence and Retention Analyses"
+    "p15.p15_6.p15_6_6": "Baseline Descriptive Statistics"
+    "p15.p15_6.p15_6_7": "Planned Interim Analyses"
+    "p15.p15_6.p15_6_7.p15_6_7_1": "Safety Review"
+    "p15.p15_6.p15_6_7.p15_6_7_2": "Efficacy Review"
+    "p15.p15_6.p15_6_8": "Additional Sub-Group Analyses"
+    "p15.p15_6.p15_6_9": "Multiple Comparison/Multiplicity"
+    "p15.p15_6.p15_6_10": "Tabulation of Individual Response Data"
+    "p15.p15_6.p15_6_11": "Exploratory Analyses"
+    "p15.p15_6.p15_6_12": "Pharmacokinetic Analysis (if applicable)"
+    "p15.p15_7": "Sample Size"
+    "p15.p15_7.p15_7_help": "Include number of participants to recruit, screen, and enroll to have adequate power to test the key hypotheses for the study. Provide all information needed to validate your calculations and judge the feasibility of enrolling and following the necessary number of participants.Further, present calculations from a suitable range of assumptions to gauge the robustness of the proposed sample size. Discuss whether the sample size provides sufficient power for addressing secondary endpoints or exploratory analyses."
+    "p15.p15_8": "Measures to Minimize Bias"
+    "p15.p15_8.p15_8_1": "Enrollment/Randomization/Masking Procedures"
+    "p15.p15_8.p15_8_2": "Evaluation of Success of Blinding"
+    "p15.p15_8.p15_8_3": "Breaking the Study Blind/Participant Code"
+    "p16": "Supporting Documentation and Operational Considerations"
+    "p16.p16_1": "Regulatory, Ethical and Study Oversight Considerations"
+    "p16.p16_1.p16_1_1": "Protocol Amendments"
+    "p16.p16_1.p16_1_2": "Ethical Standard"
+    "p16.p16_1.p16_1_3": "Institutional Review Board"
+    "p16.p16_1.p16_1_4": "Informed Consent Process"
+    "p16.p16_1.p16_1_4.p16_1_4_1": "Consent/Assent and Other Informational Documents Provided to Participants"
+    "p16.p16_1.p16_1_4.p16_1_4_2": "Consent Procedures and Documentation"
+    "p16.p16_1.p16_1_4.p16_1_4_2.p16_1_4_2_1": "Specify how the research team will assure that participants have sufficient time to consider whether to participate in the research"
+    "p16.p16_1.p16_1_4.p16_1_4_2.p16_1_4_2_2": "Describe the parental permission process and the child assent process. (If study involves children)"
+    "p16.p16_1.p16_1_4.p16_1_4_2.p16_1_4_2_3": "Some participants may be vulnerable to coercion or undue influence, such as those who are economically or educationally disadvantaged, mentally disabled, or students (undergraduate, graduate, and medical students) and employees (administrative, clerical, nursing, lab technicians, post-doctoral fellows and house staff, etc.), describe the procedures to ensure the voluntary participation of these individuals"
+    "p16.p16_1.p16_1_4.p16_1_4_2.p16_1_4_2_4": "Methods of Informed Consent for non-English Speakers"
+    "p16.p16_1.p16_1_4.p16_1_4_2.p16_1_4_2_5": "Waiver or Alteration of Consent Process"
+    "p16.p16_1.p16_1_4.p16_1_4_2.p16_1_4_2_6": "HIPAA Authorization"
+    "p16.p16_1.p16_1_4.p16_1_4_2.p16_1_4_2_6.p16_1_4_2_6_1": "Participant's Capacity to Give Legally Effective Consent"
+    "p16.p16_1.p16_1_4.p16_1_4_3": "Indicate where the consent process will take place."
+    "p16.p16_1.p16_1_5": "Participant data and Confidentialty"
+    "p16.p16_1.p16_1_5.p16_1_5_1": "Research Use of Stored Human Samples, Specimens, or Data"
+    "p16.p16_1.p16_1_5.p16_1_5_2": "Confidentiality of Research Biospeciemen/Data"
+    "p16.p16_1.p16_1_5.p16_1_5_3": "Certificate of Confidentiality (if applicable)"
+    "p16.p16_1.p16_1_5.p16_1_5_4": "Provisions to Protect the Privacy of Participants"
+    "p16.p16_1.p16_1_6": "Future Use of Stored Human Specimens and Data"
+    "p16.p16_1.p16_1_7": "Study Discontinuation and Closure"
+    "p16.p16_1.p16_1_8": "Key Roles and Expertise of Study Team"
+    "p16.p16_1.p16_1_8.p16_1_8_1": "First Name"
+    "p16.p16_1.p16_1_8.p16_1_8_1.p16_1_8_1_help": "First or given name"
+    "p16.p16_1.p16_1_8.p16_1_8_2": "Last Name"
+    "p16.p16_1.p16_1_8.p16_1_8_2.p16_1_8_2_help": "Surname or family name"
+    "p16.p16_1.p16_1_8.p16_1_8_3": "Position/Title"
+    "p16.p16_1.p16_1_8.p16_1_8_4": "Responsibilities"
+    "p16.p16_1.p16_1_8.p16_1_8_help": "Provide a list of persons, companies, and/or groups serving in key roles in the conduct or oversight of the trial. This should include the sponsormedical expert for the trial (medical monitor), investigator responsible for conducting the trial (principal investigator (PI)), qualified clinician responsible for the siteclinical decisions (site investigator), and any clinical laboratory(ies) or other institutions involved in the trial. Other key roles may include the NIH point of contact (program director or officer), regulatory specialist, biostatistician, data coordinating center (DCC), data management center, data manager, or industry partner."
+    "p16.p16_1.p16_1_9": "Safety Oversight"
+    "p16.p16_1.p16_1_10": "Clinical Monitoring"
+    "p16.p16_1.p16_1_11": "Quality Assurance and Quality Control"
+    "p16.p16_1.p16_1_12": "Data Handling and Record Keeping"
+    "p16.p16_1.p16_1_12.p16_1_12_1": "Data Quality Control and Reporting"
+    "p16.p16_1.p16_1_12.p16_1_12_2": "Data Collection and Management Responsibilities"
+    "p16.p16_1.p16_1_12.p16_1_12_3": "Data Archival"
+    "p16.p16_1.p16_1_12.p16_1_12_4": "Study Records Retention"
+    "p16.p16_1.p16_1_12.p16_1_12_4.p16_1_12_4_1": "Photographs, Audio/Video Recordings Retention"
+    "p16.p16_1.p16_1_12.p16_1_12_4.p16_1_12_4_2": "Data and/or Biological Specimens Access"
+    "p16.p16_1.p16_1_12.p16_1_12_4.p16_1_12_4_3": "Data and/or Biological Specimens Retention/Banking"
+    "p16.p16_1.p16_1_13": "Protocol Deviations"
+    "p16.p16_1.p16_1_14": "Publication and Data Sharing Policy"
+    "p16.p16_1.p16_1_15": "Conflict of Interest Policy"
+    "p16.p16_1.p16_1_16": "Source Documents and Access to Source Data/Documents"
+    "p16.p16_1.p16_1_17": "Collections of Photographs, or Audio/Video Recording"
+    "p16.p16_2": "Prior Approvals/Attachments Requiring Signatures"
+    "p16.p16_2.p16_2_1": "Prior Approvals/Attachments Requiring Signatures"
+    "p16.p16_2.p16_2_2": "Attachment"
+    "p16.p16_2.p16_2_2.p16_2_2_help": "Attach any prior approvals or documents requiring signatures"
+    "p16.p16_3": "Additional Considerations"
+    "p16.p16_4": "Abbreviations and Special Terms"
+    "p16.p16_5": "Other Supporting Documentation and Operational Considerations Attachments"
+    "p16.p16_5.p16_5_1": "Describe the file that is being attached (optional)"
+    "p16.p16_5.p16_5_2": "Attachment"
+    "p16.p16_5.p16_5_2.p16_5_2_help": "Other supporting documentation or operational consideration documentation can be attached here, if relevant"
+    "p17": "Study Administration"
+    "p17.p17_1": "Setting"
+    "p17.p17_1.p17_1_1": "Describe the sites / locations where your research team will conduct the research"
+    "p17.p17_2": "Registration"
+    "p17.p17_2.p17_2_1": "Describe the steps the research team will take to ensure that a participant is appropriately enrolled or registered in the study prior to receiving any study intervention (e.g. describe and submit any protocol eligibility checklist that will be used, specify who on the research team will confirm eligibility and that consent was documented, etc.)"
+    "p17.p17_3": "Resources Available"
+    "p17.p17_3.p17_3_1": "Describe the roles/tasks of each research team member"
+    "p17.p17_3.p17_3_2": "Describe the qualifications (e.g., training, experience) of the PI and research team to perform their roles. Provide enough information for the IRB to determine the PI and research team are qualified to conduct the proposed research. Alternatively, you can submit the current CVs for the research team instead"
+    "p17.p17_3.p17_3_3": "Describe the coverage plan to address any issues (including participant safety issues) that occur while the PI is away and/or unavailable. The research team member designated to serve as the acting PI in the PIabsence should have similar training and expertise as the PI"
+    "p17.p17_3.p17_3_4": "Describe the process to ensure the research team members have adequate oversight and are adequately trained regarding the protocol, study procedures, and their roles and responsibilities"
+    "p17.p17_3.p17_3_5": "Are medical or psychological resources that participants might need, such as for emergencies or medical issues, are available for the study?"
+    "p17.p17_4": "IRB Review"
+    "p17.p17_4.p17_4_1": "An appropriate IRB , registered with the OHRP ,review and approve this study."
+    "p17.p17_4.p17_4_2": "Any amendments to the protocol or informed consent documents will be reviewed and approved by the IRB prior to use, unless required to eliminate an apparent immediate hazard to participants?"
+    "p17.p17_5": "Community-Based Participatory Research/Field Research"
+    "p17.p17_5.p17_5_1": "Can or will this study involve community-based participatory research?"
+    "p17.p17_5.p17_5_2": "Community-based participatory research"
+    "p17.p17_5.p17_5_2.p17_5_2_1": "Describe the communities that will be involved in this research"
+    "p17.p17_5.p17_5_2.p17_5_2_2": "Describe the composition and involvement of any community advisory board"
+    "p17.p17_5.p17_5_2.p17_5_2_3": "Describe the involvement of the community in the design, protocol development, informed consent process, access to data and samples, and conduct of the research"
+    "p17.p17_5.p17_5_2.p17_5_2_4": "Describe the plans on dissemination and publication of study results which are in agreement with the community"
+    "p17.p17_6": "Multi Site Research"
+    "p17.p17_6.p17_6_1": "Describe the plan for tracking IRB approval of documents and consent forms for each site"
+    "p17.p17_6.p17_6_2": "Name of the sponsor(s) and Contract Research Organization (CRO)"
+    "p17.p17_6.p17_6_2.ExternalDataFor_p17_6_2_1": "External Data For linkId p17.6.2.1"
+    "p17.p17_6.p17_6_2.p17_6_2_1": "Name of the sponsor(s)"
+    "p17.p17_6.p17_6_2.p17_6_2_2": "Name of the Contract Research Organization (CRO)"
+    "p17.p17_6.p17_6_3": "Describe the training that will be provided to the enrolling sites staff prior to protocol implementation at that study site and throughout the course of the study. Include the type of training, e.g., study meetings, teleconferences, etc., as well as who will provide the training and how it will be documented"
+    "p17.p17_6.p17_6_4": "Describe the plan for ensuring that amendments to the Coordinating Center template protocol and template consent forms will be communicated to all sites"
+    "p17.p17_6.p17_6_5": "Describe the plan for ensuring that all sites have the most current version of the protocol and consent forms"
+    "p17.p17_6.p17_6_6": "Describe the plan for collection and management of data from all sites. Specify if data will be shared outside (e.g., with other investigators, sponsor, etc.) and how the data will be shared (e.g. how data will be received from and distributed to other sites as needed).  If available, please provide the Data Sharing Plan or Policy"
+    "p17.p17_6.p17_6_7": "Plan to manage and/or monitor each site's study conduct including enrollment, research events, withdrawals and protocol deviations"
+    "p17.p17_6.p17_6_7.p17_6_7_1": "Describe how the Coordinating Center will monitor each site's study conduct during the different phases of the study (e.g. remotely, in-person visits, reports, etc.)"
+    "p17.p17_6.p17_6_7.p17_6_7_2": "Describe whether monitoring visits will be conducted. If so, how often? What will the site monitoring visits entail?"
+    "p17.p17_6.p17_6_8": "Describe the plan for processing, reporting and evaluating unanticipated problems, protocol violations, deviations, and serious adverse events from all sites to the IRB, funder, and federal agencies (e.g. FDA)"
+    "p17.p17_6.p17_6_9": "Plan for handling of the investigational product (drug/device/biologic) at each site (if applicable)"
+    "p17.p17_6.p17_6_9.p17_6_9_1": "Describe how they will be provided to each enrolling site"
+    "p17.p17_6.p17_6_9.p17_6_9_2": "Describe how dispensing will be monitored"
+    "p17.p17_6.p17_6_9.p17_6_9_3": "Describe what investigational product accountability procedures will be implemented"
+    "p17.p17_6.p17_6_10": "Describe the procedures for study closures and early site termination"
+    "p17.p17_6.p17_6_11": "Describe any collaborations not described above, such as [institution] investigators with multiple affiliations that would engage other institutions in research (e.g., [institution] is paying another institution for the research, the research is being conducted on behalf of another institution)"
+    "p17.p17_7": "Key Roles and Study Governance"
+    "p18": "Study Finances"
+    "p18.p18_1": "Funding Source"
+    "p18.p18_2": "Costs to the participant"
+    "p18.p18_3": "Participant Reimbursements or Payments"
+    "p18.p18_4": "Compensation for Research-Related Injury"
+    "p19": "References"
+    "p19.p19_1": "List any references here, unless already cited."
+    "p19.p19_2": "Reference list attachment (optional)"
+    "p19.p19_2.p19_2_1": "Describe the file that is being attached (optional)"
+    "p19.p19_2.p19_2_2": "Attachment"
+    "p19.p19_2.p19_2_help": "Reference list can be attached here"
+    "p25": "Other Attachments to the Protocol"
+    "p25.p25_1": "Other Attachment(s) to the Protocol"
+    "p25.p25_1.p25_1_1": "Describe the file that is being attached"
+    "p25.p25_1.p25_1_2": "Attachment"
+    "p25.p25_1.p25_1_help": "Attach any other relevant materials here, if not attached in other sections of the form"
+    "ADMIN00": "Administrative Use Only"
+    "ADMIN00.ADMIN01": "Link ID prefix"
+    "ADMIN00.ADMIN02": "Questionnaire Response ID for the parent Questionnaire Response (such as the Initiate a Study Questionnaire Response), if any"
+    "ADMIN00.ADMIN03": "ID of the Research Study FHIR Resource associated with the study Questionnaire Responses, if any"
+    "ADMIN00.ADMIN04": "Questionnaire Response ID of the local considerations Questionnaire Response, if any"
+  }
+  group p1 {
+    label = t("p1")
+    group p1_1 {
+      label = t("p1.p1_1")
+      section p1_1_help {
+        label = t("p1.p1_1.p1_1_help")
+      }
+    }
+    group p1_2 {
+      label = t("p1.p1_2")
+      section p1_2_help {
+        label = t("p1.p1_2.p1_2_help")
+      }
+    }
+    choice p1_3 {
+      type = enum("Y" = "Yes", "N" = "No")
+      label = t("p1.p1_3")
+      render = "select"
+    }
+    group p1_30 {
+      label = t("p1.p1_30")
+      when = p1.p1_3 == "Y"
+      section p1_30_help {
+        label = t("p1.p1_30.p1_30_help")
+      }
+    }
+    group p1_4 {
+      label = t("p1.p1_4")
+      when = p1.p1_3 == "Y"
+      section p1_4_help {
+        label = t("p1.p1_4.p1_4_help")
+      }
+    }
+    group p1_5 {
+      label = t("p1.p1_5")
+      section p1_5_help {
+        label = t("p1.p1_5.p1_5_help")
+      }
+    }
+    group p1_6 {
+      label = t("p1.p1_6")
+      section p1_6_help {
+        label = t("p1.p1_6.p1_6_help")
+      }
+    }
+    group p1_61 {
+      label = t("p1.p1_61")
+      group p1_61_1 {
+        label = t("p1.p1_61.p1_61_1")
+        section p1_61_1_help {
+          label = t("p1.p1_61.p1_61_1.p1_61_1_help")
+        }
+      }
+      group p1_61_2 {
+        label = t("p1.p1_61.p1_61_2")
+        section p1_61_2_help {
+          label = t("p1.p1_61.p1_61_2.p1_61_2_help")
+        }
+      }
+      group p1_61_7 {
+        label = t("p1.p1_61.p1_61_7")
+        section p1_61_7_help {
+          label = t("p1.p1_61.p1_61_7.p1_61_7_help")
+        }
+      }
+      group p1_61_8 {
+        label = t("p1.p1_61.p1_61_8")
+        section p1_61_8_help {
+          label = t("p1.p1_61.p1_61_8.p1_61_8_help")
+        }
+      }
+      field p1_61_3 {
+        type = string
+        label = t("p1.p1_61.p1_61_3")
+      }
+      group p1_61_4 {
+        label = t("p1.p1_61.p1_61_4")
+        field p1_61_4_1 {
+          type = string
+          label = t("p1.p1_61.p1_61_4.p1_61_4_1")
+        }
+        field p1_61_4_2 {
+          type = string
+          label = t("p1.p1_61.p1_61_4.p1_61_4_2")
+        }
+        field p1_61_4_3 {
+          type = string
+          label = t("p1.p1_61.p1_61_4.p1_61_4_3")
+        }
+        field p1_61_4_4 {
+          type = string
+          label = t("p1.p1_61.p1_61_4.p1_61_4_4")
+        }
+        field p1_61_4_5 {
+          type = string
+          label = t("p1.p1_61.p1_61_4.p1_61_4_5")
+        }
+      }
+      group p1_61_5 {
+        label = t("p1.p1_61.p1_61_5")
+        section p1_61_5_help {
+          label = t("p1.p1_61.p1_61_5.p1_61_5_help")
+        }
+      }
+      field p1_61_6 {
+        type = string
+        label = t("p1.p1_61.p1_61_6")
+      }
+      section p1_61_help {
+        label = t("p1.p1_61.p1_61_help")
+      }
+    }
+    group p1_7 {
+      label = t("p1.p1_7")
+      section p1_7_help {
+        label = t("p1.p1_7.p1_7_help")
+      }
+    }
+    repeat p1_8 {
+      label = t("p1.p1_8")
+      max = 100
+      field p1_8_1 {
+        type = enum("COPI" = "Co-Principal Investigator", "COI" = "Co-Investigator", "PD" = "Program Director")
+        label = t("p1.p1_8.p1_8_1")
+        render = "select"
+      }
+      group p1_8_2 {
+        label = t("p1.p1_8.p1_8_2")
+        section p1_8_2_help {
+          label = t("p1.p1_8.p1_8_2.p1_8_2_help")
+        }
+      }
+      group p1_8_3 {
+        label = t("p1.p1_8.p1_8_3")
+        section p1_8_3_help {
+          label = t("p1.p1_8.p1_8_3.p1_8_3_help")
+        }
+      }
+      group p1_8_8 {
+        label = t("p1.p1_8.p1_8_8")
+        section p1_8_8_help {
+          label = t("p1.p1_8.p1_8_8.p1_8_8_help")
+        }
+      }
+      group p1_8_9 {
+        label = t("p1.p1_8.p1_8_9")
+        section p1_8_9_help {
+          label = t("p1.p1_8.p1_8_9.p1_8_9_help")
+        }
+      }
+      field p1_8_4 {
+        type = string
+        label = t("p1.p1_8.p1_8_4")
+      }
+      group p1_8_5 {
+        label = t("p1.p1_8.p1_8_5")
+        field p1_8_5_1 {
+          type = string
+          label = t("p1.p1_8.p1_8_5.p1_8_5_1")
+        }
+        field p1_8_5_2 {
+          type = string
+          label = t("p1.p1_8.p1_8_5.p1_8_5_2")
+        }
+        field p1_8_5_3 {
+          type = string
+          label = t("p1.p1_8.p1_8_5.p1_8_5_3")
+        }
+        field p1_8_5_4 {
+          type = string
+          label = t("p1.p1_8.p1_8_5.p1_8_5_4")
+        }
+        field p1_8_5_5 {
+          type = string
+          label = t("p1.p1_8.p1_8_5.p1_8_5_5")
+        }
+      }
+      group p1_8_6 {
+        label = t("p1.p1_8.p1_8_6")
+        section p1_8_6_help {
+          label = t("p1.p1_8.p1_8_6.p1_8_6_help")
+        }
+      }
+      field p1_8_7 {
+        type = string
+        label = t("p1.p1_8.p1_8_7")
+      }
+    }
+    group p1_9 {
+      label = t("p1.p1_9")
+      section p1_9_help {
+        label = t("p1.p1_9.p1_9_help")
+      }
+    }
+    group p1_10 {
+      label = t("p1.p1_10")
+      field ExternalDataFor_p1_10_1_1 {
+        type = array(0..100) of string
+        label = t("p1.p1_10.ExternalDataFor_p1_10_1_1")
+      }
+      repeat p1_10_1 {
+        label = t("p1.p1_10.p1_10_1")
+        max = 100
+        field p1_10_1_1 {
+          type = string
+          label = t("p1.p1_10.p1_10_1.p1_10_1_1")
+          render = "select"
+        }
+        group p1_10_1_2 {
+          label = t("p1.p1_10.p1_10_1.p1_10_1_2")
+          section p1_10_1_2_help {
+            label = t("p1.p1_10.p1_10_1.p1_10_1_2.p1_10_1_2_help")
+          }
+        }
+      }
+    }
+    group p1_11 {
+      label = t("p1.p1_11")
+      section p1_11_help {
+        label = t("p1.p1_11.p1_11_help")
+      }
+    }
+    group p1_12 {
+      label = t("p1.p1_12")
+      section p1_12_help {
+        label = t("p1.p1_12.p1_12_help")
+      }
+    }
+    field p1_13 {
+      type = string
+      label = t("p1.p1_13")
+      render = "textarea"
+    }
+    field p1_14 {
+      type = string
+      label = t("p1.p1_14")
+    }
+    field p1_15 {
+      type = string
+      label = t("p1.p1_15")
+    }
+    group p1_16 {
+      label = t("p1.p1_16")
+      section p1_16_help {
+        label = t("p1.p1_16.p1_16_help")
+      }
+    }
+    group p1_17 {
+      label = t("p1.p1_17")
+      section p1_17_help {
+        label = t("p1.p1_17.p1_17_help")
+      }
+    }
+    group p1_18 {
+      label = t("p1.p1_18")
+      field ExternalDataFor_p1_18_1_1 {
+        type = array(0..100) of string
+        label = t("p1.p1_18.ExternalDataFor_p1_18_1_1")
+      }
+      repeat p1_18_1 {
+        label = t("p1.p1_18.p1_18_1")
+        max = 100
+        field p1_18_1_1 {
+          type = string
+          label = t("p1.p1_18.p1_18_1.p1_18_1_1")
+          render = "select"
+        }
+        group p1_18_1_2 {
+          label = t("p1.p1_18.p1_18_1.p1_18_1_2")
+          field p1_18_1_2_1 {
+            type = string
+            label = t("p1.p1_18.p1_18_1.p1_18_1_2.p1_18_1_2_1")
+          }
+          field p1_18_1_2_2 {
+            type = string
+            label = t("p1.p1_18.p1_18_1.p1_18_1_2.p1_18_1_2_2")
+          }
+          field p1_18_1_2_3 {
+            type = string
+            label = t("p1.p1_18.p1_18_1.p1_18_1_2.p1_18_1_2_3")
+          }
+          field p1_18_1_2_4 {
+            type = string
+            label = t("p1.p1_18.p1_18_1.p1_18_1_2.p1_18_1_2_4")
+          }
+          field p1_18_1_2_5 {
+            type = string
+            label = t("p1.p1_18.p1_18_1.p1_18_1_2.p1_18_1_2_5")
+          }
+        }
+        group p1_18_1_5 {
+          label = t("p1.p1_18.p1_18_1.p1_18_1_5")
+          section p1_18_1_5_help {
+            label = t("p1.p1_18.p1_18_1.p1_18_1_5.p1_18_1_5_help")
+          }
+        }
+        field p1_18_1_4 {
+          type = string
+          label = t("p1.p1_18.p1_18_1.p1_18_1_4")
+        }
+      }
+      section p1_18_help {
+        label = t("p1.p1_18.p1_18_help")
+      }
+    }
+    group p1_19 {
+      label = t("p1.p1_19")
+      field ExternalDataFor_p1_19_1_1 {
+        type = array(0..100) of string
+        label = t("p1.p1_19.ExternalDataFor_p1_19_1_1")
+      }
+      repeat p1_19_1 {
+        label = t("p1.p1_19.p1_19_1")
+        max = 100
+        field p1_19_1_1 {
+          type = string
+          label = t("p1.p1_19.p1_19_1.p1_19_1_1")
+          render = "select"
+        }
+        field p1_19_1_2 {
+          type = string
+          label = t("p1.p1_19.p1_19_1.p1_19_1_2")
+        }
+        group p1_19_1_3 {
+          label = t("p1.p1_19.p1_19_1.p1_19_1_3")
+          field p1_19_1_3_1 {
+            type = string
+            label = t("p1.p1_19.p1_19_1.p1_19_1_3.p1_19_1_3_1")
+          }
+          field p1_19_1_3_2 {
+            type = string
+            label = t("p1.p1_19.p1_19_1.p1_19_1_3.p1_19_1_3_2")
+          }
+          field p1_19_1_3_3 {
+            type = string
+            label = t("p1.p1_19.p1_19_1.p1_19_1_3.p1_19_1_3_3")
+          }
+          field p1_19_1_3_4 {
+            type = string
+            label = t("p1.p1_19.p1_19_1.p1_19_1_3.p1_19_1_3_4")
+          }
+          field p1_19_1_3_5 {
+            type = string
+            label = t("p1.p1_19.p1_19_1.p1_19_1_3.p1_19_1_3_5")
+          }
+        }
+        field p1_19_1_4 {
+          type = string
+          label = t("p1.p1_19.p1_19_1.p1_19_1_4")
+        }
+        group p1_19_1_5 {
+          label = t("p1.p1_19.p1_19_1.p1_19_1_5")
+          section p1_19_1_5_help {
+            label = t("p1.p1_19.p1_19_1.p1_19_1_5.p1_19_1_5_help")
+          }
+        }
+      }
+      section p1_19_help {
+        label = t("p1.p1_19.p1_19_help")
+      }
+    }
+    group p1_20 {
+      label = t("p1.p1_20")
+      section p1_20_help {
+        label = t("p1.p1_20.p1_20_help")
+      }
+      group p1_20_1 {
+        label = t("p1.p1_20.p1_20_1")
+        section p1_20_1_help {
+          label = t("p1.p1_20.p1_20_1.p1_20_1_help")
+        }
+      }
+      group p1_20_2 {
+        label = t("p1.p1_20.p1_20_2")
+        section p1_20_2_help {
+          label = t("p1.p1_20.p1_20_2.p1_20_2_help")
+        }
+      }
+      group p1_20_6 {
+        label = t("p1.p1_20.p1_20_6")
+        section p1_20_6_help {
+          label = t("p1.p1_20.p1_20_6.p1_20_6_help")
+        }
+      }
+      group p1_20_7 {
+        label = t("p1.p1_20.p1_20_7")
+        section p1_20_7_help {
+          label = t("p1.p1_20.p1_20_7.p1_20_7_help")
+        }
+      }
+      group p1_20_3 {
+        label = t("p1.p1_20.p1_20_3")
+        section p1_20_3_help {
+          label = t("p1.p1_20.p1_20_3.p1_20_3_help")
+        }
+      }
+      field p1_20_4 {
+        type = string
+        label = t("p1.p1_20.p1_20_4")
+      }
+      group p1_20_5 {
+        label = t("p1.p1_20.p1_20_5")
+        field p1_20_5_1 {
+          type = string
+          label = t("p1.p1_20.p1_20_5.p1_20_5_1")
+        }
+        field p1_20_5_2 {
+          type = string
+          label = t("p1.p1_20.p1_20_5.p1_20_5_2")
+        }
+        field p1_20_5_3 {
+          type = string
+          label = t("p1.p1_20.p1_20_5.p1_20_5_3")
+          render = "textarea"
+        }
+        field p1_20_5_4 {
+          type = string
+          label = t("p1.p1_20.p1_20_5.p1_20_5_4")
+        }
+        field p1_20_5_5 {
+          type = string
+          label = t("p1.p1_20.p1_20_5.p1_20_5_5")
+        }
+      }
+    }
+    field p1_21 {
+      type = string
+      label = t("p1.p1_21")
+      render = "textarea"
+    }
+    field p1_23 {
+      type = string
+      label = t("p1.p1_23")
+    }
+    field p1_24 {
+      type = date
+      label = t("p1.p1_24")
+    }
+  }
+  repeat p2 {
+    label = t("p2")
+    max = 100
+    field p2_1 {
+      type = string
+      label = t("p2.p2_1")
+      render = "textarea"
+    }
+    field p2_2 {
+      type = string
+      label = t("p2.p2_2")
+      render = "textarea"
+    }
+    field p2_3 {
+      type = string
+      label = t("p2.p2_3")
+      render = "textarea"
+    }
+  }
+  group p2_4 {
+    label = t("p2_4")
+    section p2_4_help {
+      label = t("p2_4.p2_4_help")
+    }
+  }
+  group p3 {
+    label = t("p3")
+    group p3_1 {
+      label = t("p3.p3_1")
+      field p3_1_1 {
+        type = string
+        label = t("p3.p3_1.p3_1_1")
+      }
+      field p3_1_2 {
+        type = string
+        label = t("p3.p3_1.p3_1_2")
+      }
+      group p3_1_3 {
+        label = t("p3.p3_1.p3_1_3")
+        section p3_1_3_help {
+          label = t("p3.p3_1.p3_1_3.p3_1_3_help")
+        }
+      }
+      group p3_1_4 {
+        label = t("p3.p3_1.p3_1_4")
+        section p3_1_4_help {
+          label = t("p3.p3_1.p3_1_4.p3_1_4_help")
+        }
+      }
+      group p3_1_5 {
+        label = t("p3.p3_1.p3_1_5")
+        section p3_1_5_help {
+          label = t("p3.p3_1.p3_1_5.p3_1_5_help")
+        }
+      }
+      group p3_1_6 {
+        label = t("p3.p3_1.p3_1_6")
+        section p3_1_6_help {
+          label = t("p3.p3_1.p3_1_6.p3_1_6_help")
+        }
+      }
+      group p3_1_7 {
+        label = t("p3.p3_1.p3_1_7")
+        section p3_1_7_help {
+          label = t("p3.p3_1.p3_1_7.p3_1_7_help")
+        }
+      }
+      group p3_1_8 {
+        label = t("p3.p3_1.p3_1_8")
+        section p3_1_8_help {
+          label = t("p3.p3_1.p3_1_8.p3_1_8_help")
+        }
+      }
+      group p3_1_9 {
+        label = t("p3.p3_1.p3_1_9")
+        section p3_1_9_help {
+          label = t("p3.p3_1.p3_1_9.p3_1_9_help")
+        }
+      }
+      group p3_1_10 {
+        label = t("p3.p3_1.p3_1_10")
+        section p3_1_10_help {
+          label = t("p3.p3_1.p3_1_10.p3_1_10_help")
+        }
+      }
+      group p3_1_11 {
+        label = t("p3.p3_1.p3_1_11")
+        section p3_1_11_help {
+          label = t("p3.p3_1.p3_1_11.p3_1_11_help")
+        }
+      }
+      group p3_1_12 {
+        label = t("p3.p3_1.p3_1_12")
+        section p3_1_12_help {
+          label = t("p3.p3_1.p3_1_12.p3_1_12_help")
+        }
+      }
+      group p3_1_13 {
+        label = t("p3.p3_1.p3_1_13")
+        section p3_1_13_help {
+          label = t("p3.p3_1.p3_1_13.p3_1_13_help")
+        }
+      }
+      group p3_1_14 {
+        label = t("p3.p3_1.p3_1_14")
+        section p3_1_14_help {
+          label = t("p3.p3_1.p3_1_14.p3_1_14_help")
+        }
+      }
+      group p3_1_15 {
+        label = t("p3.p3_1.p3_1_15")
+        section p3_1_15_help {
+          label = t("p3.p3_1.p3_1_15.p3_1_15_help")
+        }
+      }
+      group p3_1_16 {
+        label = t("p3.p3_1.p3_1_16")
+        section p3_1_16_help {
+          label = t("p3.p3_1.p3_1_16.p3_1_16_help")
+        }
+      }
+      group p3_1_17 {
+        label = t("p3.p3_1.p3_1_17")
+        section p3_1_17_help {
+          label = t("p3.p3_1.p3_1_17.p3_1_17_help")
+        }
+      }
+      group p3_1_18 {
+        label = t("p3.p3_1.p3_1_18")
+        section p3_1_18_help {
+          label = t("p3.p3_1.p3_1_18.p3_1_18_help")
+        }
+      }
+    }
+    group p3_2 {
+      label = t("p3.p3_2")
+      field p3_2_1 {
+        type = file("application/octet-stream")
+        label = t("p3.p3_2.p3_2_1")
+      }
+      section p3_2_help {
+        label = t("p3.p3_2.p3_2_help")
+      }
+    }
+    group p3_3 {
+      label = t("p3.p3_3")
+      group p3_3_1 {
+        label = t("p3.p3_3.p3_3_1")
+        section p3_3_1_help {
+          label = t("p3.p3_3.p3_3_1.p3_3_1_help")
+        }
+      }
+      group p3_3_3 {
+        label = t("p3.p3_3.p3_3_3")
+        field p3_3_3_1 {
+          type = string
+          label = t("p3.p3_3.p3_3_3.p3_3_3_1")
+        }
+        field p3_3_3_2 {
+          type = file("application/octet-stream")
+          label = t("p3.p3_3.p3_3_3.p3_3_3_2")
+        }
+      }
+      section p3_3_help {
+        label = t("p3.p3_3.p3_3_help")
+      }
+    }
+  }
+  group p4 {
+    label = t("p4")
+    group p4_1 {
+      label = t("p4.p4_1")
+      group p4_1_1 {
+        label = t("p4.p4_1.p4_1_1")
+        section p4_1_1_help {
+          label = t("p4.p4_1.p4_1_1.p4_1_1_help")
+        }
+      }
+      group p4_1_2 {
+        label = t("p4.p4_1.p4_1_2")
+        section p4_1_2_help {
+          label = t("p4.p4_1.p4_1_2.p4_1_2_help")
+        }
+      }
+      field p4_1_3 {
+        type = string
+        label = t("p4.p4_1.p4_1_3")
+        render = "textarea"
+      }
+      choice p4_1_4 {
+        type = enum("Y" = "Yes", "N" = "No")
+        label = t("p4.p4_1.p4_1_4")
+        render = "select"
+      }
+      group p4_1_5 {
+        label = t("p4.p4_1.p4_1_5")
+        when = p4.p4_1.p4_1_4 == "N"
+        section p4_1_5_help {
+          label = t("p4.p4_1.p4_1_5.p4_1_5_help")
+        }
+      }
+      group p4_1_6 {
+        label = t("p4.p4_1.p4_1_6")
+        section p4_1_6_help {
+          label = t("p4.p4_1.p4_1_6.p4_1_6_help")
+        }
+        field p4_1_6_1 {
+          type = string
+          label = t("p4.p4_1.p4_1_6.p4_1_6_1")
+          render = "textarea"
+        }
+        field p4_1_6_2 {
+          type = string
+          label = t("p4.p4_1.p4_1_6.p4_1_6_2")
+          render = "textarea"
+        }
+        group p4_1_6_3 {
+          label = t("p4.p4_1.p4_1_6.p4_1_6_3")
+          field p4_1_6_3_1 {
+            type = string
+            label = t("p4.p4_1.p4_1_6.p4_1_6_3.p4_1_6_3_1")
+            render = "textarea"
+          }
+          field p4_1_6_3_2 {
+            type = string
+            label = t("p4.p4_1.p4_1_6.p4_1_6_3.p4_1_6_3_2")
+            render = "textarea"
+          }
+          field p4_1_6_3_3 {
+            type = string
+            label = t("p4.p4_1.p4_1_6.p4_1_6_3.p4_1_6_3_3")
+            render = "textarea"
+          }
+        }
+      }
+      choice p4_1_7 {
+        type = enum("Y" = "Yes", "N" = "No")
+        label = t("p4.p4_1.p4_1_7")
+        render = "select"
+      }
+      group p4_1_8 {
+        label = t("p4.p4_1.p4_1_8")
+        when = p4.p4_1.p4_1_7 == "Y"
+        field p4_1_8_1 {
+          type = string
+          label = t("p4.p4_1.p4_1_8.p4_1_8_1")
+          render = "textarea"
+        }
+        choice p4_1_8_2 {
+          type = enum("Y" = "Yes", "N" = "No")
+          label = t("p4.p4_1.p4_1_8.p4_1_8_2")
+          render = "select"
+        }
+        choice p4_1_8_3 {
+          type = enum("Y" = "Yes", "N" = "No")
+          label = t("p4.p4_1.p4_1_8.p4_1_8_3")
+          render = "select"
+        }
+        field p4_1_8_4 {
+          type = string
+          label = t("p4.p4_1.p4_1_8.p4_1_8_4")
+          when = p4.p4_1.p4_1_8.p4_1_8_3 == "N"
+          render = "textarea"
+        }
+      }
+    }
+    group p4_2 {
+      label = t("p4.p4_2")
+      section p4_2_help {
+        label = t("p4.p4_2.p4_2_help")
+      }
+    }
+    group p4_3 {
+      label = t("p4.p4_3")
+      group p4_3_1 {
+        label = t("p4.p4_3.p4_3_1")
+        field p4_3_1_1 {
+          type = string
+          label = t("p4.p4_3.p4_3_1.p4_3_1_1")
+          render = "textarea"
+        }
+        field p4_3_1_2 {
+          type = string
+          label = t("p4.p4_3.p4_3_1.p4_3_1_2")
+          render = "textarea"
+        }
+        field p4_3_1_3 {
+          type = string
+          label = t("p4.p4_3.p4_3_1.p4_3_1_3")
+          render = "textarea"
+        }
+        field p4_3_1_4 {
+          type = string
+          label = t("p4.p4_3.p4_3_1.p4_3_1_4")
+          render = "textarea"
+        }
+        choice p4_3_1_5 {
+          type = enum("Y" = "Yes", "N" = "No")
+          label = t("p4.p4_3.p4_3_1.p4_3_1_5")
+          render = "select"
+        }
+        group p4_3_1_6 {
+          label = t("p4.p4_3.p4_3_1.p4_3_1_6")
+          when = p4.p4_3.p4_3_1.p4_3_1_5 == "Y"
+          field p4_3_1_6_1 {
+            type = string
+            label = t("p4.p4_3.p4_3_1.p4_3_1_6.p4_3_1_6_1")
+            render = "textarea"
+          }
+          field p4_3_1_6_2 {
+            type = string
+            label = t("p4.p4_3.p4_3_1.p4_3_1_6.p4_3_1_6_2")
+            render = "textarea"
+          }
+          field p4_3_1_6_3 {
+            type = string
+            label = t("p4.p4_3.p4_3_1.p4_3_1_6.p4_3_1_6_3")
+            render = "textarea"
+          }
+        }
+        field p4_3_1_7 {
+          type = string
+          label = t("p4.p4_3.p4_3_1.p4_3_1_7")
+          render = "textarea"
+        }
+      }
+      group p4_3_2 {
+        label = t("p4.p4_3.p4_3_2")
+        group p4_3_2_1 {
+          label = t("p4.p4_3.p4_3_2.p4_3_2_1")
+          section p4_3_2_1_help {
+            label = t("p4.p4_3.p4_3_2.p4_3_2_1.p4_3_2_1_help")
+          }
+        }
+        field p4_3_2_2 {
+          type = string
+          label = t("p4.p4_3.p4_3_2.p4_3_2_2")
+          render = "textarea"
+        }
+        field p4_3_2_3 {
+          type = string
+          label = t("p4.p4_3.p4_3_2.p4_3_2_3")
+          render = "textarea"
+        }
+        field p4_3_2_4 {
+          type = string
+          label = t("p4.p4_3.p4_3_2.p4_3_2_4")
+          render = "textarea"
+        }
+      }
+      group p4_3_3 {
+        label = t("p4.p4_3.p4_3_3")
+        field p4_3_3_1 {
+          type = string
+          label = t("p4.p4_3.p4_3_3.p4_3_3_1")
+          render = "textarea"
+        }
+        field p4_3_3_2 {
+          type = string
+          label = t("p4.p4_3.p4_3_3.p4_3_3_2")
+          render = "textarea"
+        }
+        field p4_3_3_3 {
+          type = string
+          label = t("p4.p4_3.p4_3_3.p4_3_3_3")
+          render = "textarea"
+        }
+        field p4_3_3_4 {
+          type = string
+          label = t("p4.p4_3.p4_3_3.p4_3_3_4")
+          render = "textarea"
+        }
+      }
+    }
+  }
+  group p5 {
+    label = t("p5")
+    section p5_help {
+      label = t("p5.p5_help")
+    }
+    field p5_1 {
+      type = string
+      label = t("p5.p5_1")
+      render = "textarea"
+    }
+    group p5_2 {
+      label = t("p5.p5_2")
+      section p5_2_help {
+        label = t("p5.p5_2.p5_2_help")
+      }
+    }
+    group p5_3 {
+      label = t("p5.p5_3")
+      section p5_3_help {
+        label = t("p5.p5_3.p5_3_help")
+      }
+    }
+    group p5_4 {
+      label = t("p5.p5_4")
+      section p5_4_help {
+        label = t("p5.p5_4.p5_4_help")
+      }
+    }
+  }
+  group p6 {
+    label = t("p6")
+    section p6_help {
+      label = t("p6.p6_help")
+    }
+    group p6_1 {
+      label = t("p6.p6_1")
+      section p6_1_help {
+        label = t("p6.p6_1.p6_1_help")
+      }
+      group p6_1_1 {
+        label = t("p6.p6_1.p6_1_1")
+        section p6_1_1_help {
+          label = t("p6.p6_1.p6_1_1.p6_1_1_help")
+        }
+      }
+    }
+    group p6_2 {
+      label = t("p6.p6_2")
+      group p6_2_1 {
+        label = t("p6.p6_2.p6_2_1")
+        section p6_2_1_help {
+          label = t("p6.p6_2.p6_2_1.p6_2_1_help")
+        }
+      }
+    }
+    group p6_3 {
+      label = t("p6.p6_3")
+      section p6_3_help {
+        label = t("p6.p6_3.p6_3_help")
+      }
+      group p6_3_1 {
+        label = t("p6.p6_3.p6_3_1")
+        section p6_3_1_help {
+          label = t("p6.p6_3.p6_3_1.p6_3_1_help")
+        }
+      }
+    }
+    field p6_4 {
+      type = string
+      label = t("p6.p6_4")
+      render = "textarea"
+    }
+    field p6_5 {
+      type = string
+      label = t("p6.p6_5")
+      render = "textarea"
+    }
+    field p6_6 {
+      type = string
+      label = t("p6.p6_6")
+      render = "textarea"
+    }
+  }
+  group p7 {
+    label = t("p7")
+    group p7_1 {
+      label = t("p7.p7_1")
+      section p7_1_help {
+        label = t("p7.p7_1.p7_1_help")
+      }
+    }
+    group p7_2 {
+      label = t("p7.p7_2")
+      section p7_2_help {
+        label = t("p7.p7_2.p7_2_help")
+      }
+    }
+    field p7_3 {
+      type = string
+      label = t("p7.p7_3")
+      render = "textarea"
+    }
+    group p7_4 {
+      label = t("p7.p7_4")
+      section p7_4_help {
+        label = t("p7.p7_4.p7_4_help")
+      }
+    }
+    group p7_5 {
+      label = t("p7.p7_5")
+      section p7_5_help {
+        label = t("p7.p7_5.p7_5_help")
+      }
+    }
+    field p7_6 {
+      type = string
+      label = t("p7.p7_6")
+      render = "textarea"
+    }
+    field p7_7 {
+      type = string
+      label = t("p7.p7_7")
+      render = "textarea"
+    }
+    field p7_8 {
+      type = string
+      label = t("p7.p7_8")
+      render = "textarea"
+    }
+    field p7_9 {
+      type = string
+      label = t("p7.p7_9")
+      render = "textarea"
+    }
+    field p7_10 {
+      type = string
+      label = t("p7.p7_10")
+      render = "textarea"
+    }
+    field p7_11 {
+      type = string
+      label = t("p7.p7_11")
+      render = "textarea"
+    }
+    repeat p7_15 {
+      label = t("p7.p7_15")
+      max = 100
+      section p7_15_help {
+        label = t("p7.p7_15.p7_15_help")
+      }
+      field p7_15_1 {
+        type = string
+        label = t("p7.p7_15.p7_15_1")
+      }
+      field p7_15_2 {
+        type = file("application/octet-stream")
+        label = t("p7.p7_15.p7_15_2")
+      }
+    }
+  }
+  group p8 {
+    label = t("p8")
+    group p8_1 {
+      label = t("p8.p8_1")
+      field p8_1_1 {
+        type = string
+        label = t("p8.p8_1.p8_1_1")
+        render = "textarea"
+      }
+      field p8_1_2 {
+        type = string
+        label = t("p8.p8_1.p8_1_2")
+        render = "textarea"
+      }
+      field p8_1_3 {
+        type = integer
+        label = t("p8.p8_1.p8_1_3")
+      }
+      field p8_1_4 {
+        type = integer
+        label = t("p8.p8_1.p8_1_4")
+      }
+      field p8_1_5 {
+        type = integer
+        label = t("p8.p8_1.p8_1_5")
+      }
+      field p8_1_6 {
+        type = integer
+        label = t("p8.p8_1.p8_1_6")
+      }
+    }
+  }
+  group p9 {
+    label = t("p9")
+    group p9_1 {
+      label = t("p9.p9_1")
+      group p9_1_1 {
+        label = t("p9.p9_1.p9_1_1")
+        repeat p9_1_1_1 {
+          label = t("p9.p9_1.p9_1_1.p9_1_1_1")
+          max = 100
+          section p9_1_1_1_help {
+            label = t("p9.p9_1.p9_1_1.p9_1_1_1.p9_1_1_1_help")
+          }
+        }
+        repeat p9_1_1_2 {
+          label = t("p9.p9_1.p9_1_1.p9_1_1_2")
+          max = 100
+          section p9_1_1_2_help {
+            label = t("p9.p9_1.p9_1_1.p9_1_1_2.p9_1_1_2_help")
+          }
+        }
+      }
+      field p9_1_2 {
+        type = string
+        label = t("p9.p9_1.p9_1_2")
+        render = "textarea"
+      }
+      field p9_1_3 {
+        type = string
+        label = t("p9.p9_1.p9_1_3")
+        render = "textarea"
+      }
+      choice p9_1_4 {
+        type = enum("Y" = "Yes", "N" = "No")
+        label = t("p9.p9_1.p9_1_4")
+        render = "select"
+      }
+      group p9_1_5 {
+        label = t("p9.p9_1.p9_1_5")
+        section p9_1_5_help {
+          label = t("p9.p9_1.p9_1_5.p9_1_5_help")
+        }
+      }
+      group p9_1_6 {
+        label = t("p9.p9_1.p9_1_6")
+        section p9_1_6_help {
+          label = t("p9.p9_1.p9_1_6.p9_1_6_help")
+        }
+      }
+      group p9_1_7 {
+        label = t("p9.p9_1.p9_1_7")
+        choice p9_1_7_1 {
+          type = enum("Y" = "Yes", "N" = "No")
+          label = t("p9.p9_1.p9_1_7.p9_1_7_1")
+          render = "select"
+        }
+        group p9_1_7_2 {
+          label = t("p9.p9_1.p9_1_7.p9_1_7_2")
+          when = p9.p9_1.p9_1_7.p9_1_7_1 == "Y"
+          field p9_1_7_2_1 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_1")
+            render = "textarea"
+          }
+          choice p9_1_7_2_2 {
+            type = enum("Y" = "Yes", "N" = "No")
+            label = t("p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_2")
+            render = "select"
+          }
+          field p9_1_7_2_3 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_3")
+            when = p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_2 == "Y"
+            render = "textarea"
+          }
+          choice p9_1_7_2_4 {
+            type = enum("Y" = "Yes", "N" = "No")
+            label = t("p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_4")
+            render = "select"
+          }
+          field p9_1_7_2_5 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_5")
+            when = p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_4 == "Y"
+            render = "textarea"
+          }
+          field p9_1_7_2_6 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_6")
+            when = p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_4 == "N"
+            render = "textarea"
+          }
+          field p9_1_7_2_7 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_7")
+            render = "textarea"
+          }
+          field p9_1_7_2_8 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_8")
+            render = "textarea"
+          }
+          field p9_1_7_2_9 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_9")
+            render = "textarea"
+          }
+        }
+        choice p9_1_7_3 {
+          type = enum("Y" = "Yes", "N" = "No")
+          label = t("p9.p9_1.p9_1_7.p9_1_7_3")
+          render = "select"
+        }
+        group p9_1_7_31 {
+          label = t("p9.p9_1.p9_1_7.p9_1_7_31")
+          when = p9.p9_1.p9_1_7.p9_1_7_3 == "Y"
+          field p9_1_7_31_1 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_31.p9_1_7_31_1")
+            render = "textarea"
+          }
+          field p9_1_7_31_2 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_31.p9_1_7_31_2")
+            render = "textarea"
+          }
+          field p9_1_7_31_3 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_31.p9_1_7_31_3")
+            render = "textarea"
+          }
+          field p9_1_7_31_4 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_31.p9_1_7_31_4")
+            render = "textarea"
+          }
+          choice p9_1_7_31_5 {
+            type = enum("Y" = "Yes", "N" = "No")
+            label = t("p9.p9_1.p9_1_7.p9_1_7_31.p9_1_7_31_5")
+            render = "select"
+          }
+          choice p9_1_7_31_6 {
+            type = enum("Y" = "Yes", "N" = "No")
+            label = t("p9.p9_1.p9_1_7.p9_1_7_31.p9_1_7_31_6")
+            render = "select"
+          }
+          choice p9_1_7_31_7 {
+            type = enum("Y" = "Yes", "N" = "No")
+            label = t("p9.p9_1.p9_1_7.p9_1_7_31.p9_1_7_31_7")
+            render = "select"
+          }
+          choice p9_1_7_31_8 {
+            type = enum("Y" = "Yes", "N" = "No")
+            label = t("p9.p9_1.p9_1_7.p9_1_7_31.p9_1_7_31_8")
+            render = "select"
+          }
+        }
+        choice p9_1_7_4 {
+          type = enum("Y" = "Yes", "N" = "No")
+          label = t("p9.p9_1.p9_1_7.p9_1_7_4")
+          render = "select"
+        }
+        group p9_1_7_5 {
+          label = t("p9.p9_1.p9_1_7.p9_1_7_5")
+          when = p9.p9_1.p9_1_7.p9_1_7_4 == "Y"
+          group p9_1_7_5_1 {
+            label = t("p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_1")
+            field p9_1_7_5_1_1 {
+              type = string
+              label = t("p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_1.p9_1_7_5_1_1")
+              render = "textarea"
+            }
+          }
+          field p9_1_7_5_2 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_2")
+            render = "textarea"
+          }
+          group p9_1_7_5_3 {
+            label = t("p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3")
+            field p9_1_7_5_3_1 {
+              type = string
+              label = t("p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_1")
+              render = "textarea"
+            }
+            field p9_1_7_5_3_2 {
+              type = string
+              label = t("p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_2")
+              render = "textarea"
+            }
+            field p9_1_7_5_3_3 {
+              type = string
+              label = t("p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_3")
+              render = "textarea"
+            }
+            field p9_1_7_5_3_4 {
+              type = string
+              label = t("p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_4")
+              render = "textarea"
+            }
+            field p9_1_7_5_3_5 {
+              type = string
+              label = t("p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_5")
+              render = "textarea"
+            }
+            field p9_1_7_5_3_6 {
+              type = string
+              label = t("p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_6")
+              render = "textarea"
+            }
+            field p9_1_7_5_3_7 {
+              type = string
+              label = t("p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_7")
+              render = "textarea"
+            }
+            choice p9_1_7_5_3_8 {
+              type = enum("Y" = "Yes", "N" = "No")
+              label = t("p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_8")
+              render = "select"
+            }
+            group p9_1_7_5_3_9 {
+              label = t("p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_9")
+              when = p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_8 == "Y"
+              field p9_1_7_5_3_9_1 {
+                type = string
+                label = t("p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_9.p9_1_7_5_3_9_1")
+                render = "textarea"
+              }
+              field p9_1_7_5_3_9_2 {
+                type = string
+                label = t("p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_9.p9_1_7_5_3_9_2")
+                render = "textarea"
+              }
+              field p9_1_7_5_3_9_3 {
+                type = string
+                label = t("p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_9.p9_1_7_5_3_9_3")
+                render = "textarea"
+              }
+              field p9_1_7_5_3_9_4 {
+                type = string
+                label = t("p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_9.p9_1_7_5_3_9_4")
+                render = "textarea"
+              }
+            }
+          }
+        }
+        choice p9_1_7_6 {
+          type = enum("Y" = "Yes", "N" = "No")
+          label = t("p9.p9_1.p9_1_7.p9_1_7_6")
+          render = "select"
+        }
+        group p9_1_7_7 {
+          label = t("p9.p9_1.p9_1_7.p9_1_7_7")
+          when = p9.p9_1.p9_1_7.p9_1_7_6 == "Y"
+          field p9_1_7_7_1 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_7.p9_1_7_7_1")
+            render = "textarea"
+          }
+          field p9_1_7_7_2 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_7.p9_1_7_7_2")
+            render = "textarea"
+          }
+          field p9_1_7_7_3 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_7.p9_1_7_7_3")
+            render = "textarea"
+          }
+        }
+        choice p9_1_7_8 {
+          type = enum("Y" = "Yes", "N" = "No")
+          label = t("p9.p9_1.p9_1_7.p9_1_7_8")
+          render = "select"
+        }
+        group p9_1_7_9 {
+          label = t("p9.p9_1.p9_1_7.p9_1_7_9")
+          when = p9.p9_1.p9_1_7.p9_1_7_8 == "Y"
+          field p9_1_7_9_1 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_1")
+            render = "textarea"
+          }
+          field p9_1_7_9_2 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_2")
+            render = "textarea"
+          }
+          field p9_1_7_9_4 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_4")
+            render = "textarea"
+          }
+          field p9_1_7_9_5 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_5")
+            render = "textarea"
+          }
+          field p9_1_7_9_6 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_6")
+            render = "textarea"
+          }
+          field p9_1_7_9_7 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_7")
+            render = "textarea"
+          }
+          field p9_1_7_9_8 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_8")
+            render = "textarea"
+          }
+          field p9_1_7_9_9 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_9")
+            render = "textarea"
+          }
+          group p9_1_7_9_10 {
+            label = t("p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_10")
+            field p9_1_7_9_10_1 {
+              type = string
+              label = t("p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_10.p9_1_7_9_10_1")
+              render = "textarea"
+            }
+            field p9_1_7_9_10_2 {
+              type = string
+              label = t("p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_10.p9_1_7_9_10_2")
+              render = "textarea"
+            }
+            field p9_1_7_9_10_3 {
+              type = string
+              label = t("p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_10.p9_1_7_9_10_3")
+              render = "textarea"
+            }
+          }
+          field p9_1_7_9_11 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_11")
+            render = "textarea"
+          }
+          choice p9_1_7_9_12 {
+            type = enum("Y" = "Yes", "N" = "No")
+            label = t("p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_12")
+            render = "select"
+          }
+        }
+        choice p9_1_7_10 {
+          type = enum("Y" = "Yes", "N" = "No")
+          label = t("p9.p9_1.p9_1_7.p9_1_7_10")
+          render = "select"
+        }
+        group p9_1_7_11 {
+          label = t("p9.p9_1.p9_1_7.p9_1_7_11")
+          when = p9.p9_1.p9_1_7.p9_1_7_10 == "Y"
+          field p9_1_7_11_1 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_11.p9_1_7_11_1")
+            render = "textarea"
+          }
+          field p9_1_7_11_2 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_11.p9_1_7_11_2")
+            render = "textarea"
+          }
+          field p9_1_7_11_3 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_11.p9_1_7_11_3")
+            render = "textarea"
+          }
+          choice p9_1_7_11_4 {
+            type = enum("Y" = "Yes", "N" = "No")
+            label = t("p9.p9_1.p9_1_7.p9_1_7_11.p9_1_7_11_4")
+            render = "select"
+          }
+          field p9_1_7_11_6 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_11.p9_1_7_11_6")
+            render = "textarea"
+          }
+        }
+        choice p9_1_7_12 {
+          type = enum("Y" = "Yes", "N" = "No")
+          label = t("p9.p9_1.p9_1_7.p9_1_7_12")
+          render = "select"
+        }
+        group p9_1_7_13 {
+          label = t("p9.p9_1.p9_1_7.p9_1_7_13")
+          when = p9.p9_1.p9_1_7.p9_1_7_12 == "Y"
+          field p9_1_7_13_1 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_13.p9_1_7_13_1")
+            render = "textarea"
+          }
+          field p9_1_7_13_2 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_13.p9_1_7_13_2")
+            render = "textarea"
+          }
+          field p9_1_7_13_3 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_13.p9_1_7_13_3")
+            render = "textarea"
+          }
+          field p9_1_7_13_4 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_13.p9_1_7_13_4")
+            render = "textarea"
+          }
+          field p9_1_7_13_5 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_13.p9_1_7_13_5")
+            render = "textarea"
+          }
+          choice p9_1_7_13_6 {
+            type = enum("Y" = "Yes", "N" = "No")
+            label = t("p9.p9_1.p9_1_7.p9_1_7_13.p9_1_7_13_6")
+            render = "select"
+          }
+        }
+        choice p9_1_7_14 {
+          type = enum("Y" = "Yes", "N" = "No")
+          label = t("p9.p9_1.p9_1_7.p9_1_7_14")
+          render = "select"
+        }
+        group p9_1_7_15 {
+          label = t("p9.p9_1.p9_1_7.p9_1_7_15")
+          when = p9.p9_1.p9_1_7.p9_1_7_14 == "Y"
+          field p9_1_7_15_1 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_1")
+            render = "textarea"
+          }
+          field p9_1_7_15_2 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_2")
+            render = "textarea"
+          }
+          field p9_1_7_15_3 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_3")
+            render = "textarea"
+          }
+          field p9_1_7_15_4 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_4")
+            render = "textarea"
+          }
+          field p9_1_7_15_5 {
+            type = string
+            label = t("p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_5")
+            render = "textarea"
+          }
+          choice p9_1_7_15_6 {
+            type = enum("Y" = "Yes", "N" = "No")
+            label = t("p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_6")
+            render = "select"
+          }
+          group p9_1_7_15_7 {
+            label = t("p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_7")
+            when = p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_6 == "Y"
+            field p9_1_7_15_7_1 {
+              type = string
+              label = t("p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_7.p9_1_7_15_7_1")
+              render = "textarea"
+            }
+            field p9_1_7_15_7_2 {
+              type = string
+              label = t("p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_7.p9_1_7_15_7_2")
+              render = "textarea"
+            }
+            field p9_1_7_15_7_3 {
+              type = string
+              label = t("p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_7.p9_1_7_15_7_3")
+              render = "textarea"
+            }
+            choice p9_1_7_15_7_4 {
+              type = enum("Y" = "Yes", "N" = "No")
+              label = t("p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_7.p9_1_7_15_7_4")
+              render = "select"
+            }
+          }
+        }
+      }
+    }
+    group p9_2 {
+      label = t("p9.p9_2")
+      group p9_2_1 {
+        label = t("p9.p9_2.p9_2_1")
+        group p9_2_1_1 {
+          label = t("p9.p9_2.p9_2_1.p9_2_1_1")
+          section p9_2_1_1_help {
+            label = t("p9.p9_2.p9_2_1.p9_2_1_1.p9_2_1_1_help")
+          }
+        }
+        field p9_2_1_2 {
+          type = string
+          label = t("p9.p9_2.p9_2_1.p9_2_1_2")
+          render = "textarea"
+        }
+        field p9_2_1_3 {
+          type = string
+          label = t("p9.p9_2.p9_2_1.p9_2_1_3")
+          render = "textarea"
+        }
+        field p9_2_1_4 {
+          type = string
+          label = t("p9.p9_2.p9_2_1.p9_2_1_4")
+          render = "textarea"
+        }
+        field p9_2_1_5 {
+          type = string
+          label = t("p9.p9_2.p9_2_1.p9_2_1_5")
+          render = "textarea"
+        }
+      }
+    }
+    field p9_3 {
+      type = string
+      label = t("p9.p9_3")
+      render = "textarea"
+    }
+  }
+  group p10 {
+    label = t("p10")
+    group p10_1 {
+      label = t("p10.p10_1")
+      field p10_1_1 {
+        type = string
+        label = t("p10.p10_1.p10_1_1")
+        render = "textarea"
+      }
+      group p10_1_2 {
+        label = t("p10.p10_1.p10_1_2")
+        section p10_1_2_help {
+          label = t("p10.p10_1.p10_1_2.p10_1_2_help")
+        }
+      }
+      group p10_1_3 {
+        label = t("p10.p10_1.p10_1_3")
+        section p10_1_3_help {
+          label = t("p10.p10_1.p10_1_3.p10_1_3_help")
+        }
+      }
+      group p10_1_4 {
+        label = t("p10.p10_1.p10_1_4")
+        section p10_1_4_help {
+          label = t("p10.p10_1.p10_1_4.p10_1_4_help")
+        }
+      }
+      group p10_1_5 {
+        label = t("p10.p10_1.p10_1_5")
+        section p10_1_5_help {
+          label = t("p10.p10_1.p10_1_5.p10_1_5_help")
+        }
+      }
+      group p10_1_6 {
+        label = t("p10.p10_1.p10_1_6")
+        section p10_1_6_help {
+          label = t("p10.p10_1.p10_1_6.p10_1_6_help")
+        }
+      }
+      group p10_1_7 {
+        label = t("p10.p10_1.p10_1_7")
+        section p10_1_7_help {
+          label = t("p10.p10_1.p10_1_7.p10_1_7_help")
+        }
+      }
+      group p10_1_8 {
+        label = t("p10.p10_1.p10_1_8")
+        section p10_1_8_help {
+          label = t("p10.p10_1.p10_1_8.p10_1_8_help")
+        }
+      }
+      group p10_1_9 {
+        label = t("p10.p10_1.p10_1_9")
+        section p10_1_9_help {
+          label = t("p10.p10_1.p10_1_9.p10_1_9_help")
+        }
+      }
+      field p10_1_10 {
+        type = string
+        label = t("p10.p10_1.p10_1_10")
+        render = "textarea"
+      }
+      group p10_1_11 {
+        label = t("p10.p10_1.p10_1_11")
+        section p10_1_11_help {
+          label = t("p10.p10_1.p10_1_11.p10_1_11_help")
+        }
+      }
+      field p10_1_12 {
+        type = string
+        label = t("p10.p10_1.p10_1_12")
+        render = "textarea"
+      }
+      field p10_1_13 {
+        type = string
+        label = t("p10.p10_1.p10_1_13")
+        render = "textarea"
+      }
+      field p10_1_14 {
+        type = string
+        label = t("p10.p10_1.p10_1_14")
+        render = "textarea"
+      }
+      field p10_1_15 {
+        type = string
+        label = t("p10.p10_1.p10_1_15")
+        render = "textarea"
+      }
+      field p10_1_16 {
+        type = string
+        label = t("p10.p10_1.p10_1_16")
+        render = "textarea"
+      }
+      field p10_1_17 {
+        type = string
+        label = t("p10.p10_1.p10_1_17")
+        render = "textarea"
+      }
+      field p10_1_18 {
+        type = string
+        label = t("p10.p10_1.p10_1_18")
+        render = "textarea"
+      }
+    }
+    group p10_2 {
+      label = t("p10.p10_2")
+      field p10_2_1 {
+        type = string
+        label = t("p10.p10_2.p10_2_1")
+        render = "textarea"
+      }
+      field p10_2_2 {
+        type = string
+        label = t("p10.p10_2.p10_2_2")
+        render = "textarea"
+      }
+      field p10_2_3 {
+        type = string
+        label = t("p10.p10_2.p10_2_3")
+        render = "textarea"
+      }
+    }
+    group p10_3 {
+      label = t("p10.p10_3")
+      field p10_3_1 {
+        type = string
+        label = t("p10.p10_3.p10_3_1")
+        render = "textarea"
+      }
+      field p10_3_2 {
+        type = string
+        label = t("p10.p10_3.p10_3_2")
+        render = "textarea"
+      }
+      group p10_3_3 {
+        label = t("p10.p10_3.p10_3_3")
+        section p10_3_3_help {
+          label = t("p10.p10_3.p10_3_3.p10_3_3_help")
+        }
+      }
+    }
+    field p10_4 {
+      type = string
+      label = t("p10.p10_4")
+      render = "textarea"
+    }
+    field p10_5 {
+      type = string
+      label = t("p10.p10_5")
+      render = "textarea"
+    }
+  }
+  group p11 {
+    label = t("p11")
+    group p11_1 {
+      label = t("p11.p11_1")
+      section p11_1_help {
+        label = t("p11.p11_1.p11_1_help")
+      }
+    }
+    group p11_2 {
+      label = t("p11.p11_2")
+      field p11_2_1 {
+        type = string
+        label = t("p11.p11_2.p11_2_1")
+        render = "textarea"
+      }
+      field p11_2_2 {
+        type = string
+        label = t("p11.p11_2.p11_2_2")
+        render = "textarea"
+      }
+      field p11_2_3 {
+        type = string
+        label = t("p11.p11_2.p11_2_3")
+        render = "textarea"
+      }
+    }
+    group p11_3 {
+      label = t("p11.p11_3")
+      section p11_3_help {
+        label = t("p11.p11_3.p11_3_help")
+      }
+    }
+  }
+  group p12 {
+    label = t("p12")
+    group p12_1 {
+      label = t("p12.p12_1")
+      field p12_1_1 {
+        type = string
+        label = t("p12.p12_1.p12_1_1")
+        render = "textarea"
+      }
+      field p12_1_2 {
+        type = string
+        label = t("p12.p12_1.p12_1_2")
+        render = "textarea"
+      }
+    }
+    group p12_2 {
+      label = t("p12.p12_2")
+      field p12_2_1 {
+        type = string
+        label = t("p12.p12_2.p12_2_1")
+        render = "textarea"
+      }
+      field p12_2_2 {
+        type = string
+        label = t("p12.p12_2.p12_2_2")
+        render = "textarea"
+      }
+      field p12_2_3 {
+        type = string
+        label = t("p12.p12_2.p12_2_3")
+        render = "textarea"
+      }
+      field p12_2_4 {
+        type = string
+        label = t("p12.p12_2.p12_2_4")
+        render = "textarea"
+      }
+      field p12_2_5 {
+        type = string
+        label = t("p12.p12_2.p12_2_5")
+        render = "textarea"
+      }
+    }
+    field p12_3 {
+      type = string
+      label = t("p12.p12_3")
+      render = "textarea"
+    }
+    field p12_4 {
+      type = string
+      label = t("p12.p12_4")
+      render = "textarea"
+    }
+    field p12_5 {
+      type = string
+      label = t("p12.p12_5")
+      render = "textarea"
+    }
+    field p12_6 {
+      type = string
+      label = t("p12.p12_6")
+      render = "textarea"
+    }
+    field p12_7 {
+      type = string
+      label = t("p12.p12_7")
+      render = "textarea"
+    }
+    group p12_8 {
+      label = t("p12.p12_8")
+      section p12_8_help {
+        label = t("p12.p12_8.p12_8_help")
+      }
+    }
+    field p12_9 {
+      type = string
+      label = t("p12.p12_9")
+      render = "textarea"
+    }
+    group p12_10 {
+      label = t("p12.p12_10")
+      section p12_10_help {
+        label = t("p12.p12_10.p12_10_help")
+      }
+    }
+  }
+  group p13 {
+    label = t("p13")
+    field p13_1 {
+      type = string
+      label = t("p13.p13_1")
+      render = "textarea"
+    }
+    field p13_2 {
+      type = string
+      label = t("p13.p13_2")
+      render = "textarea"
+    }
+    field p13_3 {
+      type = array(0..100) of string
+      label = t("p13.p13_3")
+    }
+    field p13_4 {
+      type = string
+      label = t("p13.p13_4")
+      render = "textarea"
+    }
+    field p13_5 {
+      type = string
+      label = t("p13.p13_5")
+      render = "textarea"
+    }
+    field p13_6 {
+      type = string
+      label = t("p13.p13_6")
+      render = "textarea"
+    }
+    group p13_7 {
+      label = t("p13.p13_7")
+      field p13_7_1 {
+        type = array(0..100) of string
+        label = t("p13.p13_7.p13_7_1")
+      }
+      field p13_7_2 {
+        type = string
+        label = t("p13.p13_7.p13_7_2")
+        render = "textarea"
+      }
+    }
+    repeat p13_15 {
+      label = t("p13.p13_15")
+      max = 100
+      section p13_15_help {
+        label = t("p13.p13_15.p13_15_help")
+      }
+      field p13_15_1 {
+        type = string
+        label = t("p13.p13_15.p13_15_1")
+      }
+      field p13_15_2 {
+        type = file("application/octet-stream")
+        label = t("p13.p13_15.p13_15_2")
+      }
+    }
+  }
+  group p14 {
+    label = t("p14")
+    section p14_help {
+      label = t("p14.p14_help")
+    }
+    group p14_1 {
+      label = t("p14.p14_1")
+      group p14_1_1 {
+        label = t("p14.p14_1.p14_1_1")
+        section p14_1_1_help {
+          label = t("p14.p14_1.p14_1_1.p14_1_1_help")
+        }
+      }
+      group p14_1_2 {
+        label = t("p14.p14_1.p14_1_2")
+        section p14_1_2_help {
+          label = t("p14.p14_1.p14_1_2.p14_1_2_help")
+        }
+      }
+      group p14_1_3 {
+        label = t("p14.p14_1.p14_1_3")
+        section p14_1_3_help {
+          label = t("p14.p14_1.p14_1_3.p14_1_3_help")
+        }
+      }
+    }
+    group p14_2 {
+      label = t("p14.p14_2")
+      group p14_2_1 {
+        label = t("p14.p14_2.p14_2_1")
+        section p14_2_1_help {
+          label = t("p14.p14_2.p14_2_1.p14_2_1_help")
+        }
+      }
+      group p14_2_2 {
+        label = t("p14.p14_2.p14_2_2")
+        section p14_2_2_help {
+          label = t("p14.p14_2.p14_2_2.p14_2_2_help")
+        }
+      }
+      group p14_2_3 {
+        label = t("p14.p14_2.p14_2_3")
+        section p14_2_3_help {
+          label = t("p14.p14_2.p14_2_3.p14_2_3_help")
+        }
+      }
+    }
+    field p14_3 {
+      type = string
+      label = t("p14.p14_3")
+      render = "textarea"
+    }
+    group p14_4 {
+      label = t("p14.p14_4")
+      group p14_4_1 {
+        label = t("p14.p14_4.p14_4_1")
+        group p14_4_1_1 {
+          label = t("p14.p14_4.p14_4_1.p14_4_1_1")
+          section p14_4_1_1_help {
+            label = t("p14.p14_4.p14_4_1.p14_4_1_1.p14_4_1_1_help")
+          }
+        }
+        group p14_4_1_2 {
+          label = t("p14.p14_4.p14_4_1.p14_4_1_2")
+          section p14_4_1_2_help {
+            label = t("p14.p14_4.p14_4_1.p14_4_1_2.p14_4_1_2_help")
+          }
+        }
+        group p14_4_1_3 {
+          label = t("p14.p14_4.p14_4_1.p14_4_1_3")
+          section p14_4_1_3_help {
+            label = t("p14.p14_4.p14_4_1.p14_4_1_3.p14_4_1_3_help")
+          }
+        }
+        group p14_4_1_4 {
+          label = t("p14.p14_4.p14_4_1.p14_4_1_4")
+          section p14_4_1_4_help {
+            label = t("p14.p14_4.p14_4_1.p14_4_1_4.p14_4_1_4_help")
+          }
+        }
+      }
+      field p14_4_2 {
+        type = string
+        label = t("p14.p14_4.p14_4_2")
+        render = "textarea"
+      }
+      field p14_4_3 {
+        type = string
+        label = t("p14.p14_4.p14_4_3")
+        render = "textarea"
+      }
+      field p14_4_4 {
+        type = string
+        label = t("p14.p14_4.p14_4_4")
+        render = "textarea"
+      }
+      group p14_4_5 {
+        label = t("p14.p14_4.p14_4_5")
+        section p14_4_5_help {
+          label = t("p14.p14_4.p14_4_5.p14_4_5_help")
+        }
+      }
+      group p14_4_6 {
+        label = t("p14.p14_4.p14_4_6")
+        section p14_4_6_help {
+          label = t("p14.p14_4.p14_4_6.p14_4_6_help")
+        }
+      }
+    }
+    field p14_5 {
+      type = string
+      label = t("p14.p14_5")
+      render = "textarea"
+    }
+    field p14_6 {
+      type = string
+      label = t("p14.p14_6")
+      render = "textarea"
+    }
+  }
+  group p15 {
+    label = t("p15")
+    field p15_1 {
+      type = string
+      label = t("p15.p15_1")
+      render = "textarea"
+    }
+    group p15_2 {
+      label = t("p15.p15_2")
+      section p15_2_help {
+        label = t("p15.p15_2.p15_2_help")
+      }
+    }
+    group p15_3 {
+      label = t("p15.p15_3")
+      section p15_3_help {
+        label = t("p15.p15_3.p15_3_help")
+      }
+    }
+    field p15_4 {
+      type = string
+      label = t("p15.p15_4")
+      render = "textarea"
+    }
+    group p15_5 {
+      label = t("p15.p15_5")
+      section p15_5_help {
+        label = t("p15.p15_5.p15_5_help")
+      }
+    }
+    group p15_6 {
+      label = t("p15.p15_6")
+      field p15_6_1 {
+        type = string
+        label = t("p15.p15_6.p15_6_1")
+        render = "textarea"
+      }
+      field p15_6_2 {
+        type = string
+        label = t("p15.p15_6.p15_6_2")
+        render = "textarea"
+      }
+      field p15_6_3 {
+        type = string
+        label = t("p15.p15_6.p15_6_3")
+        render = "textarea"
+      }
+      group p15_6_4 {
+        label = t("p15.p15_6.p15_6_4")
+        section p15_6_4_help {
+          label = t("p15.p15_6.p15_6_4.p15_6_4_help")
+        }
+      }
+      field p15_6_5 {
+        type = string
+        label = t("p15.p15_6.p15_6_5")
+        render = "textarea"
+      }
+      field p15_6_6 {
+        type = string
+        label = t("p15.p15_6.p15_6_6")
+        render = "textarea"
+      }
+      group p15_6_7 {
+        label = t("p15.p15_6.p15_6_7")
+        field p15_6_7_1 {
+          type = string
+          label = t("p15.p15_6.p15_6_7.p15_6_7_1")
+          render = "textarea"
+        }
+        field p15_6_7_2 {
+          type = string
+          label = t("p15.p15_6.p15_6_7.p15_6_7_2")
+          render = "textarea"
+        }
+      }
+      field p15_6_8 {
+        type = string
+        label = t("p15.p15_6.p15_6_8")
+        render = "textarea"
+      }
+      field p15_6_9 {
+        type = string
+        label = t("p15.p15_6.p15_6_9")
+        render = "textarea"
+      }
+      field p15_6_10 {
+        type = string
+        label = t("p15.p15_6.p15_6_10")
+        render = "textarea"
+      }
+      field p15_6_11 {
+        type = string
+        label = t("p15.p15_6.p15_6_11")
+        render = "textarea"
+      }
+      field p15_6_12 {
+        type = string
+        label = t("p15.p15_6.p15_6_12")
+        render = "textarea"
+      }
+    }
+    group p15_7 {
+      label = t("p15.p15_7")
+      section p15_7_help {
+        label = t("p15.p15_7.p15_7_help")
+      }
+    }
+    group p15_8 {
+      label = t("p15.p15_8")
+      field p15_8_1 {
+        type = string
+        label = t("p15.p15_8.p15_8_1")
+        render = "textarea"
+      }
+      field p15_8_2 {
+        type = string
+        label = t("p15.p15_8.p15_8_2")
+        render = "textarea"
+      }
+      field p15_8_3 {
+        type = string
+        label = t("p15.p15_8.p15_8_3")
+        render = "textarea"
+      }
+    }
+  }
+  group p16 {
+    label = t("p16")
+    group p16_1 {
+      label = t("p16.p16_1")
+      field p16_1_1 {
+        type = string
+        label = t("p16.p16_1.p16_1_1")
+        render = "textarea"
+      }
+      field p16_1_2 {
+        type = string
+        label = t("p16.p16_1.p16_1_2")
+        render = "textarea"
+      }
+      field p16_1_3 {
+        type = string
+        label = t("p16.p16_1.p16_1_3")
+        render = "textarea"
+      }
+      group p16_1_4 {
+        label = t("p16.p16_1.p16_1_4")
+        field p16_1_4_1 {
+          type = string
+          label = t("p16.p16_1.p16_1_4.p16_1_4_1")
+          render = "textarea"
+        }
+        group p16_1_4_2 {
+          label = t("p16.p16_1.p16_1_4.p16_1_4_2")
+          field p16_1_4_2_1 {
+            type = string
+            label = t("p16.p16_1.p16_1_4.p16_1_4_2.p16_1_4_2_1")
+            render = "textarea"
+          }
+          field p16_1_4_2_2 {
+            type = string
+            label = t("p16.p16_1.p16_1_4.p16_1_4_2.p16_1_4_2_2")
+            render = "textarea"
+          }
+          field p16_1_4_2_3 {
+            type = string
+            label = t("p16.p16_1.p16_1_4.p16_1_4_2.p16_1_4_2_3")
+            render = "textarea"
+          }
+          field p16_1_4_2_4 {
+            type = string
+            label = t("p16.p16_1.p16_1_4.p16_1_4_2.p16_1_4_2_4")
+            render = "textarea"
+          }
+          field p16_1_4_2_5 {
+            type = string
+            label = t("p16.p16_1.p16_1_4.p16_1_4_2.p16_1_4_2_5")
+            render = "textarea"
+          }
+          group p16_1_4_2_6 {
+            label = t("p16.p16_1.p16_1_4.p16_1_4_2.p16_1_4_2_6")
+            field p16_1_4_2_6_1 {
+              type = string
+              label = t("p16.p16_1.p16_1_4.p16_1_4_2.p16_1_4_2_6.p16_1_4_2_6_1")
+              render = "textarea"
+            }
+          }
+        }
+        field p16_1_4_3 {
+          type = string
+          label = t("p16.p16_1.p16_1_4.p16_1_4_3")
+          render = "textarea"
+        }
+      }
+      group p16_1_5 {
+        label = t("p16.p16_1.p16_1_5")
+        field p16_1_5_1 {
+          type = string
+          label = t("p16.p16_1.p16_1_5.p16_1_5_1")
+          render = "textarea"
+        }
+        field p16_1_5_2 {
+          type = string
+          label = t("p16.p16_1.p16_1_5.p16_1_5_2")
+          render = "textarea"
+        }
+        field p16_1_5_3 {
+          type = string
+          label = t("p16.p16_1.p16_1_5.p16_1_5_3")
+          render = "textarea"
+        }
+        field p16_1_5_4 {
+          type = string
+          label = t("p16.p16_1.p16_1_5.p16_1_5_4")
+          render = "textarea"
+        }
+      }
+      field p16_1_6 {
+        type = string
+        label = t("p16.p16_1.p16_1_6")
+        render = "textarea"
+      }
+      field p16_1_7 {
+        type = string
+        label = t("p16.p16_1.p16_1_7")
+        render = "textarea"
+      }
+      repeat p16_1_8 {
+        label = t("p16.p16_1.p16_1_8")
+        max = 100
+        group p16_1_8_1 {
+          label = t("p16.p16_1.p16_1_8.p16_1_8_1")
+          section p16_1_8_1_help {
+            label = t("p16.p16_1.p16_1_8.p16_1_8_1.p16_1_8_1_help")
+          }
+        }
+        group p16_1_8_2 {
+          label = t("p16.p16_1.p16_1_8.p16_1_8_2")
+          section p16_1_8_2_help {
+            label = t("p16.p16_1.p16_1_8.p16_1_8_2.p16_1_8_2_help")
+          }
+        }
+        field p16_1_8_3 {
+          type = string
+          label = t("p16.p16_1.p16_1_8.p16_1_8_3")
+        }
+        field p16_1_8_4 {
+          type = string
+          label = t("p16.p16_1.p16_1_8.p16_1_8_4")
+          render = "textarea"
+        }
+        section p16_1_8_help {
+          label = t("p16.p16_1.p16_1_8.p16_1_8_help")
+        }
+      }
+      field p16_1_9 {
+        type = string
+        label = t("p16.p16_1.p16_1_9")
+        render = "textarea"
+      }
+      field p16_1_10 {
+        type = string
+        label = t("p16.p16_1.p16_1_10")
+        render = "textarea"
+      }
+      field p16_1_11 {
+        type = string
+        label = t("p16.p16_1.p16_1_11")
+        render = "textarea"
+      }
+      group p16_1_12 {
+        label = t("p16.p16_1.p16_1_12")
+        field p16_1_12_1 {
+          type = string
+          label = t("p16.p16_1.p16_1_12.p16_1_12_1")
+          render = "textarea"
+        }
+        field p16_1_12_2 {
+          type = string
+          label = t("p16.p16_1.p16_1_12.p16_1_12_2")
+          render = "textarea"
+        }
+        field p16_1_12_3 {
+          type = string
+          label = t("p16.p16_1.p16_1_12.p16_1_12_3")
+          render = "textarea"
+        }
+        group p16_1_12_4 {
+          label = t("p16.p16_1.p16_1_12.p16_1_12_4")
+          field p16_1_12_4_1 {
+            type = string
+            label = t("p16.p16_1.p16_1_12.p16_1_12_4.p16_1_12_4_1")
+            render = "textarea"
+          }
+          field p16_1_12_4_2 {
+            type = string
+            label = t("p16.p16_1.p16_1_12.p16_1_12_4.p16_1_12_4_2")
+            render = "textarea"
+          }
+          field p16_1_12_4_3 {
+            type = string
+            label = t("p16.p16_1.p16_1_12.p16_1_12_4.p16_1_12_4_3")
+            render = "textarea"
+          }
+        }
+      }
+      field p16_1_13 {
+        type = string
+        label = t("p16.p16_1.p16_1_13")
+        render = "textarea"
+      }
+      field p16_1_14 {
+        type = string
+        label = t("p16.p16_1.p16_1_14")
+        render = "textarea"
+      }
+      field p16_1_15 {
+        type = string
+        label = t("p16.p16_1.p16_1_15")
+        render = "textarea"
+      }
+      field p16_1_16 {
+        type = string
+        label = t("p16.p16_1.p16_1_16")
+        render = "textarea"
+      }
+      field p16_1_17 {
+        type = string
+        label = t("p16.p16_1.p16_1_17")
+        render = "textarea"
+      }
+    }
+    group p16_2 {
+      label = t("p16.p16_2")
+      field p16_2_1 {
+        type = string
+        label = t("p16.p16_2.p16_2_1")
+        render = "textarea"
+      }
+      group p16_2_2 {
+        label = t("p16.p16_2.p16_2_2")
+        section p16_2_2_help {
+          label = t("p16.p16_2.p16_2_2.p16_2_2_help")
+        }
+      }
+    }
+    field p16_3 {
+      type = string
+      label = t("p16.p16_3")
+      render = "textarea"
+    }
+    field p16_4 {
+      type = string
+      label = t("p16.p16_4")
+      render = "textarea"
+    }
+    repeat p16_5 {
+      label = t("p16.p16_5")
+      max = 100
+      field p16_5_1 {
+        type = string
+        label = t("p16.p16_5.p16_5_1")
+      }
+      group p16_5_2 {
+        label = t("p16.p16_5.p16_5_2")
+        section p16_5_2_help {
+          label = t("p16.p16_5.p16_5_2.p16_5_2_help")
+        }
+      }
+    }
+  }
+  group p17 {
+    label = t("p17")
+    group p17_1 {
+      label = t("p17.p17_1")
+      field p17_1_1 {
+        type = string
+        label = t("p17.p17_1.p17_1_1")
+        render = "textarea"
+      }
+    }
+    group p17_2 {
+      label = t("p17.p17_2")
+      field p17_2_1 {
+        type = string
+        label = t("p17.p17_2.p17_2_1")
+        render = "textarea"
+      }
+    }
+    group p17_3 {
+      label = t("p17.p17_3")
+      field p17_3_1 {
+        type = string
+        label = t("p17.p17_3.p17_3_1")
+        render = "textarea"
+      }
+      field p17_3_2 {
+        type = string
+        label = t("p17.p17_3.p17_3_2")
+        render = "textarea"
+      }
+      field p17_3_3 {
+        type = string
+        label = t("p17.p17_3.p17_3_3")
+        render = "textarea"
+      }
+      field p17_3_4 {
+        type = string
+        label = t("p17.p17_3.p17_3_4")
+        render = "textarea"
+      }
+      choice p17_3_5 {
+        type = enum("Y" = "Yes", "N" = "No")
+        label = t("p17.p17_3.p17_3_5")
+        render = "select"
+      }
+    }
+    group p17_4 {
+      label = t("p17.p17_4")
+      choice p17_4_1 {
+        type = enum("Y" = "Yes", "N" = "No")
+        label = t("p17.p17_4.p17_4_1")
+        render = "select"
+      }
+      choice p17_4_2 {
+        type = enum("Y" = "Yes", "N" = "No")
+        label = t("p17.p17_4.p17_4_2")
+        render = "select"
+      }
+    }
+    group p17_5 {
+      label = t("p17.p17_5")
+      choice p17_5_1 {
+        type = enum("Y" = "Yes", "N" = "No")
+        label = t("p17.p17_5.p17_5_1")
+        render = "select"
+      }
+      group p17_5_2 {
+        label = t("p17.p17_5.p17_5_2")
+        when = p17.p17_5.p17_5_1 == "Y"
+        field p17_5_2_1 {
+          type = string
+          label = t("p17.p17_5.p17_5_2.p17_5_2_1")
+          render = "textarea"
+        }
+        field p17_5_2_2 {
+          type = string
+          label = t("p17.p17_5.p17_5_2.p17_5_2_2")
+          render = "textarea"
+        }
+        field p17_5_2_3 {
+          type = string
+          label = t("p17.p17_5.p17_5_2.p17_5_2_3")
+          render = "textarea"
+        }
+        field p17_5_2_4 {
+          type = string
+          label = t("p17.p17_5.p17_5_2.p17_5_2_4")
+          render = "textarea"
+        }
+      }
+    }
+    group p17_6 {
+      label = t("p17.p17_6")
+      field p17_6_1 {
+        type = string
+        label = t("p17.p17_6.p17_6_1")
+        render = "textarea"
+      }
+      group p17_6_2 {
+        label = t("p17.p17_6.p17_6_2")
+        field ExternalDataFor_p17_6_2_1 {
+          type = array(0..100) of string
+          label = t("p17.p17_6.p17_6_2.ExternalDataFor_p17_6_2_1")
+        }
+        field p17_6_2_1 {
+          type = array(0..100) of string
+          label = t("p17.p17_6.p17_6_2.p17_6_2_1")
+          render = "select"
+        }
+        field p17_6_2_2 {
+          type = string
+          label = t("p17.p17_6.p17_6_2.p17_6_2_2")
+        }
+      }
+      field p17_6_3 {
+        type = string
+        label = t("p17.p17_6.p17_6_3")
+        render = "textarea"
+      }
+      field p17_6_4 {
+        type = string
+        label = t("p17.p17_6.p17_6_4")
+        render = "textarea"
+      }
+      field p17_6_5 {
+        type = string
+        label = t("p17.p17_6.p17_6_5")
+        render = "textarea"
+      }
+      field p17_6_6 {
+        type = string
+        label = t("p17.p17_6.p17_6_6")
+        render = "textarea"
+      }
+      group p17_6_7 {
+        label = t("p17.p17_6.p17_6_7")
+        field p17_6_7_1 {
+          type = string
+          label = t("p17.p17_6.p17_6_7.p17_6_7_1")
+          render = "textarea"
+        }
+        field p17_6_7_2 {
+          type = string
+          label = t("p17.p17_6.p17_6_7.p17_6_7_2")
+          render = "textarea"
+        }
+      }
+      field p17_6_8 {
+        type = string
+        label = t("p17.p17_6.p17_6_8")
+        render = "textarea"
+      }
+      group p17_6_9 {
+        label = t("p17.p17_6.p17_6_9")
+        field p17_6_9_1 {
+          type = string
+          label = t("p17.p17_6.p17_6_9.p17_6_9_1")
+          render = "textarea"
+        }
+        field p17_6_9_2 {
+          type = string
+          label = t("p17.p17_6.p17_6_9.p17_6_9_2")
+          render = "textarea"
+        }
+        field p17_6_9_3 {
+          type = string
+          label = t("p17.p17_6.p17_6_9.p17_6_9_3")
+          render = "textarea"
+        }
+      }
+      field p17_6_10 {
+        type = string
+        label = t("p17.p17_6.p17_6_10")
+        render = "textarea"
+      }
+      field p17_6_11 {
+        type = string
+        label = t("p17.p17_6.p17_6_11")
+        render = "textarea"
+      }
+    }
+    field p17_7 {
+      type = string
+      label = t("p17.p17_7")
+      render = "textarea"
+    }
+  }
+  group p18 {
+    label = t("p18")
+    field p18_1 {
+      type = string
+      label = t("p18.p18_1")
+      render = "textarea"
+    }
+    field p18_2 {
+      type = string
+      label = t("p18.p18_2")
+      render = "textarea"
+    }
+    field p18_3 {
+      type = string
+      label = t("p18.p18_3")
+      render = "textarea"
+    }
+    field p18_4 {
+      type = string
+      label = t("p18.p18_4")
+      render = "textarea"
+    }
+  }
+  group p19 {
+    label = t("p19")
+    field p19_1 {
+      type = string
+      label = t("p19.p19_1")
+      render = "textarea"
+    }
+    group p19_2 {
+      label = t("p19.p19_2")
+      field p19_2_1 {
+        type = string
+        label = t("p19.p19_2.p19_2_1")
+      }
+      field p19_2_2 {
+        type = file("application/octet-stream")
+        label = t("p19.p19_2.p19_2_2")
+      }
+      section p19_2_help {
+        label = t("p19.p19_2.p19_2_help")
+      }
+    }
+  }
+  group p25 {
+    label = t("p25")
+    repeat p25_1 {
+      label = t("p25.p25_1")
+      max = 100
+      field p25_1_1 {
+        type = string
+        label = t("p25.p25_1.p25_1_1")
+      }
+      field p25_1_2 {
+        type = file("application/octet-stream")
+        label = t("p25.p25_1.p25_1_2")
+      }
+      section p25_1_help {
+        label = t("p25.p25_1.p25_1_help")
+      }
+    }
+  }
+  group ADMIN00 {
+    label = t("ADMIN00")
+    field ADMIN01 {
+      type = string
+      label = t("ADMIN00.ADMIN01")
+      default = "p"
+    }
+    field ADMIN02 {
+      type = string
+      label = t("ADMIN00.ADMIN02")
+      default = "temporarily unavailable"
+    }
+    field ADMIN03 {
+      type = string
+      label = t("ADMIN00.ADMIN03")
+      default = "temporarily unavailable"
+    }
+    field ADMIN04 {
+      type = string
+      label = t("ADMIN00.ADMIN04")
+    }
+  }
+  output {
+    p1.p1_3: enum("Y" = "Yes", "N" = "No")
+    p1.p1_61.p1_61_3: string
+    p1.p1_61.p1_61_4.p1_61_4_1: string
+    p1.p1_61.p1_61_4.p1_61_4_2: string
+    p1.p1_61.p1_61_4.p1_61_4_3: string
+    p1.p1_61.p1_61_4.p1_61_4_4: string
+    p1.p1_61.p1_61_4.p1_61_4_5: string
+    p1.p1_61.p1_61_6: string
+    p1.p1_8: array
+    p1.p1_10.ExternalDataFor_p1_10_1_1: array(0..100) of string
+    p1.p1_10.p1_10_1: array
+    p1.p1_13: string
+    p1.p1_14: string
+    p1.p1_15: string
+    p1.p1_18.ExternalDataFor_p1_18_1_1: array(0..100) of string
+    p1.p1_18.p1_18_1: array
+    p1.p1_19.ExternalDataFor_p1_19_1_1: array(0..100) of string
+    p1.p1_19.p1_19_1: array
+    p1.p1_20.p1_20_4: string
+    p1.p1_20.p1_20_5.p1_20_5_1: string
+    p1.p1_20.p1_20_5.p1_20_5_2: string
+    p1.p1_20.p1_20_5.p1_20_5_3: string
+    p1.p1_20.p1_20_5.p1_20_5_4: string
+    p1.p1_20.p1_20_5.p1_20_5_5: string
+    p1.p1_21: string
+    p1.p1_23: string
+    p1.p1_24: date
+    p2: array
+    p3.p3_1.p3_1_1: string
+    p3.p3_1.p3_1_2: string
+    p3.p3_2.p3_2_1: file("application/octet-stream")
+    p3.p3_3.p3_3_3.p3_3_3_1: string
+    p3.p3_3.p3_3_3.p3_3_3_2: file("application/octet-stream")
+    p4.p4_1.p4_1_3: string
+    p4.p4_1.p4_1_4: enum("Y" = "Yes", "N" = "No")
+    p4.p4_1.p4_1_6.p4_1_6_1: string
+    p4.p4_1.p4_1_6.p4_1_6_2: string
+    p4.p4_1.p4_1_6.p4_1_6_3.p4_1_6_3_1: string
+    p4.p4_1.p4_1_6.p4_1_6_3.p4_1_6_3_2: string
+    p4.p4_1.p4_1_6.p4_1_6_3.p4_1_6_3_3: string
+    p4.p4_1.p4_1_7: enum("Y" = "Yes", "N" = "No")
+    p4.p4_1.p4_1_8.p4_1_8_1: string
+    p4.p4_1.p4_1_8.p4_1_8_2: enum("Y" = "Yes", "N" = "No")
+    p4.p4_1.p4_1_8.p4_1_8_3: enum("Y" = "Yes", "N" = "No")
+    p4.p4_1.p4_1_8.p4_1_8_4: string
+    p4.p4_3.p4_3_1.p4_3_1_1: string
+    p4.p4_3.p4_3_1.p4_3_1_2: string
+    p4.p4_3.p4_3_1.p4_3_1_3: string
+    p4.p4_3.p4_3_1.p4_3_1_4: string
+    p4.p4_3.p4_3_1.p4_3_1_5: enum("Y" = "Yes", "N" = "No")
+    p4.p4_3.p4_3_1.p4_3_1_6.p4_3_1_6_1: string
+    p4.p4_3.p4_3_1.p4_3_1_6.p4_3_1_6_2: string
+    p4.p4_3.p4_3_1.p4_3_1_6.p4_3_1_6_3: string
+    p4.p4_3.p4_3_1.p4_3_1_7: string
+    p4.p4_3.p4_3_2.p4_3_2_2: string
+    p4.p4_3.p4_3_2.p4_3_2_3: string
+    p4.p4_3.p4_3_2.p4_3_2_4: string
+    p4.p4_3.p4_3_3.p4_3_3_1: string
+    p4.p4_3.p4_3_3.p4_3_3_2: string
+    p4.p4_3.p4_3_3.p4_3_3_3: string
+    p4.p4_3.p4_3_3.p4_3_3_4: string
+    p5.p5_1: string
+    p6.p6_4: string
+    p6.p6_5: string
+    p6.p6_6: string
+    p7.p7_3: string
+    p7.p7_6: string
+    p7.p7_7: string
+    p7.p7_8: string
+    p7.p7_9: string
+    p7.p7_10: string
+    p7.p7_11: string
+    p7.p7_15: array
+    p8.p8_1.p8_1_1: string
+    p8.p8_1.p8_1_2: string
+    p8.p8_1.p8_1_3: integer
+    p8.p8_1.p8_1_4: integer
+    p8.p8_1.p8_1_5: integer
+    p8.p8_1.p8_1_6: integer
+    p9.p9_1.p9_1_1.p9_1_1_1: array
+    p9.p9_1.p9_1_1.p9_1_1_2: array
+    p9.p9_1.p9_1_2: string
+    p9.p9_1.p9_1_3: string
+    p9.p9_1.p9_1_4: enum("Y" = "Yes", "N" = "No")
+    p9.p9_1.p9_1_7.p9_1_7_1: enum("Y" = "Yes", "N" = "No")
+    p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_1: string
+    p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_2: enum("Y" = "Yes", "N" = "No")
+    p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_3: string
+    p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_4: enum("Y" = "Yes", "N" = "No")
+    p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_5: string
+    p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_6: string
+    p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_7: string
+    p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_8: string
+    p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_9: string
+    p9.p9_1.p9_1_7.p9_1_7_3: enum("Y" = "Yes", "N" = "No")
+    p9.p9_1.p9_1_7.p9_1_7_31.p9_1_7_31_1: string
+    p9.p9_1.p9_1_7.p9_1_7_31.p9_1_7_31_2: string
+    p9.p9_1.p9_1_7.p9_1_7_31.p9_1_7_31_3: string
+    p9.p9_1.p9_1_7.p9_1_7_31.p9_1_7_31_4: string
+    p9.p9_1.p9_1_7.p9_1_7_31.p9_1_7_31_5: enum("Y" = "Yes", "N" = "No")
+    p9.p9_1.p9_1_7.p9_1_7_31.p9_1_7_31_6: enum("Y" = "Yes", "N" = "No")
+    p9.p9_1.p9_1_7.p9_1_7_31.p9_1_7_31_7: enum("Y" = "Yes", "N" = "No")
+    p9.p9_1.p9_1_7.p9_1_7_31.p9_1_7_31_8: enum("Y" = "Yes", "N" = "No")
+    p9.p9_1.p9_1_7.p9_1_7_4: enum("Y" = "Yes", "N" = "No")
+    p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_1.p9_1_7_5_1_1: string
+    p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_2: string
+    p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_1: string
+    p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_2: string
+    p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_3: string
+    p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_4: string
+    p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_5: string
+    p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_6: string
+    p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_7: string
+    p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_8: enum("Y" = "Yes", "N" = "No")
+    p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_9.p9_1_7_5_3_9_1: string
+    p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_9.p9_1_7_5_3_9_2: string
+    p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_9.p9_1_7_5_3_9_3: string
+    p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_9.p9_1_7_5_3_9_4: string
+    p9.p9_1.p9_1_7.p9_1_7_6: enum("Y" = "Yes", "N" = "No")
+    p9.p9_1.p9_1_7.p9_1_7_7.p9_1_7_7_1: string
+    p9.p9_1.p9_1_7.p9_1_7_7.p9_1_7_7_2: string
+    p9.p9_1.p9_1_7.p9_1_7_7.p9_1_7_7_3: string
+    p9.p9_1.p9_1_7.p9_1_7_8: enum("Y" = "Yes", "N" = "No")
+    p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_1: string
+    p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_2: string
+    p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_4: string
+    p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_5: string
+    p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_6: string
+    p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_7: string
+    p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_8: string
+    p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_9: string
+    p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_10.p9_1_7_9_10_1: string
+    p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_10.p9_1_7_9_10_2: string
+    p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_10.p9_1_7_9_10_3: string
+    p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_11: string
+    p9.p9_1.p9_1_7.p9_1_7_9.p9_1_7_9_12: enum("Y" = "Yes", "N" = "No")
+    p9.p9_1.p9_1_7.p9_1_7_10: enum("Y" = "Yes", "N" = "No")
+    p9.p9_1.p9_1_7.p9_1_7_11.p9_1_7_11_1: string
+    p9.p9_1.p9_1_7.p9_1_7_11.p9_1_7_11_2: string
+    p9.p9_1.p9_1_7.p9_1_7_11.p9_1_7_11_3: string
+    p9.p9_1.p9_1_7.p9_1_7_11.p9_1_7_11_4: enum("Y" = "Yes", "N" = "No")
+    p9.p9_1.p9_1_7.p9_1_7_11.p9_1_7_11_6: string
+    p9.p9_1.p9_1_7.p9_1_7_12: enum("Y" = "Yes", "N" = "No")
+    p9.p9_1.p9_1_7.p9_1_7_13.p9_1_7_13_1: string
+    p9.p9_1.p9_1_7.p9_1_7_13.p9_1_7_13_2: string
+    p9.p9_1.p9_1_7.p9_1_7_13.p9_1_7_13_3: string
+    p9.p9_1.p9_1_7.p9_1_7_13.p9_1_7_13_4: string
+    p9.p9_1.p9_1_7.p9_1_7_13.p9_1_7_13_5: string
+    p9.p9_1.p9_1_7.p9_1_7_13.p9_1_7_13_6: enum("Y" = "Yes", "N" = "No")
+    p9.p9_1.p9_1_7.p9_1_7_14: enum("Y" = "Yes", "N" = "No")
+    p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_1: string
+    p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_2: string
+    p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_3: string
+    p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_4: string
+    p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_5: string
+    p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_6: enum("Y" = "Yes", "N" = "No")
+    p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_7.p9_1_7_15_7_1: string
+    p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_7.p9_1_7_15_7_2: string
+    p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_7.p9_1_7_15_7_3: string
+    p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_7.p9_1_7_15_7_4: enum("Y" = "Yes", "N" = "No")
+    p9.p9_2.p9_2_1.p9_2_1_2: string
+    p9.p9_2.p9_2_1.p9_2_1_3: string
+    p9.p9_2.p9_2_1.p9_2_1_4: string
+    p9.p9_2.p9_2_1.p9_2_1_5: string
+    p9.p9_3: string
+    p10.p10_1.p10_1_1: string
+    p10.p10_1.p10_1_10: string
+    p10.p10_1.p10_1_12: string
+    p10.p10_1.p10_1_13: string
+    p10.p10_1.p10_1_14: string
+    p10.p10_1.p10_1_15: string
+    p10.p10_1.p10_1_16: string
+    p10.p10_1.p10_1_17: string
+    p10.p10_1.p10_1_18: string
+    p10.p10_2.p10_2_1: string
+    p10.p10_2.p10_2_2: string
+    p10.p10_2.p10_2_3: string
+    p10.p10_3.p10_3_1: string
+    p10.p10_3.p10_3_2: string
+    p10.p10_4: string
+    p10.p10_5: string
+    p11.p11_2.p11_2_1: string
+    p11.p11_2.p11_2_2: string
+    p11.p11_2.p11_2_3: string
+    p12.p12_1.p12_1_1: string
+    p12.p12_1.p12_1_2: string
+    p12.p12_2.p12_2_1: string
+    p12.p12_2.p12_2_2: string
+    p12.p12_2.p12_2_3: string
+    p12.p12_2.p12_2_4: string
+    p12.p12_2.p12_2_5: string
+    p12.p12_3: string
+    p12.p12_4: string
+    p12.p12_5: string
+    p12.p12_6: string
+    p12.p12_7: string
+    p12.p12_9: string
+    p13.p13_1: string
+    p13.p13_2: string
+    p13.p13_3: array(0..100) of string
+    p13.p13_4: string
+    p13.p13_5: string
+    p13.p13_6: string
+    p13.p13_7.p13_7_1: array(0..100) of string
+    p13.p13_7.p13_7_2: string
+    p13.p13_15: array
+    p14.p14_3: string
+    p14.p14_4.p14_4_2: string
+    p14.p14_4.p14_4_3: string
+    p14.p14_4.p14_4_4: string
+    p14.p14_5: string
+    p14.p14_6: string
+    p15.p15_1: string
+    p15.p15_4: string
+    p15.p15_6.p15_6_1: string
+    p15.p15_6.p15_6_2: string
+    p15.p15_6.p15_6_3: string
+    p15.p15_6.p15_6_5: string
+    p15.p15_6.p15_6_6: string
+    p15.p15_6.p15_6_7.p15_6_7_1: string
+    p15.p15_6.p15_6_7.p15_6_7_2: string
+    p15.p15_6.p15_6_8: string
+    p15.p15_6.p15_6_9: string
+    p15.p15_6.p15_6_10: string
+    p15.p15_6.p15_6_11: string
+    p15.p15_6.p15_6_12: string
+    p15.p15_8.p15_8_1: string
+    p15.p15_8.p15_8_2: string
+    p15.p15_8.p15_8_3: string
+    p16.p16_1.p16_1_1: string
+    p16.p16_1.p16_1_2: string
+    p16.p16_1.p16_1_3: string
+    p16.p16_1.p16_1_4.p16_1_4_1: string
+    p16.p16_1.p16_1_4.p16_1_4_2.p16_1_4_2_1: string
+    p16.p16_1.p16_1_4.p16_1_4_2.p16_1_4_2_2: string
+    p16.p16_1.p16_1_4.p16_1_4_2.p16_1_4_2_3: string
+    p16.p16_1.p16_1_4.p16_1_4_2.p16_1_4_2_4: string
+    p16.p16_1.p16_1_4.p16_1_4_2.p16_1_4_2_5: string
+    p16.p16_1.p16_1_4.p16_1_4_2.p16_1_4_2_6.p16_1_4_2_6_1: string
+    p16.p16_1.p16_1_4.p16_1_4_3: string
+    p16.p16_1.p16_1_5.p16_1_5_1: string
+    p16.p16_1.p16_1_5.p16_1_5_2: string
+    p16.p16_1.p16_1_5.p16_1_5_3: string
+    p16.p16_1.p16_1_5.p16_1_5_4: string
+    p16.p16_1.p16_1_6: string
+    p16.p16_1.p16_1_7: string
+    p16.p16_1.p16_1_8: array
+    p16.p16_1.p16_1_9: string
+    p16.p16_1.p16_1_10: string
+    p16.p16_1.p16_1_11: string
+    p16.p16_1.p16_1_12.p16_1_12_1: string
+    p16.p16_1.p16_1_12.p16_1_12_2: string
+    p16.p16_1.p16_1_12.p16_1_12_3: string
+    p16.p16_1.p16_1_12.p16_1_12_4.p16_1_12_4_1: string
+    p16.p16_1.p16_1_12.p16_1_12_4.p16_1_12_4_2: string
+    p16.p16_1.p16_1_12.p16_1_12_4.p16_1_12_4_3: string
+    p16.p16_1.p16_1_13: string
+    p16.p16_1.p16_1_14: string
+    p16.p16_1.p16_1_15: string
+    p16.p16_1.p16_1_16: string
+    p16.p16_1.p16_1_17: string
+    p16.p16_2.p16_2_1: string
+    p16.p16_3: string
+    p16.p16_4: string
+    p16.p16_5: array
+    p17.p17_1.p17_1_1: string
+    p17.p17_2.p17_2_1: string
+    p17.p17_3.p17_3_1: string
+    p17.p17_3.p17_3_2: string
+    p17.p17_3.p17_3_3: string
+    p17.p17_3.p17_3_4: string
+    p17.p17_3.p17_3_5: enum("Y" = "Yes", "N" = "No")
+    p17.p17_4.p17_4_1: enum("Y" = "Yes", "N" = "No")
+    p17.p17_4.p17_4_2: enum("Y" = "Yes", "N" = "No")
+    p17.p17_5.p17_5_1: enum("Y" = "Yes", "N" = "No")
+    p17.p17_5.p17_5_2.p17_5_2_1: string
+    p17.p17_5.p17_5_2.p17_5_2_2: string
+    p17.p17_5.p17_5_2.p17_5_2_3: string
+    p17.p17_5.p17_5_2.p17_5_2_4: string
+    p17.p17_6.p17_6_1: string
+    p17.p17_6.p17_6_2.ExternalDataFor_p17_6_2_1: array(0..100) of string
+    p17.p17_6.p17_6_2.p17_6_2_1: array(0..100) of string
+    p17.p17_6.p17_6_2.p17_6_2_2: string
+    p17.p17_6.p17_6_3: string
+    p17.p17_6.p17_6_4: string
+    p17.p17_6.p17_6_5: string
+    p17.p17_6.p17_6_6: string
+    p17.p17_6.p17_6_7.p17_6_7_1: string
+    p17.p17_6.p17_6_7.p17_6_7_2: string
+    p17.p17_6.p17_6_8: string
+    p17.p17_6.p17_6_9.p17_6_9_1: string
+    p17.p17_6.p17_6_9.p17_6_9_2: string
+    p17.p17_6.p17_6_9.p17_6_9_3: string
+    p17.p17_6.p17_6_10: string
+    p17.p17_6.p17_6_11: string
+    p17.p17_7: string
+    p18.p18_1: string
+    p18.p18_2: string
+    p18.p18_3: string
+    p18.p18_4: string
+    p19.p19_1: string
+    p19.p19_2.p19_2_1: string
+    p19.p19_2.p19_2_2: file("application/octet-stream")
+    p25.p25_1: array
+    ADMIN00.ADMIN01: string
+    ADMIN00.ADMIN02: string
+    ADMIN00.ADMIN03: string
+    ADMIN00.ADMIN04: string
+  }
+}

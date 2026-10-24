@@ -1,0 +1,117 @@
+// title: Hypoxemia Questionnaire
+// source: https://hl7.org/fhir/R4/questionnaire-examples.html
+// converted-from: FHIR Questionnaire (draft)
+
+form Hypoxemia version = "1.0", title = "Hypoxemia Questionnaire" {
+  text {
+    "_fhir_context": "FHIR Context"
+    "_hypoxemia_conditions": "Pre-existing Hypoxemia"
+    "_hypoxemia_conditions._hypoxemia_conditions_condition": "Condition"
+    "_hypoxemia_conditions._hypoxemia_conditions_cond_status": "Status"
+    "_hypoxemia_conditions._hypoxemia_conditions_cond_started": "Started"
+    "_hypoxemia_conditions._hypoxemia_conditions_cond_stopped": "Stopped"
+    "_hypoxemia_conditions._hypoxemia_conditions_cond_comment": "Description/Comment"
+    "_current_hypoxemia_conditions": "Current Hypoxemia (< 24 hours)"
+    "_current_hypoxemia_conditions._current_hypoxemia_conditions_condition": "Condition"
+    "_current_hypoxemia_conditions._current_hypoxemia_conditions_cond_status": "Status"
+    "_current_hypoxemia_conditions._current_hypoxemia_conditions_cond_started": "Started"
+    "_current_hypoxemia_conditions._current_hypoxemia_conditions_cond_stopped": "Stopped"
+    "_current_hypoxemia_conditions._current_hypoxemia_conditions_cond_comment": "Description/Comment"
+    "_19941_4": "Current Supplemental Oxygen Required"
+    "_20564_1_current": "Current oxygen saturation (< 2 hours)?"
+    "_20564_1_baseline": "Baseline oxygen saturation?"
+    "_2703_7_current": "Current arterial PO2 (< 2 hours)?"
+    "_2703_7_baseline": "Baseline arterial PO2?"
+  }
+  field _fhir_context {
+    type = string
+    label = t("_fhir_context")
+  }
+  repeat _hypoxemia_conditions {
+    label = t("_hypoxemia_conditions")
+    max = 100
+    field _hypoxemia_conditions_condition {
+      type = string
+      label = t("_hypoxemia_conditions._hypoxemia_conditions_condition")
+      render = "combobox"
+    }
+    choice _hypoxemia_conditions_cond_status {
+      type = enum("A" = "Active", "I" = "Inactive")
+      label = t("_hypoxemia_conditions._hypoxemia_conditions_cond_status")
+      render = "select"
+    }
+    field _hypoxemia_conditions_cond_started {
+      type = date
+      label = t("_hypoxemia_conditions._hypoxemia_conditions_cond_started")
+    }
+    field _hypoxemia_conditions_cond_stopped {
+      type = date
+      label = t("_hypoxemia_conditions._hypoxemia_conditions_cond_stopped")
+    }
+    field _hypoxemia_conditions_cond_comment {
+      type = string
+      label = t("_hypoxemia_conditions._hypoxemia_conditions_cond_comment")
+      render = "textarea"
+    }
+  }
+  group _current_hypoxemia_conditions {
+    label = t("_current_hypoxemia_conditions")
+    field _current_hypoxemia_conditions_condition {
+      type = string
+      label = t("_current_hypoxemia_conditions._current_hypoxemia_conditions_condition")
+      render = "combobox"
+    }
+    choice _current_hypoxemia_conditions_cond_status {
+      type = enum("A" = "Active", "I" = "Inactive")
+      label = t("_current_hypoxemia_conditions._current_hypoxemia_conditions_cond_status")
+      render = "select"
+    }
+    field _current_hypoxemia_conditions_cond_started {
+      type = date
+      label = t("_current_hypoxemia_conditions._current_hypoxemia_conditions_cond_started")
+    }
+    field _current_hypoxemia_conditions_cond_stopped {
+      type = date
+      label = t("_current_hypoxemia_conditions._current_hypoxemia_conditions_cond_stopped")
+    }
+    field _current_hypoxemia_conditions_cond_comment {
+      type = string
+      label = t("_current_hypoxemia_conditions._current_hypoxemia_conditions_cond_comment")
+      render = "textarea"
+    }
+  }
+  field _19941_4 {
+    type = number
+    label = t("_19941_4")
+  }
+  field _20564_1_current {
+    type = number
+    label = t("_20564_1_current")
+  }
+  field _20564_1_baseline {
+    type = number
+    label = t("_20564_1_baseline")
+  }
+  field _2703_7_current {
+    type = number
+    label = t("_2703_7_current")
+  }
+  field _2703_7_baseline {
+    type = number
+    label = t("_2703_7_baseline")
+  }
+  output {
+    _fhir_context: string
+    _hypoxemia_conditions: array
+    _current_hypoxemia_conditions._current_hypoxemia_conditions_condition: string
+    _current_hypoxemia_conditions._current_hypoxemia_conditions_cond_status: enum("A" = "Active", "I" = "Inactive")
+    _current_hypoxemia_conditions._current_hypoxemia_conditions_cond_started: date
+    _current_hypoxemia_conditions._current_hypoxemia_conditions_cond_stopped: date
+    _current_hypoxemia_conditions._current_hypoxemia_conditions_cond_comment: string
+    _19941_4: number
+    _20564_1_current: number
+    _20564_1_baseline: number
+    _2703_7_current: number
+    _2703_7_baseline: number
+  }
+}

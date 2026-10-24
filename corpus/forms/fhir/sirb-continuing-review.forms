@@ -1,0 +1,1151 @@
+// title: Continuing Review
+// source: http://hl7.org/fhir/us/sirb/Questionnaire/sirb-continuing-review-questionnaire-populate
+// converted-from: FHIR Questionnaire (draft)
+
+form sirb_continuing_review_questionnaire_populate version = "1.0", title = "Continuing Review" {
+  text {
+    "cr1": "Research Study"
+    "cr1.cr1_1": "Study Title"
+    "cr1.cr1_1.cr1_1_help": "Study Title from the Informed Consent"
+    "cr1.cr1_2": "IRB Protocol Number"
+    "cr1.cr1_2.cr1_2_help": "Number assigned to the protocol by IRB"
+    "cr1.cr1_3": "Enrollment Status"
+    "cr1.cr1_4": "Intervention Status"
+    "cr1.cr1_4.cr1_4_help": "Current intervention status.  This can be used by the IRB to determine that continuing review is no longer required."
+    "cr1.cr1_5": "Study Status"
+    "cr1.cr1_5.cr1_5_help": "Status of the study overall. Study Status can also be used by the IRB to determine that continuing review is no longer required."
+    "cr1.cr1_6": "Funding Source(check all that are applicable)"
+    "cr1.cr1_6.cr1_6_help": "The funding source for the study. Note that a single study can have multiple funding sources and that the funding sources can change over time."
+    "cr1.cr1_7": "Other Funding Source-Please specify:"
+    "cr12": "sIRB (Reviewing Institution)"
+    "cr12.cr12_1": "sIRB (Reviewing Institution) Name"
+    "cr9": "Submission Type"
+    "cr9.cr9_1": "Is this Continuing Review Form being submitted by the lead PI site on behalf of all of the relying sites?"
+    "cr9.cr9_1.cr9_1_help": "Select \"Yes\" if this Continuing Review Form is being completed by the lead principal investigator site, the study coordinating center or other administrative unit on behalf of all the relying sites in the overall study."
+    "cr9.ExternalDataFor_cr9_2": "External Data For linkId cr9.2"
+    "cr9.cr9_2": "If this Continuing Review Form is specific to a relying site, select the relying site in order to pre-populate the relying institution and relying site principal investigator details below."
+    "cr9.cr9_2.cr9_2_help": "This question and its answer will not print on the Continuing Review Form but are necessary for the form logic. If you do not want pre-population to occur, leave this question blank and manually fill in the relying institution and relying site principal investigator details."
+    "cr11": "Site Principal Investigator Institution"
+    "cr11.cr11_1": "Site Principal Investigator Institution Name"
+    "cr11.cr11_2": "Institution Department Name or Division"
+    "cr2": "Site Principal Investigator"
+    "cr2.cr2_1": "First Name"
+    "cr2.cr2_1.cr2_1_help": "First or given name of the site principal investigator"
+    "cr2.cr2_4": "Last Name"
+    "cr2.cr2_4.cr2_4_help": "Surname or family name"
+    "cr2.cr2_5": "Suffix"
+    "cr2.cr2_5.cr2_5_help": "Suffix such as Junior (Jr.), Senior (Sr.), I, II, III, IV, etc."
+    "cr2.cr2_6": "Degree(s)"
+    "cr2.cr2_6.cr2_6_help": "Professional and Academic degrees of the site principal investigator"
+    "cr2.cr2_10": "Site Principal Investigator Department Name or Division"
+    "cr2.cr2_2": "Phone"
+    "cr2.cr2_2.cr2_2_help": "10-digit phone number, including area code"
+    "cr2.cr2_3": "Email"
+    "cr2.cr2_3.cr2_3_help": "Email address for site PI"
+    "cr7": "Report Type"
+    "cr7.cr7_1": "Is this an initial report?"
+    "cr7.cr7_1.cr7_1_help": "An initial report is the first time that the study is reviewed."
+    "cr3": "Accrual of Participants"
+    "cr3.cr3_help": "The number of participants who are enrolled, approved to enroll, consented, withdrawn, lost to contact, screen failures, active or in follow-up, or completed study."
+    "cr3.cr3_1": "Provide counts for the following"
+    "cr3.cr3_1.cr3_1_15": "If this is an initial review, provide counts since study inception.  The count for the Previous Accrual should be entered as 0 when completing the questionnaire for the initial report."
+    "cr3.cr3_1.cr3_1_1": "Participants enrolled since activation"
+    "cr3.cr3_1.cr3_1_1.cr3_1_1_1": "Previous Accrual"
+    "cr3.cr3_1.cr3_1_1.cr3_1_1_2": "Additional enrollees this approval period"
+    "cr3.cr3_1.cr3_1_1.cr3_1_1_3": "Total"
+    "cr3.cr3_1.cr3_1_2": "Participants enrolled since last approval"
+    "cr3.cr3_1.cr3_1_2.cr3_1_2_1": "Previous Accrual"
+    "cr3.cr3_1.cr3_1_2.cr3_1_2_2": "Additional enrollees this approval period"
+    "cr3.cr3_1.cr3_1_2.cr3_1_2_3": "Total"
+    "cr3.cr3_1.cr3_1_3": "Participants approved to enroll"
+    "cr3.cr3_1.cr3_1_3.cr3_1_3_1": "Previous Accrual"
+    "cr3.cr3_1.cr3_1_3.cr3_1_3_2": "Additional enrollees this approval period"
+    "cr3.cr3_1.cr3_1_3.cr3_1_3_3": "Total"
+    "cr3.cr3_1.cr3_1_4": "Participants consented"
+    "cr3.cr3_1.cr3_1_4.cr3_1_4_1": "Previous Accrual"
+    "cr3.cr3_1.cr3_1_4.cr3_1_4_2": "Additional enrollees this approval period"
+    "cr3.cr3_1.cr3_1_4.cr3_1_4_3": "Total"
+    "cr3.cr3_1.cr3_1_5": "Participants withdrawn"
+    "cr3.cr3_1.cr3_1_5.cr3_1_5_1": "Previous Accrual"
+    "cr3.cr3_1.cr3_1_5.cr3_1_5_2": "Additional enrollees this approval period"
+    "cr3.cr3_1.cr3_1_5.cr3_1_5_3": "Total"
+    "cr3.cr3_1.cr3_1_6": "Participants lost to contact"
+    "cr3.cr3_1.cr3_1_6.cr3_1_6_1": "Previous Accrual"
+    "cr3.cr3_1.cr3_1_6.cr3_1_6_2": "Additional enrollees this approval period"
+    "cr3.cr3_1.cr3_1_6.cr3_1_6_3": "Total"
+    "cr3.cr3_1.cr3_1_7": "Participants with screen failures"
+    "cr3.cr3_1.cr3_1_7.cr3_1_7_1": "Previous Accrual"
+    "cr3.cr3_1.cr3_1_7.cr3_1_7_2": "Additional enrollees this approval period"
+    "cr3.cr3_1.cr3_1_7.cr3_1_7_3": "Total"
+    "cr3.cr3_1.cr3_1_8": "Participants still active or follow-up"
+    "cr3.cr3_1.cr3_1_8.cr3_1_8_1": "Previous Accrual"
+    "cr3.cr3_1.cr3_1_8.cr3_1_8_2": "Additional enrollees this approval period"
+    "cr3.cr3_1.cr3_1_8.cr3_1_8_3": "Total"
+    "cr3.cr3_1.cr3_1_9": "Participants completed study"
+    "cr3.cr3_1.cr3_1_9.cr3_1_9_1": "Previous Accrual"
+    "cr3.cr3_1.cr3_1_9.cr3_1_9_2": "Additional enrollees this approval period"
+    "cr3.cr3_1.cr3_1_9.cr3_1_9_3": "Total"
+    "cr3.cr3_1.cr3_1_10": "By Sex"
+    "cr3.cr3_1.cr3_1_10.cr3_1_10_1": "Men"
+    "cr3.cr3_1.cr3_1_10.cr3_1_10_1.cr3_1_10_1_1": "Previous Accrual"
+    "cr3.cr3_1.cr3_1_10.cr3_1_10_1.cr3_1_10_1_2": "Additional enrollees this approval period"
+    "cr3.cr3_1.cr3_1_10.cr3_1_10_1.cr3_1_10_1_3": "Total"
+    "cr3.cr3_1.cr3_1_10.cr3_1_10_2": "Women"
+    "cr3.cr3_1.cr3_1_10.cr3_1_10_2.cr3_1_10_2_1": "Previous Accrual"
+    "cr3.cr3_1.cr3_1_10.cr3_1_10_2.cr3_1_10_2_2": "Additional enrollees this approval period"
+    "cr3.cr3_1.cr3_1_10.cr3_1_10_2.cr3_1_10_2_3": "Total"
+    "cr3.cr3_1.cr3_1_11": "By Race"
+    "cr3.cr3_1.cr3_1_11.cr3_1_11_1": "White"
+    "cr3.cr3_1.cr3_1_11.cr3_1_11_1.cr3_1_11_1_1": "Previous Accrual"
+    "cr3.cr3_1.cr3_1_11.cr3_1_11_1.cr3_1_11_1_2": "Additional enrollees this approval period"
+    "cr3.cr3_1.cr3_1_11.cr3_1_11_1.cr3_1_11_1_3": "Total"
+    "cr3.cr3_1.cr3_1_11.cr3_1_11_2": "Black or African American"
+    "cr3.cr3_1.cr3_1_11.cr3_1_11_2.cr3_1_11_2_1": "Previous Accrual"
+    "cr3.cr3_1.cr3_1_11.cr3_1_11_2.cr3_1_11_2_2": "Additional enrollees this approval period"
+    "cr3.cr3_1.cr3_1_11.cr3_1_11_2.cr3_1_11_2_3": "Total"
+    "cr3.cr3_1.cr3_1_11.cr3_1_11_3": "Asian"
+    "cr3.cr3_1.cr3_1_11.cr3_1_11_3.cr3_1_11_3_1": "Previous Accrual"
+    "cr3.cr3_1.cr3_1_11.cr3_1_11_3.cr3_1_11_3_2": "Additional enrollees this approval period"
+    "cr3.cr3_1.cr3_1_11.cr3_1_11_3.cr3_1_11_3_3": "Total"
+    "cr3.cr3_1.cr3_1_11.cr3_1_11_4": "American Indian or Alaska Native"
+    "cr3.cr3_1.cr3_1_11.cr3_1_11_4.cr3_1_11_4_1": "Previous Accrual"
+    "cr3.cr3_1.cr3_1_11.cr3_1_11_4.cr3_1_11_4_2": "Additional enrollees this approval period"
+    "cr3.cr3_1.cr3_1_11.cr3_1_11_4.cr3_1_11_4_3": "Total"
+    "cr3.cr3_1.cr3_1_11.cr3_1_11_5": "Native Hawaiian or other Pacific Islander"
+    "cr3.cr3_1.cr3_1_11.cr3_1_11_5.cr3_1_11_5_1": "Previous Accrual"
+    "cr3.cr3_1.cr3_1_11.cr3_1_11_5.cr3_1_11_5_2": "Additional enrollees this approval period"
+    "cr3.cr3_1.cr3_1_11.cr3_1_11_5.cr3_1_11_5_3": "Total"
+    "cr3.cr3_1.cr3_1_11.cr3_1_11_6": "More than One Race"
+    "cr3.cr3_1.cr3_1_11.cr3_1_11_6.cr3_1_11_6_1": "Previous Accrual"
+    "cr3.cr3_1.cr3_1_11.cr3_1_11_6.cr3_1_11_6_2": "Additional enrollees this approval period"
+    "cr3.cr3_1.cr3_1_11.cr3_1_11_6.cr3_1_11_6_3": "Total"
+    "cr3.cr3_1.cr3_1_11.cr3_1_11_7": "Unknown/Not Reported"
+    "cr3.cr3_1.cr3_1_11.cr3_1_11_7.cr3_1_11_7_1": "Previous Accrual"
+    "cr3.cr3_1.cr3_1_11.cr3_1_11_7.cr3_1_11_7_2": "Additional enrollees this approval period"
+    "cr3.cr3_1.cr3_1_11.cr3_1_11_7.cr3_1_11_7_3": "Total"
+    "cr3.cr3_1.cr3_1_12": "By Ethnicity"
+    "cr3.cr3_1.cr3_1_12.cr3_1_12_1": "Hispanic or Latino"
+    "cr3.cr3_1.cr3_1_12.cr3_1_12_1.cr3_1_12_1_1": "Previous Accrual"
+    "cr3.cr3_1.cr3_1_12.cr3_1_12_1.cr3_1_12_1_2": "Additional enrollees this approval period"
+    "cr3.cr3_1.cr3_1_12.cr3_1_12_1.cr3_1_12_1_3": "Total"
+    "cr3.cr3_1.cr3_1_12.cr3_1_12_2": "Not Hispanic or Latino"
+    "cr3.cr3_1.cr3_1_12.cr3_1_12_2.cr3_1_12_2_1": "Previous Accrual"
+    "cr3.cr3_1.cr3_1_12.cr3_1_12_2.cr3_1_12_2_2": "Additional enrollees this approval period"
+    "cr3.cr3_1.cr3_1_12.cr3_1_12_2.cr3_1_12_2_3": "Total"
+    "cr3.cr3_1.cr3_1_12.cr3_1_12_3": "Unknown/Not Reported"
+    "cr3.cr3_1.cr3_1_12.cr3_1_12_3.cr3_1_12_3_1": "Previous Accrual"
+    "cr3.cr3_1.cr3_1_12.cr3_1_12_3.cr3_1_12_3_2": "Additional enrollees this approval period"
+    "cr3.cr3_1.cr3_1_12.cr3_1_12_3.cr3_1_12_3_3": "Total"
+    "cr3.cr3_1.cr3_1_help": "Number of participants by category"
+    "cr3.cr3_2": "Vulnerable Populations"
+    "cr3.cr3_2.cr3_2_1": "Number of potentially vulnerable participants enrolled"
+    "cr3.cr3_2.cr3_2_1.cr3_2_1_1": "Previous Accrual"
+    "cr3.cr3_2.cr3_2_1.cr3_2_1_2": "Additional enrollees this approval period"
+    "cr3.cr3_2.cr3_2_1.cr3_2_1_3": "Total"
+    "cr3.cr3_2.cr3_2_2": "Check the applicable checkboxes if these groups are represented in the columns above"
+    "cr3.cr3_2.cr3_2_2.cr3_2_2_15": "For an initial report, skip the checkboxes for Previous Accrual"
+    "cr3.cr3_2.cr3_2_2.cr3_2_2_1": "Children"
+    "cr3.cr3_2.cr3_2_2.cr3_2_2_2": "Cognitively Impaired"
+    "cr3.cr3_2.cr3_2_2.cr3_2_2_3": "Employees"
+    "cr3.cr3_2.cr3_2_2.cr3_2_2_4": "Fetuses"
+    "cr3.cr3_2.cr3_2_2.cr3_2_2_5": "Neonates (non-viable / uncertain viability)"
+    "cr3.cr3_2.cr3_2_2.cr3_2_2_6": "Pregnant Women"
+    "cr3.cr3_2.cr3_2_2.cr3_2_2_7": "Prisoners"
+    "cr3.cr3_2.cr3_2_2.cr3_2_2_8": "Students"
+    "cr3.cr3_2.cr3_2_2.cr3_2_2_9": "Other"
+    "cr3.cr3_2.cr3_2_2.cr3_2_2_10": "Please describe other vulnerable participants enrolled, if any:"
+    "cr3.cr3_2.cr3_2_help": "Vulnerable persons are those who are relatively (or absolutely) incapable of protecting their own interests. More formally, they may have insufficient power, intelligence, education, resources, strength, or other needed attributes to protect their own interests. (CIOMS)"
+    "cr4": "Study Report"
+    "cr4.cr4_5": "Since your last report:"
+    "cr4.cr4_5.cr4_5_50": "(since the study inception for an initial report)"
+    "cr4.cr4_5.cr4_5_1": "Summarize the study progress"
+    "cr4.cr4_5.cr4_5_1.cr4_5_1_help": "Summary of activities in the study (since the last report if this is not an initial review)"
+    "cr4.cr4_5.cr4_5_2": "Have participants experienced any benefits?"
+    "cr4.cr4_5.cr4_5_2.cr4_5_2_help": "Indicator of benefits to participants"
+    "cr4.cr4_5.cr4_5_3": "If yes, please summarize the benefits:"
+    "cr4.cr4_5.cr4_5_4": "Have participants been withdrawn from this study?"
+    "cr4.cr4_5.cr4_5_5": "If yes, please summarize the withdrawals:"
+    "cr4.cr4_5.cr4_5_6": "Have any participants or others complained about the research?"
+    "cr4.cr4_5.cr4_5_7": "If yes, please summarize the complaints:"
+    "cr4.cr4_5.cr4_5_8": "Has any new and relevant literature been published related to the risks or benefits associated with this research?"
+    "cr4.cr4_5.cr4_5_8.cr4_5_8_help": "literature  published related to the risks or benefits associated with this research"
+    "cr4.cr4_5.cr4_5_9": "If yes, please summarize relevance to study:"
+    "cr4.cr4_5.cr4_5_10": "Have there been any interim findings?"
+    "cr4.cr4_5.cr4_5_11": "If yes, please summarize findings:"
+    "cr4.cr4_5.cr4_5_12": "Have there been any multi-center trial reports?"
+    "cr4.cr4_5.cr4_5_13": "If yes, please summarize findings and recommendations"
+    "cr4.cr4_5.cr4_5_14": "Have there been any data safety monitoring board reports?"
+    "cr4.cr4_5.cr4_5_15": "If yes, please summarize findings and recommendations:"
+    "cr4.cr4_5.cr4_5_16": "In the opinion of the Principal Investigator, have the risks or potential benefits changed?"
+    "cr4.cr4_5.cr4_5_17": "If yes, please summarize the changes:"
+    "cr4.cr4_5.cr4_5_18": "Has an audit of the research been conducted by a federal agency or sponsor?"
+    "cr4.cr4_5.cr4_5_19": "Have there been any presentations or publications (including abstracts) from this research?"
+    "cr4.cr4_5.cr4_5_20": "Have there been any substantial changes to the study (protocol, consent forms, or other study documents) or to the risk-benefit assessment?"
+    "cr4.cr4_5.cr4_5_21": "If yes, please summarize the changes:"
+    "cr4.cr4_5.cr4_5_22": "Was informed consent obtained from all enrolled participants?"
+    "cr4.cr4_5.cr4_5_23": "Has there been any other relevant information regarding this protocol?"
+    "cr4.cr4_5.cr4_5_24": "If yes, please summarize:"
+    "cr5": "Adverse Events"
+    "cr5.cr5_help": "Any adverse events (medical and/or non-medical) during the previous continuing review period (or since the study inception for an initial report)"
+    "cr5.cr5_1": "Have there been any internal or local adverse events in the research?"
+    "cr5.cr5_2": "Did these adverse events occur at the frequency and level of severity expected?"
+    "cr5.cr5_12": "If no, please explain:"
+    "cr5.cr5_3": "Have any protocol deviations or violations occurred in this study?"
+    "cr5.cr5_13": "If yes, please describe the protocol deviations or violations"
+    "cr6": "Conflict of Interest"
+    "cr6.cr6_1": "Has there been a change in the financial disclosure status of the Principal Investigator or other members of the Research Staff that has not been reported to the IRB?"
+    "cr6.cr6_2": "If yes, please explain:"
+    "cr17": "Attachments"
+    "cr17.cr17_1": "Describe the file that is being attached (optional)"
+    "cr17.cr17_2": "Attachment"
+    "cr17.cr17_help": "Attachments related to the Continuing Review can be included here. Examples are a DSMB report or an Adverse Event Report (Medical or Non-Medical)."
+    "ADMIN00": "Administrative Use Only"
+    "ADMIN00.ADMIN01": "Link ID prefix"
+    "ADMIN00.ADMIN02": "Questionnaire Response ID for the parent Questionnaire Response (such as the Initiate a Study Questionnaire Response), if any"
+    "ADMIN00.ADMIN03": "ID of the Research Study FHIR Resource associated with the study Questionnaire Responses, if any"
+    "ADMIN00.ADMIN04": "Questionnaire Response ID of the local considerations Questionnaire Response, if any"
+  }
+  group cr1 {
+    label = t("cr1")
+    group cr1_1 {
+      label = t("cr1.cr1_1")
+      section cr1_1_help {
+        label = t("cr1.cr1_1.cr1_1_help")
+      }
+    }
+    group cr1_2 {
+      label = t("cr1.cr1_2")
+      section cr1_2_help {
+        label = t("cr1.cr1_2.cr1_2_help")
+      }
+    }
+    choice cr1_3 {
+      type = enum("not-open" = "Not yet open", "open-no-participants" = "Open with no participants", "open" = "Open for enrollment", "closed" = "Closed to enrollment")
+      label = t("cr1.cr1_3")
+      render = "select"
+    }
+    group cr1_4 {
+      label = t("cr1.cr1_4")
+      section cr1_4_help {
+        label = t("cr1.cr1_4.cr1_4_help")
+      }
+    }
+    group cr1_5 {
+      label = t("cr1.cr1_5")
+      section cr1_5_help {
+        label = t("cr1.cr1_5.cr1_5_help")
+      }
+    }
+    repeat cr1_6 {
+      label = t("cr1.cr1_6")
+      max = 100
+      section cr1_6_help {
+        label = t("cr1.cr1_6.cr1_6_help")
+      }
+    }
+    field cr1_7 {
+      type = string
+      label = t("cr1.cr1_7")
+    }
+  }
+  group cr12 {
+    label = t("cr12")
+    field cr12_1 {
+      type = string
+      label = t("cr12.cr12_1")
+    }
+  }
+  group cr9 {
+    label = t("cr9")
+    group cr9_1 {
+      label = t("cr9.cr9_1")
+      section cr9_1_help {
+        label = t("cr9.cr9_1.cr9_1_help")
+      }
+    }
+    field ExternalDataFor_cr9_2 {
+      type = array(0..100) of string
+      label = t("cr9.ExternalDataFor_cr9_2")
+    }
+    group cr9_2 {
+      label = t("cr9.cr9_2")
+      section cr9_2_help {
+        label = t("cr9.cr9_2.cr9_2_help")
+      }
+    }
+  }
+  group cr11 {
+    label = t("cr11")
+    field cr11_1 {
+      type = string
+      label = t("cr11.cr11_1")
+      render = "select"
+      validate {
+        required
+      }
+    }
+    field cr11_2 {
+      type = string
+      label = t("cr11.cr11_2")
+      render = "select"
+    }
+  }
+  group cr2 {
+    label = t("cr2")
+    group cr2_1 {
+      label = t("cr2.cr2_1")
+      section cr2_1_help {
+        label = t("cr2.cr2_1.cr2_1_help")
+      }
+    }
+    group cr2_4 {
+      label = t("cr2.cr2_4")
+      section cr2_4_help {
+        label = t("cr2.cr2_4.cr2_4_help")
+      }
+    }
+    group cr2_5 {
+      label = t("cr2.cr2_5")
+      section cr2_5_help {
+        label = t("cr2.cr2_5.cr2_5_help")
+      }
+    }
+    group cr2_6 {
+      label = t("cr2.cr2_6")
+      section cr2_6_help {
+        label = t("cr2.cr2_6.cr2_6_help")
+      }
+    }
+    field cr2_10 {
+      type = string
+      label = t("cr2.cr2_10")
+      render = "select"
+    }
+    group cr2_2 {
+      label = t("cr2.cr2_2")
+      section cr2_2_help {
+        label = t("cr2.cr2_2.cr2_2_help")
+      }
+    }
+    group cr2_3 {
+      label = t("cr2.cr2_3")
+      section cr2_3_help {
+        label = t("cr2.cr2_3.cr2_3_help")
+      }
+    }
+  }
+  group cr7 {
+    label = t("cr7")
+    group cr7_1 {
+      label = t("cr7.cr7_1")
+      section cr7_1_help {
+        label = t("cr7.cr7_1.cr7_1_help")
+      }
+    }
+  }
+  group cr3 {
+    label = t("cr3")
+    section cr3_help {
+      label = t("cr3.cr3_help")
+    }
+    group cr3_1 {
+      label = t("cr3.cr3_1")
+      section cr3_1_15 {
+        label = t("cr3.cr3_1.cr3_1_15")
+      }
+      group cr3_1_1 {
+        label = t("cr3.cr3_1.cr3_1_1")
+        field cr3_1_1_1 {
+          type = integer
+          label = t("cr3.cr3_1.cr3_1_1.cr3_1_1_1")
+        }
+        field cr3_1_1_2 {
+          type = integer
+          label = t("cr3.cr3_1.cr3_1_1.cr3_1_1_2")
+        }
+        field cr3_1_1_3 {
+          type = integer
+          label = t("cr3.cr3_1.cr3_1_1.cr3_1_1_3")
+        }
+      }
+      section cr3_1_31 {
+      }
+      group cr3_1_2 {
+        label = t("cr3.cr3_1.cr3_1_2")
+        field cr3_1_2_1 {
+          type = integer
+          label = t("cr3.cr3_1.cr3_1_2.cr3_1_2_1")
+        }
+        field cr3_1_2_2 {
+          type = integer
+          label = t("cr3.cr3_1.cr3_1_2.cr3_1_2_2")
+        }
+        field cr3_1_2_3 {
+          type = integer
+          label = t("cr3.cr3_1.cr3_1_2.cr3_1_2_3")
+        }
+      }
+      section cr3_1_32 {
+      }
+      group cr3_1_3 {
+        label = t("cr3.cr3_1.cr3_1_3")
+        field cr3_1_3_1 {
+          type = integer
+          label = t("cr3.cr3_1.cr3_1_3.cr3_1_3_1")
+        }
+        field cr3_1_3_2 {
+          type = integer
+          label = t("cr3.cr3_1.cr3_1_3.cr3_1_3_2")
+        }
+        field cr3_1_3_3 {
+          type = integer
+          label = t("cr3.cr3_1.cr3_1_3.cr3_1_3_3")
+        }
+      }
+      section cr3_1_33 {
+      }
+      group cr3_1_4 {
+        label = t("cr3.cr3_1.cr3_1_4")
+        field cr3_1_4_1 {
+          type = integer
+          label = t("cr3.cr3_1.cr3_1_4.cr3_1_4_1")
+        }
+        field cr3_1_4_2 {
+          type = integer
+          label = t("cr3.cr3_1.cr3_1_4.cr3_1_4_2")
+        }
+        field cr3_1_4_3 {
+          type = integer
+          label = t("cr3.cr3_1.cr3_1_4.cr3_1_4_3")
+        }
+      }
+      section cr3_1_34 {
+      }
+      group cr3_1_5 {
+        label = t("cr3.cr3_1.cr3_1_5")
+        field cr3_1_5_1 {
+          type = integer
+          label = t("cr3.cr3_1.cr3_1_5.cr3_1_5_1")
+        }
+        field cr3_1_5_2 {
+          type = integer
+          label = t("cr3.cr3_1.cr3_1_5.cr3_1_5_2")
+        }
+        field cr3_1_5_3 {
+          type = integer
+          label = t("cr3.cr3_1.cr3_1_5.cr3_1_5_3")
+        }
+      }
+      section cr3_1_35 {
+      }
+      group cr3_1_6 {
+        label = t("cr3.cr3_1.cr3_1_6")
+        field cr3_1_6_1 {
+          type = integer
+          label = t("cr3.cr3_1.cr3_1_6.cr3_1_6_1")
+        }
+        field cr3_1_6_2 {
+          type = integer
+          label = t("cr3.cr3_1.cr3_1_6.cr3_1_6_2")
+        }
+        field cr3_1_6_3 {
+          type = integer
+          label = t("cr3.cr3_1.cr3_1_6.cr3_1_6_3")
+        }
+      }
+      section cr3_1_36 {
+      }
+      group cr3_1_7 {
+        label = t("cr3.cr3_1.cr3_1_7")
+        field cr3_1_7_1 {
+          type = integer
+          label = t("cr3.cr3_1.cr3_1_7.cr3_1_7_1")
+        }
+        field cr3_1_7_2 {
+          type = integer
+          label = t("cr3.cr3_1.cr3_1_7.cr3_1_7_2")
+        }
+        field cr3_1_7_3 {
+          type = integer
+          label = t("cr3.cr3_1.cr3_1_7.cr3_1_7_3")
+        }
+      }
+      section cr3_1_37 {
+      }
+      group cr3_1_8 {
+        label = t("cr3.cr3_1.cr3_1_8")
+        field cr3_1_8_1 {
+          type = integer
+          label = t("cr3.cr3_1.cr3_1_8.cr3_1_8_1")
+        }
+        field cr3_1_8_2 {
+          type = integer
+          label = t("cr3.cr3_1.cr3_1_8.cr3_1_8_2")
+        }
+        field cr3_1_8_3 {
+          type = integer
+          label = t("cr3.cr3_1.cr3_1_8.cr3_1_8_3")
+        }
+      }
+      section cr3_1_38 {
+      }
+      group cr3_1_9 {
+        label = t("cr3.cr3_1.cr3_1_9")
+        field cr3_1_9_1 {
+          type = integer
+          label = t("cr3.cr3_1.cr3_1_9.cr3_1_9_1")
+        }
+        field cr3_1_9_2 {
+          type = integer
+          label = t("cr3.cr3_1.cr3_1_9.cr3_1_9_2")
+        }
+        field cr3_1_9_3 {
+          type = integer
+          label = t("cr3.cr3_1.cr3_1_9.cr3_1_9_3")
+        }
+      }
+      section cr3_1_39 {
+      }
+      group cr3_1_10 {
+        label = t("cr3.cr3_1.cr3_1_10")
+        group cr3_1_10_1 {
+          label = t("cr3.cr3_1.cr3_1_10.cr3_1_10_1")
+          field cr3_1_10_1_1 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_10.cr3_1_10_1.cr3_1_10_1_1")
+          }
+          field cr3_1_10_1_2 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_10.cr3_1_10_1.cr3_1_10_1_2")
+          }
+          field cr3_1_10_1_3 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_10.cr3_1_10_1.cr3_1_10_1_3")
+          }
+        }
+        section cr3_1_10_31 {
+        }
+        group cr3_1_10_2 {
+          label = t("cr3.cr3_1.cr3_1_10.cr3_1_10_2")
+          field cr3_1_10_2_1 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_10.cr3_1_10_2.cr3_1_10_2_1")
+          }
+          field cr3_1_10_2_2 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_10.cr3_1_10_2.cr3_1_10_2_2")
+          }
+          field cr3_1_10_2_3 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_10.cr3_1_10_2.cr3_1_10_2_3")
+          }
+        }
+      }
+      section cr3_1_40 {
+      }
+      group cr3_1_11 {
+        label = t("cr3.cr3_1.cr3_1_11")
+        group cr3_1_11_1 {
+          label = t("cr3.cr3_1.cr3_1_11.cr3_1_11_1")
+          field cr3_1_11_1_1 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_11.cr3_1_11_1.cr3_1_11_1_1")
+          }
+          field cr3_1_11_1_2 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_11.cr3_1_11_1.cr3_1_11_1_2")
+          }
+          field cr3_1_11_1_3 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_11.cr3_1_11_1.cr3_1_11_1_3")
+          }
+        }
+        section cr3_1_11_31 {
+        }
+        group cr3_1_11_2 {
+          label = t("cr3.cr3_1.cr3_1_11.cr3_1_11_2")
+          field cr3_1_11_2_1 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_11.cr3_1_11_2.cr3_1_11_2_1")
+          }
+          field cr3_1_11_2_2 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_11.cr3_1_11_2.cr3_1_11_2_2")
+          }
+          field cr3_1_11_2_3 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_11.cr3_1_11_2.cr3_1_11_2_3")
+          }
+        }
+        section cr3_1_11_32 {
+        }
+        group cr3_1_11_3 {
+          label = t("cr3.cr3_1.cr3_1_11.cr3_1_11_3")
+          field cr3_1_11_3_1 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_11.cr3_1_11_3.cr3_1_11_3_1")
+          }
+          field cr3_1_11_3_2 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_11.cr3_1_11_3.cr3_1_11_3_2")
+          }
+          field cr3_1_11_3_3 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_11.cr3_1_11_3.cr3_1_11_3_3")
+          }
+        }
+        section cr3_1_11_33 {
+        }
+        group cr3_1_11_4 {
+          label = t("cr3.cr3_1.cr3_1_11.cr3_1_11_4")
+          field cr3_1_11_4_1 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_11.cr3_1_11_4.cr3_1_11_4_1")
+          }
+          field cr3_1_11_4_2 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_11.cr3_1_11_4.cr3_1_11_4_2")
+          }
+          field cr3_1_11_4_3 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_11.cr3_1_11_4.cr3_1_11_4_3")
+          }
+        }
+        section cr3_1_11_34 {
+        }
+        group cr3_1_11_5 {
+          label = t("cr3.cr3_1.cr3_1_11.cr3_1_11_5")
+          field cr3_1_11_5_1 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_11.cr3_1_11_5.cr3_1_11_5_1")
+          }
+          field cr3_1_11_5_2 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_11.cr3_1_11_5.cr3_1_11_5_2")
+          }
+          field cr3_1_11_5_3 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_11.cr3_1_11_5.cr3_1_11_5_3")
+          }
+        }
+        section cr3_1_11_35 {
+        }
+        group cr3_1_11_6 {
+          label = t("cr3.cr3_1.cr3_1_11.cr3_1_11_6")
+          field cr3_1_11_6_1 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_11.cr3_1_11_6.cr3_1_11_6_1")
+          }
+          field cr3_1_11_6_2 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_11.cr3_1_11_6.cr3_1_11_6_2")
+          }
+          field cr3_1_11_6_3 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_11.cr3_1_11_6.cr3_1_11_6_3")
+          }
+        }
+        section cr3_1_11_36 {
+        }
+        group cr3_1_11_7 {
+          label = t("cr3.cr3_1.cr3_1_11.cr3_1_11_7")
+          field cr3_1_11_7_1 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_11.cr3_1_11_7.cr3_1_11_7_1")
+          }
+          field cr3_1_11_7_2 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_11.cr3_1_11_7.cr3_1_11_7_2")
+          }
+          field cr3_1_11_7_3 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_11.cr3_1_11_7.cr3_1_11_7_3")
+          }
+        }
+      }
+      section cr3_1_41 {
+      }
+      group cr3_1_12 {
+        label = t("cr3.cr3_1.cr3_1_12")
+        group cr3_1_12_1 {
+          label = t("cr3.cr3_1.cr3_1_12.cr3_1_12_1")
+          field cr3_1_12_1_1 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_12.cr3_1_12_1.cr3_1_12_1_1")
+          }
+          field cr3_1_12_1_2 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_12.cr3_1_12_1.cr3_1_12_1_2")
+          }
+          field cr3_1_12_1_3 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_12.cr3_1_12_1.cr3_1_12_1_3")
+          }
+        }
+        section cr3_1_12_31 {
+        }
+        group cr3_1_12_2 {
+          label = t("cr3.cr3_1.cr3_1_12.cr3_1_12_2")
+          field cr3_1_12_2_1 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_12.cr3_1_12_2.cr3_1_12_2_1")
+          }
+          field cr3_1_12_2_2 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_12.cr3_1_12_2.cr3_1_12_2_2")
+          }
+          field cr3_1_12_2_3 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_12.cr3_1_12_2.cr3_1_12_2_3")
+          }
+        }
+        section cr3_1_12_32 {
+        }
+        group cr3_1_12_3 {
+          label = t("cr3.cr3_1.cr3_1_12.cr3_1_12_3")
+          field cr3_1_12_3_1 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_12.cr3_1_12_3.cr3_1_12_3_1")
+          }
+          field cr3_1_12_3_2 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_12.cr3_1_12_3.cr3_1_12_3_2")
+          }
+          field cr3_1_12_3_3 {
+            type = integer
+            label = t("cr3.cr3_1.cr3_1_12.cr3_1_12_3.cr3_1_12_3_3")
+          }
+        }
+      }
+      section cr3_1_42 {
+      }
+      section cr3_1_help {
+        label = t("cr3.cr3_1.cr3_1_help")
+      }
+    }
+    group cr3_2 {
+      label = t("cr3.cr3_2")
+      group cr3_2_1 {
+        label = t("cr3.cr3_2.cr3_2_1")
+        field cr3_2_1_1 {
+          type = integer
+          label = t("cr3.cr3_2.cr3_2_1.cr3_2_1_1")
+        }
+        field cr3_2_1_2 {
+          type = integer
+          label = t("cr3.cr3_2.cr3_2_1.cr3_2_1_2")
+        }
+        field cr3_2_1_3 {
+          type = integer
+          label = t("cr3.cr3_2.cr3_2_1.cr3_2_1_3")
+        }
+      }
+      section cr3_2_30 {
+      }
+      group cr3_2_2 {
+        label = t("cr3.cr3_2.cr3_2_2")
+        section cr3_2_2_15 {
+          label = t("cr3.cr3_2.cr3_2_2.cr3_2_2_15")
+        }
+        field cr3_2_2_1 {
+          type = array(0..100) of enum("PreviousAccrual" = "Previous Accrual", "AdditionalEnrollees" = "Additional enrollees this approval period")
+          label = t("cr3.cr3_2.cr3_2_2.cr3_2_2_1")
+          render = "checkbox"
+        }
+        field cr3_2_2_2 {
+          type = array(0..100) of enum("PreviousAccrual" = "Previous Accrual", "AdditionalEnrollees" = "Additional enrollees this approval period")
+          label = t("cr3.cr3_2.cr3_2_2.cr3_2_2_2")
+          render = "checkbox"
+        }
+        field cr3_2_2_3 {
+          type = array(0..100) of enum("PreviousAccrual" = "Previous Accrual", "AdditionalEnrollees" = "Additional enrollees this approval period")
+          label = t("cr3.cr3_2.cr3_2_2.cr3_2_2_3")
+          render = "checkbox"
+        }
+        field cr3_2_2_4 {
+          type = array(0..100) of enum("PreviousAccrual" = "Previous Accrual", "AdditionalEnrollees" = "Additional enrollees this approval period")
+          label = t("cr3.cr3_2.cr3_2_2.cr3_2_2_4")
+          render = "checkbox"
+        }
+        field cr3_2_2_5 {
+          type = array(0..100) of enum("PreviousAccrual" = "Previous Accrual", "AdditionalEnrollees" = "Additional enrollees this approval period")
+          label = t("cr3.cr3_2.cr3_2_2.cr3_2_2_5")
+          render = "checkbox"
+        }
+        field cr3_2_2_6 {
+          type = array(0..100) of enum("PreviousAccrual" = "Previous Accrual", "AdditionalEnrollees" = "Additional enrollees this approval period")
+          label = t("cr3.cr3_2.cr3_2_2.cr3_2_2_6")
+          render = "checkbox"
+        }
+        field cr3_2_2_7 {
+          type = array(0..100) of enum("PreviousAccrual" = "Previous Accrual", "AdditionalEnrollees" = "Additional enrollees this approval period")
+          label = t("cr3.cr3_2.cr3_2_2.cr3_2_2_7")
+          render = "checkbox"
+        }
+        field cr3_2_2_8 {
+          type = array(0..100) of enum("PreviousAccrual" = "Previous Accrual", "AdditionalEnrollees" = "Additional enrollees this approval period")
+          label = t("cr3.cr3_2.cr3_2_2.cr3_2_2_8")
+          render = "checkbox"
+        }
+        field cr3_2_2_9 {
+          type = array(0..100) of enum("PreviousAccrual" = "Previous Accrual", "AdditionalEnrollees" = "Additional enrollees this approval period")
+          label = t("cr3.cr3_2.cr3_2_2.cr3_2_2_9")
+          render = "checkbox"
+        }
+        field cr3_2_2_10 {
+          type = string
+          label = t("cr3.cr3_2.cr3_2_2.cr3_2_2_10")
+          when = (any(answer in cr3.cr3_2.cr3_2_2.cr3_2_2_9, answer == "PreviousAccrual")) or (any(answer in cr3.cr3_2.cr3_2_2.cr3_2_2_9, answer == "AdditionalEnrollees"))
+          render = "textarea"
+        }
+      }
+      section cr3_2_help {
+        label = t("cr3.cr3_2.cr3_2_help")
+      }
+    }
+  }
+  group cr4 {
+    label = t("cr4")
+    group cr4_5 {
+      label = t("cr4.cr4_5")
+      section cr4_5_50 {
+        label = t("cr4.cr4_5.cr4_5_50")
+      }
+      group cr4_5_1 {
+        label = t("cr4.cr4_5.cr4_5_1")
+        section cr4_5_1_help {
+          label = t("cr4.cr4_5.cr4_5_1.cr4_5_1_help")
+        }
+      }
+      group cr4_5_2 {
+        label = t("cr4.cr4_5.cr4_5_2")
+        section cr4_5_2_help {
+          label = t("cr4.cr4_5.cr4_5_2.cr4_5_2_help")
+        }
+      }
+      field cr4_5_3 {
+        type = string
+        label = t("cr4.cr4_5.cr4_5_3")
+        render = "textarea"
+      }
+      choice cr4_5_4 {
+        type = enum("Y" = "Yes", "N" = "No")
+        label = t("cr4.cr4_5.cr4_5_4")
+        render = "select"
+      }
+      field cr4_5_5 {
+        type = string
+        label = t("cr4.cr4_5.cr4_5_5")
+        when = cr4.cr4_5.cr4_5_4 == "Y"
+        render = "textarea"
+      }
+      choice cr4_5_6 {
+        type = enum("Y" = "Yes", "N" = "No")
+        label = t("cr4.cr4_5.cr4_5_6")
+        render = "select"
+      }
+      field cr4_5_7 {
+        type = string
+        label = t("cr4.cr4_5.cr4_5_7")
+        when = cr4.cr4_5.cr4_5_6 == "Y"
+        render = "textarea"
+      }
+      group cr4_5_8 {
+        label = t("cr4.cr4_5.cr4_5_8")
+        section cr4_5_8_help {
+          label = t("cr4.cr4_5.cr4_5_8.cr4_5_8_help")
+        }
+      }
+      field cr4_5_9 {
+        type = string
+        label = t("cr4.cr4_5.cr4_5_9")
+        render = "textarea"
+      }
+      choice cr4_5_10 {
+        type = enum("Y" = "Yes", "N" = "No")
+        label = t("cr4.cr4_5.cr4_5_10")
+        render = "select"
+      }
+      field cr4_5_11 {
+        type = string
+        label = t("cr4.cr4_5.cr4_5_11")
+        when = cr4.cr4_5.cr4_5_10 == "Y"
+        render = "textarea"
+      }
+      choice cr4_5_12 {
+        type = enum("Y" = "Yes", "N" = "No")
+        label = t("cr4.cr4_5.cr4_5_12")
+        render = "select"
+      }
+      field cr4_5_13 {
+        type = string
+        label = t("cr4.cr4_5.cr4_5_13")
+        when = cr4.cr4_5.cr4_5_12 == "Y"
+        render = "textarea"
+      }
+      choice cr4_5_14 {
+        type = enum("Y" = "Yes", "N" = "No")
+        label = t("cr4.cr4_5.cr4_5_14")
+        render = "select"
+      }
+      field cr4_5_15 {
+        type = string
+        label = t("cr4.cr4_5.cr4_5_15")
+        when = cr4.cr4_5.cr4_5_14 == "Y"
+        render = "textarea"
+      }
+      choice cr4_5_16 {
+        type = enum("Y" = "Yes", "N" = "No")
+        label = t("cr4.cr4_5.cr4_5_16")
+        render = "select"
+      }
+      field cr4_5_17 {
+        type = string
+        label = t("cr4.cr4_5.cr4_5_17")
+        when = cr4.cr4_5.cr4_5_16 == "Y"
+        render = "textarea"
+      }
+      choice cr4_5_18 {
+        type = enum("Y" = "Yes", "N" = "No")
+        label = t("cr4.cr4_5.cr4_5_18")
+        render = "select"
+      }
+      choice cr4_5_19 {
+        type = enum("Y" = "Yes", "N" = "No")
+        label = t("cr4.cr4_5.cr4_5_19")
+        render = "select"
+      }
+      choice cr4_5_20 {
+        type = enum("Y" = "Yes", "N" = "No")
+        label = t("cr4.cr4_5.cr4_5_20")
+        render = "select"
+      }
+      field cr4_5_21 {
+        type = string
+        label = t("cr4.cr4_5.cr4_5_21")
+        when = cr4.cr4_5.cr4_5_20 == "Y"
+        render = "textarea"
+      }
+      choice cr4_5_22 {
+        type = enum("Y" = "Yes", "N" = "No")
+        label = t("cr4.cr4_5.cr4_5_22")
+        render = "select"
+      }
+      choice cr4_5_23 {
+        type = enum("Y" = "Yes", "N" = "No")
+        label = t("cr4.cr4_5.cr4_5_23")
+        render = "select"
+      }
+      field cr4_5_24 {
+        type = string
+        label = t("cr4.cr4_5.cr4_5_24")
+        when = cr4.cr4_5.cr4_5_23 == "Y"
+        render = "textarea"
+      }
+    }
+  }
+  group cr5 {
+    label = t("cr5")
+    section cr5_help {
+      label = t("cr5.cr5_help")
+    }
+    choice cr5_1 {
+      type = enum("Y" = "Yes", "N" = "No")
+      label = t("cr5.cr5_1")
+      render = "select"
+    }
+    choice cr5_2 {
+      type = enum("Y" = "Yes", "N" = "No")
+      label = t("cr5.cr5_2")
+      when = cr5.cr5_1 == "Y"
+      render = "select"
+    }
+    field cr5_12 {
+      type = string
+      label = t("cr5.cr5_12")
+      when = cr5.cr5_2 == "N"
+      render = "textarea"
+    }
+    choice cr5_3 {
+      type = enum("Y" = "Yes", "N" = "No")
+      label = t("cr5.cr5_3")
+      render = "select"
+    }
+    field cr5_13 {
+      type = string
+      label = t("cr5.cr5_13")
+      when = cr5.cr5_3 == "Y"
+      render = "textarea"
+    }
+  }
+  group cr6 {
+    label = t("cr6")
+    choice cr6_1 {
+      type = enum("Y" = "Yes", "N" = "No")
+      label = t("cr6.cr6_1")
+      render = "select"
+    }
+    field cr6_2 {
+      type = string
+      label = t("cr6.cr6_2")
+      when = cr6.cr6_1 == "Y"
+      render = "textarea"
+    }
+  }
+  repeat cr17 {
+    label = t("cr17")
+    max = 100
+    field cr17_1 {
+      type = string
+      label = t("cr17.cr17_1")
+    }
+    field cr17_2 {
+      type = file("application/octet-stream")
+      label = t("cr17.cr17_2")
+    }
+    section cr17_help {
+      label = t("cr17.cr17_help")
+    }
+  }
+  group ADMIN00 {
+    label = t("ADMIN00")
+    field ADMIN01 {
+      type = string
+      label = t("ADMIN00.ADMIN01")
+      default = "cr"
+    }
+    field ADMIN02 {
+      type = string
+      label = t("ADMIN00.ADMIN02")
+      default = "temporarily unavailable"
+    }
+    field ADMIN03 {
+      type = string
+      label = t("ADMIN00.ADMIN03")
+      default = "temporarily unavailable"
+    }
+    field ADMIN04 {
+      type = string
+      label = t("ADMIN00.ADMIN04")
+    }
+  }
+  output {
+    cr1.cr1_3: enum("not-open" = "Not yet open", "open-no-participants" = "Open with no participants", "open" = "Open for enrollment", "closed" = "Closed to enrollment")
+    cr1.cr1_6: array
+    cr1.cr1_7: string
+    cr12.cr12_1: string
+    cr9.ExternalDataFor_cr9_2: array(0..100) of string
+    cr11.cr11_1: string
+    cr11.cr11_2: string
+    cr2.cr2_10: string
+    cr3.cr3_1.cr3_1_1.cr3_1_1_1: integer
+    cr3.cr3_1.cr3_1_1.cr3_1_1_2: integer
+    cr3.cr3_1.cr3_1_1.cr3_1_1_3: integer
+    cr3.cr3_1.cr3_1_2.cr3_1_2_1: integer
+    cr3.cr3_1.cr3_1_2.cr3_1_2_2: integer
+    cr3.cr3_1.cr3_1_2.cr3_1_2_3: integer
+    cr3.cr3_1.cr3_1_3.cr3_1_3_1: integer
+    cr3.cr3_1.cr3_1_3.cr3_1_3_2: integer
+    cr3.cr3_1.cr3_1_3.cr3_1_3_3: integer
+    cr3.cr3_1.cr3_1_4.cr3_1_4_1: integer
+    cr3.cr3_1.cr3_1_4.cr3_1_4_2: integer
+    cr3.cr3_1.cr3_1_4.cr3_1_4_3: integer
+    cr3.cr3_1.cr3_1_5.cr3_1_5_1: integer
+    cr3.cr3_1.cr3_1_5.cr3_1_5_2: integer
+    cr3.cr3_1.cr3_1_5.cr3_1_5_3: integer
+    cr3.cr3_1.cr3_1_6.cr3_1_6_1: integer
+    cr3.cr3_1.cr3_1_6.cr3_1_6_2: integer
+    cr3.cr3_1.cr3_1_6.cr3_1_6_3: integer
+    cr3.cr3_1.cr3_1_7.cr3_1_7_1: integer
+    cr3.cr3_1.cr3_1_7.cr3_1_7_2: integer
+    cr3.cr3_1.cr3_1_7.cr3_1_7_3: integer
+    cr3.cr3_1.cr3_1_8.cr3_1_8_1: integer
+    cr3.cr3_1.cr3_1_8.cr3_1_8_2: integer
+    cr3.cr3_1.cr3_1_8.cr3_1_8_3: integer
+    cr3.cr3_1.cr3_1_9.cr3_1_9_1: integer
+    cr3.cr3_1.cr3_1_9.cr3_1_9_2: integer
+    cr3.cr3_1.cr3_1_9.cr3_1_9_3: integer
+    cr3.cr3_1.cr3_1_10.cr3_1_10_1.cr3_1_10_1_1: integer
+    cr3.cr3_1.cr3_1_10.cr3_1_10_1.cr3_1_10_1_2: integer
+    cr3.cr3_1.cr3_1_10.cr3_1_10_1.cr3_1_10_1_3: integer
+    cr3.cr3_1.cr3_1_10.cr3_1_10_2.cr3_1_10_2_1: integer
+    cr3.cr3_1.cr3_1_10.cr3_1_10_2.cr3_1_10_2_2: integer
+    cr3.cr3_1.cr3_1_10.cr3_1_10_2.cr3_1_10_2_3: integer
+    cr3.cr3_1.cr3_1_11.cr3_1_11_1.cr3_1_11_1_1: integer
+    cr3.cr3_1.cr3_1_11.cr3_1_11_1.cr3_1_11_1_2: integer
+    cr3.cr3_1.cr3_1_11.cr3_1_11_1.cr3_1_11_1_3: integer
+    cr3.cr3_1.cr3_1_11.cr3_1_11_2.cr3_1_11_2_1: integer
+    cr3.cr3_1.cr3_1_11.cr3_1_11_2.cr3_1_11_2_2: integer
+    cr3.cr3_1.cr3_1_11.cr3_1_11_2.cr3_1_11_2_3: integer
+    cr3.cr3_1.cr3_1_11.cr3_1_11_3.cr3_1_11_3_1: integer
+    cr3.cr3_1.cr3_1_11.cr3_1_11_3.cr3_1_11_3_2: integer
+    cr3.cr3_1.cr3_1_11.cr3_1_11_3.cr3_1_11_3_3: integer
+    cr3.cr3_1.cr3_1_11.cr3_1_11_4.cr3_1_11_4_1: integer
+    cr3.cr3_1.cr3_1_11.cr3_1_11_4.cr3_1_11_4_2: integer
+    cr3.cr3_1.cr3_1_11.cr3_1_11_4.cr3_1_11_4_3: integer
+    cr3.cr3_1.cr3_1_11.cr3_1_11_5.cr3_1_11_5_1: integer
+    cr3.cr3_1.cr3_1_11.cr3_1_11_5.cr3_1_11_5_2: integer
+    cr3.cr3_1.cr3_1_11.cr3_1_11_5.cr3_1_11_5_3: integer
+    cr3.cr3_1.cr3_1_11.cr3_1_11_6.cr3_1_11_6_1: integer
+    cr3.cr3_1.cr3_1_11.cr3_1_11_6.cr3_1_11_6_2: integer
+    cr3.cr3_1.cr3_1_11.cr3_1_11_6.cr3_1_11_6_3: integer
+    cr3.cr3_1.cr3_1_11.cr3_1_11_7.cr3_1_11_7_1: integer
+    cr3.cr3_1.cr3_1_11.cr3_1_11_7.cr3_1_11_7_2: integer
+    cr3.cr3_1.cr3_1_11.cr3_1_11_7.cr3_1_11_7_3: integer
+    cr3.cr3_1.cr3_1_12.cr3_1_12_1.cr3_1_12_1_1: integer
+    cr3.cr3_1.cr3_1_12.cr3_1_12_1.cr3_1_12_1_2: integer
+    cr3.cr3_1.cr3_1_12.cr3_1_12_1.cr3_1_12_1_3: integer
+    cr3.cr3_1.cr3_1_12.cr3_1_12_2.cr3_1_12_2_1: integer
+    cr3.cr3_1.cr3_1_12.cr3_1_12_2.cr3_1_12_2_2: integer
+    cr3.cr3_1.cr3_1_12.cr3_1_12_2.cr3_1_12_2_3: integer
+    cr3.cr3_1.cr3_1_12.cr3_1_12_3.cr3_1_12_3_1: integer
+    cr3.cr3_1.cr3_1_12.cr3_1_12_3.cr3_1_12_3_2: integer
+    cr3.cr3_1.cr3_1_12.cr3_1_12_3.cr3_1_12_3_3: integer
+    cr3.cr3_2.cr3_2_1.cr3_2_1_1: integer
+    cr3.cr3_2.cr3_2_1.cr3_2_1_2: integer
+    cr3.cr3_2.cr3_2_1.cr3_2_1_3: integer
+    cr3.cr3_2.cr3_2_2.cr3_2_2_1: array(0..100) of enum("PreviousAccrual" = "Previous Accrual", "AdditionalEnrollees" = "Additional enrollees this approval period")
+    cr3.cr3_2.cr3_2_2.cr3_2_2_2: array(0..100) of enum("PreviousAccrual" = "Previous Accrual", "AdditionalEnrollees" = "Additional enrollees this approval period")
+    cr3.cr3_2.cr3_2_2.cr3_2_2_3: array(0..100) of enum("PreviousAccrual" = "Previous Accrual", "AdditionalEnrollees" = "Additional enrollees this approval period")
+    cr3.cr3_2.cr3_2_2.cr3_2_2_4: array(0..100) of enum("PreviousAccrual" = "Previous Accrual", "AdditionalEnrollees" = "Additional enrollees this approval period")
+    cr3.cr3_2.cr3_2_2.cr3_2_2_5: array(0..100) of enum("PreviousAccrual" = "Previous Accrual", "AdditionalEnrollees" = "Additional enrollees this approval period")
+    cr3.cr3_2.cr3_2_2.cr3_2_2_6: array(0..100) of enum("PreviousAccrual" = "Previous Accrual", "AdditionalEnrollees" = "Additional enrollees this approval period")
+    cr3.cr3_2.cr3_2_2.cr3_2_2_7: array(0..100) of enum("PreviousAccrual" = "Previous Accrual", "AdditionalEnrollees" = "Additional enrollees this approval period")
+    cr3.cr3_2.cr3_2_2.cr3_2_2_8: array(0..100) of enum("PreviousAccrual" = "Previous Accrual", "AdditionalEnrollees" = "Additional enrollees this approval period")
+    cr3.cr3_2.cr3_2_2.cr3_2_2_9: array(0..100) of enum("PreviousAccrual" = "Previous Accrual", "AdditionalEnrollees" = "Additional enrollees this approval period")
+    cr3.cr3_2.cr3_2_2.cr3_2_2_10: string
+    cr4.cr4_5.cr4_5_3: string
+    cr4.cr4_5.cr4_5_4: enum("Y" = "Yes", "N" = "No")
+    cr4.cr4_5.cr4_5_5: string
+    cr4.cr4_5.cr4_5_6: enum("Y" = "Yes", "N" = "No")
+    cr4.cr4_5.cr4_5_7: string
+    cr4.cr4_5.cr4_5_9: string
+    cr4.cr4_5.cr4_5_10: enum("Y" = "Yes", "N" = "No")
+    cr4.cr4_5.cr4_5_11: string
+    cr4.cr4_5.cr4_5_12: enum("Y" = "Yes", "N" = "No")
+    cr4.cr4_5.cr4_5_13: string
+    cr4.cr4_5.cr4_5_14: enum("Y" = "Yes", "N" = "No")
+    cr4.cr4_5.cr4_5_15: string
+    cr4.cr4_5.cr4_5_16: enum("Y" = "Yes", "N" = "No")
+    cr4.cr4_5.cr4_5_17: string
+    cr4.cr4_5.cr4_5_18: enum("Y" = "Yes", "N" = "No")
+    cr4.cr4_5.cr4_5_19: enum("Y" = "Yes", "N" = "No")
+    cr4.cr4_5.cr4_5_20: enum("Y" = "Yes", "N" = "No")
+    cr4.cr4_5.cr4_5_21: string
+    cr4.cr4_5.cr4_5_22: enum("Y" = "Yes", "N" = "No")
+    cr4.cr4_5.cr4_5_23: enum("Y" = "Yes", "N" = "No")
+    cr4.cr4_5.cr4_5_24: string
+    cr5.cr5_1: enum("Y" = "Yes", "N" = "No")
+    cr5.cr5_2: enum("Y" = "Yes", "N" = "No")
+    cr5.cr5_12: string
+    cr5.cr5_3: enum("Y" = "Yes", "N" = "No")
+    cr5.cr5_13: string
+    cr6.cr6_1: enum("Y" = "Yes", "N" = "No")
+    cr6.cr6_2: string
+    cr17: array
+    ADMIN00.ADMIN01: string
+    ADMIN00.ADMIN02: string
+    ADMIN00.ADMIN03: string
+    ADMIN00.ADMIN04: string
+  }
+}

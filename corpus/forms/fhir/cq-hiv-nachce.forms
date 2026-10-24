@@ -1,0 +1,16 @@
+// title: NACHC.E2 Chlamydia test
+// source: http://fhir.org/guides/nachc/hiv-cds/Questionnaire/NACHCE2
+// converted-from: FHIR Questionnaire (active)
+
+form NACHCE2 version = "1.0", title = "NACHC.E2 Chlamydia test" {
+  text {
+    "f_1": "Concepts Associated with Chlamydia Testing"
+  }
+  field f_1 {
+    type = string
+    label = t("f_1")
+  }
+  output {
+    f_1: string
+  }
+}

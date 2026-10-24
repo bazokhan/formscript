@@ -1,0 +1,46 @@
+// title: Progress Notes and Next Visit Details Questionnaire
+// source: https://hl7.org/fhir/R4/questionnaire-examples.html
+// converted-from: FHIR Questionnaire (active)
+
+form antenatal_visit_nextvst_progresnts_q_en_s1 version = "1.0", title = "Progress Notes and Next Visit Details Questionnaire" {
+  text {
+    "f_1": "Progress Notes"
+    "f_2": "Care Provider"
+    "f_2.f_2_1.f_2_1_1": "Venue"
+    "f_2.f_2_1.f_2_1_2": "Date & Time"
+    "f_3": "Next Visit"
+    "f_4": "Registered interpreter present"
+  }
+  field f_1 {
+    type = string
+    label = t("f_1")
+  }
+  group f_2 {
+    label = t("f_2")
+    group f_2_1 {
+      field f_2_1_1 {
+        type = string
+        label = t("f_2.f_2_1.f_2_1_1")
+      }
+      field f_2_1_2 {
+        type = datetime
+        label = t("f_2.f_2_1.f_2_1_2")
+      }
+    }
+  }
+  field f_3 {
+    type = datetime
+    label = t("f_3")
+  }
+  field f_4 {
+    type = string
+    label = t("f_4")
+  }
+  output {
+    f_1: string
+    f_2.f_2_1.f_2_1_1: string
+    f_2.f_2_1.f_2_1_2: datetime
+    f_3: datetime
+    f_4: string
+  }
+}

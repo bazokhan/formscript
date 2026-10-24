@@ -1,0 +1,1098 @@
+// title: Recruitment Materials
+// source: http://hl7.org/fhir/us/sirb/Questionnaire/sirb-recruitment-materials-questionnaire-populate
+// converted-from: FHIR Questionnaire (draft)
+
+form sirb_recruitment_materials_questionnaire_populate version = "1.0", title = "Recruitment Materials" {
+  text {
+    "rm1": "Research Study"
+    "rm1.rm1_1": "Study Title"
+    "rm1.rm1_1.rm1_1_help": "Short Title of the Research Study intended for the lay audience"
+    "rm1.rm1_2": "IRB Protocol Number"
+    "rm1.rm1_2.rm1_2_help": "IRB number assigned"
+    "rm9": "Submission Type and Relying Site Selection (if applicable)"
+    "rm9.rm9_1": "Is this Recruitment Materials Form being submitted to request approval for the recruitment materials for the overall study?"
+    "rm9.rm9_1.rm9_1_help": "The Recruitment Materials Form should be submitted to have the recruitment materials for the overall study in general reviewed and approved. Later, a Recruitment Materials Form that is customized to each specific relying site should be submitted for each relying site. Answer to indicate if this is the overall generalized recruitment materials submission."
+    "rm9.ExternalDataFor_rm9_2": "External Data For linkId rm9.2"
+    "rm9.rm9_2": "If this form and the associated recruitment materials are specific to a relying site, select the relying site in order to pre-populate the relying institution and relying site principal investigator details below."
+    "rm9.rm9_2.rm9_2_help": "This question and its answer will not print on the Recruitment Materials Form but are necessary for the form logic. If you do not want pre-population to occur, leave this question blank and manually fill in the relying institution and relying site principal investigator details."
+    "rm2": "Study Institution for which Recruitment Materials are being provided"
+    "rm2.rm2_1": "Institution Name"
+    "rm2.rm2_2": "City"
+    "rm2.rm2_3": "State"
+    "rm2.rm2_4": "Country"
+    "rm3": "Site Principal Investigator for the Site for which Recruitment Materials are being submitted"
+    "rm3.rm3_help": "Principal investigator at site for which recruitment materials are being submitted"
+    "rm3.rm3_1": "First Name"
+    "rm3.rm3_1.rm3_1_help": "First or given name of the site principal investigator"
+    "rm3.rm3_3": "Last Name"
+    "rm3.rm3_3.rm3_3_help": "Surname or family name"
+    "rm3.rm3_2": "Suffix"
+    "rm3.rm3_2.rm3_2_help": "Suffix such as Junior (Jr.), Senior (Sr.), I, II, III, IV, etc."
+    "rm3.rm3_4": "Degree(s)"
+    "rm3.rm3_4.rm3_4_help": "Professional and Academic degrees of the site principal investigator"
+    "rm4": "Recruitment Materials"
+    "rm4.rm4_help": "Media of any type used as part of a participant recruitment strategy."
+    "rm4.rm4_1": "Will Recruitment Materials be Utilized?"
+    "rm4.rm4_2": "Will Broadcast Materials be Utilized?"
+    "rm4.rm4_2.rm4_2_help": "The distribution of audio or video content to a dispersed audience via any electronic mass communications medium."
+    "rm4.rm4_3": "Broadcast Communication"
+    "rm4.rm4_3.rm4_3_help": "Audio or video content to a dispersed audience via any electronic mass communications medium"
+    "rm4.rm4_3.rm4_3_1": "Audio"
+    "rm4.rm4_3.rm4_3_1.rm4_3_1_help": "A contiguous sound recording used to relay audible information."
+    "rm4.rm4_3.rm4_3_2": "Audio Description"
+    "rm4.rm4_3.rm4_3_2.rm4_3_2_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_3.rm4_3_3": "Video"
+    "rm4.rm4_3.rm4_3_3.rm4_3_3_help": "Video content to a dispersed audience via any electronic mass communications medium"
+    "rm4.rm4_3.rm4_3_4": "Video Description"
+    "rm4.rm4_3.rm4_3_4.rm4_3_4_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_3.rm4_3_5": "Radio Spot"
+    "rm4.rm4_3.rm4_3_5.rm4_3_5_help": "A contiguous segment of audio broadcasting airtime."
+    "rm4.rm4_3.rm4_3_6": "Radio Spot Description"
+    "rm4.rm4_3.rm4_3_6.rm4_3_6_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_3.rm4_3_7": "TV Spot"
+    "rm4.rm4_3.rm4_3_7.rm4_3_7_help": "A contiguous segment of video broadcasting airtime."
+    "rm4.rm4_3.rm4_3_8": "TV Spot Description"
+    "rm4.rm4_3.rm4_3_8.rm4_3_8_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_4": "Will Printed Materials be Utilized?"
+    "rm4.rm4_4.rm4_4_help": "Materials produced by printers or publishers, such as books, magazines, booklets, brochures, newspaper."
+    "rm4.rm4_5": "Printed Communication"
+    "rm4.rm4_5.rm4_5_1": "Billboard/Bus Ad"
+    "rm4.rm4_5.rm4_5_1.rm4_5_1_help": "A large outdoor advertising space designed to capture the attention of motorists and pedestrians."
+    "rm4.rm4_5.rm4_5_2": "Billboard/Bus Ad Description"
+    "rm4.rm4_5.rm4_5_2.rm4_5_2_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_5.rm4_5_3": "Brochure/Pamphlet"
+    "rm4.rm4_5.rm4_5_3.rm4_5_3_help": "A small book or magazine that contains images and information about a company or organization's products and/or services."
+    "rm4.rm4_5.rm4_5_4": "Brochure/Pamphlet Description"
+    "rm4.rm4_5.rm4_5_4.rm4_5_4_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_5.rm4_5_5": "Flyer/Notice"
+    "rm4.rm4_5.rm4_5_5.rm4_5_5_help": "A small piece of paper with information on it about a product or event"
+    "rm4.rm4_5.rm4_5_6": "Flyer/Notice Description"
+    "rm4.rm4_5.rm4_5_6.rm4_5_6_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_5.rm4_5_7": "Magazine"
+    "rm4.rm4_5.rm4_5_7.rm4_5_7_help": "A periodical publication containing articles and illustrations."
+    "rm4.rm4_5.rm4_5_8": "Magazine Description"
+    "rm4.rm4_5.rm4_5_8.rm4_5_8_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_5.rm4_5_9": "Mail"
+    "rm4.rm4_5.rm4_5_9.rm4_5_9_help": "Letters and packages conveyed by the postal system."
+    "rm4.rm4_5.rm4_5_10": "Mail Description"
+    "rm4.rm4_5.rm4_5_10.rm4_5_10_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_5.rm4_5_11": "Newspaper"
+    "rm4.rm4_5.rm4_5_11.rm4_5_11_help": "A printed publication (usually issued daily or weekly) consisting of folded unstapled sheets and containing news, feature articles and advertisements."
+    "rm4.rm4_5.rm4_5_12": "Newspaper Description"
+    "rm4.rm4_5.rm4_5_12.rm4_5_12_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_5.rm4_5_13": "Postcard"
+    "rm4.rm4_5.rm4_5_13.rm4_5_13_help": "A message by mail without an envelope."
+    "rm4.rm4_5.rm4_5_14": "Postcard Description"
+    "rm4.rm4_5.rm4_5_14.rm4_5_14_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_5.rm4_5_15": "Poster/Sign"
+    "rm4.rm4_5.rm4_5_15.rm4_5_15_help": "A large printed picture, photograph, or notice that you stick or pin to a wall or board, usually for decoration or to advertise something."
+    "rm4.rm4_5.rm4_5_16": "Poster/Sign Description"
+    "rm4.rm4_5.rm4_5_16.rm4_5_16_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_5.rm4_5_17": "Table Tent"
+    "rm4.rm4_5.rm4_5_17.rm4_5_17_help": "A self-standing promotional unit created from printed and folded card stock for table tops."
+    "rm4.rm4_5.rm4_5_18": "Table Tent Description"
+    "rm4.rm4_5.rm4_5_18.rm4_5_18_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_6": "Will Electronic Materials be Utilized?"
+    "rm4.rm4_6.rm4_6_help": "Computer-based technology that facilitates the sharing of ideas and information and the building of virtual networks and communities."
+    "rm4.rm4_7": "Electronic Communication"
+    "rm4.rm4_7.rm4_7_1": "Email"
+    "rm4.rm4_7.rm4_7_1.rm4_7_1_help": "Messages distributed by electronic means from one computer user to one or more recipients via a network."
+    "rm4.rm4_7.rm4_7_2": "Email Description"
+    "rm4.rm4_7.rm4_7_2.rm4_7_2_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_7.rm4_7_3": "Networking Site"
+    "rm4.rm4_7.rm4_7_3.rm4_7_3_help": "An online platform that allows users to create a public profile and interact with other users on the website."
+    "rm4.rm4_7.rm4_7_4": "Networking Site Description"
+    "rm4.rm4_7.rm4_7_4.rm4_7_4_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_7.rm4_7_5": "Podcast"
+    "rm4.rm4_7.rm4_7_5.rm4_7_5_help": "A digital audio file made available on the internet for download to a computer or mobile device. Typically available as a series."
+    "rm4.rm4_7.rm4_7_6": "Podcast Description"
+    "rm4.rm4_7.rm4_7_6.rm4_7_6_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_7.rm4_7_7": "Social Media"
+    "rm4.rm4_7.rm4_7_7.rm4_7_7_help": "A computer-based technology that facilitates the sharing of ideas and information and the building of virtual networks and communities."
+    "rm4.rm4_7.rm4_7_8": "Social Media Description"
+    "rm4.rm4_7.rm4_7_8.rm4_7_8_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_7.rm4_7_11": "Web Page Advertising"
+    "rm4.rm4_7.rm4_7_11.rm4_7_11_help": "A form of advertising on the Word Wide Web delivered by an ad server and/or embedded in a web page."
+    "rm4.rm4_7.rm4_7_12": "Web Page Ad Description"
+    "rm4.rm4_7.rm4_7_12.rm4_7_12_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_7.rm4_7_13": "Web/Internet Posting"
+    "rm4.rm4_7.rm4_7_13.rm4_7_13_help": "Communication posted for public viewing or an electronic message sent to & displayed on an online forum."
+    "rm4.rm4_7.rm4_7_14": "Web/Internet Posting Description"
+    "rm4.rm4_7.rm4_7_14.rm4_7_14_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_7.rm4_7_15": "Website"
+    "rm4.rm4_7.rm4_7_15.rm4_7_15_help": "A page or collection of pages on the World Wide Web that contains specific information which was all provided by one person, group or an organization"
+    "rm4.rm4_7.rm4_7_16": "Website Description"
+    "rm4.rm4_7.rm4_7_16.rm4_7_16_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_7.rm4_7_17": "Text messaging"
+    "rm4.rm4_7.rm4_7_17.rm4_7_17_help": "Communication of messages between two or more users using mobile phones."
+    "rm4.rm4_7.rm4_7_18": "Texting Description"
+    "rm4.rm4_7.rm4_7_18.rm4_7_18_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_7.rm4_7_19": "eHealth Portal"
+    "rm4.rm4_7.rm4_7_19.rm4_7_19_help": "Communication to user(s) via the eHealth Portal or similar electronic medical record system"
+    "rm4.rm4_7.rm4_7_20": "eHealthPortal Description"
+    "rm4.rm4_7.rm4_7_20.rm4_7_20_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_7.rm4_7_21": "Video Conferencing"
+    "rm4.rm4_7.rm4_7_21.rm4_7_21_help": "Use of two-way video communications via a computer, tablet or mobile phone"
+    "rm4.rm4_7.rm4_7_22": "Video Conferencing Description"
+    "rm4.rm4_7.rm4_7_22.rm4_7_22_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_8": "Will Direct Communication Materials be Utilized?"
+    "rm4.rm4_8.rm4_8_help": "Communication addressed to a specific person."
+    "rm4.rm4_9": "Direct Communication"
+    "rm4.rm4_9.rm4_9_1": "In-Person Discussion"
+    "rm4.rm4_9.rm4_9_1.rm4_9_1_help": "Involves a person's physical presence rather than communication by phone, email, etc.,"
+    "rm4.rm4_9.rm4_9_2": "In-Person Discussion Description"
+    "rm4.rm4_9.rm4_9_2.rm4_9_2_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_9.rm4_9_3": "Letter/Invitation"
+    "rm4.rm4_9.rm4_9_3.rm4_9_3_help": "A written, typed, or printed communication, especially one sent in an envelope by mail or messenger:"
+    "rm4.rm4_9.rm4_9_4": "Letter/Invitation Description"
+    "rm4.rm4_9.rm4_9_4.rm4_9_4_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_9.rm4_9_5": "Phone Call"
+    "rm4.rm4_9.rm4_9_5.rm4_9_5_help": "A communication or conversation by phone."
+    "rm4.rm4_9.rm4_9_6": "Phone Call Description"
+    "rm4.rm4_9.rm4_9_6.rm4_9_6_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_10": "Will Group Communication Materials be Utilized?"
+    "rm4.rm4_10.rm4_10_help": "Communication addressed to a defined group of people."
+    "rm4.rm4_11": "Group Communication"
+    "rm4.rm4_11.rm4_11_1": "Advertisement"
+    "rm4.rm4_11.rm4_11_1.rm4_11_1_help": "An ad that may take many different forms. It could be a banner, a graphic image or an animated GIF of a designated pixel size and byte size."
+    "rm4.rm4_11.rm4_11_2": "Advertisement Description"
+    "rm4.rm4_11.rm4_11_2.rm4_11_2_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_11.rm4_11_3": "Bulletin Board"
+    "rm4.rm4_11.rm4_11_3.rm4_11_3_help": "A website or web page where users can post comments about a particular issue or topic and reply to other users' postings."
+    "rm4.rm4_11.rm4_11_4": "Bulletin Board Description"
+    "rm4.rm4_11.rm4_11_4.rm4_11_4_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_11.rm4_11_5": "Newsletter"
+    "rm4.rm4_11.rm4_11_5.rm4_11_5_help": "Communication issued periodically to the members of a society, business, or organization."
+    "rm4.rm4_11.rm4_11_6": "Newsletter Description"
+    "rm4.rm4_11.rm4_11_6.rm4_11_6_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_11.rm4_11_7": "Professional Journal"
+    "rm4.rm4_11.rm4_11_7.rm4_11_7_help": "A scholarly journal addressed to a particular professional audience such as doctors, teachers or engineers and published by a professional organization."
+    "rm4.rm4_11.rm4_11_8": "Professional Journal Description"
+    "rm4.rm4_11.rm4_11_8.rm4_11_8_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_11.rm4_11_9": "Tip Sheet"
+    "rm4.rm4_11.rm4_11_9.rm4_11_9_help": "A publication that containing the latest information/tips/predictions for a particular business or stock market information or horse racing results, etc."
+    "rm4.rm4_11.rm4_11_10": "Tip Sheet Description"
+    "rm4.rm4_11.rm4_11_10.rm4_11_10_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_12": "Will Public Communication Materials be Utilized?"
+    "rm4.rm4_12.rm4_12_help": "Communication addressed to the public."
+    "rm4.rm4_13": "Public Communication"
+    "rm4.rm4_13.rm4_13_1": "Announcement"
+    "rm4.rm4_13.rm4_13_1.rm4_13_1_help": "A public and typically formal statement about a fact, occurrence, or intention."
+    "rm4.rm4_13.rm4_13_2": "Announcement Description"
+    "rm4.rm4_13.rm4_13_2.rm4_13_2_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_13.rm4_13_3": "Press Release"
+    "rm4.rm4_13.rm4_13_3.rm4_13_3_help": "A written statement about a matter of public interest which is given to the press by an organization concerned with the matter."
+    "rm4.rm4_13.rm4_13_4": "Press Release Description"
+    "rm4.rm4_13.rm4_13_4.rm4_13_4_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_13.rm4_13_5": "Public Solicitation"
+    "rm4.rm4_13.rm4_13_5.rm4_13_5_help": "A method of communication involving asking for or trying to obtain something from someone in public."
+    "rm4.rm4_13.rm4_13_6": "Public Solicitation Description"
+    "rm4.rm4_13.rm4_13_6.rm4_13_6_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_13.rm4_13_7": "Snowball Sampling"
+    "rm4.rm4_13.rm4_13_7.rm4_13_7_help": "A technique among social scientists who wish to work with a population that is difficult to identify or locate."
+    "rm4.rm4_13.rm4_13_8": "Snowball Sampling Description"
+    "rm4.rm4_13.rm4_13_8.rm4_13_8_help": "Specify when, where, duration and frequency of the recruitment materials that will be published, aired, distributed, posted or sent."
+    "rm4.rm4_33": "Attachments for Broadcast Communication Recruitment Materials"
+    "rm4.rm4_33.rm4_33_1": "Describe the file that is being attached (optional)"
+    "rm4.rm4_33.rm4_33_2": "Attachment"
+    "rm4.rm4_35": "Attachments for Printed Communication Recruitment Materials"
+    "rm4.rm4_35.rm4_35_1": "Describe the file that is being attached (optional)"
+    "rm4.rm4_35.rm4_35_2": "Attachment"
+    "rm4.rm4_37": "Attachments for Electronic Communication Recruitment Materials"
+    "rm4.rm4_37.rm4_37_1": "Describe the file that is being attached (optional)"
+    "rm4.rm4_37.rm4_37_2": "Attachment"
+    "rm4.rm4_39": "Attachments for Direct Communication Recruitment Materials"
+    "rm4.rm4_39.rm4_39_1": "Describe the file that is being attached (optional)"
+    "rm4.rm4_39.rm4_39_2": "Attachment"
+    "rm4.rm4_41": "Attachments for Group Communication Recruitment Materials"
+    "rm4.rm4_41.rm4_41_1": "Describe the file that is being attached (optional)"
+    "rm4.rm4_41.rm4_41_2": "Attachment"
+    "rm4.rm4_43": "Attachments for Public Communication Recruitment Materials"
+    "rm4.rm4_43.rm4_43_1": "Describe the file that is being attached (optional)"
+    "rm4.rm4_43.rm4_43_2": "Attachment"
+    "rm6": "Distribution List and Audience Identification"
+    "rm6.rm6_1": "If recruitment material is being mailed, emailed, texted or otherwise distributed, describe where/how the distribution list will be obtained."
+    "rm6.rm6_2": "Describe methods that will be used to identify audiences for advertising messages (eg. web advertising will be displayed on web sites popular with a particular demographic)"
+    "rm6.rm6_3": "Any necessary permission will be obtained for posting/airing these (for example, permission to post a flyer on a bulletin board)."
+    "rm7": "Response to Recruitment Materials"
+    "rm7.rm7_1": "When potential participants respond to recruitment material, describe the information that will be provided to them about the study."
+    "rm7.rm7_2": "Describe the plan to respond to potential participants who respond to recruitment materials. Include how many times you will attempt to respond to call the participant back, leave a voice message, send a reply email or conduct other follow-up communication."
+    "rm7.rm7_3": "Types of communication methods that will be used to reply to potential participants who respond to recruitment materials"
+    "rm7.rm7_4": "Attach the telephone call script for responding to potential participants"
+    "rm7.rm7_4.rm7_4_1": "Describe the file that is being attached (optional)"
+    "rm7.rm7_4.rm7_4_2": "Attachment"
+    "rm7.rm7_5": "Attach the voice mail/telephone voice message script for responding to potential participants"
+    "rm7.rm7_5.rm7_5_1": "Describe the file that is being attached (optional)"
+    "rm7.rm7_5.rm7_5_2": "Attachment"
+    "rm7.rm7_6": "Attach the video conferencing script for responding to potential participants"
+    "rm7.rm7_6.rm7_6_1": "Describe the file that is being attached (optional)"
+    "rm7.rm7_6.rm7_6_2": "Attachment"
+    "rm7.rm7_7": "Attach the email script for responding to potential participants"
+    "rm7.rm7_7.rm7_7_1": "Describe the file that is being attached (optional)"
+    "rm7.rm7_7.rm7_7_2": "Attachment"
+    "rm7.rm7_8": "Attach the text messaging/texting script for responding to potential participants"
+    "rm7.rm7_8.rm7_8_1": "Describe the file that is being attached (optional)"
+    "rm7.rm7_8.rm7_8_2": "Attachment"
+    "rm7.rm7_9": "Attach the eHealth Portal messaging script for responding to potential participants"
+    "rm7.rm7_9.rm7_9_1": "Describe the file that is being attached (optional)"
+    "rm7.rm7_9.rm7_9_2": "Attachment"
+    "rm7.rm7_10": "Attach any other script for responding to potential participants"
+    "rm7.rm7_10.rm7_10_1": "Describe the file that is being attached (optional)"
+    "rm7.rm7_10.rm7_10_2": "Attachment"
+    "ADMIN00": "Administrative Use Only"
+    "ADMIN00.ADMIN01": "Link ID prefix"
+    "ADMIN00.ADMIN02": "Questionnaire Response ID for the parent Questionnaire Response (such as the Initiate a Study Questionnaire Response), if any"
+    "ADMIN00.ADMIN03": "ID of the Research Study FHIR Resource associated with the study Questionnaire Responses"
+    "ADMIN00.ADMIN04": "Questionnaire Response ID of the local considerations Questionnaire Response, if any"
+  }
+  group rm1 {
+    label = t("rm1")
+    group rm1_1 {
+      label = t("rm1.rm1_1")
+      section rm1_1_help {
+        label = t("rm1.rm1_1.rm1_1_help")
+      }
+    }
+    group rm1_2 {
+      label = t("rm1.rm1_2")
+      section rm1_2_help {
+        label = t("rm1.rm1_2.rm1_2_help")
+      }
+    }
+  }
+  group rm9 {
+    label = t("rm9")
+    group rm9_1 {
+      label = t("rm9.rm9_1")
+      section rm9_1_help {
+        label = t("rm9.rm9_1.rm9_1_help")
+      }
+    }
+    field ExternalDataFor_rm9_2 {
+      type = array(0..100) of string
+      label = t("rm9.ExternalDataFor_rm9_2")
+    }
+    group rm9_2 {
+      label = t("rm9.rm9_2")
+      section rm9_2_help {
+        label = t("rm9.rm9_2.rm9_2_help")
+      }
+    }
+  }
+  group rm2 {
+    label = t("rm2")
+    field rm2_1 {
+      type = string
+      label = t("rm2.rm2_1")
+      validate {
+        required
+      }
+    }
+    field rm2_2 {
+      type = string
+      label = t("rm2.rm2_2")
+      validate {
+        required
+      }
+    }
+    field rm2_3 {
+      type = string
+      label = t("rm2.rm2_3")
+      validate {
+        required
+      }
+    }
+    field rm2_4 {
+      type = string
+      label = t("rm2.rm2_4")
+      validate {
+        required
+      }
+    }
+  }
+  group rm3 {
+    label = t("rm3")
+    section rm3_help {
+      label = t("rm3.rm3_help")
+    }
+    group rm3_1 {
+      label = t("rm3.rm3_1")
+      section rm3_1_help {
+        label = t("rm3.rm3_1.rm3_1_help")
+      }
+    }
+    group rm3_3 {
+      label = t("rm3.rm3_3")
+      section rm3_3_help {
+        label = t("rm3.rm3_3.rm3_3_help")
+      }
+    }
+    group rm3_2 {
+      label = t("rm3.rm3_2")
+      section rm3_2_help {
+        label = t("rm3.rm3_2.rm3_2_help")
+      }
+    }
+    group rm3_4 {
+      label = t("rm3.rm3_4")
+      section rm3_4_help {
+        label = t("rm3.rm3_4.rm3_4_help")
+      }
+    }
+  }
+  group rm4 {
+    label = t("rm4")
+    section rm4_help {
+      label = t("rm4.rm4_help")
+    }
+    choice rm4_1 {
+      type = enum("Y" = "Yes", "N" = "No")
+      label = t("rm4.rm4_1")
+      render = "select"
+      validate {
+        required
+      }
+    }
+    group rm4_2 {
+      label = t("rm4.rm4_2")
+      when = rm4.rm4_1 == "Y"
+      section rm4_2_help {
+        label = t("rm4.rm4_2.rm4_2_help")
+      }
+    }
+    group rm4_3 {
+      label = t("rm4.rm4_3")
+      section rm4_3_help {
+        label = t("rm4.rm4_3.rm4_3_help")
+      }
+      group rm4_3_1 {
+        label = t("rm4.rm4_3.rm4_3_1")
+        section rm4_3_1_help {
+          label = t("rm4.rm4_3.rm4_3_1.rm4_3_1_help")
+        }
+      }
+      group rm4_3_2 {
+        label = t("rm4.rm4_3.rm4_3_2")
+        section rm4_3_2_help {
+          label = t("rm4.rm4_3.rm4_3_2.rm4_3_2_help")
+        }
+      }
+      group rm4_3_3 {
+        label = t("rm4.rm4_3.rm4_3_3")
+        section rm4_3_3_help {
+          label = t("rm4.rm4_3.rm4_3_3.rm4_3_3_help")
+        }
+      }
+      group rm4_3_4 {
+        label = t("rm4.rm4_3.rm4_3_4")
+        section rm4_3_4_help {
+          label = t("rm4.rm4_3.rm4_3_4.rm4_3_4_help")
+        }
+      }
+      group rm4_3_5 {
+        label = t("rm4.rm4_3.rm4_3_5")
+        section rm4_3_5_help {
+          label = t("rm4.rm4_3.rm4_3_5.rm4_3_5_help")
+        }
+      }
+      group rm4_3_6 {
+        label = t("rm4.rm4_3.rm4_3_6")
+        section rm4_3_6_help {
+          label = t("rm4.rm4_3.rm4_3_6.rm4_3_6_help")
+        }
+      }
+      group rm4_3_7 {
+        label = t("rm4.rm4_3.rm4_3_7")
+        section rm4_3_7_help {
+          label = t("rm4.rm4_3.rm4_3_7.rm4_3_7_help")
+        }
+      }
+      group rm4_3_8 {
+        label = t("rm4.rm4_3.rm4_3_8")
+        section rm4_3_8_help {
+          label = t("rm4.rm4_3.rm4_3_8.rm4_3_8_help")
+        }
+      }
+    }
+    group rm4_4 {
+      label = t("rm4.rm4_4")
+      when = rm4.rm4_1 == "Y"
+      section rm4_4_help {
+        label = t("rm4.rm4_4.rm4_4_help")
+      }
+    }
+    group rm4_5 {
+      label = t("rm4.rm4_5")
+      group rm4_5_1 {
+        label = t("rm4.rm4_5.rm4_5_1")
+        section rm4_5_1_help {
+          label = t("rm4.rm4_5.rm4_5_1.rm4_5_1_help")
+        }
+      }
+      group rm4_5_2 {
+        label = t("rm4.rm4_5.rm4_5_2")
+        section rm4_5_2_help {
+          label = t("rm4.rm4_5.rm4_5_2.rm4_5_2_help")
+        }
+      }
+      group rm4_5_3 {
+        label = t("rm4.rm4_5.rm4_5_3")
+        section rm4_5_3_help {
+          label = t("rm4.rm4_5.rm4_5_3.rm4_5_3_help")
+        }
+      }
+      group rm4_5_4 {
+        label = t("rm4.rm4_5.rm4_5_4")
+        section rm4_5_4_help {
+          label = t("rm4.rm4_5.rm4_5_4.rm4_5_4_help")
+        }
+      }
+      group rm4_5_5 {
+        label = t("rm4.rm4_5.rm4_5_5")
+        section rm4_5_5_help {
+          label = t("rm4.rm4_5.rm4_5_5.rm4_5_5_help")
+        }
+      }
+      group rm4_5_6 {
+        label = t("rm4.rm4_5.rm4_5_6")
+        section rm4_5_6_help {
+          label = t("rm4.rm4_5.rm4_5_6.rm4_5_6_help")
+        }
+      }
+      group rm4_5_7 {
+        label = t("rm4.rm4_5.rm4_5_7")
+        section rm4_5_7_help {
+          label = t("rm4.rm4_5.rm4_5_7.rm4_5_7_help")
+        }
+      }
+      group rm4_5_8 {
+        label = t("rm4.rm4_5.rm4_5_8")
+        section rm4_5_8_help {
+          label = t("rm4.rm4_5.rm4_5_8.rm4_5_8_help")
+        }
+      }
+      group rm4_5_9 {
+        label = t("rm4.rm4_5.rm4_5_9")
+        section rm4_5_9_help {
+          label = t("rm4.rm4_5.rm4_5_9.rm4_5_9_help")
+        }
+      }
+      group rm4_5_10 {
+        label = t("rm4.rm4_5.rm4_5_10")
+        section rm4_5_10_help {
+          label = t("rm4.rm4_5.rm4_5_10.rm4_5_10_help")
+        }
+      }
+      group rm4_5_11 {
+        label = t("rm4.rm4_5.rm4_5_11")
+        section rm4_5_11_help {
+          label = t("rm4.rm4_5.rm4_5_11.rm4_5_11_help")
+        }
+      }
+      group rm4_5_12 {
+        label = t("rm4.rm4_5.rm4_5_12")
+        section rm4_5_12_help {
+          label = t("rm4.rm4_5.rm4_5_12.rm4_5_12_help")
+        }
+      }
+      group rm4_5_13 {
+        label = t("rm4.rm4_5.rm4_5_13")
+        section rm4_5_13_help {
+          label = t("rm4.rm4_5.rm4_5_13.rm4_5_13_help")
+        }
+      }
+      group rm4_5_14 {
+        label = t("rm4.rm4_5.rm4_5_14")
+        section rm4_5_14_help {
+          label = t("rm4.rm4_5.rm4_5_14.rm4_5_14_help")
+        }
+      }
+      group rm4_5_15 {
+        label = t("rm4.rm4_5.rm4_5_15")
+        section rm4_5_15_help {
+          label = t("rm4.rm4_5.rm4_5_15.rm4_5_15_help")
+        }
+      }
+      group rm4_5_16 {
+        label = t("rm4.rm4_5.rm4_5_16")
+        section rm4_5_16_help {
+          label = t("rm4.rm4_5.rm4_5_16.rm4_5_16_help")
+        }
+      }
+      group rm4_5_17 {
+        label = t("rm4.rm4_5.rm4_5_17")
+        section rm4_5_17_help {
+          label = t("rm4.rm4_5.rm4_5_17.rm4_5_17_help")
+        }
+      }
+      group rm4_5_18 {
+        label = t("rm4.rm4_5.rm4_5_18")
+        section rm4_5_18_help {
+          label = t("rm4.rm4_5.rm4_5_18.rm4_5_18_help")
+        }
+      }
+    }
+    group rm4_6 {
+      label = t("rm4.rm4_6")
+      when = rm4.rm4_1 == "Y"
+      section rm4_6_help {
+        label = t("rm4.rm4_6.rm4_6_help")
+      }
+    }
+    group rm4_7 {
+      label = t("rm4.rm4_7")
+      group rm4_7_1 {
+        label = t("rm4.rm4_7.rm4_7_1")
+        section rm4_7_1_help {
+          label = t("rm4.rm4_7.rm4_7_1.rm4_7_1_help")
+        }
+      }
+      group rm4_7_2 {
+        label = t("rm4.rm4_7.rm4_7_2")
+        section rm4_7_2_help {
+          label = t("rm4.rm4_7.rm4_7_2.rm4_7_2_help")
+        }
+      }
+      group rm4_7_3 {
+        label = t("rm4.rm4_7.rm4_7_3")
+        section rm4_7_3_help {
+          label = t("rm4.rm4_7.rm4_7_3.rm4_7_3_help")
+        }
+      }
+      group rm4_7_4 {
+        label = t("rm4.rm4_7.rm4_7_4")
+        section rm4_7_4_help {
+          label = t("rm4.rm4_7.rm4_7_4.rm4_7_4_help")
+        }
+      }
+      group rm4_7_5 {
+        label = t("rm4.rm4_7.rm4_7_5")
+        section rm4_7_5_help {
+          label = t("rm4.rm4_7.rm4_7_5.rm4_7_5_help")
+        }
+      }
+      group rm4_7_6 {
+        label = t("rm4.rm4_7.rm4_7_6")
+        section rm4_7_6_help {
+          label = t("rm4.rm4_7.rm4_7_6.rm4_7_6_help")
+        }
+      }
+      group rm4_7_7 {
+        label = t("rm4.rm4_7.rm4_7_7")
+        section rm4_7_7_help {
+          label = t("rm4.rm4_7.rm4_7_7.rm4_7_7_help")
+        }
+      }
+      group rm4_7_8 {
+        label = t("rm4.rm4_7.rm4_7_8")
+        section rm4_7_8_help {
+          label = t("rm4.rm4_7.rm4_7_8.rm4_7_8_help")
+        }
+      }
+      group rm4_7_11 {
+        label = t("rm4.rm4_7.rm4_7_11")
+        section rm4_7_11_help {
+          label = t("rm4.rm4_7.rm4_7_11.rm4_7_11_help")
+        }
+      }
+      group rm4_7_12 {
+        label = t("rm4.rm4_7.rm4_7_12")
+        section rm4_7_12_help {
+          label = t("rm4.rm4_7.rm4_7_12.rm4_7_12_help")
+        }
+      }
+      group rm4_7_13 {
+        label = t("rm4.rm4_7.rm4_7_13")
+        section rm4_7_13_help {
+          label = t("rm4.rm4_7.rm4_7_13.rm4_7_13_help")
+        }
+      }
+      group rm4_7_14 {
+        label = t("rm4.rm4_7.rm4_7_14")
+        section rm4_7_14_help {
+          label = t("rm4.rm4_7.rm4_7_14.rm4_7_14_help")
+        }
+      }
+      group rm4_7_15 {
+        label = t("rm4.rm4_7.rm4_7_15")
+        section rm4_7_15_help {
+          label = t("rm4.rm4_7.rm4_7_15.rm4_7_15_help")
+        }
+      }
+      group rm4_7_16 {
+        label = t("rm4.rm4_7.rm4_7_16")
+        section rm4_7_16_help {
+          label = t("rm4.rm4_7.rm4_7_16.rm4_7_16_help")
+        }
+      }
+      group rm4_7_17 {
+        label = t("rm4.rm4_7.rm4_7_17")
+        section rm4_7_17_help {
+          label = t("rm4.rm4_7.rm4_7_17.rm4_7_17_help")
+        }
+      }
+      group rm4_7_18 {
+        label = t("rm4.rm4_7.rm4_7_18")
+        section rm4_7_18_help {
+          label = t("rm4.rm4_7.rm4_7_18.rm4_7_18_help")
+        }
+      }
+      group rm4_7_19 {
+        label = t("rm4.rm4_7.rm4_7_19")
+        section rm4_7_19_help {
+          label = t("rm4.rm4_7.rm4_7_19.rm4_7_19_help")
+        }
+      }
+      group rm4_7_20 {
+        label = t("rm4.rm4_7.rm4_7_20")
+        section rm4_7_20_help {
+          label = t("rm4.rm4_7.rm4_7_20.rm4_7_20_help")
+        }
+      }
+      group rm4_7_21 {
+        label = t("rm4.rm4_7.rm4_7_21")
+        section rm4_7_21_help {
+          label = t("rm4.rm4_7.rm4_7_21.rm4_7_21_help")
+        }
+      }
+      group rm4_7_22 {
+        label = t("rm4.rm4_7.rm4_7_22")
+        section rm4_7_22_help {
+          label = t("rm4.rm4_7.rm4_7_22.rm4_7_22_help")
+        }
+      }
+    }
+    group rm4_8 {
+      label = t("rm4.rm4_8")
+      when = rm4.rm4_1 == "Y"
+      section rm4_8_help {
+        label = t("rm4.rm4_8.rm4_8_help")
+      }
+    }
+    group rm4_9 {
+      label = t("rm4.rm4_9")
+      group rm4_9_1 {
+        label = t("rm4.rm4_9.rm4_9_1")
+        section rm4_9_1_help {
+          label = t("rm4.rm4_9.rm4_9_1.rm4_9_1_help")
+        }
+      }
+      group rm4_9_2 {
+        label = t("rm4.rm4_9.rm4_9_2")
+        section rm4_9_2_help {
+          label = t("rm4.rm4_9.rm4_9_2.rm4_9_2_help")
+        }
+      }
+      group rm4_9_3 {
+        label = t("rm4.rm4_9.rm4_9_3")
+        section rm4_9_3_help {
+          label = t("rm4.rm4_9.rm4_9_3.rm4_9_3_help")
+        }
+      }
+      group rm4_9_4 {
+        label = t("rm4.rm4_9.rm4_9_4")
+        section rm4_9_4_help {
+          label = t("rm4.rm4_9.rm4_9_4.rm4_9_4_help")
+        }
+      }
+      group rm4_9_5 {
+        label = t("rm4.rm4_9.rm4_9_5")
+        section rm4_9_5_help {
+          label = t("rm4.rm4_9.rm4_9_5.rm4_9_5_help")
+        }
+      }
+      group rm4_9_6 {
+        label = t("rm4.rm4_9.rm4_9_6")
+        section rm4_9_6_help {
+          label = t("rm4.rm4_9.rm4_9_6.rm4_9_6_help")
+        }
+      }
+    }
+    group rm4_10 {
+      label = t("rm4.rm4_10")
+      when = rm4.rm4_1 == "Y"
+      section rm4_10_help {
+        label = t("rm4.rm4_10.rm4_10_help")
+      }
+    }
+    group rm4_11 {
+      label = t("rm4.rm4_11")
+      group rm4_11_1 {
+        label = t("rm4.rm4_11.rm4_11_1")
+        section rm4_11_1_help {
+          label = t("rm4.rm4_11.rm4_11_1.rm4_11_1_help")
+        }
+      }
+      group rm4_11_2 {
+        label = t("rm4.rm4_11.rm4_11_2")
+        section rm4_11_2_help {
+          label = t("rm4.rm4_11.rm4_11_2.rm4_11_2_help")
+        }
+      }
+      group rm4_11_3 {
+        label = t("rm4.rm4_11.rm4_11_3")
+        section rm4_11_3_help {
+          label = t("rm4.rm4_11.rm4_11_3.rm4_11_3_help")
+        }
+      }
+      group rm4_11_4 {
+        label = t("rm4.rm4_11.rm4_11_4")
+        section rm4_11_4_help {
+          label = t("rm4.rm4_11.rm4_11_4.rm4_11_4_help")
+        }
+      }
+      group rm4_11_5 {
+        label = t("rm4.rm4_11.rm4_11_5")
+        section rm4_11_5_help {
+          label = t("rm4.rm4_11.rm4_11_5.rm4_11_5_help")
+        }
+      }
+      group rm4_11_6 {
+        label = t("rm4.rm4_11.rm4_11_6")
+        section rm4_11_6_help {
+          label = t("rm4.rm4_11.rm4_11_6.rm4_11_6_help")
+        }
+      }
+      group rm4_11_7 {
+        label = t("rm4.rm4_11.rm4_11_7")
+        section rm4_11_7_help {
+          label = t("rm4.rm4_11.rm4_11_7.rm4_11_7_help")
+        }
+      }
+      group rm4_11_8 {
+        label = t("rm4.rm4_11.rm4_11_8")
+        section rm4_11_8_help {
+          label = t("rm4.rm4_11.rm4_11_8.rm4_11_8_help")
+        }
+      }
+      group rm4_11_9 {
+        label = t("rm4.rm4_11.rm4_11_9")
+        section rm4_11_9_help {
+          label = t("rm4.rm4_11.rm4_11_9.rm4_11_9_help")
+        }
+      }
+      group rm4_11_10 {
+        label = t("rm4.rm4_11.rm4_11_10")
+        section rm4_11_10_help {
+          label = t("rm4.rm4_11.rm4_11_10.rm4_11_10_help")
+        }
+      }
+    }
+    group rm4_12 {
+      label = t("rm4.rm4_12")
+      when = rm4.rm4_1 == "Y"
+      section rm4_12_help {
+        label = t("rm4.rm4_12.rm4_12_help")
+      }
+    }
+    group rm4_13 {
+      label = t("rm4.rm4_13")
+      group rm4_13_1 {
+        label = t("rm4.rm4_13.rm4_13_1")
+        section rm4_13_1_help {
+          label = t("rm4.rm4_13.rm4_13_1.rm4_13_1_help")
+        }
+      }
+      group rm4_13_2 {
+        label = t("rm4.rm4_13.rm4_13_2")
+        section rm4_13_2_help {
+          label = t("rm4.rm4_13.rm4_13_2.rm4_13_2_help")
+        }
+      }
+      group rm4_13_3 {
+        label = t("rm4.rm4_13.rm4_13_3")
+        section rm4_13_3_help {
+          label = t("rm4.rm4_13.rm4_13_3.rm4_13_3_help")
+        }
+      }
+      group rm4_13_4 {
+        label = t("rm4.rm4_13.rm4_13_4")
+        section rm4_13_4_help {
+          label = t("rm4.rm4_13.rm4_13_4.rm4_13_4_help")
+        }
+      }
+      group rm4_13_5 {
+        label = t("rm4.rm4_13.rm4_13_5")
+        section rm4_13_5_help {
+          label = t("rm4.rm4_13.rm4_13_5.rm4_13_5_help")
+        }
+      }
+      group rm4_13_6 {
+        label = t("rm4.rm4_13.rm4_13_6")
+        section rm4_13_6_help {
+          label = t("rm4.rm4_13.rm4_13_6.rm4_13_6_help")
+        }
+      }
+      group rm4_13_7 {
+        label = t("rm4.rm4_13.rm4_13_7")
+        section rm4_13_7_help {
+          label = t("rm4.rm4_13.rm4_13_7.rm4_13_7_help")
+        }
+      }
+      group rm4_13_8 {
+        label = t("rm4.rm4_13.rm4_13_8")
+        section rm4_13_8_help {
+          label = t("rm4.rm4_13.rm4_13_8.rm4_13_8_help")
+        }
+      }
+    }
+    repeat rm4_33 {
+      label = t("rm4.rm4_33")
+      max = 100
+      field rm4_33_1 {
+        type = string
+        label = t("rm4.rm4_33.rm4_33_1")
+      }
+      field rm4_33_2 {
+        type = file("application/octet-stream")
+        label = t("rm4.rm4_33.rm4_33_2")
+      }
+    }
+    repeat rm4_35 {
+      label = t("rm4.rm4_35")
+      max = 100
+      field rm4_35_1 {
+        type = string
+        label = t("rm4.rm4_35.rm4_35_1")
+      }
+      field rm4_35_2 {
+        type = file("application/octet-stream")
+        label = t("rm4.rm4_35.rm4_35_2")
+      }
+    }
+    repeat rm4_37 {
+      label = t("rm4.rm4_37")
+      max = 100
+      field rm4_37_1 {
+        type = string
+        label = t("rm4.rm4_37.rm4_37_1")
+      }
+      field rm4_37_2 {
+        type = file("application/octet-stream")
+        label = t("rm4.rm4_37.rm4_37_2")
+      }
+    }
+    repeat rm4_39 {
+      label = t("rm4.rm4_39")
+      max = 100
+      field rm4_39_1 {
+        type = string
+        label = t("rm4.rm4_39.rm4_39_1")
+      }
+      field rm4_39_2 {
+        type = file("application/octet-stream")
+        label = t("rm4.rm4_39.rm4_39_2")
+      }
+    }
+    repeat rm4_41 {
+      label = t("rm4.rm4_41")
+      max = 100
+      field rm4_41_1 {
+        type = string
+        label = t("rm4.rm4_41.rm4_41_1")
+      }
+      field rm4_41_2 {
+        type = file("application/octet-stream")
+        label = t("rm4.rm4_41.rm4_41_2")
+      }
+    }
+    repeat rm4_43 {
+      label = t("rm4.rm4_43")
+      max = 100
+      field rm4_43_1 {
+        type = string
+        label = t("rm4.rm4_43.rm4_43_1")
+      }
+      field rm4_43_2 {
+        type = file("application/octet-stream")
+        label = t("rm4.rm4_43.rm4_43_2")
+      }
+    }
+  }
+  group rm6 {
+    label = t("rm6")
+    field rm6_1 {
+      type = string
+      label = t("rm6.rm6_1")
+      render = "textarea"
+    }
+    field rm6_2 {
+      type = string
+      label = t("rm6.rm6_2")
+      render = "textarea"
+    }
+    choice rm6_3 {
+      type = enum("Y" = "Yes", "N" = "No")
+      label = t("rm6.rm6_3")
+      render = "select"
+      validate {
+        required
+      }
+    }
+  }
+  group rm7 {
+    label = t("rm7")
+    field rm7_1 {
+      type = string
+      label = t("rm7.rm7_1")
+      render = "textarea"
+    }
+    field rm7_2 {
+      type = string
+      label = t("rm7.rm7_2")
+      render = "textarea"
+    }
+    field rm7_3 {
+      type = array(0..100) of enum("PHONECALL" = "Telephone calls", "VM" = "Voice mail and telephone voice messages", "VC" = "Video Conferencing", "EMAIL" = "Email", "TXT" = "Text messages/texting", "EHPRTL" = "eHealth Portal messaging")
+      label = t("rm7.rm7_3")
+      render = "checkbox"
+      validate {
+        required
+      }
+    }
+    repeat rm7_4 {
+      label = t("rm7.rm7_4")
+      max = 100
+      when = any(answer in rm7.rm7_3, answer == "PHONECALL")
+      field rm7_4_1 {
+        type = string
+        label = t("rm7.rm7_4.rm7_4_1")
+      }
+      field rm7_4_2 {
+        type = file("application/octet-stream")
+        label = t("rm7.rm7_4.rm7_4_2")
+      }
+    }
+    repeat rm7_5 {
+      label = t("rm7.rm7_5")
+      max = 100
+      when = any(answer in rm7.rm7_3, answer == "VM")
+      field rm7_5_1 {
+        type = string
+        label = t("rm7.rm7_5.rm7_5_1")
+      }
+      field rm7_5_2 {
+        type = file("application/octet-stream")
+        label = t("rm7.rm7_5.rm7_5_2")
+      }
+    }
+    repeat rm7_6 {
+      label = t("rm7.rm7_6")
+      max = 100
+      when = any(answer in rm7.rm7_3, answer == "VC")
+      field rm7_6_1 {
+        type = string
+        label = t("rm7.rm7_6.rm7_6_1")
+      }
+      field rm7_6_2 {
+        type = file("application/octet-stream")
+        label = t("rm7.rm7_6.rm7_6_2")
+      }
+    }
+    repeat rm7_7 {
+      label = t("rm7.rm7_7")
+      max = 100
+      when = any(answer in rm7.rm7_3, answer == "EMAIL")
+      field rm7_7_1 {
+        type = string
+        label = t("rm7.rm7_7.rm7_7_1")
+      }
+      field rm7_7_2 {
+        type = file("application/octet-stream")
+        label = t("rm7.rm7_7.rm7_7_2")
+      }
+    }
+    repeat rm7_8 {
+      label = t("rm7.rm7_8")
+      max = 100
+      when = any(answer in rm7.rm7_3, answer == "TXT")
+      field rm7_8_1 {
+        type = string
+        label = t("rm7.rm7_8.rm7_8_1")
+      }
+      field rm7_8_2 {
+        type = file("application/octet-stream")
+        label = t("rm7.rm7_8.rm7_8_2")
+      }
+    }
+    repeat rm7_9 {
+      label = t("rm7.rm7_9")
+      max = 100
+      when = any(answer in rm7.rm7_3, answer == "EHPRTL")
+      field rm7_9_1 {
+        type = string
+        label = t("rm7.rm7_9.rm7_9_1")
+      }
+      field rm7_9_2 {
+        type = file("application/octet-stream")
+        label = t("rm7.rm7_9.rm7_9_2")
+      }
+    }
+    repeat rm7_10 {
+      label = t("rm7.rm7_10")
+      max = 100
+      when = !isEmpty(rm7.rm7_3)
+      field rm7_10_1 {
+        type = string
+        label = t("rm7.rm7_10.rm7_10_1")
+      }
+      field rm7_10_2 {
+        type = file("application/octet-stream")
+        label = t("rm7.rm7_10.rm7_10_2")
+      }
+    }
+  }
+  group ADMIN00 {
+    label = t("ADMIN00")
+    field ADMIN01 {
+      type = string
+      label = t("ADMIN00.ADMIN01")
+      default = "rm"
+    }
+    field ADMIN02 {
+      type = string
+      label = t("ADMIN00.ADMIN02")
+      default = "temporarily unavailable"
+    }
+    field ADMIN03 {
+      type = string
+      label = t("ADMIN00.ADMIN03")
+      default = "temporarily unavailable"
+    }
+    field ADMIN04 {
+      type = string
+      label = t("ADMIN00.ADMIN04")
+    }
+  }
+  output {
+    rm9.ExternalDataFor_rm9_2: array(0..100) of string
+    rm2.rm2_1: string
+    rm2.rm2_2: string
+    rm2.rm2_3: string
+    rm2.rm2_4: string
+    rm4.rm4_1: enum("Y" = "Yes", "N" = "No")
+    rm4.rm4_33: array
+    rm4.rm4_35: array
+    rm4.rm4_37: array
+    rm4.rm4_39: array
+    rm4.rm4_41: array
+    rm4.rm4_43: array
+    rm6.rm6_1: string
+    rm6.rm6_2: string
+    rm6.rm6_3: enum("Y" = "Yes", "N" = "No")
+    rm7.rm7_1: string
+    rm7.rm7_2: string
+    rm7.rm7_3: array(0..100) of enum("PHONECALL" = "Telephone calls", "VM" = "Voice mail and telephone voice messages", "VC" = "Video Conferencing", "EMAIL" = "Email", "TXT" = "Text messages/texting", "EHPRTL" = "eHealth Portal messaging")
+    rm7.rm7_4: array
+    rm7.rm7_5: array
+    rm7.rm7_6: array
+    rm7.rm7_7: array
+    rm7.rm7_8: array
+    rm7.rm7_9: array
+    rm7.rm7_10: array
+    ADMIN00.ADMIN01: string
+    ADMIN00.ADMIN02: string
+    ADMIN00.ADMIN03: string
+    ADMIN00.ADMIN04: string
+  }
+}

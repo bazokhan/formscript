@@ -1,0 +1,502 @@
+// title: Ccc.Treatment
+// source: https://smart.who.int/ccc/Questionnaire/Ccc.treatment
+// converted-from: FHIR Questionnaire (active)
+
+form Ccc_treatment version = "1.0", title = "Ccc.Treatment" {
+  text {
+    "child.Ccc_C10_IT_DE01": "<h1>Very Severe Disease</h1>\n\n\t<p>➢ <b>Give one dose of rectal diazepam if convulsing now, repeat after 10 minutes if convulsion has not stopped</b></p>\n\n\t<p>➢ <b>Give any pre-referral treatment immediately</b></p>\n\n\t<p>➢ <b>Treat to prevent low blood sugar</b></p>\n\n\t<p>➢ <b>Keep the child warm</b></p>\n\n\t<p>➢ <b>Refer <span class=\"caps\">URGENTLY</span> to hospital*.</b></p>\n\n\t<p>*Exception: If lethargy is the only sign and child is dehydrated, rehydrated and assess.</p>"
+    "child.Ccc_C10_IT_DE02": "<h1>Severe Pneumonia or Very Severe Disease</h1>\n\n\t<p>➢ <b>Give first dose of intramuscular Cefotaxime</b></p>\n\n\t<p>➢If wheezing present, give one dose of rapid acting bronchodilator* pre-referral</p>\n\n\t<p>➢Treat the child to prevent low blood sugar</p>\n\n\t<p>➢Refer <span class=\"caps\">URGENTLY</span> to hospital</p>\n\n\t<p>*Nebulized salbutamol, salbutamol inhaler with spacer, or subcutaneous epinephrine (adrenaline)</p>"
+    "child.Ccc_C10_IT_DE03": "<h1>Pneumonia</h1>\n\n\t<p>➢**Give oral Amoxicillin twice daily for 5 days**</p>\n\n\t<p>➢If wheezing (or disappeared after inhaled salbutamol) give inhaled or oral salbutamol three times a day for 5 days*</p>\n\n\t<p>➢Soothe the throat and relieve the cough with a safe remedy.</p>\n\n\t<p>➢If coughing for ≥14 days or recurrent wheeze, refer for possible TB or asthma assessment</p>\n\n\t<p>➢Advise mother when to return immediately</p>\n\n\t<p>➢Follow-up in 3 days</p>\n\n\t<p>➢Give oral Zinc once daily for 10-14 days.</p>\n\n\t<p>*If inhaled bronchodilator is not available, oral salbutamol may be tried but not recommended for treatment of severe acute wheeze.</p>"
+    "child.Ccc_C10_IT_DE04": "<h1>Cough or Cold</h1>\n\n\t<p>➢If wheezing (or disappeared after inhaled salbutamol) give inhaled or oral salbutamol three times a day for 5 days**</p>\n\n\t<p>➢Soothe the throat and relieve the cough with a safe remedy.</p>\n\n\t<p>➢If coughing for ≥14 days or recurrent wheeze, refer for possible TB or asthma assessment</p>\n\n\t<p>➢Advise mother when to return immediately</p>\n\n\t<p>➢Follow-up in 5 days if not improving</p>"
+    "child.Ccc_C10_IT_DE05": "<h1>Severe Dehydration</h1>\n\n\t<p>➢ If child has no other severe classification:* Give fluid for severe dehydration (plan C) OR</p>\n\n\t<p>➢ <b>If child also has another severe classification:</b></p>\n\n    * <b>Refer <span class=\"caps\">URGENTLY</span> to hospital with mother giving frequent sips of <span class=\"caps\">ORS</span> on the way.</b>\n    * <b>Advise the mother to continue breastfeeding.</b>\n\n\t<p>➢If child is 2 years or older and there is cholera in your area, give oral co-trimoxazole twice daily for 3 days or oral erythromycin 4 times a day for 3 days for cholera.</p>"
+    "child.Ccc_C10_IT_DE06": "<h1>Some Dehydration</h1>\n\n\t<p>➢Give Plan B for some dehydration:</p>\n\n\t<ul>\n\t\t<li>Give <span class=\"caps\">ORS</span> over 4 hrs in clinic, reassess for dehydration and select appropriate plan to continue treatment</li>\n\t</ul>\n\n\t<ul>\n\t\t<li>If mother must leave before completing treatment, give <span class=\"caps\">ORS</span> for 4 hr Plan B treatment plus 2 packets as recommended in Plan A</li>\n\t\t<li>At home, give extra fluid (as much as the child will take)</li>\n\t\t<li>Give oral Zinc once daily for 10 &#8211; 14 days</li>\n\t\t<li>Continue feeding (exclusive breastfeeding if under 6 months)</li>\n\t</ul>\n\n\t<p>➢ <b>If child also has another severe classification:</b></p>\n\n\t<ul>\n\t\t<li><b>Refer <span class=\"caps\">URGENTLY</span> to hospital with mother giving frequent sips of <span class=\"caps\">ORS</span> on the way.</b></li>\n\t\t<li><b>Advise the mother to continue breastfeeding.</b></li>\n\t</ul>\n\n\t<p>➢Advise mother when to return immediately.</p>\n\n\t<p>➢Follow-up in 5 days if not improving.</p>"
+    "child.Ccc_C10_IT_DE07": "<h1>No Dehydration</h1>\n\n\t<p>➢Give Plan A for no dehydration:</p>\n\n\t<ul>\n\t\t<li>Give extra fluid (as much as the child will take)</li>\n\t\t<li>Teach mother how to give <span class=\"caps\">ORS</span> and give 2 packets to use at home</li>\n\t\t<li>Give oral Zinc once daily for 14 days</li>\n\t\t<li>Continue feeding (exclusive breastfeeding if under 6 months)</li>\n\t</ul>\n\n\t<p>➢ <b>If child also has another severe classification:</b></p>\n\n\t<ul>\n\t\t<li><b>Refer <span class=\"caps\">URGENTLY</span> to hospital with mother giving frequent sips of <span class=\"caps\">ORS</span> on the way.</b></li>\n\t\t<li><b>Advise the mother to continue breastfeeding.</b></li>\n\t</ul>\n\n\t<p>➢Advise mother when to return immediately.</p>\n\n\t<p>➢Follow-up in 5 days if not improving.</p>"
+    "child.Ccc_C10_IT_DE08": "<h1>Severe Persistent Diarrhoea</h1>\n\n\t<p>➢Treat dehydration before referral unless the child has another severe classification.</p>\n\n\t<p>➢Refer to hospital.</p>"
+    "child.Ccc_C10_IT_DE09": "<h1>Persistent Diarrhoea</h1>\n\n\t<p>➢Advise the mother on feeding a child who has persistent diarrhoea.</p>\n\n\t<p>➢Give multivitamins and minerals (including zinc once daily) for 14 days.</p>\n\n\t<p>➢Follow-up in 5 days.</p>"
+    "child.Ccc_C10_IT_DE10": "<h1>Possible Shigella</h1>\n\n\t<p>➢Treat dehydration before referral unless the child has another severe classification.</p>\n\n\t<p>➢Refer to hospital.</p>"
+    "child.Ccc_C10_IT_DE11": "<h1>Dysentery</h1>\n\n\t<p>➢Give Oral Metronidazole three times daily for 10 days.</p>\n\n\t<p>➢Treat dehydration if present.</p>\n\n\t<p>➢Follow-up in 3 days.</p>"
+    "child.Ccc_C10_IT_DE12": "<h1>Throat Abscess or Possible Diptheria</h1>\n\n\t<p>➢ <b>Give first dose of intramuscular Procaine Penicillin pre-referral; if unavailable or allergic to penicillin give first dose of oral Erythromycin pre-referral.</b></p>\n\n\t<p>➢ <b>Give one dose of oral Paracetamol for pain or high fever (38.5°C or above).</b></p>\n\n\t<p>➢ <b><span class=\"caps\">REFER</span> <span class=\"caps\">URGENTLY</span> to hospital.</b></p>"
+    "child.Ccc_C10_IT_DE13": "<h1>Streptococcal Sore Throat</h1>\n\n\t<p>➢ <b>Give single dose of intramuscular benzathine penicillin, or if unavailable give oral amoxicillin twice daily for 10 days; if allergic to penicillin give oral erythromycin 4 times daily for 10 days</b></p>\n\n\t<p>➢ **Give oral paracetamol for pain or high fever (38.5°C or above), continue to give every 6 hours (4 times / day) until pain and/or high fever gone. **</p>\n\n\t<p>➢ Soothe the throat with a safe remedy.</p>\n\n\t<p>➢ Follow-up in 5 days if not improving.</p>\n\n\t<p>➢ Advise the mother when to return immediately</p>"
+    "child.Ccc_C10_IT_DE14": "h1.Non-Streptococcal Sore Throat</p>\n\n\t<p>➢ <b>Give oral paracetamol for pain or high fever (38.5°C or above), continue to give every 6 hours (4 times / day) until pain/high fever gone.</b></p>\n\n\t<p>➢ Soothe the throat with a safe remedy.</p>\n\n\t<p>➢ Follow-up in 5 days if not improving.</p>\n\n\t<p>➢ Advise the mother when to return immediately"
+    "child.Ccc_C10_IT_DE15": "<h1>No Throat Problem</h1>\n\n\t<p>➢ <b>Give oral paracetamol for pain or high fever (38.5°C or above), continue to give every 6 hours (4 times / day) until pain /high fever gone.</b></p>\n\n\t<p>➢ Advise the mother when to return immediately</p>"
+    "child.Ccc_C10_IT_DE16": "<h1>Mastoiditis</h1>\n\n\t<p>➢ <b>Give first dose of intramuscular Cefotaxime</b></p>\n\n\t<p>➢ <b>Give one dose of oral Paracetamol for pain or high fever (38.5°C or above).</b></p>\n\n\t<p>➢ <b>Refer <span class=\"caps\">URGENTLY</span> to hospital</b></p>"
+    "child.Ccc_C10_IT_DE17": "<h1>Acute Ear Infection</h1>\n\n\t<p>➢ <b>Give an appropriate oral antibiotic:</b></p>\n\n\t<p>     * <b>First-line: Oral Amoxicillin twice daily for 10 days</b>\n     * <b>Second-line: Oral Co-trimoxazole twice daily for 10 days</b>\n     * <b>If allergic to amoxicillin and co-trimoxazole, give Oral Erythromycin 4 times daily for 10 days</b></p>\n\n\t<p>➢ <b>Give oral paracetamol for pain or high fever (38.5°C or above), continue to give every 6 hours (4 times / day) until pain/high fever gone.</b></p>\n\n\t<p>➢ If ear discharge: Dry the ear by wicking at least 3 times daily</p>\n\n\t<p>➢ Advise the mother when to return immediately.</p>\n\n\t<p>➢ Follow-up in 5 days</p>"
+    "child.Ccc_C10_IT_DE18": "<h1>Chronic Ear Infection</h1>\n\n\t<p>➢ Dry the ear by wicking</p>\n\n\t<p>➢ Refer to <span class=\"caps\">ENT</span> specialist.</p>\n\n\t<p>➢ <b>If ear pain or fever, give an appropriate oral antibiotic:</b></p>\n\n\t<ul>\n\t\t<li><b>First-line: Oral Amoxicillin twice daily for 10 days</b></li>\n\t\t<li><b>Second-line: Oral Co-trimoxazole twice daily for 10 days</b></li>\n\t\t<li><b>If allergic to amoxicillin and co-trimoxazole, give Oral Erythromycin 4 times daily for 10 days</b></li>\n\t</ul>\n\n\t<p>➢**Give one dose of oral Paracetamol in clinic for pain or high fever (38.5°C or above),** continue to give every 6 hours (4 times / day) until pain/high fever gone.</p>"
+    "child.Ccc_C10_IT_DE19": "<h1>No Ear Infection</h1>\n\n\t<p>➢No treatment</p>\n\n\t<p>➢Refer to <span class=\"caps\">ENT</span> specialist.</p>"
+    "child.Ccc_C10_IT_DE20": "<h1>Very Severe Febrile Disease</h1>\n\n\t<p>➢ <b>Give first dose of intramuscular Cefotaxime</b></p>\n\n\t<p>➢ <b>Treat the child to prevent low blood sugar</b></p>\n\n\t<p>➢ <b>Give one dose of oral Paracetamol for high fever (38.5°C or above).</b></p>\n\n\t<p>➢ <b>Refer <span class=\"caps\">URGENTLY</span> to hospital</b></p>"
+    "child.Ccc_C10_IT_DE21": "<h1>Fever: Possible Bacterial Infection</h1>\n\n\t<p>➢ Treat apparent cause of fever.</p>\n\n\t<p>➢ <b>Give one dose of oral Paracetamol in clinic for high fever (38.5°C or above).</b> continue to give every 6 hours (4 times / day) until high fever gone. </p>\n\n\t<p>➢ Follow up in 3 days if fever persists</p>\n\n\t<p>➢ Advise the mother when to return immediately</p>\n\n\t<p>➢ If fever present every day for more than 7 days, refer for assessment</p>"
+    "child.Ccc_C10_IT_DE22": "<h1>Fever: Bacterial Infection Unlikely</h1>\n\n\t<p>➢ <b>Give one dose of oral Paracetamol in clinic for high fever (38.5°C or above).</b> continue to give every 6 hours (4 times / day) until high fever gone. </p>\n\n\t<p>➢ Follow up in 3 days if fever persists</p>\n\n\t<p>➢ Advise the mother when to return immediately</p>\n\n\t<p>➢ If fever present every day for more than 7 days, refer for assessment</p>"
+    "child.Ccc_C10_IT_DE23": "<h1>Severe Complicated Measles</h1>\n\n\t<p>➢ <b>Give first dose of oral Vitamin A if the child has not had a dose within the past month and is not on <span class=\"caps\">RUTF</span></b></p>\n\n\t<p>➢ <b>Give first dose of Intramuscular Cefotaxime</b></p>\n\n\t<p>➢ <b>Give one dose of oral Paracetamol for high fever (38.5°C or above).</b></p>\n\n\t<p>➢ <b>If clouding of the of cornea or pus draining from the eye, apply Tetracycline eye ointment 4 times daily until there is no pus discharge</b></p>\n\n\t<p>➢ <b>Treat to prevent low blood sugar.</b></p>\n\n\t<p>➢ <b>Refer <span class=\"caps\">URGENTLY</span> to hospital.</b></p>"
+    "child.Ccc_C10_IT_DE24": "<h1>Measles with eye or mouth complication</h1>\n\n\t<p>➢ <b>Give oral Vitamin A if the child has not had a dose within the past month and is not on <span class=\"caps\">RUTF</span> &#8211; first dose in clinic</b> and one dose to give at home the next day</p>\n\n\t<p>➢ <b>If pus draining from the eye, apply Tetracycline eye ointment 4 times daily until there is no pus discharge</b></p>\n\n\t<p>➢ If mouth ulcers, treat twice daily with gentian violet until 48 hrs after the ulcers have been cured</p>\n\n\t<p>➢ **Give one dose of oral Paracetamol in clinic for pain or high fever (38.5°C or above), continue to give every 6 hours (4 times / day) until pain/high fever gone. </p>\n\n\t<p>➢ Follow up in 3 days</p>\n\n\t<p>➢ Advise mother when to return immediately</p>"
+    "child.Ccc_C10_IT_DE25": "<h1>Possible Measles</h1>\n\n\t<p>➢ Send for blood sample</p>\n\n\t<p>➢ <b>Give oral Vitamin A if the child has not had a dose within the past month and is not on <span class=\"caps\">RUTF</span> &#8211; first dose in clinic</b> and one dose to give at home the next day</p>\n\n\t<p>➢ Advise mother when to return immediately.</p>"
+    "child.Ccc_C10_IT_DE42": "<h1>Severe Anaemia</h1>\n\n\t<p>➢Treat to prevent low blood sugar</p>\n\n\t<p>➢Refer <b><span class=\"caps\">URGENTLY</span></b> to hospital.</p>"
+    "child.Ccc_C10_IT_DE43": "<h1>Anaemia</h1>\n\n\t<p>➢Give oral Iron* once daily for 14 days</p>\n\n\t<p>➢Assess the child`s feeding and counsel the mother on feeding according to the <span class=\"caps\">FOOD</span> box or the <span class=\"caps\">COUNSEL</span> <span class=\"caps\">THE</span> <span class=\"caps\">MOTHER</span> chart.</p>\n\n\t<p>➢Advise mother when to return immediately</p>\n\n\t<p>➢If feeding problem, follow-up in 5 days.</p>\n\n\t<p>➢Follow -up in 14 days &amp; do Hb;</p>\n\n\t<p>➢If no improvement or rise in Hb refer.</p>\n\n\t<p>*Except if the child has sickle cell aneamia or thalassaemia or family history of any hemolytic disease e.g., G6PD which need urgent treatment.\n\t\t<ul>\n\t\t\t<li>Signs of hemolysis: Jaundice, change color of urine, sudden severe pallor, weakness.</li>\n\t\t</ul></li></p>"
+    "child.Ccc_C10_IT_DE44": "<h1>No Anaemia</h1>\n\n\t<p>➢Counsel the mother on feeding.</p>"
+    "child.Ccc_C10_IT_DE26": "<h1>Eye Infection</h1>\n\n\t<p>➢ <b>If pus draining from the eye, apply Tetracycline eye ointment 4 times daily until there is no pus discharge</b></p>"
+    "child.Ccc_C10_IT_DE27": "<h1>Clouding of the Cornea</h1>\n\n\t<p>➢If clouding of the cornea is new or not previously treated, <span class=\"caps\">REFER</span></p>"
+    "child.Ccc_C10_IT_DE28": "<h1>Papular Urticaria or Papular Pruritic Eruptions</h1>\n\n\t<p>➢Trim finger nails and avoid scratching.</p>\n\n\t<ul>\n\t\t<li>Apply 1% hydrocortisone to new, inflamed lesions for five days.</li>\n\t\t<li>Give oral antihistamine to relieve itch:\n\t\t<ul>\n\t\t\t<li>Short term use: Chlorphenamine, oral, 0.1mg/kg/ dose 6-8 hourly</li>\n\t\t\t<li>Long term use for children 2-6 years: Cetirizine,oral, 5mg once daily</li>\n\t\t\t<li>Caution: Do not give antihistamines to children< 2 years of age.</li>\n\t\t</ul></li>\n\t\t</ul>\n\n\t<p>➢Refer if no improvement after 2 weeks or if underlying malignancy or systemic disease is suspected.</p>"
+    "child.Ccc_C10_IT_DE29": "<h1>Ringworm (tinea)</h1>\n\n\t<p>➢Avoid sharing clothes, towels and toiletries (e.g. brushes and combs) to prevent spreading the infection to others.</p>\n\n\t<ul>\n\t\t<li>Wash and dry skin well before applying treatment.</li>\n\t\t<li>Apply an imidazole (e.g. clotrimazole 1% cream) three times daily until two weeks after lesions have cleared.</li>\n\t\t<li>For scalp infections (tinea capitis) give oral fluconazole 6mg/kg once daily for 28 days</li>\n\t</ul>"
+    "child.Ccc_C10_IT_DE30": "<h1>Scabies</h1>\n\n\t<p>➢All close contacts should be treated simultaneously (even if not itchy).</p>\n\n\t<ul>\n\t\t<li>Wash all bed linen and underwear in hot water</li>\n\t\t<li>Expose all bedding to direct sunlight.</li>\n\t\t<li>Put on clean clothes after treatment.\n <br />\n➢Treat the child and contacts under 6 years of age with Permethrin:</li>\n\t</ul>\n\n\t<ul>\n\t\t<li>Apply permethrin 5% lotion. Leave on overnight and washoff in the morning (may be repeated after one week).</li>\n\t\t<li>Treatment may need to be repeated after one week.</li>\n\t\t<li>Treat secondary bacterial infection, if present, with Oral Cephalexin 12-25mg/kg/dose 6 hourly for 5 days</li>\n\t</ul>\n\n\t<p>➢Treat contacts over 6 years of age with Benzyl Benzoate:</p>\n\n\t<ul>\n\t\t<li>Apply benzyl benzoate 25% from the neck to the toes. Allow the lotion to remain on the body for 24 hours, then wash off using soap and water</li>\n\t\t<li>Treatment may need to be repeated after one week.</li>\n\t</ul>"
+    "child.Ccc_C10_IT_DE31": "<h1>Chickenpox</h1>\n\n\t<p>➢Limit contact with other children and pregnant women until all lesions have crusted.</p>\n\n\t<ul>\n\t\t<li>Ensure adequate hydration.</li>\n\t\t<li>Cut fingernails short and discourage scratching.</li>\n\t\t<li>Treat itching:\n\t\t<ul>\n\t\t\t<li>Apply calamine lotion</li>\n\t\t\t<li>In severe cases, give an oral antihistamine:Chlorphenamine 0.1 mg/kg/dose 6–8 hourly NB: Only children >2 years.</li>\n\t\t</ul></li>\n\t\t</ul>\n\n\t<p>➢Refer urgently if severe rash or complications (e.g. pneumonia, jaundice, meningitis, myocarditis, hepatitis).</p>"
+    "child.Ccc_C10_IT_DE32": "<h1>Herpes Zoster</h1>\n\n\t<p>➢Keep lesions clean and dry.\n\t<ul>\n\t\t<li>Acyclovir 20 mg/kg 4 times daily for 7 days.</li>\n\t\t<li>Give oral Paracetamol for pain relief, continue to give every 6 hours (4 times / day) until pain gone</li>\n\t\t<li>Follow up in 7 days.</li>\n\t\t<li>Refer if disseminated disease, involvement of the eye, pneumonia or features meningitis.</li>\n\t\t<li>Monitor for secondary bacterial infection &#8211; if present, treat with Oral Cephalexin 12-25mg/kg/dose 6 hourly for 5 days</li>\n\t</ul></p>"
+    "child.Ccc_C10_IT_DE33": "<h1>Impetigo</h1>\n\n\t<p>➢Good personal and household hygiene to avoid spread of infection.</p>\n\n\t<p>➢Wash and soak sores in soapy water to soften and remove crusts.</p>\n\n\t<p>➢Apply antiseptic 8 hourly: Povidone iodine 5% cream or 10% ointment.</p>\n\n\t<p>➢Drain pus if fluctuant.</p>\n\n\t<p>➢Give antibiotic if extensive lesions: Cephalexin, oral, 12-25mg/kg/dose 6 hourly for 5 days</p>\n\n\t<p>➢Refer urgently if child has fever and or if infection extends to the muscles.</p>"
+    "child.Ccc_C10_IT_DE34": "<h1>Molluscum Contagiosum</h1>\n\n\t<p>➢Allow to heal spontaneously if few in number.\n\t<ul>\n\t\t<li>Apply a tincture of iodine BP to the core of individual lesions using an applicator.</li>\n\t\t<li>Refer children with:\n\t\t<ul>\n\t\t\t<li>Extensive lesions</li>\n\t\t</ul></li>\n\t\t</ul></p>\n\n\t<p>        &#8211; No response to treatment</p>\n\n\t<p>        &#8211; Lesions close to the eye (to an ophthalmologist).</p>"
+    "child.Ccc_C10_IT_DE35": "<h1>Warts</h1>\n\n\t<p>➢May be left alone to wait for improvement</p>\n\n\t<p>➢Apply salicylic acid 15-20% to the warts\n\t\t<ul>\n\t\t\t<li>Protect surrounding skin with petroleum jelly</li>\n\t\t\t<li>Apply daily to the wart and allow to dry</li>\n\t\t\t<li>Occlude for 24 hours-Soften lesions by soaking in warm water, and remove loosened keratin.</li>\n\t\t\t<li>Repeat process daily until the warts disappear.</li>\n\t\t</ul></li></p>\n\n\t<p>➢Refer if extensive</p>"
+    "child.Ccc_C10_IT_DE36": "<h1>Seborrhoeic Dermatitis</h1>\n\n\n\t<p>➢Apply hydrocortisone 1% cream to the face and flexures.</p>\n\n\t<ul>\n\t\t<li>For scalp itching, scaling and dandruff: wash hair and scalp 2-3 times a week with selenium suphide 2.5% suspension.</li>\n\t\t<li>If severe, <span class=\"caps\">REFER</span>.</li>\n\t</ul>"
+    "child.Ccc_C10_IT_DE37": "<h1>Fixed Drug Reaction</h1>\n\n\t<p>➢ Stop the offending medication.</p>\n\n\t<ul>\n\t\t<li>In mild cases, apply 1% hydrocortisone for five days.</li>\n\t\t<li>Discuss all cases with a doctor.</li>\n\t</ul>"
+    "child.Ccc_C10_IT_DE38": "<h1>Eczema</h1>\n\n\t<p>➢ Bath in warm water using soap substitutes only once daily.</p>\n\n\t<ul>\n\t\t<li>Dry skin gently.</li>\n\t\t<li>Apply Hydrocortisone 1% cream followed by application of moisturizer (emulsifying ointment).</li>\n\t\t<li>If over 2 years of age treat itching oral chlorphenamine 0.1 mg/kg/dose 6–8hourly</li>\n\t\t<li>Treat secondary infection: Oral Cephalexin, 12–25 mg/kg/dose 6 hourly for 5 days OR: Oral Flucloxacillin, 12–25mg/kg/dose 6 hourly for 5 days.</li>\n\t\t<li>Refer if:\n\t\t<ul>\n\t\t\t<li>severe acute moist or weeping eczema is present</li>\n\t\t\t<li>no improvement after two weeks</li>\n\t\t\t<li>Secondary herpes infection (eczema herpeticum) is suspected</li>\n\t\t</ul></li>\n\t\t</ul>"
+    "child.Ccc_C10_IT_DE39": "<h1>Steven Johnson Syndrome (<span class=\"caps\">SJS</span>)</h1>\n\n\t<p>➢ Stop medication</p>\n\n\t<ul>\n\t\t<li><span class=\"caps\">REFER</span> <span class=\"caps\">URGENTLY</span></li>\n\t\t<li>Give frequent sips of <span class=\"caps\">ORS</span> on way to hospital</li>\n\t\t<li>Give one dose of oral Paracetamol for pain pre-referral</li>\n\t</ul>"
+    "child.Ccc_C10_IT_DE40": "h1.Mouth Sores or Ulcer</p>\n\n\t<p>➢ Treat mouth ulcers twice daily with gentian violet until 48 hrs after the ulcers have been cured</p>\n\n\t<p>➢ Give oral Paracetamol every 6 hours (4 times / day) for pain until pain is gone</p>\n\n\t<p>➢ Refer if mouth ulcers deep or extensive"
+    "child.Ccc_C10_IT_DE41": "<h1>Oral Thrush</h1>\n\n\t<p>➢ Give half-strength gentian violet (0.25%) 4 times daily for 7 days.</p>"
+    "child.Ccc_C10_IT_DE45": "<h1>Very Low Weight for Age</h1>\n\n\t<p>➢ Refer to nutrition clinic for further assessment</p>"
+    "child.Ccc_C10_IT_DE46": "<h1>Low Weight for Age</h1>\n\n\t<p>➢ Refer to nutrition clinic for further assessment</p>"
+    "child.Ccc_C10_IT_DE47": "<h1>How Muac or Visual Report of Wasting</h1>\n\n\t<p>➢ Refer to nutrition clinic for further assessment</p>"
+    "yi.Ccc_C10_IT_DE48": "<h1>Possible Serious Bacterial Infection or Very Severe Disease</h1>\n\n\t<p>➢ <b>Give first dose of intramuscuar (IM) antibiotics</b></p>\n\n\t<ul>\n\t\t<li><b>Give a first dose of intramuscular gentamicin</b></li>\n\t</ul>\n\n    <span class=\"caps\">AND</span> \n\n\t<ul>\n\t\t<li><b>Give a first dose of intramuscular ampicillin. OR, if IM ampicillin is not avaialble, give a first dose of oral amoxicillin, at the dose indicated for Pneumonia</b></li>\n\t</ul>\n\n\t<p>➢ <b>Treat to prevent low blood sugar</b></p>\n\n\t<p>➢ <b>Advise the mother on how to keep infant warm on the way to hospital</b></p>\n\n\t<p>➢ <b>Refer <span class=\"caps\">URGENTLY</span> to hospital</b> </p>\n\n\t<p>OR</p>\n\n\t<p>➢ <b>If referral <span class=\"caps\">REFUSED</span> or <span class=\"caps\">NOT</span> <span class=\"caps\">FEASIBLE</span> treat in the clinic untill referral is feasible  (see charts on pages 12-13, and 19-20 and Treat Possible Serious Bacterial Infection or Very Severe Disease if referral is refused or is not feasible)</b></p>"
+    "yi.Ccc_C10_IT_DE49": "<h1>Pneumonia</h1>\n\n\t<p>➢ <b>Give oral amoxicillin 2 times per day, for 7 days</b></p>\n\n\t<p>➢ Advise the mother to give home care</p>\n\n\t<p>➢ Follow up in 3 days</p>"
+    "yi.Ccc_C10_IT_DE50": "<h1>Local Infection</h1>\n\n\t<p>➢ <b>Give oral amoxicillin 2 times per day, for 5 days</b></p>\n\n\t<p>➢ Teach the mother how to treat local infections at home</p>\n\n\t<p>➢ Advise the mother to give home care</p>\n\n\t<p>➢ Follow up in 2 days</p>"
+    "yi.Ccc_C10_IT_DE51": "<h1>Infection Unlikely</h1>\n\n\t<p>➢Advise the mother on giving home care to the young infant</p>"
+    "yi.Ccc_C10_IT_DE52": "Severe Jaundice</p>\n\n\t<p>➢ <b>Treat to prevent low blood sugar</b></p>\n\n\t<p>➢ <b>Advise the mother how to keep the infant warm on the way to the hospital</b></p>\n\n\t<p>➢ <b>Refer <span class=\"caps\">URGENTLY</span> to hospital</b>"
+    "yi.Ccc_C10_IT_DE53": "<h1>Jaundice</h1>\n\n\t<p>➢Advise the mother to give home care</p>\n\n\t<p>➢Advise the mother to return immediately if the infant&#8217;s palms or soles appear yellow</p>\n\n\t<p>➢If young infant is older than 3 weeks, refer to hospital for assessment</p>\n\n\t<p>➢Follow-up in 1 day</p>"
+    "yi.Ccc_C10_IT_DE54": "<h1>No Jaundice</h1>\n\n\t<p>➢Advise the mother on giving home care to the young infant</p>"
+    "yi.Ccc_C10_IT_DE55": "<h1>Severe Dehydration</h1>\n\n\t<p>➢ <b>If infant has no other severe classification:</b></p>\n\n\t<ul>\n\t\t<li><b>Give fluid for Severe Dehydration (Plan A ) OR</b></li>\n\t</ul>\n\n\t<p>➢ <b>If infant has another severe classification:</b></p>\n\n\t<ul>\n\t\t<li><b>Refer <span class=\"caps\">URGENTLY</span> to hospital with the mother giving frequent sips of oral rehydration salts (<span class=\"caps\">ORS</span>) on the way.</b></li>\n\t\t<li><b>Advise the mother to continue  breastfeeding.</b></li>\n\t</ul>\n\n\t<p>➢ <b>Advise the mother how to keep the infant warm on the way to the hospital.</b></p>"
+    "yi.Ccc_C10_IT_DE56": "<h1>Some Dehydration</h1>\n\n\t<p>➢Give fluid and breastmilk for Some Dehydration (Plan B)</p>\n\n\t<p>OR</p>\n\n\t<p>➢ <b>If the infant has another severe classification:</b></p>\n\n\t<ul>\n\t\t<li><b>Refer <span class=\"caps\">URGENTLY</span> to hospital with the   mother giving frequent sips of <span class=\"caps\">ORS</span> on the   way</b></li>\n\t\t<li><b>Advise the mother to continue breast feeding</b></li>\n\t</ul>\n\n\t<p>➢Advise the mother when to return immediately</p>\n\n\t<p>➢Follow-up in 2 days if no improvement</p>"
+    "yi.Ccc_C10_IT_DE57": "<h1>No Dehydration</h1>\n\n\t<p>➢Give fluids and breastmilk to treat diarrhoea at home (Plan A)</p>\n\n\t<p>➢Advise the mother when to return immediately</p>\n\n\t<p>➢Follow-up in 2 days if no improvement</p>"
+    "yi.Ccc_C10_IT_DE58": "<h1>Very Low Weight for Age</h1>\n\n\t<p>➢ <b><span class=\"caps\">REFER</span> to hospital for Kangaroo Mother Care</b></p>\n\n\t<p>➢ <b>Treat to prevent low blood sugar</b></p>\n\n\t<p>➢ <b>Advise the mother to keep the young infant warm on the way to hospital</b></p>"
+    "yi.Ccc_C10_IT_DE59": "<h1>No Feeding Problem</h1>\n\n\t<p>➢Advise mother on giving home care to the young infant</p>\n\n\t<p>➢Praise the mother for feeding the infant well</p>\n\n\t<p>➢If not breastfed, advise mother to continue feeding, and ensure good hygiene</p>"
+    "yi.Ccc_C10_IT_DE60": "<h1>Feeding Problem and / or Low Weight for Age</h1>\n\n\t<p>➢Among infants who are breastfed:</p>\n\n\t<ul>\n\t\t<li>If not well attached or not sucking effectively, teach correct positioning and attachment</li>\n\t\t<li>If not able to attach well immediately, teach the mother to express breastmilk and feed from a cup</li>\n\t\t<li>If breastfeeding less than 8 times in 24 hours, advise the mother to increase the frequency and to breastfeed as often and for as long as the infant wants, day and night</li>\n\t\t<li>If the infant is receiving other foods or drinks, counsel the mother to increase breastfeeding, reduce other foods and drink and use a cup</li>\n\t</ul>\n\n\t<p>➢Among infants who are not breastfed: </p>\n\n\t<ul>\n\t\t<li>Counsel about feeding</li>\n\t\t<li>Explain the guidelines for safe replacement feeding and correct preparation of breastmilk substitutes</li>\n\t\t<li>Identify concerns of mother and family about feeding</li>\n\t\t<li>If mother is using a bottle, teach cup feeding</li>\n\t\t<li>Refer for breastfeeding counselling and possible relactation if the mother is alive and caring for the infant</li>\n\t</ul>\n\n\t<p>➢If Low Weight for Age, advise the mother on how to feed and keep the low-weight infant warm at home</p>\n\n\t<p>➢If the infant has thrush, teach the mother to treat thrush at home</p>\n\n\t<ul>\n\t\t<li>Give half-strength gentian violet (0.25%) 4 times daily for 7 days. Paint the mouth with gentian violet using a clean soft cloth wrapped around the finger. If gentian violet is not  avaialble, write a prescription for the medication for the mother and urge her to visit a pharmacy to purchase the medication.\n <br />\n➢Advise the mother on giving home care to the young infant</li>\n\t</ul>\n\n\t<p>➢Follow up Feeding Problem or Thrush in 2 days</p>\n\n\t<p>➢Among infants who are breastfed, follow up infants who have Low Weight for Age within 14 days</p>\n\n\t<p>➢Among infants who are not breastfed, follow up infants who have Low Weight for Age within 7 days</p>"
+  }
+  field AgeInMonths {
+    type = integer
+  }
+  group child {
+    section Ccc_C10_IT_DE01 {
+      label = t("child.Ccc_C10_IT_DE01")
+    }
+    section Ccc_C10_IT_DE02 {
+      label = t("child.Ccc_C10_IT_DE02")
+    }
+    section Ccc_C10_IT_DE03 {
+      label = t("child.Ccc_C10_IT_DE03")
+    }
+    section Ccc_C10_IT_DE04 {
+      label = t("child.Ccc_C10_IT_DE04")
+    }
+    section Ccc_C10_IT_DE05 {
+      label = t("child.Ccc_C10_IT_DE05")
+    }
+    section Ccc_C10_IT_DE06 {
+      label = t("child.Ccc_C10_IT_DE06")
+    }
+    section Ccc_C10_IT_DE07 {
+      label = t("child.Ccc_C10_IT_DE07")
+    }
+    section Ccc_C10_IT_DE08 {
+      label = t("child.Ccc_C10_IT_DE08")
+    }
+    section Ccc_C10_IT_DE09 {
+      label = t("child.Ccc_C10_IT_DE09")
+    }
+    section Ccc_C10_IT_DE10 {
+      label = t("child.Ccc_C10_IT_DE10")
+    }
+    section Ccc_C10_IT_DE11 {
+      label = t("child.Ccc_C10_IT_DE11")
+    }
+    section Ccc_C10_IT_DE12 {
+      label = t("child.Ccc_C10_IT_DE12")
+    }
+    section Ccc_C10_IT_DE13 {
+      label = t("child.Ccc_C10_IT_DE13")
+    }
+    section Ccc_C10_IT_DE14 {
+      label = t("child.Ccc_C10_IT_DE14")
+    }
+    section Ccc_C10_IT_DE15 {
+      label = t("child.Ccc_C10_IT_DE15")
+    }
+    section Ccc_C10_IT_DE16 {
+      label = t("child.Ccc_C10_IT_DE16")
+    }
+    section Ccc_C10_IT_DE17 {
+      label = t("child.Ccc_C10_IT_DE17")
+    }
+    section Ccc_C10_IT_DE18 {
+      label = t("child.Ccc_C10_IT_DE18")
+    }
+    section Ccc_C10_IT_DE19 {
+      label = t("child.Ccc_C10_IT_DE19")
+    }
+    section Ccc_C10_IT_DE20 {
+      label = t("child.Ccc_C10_IT_DE20")
+    }
+    section Ccc_C10_IT_DE21 {
+      label = t("child.Ccc_C10_IT_DE21")
+    }
+    section Ccc_C10_IT_DE22 {
+      label = t("child.Ccc_C10_IT_DE22")
+    }
+    section Ccc_C10_IT_DE23 {
+      label = t("child.Ccc_C10_IT_DE23")
+    }
+    section Ccc_C10_IT_DE24 {
+      label = t("child.Ccc_C10_IT_DE24")
+    }
+    section Ccc_C10_IT_DE25 {
+      label = t("child.Ccc_C10_IT_DE25")
+    }
+    section Ccc_C10_IT_DE42 {
+      label = t("child.Ccc_C10_IT_DE42")
+    }
+    section Ccc_C10_IT_DE43 {
+      label = t("child.Ccc_C10_IT_DE43")
+    }
+    section Ccc_C10_IT_DE44 {
+      label = t("child.Ccc_C10_IT_DE44")
+    }
+    section Ccc_C10_IT_DE26 {
+      label = t("child.Ccc_C10_IT_DE26")
+    }
+    section Ccc_C10_IT_DE27 {
+      label = t("child.Ccc_C10_IT_DE27")
+    }
+    section Ccc_C10_IT_DE28 {
+      label = t("child.Ccc_C10_IT_DE28")
+    }
+    section Ccc_C10_IT_DE29 {
+      label = t("child.Ccc_C10_IT_DE29")
+    }
+    section Ccc_C10_IT_DE30 {
+      label = t("child.Ccc_C10_IT_DE30")
+    }
+    section Ccc_C10_IT_DE31 {
+      label = t("child.Ccc_C10_IT_DE31")
+    }
+    section Ccc_C10_IT_DE32 {
+      label = t("child.Ccc_C10_IT_DE32")
+    }
+    section Ccc_C10_IT_DE33 {
+      label = t("child.Ccc_C10_IT_DE33")
+    }
+    section Ccc_C10_IT_DE34 {
+      label = t("child.Ccc_C10_IT_DE34")
+    }
+    section Ccc_C10_IT_DE35 {
+      label = t("child.Ccc_C10_IT_DE35")
+    }
+    section Ccc_C10_IT_DE36 {
+      label = t("child.Ccc_C10_IT_DE36")
+    }
+    section Ccc_C10_IT_DE37 {
+      label = t("child.Ccc_C10_IT_DE37")
+    }
+    section Ccc_C10_IT_DE38 {
+      label = t("child.Ccc_C10_IT_DE38")
+    }
+    section Ccc_C10_IT_DE39 {
+      label = t("child.Ccc_C10_IT_DE39")
+    }
+    section Ccc_C10_IT_DE40 {
+      label = t("child.Ccc_C10_IT_DE40")
+    }
+    section Ccc_C10_IT_DE41 {
+      label = t("child.Ccc_C10_IT_DE41")
+    }
+    section Ccc_C10_IT_DE45 {
+      label = t("child.Ccc_C10_IT_DE45")
+    }
+    section Ccc_C10_IT_DE46 {
+      label = t("child.Ccc_C10_IT_DE46")
+    }
+    section Ccc_C10_IT_DE47 {
+      label = t("child.Ccc_C10_IT_DE47")
+    }
+  }
+  group yi {
+    section Ccc_C10_IT_DE48 {
+      label = t("yi.Ccc_C10_IT_DE48")
+    }
+    section Ccc_C10_IT_DE49 {
+      label = t("yi.Ccc_C10_IT_DE49")
+    }
+    section Ccc_C10_IT_DE50 {
+      label = t("yi.Ccc_C10_IT_DE50")
+    }
+    section Ccc_C10_IT_DE51 {
+      label = t("yi.Ccc_C10_IT_DE51")
+    }
+    section Ccc_C10_IT_DE52 {
+      label = t("yi.Ccc_C10_IT_DE52")
+    }
+    section Ccc_C10_IT_DE53 {
+      label = t("yi.Ccc_C10_IT_DE53")
+    }
+    section Ccc_C10_IT_DE54 {
+      label = t("yi.Ccc_C10_IT_DE54")
+    }
+    section Ccc_C10_IT_DE55 {
+      label = t("yi.Ccc_C10_IT_DE55")
+    }
+    section Ccc_C10_IT_DE56 {
+      label = t("yi.Ccc_C10_IT_DE56")
+    }
+    section Ccc_C10_IT_DE57 {
+      label = t("yi.Ccc_C10_IT_DE57")
+    }
+    section Ccc_C10_IT_DE58 {
+      label = t("yi.Ccc_C10_IT_DE58")
+    }
+    section Ccc_C10_IT_DE59 {
+      label = t("yi.Ccc_C10_IT_DE59")
+    }
+    section Ccc_C10_IT_DE60 {
+      label = t("yi.Ccc_C10_IT_DE60")
+    }
+  }
+  field load_Ccc_C10_IT_DE01 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE02 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE03 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE04 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE05 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE06 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE07 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE08 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE09 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE10 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE11 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE12 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE13 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE14 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE15 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE16 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE17 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE18 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE19 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE20 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE21 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE22 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE23 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE24 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE25 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE42 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE43 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE44 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE26 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE27 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE28 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE29 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE30 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE31 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE32 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE33 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE34 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE35 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE36 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE37 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE38 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE39 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE40 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE41 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE45 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE46 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE47 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE48 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE49 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE50 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE51 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE52 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE53 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE54 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE55 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE56 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE57 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE58 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE59 {
+    type = boolean
+  }
+  field load_Ccc_C10_IT_DE60 {
+    type = boolean
+  }
+  field timestamp {
+    type = datetime
+  }
+  output {
+    AgeInMonths: integer
+    load_Ccc_C10_IT_DE01: boolean
+    load_Ccc_C10_IT_DE02: boolean
+    load_Ccc_C10_IT_DE03: boolean
+    load_Ccc_C10_IT_DE04: boolean
+    load_Ccc_C10_IT_DE05: boolean
+    load_Ccc_C10_IT_DE06: boolean
+    load_Ccc_C10_IT_DE07: boolean
+    load_Ccc_C10_IT_DE08: boolean
+    load_Ccc_C10_IT_DE09: boolean
+    load_Ccc_C10_IT_DE10: boolean
+    load_Ccc_C10_IT_DE11: boolean
+    load_Ccc_C10_IT_DE12: boolean
+    load_Ccc_C10_IT_DE13: boolean
+    load_Ccc_C10_IT_DE14: boolean
+    load_Ccc_C10_IT_DE15: boolean
+    load_Ccc_C10_IT_DE16: boolean
+    load_Ccc_C10_IT_DE17: boolean
+    load_Ccc_C10_IT_DE18: boolean
+    load_Ccc_C10_IT_DE19: boolean
+    load_Ccc_C10_IT_DE20: boolean
+    load_Ccc_C10_IT_DE21: boolean
+    load_Ccc_C10_IT_DE22: boolean
+    load_Ccc_C10_IT_DE23: boolean
+    load_Ccc_C10_IT_DE24: boolean
+    load_Ccc_C10_IT_DE25: boolean
+    load_Ccc_C10_IT_DE42: boolean
+    load_Ccc_C10_IT_DE43: boolean
+    load_Ccc_C10_IT_DE44: boolean
+    load_Ccc_C10_IT_DE26: boolean
+    load_Ccc_C10_IT_DE27: boolean
+    load_Ccc_C10_IT_DE28: boolean
+    load_Ccc_C10_IT_DE29: boolean
+    load_Ccc_C10_IT_DE30: boolean
+    load_Ccc_C10_IT_DE31: boolean
+    load_Ccc_C10_IT_DE32: boolean
+    load_Ccc_C10_IT_DE33: boolean
+    load_Ccc_C10_IT_DE34: boolean
+    load_Ccc_C10_IT_DE35: boolean
+    load_Ccc_C10_IT_DE36: boolean
+    load_Ccc_C10_IT_DE37: boolean
+    load_Ccc_C10_IT_DE38: boolean
+    load_Ccc_C10_IT_DE39: boolean
+    load_Ccc_C10_IT_DE40: boolean
+    load_Ccc_C10_IT_DE41: boolean
+    load_Ccc_C10_IT_DE45: boolean
+    load_Ccc_C10_IT_DE46: boolean
+    load_Ccc_C10_IT_DE47: boolean
+    load_Ccc_C10_IT_DE48: boolean
+    load_Ccc_C10_IT_DE49: boolean
+    load_Ccc_C10_IT_DE50: boolean
+    load_Ccc_C10_IT_DE51: boolean
+    load_Ccc_C10_IT_DE52: boolean
+    load_Ccc_C10_IT_DE53: boolean
+    load_Ccc_C10_IT_DE54: boolean
+    load_Ccc_C10_IT_DE55: boolean
+    load_Ccc_C10_IT_DE56: boolean
+    load_Ccc_C10_IT_DE57: boolean
+    load_Ccc_C10_IT_DE58: boolean
+    load_Ccc_C10_IT_DE59: boolean
+    load_Ccc_C10_IT_DE60: boolean
+    timestamp: datetime
+  }
+}

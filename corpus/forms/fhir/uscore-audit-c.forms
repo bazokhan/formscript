@@ -1,0 +1,40 @@
+// title: Alcohol Use Disorder Identification Test - Consumption [AUDIT-C]
+// source: http://hl7.org/fhir/us/core/Questionnaire/AUDIT-C
+// converted-from: FHIR Questionnaire (active)
+
+form AUDIT_C version = "1.0", title = "Alcohol Use Disorder Identification Test - Consumption [AUDIT-C]" {
+  text {
+    "_68517_2": "How many times in the past year have you have X or more drinks in a day"
+    "_68517_2._68517_2_help": "Where X is 5 for men and 4 for women, and a response of  greater than, or equal to, 1 is positive."
+    "_68519_8": "How many standard drinks containing alcohol do you have on a typical day"
+    "_68520_6": "How often do you have 6 or more drinks on 1 occasion"
+    "_75626_2": "Total score [AUDIT-C]"
+    "_75626_2._75626_2_help": "The Alcohol Use Disorders Identification Test C (AUDIT-C) is scored on a scale of 0-12 where the higher the score, the more likely the patient's drinking is hazardous. A score of 4 or more for men and 3 or more for women is considered positive for hazardous drinking or active alcohol use disorders. If the points are all from Question 1 alone where 2 and 3 are 0, it is likely the patient is drinking below recommended limits. The care provider may review the patients alcohol intake over that past few months to confirm accuracy. [PMID: 12695273]"
+  }
+  group _68517_2 {
+    label = t("_68517_2")
+    section _68517_2_help {
+      label = t("_68517_2._68517_2_help")
+    }
+  }
+  choice _68519_8 {
+    type = enum("LA15694-5" = "1 or 2", "LA15695-2" = "3 or 4", "LA18930-0" = "5 or 6", "LA18931-8" = "7 to 9", "LA18932-6" = "10 or more")
+    label = t("_68519_8")
+    render = "select"
+  }
+  choice _68520_6 {
+    type = enum("LA6270-8" = "Never", "LA18933-4" = "Less than monthly", "LA18876-5" = "Monthly", "LA18891-4" = "Weekly", "LA18934-2" = "Daily or almost daily")
+    label = t("_68520_6")
+    render = "select"
+  }
+  group _75626_2 {
+    label = t("_75626_2")
+    section _75626_2_help {
+      label = t("_75626_2._75626_2_help")
+    }
+  }
+  output {
+    _68519_8: enum("LA15694-5" = "1 or 2", "LA15695-2" = "3 or 4", "LA18930-0" = "5 or 6", "LA18931-8" = "7 to 9", "LA18932-6" = "10 or more")
+    _68520_6: enum("LA6270-8" = "Never", "LA18933-4" = "Less than monthly", "LA18876-5" = "Monthly", "LA18891-4" = "Weekly", "LA18934-2" = "Daily or almost daily")
+  }
+}

@@ -1,0 +1,408 @@
+// title: Health Check Assessment 3 Year Questionnaire
+// source: https://hl7.org/fhir/R4/questionnaire-examples.html
+// converted-from: FHIR Questionnaire (active)
+
+form hca_3yr_q_en_s1 version = "1.0", title = "Health Check Assessment 3 Year Questionnaire" {
+  text {
+    "f_1": "Venue"
+    "f_2": "Date / Time"
+    "f_3": "Child's Age"
+    "f_4": "Weight"
+    "f_4.f_4_1.f_4_1_1": "Value"
+    "f_4.f_4_1.f_4_1_2": "Outcome"
+    "f_4.f_4_1.f_4_1_3": "Comments"
+    "f_5": "Height"
+    "f_5.f_5_1.f_5_1_1": "Value"
+    "f_5.f_5_1.f_5_1_2": "Outcome"
+    "f_5.f_5_1.f_5_1_3": "Comments"
+    "f_6": "Head Circumference"
+    "f_6.f_6_1.f_6_1_1": "Value"
+    "f_6.f_6_1.f_6_1_2": "Outcome"
+    "f_6.f_6_1.f_6_1_3": "Comments"
+    "f_7": "Ears"
+    "f_7.f_7_1": "show details"
+    "f_7.f_7_1.f_7_1_1": "Left"
+    "f_7.f_7_1.f_7_1_2": "Right"
+    "f_7.f_7_1.f_7_1_3": "Comments"
+    "f_8": "Eyes"
+    "f_8.f_8_1": "show details"
+    "f_8.f_8_1.f_8_1_1": "Left"
+    "f_8.f_8_1.f_8_1_2": "Right"
+    "f_8.f_8_1.f_8_1_3": "Comments"
+    "f_9": "Development"
+    "f_9.f_9_1.f_9_1_1": "Outcome"
+    "f_9.f_9_1.f_9_1_2": "Comments"
+    "f_10": "Gait"
+    "f_10.f_10_1.f_10_1_1": "Outcome"
+    "f_10.f_10_1.f_10_1_2": "Comments"
+    "f_11": "Skin"
+    "f_11.f_11_1.f_11_1_1": "Outcome"
+    "f_11.f_11_1.f_11_1_2": "Comments"
+    "f_12": "Oral Health"
+    "f_12.f_12_1.f_12_1_1": "Outcome"
+    "f_12.f_12_1.f_12_1_2": "Comments"
+    "f_13": "Immunisation completed"
+    "f_14": "Body Mass Index (BMI)"
+    "f_14.f_14_1.f_14_1_1": "Value"
+    "f_14.f_14_1.f_14_1_2": "Outcome"
+    "f_14.f_14_1.f_14_1_3": "Comments"
+    "f_18": "Hearing Check"
+    "f_18.f_18_1": "Show Details"
+    "f_18.f_18_1.f_18_1_1": "Audiometry"
+    "f_18.f_18_1.f_18_1_2": "Tympanometry"
+    "f_18.f_18_1.f_18_1_3": "Comments"
+    "f_19": "Iron Testing"
+    "f_19.f_19_1": "Show Details"
+    "f_19.f_19_1.f_19_1_1": "Completed"
+    "f_19.f_19_1.f_19_1_2": "Type"
+    "f_19.f_19_1.f_19_1_3": "Type"
+    "f_19.f_19_1.f_19_1_4": "Result"
+    "f_19.f_19_1.f_19_1_5": "Result"
+    "f_19.f_19_1.f_19_1_6": "Comments"
+    "f_20": "Deworming"
+    "f_20.f_20_1": "Show Details"
+    "f_20.f_20_1.f_20_1_1": "Medication Given"
+    "f_20.f_20_1.f_20_1_2": "Comments"
+    "f_21": "Flouride Varnish"
+    "f_21.f_21_1": "Show Details"
+    "f_21.f_21_1.f_21_1_1": "Fluoride applied"
+    "f_21.f_21_1.f_21_1_2": "Comments"
+    "f_22": "Examiner"
+    "f_22.f_22_1": "Designation"
+    "f_22.f_22_2": "Venue"
+    "f_22.f_22_3": "Date & Time"
+  }
+  field f_1 {
+    type = string
+    label = t("f_1")
+  }
+  field f_2 {
+    type = datetime
+    label = t("f_2")
+  }
+  field f_3 {
+    type = string
+    label = t("f_3")
+    render = "textarea"
+  }
+  group f_4 {
+    label = t("f_4")
+    group f_4_1 {
+      field f_4_1_1 {
+        type = string
+        label = t("f_4.f_4_1.f_4_1_1")
+        render = "textarea"
+      }
+      field f_4_1_2 {
+        type = string
+        label = t("f_4.f_4_1.f_4_1_2")
+      }
+      field f_4_1_3 {
+        type = string
+        label = t("f_4.f_4_1.f_4_1_3")
+        render = "textarea"
+      }
+    }
+  }
+  group f_5 {
+    label = t("f_5")
+    group f_5_1 {
+      field f_5_1_1 {
+        type = string
+        label = t("f_5.f_5_1.f_5_1_1")
+        render = "textarea"
+      }
+      field f_5_1_2 {
+        type = string
+        label = t("f_5.f_5_1.f_5_1_2")
+      }
+      field f_5_1_3 {
+        type = string
+        label = t("f_5.f_5_1.f_5_1_3")
+        render = "textarea"
+      }
+    }
+  }
+  group f_6 {
+    label = t("f_6")
+    group f_6_1 {
+      field f_6_1_1 {
+        type = string
+        label = t("f_6.f_6_1.f_6_1_1")
+      }
+      field f_6_1_2 {
+        type = string
+        label = t("f_6.f_6_1.f_6_1_2")
+      }
+      field f_6_1_3 {
+        type = string
+        label = t("f_6.f_6_1.f_6_1_3")
+        render = "textarea"
+      }
+    }
+  }
+  group f_7 {
+    label = t("f_7")
+    group f_7_1 {
+      label = t("f_7.f_7_1")
+      field f_7_1_1 {
+        type = string
+        label = t("f_7.f_7_1.f_7_1_1")
+      }
+      field f_7_1_2 {
+        type = string
+        label = t("f_7.f_7_1.f_7_1_2")
+      }
+      field f_7_1_3 {
+        type = string
+        label = t("f_7.f_7_1.f_7_1_3")
+        render = "textarea"
+      }
+    }
+  }
+  group f_8 {
+    label = t("f_8")
+    group f_8_1 {
+      label = t("f_8.f_8_1")
+      field f_8_1_1 {
+        type = string
+        label = t("f_8.f_8_1.f_8_1_1")
+      }
+      field f_8_1_2 {
+        type = string
+        label = t("f_8.f_8_1.f_8_1_2")
+      }
+      field f_8_1_3 {
+        type = string
+        label = t("f_8.f_8_1.f_8_1_3")
+        render = "textarea"
+      }
+    }
+  }
+  group f_9 {
+    label = t("f_9")
+    group f_9_1 {
+      field f_9_1_1 {
+        type = string
+        label = t("f_9.f_9_1.f_9_1_1")
+      }
+      field f_9_1_2 {
+        type = string
+        label = t("f_9.f_9_1.f_9_1_2")
+        render = "textarea"
+      }
+    }
+  }
+  group f_10 {
+    label = t("f_10")
+    group f_10_1 {
+      field f_10_1_1 {
+        type = string
+        label = t("f_10.f_10_1.f_10_1_1")
+      }
+      field f_10_1_2 {
+        type = string
+        label = t("f_10.f_10_1.f_10_1_2")
+        render = "textarea"
+      }
+    }
+  }
+  group f_11 {
+    label = t("f_11")
+    group f_11_1 {
+      field f_11_1_1 {
+        type = string
+        label = t("f_11.f_11_1.f_11_1_1")
+      }
+      field f_11_1_2 {
+        type = string
+        label = t("f_11.f_11_1.f_11_1_2")
+        render = "textarea"
+      }
+    }
+  }
+  group f_12 {
+    label = t("f_12")
+    group f_12_1 {
+      field f_12_1_1 {
+        type = string
+        label = t("f_12.f_12_1.f_12_1_1")
+      }
+      field f_12_1_2 {
+        type = string
+        label = t("f_12.f_12_1.f_12_1_2")
+        render = "textarea"
+      }
+    }
+  }
+  field f_13 {
+    type = string
+    label = t("f_13")
+  }
+  group f_14 {
+    label = t("f_14")
+    group f_14_1 {
+      field f_14_1_1 {
+        type = string
+        label = t("f_14.f_14_1.f_14_1_1")
+        render = "textarea"
+      }
+      field f_14_1_2 {
+        type = string
+        label = t("f_14.f_14_1.f_14_1_2")
+      }
+      field f_14_1_3 {
+        type = string
+        label = t("f_14.f_14_1.f_14_1_3")
+        render = "textarea"
+      }
+    }
+  }
+  group f_18 {
+    label = t("f_18")
+    group f_18_1 {
+      label = t("f_18.f_18_1")
+      field f_18_1_1 {
+        type = string
+        label = t("f_18.f_18_1.f_18_1_1")
+      }
+      field f_18_1_2 {
+        type = string
+        label = t("f_18.f_18_1.f_18_1_2")
+      }
+      field f_18_1_3 {
+        type = string
+        label = t("f_18.f_18_1.f_18_1_3")
+        render = "textarea"
+      }
+    }
+  }
+  group f_19 {
+    label = t("f_19")
+    group f_19_1 {
+      label = t("f_19.f_19_1")
+      field f_19_1_1 {
+        type = string
+        label = t("f_19.f_19_1.f_19_1_1")
+      }
+      field f_19_1_2 {
+        type = string
+        label = t("f_19.f_19_1.f_19_1_2")
+        render = "textarea"
+      }
+      field f_19_1_3 {
+        type = string
+        label = t("f_19.f_19_1.f_19_1_3")
+        render = "textarea"
+      }
+      field f_19_1_4 {
+        type = string
+        label = t("f_19.f_19_1.f_19_1_4")
+        render = "textarea"
+      }
+      field f_19_1_5 {
+        type = string
+        label = t("f_19.f_19_1.f_19_1_5")
+        render = "textarea"
+      }
+      field f_19_1_6 {
+        type = string
+        label = t("f_19.f_19_1.f_19_1_6")
+        render = "textarea"
+      }
+    }
+  }
+  group f_20 {
+    label = t("f_20")
+    group f_20_1 {
+      label = t("f_20.f_20_1")
+      field f_20_1_1 {
+        type = string
+        label = t("f_20.f_20_1.f_20_1_1")
+      }
+      field f_20_1_2 {
+        type = string
+        label = t("f_20.f_20_1.f_20_1_2")
+        render = "textarea"
+      }
+    }
+  }
+  group f_21 {
+    label = t("f_21")
+    group f_21_1 {
+      label = t("f_21.f_21_1")
+      field f_21_1_1 {
+        type = string
+        label = t("f_21.f_21_1.f_21_1_1")
+      }
+      field f_21_1_2 {
+        type = string
+        label = t("f_21.f_21_1.f_21_1_2")
+        render = "textarea"
+      }
+    }
+  }
+  group f_22 {
+    label = t("f_22")
+    field f_22_1 {
+      type = string
+      label = t("f_22.f_22_1")
+    }
+    field f_22_2 {
+      type = string
+      label = t("f_22.f_22_2")
+    }
+    field f_22_3 {
+      type = datetime
+      label = t("f_22.f_22_3")
+    }
+  }
+  output {
+    f_1: string
+    f_2: datetime
+    f_3: string
+    f_4.f_4_1.f_4_1_1: string
+    f_4.f_4_1.f_4_1_2: string
+    f_4.f_4_1.f_4_1_3: string
+    f_5.f_5_1.f_5_1_1: string
+    f_5.f_5_1.f_5_1_2: string
+    f_5.f_5_1.f_5_1_3: string
+    f_6.f_6_1.f_6_1_1: string
+    f_6.f_6_1.f_6_1_2: string
+    f_6.f_6_1.f_6_1_3: string
+    f_7.f_7_1.f_7_1_1: string
+    f_7.f_7_1.f_7_1_2: string
+    f_7.f_7_1.f_7_1_3: string
+    f_8.f_8_1.f_8_1_1: string
+    f_8.f_8_1.f_8_1_2: string
+    f_8.f_8_1.f_8_1_3: string
+    f_9.f_9_1.f_9_1_1: string
+    f_9.f_9_1.f_9_1_2: string
+    f_10.f_10_1.f_10_1_1: string
+    f_10.f_10_1.f_10_1_2: string
+    f_11.f_11_1.f_11_1_1: string
+    f_11.f_11_1.f_11_1_2: string
+    f_12.f_12_1.f_12_1_1: string
+    f_12.f_12_1.f_12_1_2: string
+    f_13: string
+    f_14.f_14_1.f_14_1_1: string
+    f_14.f_14_1.f_14_1_2: string
+    f_14.f_14_1.f_14_1_3: string
+    f_18.f_18_1.f_18_1_1: string
+    f_18.f_18_1.f_18_1_2: string
+    f_18.f_18_1.f_18_1_3: string
+    f_19.f_19_1.f_19_1_1: string
+    f_19.f_19_1.f_19_1_2: string
+    f_19.f_19_1.f_19_1_3: string
+    f_19.f_19_1.f_19_1_4: string
+    f_19.f_19_1.f_19_1_5: string
+    f_19.f_19_1.f_19_1_6: string
+    f_20.f_20_1.f_20_1_1: string
+    f_20.f_20_1.f_20_1_2: string
+    f_21.f_21_1.f_21_1_1: string
+    f_21.f_21_1.f_21_1_2: string
+    f_22.f_22_1: string
+    f_22.f_22_2: string
+    f_22.f_22_3: datetime
+  }
+}

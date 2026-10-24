@@ -1,0 +1,34 @@
+// title: ANC.B5 Quick check Publishable Example
+// source: http://hl7.org/fhir/uv/crmi/Questionnaire/publishable-example
+// converted-from: FHIR Questionnaire (active)
+
+form publishable_example version = "1.0", title = "ANC.B5 Quick check Publishable Example" {
+  text {
+    "f_1": "Pregnancy has been confirmed"
+    "f_2": "Records the reason why the woman came to the health-care facility today"
+    "f_3": "If the woman came to the facility with a specific health concern, select the health concern(s) from the list"
+    "f_4": "Before each contact, the health worker should check whether the woman has any of the danger signs listed here – if yes, she should refer to the hospital urgently; if no, she should continue to the normal contact"
+  }
+  field f_1 {
+    type = boolean
+    label = t("f_1")
+  }
+  field f_2 {
+    type = string
+    label = t("f_2")
+  }
+  field f_3 {
+    type = string
+    label = t("f_3")
+  }
+  field f_4 {
+    type = string
+    label = t("f_4")
+  }
+  output {
+    f_1: boolean
+    f_2: string
+    f_3: string
+    f_4: string
+  }
+}

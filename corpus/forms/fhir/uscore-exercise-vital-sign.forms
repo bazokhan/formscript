@@ -1,0 +1,22 @@
+// title: Exercise Vital Sign (EVS)
+// source: http://hl7.org/fhir/us/core/Questionnaire/exercise-vital-sign
+// converted-from: FHIR Questionnaire (active)
+
+form exercise_vital_sign version = "1.0", title = "Exercise Vital Sign (EVS)" {
+  text {
+    "_89555_7": "How many days per week did you engage in moderate to strenuous physical activity in the last 30 days?"
+    "_68516_4": "On those days that you engage in moderate to strenuous exercise, how many minutes, on average, do you exercise?"
+  }
+  field _89555_7 {
+    type = number
+    label = t("_89555_7")
+  }
+  field _68516_4 {
+    type = number
+    label = t("_68516_4")
+  }
+  output {
+    _89555_7: number
+    _68516_4: number
+  }
+}

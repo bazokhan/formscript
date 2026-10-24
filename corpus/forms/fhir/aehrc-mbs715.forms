@@ -1,0 +1,1084 @@
+// title: Aboriginal and Torres Strait Islander health check – Adults (25–49 years)
+// source: http://www.health.gov.au/assessments/mbs/715
+// converted-from: FHIR Questionnaire (active)
+
+form mbs715 version = "1.0", title = "Aboriginal and Torres Strait Islander health check – Adults (25–49 years)" {
+  text {
+    "f_715": "MBS 715"
+    "f_715.age": "Age of Patient"
+    "f_715.f_5b78369f_9007_44d0_b3fd_4d95851b17b5": "About the health check"
+    "f_715.f_5b78369f_9007_44d0_b3fd_4d95851b17b5.f_661dd4c2_3092_4eb0_92d6_a8b18865c4b4": "Eligible for health check"
+    "f_715.f_5b78369f_9007_44d0_b3fd_4d95851b17b5.f_48d34fc9_f10e_4ddd_9aba_8948ce5bffb5": "Date of last health check"
+    "f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60": "Consent"
+    "f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.b7a9e23c_b875_4536_b72d_81d361c18e2c": "Consent given after discussion of process and benefits of a health check"
+    "f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_88cafba2_41a7_4097_8181_d22328b1a2d5": "Consent given by parent/primary carer after discussion of benefits and process of a health check"
+    "f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_8272b807_6751_489f_8f5c_f380e37edd30": "Consent given for sharing of information with relevant healthcare providers"
+    "f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_8272b807_6751_489f_8f5c_f380e37edd31": "Who/details"
+    "f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_650e63e1_3b06_46e6_b2c9_41f67717cacd": "Carer present"
+    "f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_650e63e1_3b06_46e6_b2c9_41f67717cacd.ee2589d5_e1b0_400d_a2ae_48356e2d011d": "Parent/primary carer present for health check"
+    "f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_650e63e1_3b06_46e6_b2c9_41f67717cacd.f9aaa187_ef4d_4aff_a805_9ad2ebe56fe5": "Relationship to child"
+    "f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_6dcb36ba_8ce1_471a_bd5a_98c63791b4f3": "Date"
+    "f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.e51a2862_72a0_4640_b516_712b574210f1": "Doctor"
+    "f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_85deb7bc_ead9_4574_99d0_c26a3cce3289": "Nurse"
+    "f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_7401cc0b_51a9_412d_a41a_ceddcdffd505": "Aboriginal health worker/practitioner"
+    "f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_7944e2ee_b3d7_4acc_a0c6_022c43e680b3": "Location of health check"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca": "Patient Details"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_2f028ea2_1d0b_4ddb_b1aa_f44c46586e94": "Name"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_3a98ac7a_9313_4222_a853_edd0415bfc49": "Date of birth"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.cbd45ca3_4d0e_4dd1_a0e7_f9642701d05f": "Age"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_3a98ac7a_9313_4222_a853_edd0415bfc48": "Gender"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_3d46c42b_a10f_4805_ad9f_ae9510bdbc4e": "Aboriginal and Torres Strait Islander status"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_3d46c42b_a10f_4805_ad9f_ae9510bdbc4f": "Language Group"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.d752f0ee_82f2_4576_a80e_172e2daac4a6": "Address"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_3b1511f4_61c3_4536_883c_04f0034e45da": "Home phone"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_39af9f0f_e3d5_46d1_aa73_349a07e24f69": "Mobile phone"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_51dddacd_49c1_4fa9_b44f_3d3e42b1c4b2": "Emergency"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_51dddacd_49c1_4fa9_b44f_3d3e42b1c4b2.f_76995cf7_e08d_4ed8_94a9_9ac1d368a875": "Emergency contact"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_51dddacd_49c1_4fa9_b44f_3d3e42b1c4b2.f_747f2cde_47b3_4042_a028_5f39d1e98671": "Relationship to patient"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_51dddacd_49c1_4fa9_b44f_3d3e42b1c4b2.f_006af4cd_744c_4764_96bb_477d8a590c85": "Contact phone"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.a763a5d7_26b3_417a_bb50_4d7f159ea924": "Medicare"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.a763a5d7_26b3_417a_bb50_4d7f159ea924.fdf213a6_be81_4945_986e_6d6c3abed757": "Medicare number"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.a763a5d7_26b3_417a_bb50_4d7f159ea924.dd44f505_ea46_4d08_925b_014bd9804a87": "Reference number"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.a763a5d7_26b3_417a_bb50_4d7f159ea924.c2adb726_2627_42f5_ae7d_202f5a8d94fc": "Expiry"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_33313ddc_c726_4982_8a64_2171d4c68cd3": "Pension/Health Care Card number"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_463b60d2_5ce6_4cd8_89df_9ee4d99551f4": "Registered for Closing the Gap PBS Co-payment measure (CTG)"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_218fba3b_2fa1_404e_9583_0b1b38a7354a": "NDIS"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_218fba3b_2fa1_404e_9583_0b1b38a7354a.f_163c34a2_4c95_4afe_8af1_16bb68856635": "Registered for National Disability Insurance Scheme"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_218fba3b_2fa1_404e_9583_0b1b38a7354a.f_2b6ea01d_77f3_4fbc_8663_080222f196a6": "Yes, number"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.b4172a40_3a20_41f8_a90f_afa7eb174b70": "Do you have children?"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_3fbc6d2d_f217_4521_91a1_4da336dc1394": "Number of children"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f9f5314b_f9a5_4a09_8b4b_b1ab42144f44": "Number of children in your care"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.b59c5fb3_b9b0_4bfb_b931_84e21fb9ae31": "Carer"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.b59c5fb3_b9b0_4bfb_b931_84e21fb9ae31.f_3d6ff846_040e_46cc_9121_109321420985": "Are you responsible for caring for someone else?"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.b59c5fb3_b9b0_4bfb_b931_84e21fb9ae31.f_36b62a30_abad_4c63_aedf_6a20c0067b07": "Details"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_664c9680_5c7e_407f_b853_2fd2ed65509d": "Providers"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_664c9680_5c7e_407f_b853_2fd2ed65509d.f_1a3e5e7f_aac6_4828_95c3_c4da24ae1351": "Are Name and contact details of other key providers (eg case workers, support services) up to date?"
+    "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_664c9680_5c7e_407f_b853_2fd2ed65509d.c4bca7d0_e3b3_4296_b231_668c02ecdaad": "Details"
+    "f_715.f_409588fa_f8d7_494e_b3fb_e99fb4154cf4": "Current health/patient priorities"
+    "f_715.f_409588fa_f8d7_494e_b3fb_e99fb4154cf4.f_6dd1743c_96cb_462d_9f4a_88a4153c23f5": "What are the important things for you in this health check today?"
+    "f_715.f_409588fa_f8d7_494e_b3fb_e99fb4154cf4.dc4fa5c4_d738_482e_a0bf_a23d15941288": "Is there anything you are worried about?"
+    "f_715.f_409588fa_f8d7_494e_b3fb_e99fb4154cf4.f_4c2f9b1a_dabf_477d_9b2e_c694b4ae8056": "Do you have any specific health goals? Is there anything in particular about your health and wellbeing that you would like to improve?"
+    "f_715.a5e9f87a_c561_4ffb_b200_9b93b8887d22": "Medical history and current problems"
+    "f_715.a5e9f87a_c561_4ffb_b200_9b93b8887d22.a5e9f87a_c561_4ffb_b200_9b93b8887a11": "item"
+    "f_715.d8475eb8_662b_4081_9ded_4ab2654ffe90": "Regular medications: check if still required, appropriate dose, understanding of medication and adherence"
+    "f_715.d8475eb8_662b_4081_9ded_4ab2654ffe90.f_853430bc_3a69_4c67_a632_a46b33a728fd": "Do you take any regular medications (prescribed, over-the-counter, traditional, complementary and alternative)?"
+    "f_715.d8475eb8_662b_4081_9ded_4ab2654ffe90.f_853430bc_3a69_4c67_a632_a46b33a728fd.f_6daa9aee_6102_42f5_96c8_b1ce594b4d0c": "None"
+    "f_715.d8475eb8_662b_4081_9ded_4ab2654ffe90.f_853430bc_3a69_4c67_a632_a46b33a728fd.e131a633_b008_4011_ad2f_ce5c7adb2913": "Yes, up to date in health record"
+    "f_715.d8475eb8_662b_4081_9ded_4ab2654ffe90.f_853430bc_3a69_4c67_a632_a46b33a728fd.f_51ffa4b6_9bdc_4b57_991a_4abc5e642fb0": "Understanding and adherence checked"
+    "f_715.d533a899_478b_4d66_9d11_ad4a0732fb4d": "Allergies/adverse reactions"
+    "f_715.d533a899_478b_4d66_9d11_ad4a0732fb4d.f_93dd0277_af02_43c4_aef1_3f4a809d7085": "Up to date in health record"
+    "f_715.f6a708b2_043f_4cdb_9213_1894f6fce911": "Relevant family history (including diabetes, heart disease, cancer, mental health)"
+    "f_715.f6a708b2_043f_4cdb_9213_1894f6fce911.cfdc0b14_7271_4145_b57a_9c1faffd6516": "Details"
+    "f_715.e599e338_62ad_4b5e_8538_18531bbc3853": "Social and emotional wellbeing"
+    "f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_2a20e056_c27a_4f1a_9bed_17c9a4152d8e": "General"
+    "f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_2a20e056_c27a_4f1a_9bed_17c9a4152d8e.f_9e388cd4_124e_432c_9439_dc984777090c": "Consider conversation about social connection, which could include questions about sports/hobbies/clubs/other activities"
+    "f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_2a20e056_c27a_4f1a_9bed_17c9a4152d8e.f_8054b320_8180_4422_b5d3_df326be9a7cf": "Stressful events"
+    "f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_2a20e056_c27a_4f1a_9bed_17c9a4152d8e.f_8054b320_8180_4422_b5d3_df326be9a7cf.f_569862ec_e654_4afd_820f_1cf0c9273753": "Have there been any particular stressful life events that are impacting on you/your health lately?"
+    "f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_2a20e056_c27a_4f1a_9bed_17c9a4152d8e.f_8054b320_8180_4422_b5d3_df326be9a7cf.f_73cac7c5_e9f3_413a_9c82_c36d7218c0a6": "Details"
+    "f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_54dc96d9_42a5_4cc3_b218_0dd7e2c0f505": "Home and family"
+    "f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_54dc96d9_42a5_4cc3_b218_0dd7e2c0f505.f_35f4104e_e730_4cb0_ad5e_cad67668601a": "Who do you live with?"
+    "f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_54dc96d9_42a5_4cc3_b218_0dd7e2c0f505.f_22f4584b_4bd6_435e_a342_3f0bf3ee710a": "Stable housing"
+    "f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_54dc96d9_42a5_4cc3_b218_0dd7e2c0f505.f_22f4584b_4bd6_435e_a342_3f0bf3ee710a.f_65146932_104b_4b3d_82e6_1381e9f672f5": "Do you have stable housing?"
+    "f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_54dc96d9_42a5_4cc3_b218_0dd7e2c0f505.f_22f4584b_4bd6_435e_a342_3f0bf3ee710a.f_23fcddcf_b40c_41ca_a998_e0ca15116bfe": "Details"
+    "f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_54dc96d9_42a5_4cc3_b218_0dd7e2c0f505.f_1815bc9b_59d0_47f3_9d83_c0a7c7e83ed6": "Safety at home"
+    "f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_54dc96d9_42a5_4cc3_b218_0dd7e2c0f505.f_1815bc9b_59d0_47f3_9d83_c0a7c7e83ed6.dd6d2e56_4ea5_4556_b2e1_8397f1e53b1d": "Do you feel safe at home?"
+    "f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_54dc96d9_42a5_4cc3_b218_0dd7e2c0f505.f_1815bc9b_59d0_47f3_9d83_c0a7c7e83ed6.addae06e_b0f0_45b7_a274_0a34a488e2d3": "Details"
+    "f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_0663d124_c820_42ab_b571_c6b42efba895": "Learning and work"
+    "f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_0663d124_c820_42ab_b571_c6b42efba895.eecca7de_6d22_47b4_b867_56f75adc493a": "Are you working/studying?"
+    "f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_0663d124_c820_42ab_b571_c6b42efba895.f_2cc068a6_9fc7_461e_b610_26b7776887db": "Are you working?"
+    "f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_0663d124_c820_42ab_b571_c6b42efba895.f_1de1d66f_baa1_411b_b957_f59cd91799dd": "Details (occupation including occupational hazards, study, training, disability, etc)"
+    "f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_5d2a8e0b_868c_47de_abad_95b765070654": "Mood"
+    "f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_5d2a8e0b_868c_47de_abad_95b765070654.fd9a2a80_bc77_492f_8161_393067979f77": "How have you been feeling lately?"
+    "f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_5d2a8e0b_868c_47de_abad_95b765070654.e685d21f_bfcf_4663_b56e_33659108ea27": "Explore other mental health concerns as indicated"
+    "f_715.f_8d9cb000_1b59_4773_80fe_e40c3b4ea564": "Healthy Eating"
+    "f_715.f_8d9cb000_1b59_4773_80fe_e40c3b4ea564.ec13d5b1_93cc_4b58_9b3e_9e9ac0981648": "Do you have any worries about your diet or weight?"
+    "f_715.f_8d9cb000_1b59_4773_80fe_e40c3b4ea564.f_0e093226_934b_49ca_9ce2_157d46d21d81": "Details"
+    "f_715.f_8d9cb000_1b59_4773_80fe_e40c3b4ea564.f_983504bd_2937_4358_b914_de9a227bfc7f": "Food security"
+    "f_715.f_8d9cb000_1b59_4773_80fe_e40c3b4ea564.f_983504bd_2937_4358_b914_de9a227bfc7f.a88b7367_c248_42a5_8919_46cd86319438": "Are there any issues about availability of food?"
+    "f_715.f_8d9cb000_1b59_4773_80fe_e40c3b4ea564.f_983504bd_2937_4358_b914_de9a227bfc7f.a428df6c_0c1d_4871_8ced_f3aadac2ba04": "Details"
+    "f_715.c693c53d_86ef_4f1d_ab9d_40de2bd93a13": "Physical activity, exercise and screen time"
+    "f_715.c693c53d_86ef_4f1d_ab9d_40de2bd93a13.f_59606212_a4eb_4552_89c2_b2d4dea79258": "Document conversation about recommendations re physical activity, exercise and screen time"
+    "f_715.c693c53d_86ef_4f1d_ab9d_40de2bd93a13.beeff482_30e6_4a9a_8b3f_052ffd36dd91": "Worries"
+    "f_715.c693c53d_86ef_4f1d_ab9d_40de2bd93a13.beeff482_30e6_4a9a_8b3f_052ffd36dd91.cc548f39_fd32_4895_935d_c0f90f901e24": "Do you have any worries about physical activity or screen time?"
+    "f_715.c693c53d_86ef_4f1d_ab9d_40de2bd93a13.beeff482_30e6_4a9a_8b3f_052ffd36dd91.ae3dc8ad_26f5_47f0_8bdc_09909f16eb12": "Details"
+    "f_715.f_14a9fb5f_5b0e_4862_b143_08a11cd3ebf0": "Substance use including tobacco"
+    "f_715.f_14a9fb5f_5b0e_4862_b143_08a11cd3ebf0.b639a3a8_f476_4cc8_b5c7_f5d2abb23511": "Smoking"
+    "f_715.f_14a9fb5f_5b0e_4862_b143_08a11cd3ebf0.f_9e86387d_1be4_4c26_9047_9dd6b03e1ee0": "How many?"
+    "f_715.f_14a9fb5f_5b0e_4862_b143_08a11cd3ebf0.f_32e71641_f660_4ca2_af99_dff8917f07be": "How long since start?"
+    "f_715.f_14a9fb5f_5b0e_4862_b143_08a11cd3ebf0.f_51593f4b_316e_4615_8be8_f855283d4783": "How long since quit?"
+    "f_715.f_14a9fb5f_5b0e_4862_b143_08a11cd3ebf0.f_58faed64_4d47_4831_aa43_d60f19d34fa6": "Alcohol and other substance use"
+    "f_715.b43fa906_21d1_4ac5_8fc3_354af7731d70": "Gambling"
+    "f_715.b43fa906_21d1_4ac5_8fc3_354af7731d70.f_4805b9a1_7930_4d28_911d_9438719842cb": "Have you or someone close to you ever had issues with gambling?"
+    "f_715.b43fa906_21d1_4ac5_8fc3_354af7731d70.f_786bac0d_f5d8_4bf2_9d20_39db25f7277f": "Details"
+    "f_715.f_111b7d14_b9ff_433a_8ec1_0d4aba424c7b": "Genitourinary and sexual health"
+    "f_715.f_111b7d14_b9ff_433a_8ec1_0d4aba424c7b.f_3616f546_4fd8_4c08_90a6_db9a5b1506f9": "Note"
+    "f_715.f_111b7d14_b9ff_433a_8ec1_0d4aba424c7b.aa895b7a_6724_45c0_aad4_27adf3db481f": "Sexual health"
+    "f_715.f_111b7d14_b9ff_433a_8ec1_0d4aba424c7b.aa895b7a_6724_45c0_aad4_27adf3db481f.f_464a4f5f_1750_45a7_b4da_48891a7bda8a": "Is there anything that you are worried about in relation to your sexual health?"
+    "f_715.f_111b7d14_b9ff_433a_8ec1_0d4aba424c7b.aa895b7a_6724_45c0_aad4_27adf3db481f.f_2b655dee_8079_4c4e_8280_1255d9c69bd3": "Details"
+    "f_715.f_111b7d14_b9ff_433a_8ec1_0d4aba424c7b.f_09e6ec5d_9a00_49d7_948f_a8793765db62": "Cervical screening"
+    "f_715.f_111b7d14_b9ff_433a_8ec1_0d4aba424c7b.f_09e6ec5d_9a00_49d7_948f_a8793765db62.f_62dff4c9_78f6_4db6_b557_6fdadc2259a9": "Cervical screening"
+    "f_715.f_111b7d14_b9ff_433a_8ec1_0d4aba424c7b.f_09e6ec5d_9a00_49d7_948f_a8793765db62.f_8484a366_b2b5_45b8_a0ec_b1f8de095f98": "Next due"
+    "f_715.f_111b7d14_b9ff_433a_8ec1_0d4aba424c7b.f_09e6ec5d_9a00_49d7_948f_a8793765db62.f_7e76c69e_279b_47d7_80e6_057f54af32fb": "Details"
+    "f_715.f_3a7337b7_e600_4962_b05e_c55d75f7f969": "Immunisation (eligibility for funded vaccines may vary across jurisdictions)"
+    "f_715.f_3a7337b7_e600_4962_b05e_c55d75f7f969.c7e903da_573b_4588_827e_ad7916e11720": "Note"
+    "f_715.f_3a7337b7_e600_4962_b05e_c55d75f7f969.ef91bc20_4a72_4364_bca6_6b4a9c7d9b53": "Immunisations up-to-date and recorded on Australian Immunisation Register (as per Australian Immunisation Handbook)?"
+    "f_715.f_3a7337b7_e600_4962_b05e_c55d75f7f969.d81cb7a2_8306_4407_a2ef_5f8441034ecc": "Immunisations due"
+    "f_715.f_3a7337b7_e600_4962_b05e_c55d75f7f969.a3c9259d_3999_4a04_b620_835e8e9d2f81": "Vaccines given"
+    "f_715.f_3a7337b7_e600_4962_b05e_c55d75f7f969.a3c9259d_3999_4a04_b620_835e8e9d2f81.cdc53bdf_10c9_4b8d_bdc1_598c6a591db7": "Vaccines given today recorded on Australian Immunisations Register"
+    "f_715.f_3a7337b7_e600_4962_b05e_c55d75f7f969.a3c9259d_3999_4a04_b620_835e8e9d2f81.f_146aadbd_7f29_44fd_b5a8_a59a213d320a": "Details"
+    "f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd": "Eye health"
+    "f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.e535d235_3400_40f8_9d9d_428b4c5f51b1": "Worries"
+    "f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.e535d235_3400_40f8_9d9d_428b4c5f51b1.f_8e920a76_3e39_4036_9883_a5acff78b742": "Is there anything that you are worried about with your vision?"
+    "f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.e535d235_3400_40f8_9d9d_428b4c5f51b1.f_34fb451f_540e_4ddb_bd0c_d7af15e3c6db": "Details"
+    "f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.f_35bc7e5e_2b35_458e_b1a5_4a939d625dde": "Eye Examination"
+    "f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.f_35bc7e5e_2b35_458e_b1a5_4a939d625dde.f_15dde9d9_9cd6_4bfb_a503_21103a8aafd9": "Visual acuity (R)"
+    "f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.f_35bc7e5e_2b35_458e_b1a5_4a939d625dde.c1c1d787_f1a5_479d_b7a8_8d1607f7f4a2": "Visual acuity (L)"
+    "f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.f_35bc7e5e_2b35_458e_b1a5_4a939d625dde.f_50144dab_2e5f_4e23_ba6b_ea3f84b839d5": "Trachoma Check (endemic areas)"
+    "f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.f_35bc7e5e_2b35_458e_b1a5_4a939d625dde.f_50144dab_2e5f_4e23_ba6b_ea3f84b839d5.e6f22299_7bc4_4dee_a338_77cfd7c72120": "R"
+    "f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.f_35bc7e5e_2b35_458e_b1a5_4a939d625dde.f_50144dab_2e5f_4e23_ba6b_ea3f84b839d5.e6f22299_7bc4_4dee_a338_77cfd7c72120.f0cf18b6_4ce0_49b9_83ca_5490f135f87c": "Trichiasis"
+    "f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.f_35bc7e5e_2b35_458e_b1a5_4a939d625dde.f_50144dab_2e5f_4e23_ba6b_ea3f84b839d5.e6f22299_7bc4_4dee_a338_77cfd7c72120.f_0f662e8a_fd8c_4849_861d_8dba5b7cc5ae": "Corneal scarring"
+    "f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.f_35bc7e5e_2b35_458e_b1a5_4a939d625dde.f_50144dab_2e5f_4e23_ba6b_ea3f84b839d5.f_514c2c2d_1d86_45a3_88bd_1f9352dde321": "L"
+    "f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.f_35bc7e5e_2b35_458e_b1a5_4a939d625dde.f_50144dab_2e5f_4e23_ba6b_ea3f84b839d5.f_514c2c2d_1d86_45a3_88bd_1f9352dde321.d76197d0_6c54_4a56_82dd_1ceada58b522": "Trichiasis"
+    "f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.f_35bc7e5e_2b35_458e_b1a5_4a939d625dde.f_50144dab_2e5f_4e23_ba6b_ea3f84b839d5.f_514c2c2d_1d86_45a3_88bd_1f9352dde321.f_135562a3_effa_40b4_b7ca_49b313748cd8": "Corneal scarring"
+    "f_715.e296acdc_e378_4a78_b81d_bb7f86ff4de5": "Ear health and hearing"
+    "f_715.e296acdc_e378_4a78_b81d_bb7f86ff4de5.f_35de22f7_b44c_4d8b_bd12_8d1d5485250b": "Concerns"
+    "f_715.e296acdc_e378_4a78_b81d_bb7f86ff4de5.f_35de22f7_b44c_4d8b_bd12_8d1d5485250b.fccf2cfa_95bb_41b7_9ed3_960434edf47d": "Is there anything that you are worried about with your hearing?"
+    "f_715.e296acdc_e378_4a78_b81d_bb7f86ff4de5.f_35de22f7_b44c_4d8b_bd12_8d1d5485250b.f_6b8a6d62_d0bb_41c4_b093_70464f3679dc": "Details"
+    "f_715.e296acdc_e378_4a78_b81d_bb7f86ff4de5.f_35de22f7_b44c_4d8b_bd12_8d1d5485250b.f7a44ef5_c0ce_4c83_a4b7_74be563bacd7": "Last hearing test (audiology)"
+    "f_715.e296acdc_e378_4a78_b81d_bb7f86ff4de5.f_7c61f573_b981_4bdd_9161_a428e965ec4f": "Examination"
+    "f_715.e296acdc_e378_4a78_b81d_bb7f86ff4de5.f_7c61f573_b981_4bdd_9161_a428e965ec4f.e2bf7839_97cf_4a7a_85a0_041ddfd68926": "Otoscopy findings: R"
+    "f_715.e296acdc_e378_4a78_b81d_bb7f86ff4de5.f_7c61f573_b981_4bdd_9161_a428e965ec4f.f_4243acfd_ee95_4020_b000_fbb9c75e7a01": "Otoscopy findings: L"
+    "f_715.f_86103809_161e_4029_a208_4470b0bf3ac0": "Oral and dental health"
+    "f_715.f_86103809_161e_4029_a208_4470b0bf3ac0.f_5a1516b3_287d_414e_84df_973ec7437733": "Concerns"
+    "f_715.f_86103809_161e_4029_a208_4470b0bf3ac0.f_5a1516b3_287d_414e_84df_973ec7437733.f_794871ad_d1cd_43f2_b5e6_8a2feb7f135a": "Is there anything that you are worried about with your teeth?"
+    "f_715.f_86103809_161e_4029_a208_4470b0bf3ac0.f_5a1516b3_287d_414e_84df_973ec7437733.f_4b193184_3709_4478_814a_e23d7263bfde": "Details"
+    "f_715.f_86103809_161e_4029_a208_4470b0bf3ac0.f_5a1516b3_287d_414e_84df_973ec7437733.f_23efd669_139f_4f7e_bd28_13d7a9c895a6": "Last dental checkup"
+    "f_715.f_86103809_161e_4029_a208_4470b0bf3ac0.ba822d90_2d1f_496d_8cdc_ca61637c99c2": "Teeth and mouth check"
+    "f_715.f_86103809_161e_4029_a208_4470b0bf3ac0.ba822d90_2d1f_496d_8cdc_ca61637c99c2.f_16d83810_aa0f_4741_9a64_0d2caa7b936b": "Examination findings"
+    "f_715.f_86103809_161e_4029_a208_4470b0bf3ac0.ba822d90_2d1f_496d_8cdc_ca61637c99c2.f_7e2b62e2_ef69_446e_a3ee_0b98e9d06965": "Document conversation about oral health and care of teeth"
+    "f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7": "Examination"
+    "f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.f_29644716_433e_45ec_a805_8043f35a85e1": "Height (cm)"
+    "f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.f5308669_d1f9_49a1_bedd_7420946e7288": "Weight (kg)"
+    "f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.d9306be3_fedf_45ca_8b91_71e6f7f6c6f5": "BMI (kg/^2)"
+    "f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.aadc1e74_8523_41e4_beaf_a4487bf79606": "Waist circumference (cm)"
+    "f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.f_8b2f93a9_564f_4229_9522_2a4e145badc9": "Blood pressure"
+    "f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.f_0c6fe11b_1fd4_482f_a805_d17aef2b8d6b": "Heart rate"
+    "f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.f_0c6fe11b_1fd4_482f_a805_d17aef2b8d6c": "Heart rhythm"
+    "f_715.f_7845504e_859d_4834_a264_127bcbee8759": "Absolute cardiovascular risk calculation"
+    "f_715.f_7845504e_859d_4834_a264_127bcbee8759.systolic_bp": "Systolic Blood Pressure"
+    "f_715.f_7845504e_859d_4834_a264_127bcbee8759.tot_chol": "Total Cholesterol"
+    "f_715.f_7845504e_859d_4834_a264_127bcbee8759.hdl_chol": "HDL Cholesterol"
+    "f_715.f_7845504e_859d_4834_a264_127bcbee8759.has_diabetes": "Diabetes"
+    "f_715.f_7845504e_859d_4834_a264_127bcbee8759.ecg_lvh": "ECG LVH"
+    "f_715.f_7845504e_859d_4834_a264_127bcbee8759.f_09c2de87_614f_4e5c_a496_387cab577ae5": "Cardiovascular risk calculated, details"
+    "f_715.f_42b1e8b9_9393_4de2_8439_1f15fdc383ac": "Investigations"
+    "f_715.f_42b1e8b9_9393_4de2_8439_1f15fdc383ac.f_2715df61_d70b_468f_bb24_2cdf30c2112c": "Full blood count, HbA1c or blood glucose level, serum lipids, Kidney function including eGFR, Liver function tests, ACR"
+    "f_715.f_42b1e8b9_9393_4de2_8439_1f15fdc383ac.fa26f1da_c445_45a7_b443_450952e664a9": "Chlamydia, gonorrhoea: <=30, first void urine (male and female) and/or endocervical swab or self-administered vaginal swab (female) or throat and anal swab (men who have sex with men [MSM])"
+    "f_715.f_42b1e8b9_9393_4de2_8439_1f15fdc383ac.f_75f21ab7_f053_46ae_a6bb_484c8904f984": "Syphilis (endemic areas, MSM, others at high risk)"
+    "f_715.f_42b1e8b9_9393_4de2_8439_1f15fdc383ac.f_66d0aa03_4d7a_49e1_b4eb_990ec800bd91": "Trichomoniasis (<=30, male and female, remote areas and other endemic areas, first void urine and/or endocervical swab or self-administered vaginal swab)"
+    "f_715.f_42b1e8b9_9393_4de2_8439_1f15fdc383ac.f_4bed1c5f_5fc3_443c_a264_fd4b21bef0aa": "Blood-borne virus screening: HBV if status not known/not recorded on file, HCV if risk factors, HIV if risk factors"
+    "f_715.f_7c158125_129f_4fce_9557_32dd372c92c7": "Finalising the health check"
+    "f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.ea87929f_5d49_4492_b384_696ebeb5b51b": "Patient priorities and goals: What does the patient say are the important things that have come out of this health check?"
+    "f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.f_583ffc2e_9d70_4245_b30c_5183e75e05b3": "Brief intervention: advice and information provided during health check"
+    "f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.afbadad6_bef9_4fad_b5f4_111f666ccf11": "Care provided as part of the health check (eg immunisations, medication review, investigations requested)"
+    "f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.f_4b3015f6_5b0a_4dfa_9791_994e4059f921": "Identified needs and plan: including new diagnoses"
+    "f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.a400fe69_c99f_47ed_bee1_083c3e4be467": "Recalls entered (eg clinical review, investigations, influenza vaccination, asthma plan/cycle of care, diabetes cycle of care, care plan review, cervical screening)"
+    "f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.a400fe69_c99f_47ed_bee1_083c3e4be467.f_40e3933d_77bb_40f3_8609_0c38ebb4421e": "recall-subject"
+    "f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.a400fe69_c99f_47ed_bee1_083c3e4be467.fece6a3c_f8f1_4592_a166_5ea5a3c60c8e": "Recall"
+    "f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.f_7202e1d0_c5eb_4613_9c03_414610054784": "Patient actions"
+    "f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.f_5760a1f9_d725_4b9e_b74d_50800615a689": "Follow-up"
+    "f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.f_5760a1f9_d725_4b9e_b74d_50800615a689.a52d02c5_bf1d_40af_ae9d_c40ab4f1ed91": "Who"
+    "f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.f_5760a1f9_d725_4b9e_b74d_50800615a689.f_20c461d1_1c76_445d_88af_c4515717d1eb": "When"
+    "f_715.f_8176151f_6d86_45eb_91b1_12458d75a181": "Patient has been offered a copy of this health check including details of follow-up and future appointments"
+    "f_715.f_8176151f_6d86_45eb_91b1_12458d75a181.f_2248db70_db7e_49cd_aff7_852377e7f186": "choice"
+  }
+  group f_715 {
+    label = t("f_715")
+    field age {
+      type = integer
+      label = t("f_715.age")
+    }
+    group f_5b78369f_9007_44d0_b3fd_4d95851b17b5 {
+      label = t("f_715.f_5b78369f_9007_44d0_b3fd_4d95851b17b5")
+      choice f_661dd4c2_3092_4eb0_92d6_a8b18865c4b4 {
+        type = enum("Y" = "Yes", "N" = "No", "NA" = "NA")
+        label = t("f_715.f_5b78369f_9007_44d0_b3fd_4d95851b17b5.f_661dd4c2_3092_4eb0_92d6_a8b18865c4b4")
+      }
+      field f_48d34fc9_f10e_4ddd_9aba_8948ce5bffb5 {
+        type = date
+        label = t("f_715.f_5b78369f_9007_44d0_b3fd_4d95851b17b5.f_48d34fc9_f10e_4ddd_9aba_8948ce5bffb5")
+      }
+    }
+    group f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60 {
+      label = t("f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60")
+      choice b7a9e23c_b875_4536_b72d_81d361c18e2c {
+        type = enum("Y" = "Yes", "N" = "No", "NA" = "NA")
+        label = t("f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.b7a9e23c_b875_4536_b72d_81d361c18e2c")
+        when = f_715.age > 12
+      }
+      field f_88cafba2_41a7_4097_8181_d22328b1a2d5 {
+        type = boolean
+        label = t("f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_88cafba2_41a7_4097_8181_d22328b1a2d5")
+        when = f_715.age <= 12
+      }
+      choice f_8272b807_6751_489f_8f5c_f380e37edd30 {
+        type = enum("Y" = "Yes", "N" = "No", "NA" = "NA")
+        label = t("f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_8272b807_6751_489f_8f5c_f380e37edd30")
+      }
+      field f_8272b807_6751_489f_8f5c_f380e37edd31 {
+        type = string
+        label = t("f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_8272b807_6751_489f_8f5c_f380e37edd31")
+        when = f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_8272b807_6751_489f_8f5c_f380e37edd30 == "Y"
+      }
+      group f_650e63e1_3b06_46e6_b2c9_41f67717cacd {
+        label = t("f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_650e63e1_3b06_46e6_b2c9_41f67717cacd")
+        when = f_715.age < 24
+        choice ee2589d5_e1b0_400d_a2ae_48356e2d011d {
+          type = enum("Y" = "Yes", "N" = "No")
+          label = t("f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_650e63e1_3b06_46e6_b2c9_41f67717cacd.ee2589d5_e1b0_400d_a2ae_48356e2d011d")
+        }
+        field f9aaa187_ef4d_4aff_a805_9ad2ebe56fe5 {
+          type = string
+          label = t("f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_650e63e1_3b06_46e6_b2c9_41f67717cacd.f9aaa187_ef4d_4aff_a805_9ad2ebe56fe5")
+          when = f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_650e63e1_3b06_46e6_b2c9_41f67717cacd.ee2589d5_e1b0_400d_a2ae_48356e2d011d == "Y"
+        }
+      }
+      field f_6dcb36ba_8ce1_471a_bd5a_98c63791b4f3 {
+        type = date
+        label = t("f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_6dcb36ba_8ce1_471a_bd5a_98c63791b4f3")
+        validate {
+          required
+        }
+      }
+      field e51a2862_72a0_4640_b516_712b574210f1 {
+        type = string
+        label = t("f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.e51a2862_72a0_4640_b516_712b574210f1")
+      }
+      field f_85deb7bc_ead9_4574_99d0_c26a3cce3289 {
+        type = string
+        label = t("f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_85deb7bc_ead9_4574_99d0_c26a3cce3289")
+      }
+      field f_7401cc0b_51a9_412d_a41a_ceddcdffd505 {
+        type = string
+        label = t("f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_7401cc0b_51a9_412d_a41a_ceddcdffd505")
+      }
+      choice f_7944e2ee_b3d7_4acc_a0c6_022c43e680b3 {
+        type = enum("257585005" = "Clinic", "264362003" = "Home", "74964007" = "Other")
+        label = t("f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_7944e2ee_b3d7_4acc_a0c6_022c43e680b3")
+      }
+    }
+    group f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca {
+      label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca")
+      field f_2f028ea2_1d0b_4ddb_b1aa_f44c46586e94 {
+        type = string
+        label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_2f028ea2_1d0b_4ddb_b1aa_f44c46586e94")
+      }
+      field f_3a98ac7a_9313_4222_a853_edd0415bfc49 {
+        type = date
+        label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_3a98ac7a_9313_4222_a853_edd0415bfc49")
+      }
+      field cbd45ca3_4d0e_4dd1_a0e7_f9642701d05f {
+        type = integer
+        label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.cbd45ca3_4d0e_4dd1_a0e7_f9642701d05f")
+      }
+      choice f_3a98ac7a_9313_4222_a853_edd0415bfc48 {
+        type = enum("male" = "Male", "female" = "Female")
+        label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_3a98ac7a_9313_4222_a853_edd0415bfc48")
+      }
+      choice f_3d46c42b_a10f_4805_ad9f_ae9510bdbc4e {
+        type = enum("1" = "Aboriginal but not Torres Strait Islander origin", "2" = "Torres Strait Islander but not Aboriginal origin", "3" = "Both Aboriginal and Torres Strait Islander origin", "4" = "Neither Aboriginal nor Torres Strait Islander origin", "9" = "Not stated/inadequately described")
+        label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_3d46c42b_a10f_4805_ad9f_ae9510bdbc4e")
+        render = "checkbox"
+      }
+      field f_3d46c42b_a10f_4805_ad9f_ae9510bdbc4f {
+        type = array(0..100) of string
+        label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_3d46c42b_a10f_4805_ad9f_ae9510bdbc4f")
+        render = "combobox"
+      }
+      field d752f0ee_82f2_4576_a80e_172e2daac4a6 {
+        type = string
+        label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.d752f0ee_82f2_4576_a80e_172e2daac4a6")
+        render = "textarea"
+      }
+      field f_3b1511f4_61c3_4536_883c_04f0034e45da {
+        type = string
+        label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_3b1511f4_61c3_4536_883c_04f0034e45da")
+      }
+      field f_39af9f0f_e3d5_46d1_aa73_349a07e24f69 {
+        type = string
+        label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_39af9f0f_e3d5_46d1_aa73_349a07e24f69")
+      }
+      group f_51dddacd_49c1_4fa9_b44f_3d3e42b1c4b2 {
+        label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_51dddacd_49c1_4fa9_b44f_3d3e42b1c4b2")
+        field f_76995cf7_e08d_4ed8_94a9_9ac1d368a875 {
+          type = string
+          label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_51dddacd_49c1_4fa9_b44f_3d3e42b1c4b2.f_76995cf7_e08d_4ed8_94a9_9ac1d368a875")
+        }
+        field f_747f2cde_47b3_4042_a028_5f39d1e98671 {
+          type = string
+          label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_51dddacd_49c1_4fa9_b44f_3d3e42b1c4b2.f_747f2cde_47b3_4042_a028_5f39d1e98671")
+        }
+        field f_006af4cd_744c_4764_96bb_477d8a590c85 {
+          type = string
+          label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_51dddacd_49c1_4fa9_b44f_3d3e42b1c4b2.f_006af4cd_744c_4764_96bb_477d8a590c85")
+        }
+      }
+      group a763a5d7_26b3_417a_bb50_4d7f159ea924 {
+        label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.a763a5d7_26b3_417a_bb50_4d7f159ea924")
+        field fdf213a6_be81_4945_986e_6d6c3abed757 {
+          type = string
+          label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.a763a5d7_26b3_417a_bb50_4d7f159ea924.fdf213a6_be81_4945_986e_6d6c3abed757")
+        }
+        field dd44f505_ea46_4d08_925b_014bd9804a87 {
+          type = string
+          label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.a763a5d7_26b3_417a_bb50_4d7f159ea924.dd44f505_ea46_4d08_925b_014bd9804a87")
+        }
+        field c2adb726_2627_42f5_ae7d_202f5a8d94fc {
+          type = string
+          label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.a763a5d7_26b3_417a_bb50_4d7f159ea924.c2adb726_2627_42f5_ae7d_202f5a8d94fc")
+        }
+      }
+      field f_33313ddc_c726_4982_8a64_2171d4c68cd3 {
+        type = string
+        label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_33313ddc_c726_4982_8a64_2171d4c68cd3")
+      }
+      choice f_463b60d2_5ce6_4cd8_89df_9ee4d99551f4 {
+        type = enum("Y" = "Yes", "N" = "No", "NA" = "NA")
+        label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_463b60d2_5ce6_4cd8_89df_9ee4d99551f4")
+      }
+      group f_218fba3b_2fa1_404e_9583_0b1b38a7354a {
+        label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_218fba3b_2fa1_404e_9583_0b1b38a7354a")
+        choice f_163c34a2_4c95_4afe_8af1_16bb68856635 {
+          type = enum("Y" = "Yes", "N" = "No", "NA" = "NA")
+          label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_218fba3b_2fa1_404e_9583_0b1b38a7354a.f_163c34a2_4c95_4afe_8af1_16bb68856635")
+        }
+        field f_2b6ea01d_77f3_4fbc_8663_080222f196a6 {
+          type = string
+          label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_218fba3b_2fa1_404e_9583_0b1b38a7354a.f_2b6ea01d_77f3_4fbc_8663_080222f196a6")
+          when = f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_218fba3b_2fa1_404e_9583_0b1b38a7354a.f_163c34a2_4c95_4afe_8af1_16bb68856635 == "Y"
+        }
+      }
+      choice b4172a40_3a20_41f8_a90f_afa7eb174b70 {
+        type = enum("Y" = "Yes", "N" = "No", "NA" = "NA")
+        label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.b4172a40_3a20_41f8_a90f_afa7eb174b70")
+      }
+      field f_3fbc6d2d_f217_4521_91a1_4da336dc1394 {
+        type = integer
+        label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_3fbc6d2d_f217_4521_91a1_4da336dc1394")
+        when = f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.b4172a40_3a20_41f8_a90f_afa7eb174b70 == "Y"
+      }
+      field f9f5314b_f9a5_4a09_8b4b_b1ab42144f44 {
+        type = integer
+        label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f9f5314b_f9a5_4a09_8b4b_b1ab42144f44")
+        when = f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.b4172a40_3a20_41f8_a90f_afa7eb174b70 == "Y"
+      }
+      group b59c5fb3_b9b0_4bfb_b931_84e21fb9ae31 {
+        label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.b59c5fb3_b9b0_4bfb_b931_84e21fb9ae31")
+        field f_3d6ff846_040e_46cc_9121_109321420985 {
+          type = boolean
+          label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.b59c5fb3_b9b0_4bfb_b931_84e21fb9ae31.f_3d6ff846_040e_46cc_9121_109321420985")
+        }
+        field f_36b62a30_abad_4c63_aedf_6a20c0067b07 {
+          type = string
+          label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.b59c5fb3_b9b0_4bfb_b931_84e21fb9ae31.f_36b62a30_abad_4c63_aedf_6a20c0067b07")
+          render = "textarea"
+        }
+      }
+      group f_664c9680_5c7e_407f_b853_2fd2ed65509d {
+        label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_664c9680_5c7e_407f_b853_2fd2ed65509d")
+        choice f_1a3e5e7f_aac6_4828_95c3_c4da24ae1351 {
+          type = enum("Y" = "Yes", "N" = "No", "NA" = "NA")
+          label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_664c9680_5c7e_407f_b853_2fd2ed65509d.f_1a3e5e7f_aac6_4828_95c3_c4da24ae1351")
+        }
+        field c4bca7d0_e3b3_4296_b231_668c02ecdaad {
+          type = string
+          label = t("f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_664c9680_5c7e_407f_b853_2fd2ed65509d.c4bca7d0_e3b3_4296_b231_668c02ecdaad")
+          render = "textarea"
+        }
+      }
+    }
+    group f_409588fa_f8d7_494e_b3fb_e99fb4154cf4 {
+      label = t("f_715.f_409588fa_f8d7_494e_b3fb_e99fb4154cf4")
+      field f_6dd1743c_96cb_462d_9f4a_88a4153c23f5 {
+        type = string
+        label = t("f_715.f_409588fa_f8d7_494e_b3fb_e99fb4154cf4.f_6dd1743c_96cb_462d_9f4a_88a4153c23f5")
+        render = "textarea"
+      }
+      field dc4fa5c4_d738_482e_a0bf_a23d15941288 {
+        type = string
+        label = t("f_715.f_409588fa_f8d7_494e_b3fb_e99fb4154cf4.dc4fa5c4_d738_482e_a0bf_a23d15941288")
+        render = "textarea"
+      }
+      field f_4c2f9b1a_dabf_477d_9b2e_c694b4ae8056 {
+        type = string
+        label = t("f_715.f_409588fa_f8d7_494e_b3fb_e99fb4154cf4.f_4c2f9b1a_dabf_477d_9b2e_c694b4ae8056")
+        render = "textarea"
+      }
+    }
+    group a5e9f87a_c561_4ffb_b200_9b93b8887d22 {
+      label = t("f_715.a5e9f87a_c561_4ffb_b200_9b93b8887d22")
+      field a5e9f87a_c561_4ffb_b200_9b93b8887a11 {
+        type = array(0..100) of string
+        label = t("f_715.a5e9f87a_c561_4ffb_b200_9b93b8887d22.a5e9f87a_c561_4ffb_b200_9b93b8887a11")
+        render = "combobox"
+      }
+    }
+    group d8475eb8_662b_4081_9ded_4ab2654ffe90 {
+      label = t("f_715.d8475eb8_662b_4081_9ded_4ab2654ffe90")
+      group f_853430bc_3a69_4c67_a632_a46b33a728fd {
+        label = t("f_715.d8475eb8_662b_4081_9ded_4ab2654ffe90.f_853430bc_3a69_4c67_a632_a46b33a728fd")
+        field f_6daa9aee_6102_42f5_96c8_b1ce594b4d0c {
+          type = boolean
+          label = t("f_715.d8475eb8_662b_4081_9ded_4ab2654ffe90.f_853430bc_3a69_4c67_a632_a46b33a728fd.f_6daa9aee_6102_42f5_96c8_b1ce594b4d0c")
+        }
+        field e131a633_b008_4011_ad2f_ce5c7adb2913 {
+          type = boolean
+          label = t("f_715.d8475eb8_662b_4081_9ded_4ab2654ffe90.f_853430bc_3a69_4c67_a632_a46b33a728fd.e131a633_b008_4011_ad2f_ce5c7adb2913")
+        }
+        field f_51ffa4b6_9bdc_4b57_991a_4abc5e642fb0 {
+          type = boolean
+          label = t("f_715.d8475eb8_662b_4081_9ded_4ab2654ffe90.f_853430bc_3a69_4c67_a632_a46b33a728fd.f_51ffa4b6_9bdc_4b57_991a_4abc5e642fb0")
+        }
+      }
+    }
+    group d533a899_478b_4d66_9d11_ad4a0732fb4d {
+      label = t("f_715.d533a899_478b_4d66_9d11_ad4a0732fb4d")
+      field f_93dd0277_af02_43c4_aef1_3f4a809d7085 {
+        type = boolean
+        label = t("f_715.d533a899_478b_4d66_9d11_ad4a0732fb4d.f_93dd0277_af02_43c4_aef1_3f4a809d7085")
+      }
+    }
+    repeat f6a708b2_043f_4cdb_9213_1894f6fce911 {
+      label = t("f_715.f6a708b2_043f_4cdb_9213_1894f6fce911")
+      max = 100
+      field cfdc0b14_7271_4145_b57a_9c1faffd6516 {
+        type = string
+        label = t("f_715.f6a708b2_043f_4cdb_9213_1894f6fce911.cfdc0b14_7271_4145_b57a_9c1faffd6516")
+        render = "textarea"
+      }
+    }
+    group e599e338_62ad_4b5e_8538_18531bbc3853 {
+      label = t("f_715.e599e338_62ad_4b5e_8538_18531bbc3853")
+      group f_2a20e056_c27a_4f1a_9bed_17c9a4152d8e {
+        label = t("f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_2a20e056_c27a_4f1a_9bed_17c9a4152d8e")
+        field f_9e388cd4_124e_432c_9439_dc984777090c {
+          type = string
+          label = t("f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_2a20e056_c27a_4f1a_9bed_17c9a4152d8e.f_9e388cd4_124e_432c_9439_dc984777090c")
+          render = "textarea"
+        }
+        group f_8054b320_8180_4422_b5d3_df326be9a7cf {
+          label = t("f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_2a20e056_c27a_4f1a_9bed_17c9a4152d8e.f_8054b320_8180_4422_b5d3_df326be9a7cf")
+          field f_569862ec_e654_4afd_820f_1cf0c9273753 {
+            type = boolean
+            label = t("f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_2a20e056_c27a_4f1a_9bed_17c9a4152d8e.f_8054b320_8180_4422_b5d3_df326be9a7cf.f_569862ec_e654_4afd_820f_1cf0c9273753")
+          }
+          field f_73cac7c5_e9f3_413a_9c82_c36d7218c0a6 {
+            type = string
+            label = t("f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_2a20e056_c27a_4f1a_9bed_17c9a4152d8e.f_8054b320_8180_4422_b5d3_df326be9a7cf.f_73cac7c5_e9f3_413a_9c82_c36d7218c0a6")
+            render = "textarea"
+          }
+        }
+      }
+      group f_54dc96d9_42a5_4cc3_b218_0dd7e2c0f505 {
+        label = t("f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_54dc96d9_42a5_4cc3_b218_0dd7e2c0f505")
+        field f_35f4104e_e730_4cb0_ad5e_cad67668601a {
+          type = string
+          label = t("f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_54dc96d9_42a5_4cc3_b218_0dd7e2c0f505.f_35f4104e_e730_4cb0_ad5e_cad67668601a")
+          render = "textarea"
+        }
+        group f_22f4584b_4bd6_435e_a342_3f0bf3ee710a {
+          label = t("f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_54dc96d9_42a5_4cc3_b218_0dd7e2c0f505.f_22f4584b_4bd6_435e_a342_3f0bf3ee710a")
+          field f_65146932_104b_4b3d_82e6_1381e9f672f5 {
+            type = boolean
+            label = t("f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_54dc96d9_42a5_4cc3_b218_0dd7e2c0f505.f_22f4584b_4bd6_435e_a342_3f0bf3ee710a.f_65146932_104b_4b3d_82e6_1381e9f672f5")
+          }
+          field f_23fcddcf_b40c_41ca_a998_e0ca15116bfe {
+            type = string
+            label = t("f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_54dc96d9_42a5_4cc3_b218_0dd7e2c0f505.f_22f4584b_4bd6_435e_a342_3f0bf3ee710a.f_23fcddcf_b40c_41ca_a998_e0ca15116bfe")
+            render = "textarea"
+          }
+        }
+        group f_1815bc9b_59d0_47f3_9d83_c0a7c7e83ed6 {
+          label = t("f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_54dc96d9_42a5_4cc3_b218_0dd7e2c0f505.f_1815bc9b_59d0_47f3_9d83_c0a7c7e83ed6")
+          field dd6d2e56_4ea5_4556_b2e1_8397f1e53b1d {
+            type = boolean
+            label = t("f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_54dc96d9_42a5_4cc3_b218_0dd7e2c0f505.f_1815bc9b_59d0_47f3_9d83_c0a7c7e83ed6.dd6d2e56_4ea5_4556_b2e1_8397f1e53b1d")
+          }
+          field addae06e_b0f0_45b7_a274_0a34a488e2d3 {
+            type = string
+            label = t("f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_54dc96d9_42a5_4cc3_b218_0dd7e2c0f505.f_1815bc9b_59d0_47f3_9d83_c0a7c7e83ed6.addae06e_b0f0_45b7_a274_0a34a488e2d3")
+            render = "textarea"
+          }
+        }
+      }
+      group f_0663d124_c820_42ab_b571_c6b42efba895 {
+        label = t("f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_0663d124_c820_42ab_b571_c6b42efba895")
+        field eecca7de_6d22_47b4_b867_56f75adc493a {
+          type = boolean
+          label = t("f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_0663d124_c820_42ab_b571_c6b42efba895.eecca7de_6d22_47b4_b867_56f75adc493a")
+        }
+        choice f_2cc068a6_9fc7_461e_b610_26b7776887db {
+          type = enum("N" = "No", "Y" = "Yes", "asked-unknown" = "Don't know")
+          label = t("f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_0663d124_c820_42ab_b571_c6b42efba895.f_2cc068a6_9fc7_461e_b610_26b7776887db")
+        }
+        field f_1de1d66f_baa1_411b_b957_f59cd91799dd {
+          type = string
+          label = t("f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_0663d124_c820_42ab_b571_c6b42efba895.f_1de1d66f_baa1_411b_b957_f59cd91799dd")
+          render = "textarea"
+        }
+      }
+      group f_5d2a8e0b_868c_47de_abad_95b765070654 {
+        label = t("f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_5d2a8e0b_868c_47de_abad_95b765070654")
+        field fd9a2a80_bc77_492f_8161_393067979f77 {
+          type = string
+          label = t("f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_5d2a8e0b_868c_47de_abad_95b765070654.fd9a2a80_bc77_492f_8161_393067979f77")
+          render = "textarea"
+        }
+        field e685d21f_bfcf_4663_b56e_33659108ea27 {
+          type = string
+          label = t("f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_5d2a8e0b_868c_47de_abad_95b765070654.e685d21f_bfcf_4663_b56e_33659108ea27")
+          render = "textarea"
+        }
+      }
+    }
+    group f_8d9cb000_1b59_4773_80fe_e40c3b4ea564 {
+      label = t("f_715.f_8d9cb000_1b59_4773_80fe_e40c3b4ea564")
+      field ec13d5b1_93cc_4b58_9b3e_9e9ac0981648 {
+        type = boolean
+        label = t("f_715.f_8d9cb000_1b59_4773_80fe_e40c3b4ea564.ec13d5b1_93cc_4b58_9b3e_9e9ac0981648")
+      }
+      field f_0e093226_934b_49ca_9ce2_157d46d21d81 {
+        type = string
+        label = t("f_715.f_8d9cb000_1b59_4773_80fe_e40c3b4ea564.f_0e093226_934b_49ca_9ce2_157d46d21d81")
+        render = "textarea"
+      }
+      group f_983504bd_2937_4358_b914_de9a227bfc7f {
+        label = t("f_715.f_8d9cb000_1b59_4773_80fe_e40c3b4ea564.f_983504bd_2937_4358_b914_de9a227bfc7f")
+        field a88b7367_c248_42a5_8919_46cd86319438 {
+          type = boolean
+          label = t("f_715.f_8d9cb000_1b59_4773_80fe_e40c3b4ea564.f_983504bd_2937_4358_b914_de9a227bfc7f.a88b7367_c248_42a5_8919_46cd86319438")
+        }
+        field a428df6c_0c1d_4871_8ced_f3aadac2ba04 {
+          type = string
+          label = t("f_715.f_8d9cb000_1b59_4773_80fe_e40c3b4ea564.f_983504bd_2937_4358_b914_de9a227bfc7f.a428df6c_0c1d_4871_8ced_f3aadac2ba04")
+          render = "textarea"
+        }
+      }
+    }
+    group c693c53d_86ef_4f1d_ab9d_40de2bd93a13 {
+      label = t("f_715.c693c53d_86ef_4f1d_ab9d_40de2bd93a13")
+      field f_59606212_a4eb_4552_89c2_b2d4dea79258 {
+        type = string
+        label = t("f_715.c693c53d_86ef_4f1d_ab9d_40de2bd93a13.f_59606212_a4eb_4552_89c2_b2d4dea79258")
+        render = "textarea"
+      }
+      group beeff482_30e6_4a9a_8b3f_052ffd36dd91 {
+        label = t("f_715.c693c53d_86ef_4f1d_ab9d_40de2bd93a13.beeff482_30e6_4a9a_8b3f_052ffd36dd91")
+        field cc548f39_fd32_4895_935d_c0f90f901e24 {
+          type = boolean
+          label = t("f_715.c693c53d_86ef_4f1d_ab9d_40de2bd93a13.beeff482_30e6_4a9a_8b3f_052ffd36dd91.cc548f39_fd32_4895_935d_c0f90f901e24")
+        }
+        field ae3dc8ad_26f5_47f0_8bdc_09909f16eb12 {
+          type = string
+          label = t("f_715.c693c53d_86ef_4f1d_ab9d_40de2bd93a13.beeff482_30e6_4a9a_8b3f_052ffd36dd91.ae3dc8ad_26f5_47f0_8bdc_09909f16eb12")
+          render = "textarea"
+        }
+      }
+    }
+    group f_14a9fb5f_5b0e_4862_b143_08a11cd3ebf0 {
+      label = t("f_715.f_14a9fb5f_5b0e_4862_b143_08a11cd3ebf0")
+      choice b639a3a8_f476_4cc8_b5c7_f5d2abb23511 {
+        type = enum("266919005" = "Never smoked", "77176002" = "Smoker", "8517006" = "Ex-Smoker")
+        label = t("f_715.f_14a9fb5f_5b0e_4862_b143_08a11cd3ebf0.b639a3a8_f476_4cc8_b5c7_f5d2abb23511")
+      }
+      field f_9e86387d_1be4_4c26_9047_9dd6b03e1ee0 {
+        type = string
+        label = t("f_715.f_14a9fb5f_5b0e_4862_b143_08a11cd3ebf0.f_9e86387d_1be4_4c26_9047_9dd6b03e1ee0")
+        when = (f_715.f_14a9fb5f_5b0e_4862_b143_08a11cd3ebf0.b639a3a8_f476_4cc8_b5c7_f5d2abb23511 == "77176002") or (f_715.f_14a9fb5f_5b0e_4862_b143_08a11cd3ebf0.b639a3a8_f476_4cc8_b5c7_f5d2abb23511 == "48031000119106") or (f_715.f_14a9fb5f_5b0e_4862_b143_08a11cd3ebf0.b639a3a8_f476_4cc8_b5c7_f5d2abb23511 == "8517006") or (f_715.f_14a9fb5f_5b0e_4862_b143_08a11cd3ebf0.b639a3a8_f476_4cc8_b5c7_f5d2abb23511 == "735128000")
+      }
+      field f_32e71641_f660_4ca2_af99_dff8917f07be {
+        type = string
+        label = t("f_715.f_14a9fb5f_5b0e_4862_b143_08a11cd3ebf0.f_32e71641_f660_4ca2_af99_dff8917f07be")
+        when = (f_715.f_14a9fb5f_5b0e_4862_b143_08a11cd3ebf0.b639a3a8_f476_4cc8_b5c7_f5d2abb23511 == "77176002") or (f_715.f_14a9fb5f_5b0e_4862_b143_08a11cd3ebf0.b639a3a8_f476_4cc8_b5c7_f5d2abb23511 == "48031000119106") or (f_715.f_14a9fb5f_5b0e_4862_b143_08a11cd3ebf0.b639a3a8_f476_4cc8_b5c7_f5d2abb23511 == "8517006") or (f_715.f_14a9fb5f_5b0e_4862_b143_08a11cd3ebf0.b639a3a8_f476_4cc8_b5c7_f5d2abb23511 == "735128000")
+      }
+      field f_51593f4b_316e_4615_8be8_f855283d4783 {
+        type = string
+        label = t("f_715.f_14a9fb5f_5b0e_4862_b143_08a11cd3ebf0.f_51593f4b_316e_4615_8be8_f855283d4783")
+        when = (f_715.f_14a9fb5f_5b0e_4862_b143_08a11cd3ebf0.b639a3a8_f476_4cc8_b5c7_f5d2abb23511 == "48031000119106") or (f_715.f_14a9fb5f_5b0e_4862_b143_08a11cd3ebf0.b639a3a8_f476_4cc8_b5c7_f5d2abb23511 == "8517006") or (f_715.f_14a9fb5f_5b0e_4862_b143_08a11cd3ebf0.b639a3a8_f476_4cc8_b5c7_f5d2abb23511 == "735128000")
+      }
+      field f_58faed64_4d47_4831_aa43_d60f19d34fa6 {
+        type = string
+        label = t("f_715.f_14a9fb5f_5b0e_4862_b143_08a11cd3ebf0.f_58faed64_4d47_4831_aa43_d60f19d34fa6")
+        render = "textarea"
+      }
+    }
+    group b43fa906_21d1_4ac5_8fc3_354af7731d70 {
+      label = t("f_715.b43fa906_21d1_4ac5_8fc3_354af7731d70")
+      field f_4805b9a1_7930_4d28_911d_9438719842cb {
+        type = boolean
+        label = t("f_715.b43fa906_21d1_4ac5_8fc3_354af7731d70.f_4805b9a1_7930_4d28_911d_9438719842cb")
+      }
+      field f_786bac0d_f5d8_4bf2_9d20_39db25f7277f {
+        type = string
+        label = t("f_715.b43fa906_21d1_4ac5_8fc3_354af7731d70.f_786bac0d_f5d8_4bf2_9d20_39db25f7277f")
+        render = "textarea"
+      }
+    }
+    group f_111b7d14_b9ff_433a_8ec1_0d4aba424c7b {
+      label = t("f_715.f_111b7d14_b9ff_433a_8ec1_0d4aba424c7b")
+      field f_3616f546_4fd8_4c08_90a6_db9a5b1506f9 {
+        type = string
+        label = t("f_715.f_111b7d14_b9ff_433a_8ec1_0d4aba424c7b.f_3616f546_4fd8_4c08_90a6_db9a5b1506f9")
+        render = "textarea"
+      }
+      group aa895b7a_6724_45c0_aad4_27adf3db481f {
+        label = t("f_715.f_111b7d14_b9ff_433a_8ec1_0d4aba424c7b.aa895b7a_6724_45c0_aad4_27adf3db481f")
+        field f_464a4f5f_1750_45a7_b4da_48891a7bda8a {
+          type = boolean
+          label = t("f_715.f_111b7d14_b9ff_433a_8ec1_0d4aba424c7b.aa895b7a_6724_45c0_aad4_27adf3db481f.f_464a4f5f_1750_45a7_b4da_48891a7bda8a")
+        }
+        field f_2b655dee_8079_4c4e_8280_1255d9c69bd3 {
+          type = string
+          label = t("f_715.f_111b7d14_b9ff_433a_8ec1_0d4aba424c7b.aa895b7a_6724_45c0_aad4_27adf3db481f.f_2b655dee_8079_4c4e_8280_1255d9c69bd3")
+          render = "textarea"
+        }
+      }
+      group f_09e6ec5d_9a00_49d7_948f_a8793765db62 {
+        label = t("f_715.f_111b7d14_b9ff_433a_8ec1_0d4aba424c7b.f_09e6ec5d_9a00_49d7_948f_a8793765db62")
+        choice f_62dff4c9_78f6_4db6_b557_6fdadc2259a9 {
+          type = enum("736595007" = "Cervical cancer screening refused", "410527000" = "Offered", "165330008" = "Laboratory test not necessary", "15240007" = "Current")
+          label = t("f_715.f_111b7d14_b9ff_433a_8ec1_0d4aba424c7b.f_09e6ec5d_9a00_49d7_948f_a8793765db62.f_62dff4c9_78f6_4db6_b557_6fdadc2259a9")
+        }
+        field f_8484a366_b2b5_45b8_a0ec_b1f8de095f98 {
+          type = date
+          label = t("f_715.f_111b7d14_b9ff_433a_8ec1_0d4aba424c7b.f_09e6ec5d_9a00_49d7_948f_a8793765db62.f_8484a366_b2b5_45b8_a0ec_b1f8de095f98")
+        }
+        field f_7e76c69e_279b_47d7_80e6_057f54af32fb {
+          type = string
+          label = t("f_715.f_111b7d14_b9ff_433a_8ec1_0d4aba424c7b.f_09e6ec5d_9a00_49d7_948f_a8793765db62.f_7e76c69e_279b_47d7_80e6_057f54af32fb")
+          render = "textarea"
+        }
+      }
+    }
+    group f_3a7337b7_e600_4962_b05e_c55d75f7f969 {
+      label = t("f_715.f_3a7337b7_e600_4962_b05e_c55d75f7f969")
+      field c7e903da_573b_4588_827e_ad7916e11720 {
+        type = string
+        label = t("f_715.f_3a7337b7_e600_4962_b05e_c55d75f7f969.c7e903da_573b_4588_827e_ad7916e11720")
+        render = "textarea"
+      }
+      field ef91bc20_4a72_4364_bca6_6b4a9c7d9b53 {
+        type = boolean
+        label = t("f_715.f_3a7337b7_e600_4962_b05e_c55d75f7f969.ef91bc20_4a72_4364_bca6_6b4a9c7d9b53")
+      }
+      field d81cb7a2_8306_4407_a2ef_5f8441034ecc {
+        type = string
+        label = t("f_715.f_3a7337b7_e600_4962_b05e_c55d75f7f969.d81cb7a2_8306_4407_a2ef_5f8441034ecc")
+        render = "textarea"
+      }
+      group a3c9259d_3999_4a04_b620_835e8e9d2f81 {
+        label = t("f_715.f_3a7337b7_e600_4962_b05e_c55d75f7f969.a3c9259d_3999_4a04_b620_835e8e9d2f81")
+        field cdc53bdf_10c9_4b8d_bdc1_598c6a591db7 {
+          type = boolean
+          label = t("f_715.f_3a7337b7_e600_4962_b05e_c55d75f7f969.a3c9259d_3999_4a04_b620_835e8e9d2f81.cdc53bdf_10c9_4b8d_bdc1_598c6a591db7")
+        }
+        field f_146aadbd_7f29_44fd_b5a8_a59a213d320a {
+          type = string
+          label = t("f_715.f_3a7337b7_e600_4962_b05e_c55d75f7f969.a3c9259d_3999_4a04_b620_835e8e9d2f81.f_146aadbd_7f29_44fd_b5a8_a59a213d320a")
+          render = "textarea"
+        }
+      }
+    }
+    group b3fc12ed_ae45_4b0d_a21b_315d309de8dd {
+      label = t("f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd")
+      group e535d235_3400_40f8_9d9d_428b4c5f51b1 {
+        label = t("f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.e535d235_3400_40f8_9d9d_428b4c5f51b1")
+        field f_8e920a76_3e39_4036_9883_a5acff78b742 {
+          type = boolean
+          label = t("f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.e535d235_3400_40f8_9d9d_428b4c5f51b1.f_8e920a76_3e39_4036_9883_a5acff78b742")
+        }
+        field f_34fb451f_540e_4ddb_bd0c_d7af15e3c6db {
+          type = string
+          label = t("f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.e535d235_3400_40f8_9d9d_428b4c5f51b1.f_34fb451f_540e_4ddb_bd0c_d7af15e3c6db")
+          render = "textarea"
+        }
+      }
+      group f_35bc7e5e_2b35_458e_b1a5_4a939d625dde {
+        label = t("f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.f_35bc7e5e_2b35_458e_b1a5_4a939d625dde")
+        field f_15dde9d9_9cd6_4bfb_a503_21103a8aafd9 {
+          type = string
+          label = t("f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.f_35bc7e5e_2b35_458e_b1a5_4a939d625dde.f_15dde9d9_9cd6_4bfb_a503_21103a8aafd9")
+        }
+        field c1c1d787_f1a5_479d_b7a8_8d1607f7f4a2 {
+          type = string
+          label = t("f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.f_35bc7e5e_2b35_458e_b1a5_4a939d625dde.c1c1d787_f1a5_479d_b7a8_8d1607f7f4a2")
+        }
+        group f_50144dab_2e5f_4e23_ba6b_ea3f84b839d5 {
+          label = t("f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.f_35bc7e5e_2b35_458e_b1a5_4a939d625dde.f_50144dab_2e5f_4e23_ba6b_ea3f84b839d5")
+          group e6f22299_7bc4_4dee_a338_77cfd7c72120 {
+            label = t("f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.f_35bc7e5e_2b35_458e_b1a5_4a939d625dde.f_50144dab_2e5f_4e23_ba6b_ea3f84b839d5.e6f22299_7bc4_4dee_a338_77cfd7c72120")
+            field f0cf18b6_4ce0_49b9_83ca_5490f135f87c {
+              type = boolean
+              label = t("f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.f_35bc7e5e_2b35_458e_b1a5_4a939d625dde.f_50144dab_2e5f_4e23_ba6b_ea3f84b839d5.e6f22299_7bc4_4dee_a338_77cfd7c72120.f0cf18b6_4ce0_49b9_83ca_5490f135f87c")
+            }
+            field f_0f662e8a_fd8c_4849_861d_8dba5b7cc5ae {
+              type = boolean
+              label = t("f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.f_35bc7e5e_2b35_458e_b1a5_4a939d625dde.f_50144dab_2e5f_4e23_ba6b_ea3f84b839d5.e6f22299_7bc4_4dee_a338_77cfd7c72120.f_0f662e8a_fd8c_4849_861d_8dba5b7cc5ae")
+            }
+          }
+          group f_514c2c2d_1d86_45a3_88bd_1f9352dde321 {
+            label = t("f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.f_35bc7e5e_2b35_458e_b1a5_4a939d625dde.f_50144dab_2e5f_4e23_ba6b_ea3f84b839d5.f_514c2c2d_1d86_45a3_88bd_1f9352dde321")
+            field d76197d0_6c54_4a56_82dd_1ceada58b522 {
+              type = boolean
+              label = t("f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.f_35bc7e5e_2b35_458e_b1a5_4a939d625dde.f_50144dab_2e5f_4e23_ba6b_ea3f84b839d5.f_514c2c2d_1d86_45a3_88bd_1f9352dde321.d76197d0_6c54_4a56_82dd_1ceada58b522")
+            }
+            field f_135562a3_effa_40b4_b7ca_49b313748cd8 {
+              type = boolean
+              label = t("f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.f_35bc7e5e_2b35_458e_b1a5_4a939d625dde.f_50144dab_2e5f_4e23_ba6b_ea3f84b839d5.f_514c2c2d_1d86_45a3_88bd_1f9352dde321.f_135562a3_effa_40b4_b7ca_49b313748cd8")
+            }
+          }
+        }
+      }
+    }
+    group e296acdc_e378_4a78_b81d_bb7f86ff4de5 {
+      label = t("f_715.e296acdc_e378_4a78_b81d_bb7f86ff4de5")
+      group f_35de22f7_b44c_4d8b_bd12_8d1d5485250b {
+        label = t("f_715.e296acdc_e378_4a78_b81d_bb7f86ff4de5.f_35de22f7_b44c_4d8b_bd12_8d1d5485250b")
+        field fccf2cfa_95bb_41b7_9ed3_960434edf47d {
+          type = boolean
+          label = t("f_715.e296acdc_e378_4a78_b81d_bb7f86ff4de5.f_35de22f7_b44c_4d8b_bd12_8d1d5485250b.fccf2cfa_95bb_41b7_9ed3_960434edf47d")
+        }
+        field f_6b8a6d62_d0bb_41c4_b093_70464f3679dc {
+          type = string
+          label = t("f_715.e296acdc_e378_4a78_b81d_bb7f86ff4de5.f_35de22f7_b44c_4d8b_bd12_8d1d5485250b.f_6b8a6d62_d0bb_41c4_b093_70464f3679dc")
+          render = "textarea"
+        }
+        field f7a44ef5_c0ce_4c83_a4b7_74be563bacd7 {
+          type = date
+          label = t("f_715.e296acdc_e378_4a78_b81d_bb7f86ff4de5.f_35de22f7_b44c_4d8b_bd12_8d1d5485250b.f7a44ef5_c0ce_4c83_a4b7_74be563bacd7")
+        }
+      }
+      group f_7c61f573_b981_4bdd_9161_a428e965ec4f {
+        label = t("f_715.e296acdc_e378_4a78_b81d_bb7f86ff4de5.f_7c61f573_b981_4bdd_9161_a428e965ec4f")
+        field e2bf7839_97cf_4a7a_85a0_041ddfd68926 {
+          type = array(0..100) of string
+          label = t("f_715.e296acdc_e378_4a78_b81d_bb7f86ff4de5.f_7c61f573_b981_4bdd_9161_a428e965ec4f.e2bf7839_97cf_4a7a_85a0_041ddfd68926")
+        }
+        field f_4243acfd_ee95_4020_b000_fbb9c75e7a01 {
+          type = array(0..100) of string
+          label = t("f_715.e296acdc_e378_4a78_b81d_bb7f86ff4de5.f_7c61f573_b981_4bdd_9161_a428e965ec4f.f_4243acfd_ee95_4020_b000_fbb9c75e7a01")
+        }
+      }
+    }
+    group f_86103809_161e_4029_a208_4470b0bf3ac0 {
+      label = t("f_715.f_86103809_161e_4029_a208_4470b0bf3ac0")
+      group f_5a1516b3_287d_414e_84df_973ec7437733 {
+        label = t("f_715.f_86103809_161e_4029_a208_4470b0bf3ac0.f_5a1516b3_287d_414e_84df_973ec7437733")
+        field f_794871ad_d1cd_43f2_b5e6_8a2feb7f135a {
+          type = boolean
+          label = t("f_715.f_86103809_161e_4029_a208_4470b0bf3ac0.f_5a1516b3_287d_414e_84df_973ec7437733.f_794871ad_d1cd_43f2_b5e6_8a2feb7f135a")
+        }
+        field f_4b193184_3709_4478_814a_e23d7263bfde {
+          type = string
+          label = t("f_715.f_86103809_161e_4029_a208_4470b0bf3ac0.f_5a1516b3_287d_414e_84df_973ec7437733.f_4b193184_3709_4478_814a_e23d7263bfde")
+          render = "textarea"
+        }
+        field f_23efd669_139f_4f7e_bd28_13d7a9c895a6 {
+          type = date
+          label = t("f_715.f_86103809_161e_4029_a208_4470b0bf3ac0.f_5a1516b3_287d_414e_84df_973ec7437733.f_23efd669_139f_4f7e_bd28_13d7a9c895a6")
+        }
+      }
+      group ba822d90_2d1f_496d_8cdc_ca61637c99c2 {
+        label = t("f_715.f_86103809_161e_4029_a208_4470b0bf3ac0.ba822d90_2d1f_496d_8cdc_ca61637c99c2")
+        field f_16d83810_aa0f_4741_9a64_0d2caa7b936b {
+          type = string
+          label = t("f_715.f_86103809_161e_4029_a208_4470b0bf3ac0.ba822d90_2d1f_496d_8cdc_ca61637c99c2.f_16d83810_aa0f_4741_9a64_0d2caa7b936b")
+          render = "textarea"
+        }
+        field f_7e2b62e2_ef69_446e_a3ee_0b98e9d06965 {
+          type = string
+          label = t("f_715.f_86103809_161e_4029_a208_4470b0bf3ac0.ba822d90_2d1f_496d_8cdc_ca61637c99c2.f_7e2b62e2_ef69_446e_a3ee_0b98e9d06965")
+          render = "textarea"
+        }
+      }
+    }
+    group ac1559c8_f03a_43a6_818f_9b31892ec2a7 {
+      label = t("f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7")
+      field f_29644716_433e_45ec_a805_8043f35a85e1 {
+        type = number
+        label = t("f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.f_29644716_433e_45ec_a805_8043f35a85e1")
+      }
+      field f5308669_d1f9_49a1_bedd_7420946e7288 {
+        type = number
+        label = t("f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.f5308669_d1f9_49a1_bedd_7420946e7288")
+      }
+      field d9306be3_fedf_45ca_8b91_71e6f7f6c6f5 {
+        type = number
+        label = t("f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.d9306be3_fedf_45ca_8b91_71e6f7f6c6f5")
+      }
+      field aadc1e74_8523_41e4_beaf_a4487bf79606 {
+        type = number
+        label = t("f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.aadc1e74_8523_41e4_beaf_a4487bf79606")
+      }
+      field f_8b2f93a9_564f_4229_9522_2a4e145badc9 {
+        type = string
+        label = t("f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.f_8b2f93a9_564f_4229_9522_2a4e145badc9")
+      }
+      field f_0c6fe11b_1fd4_482f_a805_d17aef2b8d6b {
+        type = number
+        label = t("f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.f_0c6fe11b_1fd4_482f_a805_d17aef2b8d6b")
+      }
+      choice f_0c6fe11b_1fd4_482f_a805_d17aef2b8d6c {
+        type = enum("271636001" = "Pulse Regular", "61086009" = "Pulse Irregular")
+        label = t("f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.f_0c6fe11b_1fd4_482f_a805_d17aef2b8d6c")
+      }
+    }
+    group f_7845504e_859d_4834_a264_127bcbee8759 {
+      label = t("f_715.f_7845504e_859d_4834_a264_127bcbee8759")
+      field systolic_bp {
+        type = number
+        label = t("f_715.f_7845504e_859d_4834_a264_127bcbee8759.systolic_bp")
+      }
+      field tot_chol {
+        type = number
+        label = t("f_715.f_7845504e_859d_4834_a264_127bcbee8759.tot_chol")
+      }
+      field hdl_chol {
+        type = number
+        label = t("f_715.f_7845504e_859d_4834_a264_127bcbee8759.hdl_chol")
+      }
+      field has_diabetes {
+        type = boolean
+        label = t("f_715.f_7845504e_859d_4834_a264_127bcbee8759.has_diabetes")
+      }
+      field ecg_lvh {
+        type = boolean
+        label = t("f_715.f_7845504e_859d_4834_a264_127bcbee8759.ecg_lvh")
+      }
+      field f_09c2de87_614f_4e5c_a496_387cab577ae5 {
+        type = number
+        label = t("f_715.f_7845504e_859d_4834_a264_127bcbee8759.f_09c2de87_614f_4e5c_a496_387cab577ae5")
+      }
+    }
+    group f_42b1e8b9_9393_4de2_8439_1f15fdc383ac {
+      label = t("f_715.f_42b1e8b9_9393_4de2_8439_1f15fdc383ac")
+      field f_2715df61_d70b_468f_bb24_2cdf30c2112c {
+        type = string
+        label = t("f_715.f_42b1e8b9_9393_4de2_8439_1f15fdc383ac.f_2715df61_d70b_468f_bb24_2cdf30c2112c")
+        render = "textarea"
+      }
+      field fa26f1da_c445_45a7_b443_450952e664a9 {
+        type = string
+        label = t("f_715.f_42b1e8b9_9393_4de2_8439_1f15fdc383ac.fa26f1da_c445_45a7_b443_450952e664a9")
+        render = "textarea"
+      }
+      field f_75f21ab7_f053_46ae_a6bb_484c8904f984 {
+        type = string
+        label = t("f_715.f_42b1e8b9_9393_4de2_8439_1f15fdc383ac.f_75f21ab7_f053_46ae_a6bb_484c8904f984")
+        render = "textarea"
+      }
+      field f_66d0aa03_4d7a_49e1_b4eb_990ec800bd91 {
+        type = string
+        label = t("f_715.f_42b1e8b9_9393_4de2_8439_1f15fdc383ac.f_66d0aa03_4d7a_49e1_b4eb_990ec800bd91")
+        render = "textarea"
+      }
+      field f_4bed1c5f_5fc3_443c_a264_fd4b21bef0aa {
+        type = string
+        label = t("f_715.f_42b1e8b9_9393_4de2_8439_1f15fdc383ac.f_4bed1c5f_5fc3_443c_a264_fd4b21bef0aa")
+        render = "textarea"
+      }
+    }
+    group f_7c158125_129f_4fce_9557_32dd372c92c7 {
+      label = t("f_715.f_7c158125_129f_4fce_9557_32dd372c92c7")
+      field ea87929f_5d49_4492_b384_696ebeb5b51b {
+        type = string
+        label = t("f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.ea87929f_5d49_4492_b384_696ebeb5b51b")
+        render = "textarea"
+      }
+      field f_583ffc2e_9d70_4245_b30c_5183e75e05b3 {
+        type = string
+        label = t("f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.f_583ffc2e_9d70_4245_b30c_5183e75e05b3")
+      }
+      field afbadad6_bef9_4fad_b5f4_111f666ccf11 {
+        type = string
+        label = t("f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.afbadad6_bef9_4fad_b5f4_111f666ccf11")
+        render = "textarea"
+      }
+      field f_4b3015f6_5b0a_4dfa_9791_994e4059f921 {
+        type = string
+        label = t("f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.f_4b3015f6_5b0a_4dfa_9791_994e4059f921")
+        render = "textarea"
+      }
+      repeat a400fe69_c99f_47ed_bee1_083c3e4be467 {
+        label = t("f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.a400fe69_c99f_47ed_bee1_083c3e4be467")
+        max = 100
+        field f_40e3933d_77bb_40f3_8609_0c38ebb4421e {
+          type = string
+          label = t("f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.a400fe69_c99f_47ed_bee1_083c3e4be467.f_40e3933d_77bb_40f3_8609_0c38ebb4421e")
+        }
+        field fece6a3c_f8f1_4592_a166_5ea5a3c60c8e {
+          type = string
+          label = t("f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.a400fe69_c99f_47ed_bee1_083c3e4be467.fece6a3c_f8f1_4592_a166_5ea5a3c60c8e")
+          render = "textarea"
+        }
+      }
+      field f_7202e1d0_c5eb_4613_9c03_414610054784 {
+        type = string
+        label = t("f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.f_7202e1d0_c5eb_4613_9c03_414610054784")
+        render = "textarea"
+      }
+      repeat f_5760a1f9_d725_4b9e_b74d_50800615a689 {
+        label = t("f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.f_5760a1f9_d725_4b9e_b74d_50800615a689")
+        max = 100
+        field a52d02c5_bf1d_40af_ae9d_c40ab4f1ed91 {
+          type = string
+          label = t("f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.f_5760a1f9_d725_4b9e_b74d_50800615a689.a52d02c5_bf1d_40af_ae9d_c40ab4f1ed91")
+        }
+        field f_20c461d1_1c76_445d_88af_c4515717d1eb {
+          type = date
+          label = t("f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.f_5760a1f9_d725_4b9e_b74d_50800615a689.f_20c461d1_1c76_445d_88af_c4515717d1eb")
+        }
+      }
+    }
+    group f_8176151f_6d86_45eb_91b1_12458d75a181 {
+      label = t("f_715.f_8176151f_6d86_45eb_91b1_12458d75a181")
+      field f_2248db70_db7e_49cd_aff7_852377e7f186 {
+        type = string
+        label = t("f_715.f_8176151f_6d86_45eb_91b1_12458d75a181.f_2248db70_db7e_49cd_aff7_852377e7f186")
+      }
+    }
+  }
+  output {
+    f_715.age: integer
+    f_715.f_5b78369f_9007_44d0_b3fd_4d95851b17b5.f_661dd4c2_3092_4eb0_92d6_a8b18865c4b4: enum("Y" = "Yes", "N" = "No", "NA" = "NA")
+    f_715.f_5b78369f_9007_44d0_b3fd_4d95851b17b5.f_48d34fc9_f10e_4ddd_9aba_8948ce5bffb5: date
+    f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.b7a9e23c_b875_4536_b72d_81d361c18e2c: enum("Y" = "Yes", "N" = "No", "NA" = "NA")
+    f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_88cafba2_41a7_4097_8181_d22328b1a2d5: boolean
+    f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_8272b807_6751_489f_8f5c_f380e37edd30: enum("Y" = "Yes", "N" = "No", "NA" = "NA")
+    f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_8272b807_6751_489f_8f5c_f380e37edd31: string
+    f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_650e63e1_3b06_46e6_b2c9_41f67717cacd.ee2589d5_e1b0_400d_a2ae_48356e2d011d: enum("Y" = "Yes", "N" = "No")
+    f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_650e63e1_3b06_46e6_b2c9_41f67717cacd.f9aaa187_ef4d_4aff_a805_9ad2ebe56fe5: string
+    f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_6dcb36ba_8ce1_471a_bd5a_98c63791b4f3: date
+    f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.e51a2862_72a0_4640_b516_712b574210f1: string
+    f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_85deb7bc_ead9_4574_99d0_c26a3cce3289: string
+    f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_7401cc0b_51a9_412d_a41a_ceddcdffd505: string
+    f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_7944e2ee_b3d7_4acc_a0c6_022c43e680b3: enum("257585005" = "Clinic", "264362003" = "Home", "74964007" = "Other")
+    f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_2f028ea2_1d0b_4ddb_b1aa_f44c46586e94: string
+    f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_3a98ac7a_9313_4222_a853_edd0415bfc49: date
+    f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.cbd45ca3_4d0e_4dd1_a0e7_f9642701d05f: integer
+    f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_3a98ac7a_9313_4222_a853_edd0415bfc48: enum("male" = "Male", "female" = "Female")
+    f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_3d46c42b_a10f_4805_ad9f_ae9510bdbc4e: enum("1" = "Aboriginal but not Torres Strait Islander origin", "2" = "Torres Strait Islander but not Aboriginal origin", "3" = "Both Aboriginal and Torres Strait Islander origin", "4" = "Neither Aboriginal nor Torres Strait Islander origin", "9" = "Not stated/inadequately described")
+    f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_3d46c42b_a10f_4805_ad9f_ae9510bdbc4f: array(0..100) of string
+    f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.d752f0ee_82f2_4576_a80e_172e2daac4a6: string
+    f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_3b1511f4_61c3_4536_883c_04f0034e45da: string
+    f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_39af9f0f_e3d5_46d1_aa73_349a07e24f69: string
+    f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_51dddacd_49c1_4fa9_b44f_3d3e42b1c4b2.f_76995cf7_e08d_4ed8_94a9_9ac1d368a875: string
+    f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_51dddacd_49c1_4fa9_b44f_3d3e42b1c4b2.f_747f2cde_47b3_4042_a028_5f39d1e98671: string
+    f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_51dddacd_49c1_4fa9_b44f_3d3e42b1c4b2.f_006af4cd_744c_4764_96bb_477d8a590c85: string
+    f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.a763a5d7_26b3_417a_bb50_4d7f159ea924.fdf213a6_be81_4945_986e_6d6c3abed757: string
+    f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.a763a5d7_26b3_417a_bb50_4d7f159ea924.dd44f505_ea46_4d08_925b_014bd9804a87: string
+    f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.a763a5d7_26b3_417a_bb50_4d7f159ea924.c2adb726_2627_42f5_ae7d_202f5a8d94fc: string
+    f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_33313ddc_c726_4982_8a64_2171d4c68cd3: string
+    f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_463b60d2_5ce6_4cd8_89df_9ee4d99551f4: enum("Y" = "Yes", "N" = "No", "NA" = "NA")
+    f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_218fba3b_2fa1_404e_9583_0b1b38a7354a.f_163c34a2_4c95_4afe_8af1_16bb68856635: enum("Y" = "Yes", "N" = "No", "NA" = "NA")
+    f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_218fba3b_2fa1_404e_9583_0b1b38a7354a.f_2b6ea01d_77f3_4fbc_8663_080222f196a6: string
+    f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.b4172a40_3a20_41f8_a90f_afa7eb174b70: enum("Y" = "Yes", "N" = "No", "NA" = "NA")
+    f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_3fbc6d2d_f217_4521_91a1_4da336dc1394: integer
+    f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f9f5314b_f9a5_4a09_8b4b_b1ab42144f44: integer
+    f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.b59c5fb3_b9b0_4bfb_b931_84e21fb9ae31.f_3d6ff846_040e_46cc_9121_109321420985: boolean
+    f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.b59c5fb3_b9b0_4bfb_b931_84e21fb9ae31.f_36b62a30_abad_4c63_aedf_6a20c0067b07: string
+    f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_664c9680_5c7e_407f_b853_2fd2ed65509d.f_1a3e5e7f_aac6_4828_95c3_c4da24ae1351: enum("Y" = "Yes", "N" = "No", "NA" = "NA")
+    f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_664c9680_5c7e_407f_b853_2fd2ed65509d.c4bca7d0_e3b3_4296_b231_668c02ecdaad: string
+    f_715.f_409588fa_f8d7_494e_b3fb_e99fb4154cf4.f_6dd1743c_96cb_462d_9f4a_88a4153c23f5: string
+    f_715.f_409588fa_f8d7_494e_b3fb_e99fb4154cf4.dc4fa5c4_d738_482e_a0bf_a23d15941288: string
+    f_715.f_409588fa_f8d7_494e_b3fb_e99fb4154cf4.f_4c2f9b1a_dabf_477d_9b2e_c694b4ae8056: string
+    f_715.a5e9f87a_c561_4ffb_b200_9b93b8887d22.a5e9f87a_c561_4ffb_b200_9b93b8887a11: array(0..100) of string
+    f_715.d8475eb8_662b_4081_9ded_4ab2654ffe90.f_853430bc_3a69_4c67_a632_a46b33a728fd.f_6daa9aee_6102_42f5_96c8_b1ce594b4d0c: boolean
+    f_715.d8475eb8_662b_4081_9ded_4ab2654ffe90.f_853430bc_3a69_4c67_a632_a46b33a728fd.e131a633_b008_4011_ad2f_ce5c7adb2913: boolean
+    f_715.d8475eb8_662b_4081_9ded_4ab2654ffe90.f_853430bc_3a69_4c67_a632_a46b33a728fd.f_51ffa4b6_9bdc_4b57_991a_4abc5e642fb0: boolean
+    f_715.d533a899_478b_4d66_9d11_ad4a0732fb4d.f_93dd0277_af02_43c4_aef1_3f4a809d7085: boolean
+    f_715.f6a708b2_043f_4cdb_9213_1894f6fce911: array
+    f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_2a20e056_c27a_4f1a_9bed_17c9a4152d8e.f_9e388cd4_124e_432c_9439_dc984777090c: string
+    f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_2a20e056_c27a_4f1a_9bed_17c9a4152d8e.f_8054b320_8180_4422_b5d3_df326be9a7cf.f_569862ec_e654_4afd_820f_1cf0c9273753: boolean
+    f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_2a20e056_c27a_4f1a_9bed_17c9a4152d8e.f_8054b320_8180_4422_b5d3_df326be9a7cf.f_73cac7c5_e9f3_413a_9c82_c36d7218c0a6: string
+    f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_54dc96d9_42a5_4cc3_b218_0dd7e2c0f505.f_35f4104e_e730_4cb0_ad5e_cad67668601a: string
+    f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_54dc96d9_42a5_4cc3_b218_0dd7e2c0f505.f_22f4584b_4bd6_435e_a342_3f0bf3ee710a.f_65146932_104b_4b3d_82e6_1381e9f672f5: boolean
+    f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_54dc96d9_42a5_4cc3_b218_0dd7e2c0f505.f_22f4584b_4bd6_435e_a342_3f0bf3ee710a.f_23fcddcf_b40c_41ca_a998_e0ca15116bfe: string
+    f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_54dc96d9_42a5_4cc3_b218_0dd7e2c0f505.f_1815bc9b_59d0_47f3_9d83_c0a7c7e83ed6.dd6d2e56_4ea5_4556_b2e1_8397f1e53b1d: boolean
+    f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_54dc96d9_42a5_4cc3_b218_0dd7e2c0f505.f_1815bc9b_59d0_47f3_9d83_c0a7c7e83ed6.addae06e_b0f0_45b7_a274_0a34a488e2d3: string
+    f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_0663d124_c820_42ab_b571_c6b42efba895.eecca7de_6d22_47b4_b867_56f75adc493a: boolean
+    f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_0663d124_c820_42ab_b571_c6b42efba895.f_2cc068a6_9fc7_461e_b610_26b7776887db: enum("N" = "No", "Y" = "Yes", "asked-unknown" = "Don't know")
+    f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_0663d124_c820_42ab_b571_c6b42efba895.f_1de1d66f_baa1_411b_b957_f59cd91799dd: string
+    f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_5d2a8e0b_868c_47de_abad_95b765070654.fd9a2a80_bc77_492f_8161_393067979f77: string
+    f_715.e599e338_62ad_4b5e_8538_18531bbc3853.f_5d2a8e0b_868c_47de_abad_95b765070654.e685d21f_bfcf_4663_b56e_33659108ea27: string
+    f_715.f_8d9cb000_1b59_4773_80fe_e40c3b4ea564.ec13d5b1_93cc_4b58_9b3e_9e9ac0981648: boolean
+    f_715.f_8d9cb000_1b59_4773_80fe_e40c3b4ea564.f_0e093226_934b_49ca_9ce2_157d46d21d81: string
+    f_715.f_8d9cb000_1b59_4773_80fe_e40c3b4ea564.f_983504bd_2937_4358_b914_de9a227bfc7f.a88b7367_c248_42a5_8919_46cd86319438: boolean
+    f_715.f_8d9cb000_1b59_4773_80fe_e40c3b4ea564.f_983504bd_2937_4358_b914_de9a227bfc7f.a428df6c_0c1d_4871_8ced_f3aadac2ba04: string
+    f_715.c693c53d_86ef_4f1d_ab9d_40de2bd93a13.f_59606212_a4eb_4552_89c2_b2d4dea79258: string
+    f_715.c693c53d_86ef_4f1d_ab9d_40de2bd93a13.beeff482_30e6_4a9a_8b3f_052ffd36dd91.cc548f39_fd32_4895_935d_c0f90f901e24: boolean
+    f_715.c693c53d_86ef_4f1d_ab9d_40de2bd93a13.beeff482_30e6_4a9a_8b3f_052ffd36dd91.ae3dc8ad_26f5_47f0_8bdc_09909f16eb12: string
+    f_715.f_14a9fb5f_5b0e_4862_b143_08a11cd3ebf0.b639a3a8_f476_4cc8_b5c7_f5d2abb23511: enum("266919005" = "Never smoked", "77176002" = "Smoker", "8517006" = "Ex-Smoker")
+    f_715.f_14a9fb5f_5b0e_4862_b143_08a11cd3ebf0.f_9e86387d_1be4_4c26_9047_9dd6b03e1ee0: string
+    f_715.f_14a9fb5f_5b0e_4862_b143_08a11cd3ebf0.f_32e71641_f660_4ca2_af99_dff8917f07be: string
+    f_715.f_14a9fb5f_5b0e_4862_b143_08a11cd3ebf0.f_51593f4b_316e_4615_8be8_f855283d4783: string
+    f_715.f_14a9fb5f_5b0e_4862_b143_08a11cd3ebf0.f_58faed64_4d47_4831_aa43_d60f19d34fa6: string
+    f_715.b43fa906_21d1_4ac5_8fc3_354af7731d70.f_4805b9a1_7930_4d28_911d_9438719842cb: boolean
+    f_715.b43fa906_21d1_4ac5_8fc3_354af7731d70.f_786bac0d_f5d8_4bf2_9d20_39db25f7277f: string
+    f_715.f_111b7d14_b9ff_433a_8ec1_0d4aba424c7b.f_3616f546_4fd8_4c08_90a6_db9a5b1506f9: string
+    f_715.f_111b7d14_b9ff_433a_8ec1_0d4aba424c7b.aa895b7a_6724_45c0_aad4_27adf3db481f.f_464a4f5f_1750_45a7_b4da_48891a7bda8a: boolean
+    f_715.f_111b7d14_b9ff_433a_8ec1_0d4aba424c7b.aa895b7a_6724_45c0_aad4_27adf3db481f.f_2b655dee_8079_4c4e_8280_1255d9c69bd3: string
+    f_715.f_111b7d14_b9ff_433a_8ec1_0d4aba424c7b.f_09e6ec5d_9a00_49d7_948f_a8793765db62.f_62dff4c9_78f6_4db6_b557_6fdadc2259a9: enum("736595007" = "Cervical cancer screening refused", "410527000" = "Offered", "165330008" = "Laboratory test not necessary", "15240007" = "Current")
+    f_715.f_111b7d14_b9ff_433a_8ec1_0d4aba424c7b.f_09e6ec5d_9a00_49d7_948f_a8793765db62.f_8484a366_b2b5_45b8_a0ec_b1f8de095f98: date
+    f_715.f_111b7d14_b9ff_433a_8ec1_0d4aba424c7b.f_09e6ec5d_9a00_49d7_948f_a8793765db62.f_7e76c69e_279b_47d7_80e6_057f54af32fb: string
+    f_715.f_3a7337b7_e600_4962_b05e_c55d75f7f969.c7e903da_573b_4588_827e_ad7916e11720: string
+    f_715.f_3a7337b7_e600_4962_b05e_c55d75f7f969.ef91bc20_4a72_4364_bca6_6b4a9c7d9b53: boolean
+    f_715.f_3a7337b7_e600_4962_b05e_c55d75f7f969.d81cb7a2_8306_4407_a2ef_5f8441034ecc: string
+    f_715.f_3a7337b7_e600_4962_b05e_c55d75f7f969.a3c9259d_3999_4a04_b620_835e8e9d2f81.cdc53bdf_10c9_4b8d_bdc1_598c6a591db7: boolean
+    f_715.f_3a7337b7_e600_4962_b05e_c55d75f7f969.a3c9259d_3999_4a04_b620_835e8e9d2f81.f_146aadbd_7f29_44fd_b5a8_a59a213d320a: string
+    f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.e535d235_3400_40f8_9d9d_428b4c5f51b1.f_8e920a76_3e39_4036_9883_a5acff78b742: boolean
+    f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.e535d235_3400_40f8_9d9d_428b4c5f51b1.f_34fb451f_540e_4ddb_bd0c_d7af15e3c6db: string
+    f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.f_35bc7e5e_2b35_458e_b1a5_4a939d625dde.f_15dde9d9_9cd6_4bfb_a503_21103a8aafd9: string
+    f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.f_35bc7e5e_2b35_458e_b1a5_4a939d625dde.c1c1d787_f1a5_479d_b7a8_8d1607f7f4a2: string
+    f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.f_35bc7e5e_2b35_458e_b1a5_4a939d625dde.f_50144dab_2e5f_4e23_ba6b_ea3f84b839d5.e6f22299_7bc4_4dee_a338_77cfd7c72120.f0cf18b6_4ce0_49b9_83ca_5490f135f87c: boolean
+    f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.f_35bc7e5e_2b35_458e_b1a5_4a939d625dde.f_50144dab_2e5f_4e23_ba6b_ea3f84b839d5.e6f22299_7bc4_4dee_a338_77cfd7c72120.f_0f662e8a_fd8c_4849_861d_8dba5b7cc5ae: boolean
+    f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.f_35bc7e5e_2b35_458e_b1a5_4a939d625dde.f_50144dab_2e5f_4e23_ba6b_ea3f84b839d5.f_514c2c2d_1d86_45a3_88bd_1f9352dde321.d76197d0_6c54_4a56_82dd_1ceada58b522: boolean
+    f_715.b3fc12ed_ae45_4b0d_a21b_315d309de8dd.f_35bc7e5e_2b35_458e_b1a5_4a939d625dde.f_50144dab_2e5f_4e23_ba6b_ea3f84b839d5.f_514c2c2d_1d86_45a3_88bd_1f9352dde321.f_135562a3_effa_40b4_b7ca_49b313748cd8: boolean
+    f_715.e296acdc_e378_4a78_b81d_bb7f86ff4de5.f_35de22f7_b44c_4d8b_bd12_8d1d5485250b.fccf2cfa_95bb_41b7_9ed3_960434edf47d: boolean
+    f_715.e296acdc_e378_4a78_b81d_bb7f86ff4de5.f_35de22f7_b44c_4d8b_bd12_8d1d5485250b.f_6b8a6d62_d0bb_41c4_b093_70464f3679dc: string
+    f_715.e296acdc_e378_4a78_b81d_bb7f86ff4de5.f_35de22f7_b44c_4d8b_bd12_8d1d5485250b.f7a44ef5_c0ce_4c83_a4b7_74be563bacd7: date
+    f_715.e296acdc_e378_4a78_b81d_bb7f86ff4de5.f_7c61f573_b981_4bdd_9161_a428e965ec4f.e2bf7839_97cf_4a7a_85a0_041ddfd68926: array(0..100) of string
+    f_715.e296acdc_e378_4a78_b81d_bb7f86ff4de5.f_7c61f573_b981_4bdd_9161_a428e965ec4f.f_4243acfd_ee95_4020_b000_fbb9c75e7a01: array(0..100) of string
+    f_715.f_86103809_161e_4029_a208_4470b0bf3ac0.f_5a1516b3_287d_414e_84df_973ec7437733.f_794871ad_d1cd_43f2_b5e6_8a2feb7f135a: boolean
+    f_715.f_86103809_161e_4029_a208_4470b0bf3ac0.f_5a1516b3_287d_414e_84df_973ec7437733.f_4b193184_3709_4478_814a_e23d7263bfde: string
+    f_715.f_86103809_161e_4029_a208_4470b0bf3ac0.f_5a1516b3_287d_414e_84df_973ec7437733.f_23efd669_139f_4f7e_bd28_13d7a9c895a6: date
+    f_715.f_86103809_161e_4029_a208_4470b0bf3ac0.ba822d90_2d1f_496d_8cdc_ca61637c99c2.f_16d83810_aa0f_4741_9a64_0d2caa7b936b: string
+    f_715.f_86103809_161e_4029_a208_4470b0bf3ac0.ba822d90_2d1f_496d_8cdc_ca61637c99c2.f_7e2b62e2_ef69_446e_a3ee_0b98e9d06965: string
+    f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.f_29644716_433e_45ec_a805_8043f35a85e1: number
+    f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.f5308669_d1f9_49a1_bedd_7420946e7288: number
+    f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.d9306be3_fedf_45ca_8b91_71e6f7f6c6f5: number
+    f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.aadc1e74_8523_41e4_beaf_a4487bf79606: number
+    f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.f_8b2f93a9_564f_4229_9522_2a4e145badc9: string
+    f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.f_0c6fe11b_1fd4_482f_a805_d17aef2b8d6b: number
+    f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.f_0c6fe11b_1fd4_482f_a805_d17aef2b8d6c: enum("271636001" = "Pulse Regular", "61086009" = "Pulse Irregular")
+    f_715.f_7845504e_859d_4834_a264_127bcbee8759.systolic_bp: number
+    f_715.f_7845504e_859d_4834_a264_127bcbee8759.tot_chol: number
+    f_715.f_7845504e_859d_4834_a264_127bcbee8759.hdl_chol: number
+    f_715.f_7845504e_859d_4834_a264_127bcbee8759.has_diabetes: boolean
+    f_715.f_7845504e_859d_4834_a264_127bcbee8759.ecg_lvh: boolean
+    f_715.f_7845504e_859d_4834_a264_127bcbee8759.f_09c2de87_614f_4e5c_a496_387cab577ae5: number
+    f_715.f_42b1e8b9_9393_4de2_8439_1f15fdc383ac.f_2715df61_d70b_468f_bb24_2cdf30c2112c: string
+    f_715.f_42b1e8b9_9393_4de2_8439_1f15fdc383ac.fa26f1da_c445_45a7_b443_450952e664a9: string
+    f_715.f_42b1e8b9_9393_4de2_8439_1f15fdc383ac.f_75f21ab7_f053_46ae_a6bb_484c8904f984: string
+    f_715.f_42b1e8b9_9393_4de2_8439_1f15fdc383ac.f_66d0aa03_4d7a_49e1_b4eb_990ec800bd91: string
+    f_715.f_42b1e8b9_9393_4de2_8439_1f15fdc383ac.f_4bed1c5f_5fc3_443c_a264_fd4b21bef0aa: string
+    f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.ea87929f_5d49_4492_b384_696ebeb5b51b: string
+    f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.f_583ffc2e_9d70_4245_b30c_5183e75e05b3: string
+    f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.afbadad6_bef9_4fad_b5f4_111f666ccf11: string
+    f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.f_4b3015f6_5b0a_4dfa_9791_994e4059f921: string
+    f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.a400fe69_c99f_47ed_bee1_083c3e4be467: array
+    f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.f_7202e1d0_c5eb_4613_9c03_414610054784: string
+    f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.f_5760a1f9_d725_4b9e_b74d_50800615a689: array
+    f_715.f_8176151f_6d86_45eb_91b1_12458d75a181.f_2248db70_db7e_49cd_aff7_852377e7f186: string
+  }
+}
