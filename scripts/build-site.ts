@@ -3,6 +3,7 @@ import { dirname, join, relative } from 'node:path';
 import { Marked } from 'marked';
 import hljs from 'highlight.js';
 import { markedHighlight } from 'marked-highlight';
+import { readSuite } from '@formscript/conformance';
 import {
   type PackageInfo,
   type SpecEntry,
@@ -31,7 +32,7 @@ const SITE = join(ROOT, 'site');
 const OUT = join(SITE, 'dist');
 const CANONICAL = 'https://formscript.trugraph.io';
 
-const counts = { packages: 0, tests: 0, testFiles: 0, statements: 0 };
+const counts = { packages: 0, tests: 0, testFiles: 0, statements: 0, conformanceRows: 0 };
 const searchIndex: SearchEntry[] = [];
 
 function fill(text: string): string {
@@ -39,7 +40,8 @@ function fill(text: string): string {
     .replace(/\{\{packages\}\}/g, String(counts.packages))
     .replace(/\{\{tests\}\}/g, String(counts.tests))
     .replace(/\{\{testFiles\}\}/g, String(counts.testFiles))
-    .replace(/\{\{statements\}\}/g, String(counts.statements));
+    .replace(/\{\{statements\}\}/g, String(counts.statements))
+    .replace(/\{\{conformanceRows\}\}/g, String(counts.conformanceRows));
 }
 
 hljs.registerLanguage('forms', () => ({
@@ -805,10 +807,10 @@ the same values, the same validity, the same error codes and the same output.</p
   <div><strong>{{packages}}</strong><span>packages</span></div>
   <div><strong>{{statements}}</strong><span>statements</span></div>
   <div><strong>{{tests}}</strong><span>tests</span></div>
-  <div><strong>101</strong><span>conformance rows</span></div>
+  <div><strong>{{conformanceRows}}</strong><span>conformance rows</span></div>
   <div><strong>3 / 5</strong><span>level claimed</span></div>
 </div>
-<p class="facts-sentence">{{packages}} packages · {{statements}} statements · {{tests}} tests · {{tests}} over {{testFiles}} files · 101 conformance rows · level 3 of 5</p>
+<p class="facts-sentence">{{packages}} packages · {{statements}} statements · {{tests}} tests · {{tests}} over {{testFiles}} files · {{conformanceRows}} conformance rows · level 3 of 5</p>
 </div>
 </section>
 
@@ -1088,6 +1090,13 @@ function main(): void {
   counts.tests = countTests(ROOT);
   counts.testFiles = countTestFiles(ROOT);
   counts.statements = spec.entries.length;
+  const suite = readSuite(join(ROOT, 'FormScript-Language-Specification.md'));
+  counts.conformanceRows =
+    suite.mustParse.length +
+    suite.mustReject.length +
+    suite.evaluation.length +
+    suite.mustCompile.length +
+    (suite.flagship === null ? 0 : 1);
 
   const pages: Page[] = [];
   pages.push(productHome());
