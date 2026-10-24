@@ -52,12 +52,13 @@ form loan_application version = "1.0" {
 ## What the specification says, and what follows from it
 
 Every decision in the reference implementation traces to a numbered statement
-in the specification. There are 312 of them, and each one is listed with its
+in the specification. There are {{statements}} of them, and each one is listed with its
 normative text in [the specification reference](/reference/specification/).
 
-That discipline has teeth. Five defects in the specification were found *by*
-building the implementation, and each was repaired in the document itself, with
-the repair recorded in the specification's own revision history — now 26 rows.
+That discipline has teeth. Defects in the specification are found *by* building
+the implementation and *by* converting real questionnaires, and each is repaired
+in the document itself, with the repair recorded in the specification's own
+revision history — now {{revisionRows}} rows.
 Two examples:
 
 - The canonical decimal form was defined for a `number` only, so an `integer`

@@ -21,9 +21,9 @@ actually contains. A test fails if the declared level is not supported.
 
 | Level | Requires | Status |
 |---|---|---|
-| 0 | Lexer, parser, semantic analysis, error catalogue | **met** — the catalogue defines 79 codes |
+| 0 | Lexer, parser, semantic analysis, error catalogue | **met** — the catalogue defines {{errorCodes}} codes |
 | 1 | Reactive engine, validation, output schema | **met** — §18.5 drives the flagship to one output document |
-| 2 | All builtins, i18n, a11y metadata generation | **met** — all 67 builtins of §6.4 |
+| 2 | All builtins, i18n, a11y metadata generation | **met** — all {{builtins}} builtins of §6.4 |
 | 3 | `source`, `action`, offline queue, pending states | **met** — the runtime resolves, executes and queues |
 | 4 | Multi-platform conformance to Spec-15.6 | **not claimed** |
 
@@ -40,11 +40,11 @@ five sections run:
 
 | Section | What it checks | Rows | Result |
 |---|---|---|---|
-| §18.1 | Documents that must parse | 46 | pass |
-| §18.2 | Documents that must be rejected, with the expected code | 24 | pass |
-| §18.3 | Evaluation semantics — the value **and** the static type | 26 | pass |
-| §18.4 | Documents that must compile | 4 | pass |
-| §18.5 | The §17.2 flagship document, end to end | 1 | pass |
+| §18.1 | Documents that must parse | {{rows18.1}} | pass |
+| §18.2 | Documents that must be rejected, with the expected code | {{rows18.2}} | pass |
+| §18.3 | Evaluation semantics — the value **and** the static type | {{rows18.3}} | pass |
+| §18.4 | Documents that must compile | {{rows18.4}} | pass |
+| §18.5 | The §17.2 flagship document, end to end | {{rows18.5}} | pass |
 
 ```bash
 npm run conformance
@@ -79,7 +79,7 @@ Everything the repository claims is a command that can be run:
 | The packages build | `npm run typecheck` | exit 0 |
 | The code lints | `npm run lint` | 0 findings |
 | The tests pass | `npm test` | {{tests}} passed over {{testFiles}} files |
-| The suite passes | `npm run conformance` | 101 passed, 0 failed |
+| The suite passes | `npm run conformance` | {{conformanceRows}} passed, 0 failed |
 | Decimal precision | `npx tsx scripts/check-decimal-precision.ts` | 5 of 5 checks |
 | The level is supported | `npm run formscript -- level` | level 3 declared |
 

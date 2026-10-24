@@ -3,7 +3,9 @@ import { dirname, join, relative } from 'node:path';
 import { Marked } from 'marked';
 import hljs from 'highlight.js';
 import { markedHighlight } from 'marked-highlight';
-import { readSuite } from '@formscript/conformance';
+import { readSuite, runSuite } from '@formscript/conformance';
+import { ERROR_CODES } from '@formscript/errors';
+import { BUILTIN_NAMES } from '@formscript/evaluator';
 import {
   type PackageInfo,
   type SpecEntry,
@@ -32,7 +34,17 @@ const SITE = join(ROOT, 'site');
 const OUT = join(SITE, 'dist');
 const CANONICAL = 'https://formscript.trugraph.io';
 
-const counts = { packages: 0, tests: 0, testFiles: 0, statements: 0, conformanceRows: 0 };
+const counts = {
+  packages: 0,
+  tests: 0,
+  testFiles: 0,
+  statements: 0,
+  conformanceRows: 0,
+  errorCodes: 0,
+  builtins: 0,
+  revisionRows: 0,
+  rows: { '18.1': 0, '18.2': 0, '18.3': 0, '18.4': 0, '18.5': 0 },
+};
 const searchIndex: SearchEntry[] = [];
 
 function fill(text: string): string {
@@ -41,7 +53,11 @@ function fill(text: string): string {
     .replace(/\{\{tests\}\}/g, String(counts.tests))
     .replace(/\{\{testFiles\}\}/g, String(counts.testFiles))
     .replace(/\{\{statements\}\}/g, String(counts.statements))
-    .replace(/\{\{conformanceRows\}\}/g, String(counts.conformanceRows));
+    .replace(/\{\{conformanceRows\}\}/g, String(counts.conformanceRows))
+    .replace(/\{\{errorCodes\}\}/g, String(counts.errorCodes))
+    .replace(/\{\{builtins\}\}/g, String(counts.builtins))
+    .replace(/\{\{revisionRows\}\}/g, String(counts.revisionRows))
+    .replace(/\{\{rows(18\.\d)\}\}/g, (_match, section: string) => String(counts.rows[section as keyof typeof counts.rows]));
 }
 
 hljs.registerLanguage('forms', () => ({
@@ -1078,6 +1094,20 @@ function llmsTxt(pages: readonly Page[]): string {
   return lines.join('\n');
 }
 
+/** The rows of the specification's revision history. */
+function countRevisionRows(specPath: string): number {
+  const lines = readFileSync(specPath, 'utf8').split(/\r?\n/);
+  const start = lines.findIndex((line) => line.startsWith('## Revision history'));
+  if (start < 0) return 0;
+  let rows = 0;
+  for (let index = start + 1; index < lines.length; index += 1) {
+    const line = lines[index] ?? '';
+    if (line.startsWith('## ')) break;
+    if (/^\|\s*\d+\s*\|/.test(line)) rows += 1;
+  }
+  return rows;
+}
+
 function main(): void {
   rmSync(OUT, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
@@ -1091,12 +1121,29 @@ function main(): void {
   counts.testFiles = countTestFiles(ROOT);
   counts.statements = spec.entries.length;
   const suite = readSuite(join(ROOT, 'FormScript-Language-Specification.md'));
+  const report = runSuite(suite);
+  if (report.failures.length > 0) {
+    const first = report.failures[0];
+    if (first) {
+      throw new Error(
+        `the conformance suite has ${report.failures.length} failing row(s); the first is ${first.section} ` +
+          `"${first.case}": expected ${first.expected}, got ${first.actual}`,
+      );
+    }
+    throw new Error(`the conformance suite has ${report.failures.length} failing row(s)`);
+  }
   counts.conformanceRows =
     suite.mustParse.length +
     suite.mustReject.length +
     suite.evaluation.length +
     suite.mustCompile.length +
     (suite.flagship === null ? 0 : 1);
+  for (const section of ['18.1', '18.2', '18.3', '18.4', '18.5'] as const) {
+    counts.rows[section] = report.totals[section]?.passed ?? 0;
+  }
+  counts.errorCodes = ERROR_CODES.length;
+  counts.builtins = BUILTIN_NAMES.length;
+  counts.revisionRows = countRevisionRows(join(ROOT, 'FormScript-Language-Specification.md'));
 
   const pages: Page[] = [];
   pages.push(productHome());
@@ -1124,7 +1171,7 @@ function main(): void {
       slug,
       title: front.title ?? name,
       description: fill(front.description ?? ''),
-      html: render(front.body),
+      html: fill(render(front.body)),
       group,
     });
   }
