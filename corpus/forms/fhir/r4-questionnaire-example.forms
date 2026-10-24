@@ -12,10 +12,13 @@ form f_3141 version = "1.0", title = "Cancer Quality Forum Questionnaire 2012" {
     "f_2.f_2_1.f_2_1_2": "pT category"
   }
   group f_1 {
-    group f_1_1 {
+    field f_1_1 {
+      type = string
       label = t("f_1.f_1_1")
       group f_1_1_1 {
-        group f_1_1_1_1 {
+        when = f_1.f_1_1 == "Y"
+        field f_1_1_1_1 {
+          type = string
           label = t("f_1.f_1_1.f_1_1_1.f_1_1_1_1")
           field f_1_1_1_1_1 {
             type = string
@@ -44,7 +47,9 @@ form f_3141 version = "1.0", title = "Cancer Quality Forum Questionnaire 2012" {
   output {
     f_1.f_1_1.f_1_1_1.f_1_1_1_1.f_1_1_1_1_1: string
     f_1.f_1_1.f_1_1_1.f_1_1_1_1.f_1_1_1_1_2: string
+    f_1.f_1_1.f_1_1_1.f_1_1_1_1: string
     f_1.f_1_1.f_1_1_1.f_1_1_1_2: string
+    f_1.f_1_1: string
     f_2.f_2_1.f_2_1_2: string
   }
 }

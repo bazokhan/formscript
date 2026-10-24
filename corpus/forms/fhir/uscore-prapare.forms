@@ -64,7 +64,8 @@ form prapare_example version = "1.0", title = "Protocol for Responding to and As
         type = integer
         label = t("_93025_5._93042_0._93042_0_63512_8")
       }
-      group _93042_0_71802_3 {
+      field _93042_0_71802_3 {
+        type = enum("LA30189-7" = "I have housing", "LA30190-5" = "I do not have housing (staying with others, in a hotel, in a shelter, living outside on the street, on a beach, in a car, or in a park)", "LA30122-8" = "I choose not to answer this question")
         label = t("_93025_5._93042_0._93042_0_71802_3")
         section _93042_0_71802_3_help {
           label = t("_93025_5._93042_0._93042_0_71802_3._93042_0_71802_3_help")
@@ -144,6 +145,7 @@ form prapare_example version = "1.0", title = "Protocol for Responding to and As
     _93025_5._93043_8._93043_8_93034_7: enum("LA33-6" = "Yes", "LA32-8" = "No", "LA30122-8" = "I choose not to answer this question")
     _93025_5._93043_8._93043_8_54899_0: enum("LA43-5" = "English", "LA30188-9" = "Language other than English", "LA30122-8" = "I choose not to answer this question")
     _93025_5._93042_0._93042_0_63512_8: integer
+    _93025_5._93042_0._93042_0_71802_3: enum("LA30189-7" = "I have housing", "LA30190-5" = "I do not have housing (staying with others, in a hotel, in a shelter, living outside on the street, on a beach, in a car, or in a park)", "LA30122-8" = "I choose not to answer this question")
     _93025_5._93042_0._93042_0_93033_9: enum("LA33-6" = "Yes", "LA32-8" = "No", "LA30122-8" = "I choose not to answer this question")
     _93025_5._93042_0._93042_0_56799_0: string
     _93025_5._93041_2._93041_2_82589_3: enum("LA30191-3" = "Less than high school degree", "LA30192-1" = "High school diploma or GED", "LA30193-9" = "More than high school", "LA30122-8" = "I choose not to answer this question")

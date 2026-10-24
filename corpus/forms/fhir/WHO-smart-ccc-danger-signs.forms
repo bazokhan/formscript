@@ -28,9 +28,14 @@ form Ccc_b7_lti_dangersigns version = "1.0", title = "Ccc.B7.LTI-DangerSigns" {
   }
   field AgeInMonth_cql {
     type = integer
+    hidden = true
   }
-  group Ccc_B7_DE02 {
+  field Ccc_B7_DE02 {
+    type = boolean
     label = t("Ccc_B7_DE02")
+    validate {
+      required
+    }
     section Ccc_B7_DE02_help {
       label = t("Ccc_B7_DE02.Ccc_B7_DE02_help")
     }
@@ -43,45 +48,73 @@ form Ccc_b7_lti_dangersigns version = "1.0", title = "Ccc.B7.LTI-DangerSigns" {
     }
   }
   group stable_child {
-    group Ccc_B7_DE03 {
+    field Ccc_B7_DE03 {
+      type = boolean
       label = t("stable_child.Ccc_B7_DE03")
+      validate {
+        required
+      }
       section Ccc_B7_DE03_help {
         label = t("stable_child.Ccc_B7_DE03.Ccc_B7_DE03_help")
       }
     }
-    group Ccc_B7_DE08b {
+    field Ccc_B7_DE08b {
+      type = boolean
       label = t("stable_child.Ccc_B7_DE08b")
+      validate {
+        required
+      }
       section Ccc_B7_DE08b_help {
         label = t("stable_child.Ccc_B7_DE08b.Ccc_B7_DE08b_help")
       }
     }
-    group Ccc_B7_DE08 {
+    field Ccc_B7_DE08 {
+      type = boolean
       label = t("stable_child.Ccc_B7_DE08")
+      validate {
+        required
+      }
       section Ccc_B7_DE08_help {
         label = t("stable_child.Ccc_B7_DE08.Ccc_B7_DE08_help")
       }
     }
-    group Ccc_B7_DE08a {
+    field Ccc_B7_DE08a {
+      type = boolean
       label = t("stable_child.Ccc_B7_DE08a")
+      validate {
+        required
+      }
       section Ccc_B7_DE08a_help {
         label = t("stable_child.Ccc_B7_DE08a.Ccc_B7_DE08a_help")
       }
     }
-    group Ccc_B7_DE09 {
+    field Ccc_B7_DE09 {
+      type = boolean
       label = t("stable_child.Ccc_B7_DE09")
+      validate {
+        required
+      }
       section Ccc_B7_DE09_help {
         label = t("stable_child.Ccc_B7_DE09.Ccc_B7_DE09_help")
       }
     }
-    group Ccc_B7_DE10 {
+    field Ccc_B7_DE10 {
+      type = boolean
       label = t("stable_child.Ccc_B7_DE10")
+      validate {
+        required
+      }
       section Ccc_B7_DE10_help {
         label = t("stable_child.Ccc_B7_DE10.Ccc_B7_DE10_help")
       }
     }
     group Ccc_B22_FluidTest {
-      group Ccc_B22_DE08 {
+      field Ccc_B22_DE08 {
+        type = enum("Ccc.B22.DE09" = "Completely Unable to Drink", "Ccc.B22.DE10" = "Vomits Immediately / Everything", "Ccc.B22.DE11" = "Drinks Poorly", "Ccc.B22.DE12" = "Drinks Eagerly / Thirstily", "Ccc.B22.DE13" = "Drinks Normally")
         label = t("stable_child.Ccc_B22_FluidTest.Ccc_B22_DE08")
+        validate {
+          required
+        }
         section Ccc_B22_DE08_help {
           label = t("stable_child.Ccc_B22_FluidTest.Ccc_B22_DE08.Ccc_B22_DE08_help")
         }
@@ -96,6 +129,7 @@ form Ccc_b7_lti_dangersigns version = "1.0", title = "Ccc.B7.LTI-DangerSigns" {
       field Ccc_B22_DE14a {
         type = boolean
         label = t("stable_child.Ccc_B22_FluidTest.Ccc_B22_DE14a")
+        hidden = true
       }
       field Ccc_B22_DE15 {
         type = boolean
@@ -110,13 +144,24 @@ form Ccc_b7_lti_dangersigns version = "1.0", title = "Ccc.B7.LTI-DangerSigns" {
   field DS {
     type = boolean
     label = t("DS")
+    hidden = true
   }
   field timestamp {
     type = datetime
+    hidden = true
+    value = now()
   }
   output {
     AgeInMonth_cql: integer
+    Ccc_B7_DE02: boolean
     Ccc_B7_B8_B9_DE01: enum("Ccc.B7-B8-B9.DE03" = "End consultation", "Ccc.B7-B8-B9.DE02" = "Stabilised, continue consultation")
+    stable_child.Ccc_B7_DE03: boolean
+    stable_child.Ccc_B7_DE08b: boolean
+    stable_child.Ccc_B7_DE08: boolean
+    stable_child.Ccc_B7_DE08a: boolean
+    stable_child.Ccc_B7_DE09: boolean
+    stable_child.Ccc_B7_DE10: boolean
+    stable_child.Ccc_B22_FluidTest.Ccc_B22_DE08: enum("Ccc.B22.DE09" = "Completely Unable to Drink", "Ccc.B22.DE10" = "Vomits Immediately / Everything", "Ccc.B22.DE11" = "Drinks Poorly", "Ccc.B22.DE12" = "Drinks Eagerly / Thirstily", "Ccc.B22.DE13" = "Drinks Normally")
     stable_child.Ccc_B22_FluidTest.Ccc_B22_DE14: array(0..100) of enum("Ccc.B22.DE14" = "Unable to Perform Oral Fluid Test")
     stable_child.Ccc_B22_FluidTest.Ccc_B22_DE14a: boolean
     stable_child.Ccc_B22_FluidTest.Ccc_B22_DE15: boolean

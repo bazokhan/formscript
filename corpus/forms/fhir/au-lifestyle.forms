@@ -22,7 +22,8 @@ form antenatal_visit_alc_tob_drug_screening_qa_en_s1 version = "1.0", title = "M
   }
   group f_1 {
     label = t("f_1")
-    group f_1_1 {
+    field f_1_1 {
+      type = string
       field f_1_1_1 {
         type = string
         label = t("f_1.f_1_1.f_1_1_1")
@@ -31,7 +32,8 @@ form antenatal_visit_alc_tob_drug_screening_qa_en_s1 version = "1.0", title = "M
   }
   group f_2 {
     label = t("f_2")
-    group f_2_1 {
+    field f_2_1 {
+      type = string
       field f_2_1_1 {
         type = string
         label = t("f_2.f_2_1.f_2_1_1")
@@ -44,7 +46,8 @@ form antenatal_visit_alc_tob_drug_screening_qa_en_s1 version = "1.0", title = "M
   }
   group f_3 {
     label = t("f_3")
-    group f_3_1 {
+    field f_3_1 {
+      type = string
       field f_3_1_1 {
         type = string
         label = t("f_3.f_3_1.f_3_1_1")
@@ -57,7 +60,8 @@ form antenatal_visit_alc_tob_drug_screening_qa_en_s1 version = "1.0", title = "M
   }
   group f_4 {
     label = t("f_4")
-    group f_4_1 {
+    field f_4_1 {
+      type = string
       field f_4_1_1 {
         type = string
         label = t("f_4.f_4_1.f_4_1_1")
@@ -70,7 +74,8 @@ form antenatal_visit_alc_tob_drug_screening_qa_en_s1 version = "1.0", title = "M
   }
   group f_5 {
     label = t("f_5")
-    group f_5_1 {
+    field f_5_1 {
+      type = string
       field f_5_1_1 {
         type = string
         label = t("f_5.f_5_1.f_5_1_1")
@@ -87,14 +92,19 @@ form antenatal_visit_alc_tob_drug_screening_qa_en_s1 version = "1.0", title = "M
   }
   output {
     f_1.f_1_1.f_1_1_1: string
+    f_1.f_1_1: string
     f_2.f_2_1.f_2_1_1: string
     f_2.f_2_1.f_2_1_2: datetime
+    f_2.f_2_1: string
     f_3.f_3_1.f_3_1_1: string
     f_3.f_3_1.f_3_1_2: datetime
+    f_3.f_3_1: string
     f_4.f_4_1.f_4_1_1: string
     f_4.f_4_1.f_4_1_2: string
+    f_4.f_4_1: string
     f_5.f_5_1.f_5_1_1: string
     f_5.f_5_1.f_5_1_2: string
     f_5.f_5_1.f_5_1_3: datetime
+    f_5.f_5_1: string
   }
 }

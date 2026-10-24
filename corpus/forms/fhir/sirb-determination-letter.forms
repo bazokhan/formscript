@@ -72,13 +72,18 @@ form sirb_determination_letter_questionnaire_populate version = "1.0", title = "
   }
   group dl1 {
     label = t("dl1")
-    group dl1_1 {
+    field dl1_1 {
+      type = string
       label = t("dl1.dl1_1")
+      validate {
+        required
+      }
       section dl1_1_help {
         label = t("dl1.dl1_1.dl1_1_help")
       }
     }
-    group dl1_2 {
+    field dl1_2 {
+      type = string
       label = t("dl1.dl1_2")
       section dl1_2_help {
         label = t("dl1.dl1_2.dl1_2_help")
@@ -98,7 +103,8 @@ form sirb_determination_letter_questionnaire_populate version = "1.0", title = "
             required
           }
         }
-        group dl2_1_1_2 {
+        field dl2_1_1_2 {
+          type = integer
           label = t("dl2.dl2_1.dl2_1_1.dl2_1_1_2")
           section dl2_1_1_2_help {
             label = t("dl2.dl2_1.dl2_1_1.dl2_1_1_2.dl2_1_1_2_help")
@@ -123,25 +129,35 @@ form sirb_determination_letter_questionnaire_populate version = "1.0", title = "
   }
   group dl5 {
     label = t("dl5")
-    group dl5_1 {
+    field dl5_1 {
+      type = string
       label = t("dl5.dl5_1")
+      validate {
+        required
+      }
       section dl5_1_help {
         label = t("dl5.dl5_1.dl5_1_help")
       }
     }
-    group dl5_2 {
+    field dl5_2 {
+      type = string
       label = t("dl5.dl5_2")
+      validate {
+        required
+      }
       section dl5_2_help {
         label = t("dl5.dl5_2.dl5_2_help")
       }
     }
-    group dl5_4 {
+    field dl5_4 {
+      type = string
       label = t("dl5.dl5_4")
       section dl5_4_help {
         label = t("dl5.dl5_4.dl5_4_help")
       }
     }
-    group dl5_5 {
+    field dl5_5 {
+      type = string
       label = t("dl5.dl5_5")
       section dl5_5_help {
         label = t("dl5.dl5_5.dl5_5_help")
@@ -175,9 +191,13 @@ form sirb_determination_letter_questionnaire_populate version = "1.0", title = "
       field ExternalDataFor_dl7_5_1 {
         type = array(0..100) of string
         label = t("dl7.dl7_5.ExternalDataFor_dl7_5_1")
+        hidden = true
       }
-      group dl7_5_1 {
+      field dl7_5_1 {
+        type = string
         label = t("dl7.dl7_5.dl7_5_1")
+        value = dl7.dl7_5.ExternalDataFor_dl7_5_1
+        render = "select"
         section dl7_5_1_help {
           label = t("dl7.dl7_5.dl7_5_1.dl7_5_1_help")
         }
@@ -192,7 +212,8 @@ form sirb_determination_letter_questionnaire_populate version = "1.0", title = "
           required
         }
       }
-      group dl7_1_2 {
+      field dl7_1_2 {
+        type = integer
         label = t("dl7.dl7_1.dl7_1_2")
         section dl7_1_2_help {
           label = t("dl7.dl7_1.dl7_1_2.dl7_1_2_help")
@@ -204,25 +225,35 @@ form sirb_determination_letter_questionnaire_populate version = "1.0", title = "
     }
     group dl7_2 {
       label = t("dl7.dl7_2")
-      group dl7_2_1 {
+      field dl7_2_1 {
+        type = string
         label = t("dl7.dl7_2.dl7_2_1")
+        validate {
+          required
+        }
         section dl7_2_1_help {
           label = t("dl7.dl7_2.dl7_2_1.dl7_2_1_help")
         }
       }
-      group dl7_2_2 {
+      field dl7_2_2 {
+        type = string
         label = t("dl7.dl7_2.dl7_2_2")
+        validate {
+          required
+        }
         section dl7_2_2_help {
           label = t("dl7.dl7_2.dl7_2_2.dl7_2_2_help")
         }
       }
-      group dl7_2_4 {
+      field dl7_2_4 {
+        type = string
         label = t("dl7.dl7_2.dl7_2_4")
         section dl7_2_4_help {
           label = t("dl7.dl7_2.dl7_2_4.dl7_2_4_help")
         }
       }
-      group dl7_2_5 {
+      field dl7_2_5 {
+        type = string
         label = t("dl7.dl7_2.dl7_2_5")
         section dl7_2_5_help {
           label = t("dl7.dl7_2.dl7_2_5.dl7_2_5_help")
@@ -248,25 +279,35 @@ form sirb_determination_letter_questionnaire_populate version = "1.0", title = "
     section dl9_help {
       label = t("dl9.dl9_help")
     }
-    group dl9_1 {
+    field dl9_1 {
+      type = string
       label = t("dl9.dl9_1")
+      validate {
+        required
+      }
       section dl9_1_help {
         label = t("dl9.dl9_1.dl9_1_help")
       }
     }
-    group dl9_2 {
+    field dl9_2 {
+      type = string
       label = t("dl9.dl9_2")
+      validate {
+        required
+      }
       section dl9_2_help {
         label = t("dl9.dl9_2.dl9_2_help")
       }
     }
-    group dl9_4 {
+    field dl9_4 {
+      type = string
       label = t("dl9.dl9_4")
       section dl9_4_help {
         label = t("dl9.dl9_4.dl9_4_help")
       }
     }
-    group dl9_5 {
+    field dl9_5 {
+      type = string
       label = t("dl9.dl9_5")
       section dl9_5_help {
         label = t("dl9.dl9_5.dl9_5_help")
@@ -282,34 +323,56 @@ form sirb_determination_letter_questionnaire_populate version = "1.0", title = "
   }
   group ADMIN00 {
     label = t("ADMIN00")
+    hidden = true
     field ADMIN01 {
       type = string
       label = t("ADMIN00.ADMIN01")
+      hidden = true
       default = "dl"
     }
     field ADMIN02 {
       type = string
       label = t("ADMIN00.ADMIN02")
+      hidden = true
       default = "temporarily unavailable"
     }
     field ADMIN03 {
       type = string
       label = t("ADMIN00.ADMIN03")
+      hidden = true
       default = "temporarily unavailable"
     }
     field ADMIN04 {
       type = string
       label = t("ADMIN00.ADMIN04")
+      hidden = true
     }
   }
   output {
+    dl1.dl1_1: string
+    dl1.dl1_2: string
     dl2.dl2_1.dl2_1_1.dl2_1_1_1: string
+    dl2.dl2_1.dl2_1_1.dl2_1_1_2: integer
     dl2.dl2_2: enum("AR" = "Accepts Review", "DR" = "Denies Review")
+    dl5.dl5_1: string
+    dl5.dl5_2: string
+    dl5.dl5_4: string
+    dl5.dl5_5: string
     dl5.dl5_3: string
     dl11.dl11_1: string
     dl7.dl7_5.ExternalDataFor_dl7_5_1: array(0..100) of string
+    dl7.dl7_5.dl7_5_1: string
     dl7.dl7_1.dl7_1_1: string
+    dl7.dl7_1.dl7_1_2: integer
+    dl7.dl7_2.dl7_2_1: string
+    dl7.dl7_2.dl7_2_2: string
+    dl7.dl7_2.dl7_2_4: string
+    dl7.dl7_2.dl7_2_5: string
     dl7.dl7_2.dl7_2_3: string
+    dl9.dl9_1: string
+    dl9.dl9_2: string
+    dl9.dl9_4: string
+    dl9.dl9_5: string
     dl9.dl9_3: string
     ADMIN00.ADMIN01: string
     ADMIN00.ADMIN02: string

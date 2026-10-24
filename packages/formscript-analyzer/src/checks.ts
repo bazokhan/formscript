@@ -418,6 +418,17 @@ export class Analyzer {
     const has = (name: string): boolean => properties.has(name);
     const name = path.join('.');
 
+    // `hidden` is read statically (Spec-8.32), so its value must be a literal.
+    const hidden = this.attributeValue(statement.body, 'hidden');
+    if (hidden && (hidden.kind !== 'literal' || hidden.literalKind !== 'boolean')) {
+      this.report(
+        'E-PROP-08',
+        statement.span,
+        `'${name}' declares 'hidden', whose value must be a boolean literal`,
+        { path: name },
+      );
+    }
+
     if (kind === 'field' || kind === 'choice') {
       if (has('value') && has('default')) {
         this.report('E-CONFLICT-01', statement.span, `'${name}' declares both 'value' and 'default'`, {

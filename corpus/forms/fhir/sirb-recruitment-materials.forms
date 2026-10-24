@@ -247,13 +247,15 @@ form sirb_recruitment_materials_questionnaire_populate version = "1.0", title = 
   }
   group rm1 {
     label = t("rm1")
-    group rm1_1 {
+    field rm1_1 {
+      type = string
       label = t("rm1.rm1_1")
       section rm1_1_help {
         label = t("rm1.rm1_1.rm1_1_help")
       }
     }
-    group rm1_2 {
+    field rm1_2 {
+      type = string
       label = t("rm1.rm1_2")
       section rm1_2_help {
         label = t("rm1.rm1_2.rm1_2_help")
@@ -262,8 +264,13 @@ form sirb_recruitment_materials_questionnaire_populate version = "1.0", title = 
   }
   group rm9 {
     label = t("rm9")
-    group rm9_1 {
+    field rm9_1 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("rm9.rm9_1")
+      render = "select"
+      validate {
+        required
+      }
       section rm9_1_help {
         label = t("rm9.rm9_1.rm9_1_help")
       }
@@ -271,9 +278,14 @@ form sirb_recruitment_materials_questionnaire_populate version = "1.0", title = 
     field ExternalDataFor_rm9_2 {
       type = array(0..100) of string
       label = t("rm9.ExternalDataFor_rm9_2")
+      hidden = true
     }
-    group rm9_2 {
+    field rm9_2 {
+      type = string
       label = t("rm9.rm9_2")
+      when = rm9.rm9_1 == "N"
+      value = rm9.ExternalDataFor_rm9_2
+      render = "select"
       section rm9_2_help {
         label = t("rm9.rm9_2.rm9_2_help")
       }
@@ -315,25 +327,35 @@ form sirb_recruitment_materials_questionnaire_populate version = "1.0", title = 
     section rm3_help {
       label = t("rm3.rm3_help")
     }
-    group rm3_1 {
+    field rm3_1 {
+      type = string
       label = t("rm3.rm3_1")
+      validate {
+        required
+      }
       section rm3_1_help {
         label = t("rm3.rm3_1.rm3_1_help")
       }
     }
-    group rm3_3 {
+    field rm3_3 {
+      type = string
       label = t("rm3.rm3_3")
+      validate {
+        required
+      }
       section rm3_3_help {
         label = t("rm3.rm3_3.rm3_3_help")
       }
     }
-    group rm3_2 {
+    field rm3_2 {
+      type = string
       label = t("rm3.rm3_2")
       section rm3_2_help {
         label = t("rm3.rm3_2.rm3_2_help")
       }
     }
-    group rm3_4 {
+    field rm3_4 {
+      type = string
       label = t("rm3.rm3_4")
       section rm3_4_help {
         label = t("rm3.rm3_4.rm3_4_help")
@@ -353,484 +375,677 @@ form sirb_recruitment_materials_questionnaire_populate version = "1.0", title = 
         required
       }
     }
-    group rm4_2 {
+    field rm4_2 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("rm4.rm4_2")
       when = rm4.rm4_1 == "Y"
+      render = "select"
       section rm4_2_help {
         label = t("rm4.rm4_2.rm4_2_help")
       }
     }
     group rm4_3 {
       label = t("rm4.rm4_3")
+      when = rm4.rm4_2 == "Y"
       section rm4_3_help {
         label = t("rm4.rm4_3.rm4_3_help")
       }
-      group rm4_3_1 {
+      field rm4_3_1 {
+        type = boolean
         label = t("rm4.rm4_3.rm4_3_1")
+        render = "checkbox"
         section rm4_3_1_help {
           label = t("rm4.rm4_3.rm4_3_1.rm4_3_1_help")
         }
       }
-      group rm4_3_2 {
+      field rm4_3_2 {
+        type = string
         label = t("rm4.rm4_3.rm4_3_2")
+        when = rm4.rm4_3.rm4_3_1 == true
+        render = "textarea"
         section rm4_3_2_help {
           label = t("rm4.rm4_3.rm4_3_2.rm4_3_2_help")
         }
       }
-      group rm4_3_3 {
+      field rm4_3_3 {
+        type = boolean
         label = t("rm4.rm4_3.rm4_3_3")
+        render = "checkbox"
         section rm4_3_3_help {
           label = t("rm4.rm4_3.rm4_3_3.rm4_3_3_help")
         }
       }
-      group rm4_3_4 {
+      field rm4_3_4 {
+        type = string
         label = t("rm4.rm4_3.rm4_3_4")
+        when = rm4.rm4_3.rm4_3_3 == true
+        render = "textarea"
         section rm4_3_4_help {
           label = t("rm4.rm4_3.rm4_3_4.rm4_3_4_help")
         }
       }
-      group rm4_3_5 {
+      field rm4_3_5 {
+        type = boolean
         label = t("rm4.rm4_3.rm4_3_5")
+        render = "checkbox"
         section rm4_3_5_help {
           label = t("rm4.rm4_3.rm4_3_5.rm4_3_5_help")
         }
       }
-      group rm4_3_6 {
+      field rm4_3_6 {
+        type = string
         label = t("rm4.rm4_3.rm4_3_6")
+        when = rm4.rm4_3.rm4_3_5 == true
+        render = "textarea"
         section rm4_3_6_help {
           label = t("rm4.rm4_3.rm4_3_6.rm4_3_6_help")
         }
       }
-      group rm4_3_7 {
+      field rm4_3_7 {
+        type = boolean
         label = t("rm4.rm4_3.rm4_3_7")
+        render = "checkbox"
         section rm4_3_7_help {
           label = t("rm4.rm4_3.rm4_3_7.rm4_3_7_help")
         }
       }
-      group rm4_3_8 {
+      field rm4_3_8 {
+        type = string
         label = t("rm4.rm4_3.rm4_3_8")
+        when = rm4.rm4_3.rm4_3_7 == true
+        render = "textarea"
         section rm4_3_8_help {
           label = t("rm4.rm4_3.rm4_3_8.rm4_3_8_help")
         }
       }
     }
-    group rm4_4 {
+    field rm4_4 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("rm4.rm4_4")
       when = rm4.rm4_1 == "Y"
+      render = "select"
       section rm4_4_help {
         label = t("rm4.rm4_4.rm4_4_help")
       }
     }
     group rm4_5 {
       label = t("rm4.rm4_5")
-      group rm4_5_1 {
+      when = rm4.rm4_4 == "Y"
+      field rm4_5_1 {
+        type = boolean
         label = t("rm4.rm4_5.rm4_5_1")
+        render = "checkbox"
         section rm4_5_1_help {
           label = t("rm4.rm4_5.rm4_5_1.rm4_5_1_help")
         }
       }
-      group rm4_5_2 {
+      field rm4_5_2 {
+        type = string
         label = t("rm4.rm4_5.rm4_5_2")
+        when = rm4.rm4_5.rm4_5_1 == true
+        render = "textarea"
         section rm4_5_2_help {
           label = t("rm4.rm4_5.rm4_5_2.rm4_5_2_help")
         }
       }
-      group rm4_5_3 {
+      field rm4_5_3 {
+        type = boolean
         label = t("rm4.rm4_5.rm4_5_3")
+        render = "checkbox"
         section rm4_5_3_help {
           label = t("rm4.rm4_5.rm4_5_3.rm4_5_3_help")
         }
       }
-      group rm4_5_4 {
+      field rm4_5_4 {
+        type = string
         label = t("rm4.rm4_5.rm4_5_4")
+        when = rm4.rm4_5.rm4_5_3 == true
+        render = "textarea"
         section rm4_5_4_help {
           label = t("rm4.rm4_5.rm4_5_4.rm4_5_4_help")
         }
       }
-      group rm4_5_5 {
+      field rm4_5_5 {
+        type = boolean
         label = t("rm4.rm4_5.rm4_5_5")
+        render = "checkbox"
         section rm4_5_5_help {
           label = t("rm4.rm4_5.rm4_5_5.rm4_5_5_help")
         }
       }
-      group rm4_5_6 {
+      field rm4_5_6 {
+        type = string
         label = t("rm4.rm4_5.rm4_5_6")
+        when = rm4.rm4_5.rm4_5_5 == true
+        render = "textarea"
         section rm4_5_6_help {
           label = t("rm4.rm4_5.rm4_5_6.rm4_5_6_help")
         }
       }
-      group rm4_5_7 {
+      field rm4_5_7 {
+        type = boolean
         label = t("rm4.rm4_5.rm4_5_7")
+        render = "checkbox"
         section rm4_5_7_help {
           label = t("rm4.rm4_5.rm4_5_7.rm4_5_7_help")
         }
       }
-      group rm4_5_8 {
+      field rm4_5_8 {
+        type = string
         label = t("rm4.rm4_5.rm4_5_8")
+        when = rm4.rm4_5.rm4_5_7 == true
+        render = "textarea"
         section rm4_5_8_help {
           label = t("rm4.rm4_5.rm4_5_8.rm4_5_8_help")
         }
       }
-      group rm4_5_9 {
+      field rm4_5_9 {
+        type = boolean
         label = t("rm4.rm4_5.rm4_5_9")
+        render = "checkbox"
         section rm4_5_9_help {
           label = t("rm4.rm4_5.rm4_5_9.rm4_5_9_help")
         }
       }
-      group rm4_5_10 {
+      field rm4_5_10 {
+        type = string
         label = t("rm4.rm4_5.rm4_5_10")
+        when = rm4.rm4_5.rm4_5_9 == true
+        render = "textarea"
         section rm4_5_10_help {
           label = t("rm4.rm4_5.rm4_5_10.rm4_5_10_help")
         }
       }
-      group rm4_5_11 {
+      field rm4_5_11 {
+        type = boolean
         label = t("rm4.rm4_5.rm4_5_11")
+        render = "checkbox"
         section rm4_5_11_help {
           label = t("rm4.rm4_5.rm4_5_11.rm4_5_11_help")
         }
       }
-      group rm4_5_12 {
+      field rm4_5_12 {
+        type = string
         label = t("rm4.rm4_5.rm4_5_12")
+        when = rm4.rm4_5.rm4_5_11 == true
+        render = "textarea"
         section rm4_5_12_help {
           label = t("rm4.rm4_5.rm4_5_12.rm4_5_12_help")
         }
       }
-      group rm4_5_13 {
+      field rm4_5_13 {
+        type = boolean
         label = t("rm4.rm4_5.rm4_5_13")
+        render = "checkbox"
         section rm4_5_13_help {
           label = t("rm4.rm4_5.rm4_5_13.rm4_5_13_help")
         }
       }
-      group rm4_5_14 {
+      field rm4_5_14 {
+        type = string
         label = t("rm4.rm4_5.rm4_5_14")
+        when = rm4.rm4_5.rm4_5_13 == true
+        render = "textarea"
         section rm4_5_14_help {
           label = t("rm4.rm4_5.rm4_5_14.rm4_5_14_help")
         }
       }
-      group rm4_5_15 {
+      field rm4_5_15 {
+        type = boolean
         label = t("rm4.rm4_5.rm4_5_15")
+        render = "checkbox"
         section rm4_5_15_help {
           label = t("rm4.rm4_5.rm4_5_15.rm4_5_15_help")
         }
       }
-      group rm4_5_16 {
+      field rm4_5_16 {
+        type = string
         label = t("rm4.rm4_5.rm4_5_16")
+        when = rm4.rm4_5.rm4_5_15 == true
+        render = "textarea"
         section rm4_5_16_help {
           label = t("rm4.rm4_5.rm4_5_16.rm4_5_16_help")
         }
       }
-      group rm4_5_17 {
+      field rm4_5_17 {
+        type = boolean
         label = t("rm4.rm4_5.rm4_5_17")
+        render = "checkbox"
         section rm4_5_17_help {
           label = t("rm4.rm4_5.rm4_5_17.rm4_5_17_help")
         }
       }
-      group rm4_5_18 {
+      field rm4_5_18 {
+        type = string
         label = t("rm4.rm4_5.rm4_5_18")
+        when = rm4.rm4_5.rm4_5_17 == true
+        render = "textarea"
         section rm4_5_18_help {
           label = t("rm4.rm4_5.rm4_5_18.rm4_5_18_help")
         }
       }
     }
-    group rm4_6 {
+    field rm4_6 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("rm4.rm4_6")
       when = rm4.rm4_1 == "Y"
+      render = "select"
       section rm4_6_help {
         label = t("rm4.rm4_6.rm4_6_help")
       }
     }
     group rm4_7 {
       label = t("rm4.rm4_7")
-      group rm4_7_1 {
+      when = rm4.rm4_6 == "Y"
+      field rm4_7_1 {
+        type = boolean
         label = t("rm4.rm4_7.rm4_7_1")
+        render = "checkbox"
         section rm4_7_1_help {
           label = t("rm4.rm4_7.rm4_7_1.rm4_7_1_help")
         }
       }
-      group rm4_7_2 {
+      field rm4_7_2 {
+        type = string
         label = t("rm4.rm4_7.rm4_7_2")
+        when = rm4.rm4_7.rm4_7_1 == true
+        render = "textarea"
         section rm4_7_2_help {
           label = t("rm4.rm4_7.rm4_7_2.rm4_7_2_help")
         }
       }
-      group rm4_7_3 {
+      field rm4_7_3 {
+        type = boolean
         label = t("rm4.rm4_7.rm4_7_3")
+        render = "checkbox"
         section rm4_7_3_help {
           label = t("rm4.rm4_7.rm4_7_3.rm4_7_3_help")
         }
       }
-      group rm4_7_4 {
+      field rm4_7_4 {
+        type = string
         label = t("rm4.rm4_7.rm4_7_4")
+        when = rm4.rm4_7.rm4_7_3 == true
+        render = "textarea"
         section rm4_7_4_help {
           label = t("rm4.rm4_7.rm4_7_4.rm4_7_4_help")
         }
       }
-      group rm4_7_5 {
+      field rm4_7_5 {
+        type = boolean
         label = t("rm4.rm4_7.rm4_7_5")
+        render = "checkbox"
         section rm4_7_5_help {
           label = t("rm4.rm4_7.rm4_7_5.rm4_7_5_help")
         }
       }
-      group rm4_7_6 {
+      field rm4_7_6 {
+        type = string
         label = t("rm4.rm4_7.rm4_7_6")
+        when = rm4.rm4_7.rm4_7_5 == true
+        render = "textarea"
         section rm4_7_6_help {
           label = t("rm4.rm4_7.rm4_7_6.rm4_7_6_help")
         }
       }
-      group rm4_7_7 {
+      field rm4_7_7 {
+        type = boolean
         label = t("rm4.rm4_7.rm4_7_7")
+        render = "checkbox"
         section rm4_7_7_help {
           label = t("rm4.rm4_7.rm4_7_7.rm4_7_7_help")
         }
       }
-      group rm4_7_8 {
+      field rm4_7_8 {
+        type = string
         label = t("rm4.rm4_7.rm4_7_8")
+        when = rm4.rm4_7.rm4_7_7 == true
+        render = "textarea"
         section rm4_7_8_help {
           label = t("rm4.rm4_7.rm4_7_8.rm4_7_8_help")
         }
       }
-      group rm4_7_11 {
+      field rm4_7_11 {
+        type = boolean
         label = t("rm4.rm4_7.rm4_7_11")
+        render = "checkbox"
         section rm4_7_11_help {
           label = t("rm4.rm4_7.rm4_7_11.rm4_7_11_help")
         }
       }
-      group rm4_7_12 {
+      field rm4_7_12 {
+        type = string
         label = t("rm4.rm4_7.rm4_7_12")
+        when = rm4.rm4_7.rm4_7_11 == true
+        render = "textarea"
         section rm4_7_12_help {
           label = t("rm4.rm4_7.rm4_7_12.rm4_7_12_help")
         }
       }
-      group rm4_7_13 {
+      field rm4_7_13 {
+        type = boolean
         label = t("rm4.rm4_7.rm4_7_13")
+        render = "checkbox"
         section rm4_7_13_help {
           label = t("rm4.rm4_7.rm4_7_13.rm4_7_13_help")
         }
       }
-      group rm4_7_14 {
+      field rm4_7_14 {
+        type = string
         label = t("rm4.rm4_7.rm4_7_14")
+        when = rm4.rm4_7.rm4_7_13 == true
+        render = "textarea"
         section rm4_7_14_help {
           label = t("rm4.rm4_7.rm4_7_14.rm4_7_14_help")
         }
       }
-      group rm4_7_15 {
+      field rm4_7_15 {
+        type = boolean
         label = t("rm4.rm4_7.rm4_7_15")
+        render = "checkbox"
         section rm4_7_15_help {
           label = t("rm4.rm4_7.rm4_7_15.rm4_7_15_help")
         }
       }
-      group rm4_7_16 {
+      field rm4_7_16 {
+        type = string
         label = t("rm4.rm4_7.rm4_7_16")
+        when = rm4.rm4_7.rm4_7_15 == true
+        render = "textarea"
         section rm4_7_16_help {
           label = t("rm4.rm4_7.rm4_7_16.rm4_7_16_help")
         }
       }
-      group rm4_7_17 {
+      field rm4_7_17 {
+        type = boolean
         label = t("rm4.rm4_7.rm4_7_17")
+        render = "checkbox"
         section rm4_7_17_help {
           label = t("rm4.rm4_7.rm4_7_17.rm4_7_17_help")
         }
       }
-      group rm4_7_18 {
+      field rm4_7_18 {
+        type = string
         label = t("rm4.rm4_7.rm4_7_18")
+        when = rm4.rm4_7.rm4_7_17 == true
+        render = "textarea"
         section rm4_7_18_help {
           label = t("rm4.rm4_7.rm4_7_18.rm4_7_18_help")
         }
       }
-      group rm4_7_19 {
+      field rm4_7_19 {
+        type = boolean
         label = t("rm4.rm4_7.rm4_7_19")
+        render = "checkbox"
         section rm4_7_19_help {
           label = t("rm4.rm4_7.rm4_7_19.rm4_7_19_help")
         }
       }
-      group rm4_7_20 {
+      field rm4_7_20 {
+        type = string
         label = t("rm4.rm4_7.rm4_7_20")
+        when = rm4.rm4_7.rm4_7_19 == true
+        render = "textarea"
         section rm4_7_20_help {
           label = t("rm4.rm4_7.rm4_7_20.rm4_7_20_help")
         }
       }
-      group rm4_7_21 {
+      field rm4_7_21 {
+        type = boolean
         label = t("rm4.rm4_7.rm4_7_21")
+        render = "checkbox"
         section rm4_7_21_help {
           label = t("rm4.rm4_7.rm4_7_21.rm4_7_21_help")
         }
       }
-      group rm4_7_22 {
+      field rm4_7_22 {
+        type = string
         label = t("rm4.rm4_7.rm4_7_22")
+        when = rm4.rm4_7.rm4_7_21 == true
+        render = "textarea"
         section rm4_7_22_help {
           label = t("rm4.rm4_7.rm4_7_22.rm4_7_22_help")
         }
       }
     }
-    group rm4_8 {
+    field rm4_8 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("rm4.rm4_8")
       when = rm4.rm4_1 == "Y"
+      render = "select"
       section rm4_8_help {
         label = t("rm4.rm4_8.rm4_8_help")
       }
     }
     group rm4_9 {
       label = t("rm4.rm4_9")
-      group rm4_9_1 {
+      when = rm4.rm4_8 == "Y"
+      field rm4_9_1 {
+        type = boolean
         label = t("rm4.rm4_9.rm4_9_1")
+        render = "checkbox"
         section rm4_9_1_help {
           label = t("rm4.rm4_9.rm4_9_1.rm4_9_1_help")
         }
       }
-      group rm4_9_2 {
+      field rm4_9_2 {
+        type = string
         label = t("rm4.rm4_9.rm4_9_2")
+        when = rm4.rm4_9.rm4_9_1 == true
+        render = "textarea"
         section rm4_9_2_help {
           label = t("rm4.rm4_9.rm4_9_2.rm4_9_2_help")
         }
       }
-      group rm4_9_3 {
+      field rm4_9_3 {
+        type = boolean
         label = t("rm4.rm4_9.rm4_9_3")
+        render = "checkbox"
         section rm4_9_3_help {
           label = t("rm4.rm4_9.rm4_9_3.rm4_9_3_help")
         }
       }
-      group rm4_9_4 {
+      field rm4_9_4 {
+        type = string
         label = t("rm4.rm4_9.rm4_9_4")
+        when = rm4.rm4_9.rm4_9_3 == true
+        render = "textarea"
         section rm4_9_4_help {
           label = t("rm4.rm4_9.rm4_9_4.rm4_9_4_help")
         }
       }
-      group rm4_9_5 {
+      field rm4_9_5 {
+        type = boolean
         label = t("rm4.rm4_9.rm4_9_5")
+        render = "checkbox"
         section rm4_9_5_help {
           label = t("rm4.rm4_9.rm4_9_5.rm4_9_5_help")
         }
       }
-      group rm4_9_6 {
+      field rm4_9_6 {
+        type = string
         label = t("rm4.rm4_9.rm4_9_6")
+        when = rm4.rm4_9.rm4_9_5 == true
+        render = "textarea"
         section rm4_9_6_help {
           label = t("rm4.rm4_9.rm4_9_6.rm4_9_6_help")
         }
       }
     }
-    group rm4_10 {
+    field rm4_10 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("rm4.rm4_10")
       when = rm4.rm4_1 == "Y"
+      render = "select"
       section rm4_10_help {
         label = t("rm4.rm4_10.rm4_10_help")
       }
     }
     group rm4_11 {
       label = t("rm4.rm4_11")
-      group rm4_11_1 {
+      when = rm4.rm4_10 == "Y"
+      field rm4_11_1 {
+        type = boolean
         label = t("rm4.rm4_11.rm4_11_1")
+        render = "checkbox"
         section rm4_11_1_help {
           label = t("rm4.rm4_11.rm4_11_1.rm4_11_1_help")
         }
       }
-      group rm4_11_2 {
+      field rm4_11_2 {
+        type = string
         label = t("rm4.rm4_11.rm4_11_2")
+        when = rm4.rm4_11.rm4_11_1 == true
+        render = "textarea"
         section rm4_11_2_help {
           label = t("rm4.rm4_11.rm4_11_2.rm4_11_2_help")
         }
       }
-      group rm4_11_3 {
+      field rm4_11_3 {
+        type = boolean
         label = t("rm4.rm4_11.rm4_11_3")
+        render = "checkbox"
         section rm4_11_3_help {
           label = t("rm4.rm4_11.rm4_11_3.rm4_11_3_help")
         }
       }
-      group rm4_11_4 {
+      field rm4_11_4 {
+        type = string
         label = t("rm4.rm4_11.rm4_11_4")
+        when = rm4.rm4_11.rm4_11_3 == true
+        render = "textarea"
         section rm4_11_4_help {
           label = t("rm4.rm4_11.rm4_11_4.rm4_11_4_help")
         }
       }
-      group rm4_11_5 {
+      field rm4_11_5 {
+        type = boolean
         label = t("rm4.rm4_11.rm4_11_5")
+        render = "checkbox"
         section rm4_11_5_help {
           label = t("rm4.rm4_11.rm4_11_5.rm4_11_5_help")
         }
       }
-      group rm4_11_6 {
+      field rm4_11_6 {
+        type = string
         label = t("rm4.rm4_11.rm4_11_6")
+        when = rm4.rm4_11.rm4_11_5 == true
+        render = "textarea"
         section rm4_11_6_help {
           label = t("rm4.rm4_11.rm4_11_6.rm4_11_6_help")
         }
       }
-      group rm4_11_7 {
+      field rm4_11_7 {
+        type = boolean
         label = t("rm4.rm4_11.rm4_11_7")
+        render = "checkbox"
         section rm4_11_7_help {
           label = t("rm4.rm4_11.rm4_11_7.rm4_11_7_help")
         }
       }
-      group rm4_11_8 {
+      field rm4_11_8 {
+        type = string
         label = t("rm4.rm4_11.rm4_11_8")
+        when = rm4.rm4_11.rm4_11_7 == true
+        render = "textarea"
         section rm4_11_8_help {
           label = t("rm4.rm4_11.rm4_11_8.rm4_11_8_help")
         }
       }
-      group rm4_11_9 {
+      field rm4_11_9 {
+        type = boolean
         label = t("rm4.rm4_11.rm4_11_9")
+        render = "checkbox"
         section rm4_11_9_help {
           label = t("rm4.rm4_11.rm4_11_9.rm4_11_9_help")
         }
       }
-      group rm4_11_10 {
+      field rm4_11_10 {
+        type = string
         label = t("rm4.rm4_11.rm4_11_10")
+        when = rm4.rm4_11.rm4_11_9 == true
+        render = "textarea"
         section rm4_11_10_help {
           label = t("rm4.rm4_11.rm4_11_10.rm4_11_10_help")
         }
       }
     }
-    group rm4_12 {
+    field rm4_12 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("rm4.rm4_12")
       when = rm4.rm4_1 == "Y"
+      render = "select"
       section rm4_12_help {
         label = t("rm4.rm4_12.rm4_12_help")
       }
     }
     group rm4_13 {
       label = t("rm4.rm4_13")
-      group rm4_13_1 {
+      when = rm4.rm4_12 == "Y"
+      field rm4_13_1 {
+        type = boolean
         label = t("rm4.rm4_13.rm4_13_1")
+        render = "checkbox"
         section rm4_13_1_help {
           label = t("rm4.rm4_13.rm4_13_1.rm4_13_1_help")
         }
       }
-      group rm4_13_2 {
+      field rm4_13_2 {
+        type = string
         label = t("rm4.rm4_13.rm4_13_2")
+        when = rm4.rm4_13.rm4_13_1 == true
+        render = "textarea"
         section rm4_13_2_help {
           label = t("rm4.rm4_13.rm4_13_2.rm4_13_2_help")
         }
       }
-      group rm4_13_3 {
+      field rm4_13_3 {
+        type = boolean
         label = t("rm4.rm4_13.rm4_13_3")
+        render = "checkbox"
         section rm4_13_3_help {
           label = t("rm4.rm4_13.rm4_13_3.rm4_13_3_help")
         }
       }
-      group rm4_13_4 {
+      field rm4_13_4 {
+        type = string
         label = t("rm4.rm4_13.rm4_13_4")
+        when = rm4.rm4_13.rm4_13_3 == true
+        render = "textarea"
         section rm4_13_4_help {
           label = t("rm4.rm4_13.rm4_13_4.rm4_13_4_help")
         }
       }
-      group rm4_13_5 {
+      field rm4_13_5 {
+        type = boolean
         label = t("rm4.rm4_13.rm4_13_5")
+        render = "checkbox"
         section rm4_13_5_help {
           label = t("rm4.rm4_13.rm4_13_5.rm4_13_5_help")
         }
       }
-      group rm4_13_6 {
+      field rm4_13_6 {
+        type = string
         label = t("rm4.rm4_13.rm4_13_6")
+        when = rm4.rm4_13.rm4_13_5 == true
+        render = "textarea"
         section rm4_13_6_help {
           label = t("rm4.rm4_13.rm4_13_6.rm4_13_6_help")
         }
       }
-      group rm4_13_7 {
+      field rm4_13_7 {
+        type = boolean
         label = t("rm4.rm4_13.rm4_13_7")
+        render = "checkbox"
         section rm4_13_7_help {
           label = t("rm4.rm4_13.rm4_13_7.rm4_13_7_help")
         }
       }
-      group rm4_13_8 {
+      field rm4_13_8 {
+        type = string
         label = t("rm4.rm4_13.rm4_13_8")
+        when = rm4.rm4_13.rm4_13_7 == true
+        render = "textarea"
         section rm4_13_8_help {
           label = t("rm4.rm4_13.rm4_13_8.rm4_13_8_help")
         }
@@ -838,7 +1053,7 @@ form sirb_recruitment_materials_questionnaire_populate version = "1.0", title = 
     }
     repeat rm4_33 {
       label = t("rm4.rm4_33")
-      max = 100
+      when = rm4.rm4_2 == "Y"
       field rm4_33_1 {
         type = string
         label = t("rm4.rm4_33.rm4_33_1")
@@ -850,7 +1065,7 @@ form sirb_recruitment_materials_questionnaire_populate version = "1.0", title = 
     }
     repeat rm4_35 {
       label = t("rm4.rm4_35")
-      max = 100
+      when = rm4.rm4_4 == "Y"
       field rm4_35_1 {
         type = string
         label = t("rm4.rm4_35.rm4_35_1")
@@ -862,7 +1077,7 @@ form sirb_recruitment_materials_questionnaire_populate version = "1.0", title = 
     }
     repeat rm4_37 {
       label = t("rm4.rm4_37")
-      max = 100
+      when = rm4.rm4_6 == "Y"
       field rm4_37_1 {
         type = string
         label = t("rm4.rm4_37.rm4_37_1")
@@ -874,7 +1089,7 @@ form sirb_recruitment_materials_questionnaire_populate version = "1.0", title = 
     }
     repeat rm4_39 {
       label = t("rm4.rm4_39")
-      max = 100
+      when = rm4.rm4_8 == "Y"
       field rm4_39_1 {
         type = string
         label = t("rm4.rm4_39.rm4_39_1")
@@ -886,7 +1101,7 @@ form sirb_recruitment_materials_questionnaire_populate version = "1.0", title = 
     }
     repeat rm4_41 {
       label = t("rm4.rm4_41")
-      max = 100
+      when = rm4.rm4_10 == "Y"
       field rm4_41_1 {
         type = string
         label = t("rm4.rm4_41.rm4_41_1")
@@ -898,7 +1113,7 @@ form sirb_recruitment_materials_questionnaire_populate version = "1.0", title = 
     }
     repeat rm4_43 {
       label = t("rm4.rm4_43")
-      max = 100
+      when = rm4.rm4_12 == "Y"
       field rm4_43_1 {
         type = string
         label = t("rm4.rm4_43.rm4_43_1")
@@ -943,7 +1158,7 @@ form sirb_recruitment_materials_questionnaire_populate version = "1.0", title = 
       render = "textarea"
     }
     field rm7_3 {
-      type = array(0..100) of enum("PHONECALL" = "Telephone calls", "VM" = "Voice mail and telephone voice messages", "VC" = "Video Conferencing", "EMAIL" = "Email", "TXT" = "Text messages/texting", "EHPRTL" = "eHealth Portal messaging")
+      type = array(0..100) of string
       label = t("rm7.rm7_3")
       render = "checkbox"
       validate {
@@ -952,7 +1167,6 @@ form sirb_recruitment_materials_questionnaire_populate version = "1.0", title = 
     }
     repeat rm7_4 {
       label = t("rm7.rm7_4")
-      max = 100
       when = any(answer in rm7.rm7_3, answer == "PHONECALL")
       field rm7_4_1 {
         type = string
@@ -965,7 +1179,6 @@ form sirb_recruitment_materials_questionnaire_populate version = "1.0", title = 
     }
     repeat rm7_5 {
       label = t("rm7.rm7_5")
-      max = 100
       when = any(answer in rm7.rm7_3, answer == "VM")
       field rm7_5_1 {
         type = string
@@ -978,7 +1191,6 @@ form sirb_recruitment_materials_questionnaire_populate version = "1.0", title = 
     }
     repeat rm7_6 {
       label = t("rm7.rm7_6")
-      max = 100
       when = any(answer in rm7.rm7_3, answer == "VC")
       field rm7_6_1 {
         type = string
@@ -991,7 +1203,6 @@ form sirb_recruitment_materials_questionnaire_populate version = "1.0", title = 
     }
     repeat rm7_7 {
       label = t("rm7.rm7_7")
-      max = 100
       when = any(answer in rm7.rm7_3, answer == "EMAIL")
       field rm7_7_1 {
         type = string
@@ -1004,7 +1215,6 @@ form sirb_recruitment_materials_questionnaire_populate version = "1.0", title = 
     }
     repeat rm7_8 {
       label = t("rm7.rm7_8")
-      max = 100
       when = any(answer in rm7.rm7_3, answer == "TXT")
       field rm7_8_1 {
         type = string
@@ -1017,7 +1227,6 @@ form sirb_recruitment_materials_questionnaire_populate version = "1.0", title = 
     }
     repeat rm7_9 {
       label = t("rm7.rm7_9")
-      max = 100
       when = any(answer in rm7.rm7_3, answer == "EHPRTL")
       field rm7_9_1 {
         type = string
@@ -1030,7 +1239,6 @@ form sirb_recruitment_materials_questionnaire_populate version = "1.0", title = 
     }
     repeat rm7_10 {
       label = t("rm7.rm7_10")
-      max = 100
       when = !isEmpty(rm7.rm7_3)
       field rm7_10_1 {
         type = string
@@ -1044,33 +1252,122 @@ form sirb_recruitment_materials_questionnaire_populate version = "1.0", title = 
   }
   group ADMIN00 {
     label = t("ADMIN00")
+    hidden = true
     field ADMIN01 {
       type = string
       label = t("ADMIN00.ADMIN01")
+      hidden = true
       default = "rm"
     }
     field ADMIN02 {
       type = string
       label = t("ADMIN00.ADMIN02")
+      hidden = true
       default = "temporarily unavailable"
     }
     field ADMIN03 {
       type = string
       label = t("ADMIN00.ADMIN03")
+      hidden = true
       default = "temporarily unavailable"
     }
     field ADMIN04 {
       type = string
       label = t("ADMIN00.ADMIN04")
+      hidden = true
     }
   }
   output {
+    rm1.rm1_1: string
+    rm1.rm1_2: string
+    rm9.rm9_1: enum("Y" = "Yes", "N" = "No")
     rm9.ExternalDataFor_rm9_2: array(0..100) of string
+    rm9.rm9_2: string
     rm2.rm2_1: string
     rm2.rm2_2: string
     rm2.rm2_3: string
     rm2.rm2_4: string
+    rm3.rm3_1: string
+    rm3.rm3_3: string
+    rm3.rm3_2: string
+    rm3.rm3_4: string
     rm4.rm4_1: enum("Y" = "Yes", "N" = "No")
+    rm4.rm4_2: enum("Y" = "Yes", "N" = "No")
+    rm4.rm4_3.rm4_3_1: boolean
+    rm4.rm4_3.rm4_3_2: string
+    rm4.rm4_3.rm4_3_3: boolean
+    rm4.rm4_3.rm4_3_4: string
+    rm4.rm4_3.rm4_3_5: boolean
+    rm4.rm4_3.rm4_3_6: string
+    rm4.rm4_3.rm4_3_7: boolean
+    rm4.rm4_3.rm4_3_8: string
+    rm4.rm4_4: enum("Y" = "Yes", "N" = "No")
+    rm4.rm4_5.rm4_5_1: boolean
+    rm4.rm4_5.rm4_5_2: string
+    rm4.rm4_5.rm4_5_3: boolean
+    rm4.rm4_5.rm4_5_4: string
+    rm4.rm4_5.rm4_5_5: boolean
+    rm4.rm4_5.rm4_5_6: string
+    rm4.rm4_5.rm4_5_7: boolean
+    rm4.rm4_5.rm4_5_8: string
+    rm4.rm4_5.rm4_5_9: boolean
+    rm4.rm4_5.rm4_5_10: string
+    rm4.rm4_5.rm4_5_11: boolean
+    rm4.rm4_5.rm4_5_12: string
+    rm4.rm4_5.rm4_5_13: boolean
+    rm4.rm4_5.rm4_5_14: string
+    rm4.rm4_5.rm4_5_15: boolean
+    rm4.rm4_5.rm4_5_16: string
+    rm4.rm4_5.rm4_5_17: boolean
+    rm4.rm4_5.rm4_5_18: string
+    rm4.rm4_6: enum("Y" = "Yes", "N" = "No")
+    rm4.rm4_7.rm4_7_1: boolean
+    rm4.rm4_7.rm4_7_2: string
+    rm4.rm4_7.rm4_7_3: boolean
+    rm4.rm4_7.rm4_7_4: string
+    rm4.rm4_7.rm4_7_5: boolean
+    rm4.rm4_7.rm4_7_6: string
+    rm4.rm4_7.rm4_7_7: boolean
+    rm4.rm4_7.rm4_7_8: string
+    rm4.rm4_7.rm4_7_11: boolean
+    rm4.rm4_7.rm4_7_12: string
+    rm4.rm4_7.rm4_7_13: boolean
+    rm4.rm4_7.rm4_7_14: string
+    rm4.rm4_7.rm4_7_15: boolean
+    rm4.rm4_7.rm4_7_16: string
+    rm4.rm4_7.rm4_7_17: boolean
+    rm4.rm4_7.rm4_7_18: string
+    rm4.rm4_7.rm4_7_19: boolean
+    rm4.rm4_7.rm4_7_20: string
+    rm4.rm4_7.rm4_7_21: boolean
+    rm4.rm4_7.rm4_7_22: string
+    rm4.rm4_8: enum("Y" = "Yes", "N" = "No")
+    rm4.rm4_9.rm4_9_1: boolean
+    rm4.rm4_9.rm4_9_2: string
+    rm4.rm4_9.rm4_9_3: boolean
+    rm4.rm4_9.rm4_9_4: string
+    rm4.rm4_9.rm4_9_5: boolean
+    rm4.rm4_9.rm4_9_6: string
+    rm4.rm4_10: enum("Y" = "Yes", "N" = "No")
+    rm4.rm4_11.rm4_11_1: boolean
+    rm4.rm4_11.rm4_11_2: string
+    rm4.rm4_11.rm4_11_3: boolean
+    rm4.rm4_11.rm4_11_4: string
+    rm4.rm4_11.rm4_11_5: boolean
+    rm4.rm4_11.rm4_11_6: string
+    rm4.rm4_11.rm4_11_7: boolean
+    rm4.rm4_11.rm4_11_8: string
+    rm4.rm4_11.rm4_11_9: boolean
+    rm4.rm4_11.rm4_11_10: string
+    rm4.rm4_12: enum("Y" = "Yes", "N" = "No")
+    rm4.rm4_13.rm4_13_1: boolean
+    rm4.rm4_13.rm4_13_2: string
+    rm4.rm4_13.rm4_13_3: boolean
+    rm4.rm4_13.rm4_13_4: string
+    rm4.rm4_13.rm4_13_5: boolean
+    rm4.rm4_13.rm4_13_6: string
+    rm4.rm4_13.rm4_13_7: boolean
+    rm4.rm4_13.rm4_13_8: string
     rm4.rm4_33: array
     rm4.rm4_35: array
     rm4.rm4_37: array
@@ -1082,7 +1379,7 @@ form sirb_recruitment_materials_questionnaire_populate version = "1.0", title = 
     rm6.rm6_3: enum("Y" = "Yes", "N" = "No")
     rm7.rm7_1: string
     rm7.rm7_2: string
-    rm7.rm7_3: array(0..100) of enum("PHONECALL" = "Telephone calls", "VM" = "Voice mail and telephone voice messages", "VC" = "Video Conferencing", "EMAIL" = "Email", "TXT" = "Text messages/texting", "EHPRTL" = "eHealth Portal messaging")
+    rm7.rm7_3: array(0..100) of string
     rm7.rm7_4: array
     rm7.rm7_5: array
     rm7.rm7_6: array

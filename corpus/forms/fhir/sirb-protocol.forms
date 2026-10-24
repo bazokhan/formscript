@@ -42,6 +42,7 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
     "p1.p1_7.p1_7_help": "Person(s) designated as the lead PI(s) for the multisite clinical trial; has the appropriate level of authority and responsibility to direct the research being conducted at all sites participating in the clinical trial."
     "p1.p1_8": "Additional Investigator"
     "p1.p1_8.p1_8_1": "Additional Investigator Role"
+    "p1.p1_8.p1_8_1.hint": "Choose one of: Co-Principal Investigator, Co-Investigator, Program Director — or type your own answer."
     "p1.p1_8.p1_8_2": "First Name"
     "p1.p1_8.p1_8_2.p1_8_2_help": "First or given name of the additional investigator"
     "p1.p1_8.p1_8_3": "Last Name"
@@ -670,14 +671,25 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
   }
   group p1 {
     label = t("p1")
-    group p1_1 {
+    field p1_1 {
+      type = enum("INT" = "Interventional", "OBS" = "Observational")
       label = t("p1.p1_1")
+      render = "select"
+      validate {
+        required
+      }
       section p1_1_help {
         label = t("p1.p1_1.p1_1_help")
       }
     }
-    group p1_2 {
+    field p1_2 {
+      type = enum("DBV" = "Drug/Biologic/Vaccine", "DEV" = "Device", "SBE" = "Social/Behavioral/educational (SBE)", "PRO" = "Procedural")
       label = t("p1.p1_2")
+      when = p1.p1_1 == "INT"
+      render = "select"
+      validate {
+        required
+      }
       section p1_2_help {
         label = t("p1.p1_2.p1_2_help")
       }
@@ -685,29 +697,36 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
     choice p1_3 {
       type = enum("Y" = "Yes", "N" = "No")
       label = t("p1.p1_3")
+      when = (p1.p1_2 == "DBV") or (p1.p1_2 == "DEV")
       render = "select"
     }
-    group p1_30 {
+    field p1_30 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("p1.p1_30")
       when = p1.p1_3 == "Y"
+      render = "select"
       section p1_30_help {
         label = t("p1.p1_30.p1_30_help")
       }
     }
-    group p1_4 {
+    field p1_4 {
+      type = enum("IND" = "IND", "IDE" = "IDE")
       label = t("p1.p1_4")
       when = p1.p1_3 == "Y"
+      render = "select"
       section p1_4_help {
         label = t("p1.p1_4.p1_4_help")
       }
     }
-    group p1_5 {
+    field p1_5 {
+      type = string
       label = t("p1.p1_5")
       section p1_5_help {
         label = t("p1.p1_5.p1_5_help")
       }
     }
-    group p1_6 {
+    field p1_6 {
+      type = string
       label = t("p1.p1_6")
       section p1_6_help {
         label = t("p1.p1_6.p1_6_help")
@@ -715,25 +734,29 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
     }
     group p1_61 {
       label = t("p1.p1_61")
-      group p1_61_1 {
+      field p1_61_1 {
+        type = string
         label = t("p1.p1_61.p1_61_1")
         section p1_61_1_help {
           label = t("p1.p1_61.p1_61_1.p1_61_1_help")
         }
       }
-      group p1_61_2 {
+      field p1_61_2 {
+        type = string
         label = t("p1.p1_61.p1_61_2")
         section p1_61_2_help {
           label = t("p1.p1_61.p1_61_2.p1_61_2_help")
         }
       }
-      group p1_61_7 {
+      field p1_61_7 {
+        type = string
         label = t("p1.p1_61.p1_61_7")
         section p1_61_7_help {
           label = t("p1.p1_61.p1_61_7.p1_61_7_help")
         }
       }
-      group p1_61_8 {
+      field p1_61_8 {
+        type = string
         label = t("p1.p1_61.p1_61_8")
         section p1_61_8_help {
           label = t("p1.p1_61.p1_61_8.p1_61_8_help")
@@ -766,7 +789,8 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
           label = t("p1.p1_61.p1_61_4.p1_61_4_5")
         }
       }
-      group p1_61_5 {
+      field p1_61_5 {
+        type = string
         label = t("p1.p1_61.p1_61_5")
         section p1_61_5_help {
           label = t("p1.p1_61.p1_61_5.p1_61_5_help")
@@ -780,39 +804,46 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
         label = t("p1.p1_61.p1_61_help")
       }
     }
-    group p1_7 {
+    field p1_7 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("p1.p1_7")
+      render = "select"
       section p1_7_help {
         label = t("p1.p1_7.p1_7_help")
       }
     }
     repeat p1_8 {
       label = t("p1.p1_8")
-      max = 100
+      when = p1.p1_7 == "Y"
       field p1_8_1 {
-        type = enum("COPI" = "Co-Principal Investigator", "COI" = "Co-Investigator", "PD" = "Program Director")
+        type = string
         label = t("p1.p1_8.p1_8_1")
+        hint = t("p1.p1_8.p1_8_1.hint")
         render = "select"
       }
-      group p1_8_2 {
+      field p1_8_2 {
+        type = string
         label = t("p1.p1_8.p1_8_2")
         section p1_8_2_help {
           label = t("p1.p1_8.p1_8_2.p1_8_2_help")
         }
       }
-      group p1_8_3 {
+      field p1_8_3 {
+        type = string
         label = t("p1.p1_8.p1_8_3")
         section p1_8_3_help {
           label = t("p1.p1_8.p1_8_3.p1_8_3_help")
         }
       }
-      group p1_8_8 {
+      field p1_8_8 {
+        type = string
         label = t("p1.p1_8.p1_8_8")
         section p1_8_8_help {
           label = t("p1.p1_8.p1_8_8.p1_8_8_help")
         }
       }
-      group p1_8_9 {
+      field p1_8_9 {
+        type = string
         label = t("p1.p1_8.p1_8_9")
         section p1_8_9_help {
           label = t("p1.p1_8.p1_8_9.p1_8_9_help")
@@ -845,7 +876,8 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
           label = t("p1.p1_8.p1_8_5.p1_8_5_5")
         }
       }
-      group p1_8_6 {
+      field p1_8_6 {
+        type = string
         label = t("p1.p1_8.p1_8_6")
         section p1_8_6_help {
           label = t("p1.p1_8.p1_8_6.p1_8_6_help")
@@ -856,7 +888,8 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
         label = t("p1.p1_8.p1_8_7")
       }
     }
-    group p1_9 {
+    field p1_9 {
+      type = string
       label = t("p1.p1_9")
       section p1_9_help {
         label = t("p1.p1_9.p1_9_help")
@@ -867,31 +900,37 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
       field ExternalDataFor_p1_10_1_1 {
         type = array(0..100) of string
         label = t("p1.p1_10.ExternalDataFor_p1_10_1_1")
+        hidden = true
       }
       repeat p1_10_1 {
         label = t("p1.p1_10.p1_10_1")
-        max = 100
         field p1_10_1_1 {
           type = string
           label = t("p1.p1_10.p1_10_1.p1_10_1_1")
+          value = p1.p1_10.ExternalDataFor_p1_10_1_1
           render = "select"
         }
-        group p1_10_1_2 {
+        field p1_10_1_2 {
+          type = string
           label = t("p1.p1_10.p1_10_1.p1_10_1_2")
+          render = "select"
           section p1_10_1_2_help {
             label = t("p1.p1_10.p1_10_1.p1_10_1_2.p1_10_1_2_help")
           }
         }
       }
     }
-    group p1_11 {
+    field p1_11 {
+      type = string
       label = t("p1.p1_11")
       section p1_11_help {
         label = t("p1.p1_11.p1_11_help")
       }
     }
-    group p1_12 {
+    field p1_12 {
+      type = string
       label = t("p1.p1_12")
+      render = "textarea"
       section p1_12_help {
         label = t("p1.p1_12.p1_12_help")
       }
@@ -904,19 +943,25 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
     field p1_14 {
       type = string
       label = t("p1.p1_14")
+      when = p1.p1_4 == "IND"
     }
     field p1_15 {
       type = string
       label = t("p1.p1_15")
+      when = p1.p1_4 == "IDE"
     }
-    group p1_16 {
+    field p1_16 {
+      type = string
       label = t("p1.p1_16")
+      render = "textarea"
       section p1_16_help {
         label = t("p1.p1_16.p1_16_help")
       }
     }
-    group p1_17 {
+    field p1_17 {
+      type = string
       label = t("p1.p1_17")
+      render = "textarea"
       section p1_17_help {
         label = t("p1.p1_17.p1_17_help")
       }
@@ -926,13 +971,14 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
       field ExternalDataFor_p1_18_1_1 {
         type = array(0..100) of string
         label = t("p1.p1_18.ExternalDataFor_p1_18_1_1")
+        hidden = true
       }
       repeat p1_18_1 {
         label = t("p1.p1_18.p1_18_1")
-        max = 100
         field p1_18_1_1 {
           type = string
           label = t("p1.p1_18.p1_18_1.p1_18_1_1")
+          value = p1.p1_18.ExternalDataFor_p1_18_1_1
           render = "select"
         }
         group p1_18_1_2 {
@@ -958,7 +1004,8 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
             label = t("p1.p1_18.p1_18_1.p1_18_1_2.p1_18_1_2_5")
           }
         }
-        group p1_18_1_5 {
+        field p1_18_1_5 {
+          type = string
           label = t("p1.p1_18.p1_18_1.p1_18_1_5")
           section p1_18_1_5_help {
             label = t("p1.p1_18.p1_18_1.p1_18_1_5.p1_18_1_5_help")
@@ -978,13 +1025,14 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
       field ExternalDataFor_p1_19_1_1 {
         type = array(0..100) of string
         label = t("p1.p1_19.ExternalDataFor_p1_19_1_1")
+        hidden = true
       }
       repeat p1_19_1 {
         label = t("p1.p1_19.p1_19_1")
-        max = 100
         field p1_19_1_1 {
           type = string
           label = t("p1.p1_19.p1_19_1.p1_19_1_1")
+          value = p1.p1_19.ExternalDataFor_p1_19_1_1
           render = "select"
         }
         field p1_19_1_2 {
@@ -1018,7 +1066,8 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
           type = string
           label = t("p1.p1_19.p1_19_1.p1_19_1_4")
         }
-        group p1_19_1_5 {
+        field p1_19_1_5 {
+          type = string
           label = t("p1.p1_19.p1_19_1.p1_19_1_5")
           section p1_19_1_5_help {
             label = t("p1.p1_19.p1_19_1.p1_19_1_5.p1_19_1_5_help")
@@ -1034,31 +1083,36 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
       section p1_20_help {
         label = t("p1.p1_20.p1_20_help")
       }
-      group p1_20_1 {
+      field p1_20_1 {
+        type = string
         label = t("p1.p1_20.p1_20_1")
         section p1_20_1_help {
           label = t("p1.p1_20.p1_20_1.p1_20_1_help")
         }
       }
-      group p1_20_2 {
+      field p1_20_2 {
+        type = string
         label = t("p1.p1_20.p1_20_2")
         section p1_20_2_help {
           label = t("p1.p1_20.p1_20_2.p1_20_2_help")
         }
       }
-      group p1_20_6 {
+      field p1_20_6 {
+        type = string
         label = t("p1.p1_20.p1_20_6")
         section p1_20_6_help {
           label = t("p1.p1_20.p1_20_6.p1_20_6_help")
         }
       }
-      group p1_20_7 {
+      field p1_20_7 {
+        type = string
         label = t("p1.p1_20.p1_20_7")
         section p1_20_7_help {
           label = t("p1.p1_20.p1_20_7.p1_20_7_help")
         }
       }
-      group p1_20_3 {
+      field p1_20_3 {
+        type = string
         label = t("p1.p1_20.p1_20_3")
         section p1_20_3_help {
           label = t("p1.p1_20.p1_20_3.p1_20_3_help")
@@ -1109,7 +1163,6 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
   }
   repeat p2 {
     label = t("p2")
-    max = 100
     field p2_1 {
       type = string
       label = t("p2.p2_1")
@@ -1126,8 +1179,14 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
       render = "textarea"
     }
   }
-  group p2_4 {
+  field p2_4 {
+    type = string
     label = t("p2_4")
+    default = "[Choose Sample Text]\r\n\r\n\r\n(1)\t[The trial will be carried out in accordance with International Conference on Harmonisation Good Clinical Practice (ICH GCP) and the following: \r\n\r\n\tUnited States (US) Code of Federal Regulations (CFR) applicable to clinical studies (45 CFR Part 46, 21 CFR Part 50, 21 CFR Part 56, 21 CFR Part 312, and/or 21 CFR Part 812) \r\n\r\nNational Institutes of Health (NIH)-funded investigators and clinical trial site staff who are responsible for the conduct, management, or oversight of NIH-funded clinical trials have completed Human Subjects Protection and ICH GCP Training.\r\n\r\nThe protocol, informed consent form(s), recruitment materials, and all participant materials will be submitted to the Institutional Review Board (IRB) for review and approval.  Approval of both the protocol and the consent form must be obtained before any participant is enrolled.  Any amendment to the protocol will require review and approval by the IRB before the changes are implemented to the study.  In addition, all changes to the consent form will be IRB-approved; a determination will be made regarding whether a new consent needs to be obtained from participants who provided consent, using a previously approved consent form.]\r\n\r\nOR\r\n\r\n(2)\t[The trial will be conducted in accordance with International Conference on Harmonisation Good Clinical Practice (ICH GCP), applicable United States (US) Code of Federal Regulations (CFR), and the <specify NIH Institute or Center (IC) > Terms and Conditions of Award. The Principal Investigator will assure that no deviation from, or changes to the protocol will take place without prior agreement from the Investigational New Drug (IND) or Investigational Device Exemption (IDE) sponsor, funding agency and documented approval from the Institutional Review Board (IRB), except where necessary to eliminate an immediate hazard(s) to the trial participants. All personnel involved in the conduct of this study have completed Human Subjects Protection and ICH GCP Training.\r\n\r\nThe protocol, informed consent form(s), recruitment materials, and all participant materials will be submitted to the IRB for review and approval.  Approval of both the protocol and the consent form must be obtained before any participant is enrolled.  Any amendment to the protocol will require review and approval by the IRB before the changes are implemented to the study.  All changes to the consent form will be IRB approved; a determination will be made regarding whether a new consent needs to be obtained from participants who provided consent, using a previously approved consent form.]"
+    render = "textarea"
+    validate {
+      required
+    }
     section p2_4_help {
       label = t("p2_4.p2_4_help")
     }
@@ -1144,98 +1203,131 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
         type = string
         label = t("p3.p3_1.p3_1_2")
       }
-      group p3_1_3 {
+      field p3_1_3 {
+        type = string
         label = t("p3.p3_1.p3_1_3")
+        render = "textarea"
         section p3_1_3_help {
           label = t("p3.p3_1.p3_1_3.p3_1_3_help")
         }
       }
-      group p3_1_4 {
+      field p3_1_4 {
+        type = string
         label = t("p3.p3_1.p3_1_4")
+        render = "textarea"
         section p3_1_4_help {
           label = t("p3.p3_1.p3_1_4.p3_1_4_help")
         }
       }
-      group p3_1_5 {
+      field p3_1_5 {
+        type = string
         label = t("p3.p3_1.p3_1_5")
+        render = "textarea"
         section p3_1_5_help {
           label = t("p3.p3_1.p3_1_5.p3_1_5_help")
         }
       }
-      group p3_1_6 {
+      field p3_1_6 {
+        type = integer
         label = t("p3.p3_1.p3_1_6")
         section p3_1_6_help {
           label = t("p3.p3_1.p3_1_6.p3_1_6_help")
         }
       }
-      group p3_1_7 {
+      field p3_1_7 {
+        type = string
         label = t("p3.p3_1.p3_1_7")
+        render = "textarea"
         section p3_1_7_help {
           label = t("p3.p3_1.p3_1_7.p3_1_7_help")
         }
       }
-      group p3_1_8 {
+      field p3_1_8 {
+        type = enum("phase-2" = "Phase 2", "phase-3" = "Phase 3", "phase-4" = "Phase 4")
         label = t("p3.p3_1.p3_1_8")
+        render = "select"
         section p3_1_8_help {
           label = t("p3.p3_1.p3_1_8.p3_1_8_help")
         }
       }
-      group p3_1_9 {
+      field p3_1_9 {
+        type = string
         label = t("p3.p3_1.p3_1_9")
+        render = "textarea"
         section p3_1_9_help {
           label = t("p3.p3_1.p3_1_9.p3_1_9_help")
         }
       }
-      group p3_1_10 {
+      field p3_1_10 {
+        type = string
         label = t("p3.p3_1.p3_1_10")
+        render = "textarea"
         section p3_1_10_help {
           label = t("p3.p3_1.p3_1_10.p3_1_10_help")
         }
       }
-      group p3_1_11 {
+      field p3_1_11 {
+        type = string
         label = t("p3.p3_1.p3_1_11")
+        render = "textarea"
         section p3_1_11_help {
           label = t("p3.p3_1.p3_1_11.p3_1_11_help")
         }
       }
-      group p3_1_12 {
+      field p3_1_12 {
+        type = string
         label = t("p3.p3_1.p3_1_12")
+        render = "textarea"
         section p3_1_12_help {
           label = t("p3.p3_1.p3_1_12.p3_1_12_help")
         }
       }
-      group p3_1_13 {
+      field p3_1_13 {
+        type = string
         label = t("p3.p3_1.p3_1_13")
+        render = "textarea"
         section p3_1_13_help {
           label = t("p3.p3_1.p3_1_13.p3_1_13_help")
         }
       }
-      group p3_1_14 {
+      field p3_1_14 {
+        type = string
         label = t("p3.p3_1.p3_1_14")
+        when = p1.p1_1 == "INT"
+        render = "textarea"
         section p3_1_14_help {
           label = t("p3.p3_1.p3_1_14.p3_1_14_help")
         }
       }
-      group p3_1_15 {
+      field p3_1_15 {
+        type = string
         label = t("p3.p3_1.p3_1_15")
+        render = "textarea"
         section p3_1_15_help {
           label = t("p3.p3_1.p3_1_15.p3_1_15_help")
         }
       }
-      group p3_1_16 {
+      field p3_1_16 {
+        type = string
         label = t("p3.p3_1.p3_1_16")
+        render = "textarea"
         section p3_1_16_help {
           label = t("p3.p3_1.p3_1_16.p3_1_16_help")
         }
       }
-      group p3_1_17 {
+      field p3_1_17 {
+        type = string
         label = t("p3.p3_1.p3_1_17")
+        when = p1.p1_1 == "INT"
+        render = "textarea"
         section p3_1_17_help {
           label = t("p3.p3_1.p3_1_17.p3_1_17_help")
         }
       }
-      group p3_1_18 {
+      field p3_1_18 {
+        type = string
         label = t("p3.p3_1.p3_1_18")
+        render = "textarea"
         section p3_1_18_help {
           label = t("p3.p3_1.p3_1_18.p3_1_18_help")
         }
@@ -1253,8 +1345,10 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
     }
     group p3_3 {
       label = t("p3.p3_3")
-      group p3_3_1 {
+      field p3_3_1 {
+        type = string
         label = t("p3.p3_3.p3_3_1")
+        render = "textarea"
         section p3_3_1_help {
           label = t("p3.p3_3.p3_3_1.p3_3_1_help")
         }
@@ -1279,14 +1373,18 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
     label = t("p4")
     group p4_1 {
       label = t("p4.p4_1")
-      group p4_1_1 {
+      field p4_1_1 {
+        type = string
         label = t("p4.p4_1.p4_1_1")
+        render = "textarea"
         section p4_1_1_help {
           label = t("p4.p4_1.p4_1_1.p4_1_1_help")
         }
       }
-      group p4_1_2 {
+      field p4_1_2 {
+        type = string
         label = t("p4.p4_1.p4_1_2")
+        render = "textarea"
         section p4_1_2_help {
           label = t("p4.p4_1.p4_1_2.p4_1_2_help")
         }
@@ -1301,15 +1399,18 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
         label = t("p4.p4_1.p4_1_4")
         render = "select"
       }
-      group p4_1_5 {
+      field p4_1_5 {
+        type = string
         label = t("p4.p4_1.p4_1_5")
         when = p4.p4_1.p4_1_4 == "N"
+        render = "textarea"
         section p4_1_5_help {
           label = t("p4.p4_1.p4_1_5.p4_1_5_help")
         }
       }
       group p4_1_6 {
         label = t("p4.p4_1.p4_1_6")
+        when = p1.p1_1 == "INT"
         section p4_1_6_help {
           label = t("p4.p4_1.p4_1_6.p4_1_6_help")
         }
@@ -1373,8 +1474,10 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
         }
       }
     }
-    group p4_2 {
+    field p4_2 {
+      type = string
       label = t("p4.p4_2")
+      render = "textarea"
       section p4_2_help {
         label = t("p4.p4_2.p4_2_help")
       }
@@ -1435,8 +1538,10 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
       }
       group p4_3_2 {
         label = t("p4.p4_3.p4_3_2")
-        group p4_3_2_1 {
+        field p4_3_2_1 {
+          type = string
           label = t("p4.p4_3.p4_3_2.p4_3_2_1")
+          render = "textarea"
           section p4_3_2_1_help {
             label = t("p4.p4_3.p4_3_2.p4_3_2_1.p4_3_2_1_help")
           }
@@ -1492,20 +1597,26 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
       label = t("p5.p5_1")
       render = "textarea"
     }
-    group p5_2 {
+    field p5_2 {
+      type = string
       label = t("p5.p5_2")
+      render = "textarea"
       section p5_2_help {
         label = t("p5.p5_2.p5_2_help")
       }
     }
-    group p5_3 {
+    field p5_3 {
+      type = string
       label = t("p5.p5_3")
+      render = "textarea"
       section p5_3_help {
         label = t("p5.p5_3.p5_3_help")
       }
     }
-    group p5_4 {
+    field p5_4 {
+      type = string
       label = t("p5.p5_4")
+      render = "textarea"
       section p5_4_help {
         label = t("p5.p5_4.p5_4_help")
       }
@@ -1516,34 +1627,46 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
     section p6_help {
       label = t("p6.p6_help")
     }
-    group p6_1 {
+    field p6_1 {
+      type = string
       label = t("p6.p6_1")
+      render = "textarea"
       section p6_1_help {
         label = t("p6.p6_1.p6_1_help")
       }
-      group p6_1_1 {
+      field p6_1_1 {
+        type = string
         label = t("p6.p6_1.p6_1_1")
+        render = "textarea"
         section p6_1_1_help {
           label = t("p6.p6_1.p6_1_1.p6_1_1_help")
         }
       }
     }
-    group p6_2 {
+    field p6_2 {
+      type = string
       label = t("p6.p6_2")
-      group p6_2_1 {
+      render = "textarea"
+      field p6_2_1 {
+        type = string
         label = t("p6.p6_2.p6_2_1")
+        render = "textarea"
         section p6_2_1_help {
           label = t("p6.p6_2.p6_2_1.p6_2_1_help")
         }
       }
     }
-    group p6_3 {
+    field p6_3 {
+      type = string
       label = t("p6.p6_3")
+      render = "textarea"
       section p6_3_help {
         label = t("p6.p6_3.p6_3_help")
       }
-      group p6_3_1 {
+      field p6_3_1 {
+        type = string
         label = t("p6.p6_3.p6_3_1")
+        render = "textarea"
         section p6_3_1_help {
           label = t("p6.p6_3.p6_3_1.p6_3_1_help")
         }
@@ -1567,14 +1690,18 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
   }
   group p7 {
     label = t("p7")
-    group p7_1 {
+    field p7_1 {
+      type = string
       label = t("p7.p7_1")
+      render = "textarea"
       section p7_1_help {
         label = t("p7.p7_1.p7_1_help")
       }
     }
-    group p7_2 {
+    field p7_2 {
+      type = string
       label = t("p7.p7_2")
+      render = "textarea"
       section p7_2_help {
         label = t("p7.p7_2.p7_2_help")
       }
@@ -1582,16 +1709,22 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
     field p7_3 {
       type = string
       label = t("p7.p7_3")
+      when = p1.p1_2 == "DBV"
       render = "textarea"
     }
-    group p7_4 {
+    field p7_4 {
+      type = string
       label = t("p7.p7_4")
+      when = p1.p1_1 == "INT"
+      render = "textarea"
       section p7_4_help {
         label = t("p7.p7_4.p7_4_help")
       }
     }
-    group p7_5 {
+    field p7_5 {
+      type = string
       label = t("p7.p7_5")
+      render = "textarea"
       section p7_5_help {
         label = t("p7.p7_5.p7_5_help")
       }
@@ -1628,7 +1761,6 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
     }
     repeat p7_15 {
       label = t("p7.p7_15")
-      max = 100
       section p7_15_help {
         label = t("p7.p7_15.p7_15_help")
       }
@@ -1682,14 +1814,12 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
         label = t("p9.p9_1.p9_1_1")
         repeat p9_1_1_1 {
           label = t("p9.p9_1.p9_1_1.p9_1_1_1")
-          max = 100
           section p9_1_1_1_help {
             label = t("p9.p9_1.p9_1_1.p9_1_1_1.p9_1_1_1_help")
           }
         }
         repeat p9_1_1_2 {
           label = t("p9.p9_1.p9_1_1.p9_1_1_2")
-          max = 100
           section p9_1_1_2_help {
             label = t("p9.p9_1.p9_1_1.p9_1_1_2.p9_1_1_2_help")
           }
@@ -1710,14 +1840,18 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
         label = t("p9.p9_1.p9_1_4")
         render = "select"
       }
-      group p9_1_5 {
+      field p9_1_5 {
+        type = string
         label = t("p9.p9_1.p9_1_5")
+        render = "textarea"
         section p9_1_5_help {
           label = t("p9.p9_1.p9_1_5.p9_1_5_help")
         }
       }
-      group p9_1_6 {
+      field p9_1_6 {
+        type = string
         label = t("p9.p9_1.p9_1_6")
+        render = "textarea"
         section p9_1_6_help {
           label = t("p9.p9_1.p9_1_6.p9_1_6_help")
         }
@@ -1838,8 +1972,10 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
         group p9_1_7_5 {
           label = t("p9.p9_1.p9_1_7.p9_1_7_5")
           when = p9.p9_1.p9_1_7.p9_1_7_4 == "Y"
-          group p9_1_7_5_1 {
+          field p9_1_7_5_1 {
+            type = enum("Y" = "Yes", "N" = "No")
             label = t("p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_1")
+            render = "select"
             field p9_1_7_5_1_1 {
               type = string
               label = t("p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_1.p9_1_7_5_1_1")
@@ -2162,8 +2298,10 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
       label = t("p9.p9_2")
       group p9_2_1 {
         label = t("p9.p9_2.p9_2_1")
-        group p9_2_1_1 {
+        field p9_2_1_1 {
+          type = string
           label = t("p9.p9_2.p9_2_1.p9_2_1_1")
+          render = "textarea"
           section p9_2_1_1_help {
             label = t("p9.p9_2.p9_2_1.p9_2_1_1.p9_2_1_1_help")
           }
@@ -2198,6 +2336,7 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
   }
   group p10 {
     label = t("p10")
+    when = p1.p1_1 == "INT"
     group p10_1 {
       label = t("p10.p10_1")
       field p10_1_1 {
@@ -2205,50 +2344,66 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
         label = t("p10.p10_1.p10_1_1")
         render = "textarea"
       }
-      group p10_1_2 {
+      field p10_1_2 {
+        type = string
         label = t("p10.p10_1.p10_1_2")
+        render = "textarea"
         section p10_1_2_help {
           label = t("p10.p10_1.p10_1_2.p10_1_2_help")
         }
       }
-      group p10_1_3 {
+      field p10_1_3 {
+        type = string
         label = t("p10.p10_1.p10_1_3")
+        render = "textarea"
         section p10_1_3_help {
           label = t("p10.p10_1.p10_1_3.p10_1_3_help")
         }
       }
-      group p10_1_4 {
+      field p10_1_4 {
+        type = string
         label = t("p10.p10_1.p10_1_4")
+        render = "textarea"
         section p10_1_4_help {
           label = t("p10.p10_1.p10_1_4.p10_1_4_help")
         }
       }
-      group p10_1_5 {
+      field p10_1_5 {
+        type = string
         label = t("p10.p10_1.p10_1_5")
+        render = "textarea"
         section p10_1_5_help {
           label = t("p10.p10_1.p10_1_5.p10_1_5_help")
         }
       }
-      group p10_1_6 {
+      field p10_1_6 {
+        type = string
         label = t("p10.p10_1.p10_1_6")
+        render = "textarea"
         section p10_1_6_help {
           label = t("p10.p10_1.p10_1_6.p10_1_6_help")
         }
       }
-      group p10_1_7 {
+      field p10_1_7 {
+        type = string
         label = t("p10.p10_1.p10_1_7")
+        render = "textarea"
         section p10_1_7_help {
           label = t("p10.p10_1.p10_1_7.p10_1_7_help")
         }
       }
-      group p10_1_8 {
+      field p10_1_8 {
+        type = string
         label = t("p10.p10_1.p10_1_8")
+        render = "textarea"
         section p10_1_8_help {
           label = t("p10.p10_1.p10_1_8.p10_1_8_help")
         }
       }
-      group p10_1_9 {
+      field p10_1_9 {
+        type = string
         label = t("p10.p10_1.p10_1_9")
+        render = "textarea"
         section p10_1_9_help {
           label = t("p10.p10_1.p10_1_9.p10_1_9_help")
         }
@@ -2258,8 +2413,10 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
         label = t("p10.p10_1.p10_1_10")
         render = "textarea"
       }
-      group p10_1_11 {
+      field p10_1_11 {
+        type = string
         label = t("p10.p10_1.p10_1_11")
+        render = "textarea"
         section p10_1_11_help {
           label = t("p10.p10_1.p10_1_11.p10_1_11_help")
         }
@@ -2302,6 +2459,7 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
     }
     group p10_2 {
       label = t("p10.p10_2")
+      when = p1.p1_2 == "SBE"
       field p10_2_1 {
         type = string
         label = t("p10.p10_2.p10_2_1")
@@ -2330,8 +2488,10 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
         label = t("p10.p10_3.p10_3_2")
         render = "textarea"
       }
-      group p10_3_3 {
+      field p10_3_3 {
+        type = string
         label = t("p10.p10_3.p10_3_3")
+        render = "textarea"
         section p10_3_3_help {
           label = t("p10.p10_3.p10_3_3.p10_3_3_help")
         }
@@ -2350,8 +2510,10 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
   }
   group p11 {
     label = t("p11")
-    group p11_1 {
+    field p11_1 {
+      type = string
       label = t("p11.p11_1")
+      render = "textarea"
       section p11_1_help {
         label = t("p11.p11_1.p11_1_help")
       }
@@ -2374,8 +2536,10 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
         render = "textarea"
       }
     }
-    group p11_3 {
+    field p11_3 {
+      type = string
       label = t("p11.p11_3")
+      render = "textarea"
       section p11_3_help {
         label = t("p11.p11_3.p11_3_help")
       }
@@ -2449,8 +2613,10 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
       label = t("p12.p12_7")
       render = "textarea"
     }
-    group p12_8 {
+    field p12_8 {
+      type = string
       label = t("p12.p12_8")
+      render = "textarea"
       section p12_8_help {
         label = t("p12.p12_8.p12_8_help")
       }
@@ -2460,8 +2626,10 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
       label = t("p12.p12_9")
       render = "textarea"
     }
-    group p12_10 {
+    field p12_10 {
+      type = string
       label = t("p12.p12_10")
+      render = "textarea"
       section p12_10_help {
         label = t("p12.p12_10.p12_10_help")
       }
@@ -2512,7 +2680,6 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
     }
     repeat p13_15 {
       label = t("p13.p13_15")
-      max = 100
       section p13_15_help {
         label = t("p13.p13_15.p13_15_help")
       }
@@ -2533,20 +2700,26 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
     }
     group p14_1 {
       label = t("p14.p14_1")
-      group p14_1_1 {
+      field p14_1_1 {
+        type = string
         label = t("p14.p14_1.p14_1_1")
+        render = "textarea"
         section p14_1_1_help {
           label = t("p14.p14_1.p14_1_1.p14_1_1_help")
         }
       }
-      group p14_1_2 {
+      field p14_1_2 {
+        type = string
         label = t("p14.p14_1.p14_1_2")
+        render = "textarea"
         section p14_1_2_help {
           label = t("p14.p14_1.p14_1_2.p14_1_2_help")
         }
       }
-      group p14_1_3 {
+      field p14_1_3 {
+        type = string
         label = t("p14.p14_1.p14_1_3")
+        render = "textarea"
         section p14_1_3_help {
           label = t("p14.p14_1.p14_1_3.p14_1_3_help")
         }
@@ -2554,20 +2727,26 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
     }
     group p14_2 {
       label = t("p14.p14_2")
-      group p14_2_1 {
+      field p14_2_1 {
+        type = string
         label = t("p14.p14_2.p14_2_1")
+        render = "textarea"
         section p14_2_1_help {
           label = t("p14.p14_2.p14_2_1.p14_2_1_help")
         }
       }
-      group p14_2_2 {
+      field p14_2_2 {
+        type = string
         label = t("p14.p14_2.p14_2_2")
+        render = "textarea"
         section p14_2_2_help {
           label = t("p14.p14_2.p14_2_2.p14_2_2_help")
         }
       }
-      group p14_2_3 {
+      field p14_2_3 {
+        type = string
         label = t("p14.p14_2.p14_2_3")
+        render = "textarea"
         section p14_2_3_help {
           label = t("p14.p14_2.p14_2_3.p14_2_3_help")
         }
@@ -2582,26 +2761,34 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
       label = t("p14.p14_4")
       group p14_4_1 {
         label = t("p14.p14_4.p14_4_1")
-        group p14_4_1_1 {
+        field p14_4_1_1 {
+          type = string
           label = t("p14.p14_4.p14_4_1.p14_4_1_1")
+          render = "textarea"
           section p14_4_1_1_help {
             label = t("p14.p14_4.p14_4_1.p14_4_1_1.p14_4_1_1_help")
           }
         }
-        group p14_4_1_2 {
+        field p14_4_1_2 {
+          type = string
           label = t("p14.p14_4.p14_4_1.p14_4_1_2")
+          render = "textarea"
           section p14_4_1_2_help {
             label = t("p14.p14_4.p14_4_1.p14_4_1_2.p14_4_1_2_help")
           }
         }
-        group p14_4_1_3 {
+        field p14_4_1_3 {
+          type = string
           label = t("p14.p14_4.p14_4_1.p14_4_1_3")
+          render = "textarea"
           section p14_4_1_3_help {
             label = t("p14.p14_4.p14_4_1.p14_4_1_3.p14_4_1_3_help")
           }
         }
-        group p14_4_1_4 {
+        field p14_4_1_4 {
+          type = string
           label = t("p14.p14_4.p14_4_1.p14_4_1_4")
+          render = "textarea"
           section p14_4_1_4_help {
             label = t("p14.p14_4.p14_4_1.p14_4_1_4.p14_4_1_4_help")
           }
@@ -2622,14 +2809,18 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
         label = t("p14.p14_4.p14_4_4")
         render = "textarea"
       }
-      group p14_4_5 {
+      field p14_4_5 {
+        type = string
         label = t("p14.p14_4.p14_4_5")
+        render = "textarea"
         section p14_4_5_help {
           label = t("p14.p14_4.p14_4_5.p14_4_5_help")
         }
       }
-      group p14_4_6 {
+      field p14_4_6 {
+        type = string
         label = t("p14.p14_4.p14_4_6")
+        render = "textarea"
         section p14_4_6_help {
           label = t("p14.p14_4.p14_4_6.p14_4_6_help")
         }
@@ -2653,14 +2844,18 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
       label = t("p15.p15_1")
       render = "textarea"
     }
-    group p15_2 {
+    field p15_2 {
+      type = string
       label = t("p15.p15_2")
+      render = "textarea"
       section p15_2_help {
         label = t("p15.p15_2.p15_2_help")
       }
     }
-    group p15_3 {
+    field p15_3 {
+      type = string
       label = t("p15.p15_3")
+      render = "textarea"
       section p15_3_help {
         label = t("p15.p15_3.p15_3_help")
       }
@@ -2670,8 +2865,10 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
       label = t("p15.p15_4")
       render = "textarea"
     }
-    group p15_5 {
+    field p15_5 {
+      type = string
       label = t("p15.p15_5")
+      render = "textarea"
       section p15_5_help {
         label = t("p15.p15_5.p15_5_help")
       }
@@ -2693,8 +2890,10 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
         label = t("p15.p15_6.p15_6_3")
         render = "textarea"
       }
-      group p15_6_4 {
+      field p15_6_4 {
+        type = string
         label = t("p15.p15_6.p15_6_4")
+        render = "textarea"
         section p15_6_4_help {
           label = t("p15.p15_6.p15_6_4.p15_6_4_help")
         }
@@ -2748,8 +2947,10 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
         render = "textarea"
       }
     }
-    group p15_7 {
+    field p15_7 {
+      type = string
       label = t("p15.p15_7")
+      render = "textarea"
       section p15_7_help {
         label = t("p15.p15_7.p15_7_help")
       }
@@ -2876,14 +3077,15 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
       }
       repeat p16_1_8 {
         label = t("p16.p16_1.p16_1_8")
-        max = 100
-        group p16_1_8_1 {
+        field p16_1_8_1 {
+          type = string
           label = t("p16.p16_1.p16_1_8.p16_1_8_1")
           section p16_1_8_1_help {
             label = t("p16.p16_1.p16_1_8.p16_1_8_1.p16_1_8_1_help")
           }
         }
-        group p16_1_8_2 {
+        field p16_1_8_2 {
+          type = string
           label = t("p16.p16_1.p16_1_8.p16_1_8_2")
           section p16_1_8_2_help {
             label = t("p16.p16_1.p16_1_8.p16_1_8_2.p16_1_8_2_help")
@@ -2986,7 +3188,8 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
         label = t("p16.p16_2.p16_2_1")
         render = "textarea"
       }
-      group p16_2_2 {
+      field p16_2_2 {
+        type = file("application/octet-stream")
         label = t("p16.p16_2.p16_2_2")
         section p16_2_2_help {
           label = t("p16.p16_2.p16_2_2.p16_2_2_help")
@@ -3005,12 +3208,12 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
     }
     repeat p16_5 {
       label = t("p16.p16_5")
-      max = 100
       field p16_5_1 {
         type = string
         label = t("p16.p16_5.p16_5_1")
       }
-      group p16_5_2 {
+      field p16_5_2 {
+        type = file("application/octet-stream")
         label = t("p16.p16_5.p16_5_2")
         section p16_5_2_help {
           label = t("p16.p16_5.p16_5_2.p16_5_2_help")
@@ -3121,6 +3324,7 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
         field ExternalDataFor_p17_6_2_1 {
           type = array(0..100) of string
           label = t("p17.p17_6.p17_6_2.ExternalDataFor_p17_6_2_1")
+          hidden = true
         }
         field p17_6_2_1 {
           type = array(0..100) of string
@@ -3254,7 +3458,6 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
     label = t("p25")
     repeat p25_1 {
       label = t("p25.p25_1")
-      max = 100
       field p25_1_1 {
         type = string
         label = t("p25.p25_1.p25_1_1")
@@ -3270,45 +3473,72 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
   }
   group ADMIN00 {
     label = t("ADMIN00")
+    hidden = true
     field ADMIN01 {
       type = string
       label = t("ADMIN00.ADMIN01")
+      hidden = true
       default = "p"
     }
     field ADMIN02 {
       type = string
       label = t("ADMIN00.ADMIN02")
+      hidden = true
       default = "temporarily unavailable"
     }
     field ADMIN03 {
       type = string
       label = t("ADMIN00.ADMIN03")
+      hidden = true
       default = "temporarily unavailable"
     }
     field ADMIN04 {
       type = string
       label = t("ADMIN00.ADMIN04")
+      hidden = true
     }
   }
   output {
+    p1.p1_1: enum("INT" = "Interventional", "OBS" = "Observational")
+    p1.p1_2: enum("DBV" = "Drug/Biologic/Vaccine", "DEV" = "Device", "SBE" = "Social/Behavioral/educational (SBE)", "PRO" = "Procedural")
     p1.p1_3: enum("Y" = "Yes", "N" = "No")
+    p1.p1_30: enum("Y" = "Yes", "N" = "No")
+    p1.p1_4: enum("IND" = "IND", "IDE" = "IDE")
+    p1.p1_5: string
+    p1.p1_6: string
+    p1.p1_61.p1_61_1: string
+    p1.p1_61.p1_61_2: string
+    p1.p1_61.p1_61_7: string
+    p1.p1_61.p1_61_8: string
     p1.p1_61.p1_61_3: string
     p1.p1_61.p1_61_4.p1_61_4_1: string
     p1.p1_61.p1_61_4.p1_61_4_2: string
     p1.p1_61.p1_61_4.p1_61_4_3: string
     p1.p1_61.p1_61_4.p1_61_4_4: string
     p1.p1_61.p1_61_4.p1_61_4_5: string
+    p1.p1_61.p1_61_5: string
     p1.p1_61.p1_61_6: string
+    p1.p1_7: enum("Y" = "Yes", "N" = "No")
     p1.p1_8: array
+    p1.p1_9: string
     p1.p1_10.ExternalDataFor_p1_10_1_1: array(0..100) of string
     p1.p1_10.p1_10_1: array
+    p1.p1_11: string
+    p1.p1_12: string
     p1.p1_13: string
     p1.p1_14: string
     p1.p1_15: string
+    p1.p1_16: string
+    p1.p1_17: string
     p1.p1_18.ExternalDataFor_p1_18_1_1: array(0..100) of string
     p1.p1_18.p1_18_1: array
     p1.p1_19.ExternalDataFor_p1_19_1_1: array(0..100) of string
     p1.p1_19.p1_19_1: array
+    p1.p1_20.p1_20_1: string
+    p1.p1_20.p1_20_2: string
+    p1.p1_20.p1_20_6: string
+    p1.p1_20.p1_20_7: string
+    p1.p1_20.p1_20_3: string
     p1.p1_20.p1_20_4: string
     p1.p1_20.p1_20_5.p1_20_5_1: string
     p1.p1_20.p1_20_5.p1_20_5_2: string
@@ -3319,13 +3549,34 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
     p1.p1_23: string
     p1.p1_24: date
     p2: array
+    p2_4: string
     p3.p3_1.p3_1_1: string
     p3.p3_1.p3_1_2: string
+    p3.p3_1.p3_1_3: string
+    p3.p3_1.p3_1_4: string
+    p3.p3_1.p3_1_5: string
+    p3.p3_1.p3_1_6: integer
+    p3.p3_1.p3_1_7: string
+    p3.p3_1.p3_1_8: enum("phase-2" = "Phase 2", "phase-3" = "Phase 3", "phase-4" = "Phase 4")
+    p3.p3_1.p3_1_9: string
+    p3.p3_1.p3_1_10: string
+    p3.p3_1.p3_1_11: string
+    p3.p3_1.p3_1_12: string
+    p3.p3_1.p3_1_13: string
+    p3.p3_1.p3_1_14: string
+    p3.p3_1.p3_1_15: string
+    p3.p3_1.p3_1_16: string
+    p3.p3_1.p3_1_17: string
+    p3.p3_1.p3_1_18: string
     p3.p3_2.p3_2_1: file("application/octet-stream")
+    p3.p3_3.p3_3_1: string
     p3.p3_3.p3_3_3.p3_3_3_1: string
     p3.p3_3.p3_3_3.p3_3_3_2: file("application/octet-stream")
+    p4.p4_1.p4_1_1: string
+    p4.p4_1.p4_1_2: string
     p4.p4_1.p4_1_3: string
     p4.p4_1.p4_1_4: enum("Y" = "Yes", "N" = "No")
+    p4.p4_1.p4_1_5: string
     p4.p4_1.p4_1_6.p4_1_6_1: string
     p4.p4_1.p4_1_6.p4_1_6_2: string
     p4.p4_1.p4_1_6.p4_1_6_3.p4_1_6_3_1: string
@@ -3336,6 +3587,7 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
     p4.p4_1.p4_1_8.p4_1_8_2: enum("Y" = "Yes", "N" = "No")
     p4.p4_1.p4_1_8.p4_1_8_3: enum("Y" = "Yes", "N" = "No")
     p4.p4_1.p4_1_8.p4_1_8_4: string
+    p4.p4_2: string
     p4.p4_3.p4_3_1.p4_3_1_1: string
     p4.p4_3.p4_3_1.p4_3_1_2: string
     p4.p4_3.p4_3_1.p4_3_1_3: string
@@ -3345,6 +3597,7 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
     p4.p4_3.p4_3_1.p4_3_1_6.p4_3_1_6_2: string
     p4.p4_3.p4_3_1.p4_3_1_6.p4_3_1_6_3: string
     p4.p4_3.p4_3_1.p4_3_1_7: string
+    p4.p4_3.p4_3_2.p4_3_2_1: string
     p4.p4_3.p4_3_2.p4_3_2_2: string
     p4.p4_3.p4_3_2.p4_3_2_3: string
     p4.p4_3.p4_3_2.p4_3_2_4: string
@@ -3353,10 +3606,23 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
     p4.p4_3.p4_3_3.p4_3_3_3: string
     p4.p4_3.p4_3_3.p4_3_3_4: string
     p5.p5_1: string
+    p5.p5_2: string
+    p5.p5_3: string
+    p5.p5_4: string
+    p6.p6_1.p6_1_1: string
+    p6.p6_1: string
+    p6.p6_2.p6_2_1: string
+    p6.p6_2: string
+    p6.p6_3.p6_3_1: string
+    p6.p6_3: string
     p6.p6_4: string
     p6.p6_5: string
     p6.p6_6: string
+    p7.p7_1: string
+    p7.p7_2: string
     p7.p7_3: string
+    p7.p7_4: string
+    p7.p7_5: string
     p7.p7_6: string
     p7.p7_7: string
     p7.p7_8: string
@@ -3375,6 +3641,8 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
     p9.p9_1.p9_1_2: string
     p9.p9_1.p9_1_3: string
     p9.p9_1.p9_1_4: enum("Y" = "Yes", "N" = "No")
+    p9.p9_1.p9_1_5: string
+    p9.p9_1.p9_1_6: string
     p9.p9_1.p9_1_7.p9_1_7_1: enum("Y" = "Yes", "N" = "No")
     p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_1: string
     p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_2: enum("Y" = "Yes", "N" = "No")
@@ -3396,6 +3664,7 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
     p9.p9_1.p9_1_7.p9_1_7_31.p9_1_7_31_8: enum("Y" = "Yes", "N" = "No")
     p9.p9_1.p9_1_7.p9_1_7_4: enum("Y" = "Yes", "N" = "No")
     p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_1.p9_1_7_5_1_1: string
+    p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_1: enum("Y" = "Yes", "N" = "No")
     p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_2: string
     p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_1: string
     p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_2: string
@@ -3451,13 +3720,23 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
     p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_7.p9_1_7_15_7_2: string
     p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_7.p9_1_7_15_7_3: string
     p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_7.p9_1_7_15_7_4: enum("Y" = "Yes", "N" = "No")
+    p9.p9_2.p9_2_1.p9_2_1_1: string
     p9.p9_2.p9_2_1.p9_2_1_2: string
     p9.p9_2.p9_2_1.p9_2_1_3: string
     p9.p9_2.p9_2_1.p9_2_1_4: string
     p9.p9_2.p9_2_1.p9_2_1_5: string
     p9.p9_3: string
     p10.p10_1.p10_1_1: string
+    p10.p10_1.p10_1_2: string
+    p10.p10_1.p10_1_3: string
+    p10.p10_1.p10_1_4: string
+    p10.p10_1.p10_1_5: string
+    p10.p10_1.p10_1_6: string
+    p10.p10_1.p10_1_7: string
+    p10.p10_1.p10_1_8: string
+    p10.p10_1.p10_1_9: string
     p10.p10_1.p10_1_10: string
+    p10.p10_1.p10_1_11: string
     p10.p10_1.p10_1_12: string
     p10.p10_1.p10_1_13: string
     p10.p10_1.p10_1_14: string
@@ -3470,11 +3749,14 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
     p10.p10_2.p10_2_3: string
     p10.p10_3.p10_3_1: string
     p10.p10_3.p10_3_2: string
+    p10.p10_3.p10_3_3: string
     p10.p10_4: string
     p10.p10_5: string
+    p11.p11_1: string
     p11.p11_2.p11_2_1: string
     p11.p11_2.p11_2_2: string
     p11.p11_2.p11_2_3: string
+    p11.p11_3: string
     p12.p12_1.p12_1_1: string
     p12.p12_1.p12_1_2: string
     p12.p12_2.p12_2_1: string
@@ -3487,7 +3769,9 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
     p12.p12_5: string
     p12.p12_6: string
     p12.p12_7: string
+    p12.p12_8: string
     p12.p12_9: string
+    p12.p12_10: string
     p13.p13_1: string
     p13.p13_2: string
     p13.p13_3: array(0..100) of string
@@ -3497,17 +3781,33 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
     p13.p13_7.p13_7_1: array(0..100) of string
     p13.p13_7.p13_7_2: string
     p13.p13_15: array
+    p14.p14_1.p14_1_1: string
+    p14.p14_1.p14_1_2: string
+    p14.p14_1.p14_1_3: string
+    p14.p14_2.p14_2_1: string
+    p14.p14_2.p14_2_2: string
+    p14.p14_2.p14_2_3: string
     p14.p14_3: string
+    p14.p14_4.p14_4_1.p14_4_1_1: string
+    p14.p14_4.p14_4_1.p14_4_1_2: string
+    p14.p14_4.p14_4_1.p14_4_1_3: string
+    p14.p14_4.p14_4_1.p14_4_1_4: string
     p14.p14_4.p14_4_2: string
     p14.p14_4.p14_4_3: string
     p14.p14_4.p14_4_4: string
+    p14.p14_4.p14_4_5: string
+    p14.p14_4.p14_4_6: string
     p14.p14_5: string
     p14.p14_6: string
     p15.p15_1: string
+    p15.p15_2: string
+    p15.p15_3: string
     p15.p15_4: string
+    p15.p15_5: string
     p15.p15_6.p15_6_1: string
     p15.p15_6.p15_6_2: string
     p15.p15_6.p15_6_3: string
+    p15.p15_6.p15_6_4: string
     p15.p15_6.p15_6_5: string
     p15.p15_6.p15_6_6: string
     p15.p15_6.p15_6_7.p15_6_7_1: string
@@ -3517,6 +3817,7 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
     p15.p15_6.p15_6_10: string
     p15.p15_6.p15_6_11: string
     p15.p15_6.p15_6_12: string
+    p15.p15_7: string
     p15.p15_8.p15_8_1: string
     p15.p15_8.p15_8_2: string
     p15.p15_8.p15_8_3: string
@@ -3553,6 +3854,7 @@ form sirb_protocol_questionnaire_populate version = "1.0", title = "Protocol Que
     p16.p16_1.p16_1_16: string
     p16.p16_1.p16_1_17: string
     p16.p16_2.p16_2_1: string
+    p16.p16_2.p16_2_2: file("application/octet-stream")
     p16.p16_3: string
     p16.p16_4: string
     p16.p16_5: array

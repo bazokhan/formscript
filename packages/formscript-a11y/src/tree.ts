@@ -1,4 +1,5 @@
 import type { Document } from '@formscript/ast';
+import { DEFAULT_REPEAT_MAX } from '@formscript/types';
 import {
   buildCatalogue,
   collectEntities,
@@ -173,7 +174,7 @@ function buildRepeat(entity: Entity, ctx: BuildContext): RepeatInfo | undefined 
   if (entity.kind !== 'repeat') return undefined;
   return {
     min: resolveNumber(entity.attributes.get('min')),
-    max: resolveNumber(entity.attributes.get('max')),
+    max: resolveNumber(entity.attributes.get('max')) ?? DEFAULT_REPEAT_MAX,
     itemCount: ctx.repeatCounts[entity.path],
     addLabel: resolveText(entity.attributes.get('addLabel'), ctx.catalogue, ctx.locale),
     removeLabel: resolveText(entity.attributes.get('removeLabel'), ctx.catalogue, ctx.locale),

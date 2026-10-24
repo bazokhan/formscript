@@ -146,26 +146,43 @@ form sirb_initiate_study_questionnaire_populate version = "1.0", title = "Initia
   }
   group in1 {
     label = t("in1")
-    group in1_1 {
+    field in1_1 {
+      type = string
       label = t("in1.in1_1")
+      validate {
+        required
+      }
       section in1_1_help {
         label = t("in1.in1_1.in1_1_help")
       }
     }
-    group in1_2 {
+    field in1_2 {
+      type = string
       label = t("in1.in1_2")
+      validate {
+        required
+      }
       section in1_2_help {
         label = t("in1.in1_2.in1_2_help")
       }
     }
-    group in1_3 {
+    field in1_3 {
+      type = string
       label = t("in1.in1_3")
+      validate {
+        required
+      }
       section in1_3_help {
         label = t("in1.in1_3.in1_3_help")
       }
     }
-    group in1_4 {
+    field in1_4 {
+      type = enum("INT" = "Interventional", "OBS" = "Observational")
       label = t("in1.in1_4")
+      render = "select"
+      validate {
+        required
+      }
       section in1_4_help {
         label = t("in1.in1_4.in1_4_help")
       }
@@ -175,26 +192,36 @@ form sirb_initiate_study_questionnaire_populate version = "1.0", title = "Initia
   }
   repeat in5 {
     label = t("in5")
-    max = 100
-    group in5_1 {
+    field in5_1 {
+      type = enum("SFS" = "Sponsor or Funding Source", "CRO" = "Contract Research Organization (CRO)")
       label = t("in5.in5_1")
+      render = "select"
+      validate {
+        required
+      }
       section in5_1_help {
         label = t("in5.in5_1.in5_1_help")
       }
     }
-    group in5_2 {
+    field in5_2 {
+      type = string
       label = t("in5.in5_2")
+      validate {
+        required
+      }
       section in5_2_help {
         label = t("in5.in5_2.in5_2_help")
       }
     }
-    group in5_3 {
+    field in5_3 {
+      type = string
       label = t("in5.in5_3")
       section in5_3_help {
         label = t("in5.in5_3.in5_3_help")
       }
     }
-    group in5_4 {
+    field in5_4 {
+      type = string
       label = t("in5.in5_4")
       section in5_4_help {
         label = t("in5.in5_4.in5_4_help")
@@ -203,11 +230,13 @@ form sirb_initiate_study_questionnaire_populate version = "1.0", title = "Initia
     field in5_5 {
       type = string
       label = t("in5.in5_5")
+      hidden = true
       readonly = true
     }
     field in5_6 {
       type = string
       label = t("in5.in5_6")
+      hidden = true
       readonly = true
     }
   }
@@ -215,20 +244,29 @@ form sirb_initiate_study_questionnaire_populate version = "1.0", title = "Initia
   }
   group in6 {
     label = t("in6")
-    group in6_1 {
+    field in6_1 {
+      type = string
       label = t("in6.in6_1")
+      validate {
+        required
+      }
       section in6_1_help {
         label = t("in6.in6_1.in6_1_help")
       }
     }
-    group in6_10 {
+    field in6_10 {
+      type = string
       label = t("in6.in6_10")
       section in6_10_help {
         label = t("in6.in6_10.in6_10_help")
       }
     }
-    group in6_3 {
+    field in6_3 {
+      type = string
       label = t("in6.in6_3")
+      validate {
+        required
+      }
       section in6_3_help {
         label = t("in6.in6_3.in6_3_help")
       }
@@ -259,20 +297,29 @@ form sirb_initiate_study_questionnaire_populate version = "1.0", title = "Initia
       label = t("in6.in6_7")
       default = "United States"
     }
-    group in6_8 {
+    field in6_8 {
+      type = enum("Y" = "Yes", "N" = "No", "NI" = "No Information", "NAV" = "temporarily unavailable")
       label = t("in6.in6_8")
+      render = "select"
+      validate {
+        required
+      }
       section in6_8_help {
         label = t("in6.in6_8.in6_8_help")
       }
     }
-    group in6_9 {
+    field in6_9 {
+      type = integer
       label = t("in6.in6_9")
+      when = in6.in6_8 == "Y"
       section in6_9_help {
         label = t("in6.in6_9.in6_9_help")
       }
     }
-    group in6_11 {
+    field in6_11 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("in6.in6_11")
+      render = "select"
       section in6_11_help {
         label = t("in6.in6_11.in6_11_help")
       }
@@ -284,32 +331,45 @@ form sirb_initiate_study_questionnaire_populate version = "1.0", title = "Initia
     label = t("in7")
     group in7_1 {
       label = t("in7.in7_1")
-      group in7_1_1 {
+      field in7_1_1 {
+        type = string
         label = t("in7.in7_1.in7_1_1")
+        validate {
+          required
+        }
         section in7_1_1_help {
           label = t("in7.in7_1.in7_1_1.in7_1_1_help")
         }
       }
-      group in7_1_10 {
+      field in7_1_10 {
+        type = string
         label = t("in7.in7_1.in7_1_10")
         section in7_1_10_help {
           label = t("in7.in7_1.in7_1_10.in7_1_10_help")
         }
       }
-      group in7_1_3 {
+      field in7_1_3 {
+        type = string
         label = t("in7.in7_1.in7_1_3")
         section in7_1_3_help {
           label = t("in7.in7_1.in7_1_3.in7_1_3_help")
         }
       }
-      group in7_1_4 {
+      field in7_1_4 {
+        type = enum("Y" = "Yes", "N" = "No", "NI" = "No Information", "NAV" = "temporarily unavailable")
         label = t("in7.in7_1.in7_1_4")
+        render = "select"
+        validate {
+          required
+        }
         section in7_1_4_help {
           label = t("in7.in7_1.in7_1_4.in7_1_4_help")
         }
       }
-      group in7_1_5 {
+      field in7_1_5 {
+        type = integer
         label = t("in7.in7_1.in7_1_5")
+        when = in7.in7_1.in7_1_4 == "Y"
         section in7_1_5_help {
           label = t("in7.in7_1.in7_1_5.in7_1_5_help")
         }
@@ -317,43 +377,59 @@ form sirb_initiate_study_questionnaire_populate version = "1.0", title = "Initia
     }
     group in7_3 {
       label = t("in7.in7_3")
-      group in7_3_1 {
+      field in7_3_1 {
+        type = string
         label = t("in7.in7_3.in7_3_1")
+        validate {
+          required
+        }
         section in7_3_1_help {
           label = t("in7.in7_3.in7_3_1.in7_3_1_help")
         }
       }
-      group in7_3_2 {
+      field in7_3_2 {
+        type = string
         label = t("in7.in7_3.in7_3_2")
+        validate {
+          required
+        }
         section in7_3_2_help {
           label = t("in7.in7_3.in7_3_2.in7_3_2_help")
         }
       }
-      group in7_3_3 {
+      field in7_3_3 {
+        type = string
         label = t("in7.in7_3.in7_3_3")
         section in7_3_3_help {
           label = t("in7.in7_3.in7_3_3.in7_3_3_help")
         }
       }
-      group in7_3_4 {
+      field in7_3_4 {
+        type = string
         label = t("in7.in7_3.in7_3_4")
+        validate {
+          required
+        }
         section in7_3_4_help {
           label = t("in7.in7_3.in7_3_4.in7_3_4_help")
         }
       }
-      group in7_3_10 {
+      field in7_3_10 {
+        type = string
         label = t("in7.in7_3.in7_3_10")
         section in7_3_10_help {
           label = t("in7.in7_3.in7_3_10.in7_3_10_help")
         }
       }
-      group in7_3_5 {
+      field in7_3_5 {
+        type = string
         label = t("in7.in7_3.in7_3_5")
         section in7_3_5_help {
           label = t("in7.in7_3.in7_3_5.in7_3_5_help")
         }
       }
-      group in7_3_6 {
+      field in7_3_6 {
+        type = string
         label = t("in7.in7_3.in7_3_6")
         section in7_3_6_help {
           label = t("in7.in7_3.in7_3_6.in7_3_6_help")
@@ -361,7 +437,8 @@ form sirb_initiate_study_questionnaire_populate version = "1.0", title = "Initia
       }
       group in7_3_7 {
         label = t("in7.in7_3.in7_3_7")
-        group in7_3_7_1 {
+        field in7_3_7_1 {
+          type = string
           label = t("in7.in7_3.in7_3_7.in7_3_7_1")
           section in7_3_7_1_help {
             label = t("in7.in7_3.in7_3_7.in7_3_7_1.in7_3_7_1_help")
@@ -395,41 +472,55 @@ form sirb_initiate_study_questionnaire_populate version = "1.0", title = "Initia
     field in7_9 {
       type = string
       label = t("in7.in7_9")
+      hidden = true
       readonly = true
+      value = if (!isEmpty(in7.in7_1.in7_1_1)) in7.in7_1.in7_1_1 else " " + "  |  " + if (!isEmpty(in7.in7_1.in7_1_10)) in7.in7_1.in7_1_10 else " " + "  |  " + if (!isEmpty(in7.in7_3.in7_3_1)) in7.in7_3.in7_3_1 else " " + " " + if (!isEmpty(in7.in7_3.in7_3_2)) in7.in7_3.in7_3_2 else " " + ", " + (if (if (!isEmpty(in7.in7_3.in7_3_3)) in7.in7_3.in7_3_3 else " " == " ") "" else if (!isEmpty(in7.in7_3.in7_3_3)) in7.in7_3.in7_3_3 else " " + ", ") + if (!isEmpty(in7.in7_3.in7_3_4)) in7.in7_3.in7_3_4 else " " + "  |  " + (if (!isEmpty(in7.in7_3.in7_3_7.in7_3_7_2)) if (!isEmpty(in7.in7_3.in7_3_7.in7_3_7_2)) in7.in7_3.in7_3_7.in7_3_7_2 else " " else " ") + ", " + (if (!isEmpty(in7.in7_3.in7_3_7.in7_3_7_3)) if (!isEmpty(in7.in7_3.in7_3_7.in7_3_7_3)) in7.in7_3.in7_3_7.in7_3_7_3 else " " else " ")
     }
     field in7_10 {
       type = string
       label = t("in7.in7_10")
+      hidden = true
       readonly = true
+      value = if (!isEmpty(in7.in7_3.in7_3_1)) in7.in7_3.in7_3_1 else " " + " " + if (!isEmpty(in7.in7_3.in7_3_2)) in7.in7_3.in7_3_2 else " " + ", " + (if (if (!isEmpty(in7.in7_3.in7_3_3)) in7.in7_3.in7_3_3 else " " == " ") "" else if (!isEmpty(in7.in7_3.in7_3_3)) in7.in7_3.in7_3_3 else " " + ", ") + if (!isEmpty(in7.in7_3.in7_3_4)) in7.in7_3.in7_3_4 else " "
     }
   }
   section DIVIDER4 {
   }
   repeat in8 {
     label = t("in8")
-    max = 100
     group in8_5 {
       label = t("in8.in8_5")
-      group in8_5_1 {
+      field in8_5_1 {
+        type = enum("Y" = "Yes", "N" = "No")
         label = t("in8.in8_5.in8_5_1")
+        render = "select"
         section in8_5_1_help {
           label = t("in8.in8_5.in8_5_1.in8_5_1_help")
         }
       }
-      group in8_5_2 {
+      field in8_5_2 {
+        type = enum("Y" = "Yes", "N" = "No")
         label = t("in8.in8_5.in8_5_2")
+        render = "select"
         section in8_5_2_help {
           label = t("in8.in8_5.in8_5_2.in8_5_2_help")
         }
       }
-      group in8_5_3 {
+      field in8_5_3 {
+        type = enum("Y" = "Yes", "N" = "No")
         label = t("in8.in8_5.in8_5_3")
+        render = "select"
         section in8_5_3_help {
           label = t("in8.in8_5.in8_5_3.in8_5_3_help")
         }
       }
-      group in8_5_4 {
+      field in8_5_4 {
+        type = enum("Y" = "Yes", "N" = "No")
         label = t("in8.in8_5.in8_5_4")
+        render = "select"
+        validate {
+          required
+        }
         section in8_5_4_help {
           label = t("in8.in8_5.in8_5_4.in8_5_4_help")
         }
@@ -437,38 +528,55 @@ form sirb_initiate_study_questionnaire_populate version = "1.0", title = "Initia
     }
     group in8_1 {
       label = t("in8.in8_1")
-      group in8_1_1 {
+      field in8_1_1 {
+        type = string
         label = t("in8.in8_1.in8_1_1")
+        validate {
+          required
+        }
         section in8_1_1_help {
           label = t("in8.in8_1.in8_1_1.in8_1_1_help")
         }
       }
-      group in8_1_10 {
+      field in8_1_10 {
+        type = string
         label = t("in8.in8_1.in8_1_10")
         section in8_1_10_help {
           label = t("in8.in8_1.in8_1_10.in8_1_10_help")
         }
       }
-      group in8_1_3 {
+      field in8_1_3 {
+        type = string
         label = t("in8.in8_1.in8_1_3")
         section in8_1_3_help {
           label = t("in8.in8_1.in8_1_3.in8_1_3_help")
         }
       }
-      group in8_1_4 {
+      field in8_1_4 {
+        type = enum("Y" = "Yes", "N" = "No", "NI" = "No Information", "NAV" = "temporarily unavailable")
         label = t("in8.in8_1.in8_1_4")
+        render = "select"
+        validate {
+          required
+        }
         section in8_1_4_help {
           label = t("in8.in8_1.in8_1_4.in8_1_4_help")
         }
       }
-      group in8_1_5 {
+      field in8_1_5 {
+        type = integer
         label = t("in8.in8_1.in8_1_5")
         section in8_1_5_help {
           label = t("in8.in8_1.in8_1_5.in8_1_5_help")
         }
       }
-      group in8_1_6 {
+      field in8_1_6 {
+        type = enum("APPROVED" = "Approved for reliance", "DENIED" = "Denied reliance", "POSSIBLE" = "Potential/possible", "CANCELLED" = "Cancelled or not participating", "ONHOLD" = "Temporarily on hold")
         label = t("in8.in8_1.in8_1_6")
+        render = "select"
+        validate {
+          required
+        }
         section in8_1_6_help {
           label = t("in8.in8_1.in8_1_6.in8_1_6_help")
         }
@@ -479,43 +587,56 @@ form sirb_initiate_study_questionnaire_populate version = "1.0", title = "Initia
     }
     group in8_3 {
       label = t("in8.in8_3")
-      group in8_3_1 {
+      field in8_3_1 {
+        type = string
         label = t("in8.in8_3.in8_3_1")
+        validate {
+          required
+        }
         section in8_3_1_help {
           label = t("in8.in8_3.in8_3_1.in8_3_1_help")
         }
       }
-      group in8_3_2 {
+      field in8_3_2 {
+        type = string
         label = t("in8.in8_3.in8_3_2")
+        validate {
+          required
+        }
         section in8_3_2_help {
           label = t("in8.in8_3.in8_3_2.in8_3_2_help")
         }
       }
-      group in8_3_3 {
+      field in8_3_3 {
+        type = string
         label = t("in8.in8_3.in8_3_3")
         section in8_3_3_help {
           label = t("in8.in8_3.in8_3_3.in8_3_3_help")
         }
       }
-      group in8_3_4 {
+      field in8_3_4 {
+        type = string
         label = t("in8.in8_3.in8_3_4")
         section in8_3_4_help {
           label = t("in8.in8_3.in8_3_4.in8_3_4_help")
         }
       }
-      group in8_3_10 {
+      field in8_3_10 {
+        type = string
         label = t("in8.in8_3.in8_3_10")
         section in8_3_10_help {
           label = t("in8.in8_3.in8_3_10.in8_3_10_help")
         }
       }
-      group in8_3_5 {
+      field in8_3_5 {
+        type = string
         label = t("in8.in8_3.in8_3_5")
         section in8_3_5_help {
           label = t("in8.in8_3.in8_3_5.in8_3_5_help")
         }
       }
-      group in8_3_6 {
+      field in8_3_6 {
+        type = string
         label = t("in8.in8_3.in8_3_6")
         section in8_3_6_help {
           label = t("in8.in8_3.in8_3_6.in8_3_6_help")
@@ -523,7 +644,8 @@ form sirb_initiate_study_questionnaire_populate version = "1.0", title = "Initia
       }
       group in8_3_7 {
         label = t("in8.in8_3.in8_3_7")
-        group in8_3_7_1 {
+        field in8_3_7_1 {
+          type = string
           label = t("in8.in8_3.in8_3_7.in8_3_7_1")
           section in8_3_7_1_help {
             label = t("in8.in8_3.in8_3_7.in8_3_7_1.in8_3_7_1_help")
@@ -554,11 +676,13 @@ form sirb_initiate_study_questionnaire_populate version = "1.0", title = "Initia
     field in8_9 {
       type = string
       label = t("in8.in8_9")
+      hidden = true
       readonly = true
     }
     field in8_10 {
       type = string
       label = t("in8.in8_10")
+      hidden = true
       readonly = true
     }
     section in8_help {
@@ -569,20 +693,27 @@ form sirb_initiate_study_questionnaire_populate version = "1.0", title = "Initia
   }
   group in9 {
     label = t("in9")
-    group in9_1 {
+    field in9_1 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("in9.in9_1")
+      render = "select"
       section in9_1_help {
         label = t("in9.in9_1.in9_1_help")
       }
     }
-    group in9_2 {
+    field in9_2 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("in9.in9_2")
+      render = "select"
       section in9_2_help {
         label = t("in9.in9_2.in9_2_help")
       }
     }
-    group in9_4 {
+    field in9_4 {
+      type = enum("IND" = "IND", "IDE" = "IDE")
       label = t("in9.in9_4")
+      when = in9.in9_2 == "Y"
+      render = "select"
       section in9_4_help {
         label = t("in9.in9_4.in9_4_help")
       }
@@ -590,6 +721,7 @@ form sirb_initiate_study_questionnaire_populate version = "1.0", title = "Initia
     field in9_3 {
       type = string
       label = t("in9.in9_3")
+      when = in9.in9_2 == "Y"
     }
   }
   section DIVIDER6 {
@@ -619,32 +751,60 @@ form sirb_initiate_study_questionnaire_populate version = "1.0", title = "Initia
   }
   group ADMIN00 {
     label = t("ADMIN00")
+    hidden = true
     field ADMIN01 {
       type = string
       label = t("ADMIN00.ADMIN01")
+      hidden = true
       default = "in"
     }
     field ADMIN02 {
       type = string
       label = t("ADMIN00.ADMIN02")
+      hidden = true
       default = "temporarily unavailable"
     }
     field ADMIN03 {
       type = string
       label = t("ADMIN00.ADMIN03")
+      hidden = true
       default = "temporarily unavailable"
     }
     field ADMIN04 {
       type = string
       label = t("ADMIN00.ADMIN04")
+      hidden = true
     }
   }
   output {
+    in1.in1_1: string
+    in1.in1_2: string
+    in1.in1_3: string
+    in1.in1_4: enum("INT" = "Interventional", "OBS" = "Observational")
     in5: array
+    in6.in6_1: string
+    in6.in6_10: string
+    in6.in6_3: string
     in6.in6_4: string
     in6.in6_5: string
     in6.in6_6: string
     in6.in6_7: string
+    in6.in6_8: enum("Y" = "Yes", "N" = "No", "NI" = "No Information", "NAV" = "temporarily unavailable")
+    in6.in6_9: integer
+    in6.in6_11: enum("Y" = "Yes", "N" = "No")
+    in7.in7_1.in7_1_1: string
+    in7.in7_1.in7_1_10: string
+    in7.in7_1.in7_1_3: string
+    in7.in7_1.in7_1_4: enum("Y" = "Yes", "N" = "No", "NI" = "No Information", "NAV" = "temporarily unavailable")
+    in7.in7_1.in7_1_5: integer
+    in7.in7_3.in7_3_1: string
+    in7.in7_3.in7_3_2: string
+    in7.in7_3.in7_3_3: string
+    in7.in7_3.in7_3_4: string
+    in7.in7_3.in7_3_10: string
+    in7.in7_3.in7_3_5: string
+    in7.in7_3.in7_3_6: string
+    in7.in7_3.in7_3_7.in7_3_7_1: string
     in7.in7_3.in7_3_7.in7_3_7_2: string
     in7.in7_3.in7_3_7.in7_3_7_3: string
     in7.in7_3.in7_3_7.in7_3_7_4: string
@@ -652,6 +812,9 @@ form sirb_initiate_study_questionnaire_populate version = "1.0", title = "Initia
     in7.in7_9: string
     in7.in7_10: string
     in8: array
+    in9.in9_1: enum("Y" = "Yes", "N" = "No")
+    in9.in9_2: enum("Y" = "Yes", "N" = "No")
+    in9.in9_4: enum("IND" = "IND", "IDE" = "IDE")
     in9.in9_3: string
     in10.in10_1: string
     in10.in10_2: date

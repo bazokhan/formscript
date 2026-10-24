@@ -93,18 +93,22 @@ form Ccca_registration_p version = "1.0", title = "CccA.Registration.P" {
   }
   field eweek {
     type = number
+    hidden = true
   }
   field Ccc_A_DE13_2_d {
     type = number
     label = t("Ccc_A_DE13_2_d")
+    hidden = true
   }
   field Ccc_A_DE13_2_mo {
     type = number
     label = t("Ccc_A_DE13_2_mo")
+    hidden = true
   }
   field Ccc_A_DE13_2_a {
     type = number
     label = t("Ccc_A_DE13_2_a")
+    hidden = true
   }
   field edob {
     type = date
@@ -114,6 +118,7 @@ form Ccca_registration_p version = "1.0", title = "CccA.Registration.P" {
   field Ccc_A_DE08 {
     type = date
     label = t("Ccc_A_DE08")
+    hidden = true
   }
   choice Ccc_A_DE16 {
     type = enum("Ccc.A.DE17" = "Female", "Ccc.A.DE18" = "Male", "Ccc.A.DE19" = "Not Specified")
@@ -125,6 +130,7 @@ form Ccca_registration_p version = "1.0", title = "CccA.Registration.P" {
   field Ccc_A_DE48 {
     type = boolean
     label = t("Ccc_A_DE48")
+    hidden = true
   }
   field newrelatedperson {
     type = array(0..100) of enum("newrelatedperson" = "Register a new Caregiver")
@@ -132,10 +138,12 @@ form Ccca_registration_p version = "1.0", title = "CccA.Registration.P" {
   }
   field relatedpersonuuid {
     type = string
+    hidden = true
     default = "uuid()"
   }
   field Cccrelatedpersoncaregiverid {
     type = string
+    hidden = true
   }
   group Ccc_A_DE21_1 {
     field Ccc_A_DE21 {
@@ -162,6 +170,7 @@ form Ccca_registration_p version = "1.0", title = "CccA.Registration.P" {
     }
     field relatedpersonid {
       type = string
+      hidden = true
     }
     choice Ccc_A_DE24 {
       type = enum("Ccc.A.DE25" = "Mother", "Ccc.A.DE26" = "Father", "Ccc.A.DE27" = "Sibling", "Ccc.A.DE28" = "Extended family", "Ccc.A.DE29" = "Legal Guardian", "Ccc.A.DE30" = "Not Related")
@@ -170,14 +179,22 @@ form Ccca_registration_p version = "1.0", title = "CccA.Registration.P" {
         required
       }
     }
-    group Ccc_A_DE31 {
+    field Ccc_A_DE31 {
+      type = enum("Ccc.A.DE46" = "Dead", "Ccc.A.DE34" = "Alive", "Ccc.A.DE33" = "Unknown")
       label = t("Ccc_A_DE21_1.Ccc_A_DE31")
+      validate {
+        required
+      }
       section Ccc_A_DE31_help {
         label = t("Ccc_A_DE21_1.Ccc_A_DE31.Ccc_A_DE31_help")
       }
     }
-    group Ccc_A_DE32 {
+    field Ccc_A_DE32 {
+      type = enum("Ccc.A.DE46" = "Dead", "Ccc.A.DE34" = "Alive", "Ccc.A.DE33" = "Unknown")
       label = t("Ccc_A_DE21_1.Ccc_A_DE32")
+      validate {
+        required
+      }
       section Ccc_A_DE32_help {
         label = t("Ccc_A_DE21_1.Ccc_A_DE32.Ccc_A_DE32_help")
       }
@@ -189,6 +206,8 @@ form Ccca_registration_p version = "1.0", title = "CccA.Registration.P" {
   }
   field timestamp {
     type = datetime
+    hidden = true
+    value = now()
   }
   output {
     Ccc_A_DE01: string
@@ -221,6 +240,8 @@ form Ccca_registration_p version = "1.0", title = "CccA.Registration.P" {
     Ccc_A_DE21_1.Ccc_A_DE35: integer
     Ccc_A_DE21_1.relatedpersonid: string
     Ccc_A_DE21_1.Ccc_A_DE24: enum("Ccc.A.DE25" = "Mother", "Ccc.A.DE26" = "Father", "Ccc.A.DE27" = "Sibling", "Ccc.A.DE28" = "Extended family", "Ccc.A.DE29" = "Legal Guardian", "Ccc.A.DE30" = "Not Related")
+    Ccc_A_DE21_1.Ccc_A_DE31: enum("Ccc.A.DE46" = "Dead", "Ccc.A.DE34" = "Alive", "Ccc.A.DE33" = "Unknown")
+    Ccc_A_DE21_1.Ccc_A_DE32: enum("Ccc.A.DE46" = "Dead", "Ccc.A.DE34" = "Alive", "Ccc.A.DE33" = "Unknown")
     Ccc_A_DE21_1.Ccc_A_DE38: array(0..100) of enum("Ccc.A.DE38" = "Caregiver wants to receive SMS or other messages regarding the child's visits and health status")
     timestamp: datetime
   }

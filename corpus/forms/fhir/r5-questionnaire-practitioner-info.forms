@@ -44,7 +44,6 @@ form example_practitioner_info version = "1.0", title = "Untitled questionnaire"
   }
   repeat Practitioner_qualification {
     label = t("Practitioner_qualification")
-    max = 100
     field Practitioner_qualification_code_coding_code {
       type = string
       label = t("Practitioner_qualification.Practitioner_qualification_code_coding_code")

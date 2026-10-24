@@ -3,7 +3,7 @@ import { Decimal } from '@formscript/decimal';
 import { diagnostic, type Diagnostic } from '@formscript/errors';
 import { INAPPLICABLE, isEmpty, UNKNOWN } from '@formscript/types';
 import { and, dominantAbsence, negate, or } from './logic.js';
-import { builtinsFor } from './builtins.js';
+import { ABSENCE_AWARE_BUILTINS, builtinsFor } from './builtins.js';
 import {
   ERROR,
   compareValues,
@@ -455,6 +455,16 @@ export class Evaluator {
         }),
       );
       return ERROR;
+    }
+    if (!ABSENCE_AWARE_BUILTINS.has(name)) {
+      // The strict-operation rule (Spec-6.8): an error operand wins, and an
+      // absent operand yields absence rather than an error.
+      let absent: unknown = null;
+      for (const arg of args) {
+        if (arg === ERROR) return ERROR;
+        if (arg === UNKNOWN || arg === INAPPLICABLE) absent = dominantAbsence(absent, arg);
+      }
+      if (absent !== null) return absent;
     }
     return builtin(args);
   }

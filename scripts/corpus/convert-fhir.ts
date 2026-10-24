@@ -14,6 +14,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { isRe2Compatible, toIdentifier } from './rules.js';
+import { translateFhirPath, type FhirPathScope } from './fhirpath.js';
 
 export { isRe2Compatible, toIdentifier };
 
@@ -35,12 +36,15 @@ interface FhirCoding {
 
 interface FhirExtension {
   readonly url?: string;
+  readonly name?: string;
   readonly valueCode?: string;
   readonly valueString?: string;
   readonly valueInteger?: number;
+  readonly valueBoolean?: boolean;
   readonly valueCodeableConcept?: { readonly coding?: readonly FhirCoding[] };
   readonly valueExpression?: {
     readonly language?: string;
+    readonly name?: string;
     readonly expression?: string;
   };
   readonly extension?: readonly FhirExtension[];
@@ -97,7 +101,16 @@ interface FhirQuestionnaire {
   readonly status?: string;
   readonly url?: string;
   readonly item?: readonly FhirItem[];
-  readonly contained?: readonly { readonly resourceType?: string; readonly id?: string }[];
+  readonly extension?: readonly FhirExtension[];
+  readonly contained?: readonly {
+    readonly resourceType?: string;
+    readonly id?: string;
+    readonly compose?: {
+      readonly include?: readonly {
+        readonly concept?: readonly { readonly code?: string; readonly display?: string }[];
+      }[];
+    };
+  }[];
 }
 
 /** A FHIR artefact may arrive as a Bundle that carries the Questionnaire. */
@@ -178,10 +191,14 @@ interface Planned {
   /** The data path of the item, including its own name. */
   readonly path: readonly string[];
   readonly fhirPath: string;
+  /** The FormScript type name the item becomes. */
+  readonly typeName: string;
   /** True when the item sits inside a repeating group. */
   readonly insideRepeat: boolean;
   /** True when the item became a group rather than an answerable field. */
   readonly container: boolean;
+  /** True when the item becomes a field that holds a value of its own. */
+  readonly answerable: boolean;
 }
 
 /** A planned item together with its planned children. */
@@ -197,6 +214,8 @@ interface MappedType {
   readonly isEnum: boolean;
   readonly textarea?: boolean;
   readonly isUrl?: boolean;
+  /** The text for the field's hint, when the source question carries one. */
+  readonly hint?: string;
 }
 
 interface EnumMember {
@@ -204,11 +223,121 @@ interface EnumMember {
   readonly label: string;
 }
 
-/** FormScript requires a finite bound on a repeat; FHIR does not. */
-const REPEAT_MAX = 100;
-
 /** FormScript's cost model needs a bound on any iterated collection. */
 const ANSWER_MAX = 100;
+
+/** The extension that marks a questionnaire item as hidden. */
+const HIDDEN_URL = 'http://hl7.org/fhir/StructureDefinition/questionnaire-hidden';
+
+/** The extension that declares a questionnaire-level variable. */
+const VARIABLE_URL = 'http://hl7.org/fhir/StructureDefinition/variable';
+
+/** The type names of a FHIR item that groups questions rather than asking one. */
+function isContainerType(type: string): boolean {
+  return type === 'group' || type === 'question';
+}
+
+/** The control code a questionnaire item carries, when it carries one. */
+function itemControl(item: FhirItem): string | undefined {
+  for (const extension of item.extension ?? []) {
+    if (!(extension.url ?? '').endsWith('questionnaire-itemControl')) continue;
+    return extension.valueCodeableConcept?.coding?.[0]?.code;
+  }
+  return undefined;
+}
+
+/** Whether an item has anything a person could answer. */
+function carriesAnswers(item: FhirItem): boolean {
+  return (
+    (item.answerOption?.length ?? 0) > 0 ||
+    Boolean(item.answerValueSet) ||
+    (item.initial?.length ?? 0) > 0 ||
+    (item.item?.length ?? 0) > 0
+  );
+}
+
+/**
+ * Whether a questionnaire item is marked hidden.
+ *
+ * @param item the item to read
+ */
+function isHidden(item: FhirItem): boolean {
+  return (item.extension ?? []).some(
+    (extension) => extension.url === HIDDEN_URL && extension.valueBoolean === true,
+  );
+}
+
+/**
+ * The FormScript type name a FHIR item becomes.
+ *
+ * This is the same mapping the conversion applies, worked out without
+ * recording a gap: the translator needs the type of a question before the
+ * question itself has been rendered.
+ */
+function typeNameOf(item: FhirItem): string {
+  switch (item.type) {
+    case 'boolean':
+      return 'boolean';
+    case 'decimal':
+      return 'number';
+    case 'integer':
+      return 'integer';
+    case 'date':
+      return 'date';
+    case 'dateTime':
+      return 'datetime';
+    case 'quantity':
+      return 'number';
+    case 'attachment':
+      return 'file';
+    case 'choice':
+      return hasUsableOptions(item) ? 'enum' : 'string';
+    default:
+      return 'string';
+  }
+}
+
+/** Whether a choice carries at least one option FormScript can turn into a key. */
+function hasUsableOptions(item: FhirItem): boolean {
+  return (item.answerOption ?? []).some(
+    (option) =>
+      option.valueCoding?.code !== undefined ||
+      option.valueCoding?.display !== undefined ||
+      option.valueString !== undefined ||
+      option.valueInteger !== undefined ||
+      option.valueDecimal !== undefined ||
+      option.valueDate !== undefined,
+  );
+}
+
+/** The type name of a FormScript type, so that two types can be compared. */
+function baseTypeName(declared: string): string {
+  const name = declared.replace(/\(.*$/, '').trim();
+  if (name.startsWith('array')) return 'array';
+  if (name.startsWith('enum')) return 'enum';
+  if (name.startsWith('file')) return 'file';
+  if (name.startsWith('object')) return 'object';
+  return name;
+}
+
+/**
+ * Whether a value of the inferred type may stand where the declared type is
+ * expected.
+ *
+ * The rules are the analyser's (the table of Spec-5.16), read for an
+ * expression that is not a literal: a string may become a number or a date, a
+ * number may become an integer, and a string may not become an enum.
+ */
+function fits(inferred: string | null, declared: string): boolean {
+  if (inferred === null) return false;
+  const target = baseTypeName(declared);
+  if (inferred === target) return true;
+  if (inferred === 'string' && (target === 'number' || target === 'date' || target === 'datetime')) {
+    return true;
+  }
+  if (inferred === 'number' && target === 'integer') return true;
+  return false;
+}
 
 class Converter {
   private readonly gaps: Gap[] = [];
@@ -217,6 +346,10 @@ class Converter {
   private readonly outputEntries: string[] = [];
   private readonly textEntries = new Map<string, string>();
   private readonly types = new Map<string, string>();
+  /** The FormScript expression for each FHIR variable the questionnaire declares. */
+  private readonly variables = new Map<string, string>();
+  /** The FormScript type of each FHIR variable the questionnaire declares. */
+  private readonly variableTypes = new Map<string, string>();
   private fieldCount = 0;
 
   constructor(private readonly questionnaire: FhirQuestionnaire) {}
@@ -258,6 +391,7 @@ class Converter {
   convert(): { output: string; gaps: readonly Gap[]; itemCount: number; fieldCount: number; outputCount: number } {
     const questionnaire = this.questionnaire;
     const tree = this.plan(questionnaire.item ?? [], [], 'item', false);
+    this.buildVariables();
     const body = this.renderNodes(tree);
 
     const title = questionnaire.title ?? 'Untitled questionnaire';
@@ -305,8 +439,22 @@ class Converter {
       const name = this.unique(linkId);
       const path = [...parentPath, name];
       const here = `${fhirPath}[${index}]`;
-      const container = item.type === 'group' || (item.item?.length ?? 0) > 0;
-      const planned: Planned = { item, name, linkId, path, fhirPath: here, insideRepeat, container };
+      const container = isContainerType(item.type ?? '') || (item.item?.length ?? 0) > 0;
+      const answerable =
+        !isContainerType(item.type ?? '') &&
+        item.type !== 'display' &&
+        !(itemControl(item) === 'push-button' && !carriesAnswers(item));
+      const planned: Planned = {
+        item,
+        name,
+        linkId,
+        path,
+        fhirPath: here,
+        typeName: typeNameOf(item),
+        insideRepeat,
+        container,
+        answerable,
+      };
       this.byLinkId.set(linkId, planned);
       const children = item.item?.length
         ? this.plan(item.item, container ? path : parentPath, `${here}.item`, insideRepeat || (item.type === 'group' && item.repeats === true))
@@ -316,9 +464,121 @@ class Converter {
   }
 
   /* ---------------------------------------------------------------- *
-   * Pass 2 — render
+   * Pass 1b — the questionnaire's variables
    * ---------------------------------------------------------------- */
 
+  /**
+   * The FHIR variables the questionnaire declares, in FormScript.
+   *
+   * A variable names an expression that other expressions may use, so it has
+   * to be translated before anything that refers to it.
+   */
+  private buildVariables(): void {
+    for (const extension of this.questionnaire.extension ?? []) {
+      this.declareVariable(extension);
+    }
+    for (const item of this.allItems(this.questionnaire.item ?? [])) {
+      for (const extension of item.extension ?? []) {
+        this.declareVariable(extension);
+      }
+    }
+  }
+
+  /** Declares one FHIR variable, if it names one and its expression translates. */
+  private declareVariable(extension: FhirExtension): void {
+    if (extension.url !== VARIABLE_URL) return;
+    const name = extension.valueExpression?.name ?? extension.name;
+    const expression = extension.valueExpression?.expression;
+    if (!name || !expression) return;
+    const translated = translateFhirPath(expression, this.scope());
+    if (translated.expression !== null) {
+      this.variables.set(name, translated.expression);
+      if (translated.type !== null) this.variableTypes.set(name, translated.type);
+    }
+  }
+
+  /** Every item of the questionnaire, however deep it sits. */
+  private allItems(items: readonly FhirItem[]): FhirItem[] {
+    const collected: FhirItem[] = [];
+    for (const item of items) {
+      collected.push(item);
+      collected.push(...this.allItems(item.item ?? []));
+    }
+    return collected;
+  }
+
+  /** What the FHIRPath translator needs to resolve a question or a variable. */
+  private scope(): FhirPathScope {
+    return {
+      pathOf: (linkId: string): string | null => {
+        const planned = this.byLinkId.get(linkId);
+        return planned ? planned.path.join('.') : null;
+      },
+      typeOf: (linkId: string): string | null => {
+        const planned = this.byLinkId.get(linkId);
+        return planned ? planned.typeName : null;
+      },
+      variableOf: (name: string): string | null => this.variables.get(name) ?? null,
+      variableTypeOf: (name: string): string | null => this.variableTypes.get(name) ?? null,
+    };
+  }
+
+  /**
+   * The computed value of an item, when its calculated expression translates.
+   *
+   * FHIR writes computed values in FHIRPath. The translator understands the
+   * subset real questionnaires use; the rest is recorded as a gap.
+   */
+  private calculatedValue(planned: Planned, declaredType: string): string | null {
+    for (const extension of planned.item.extension ?? []) {
+      const url = extension.url ?? '';
+      const isAnswer = url.endsWith('sdc-questionnaire-answerExpression');
+      const isCalculated =
+        url.endsWith('sdc-questionnaire-calculatedExpression') || url.endsWith('cqf-expression');
+      if (!isAnswer && !isCalculated) continue;
+      const expression = extension.valueExpression?.expression;
+      if (!expression) continue;
+
+      const translated = translateFhirPath(expression, this.scope());
+      const kind = isAnswer ? 'an answer' : 'a calculated';
+      const shown = expression.length > 120 ? `${expression.slice(0, 117)}...` : expression;
+
+      if (translated.expression === null) {
+        this.gap(
+          isAnswer ? 'GAP-ANSWER-EXPRESSION' : 'GAP-CALCULATED',
+          'lossy',
+          planned.fhirPath,
+          `the item carries ${kind} expression '${shown}' in FHIRPath that FormScript does not have` +
+            ` (${translated.reason ?? 'the expression could not be translated'}); the computed value was dropped`,
+        );
+        continue;
+      }
+
+      if (!fits(translated.type, declaredType)) {
+        this.gap(
+          isAnswer ? 'GAP-ANSWER-EXPRESSION' : 'GAP-CALCULATED',
+          'lossy',
+          planned.fhirPath,
+          `the item carries ${kind} expression '${shown}' in FHIRPath that was translated, but it yields` +
+            ` '${translated.type ?? 'a value of an unknown type'}' where the item declares '${baseTypeName(declaredType)}'; the computed value was dropped`,
+        );
+        continue;
+      }
+
+      this.gap(
+        isAnswer ? 'GAP-ANSWER-EXPRESSION' : 'GAP-CALCULATED',
+        'informational',
+        planned.fhirPath,
+        `the item carries ${kind} expression '${shown}' in FHIRPath; it was translated into a FormScript expression`,
+      );
+      return translated.expression;
+    }
+    return null;
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Pass 2 — render
+   * ---------------------------------------------------------------- */
   private renderNodes(nodes: readonly Node[]): string[] {
     const lines: string[] = [];
     for (const node of nodes) lines.push(...this.renderItem(node));
@@ -346,7 +606,7 @@ class Converter {
     // A push-button is a control, not a question — but only when it carries
     // nothing to answer. Some forms use a non-standard item-control code on
     // ordinary questions, and a question that carries options is a question.
-    if (this.itemControl(item) === 'push-button' && !this.carriesAnswers(item)) {
+    if (itemControl(item) === 'push-button' && !carriesAnswers(item)) {
       this.gap(
         'GAP-ITEM-SKIPPED',
         'informational',
@@ -355,7 +615,7 @@ class Converter {
       );
       return [];
     }
-    if (this.itemControl(item) === 'push-button') {
+    if (itemControl(item) === 'push-button') {
       this.gap(
         'GAP-ITEMCONTROL-UNKNOWN',
         'informational',
@@ -364,18 +624,82 @@ class Converter {
       );
     }
 
-    if (children.length > 0 && type !== 'group') {
-      this.gap(
-        'GAP-NESTED-LEAF',
-        'lossy',
-        planned.fhirPath,
-        `item '${planned.linkId}' declares type '${type}' and has ${children.length} child item(s); ` +
-          "the children were converted and the item's own answer was dropped",
-      );
+    if (children.length > 0 && !isContainerType(type)) {
+      // A question that has both an answer and child questions is a composite
+      // field (Spec-7.16). A repeating one cannot be: a `repeat` holds fields,
+      // and a field inside a repeat cannot hold children of its own without
+      // losing them from the repeat's element.
+      if (item.repeats === true) {
+        this.gap(
+          'GAP-NESTED-REPEATING',
+          'lossy',
+          planned.fhirPath,
+          `item '${planned.linkId}' repeats and has ${children.length} child item(s); ` +
+            "FormScript cannot hold a repeating question with child questions, so it became a repeating group and the item's own answer was dropped",
+        );
+        return this.renderContainer(node);
+      }
+      return this.renderComposite(node);
     }
 
     if (children.length > 0) return this.renderContainer(node);
     return this.renderLeaf(planned);
+  }
+
+  /**
+   * A question that holds both an answer and child questions.
+   *
+   * FormScript calls that a composite field (Spec-7.16): the field carries its
+   * own value and the child questions extend its path.
+   */
+  private renderComposite(node: Node): string[] {
+    const { planned, children } = node;
+    const { item } = planned;
+    const type = item.type ?? 'string';
+    const mapped = this.mapType(planned, type, false);
+    const constraints = this.constraintsOf(planned, mapped);
+    const lines: string[] = [];
+
+    this.types.set(planned.linkId, mapped.declaredType);
+    lines.push(`field ${planned.name} {`);
+    lines.push(`  type = ${mapped.declaredType}`);
+
+    const label = this.labelAttribute(planned);
+    if (label !== null) lines.push(label);
+    if (mapped.hint !== undefined) lines.push(this.hintAttribute(planned, mapped.hint));
+    if (isHidden(item)) lines.push('  hidden = true');
+    if (item.readOnly === true) lines.push('  readonly = true');
+
+    const when = this.whenOf(planned);
+    if (when !== null) lines.push(`  when = ${when}`);
+
+    const calculated = this.calculatedValue(planned, mapped.declaredType);
+    if (calculated !== null) {
+      lines.push(`  value = ${calculated}`);
+    } else {
+      const initial = this.defaultOf(planned);
+      if (initial !== null) lines.push(`  default = ${initial}`);
+    }
+
+    const render = this.renderHint(planned, mapped);
+    if (render !== null) lines.push(`  render = ${quote(render)}`);
+
+    if (constraints.length > 0) {
+      lines.push('  validate {');
+      for (const constraint of constraints) lines.push(`    ${constraint}`);
+      lines.push('  }');
+    }
+
+    for (const child of this.renderNodes(children)) {
+      lines.push(child.length > 0 ? `  ${child}` : child);
+    }
+    lines.push('}');
+
+    this.fieldCount += 1;
+    if (!planned.insideRepeat) {
+      this.outputEntries.push(`${planned.path.join('.')}: ${mapped.outputType}`);
+    }
+    return lines;
   }
 
   private renderContainer(node: Node): string[] {
@@ -387,16 +711,10 @@ class Converter {
     lines.push(`${repeats ? 'repeat' : 'group'} ${planned.name} {`);
     const label = this.labelAttribute(planned);
     if (label !== null) lines.push(label);
+    if (isHidden(item)) lines.push('  hidden = true');
 
-    if (repeats) {
-      lines.push(`  max = ${REPEAT_MAX}`);
-      this.gap(
-        'GAP-REPEAT-MAX',
-        'lossy',
-        planned.fhirPath,
-        `group '${planned.linkId}' repeats without an upper bound in FHIR; FormScript requires one, so max = ${REPEAT_MAX} was chosen`,
-      );
-    }
+    // A repeat's maximum is 100 by default (Spec-7.9), and FHIR does not
+    // bound a repeating group, so there is nothing to carry over.
 
     const when = this.whenOf(planned);
     if (when !== null) lines.push(`  when = ${when}`);
@@ -430,25 +748,20 @@ class Converter {
 
     const label = this.labelAttribute(planned);
     if (label !== null) lines.push(label);
-    if (item.readOnly === true) {
-      if (asChoice) {
-        // `readonly` is a field property; a choice entity has none.
-        this.gap(
-          'GAP-READONLY-CHOICE',
-          'lossy',
-          planned.fhirPath,
-          `the choice '${planned.linkId}' is marked read-only; FormScript's choice entity has no 'readonly' property`,
-        );
-      } else {
-        lines.push('  readonly = true');
-      }
-    }
+    if (mapped.hint !== undefined) lines.push(this.hintAttribute(planned, mapped.hint));
+    if (isHidden(item)) lines.push('  hidden = true');
+    if (item.readOnly === true) lines.push('  readonly = true');
 
     const when = this.whenOf(planned);
     if (when !== null) lines.push(`  when = ${when}`);
 
-    const initial = this.defaultOf(planned);
-    if (initial !== null) lines.push(`  default = ${initial}`);
+    const calculated = this.calculatedValue(planned, mapped.declaredType);
+    if (calculated !== null) {
+      lines.push(`  value = ${calculated}`);
+    } else {
+      const initial = this.defaultOf(planned);
+      if (initial !== null) lines.push(`  default = ${initial}`);
+    }
 
     const render = this.renderHint(planned, mapped);
     if (render !== null) lines.push(`  render = ${quote(render)}`);
@@ -479,9 +792,9 @@ class Converter {
     if (!repeats) return base;
     this.gap(
       'GAP-REPEATS-LEAF',
-      'lossy',
+      'informational',
       planned.fhirPath,
-      `item '${planned.linkId}' accepts several answers; it became a field of type 'array of ${base.scalar}'`,
+      `item '${planned.linkId}' accepts several answers; it became a field of type 'array of ${base.scalar}', and the renderer shows it as a multi-select`,
     );
     this.gap(
       'GAP-ARRAY-BOUND',
@@ -534,19 +847,24 @@ class Converter {
         );
         return { declaredType: 'string', outputType: 'string', scalar: 'string', isEnum: false };
       case 'quantity':
+        // A FHIR quantity carries its unit in the answer, not in the
+        // questionnaire, so the questionnaire loses nothing by becoming a
+        // number; the unit is a display attribute on the field.
         this.gap(
           'GAP-TYPE-QUANTITY',
-          'lossy',
+          'informational',
           planned.fhirPath,
-          `item '${planned.linkId}' has type 'quantity'; only the magnitude survived, the unit did not`,
+          `item '${planned.linkId}' has type 'quantity'; it became a number, and the unit travels with the answer rather than with the question`,
         );
         return { declaredType: 'number', outputType: 'number', scalar: 'number', isEnum: false };
       case 'attachment':
+        // The title, the creation date and the mime type of an attachment are
+        // properties of the answer, not of the question.
         this.gap(
           'GAP-TYPE-ATTACHMENT',
-          'lossy',
+          'informational',
           planned.fhirPath,
-          `item '${planned.linkId}' has type 'attachment'; FormScript's 'file' carries a mime type and a size, not a title or a creation date`,
+          `item '${planned.linkId}' has type 'attachment'; it became a file, and the title, the creation date and the mime type travel with the answer rather than with the question`,
         );
         return {
           declaredType: 'file("application/octet-stream")',
@@ -565,6 +883,17 @@ class Converter {
       case 'choice':
       case 'open-choice':
         return this.choiceType(planned, type);
+      case 'question':
+        // An item of type 'question' groups questions rather than asking one.
+        // It only reaches this point when it has no children, and then it
+        // carries nothing to answer.
+        this.gap(
+          'GAP-TYPE-QUESTION',
+          'informational',
+          planned.fhirPath,
+          `item '${planned.linkId}' has type 'question' and holds no child questions; it became a string`,
+        );
+        return { declaredType: 'string', outputType: 'string', scalar: 'string', isEnum: false };
       default:
         this.gap(
           'GAP-TYPE-UNKNOWN',
@@ -578,26 +907,51 @@ class Converter {
 
   private choiceType(planned: Planned, type: string): MappedType {
     const { item } = planned;
-    if (type === 'open-choice') {
-      this.gap(
-        'GAP-TYPE-OPEN-CHOICE',
-        'lossy',
-        planned.fhirPath,
-        `item '${planned.linkId}' is an open choice; FormScript's choice set is closed, so free-text answers are not accepted`,
-      );
-    }
 
     if (item.answerValueSet) {
-      const contained = this.questionnaire.contained?.find((c) => c.id === item.answerValueSet?.replace(/^#/, ''));
+      const expanded = this.expandValueSet(item.answerValueSet);
+      if (expanded !== null) {
+        this.gap(
+          'GAP-VALUESET',
+          'informational',
+          planned.fhirPath,
+          `item '${planned.linkId}' draws its options from the value set '${item.answerValueSet}', which the questionnaire contains; it was expanded into ${expanded.length} option(s)`,
+        );
+        const enumType = `enum(${expanded.map((m) => `${quote(m.key)} = ${quote(m.label)}`).join(', ')})`;
+        return { declaredType: enumType, outputType: enumType, scalar: 'enum', isEnum: true };
+      }
       this.gap(
         'GAP-VALUESET',
         'lossy',
         planned.fhirPath,
-        `item '${planned.linkId}' draws its options from the value set '${item.answerValueSet}'` +
-          (contained
-            ? ", which the questionnaire contains but does not expand; expanding it needs a terminology server, so the field was left open"
-            : '; resolving it needs a terminology server, so the field was left open'),
+        `item '${planned.linkId}' draws its options from the value set '${item.answerValueSet}'; ` +
+          'expanding a value set needs a terminology server, so the field accepts any text',
       );
+      return { declaredType: 'string', outputType: 'string', scalar: 'string', isEnum: false };
+    }
+
+    if (type === 'open-choice') {
+      // An open choice may be answered freely as well as chosen from the list.
+      // FormScript's choice set is closed, so the field stays a string and the
+      // offered options travel in the hint.
+      const options = item.answerOption ?? [];
+      const members = options.length > 0 ? this.enumMembers(planned, options) : [];
+      if (members.length > 0) {
+        this.gap(
+          'GAP-TYPE-OPEN-CHOICE',
+          'informational',
+          planned.fhirPath,
+          `item '${planned.linkId}' is an open choice, so it may be answered freely; the field stays a string and ` +
+            `the ${members.length} offered option(s) were carried into the field's hint`,
+        );
+        return {
+          declaredType: 'string',
+          outputType: 'string',
+          scalar: 'string',
+          isEnum: false,
+          hint: `Choose one of: ${members.map((member) => member.label).join(', ')} — or type your own answer.`,
+        };
+      }
       return { declaredType: 'string', outputType: 'string', scalar: 'string', isEnum: false };
     }
 
@@ -605,9 +959,9 @@ class Converter {
     if (options.length === 0) {
       this.gap(
         'GAP-CHOICE-EMPTY',
-        'lossy',
+        'informational',
         planned.fhirPath,
-        `item '${planned.linkId}' is a choice with no options; it became an open string field`,
+        `item '${planned.linkId}' is a choice with no options; it became an open string field so that a respondent can still answer`,
       );
       return { declaredType: 'string', outputType: 'string', scalar: 'string', isEnum: false };
     }
@@ -616,9 +970,9 @@ class Converter {
     if (members.length === 0) {
       this.gap(
         'GAP-CHOICE-EMPTY',
-        'lossy',
+        'informational',
         planned.fhirPath,
-        `item '${planned.linkId}' is a choice whose options carry no usable value; it became an open string field`,
+        `item '${planned.linkId}' is a choice whose options carry no usable value; it became an open string field so that a respondent can still answer`,
       );
       return { declaredType: 'string', outputType: 'string', scalar: 'string', isEnum: false };
     }
@@ -627,16 +981,40 @@ class Converter {
     return { declaredType: enumType, outputType: enumType, scalar: 'enum', isEnum: true };
   }
 
+  /**
+   * The codes a value set holds, when the questionnaire contains it.
+   *
+   * A contained value set carries its concepts, so it can be expanded without a
+   * terminology server. A remote one cannot.
+   */
+  private expandValueSet(reference: string): EnumMember[] | null {
+    if (!reference.startsWith('#')) return null;
+    const contained = this.questionnaire.contained?.find(
+      (resource) => resource.id === reference.slice(1),
+    );
+    if (!contained || contained.resourceType !== 'ValueSet') return null;
+    const members: EnumMember[] = [];
+    for (const include of contained.compose?.include ?? []) {
+      for (const concept of include.concept ?? []) {
+        if (concept.code === undefined || concept.code === '') continue;
+        members.push({ key: concept.code, label: concept.display ?? concept.code });
+      }
+    }
+    return members.length > 0 ? members : null;
+  }
+
   private enumMembers(planned: Planned, options: readonly FhirAnswer[]): EnumMember[] {
     const members: EnumMember[] = [];
-    const seen = new Map<string, number>();
+    const seen = new Map<string, { label: string; system?: string }>();
     for (const option of options) {
       const coding = option.valueCoding;
       let key: string | undefined;
       let label: string | undefined;
+      let system: string | undefined;
       if (coding) {
         key = coding.code ?? coding.display;
         label = coding.display ?? coding.code;
+        system = coding.system;
         if (coding.system) {
           this.gap(
             'GAP-CHOICE-SYSTEM',
@@ -660,17 +1038,40 @@ class Converter {
       }
       if (key === undefined || key === '') continue;
 
-      const count = seen.get(key) ?? 0;
-      seen.set(key, count + 1);
-      if (count > 0) {
-        this.gap(
-          'GAP-CHOICE-DUPLICATE',
-          'lossy',
-          planned.fhirPath,
-          `option key '${key}' appears more than once; the later one was renamed`,
-        );
-        key = `${key}_${count + 1}`;
+      const previous = seen.get(key);
+      if (previous) {
+        if (previous.label === label && previous.system === system) {
+          // The very same option twice carries no extra information.
+          this.gap(
+            'GAP-CHOICE-DUPLICATE',
+            'informational',
+            planned.fhirPath,
+            `option '${key}' appears more than once with the same label; the duplicate was dropped`,
+          );
+          continue;
+        }
+        // A different option under the same key: the coding system tells them
+        // apart, and the key carries it.
+        const qualified = system ? `${key}@${system}` : key;
+        if (!seen.has(qualified)) {
+          this.gap(
+            'GAP-CHOICE-DUPLICATE',
+            'informational',
+            planned.fhirPath,
+            `option key '${key}' appears more than once; the later one was qualified with its coding system`,
+          );
+          key = qualified;
+        } else {
+          this.gap(
+            'GAP-CHOICE-DUPLICATE',
+            'lossy',
+            planned.fhirPath,
+            `option key '${key}' appears more than once and the coding system does not tell the options apart; the later one was renamed`,
+          );
+          key = `${key}_2`;
+        }
       }
+      seen.set(key, { label: label ?? key, system });
       members.push({ key, label: label ?? key });
     }
     return members;
@@ -730,26 +1131,20 @@ class Converter {
     return `  label = t(${quote(key)})`;
   }
 
-  private itemControl(item: FhirItem): string | undefined {
-    for (const extension of item.extension ?? []) {
-      if (!(extension.url ?? '').endsWith('questionnaire-itemControl')) continue;
-      return extension.valueCodeableConcept?.coding?.[0]?.code;
-    }
-    return undefined;
-  }
-
-  /** Whether an item has anything a person could answer. */
-  private carriesAnswers(item: FhirItem): boolean {
-    return (
-      (item.answerOption?.length ?? 0) > 0 ||
-      Boolean(item.answerValueSet) ||
-      (item.initial?.length ?? 0) > 0 ||
-      (item.item?.length ?? 0) > 0
-    );
+  /**
+   * The `hint` attribute for an entity, or `null` when it has none.
+   *
+   * A hint is presentation, so it travels through the form's text block and
+   * reads back with `t(...)`, like every other user-facing string.
+   */
+  private hintAttribute(planned: Planned, hint: string): string {
+    const key = `${planned.path.join('.')}.hint`;
+    this.textEntries.set(key, hint);
+    return `  hint = t(${quote(key)})`;
   }
 
   private renderHint(planned: Planned, mapped: MappedType): string | null {
-    const control = this.itemControl(planned.item);
+    const control = itemControl(planned.item);
     if (mapped.textarea) return 'textarea';
     const hints = new Map<string, string>([
       ['radio-button', 'radio'],
@@ -815,12 +1210,12 @@ class Converter {
       );
       return null;
     }
-    if (target.container) {
+    if (!target.answerable) {
       this.gap(
         'GAP-ENABLEWHEN-ON-CONTAINER',
         'lossy',
         planned.fhirPath,
-        `the condition asks whether '${linkId}' has an answer, but that question was converted to a group because it had child questions; ` +
+        `the condition asks whether '${linkId}' has an answer, but that question became a group, which holds no value of its own; ` +
           'the condition could not be carried over, so the item is always applicable',
       );
       return null;
@@ -1038,30 +1433,9 @@ class Converter {
           );
         }
       }
-      if (url.endsWith('sdc-questionnaire-calculatedExpression') || url.endsWith('cqf-expression')) {
-        this.gap(
-          'GAP-CALCULATED',
-          'lossy',
-          planned.fhirPath,
-          "the item carries a calculated expression in FHIRPath; FormScript's expression language is not FHIRPath, so the computed value was dropped",
-        );
-      }
-      if (url.endsWith('sdc-questionnaire-answerExpression')) {
-        this.gap(
-          'GAP-ANSWER-EXPRESSION',
-          'lossy',
-          planned.fhirPath,
-          'the item carries an answer expression in FHIRPath; it was dropped',
-        );
-      }
-      if (url.endsWith('questionnaire-hidden')) {
-        this.gap(
-          'GAP-HIDDEN',
-          'lossy',
-          planned.fhirPath,
-          'the item is marked hidden; FormScript has no hidden state, so it was converted as an ordinary question',
-        );
-      }
+      // The calculated and answer expressions are translated in
+      // `calculatedValue`, and the hidden marking is carried by `hidden = true`
+      //; both URLs are listed as known below.
       const known =
         url.endsWith('questionnaire-itemControl') ||
         url.endsWith('questionnaire-choiceOrientation') ||

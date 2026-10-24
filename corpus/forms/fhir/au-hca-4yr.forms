@@ -94,7 +94,8 @@ form hca_4yr_q_en_s1 version = "1.0", title = "Health Check Assessment 4 Year Qu
   }
   group f_4 {
     label = t("f_4")
-    group f_4_1 {
+    field f_4_1 {
+      type = string
       field f_4_1_1 {
         type = string
         label = t("f_4.f_4_1.f_4_1_1")
@@ -113,7 +114,8 @@ form hca_4yr_q_en_s1 version = "1.0", title = "Health Check Assessment 4 Year Qu
   }
   group f_5 {
     label = t("f_5")
-    group f_5_1 {
+    field f_5_1 {
+      type = string
       field f_5_1_1 {
         type = string
         label = t("f_5.f_5_1.f_5_1_1")
@@ -206,7 +208,8 @@ form hca_4yr_q_en_s1 version = "1.0", title = "Health Check Assessment 4 Year Qu
   }
   group f_10 {
     label = t("f_10")
-    group f_10_1 {
+    field f_10_1 {
+      type = string
       field f_10_1_1 {
         type = string
         label = t("f_10.f_10_1.f_10_1_1")
@@ -220,7 +223,8 @@ form hca_4yr_q_en_s1 version = "1.0", title = "Health Check Assessment 4 Year Qu
   }
   group f_11 {
     label = t("f_11")
-    group f_11_1 {
+    field f_11_1 {
+      type = string
       field f_11_1_1 {
         type = string
         label = t("f_11.f_11_1.f_11_1_1")
@@ -234,7 +238,8 @@ form hca_4yr_q_en_s1 version = "1.0", title = "Health Check Assessment 4 Year Qu
   }
   group f_12 {
     label = t("f_12")
-    group f_12_1 {
+    field f_12_1 {
+      type = string
       field f_12_1_1 {
         type = string
         label = t("f_12.f_12_1.f_12_1_1")
@@ -248,7 +253,8 @@ form hca_4yr_q_en_s1 version = "1.0", title = "Health Check Assessment 4 Year Qu
   }
   group f_13 {
     label = t("f_13")
-    group f_13_1 {
+    field f_13_1 {
+      type = string
       field f_13_1_1 {
         type = string
         label = t("f_13.f_13_1.f_13_1_1")
@@ -397,9 +403,11 @@ form hca_4yr_q_en_s1 version = "1.0", title = "Health Check Assessment 4 Year Qu
     f_4.f_4_1.f_4_1_1: string
     f_4.f_4_1.f_4_1_2: string
     f_4.f_4_1.f_4_1_3: string
+    f_4.f_4_1: string
     f_5.f_5_1.f_5_1_1: string
     f_5.f_5_1.f_5_1_2: string
     f_5.f_5_1.f_5_1_3: string
+    f_5.f_5_1: string
     f_6.f_6_1.f_6_1_1: string
     f_6.f_6_1.f_6_1_2: string
     f_6.f_6_1.f_6_1_3: string
@@ -415,12 +423,16 @@ form hca_4yr_q_en_s1 version = "1.0", title = "Health Check Assessment 4 Year Qu
     f_8.f_8_1.f_8_1_3: string
     f_10.f_10_1.f_10_1_1: string
     f_10.f_10_1.f_10_1_2: string
+    f_10.f_10_1: string
     f_11.f_11_1.f_11_1_1: string
     f_11.f_11_1.f_11_1_2: string
+    f_11.f_11_1: string
     f_12.f_12_1.f_12_1_1: string
     f_12.f_12_1.f_12_1_2: string
+    f_12.f_12_1: string
     f_13.f_13_1.f_13_1_1: string
     f_13.f_13_1.f_13_1_2: string
+    f_13.f_13_1: string
     f_14: string
     f_15.f_15_1.f_15_1_1: string
     f_15.f_15_1.f_15_1_2: string

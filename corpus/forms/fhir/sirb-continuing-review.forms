@@ -207,13 +207,15 @@ form sirb_continuing_review_questionnaire_populate version = "1.0", title = "Con
   }
   group cr1 {
     label = t("cr1")
-    group cr1_1 {
+    field cr1_1 {
+      type = string
       label = t("cr1.cr1_1")
       section cr1_1_help {
         label = t("cr1.cr1_1.cr1_1_help")
       }
     }
-    group cr1_2 {
+    field cr1_2 {
+      type = string
       label = t("cr1.cr1_2")
       section cr1_2_help {
         label = t("cr1.cr1_2.cr1_2_help")
@@ -224,21 +226,24 @@ form sirb_continuing_review_questionnaire_populate version = "1.0", title = "Con
       label = t("cr1.cr1_3")
       render = "select"
     }
-    group cr1_4 {
+    field cr1_4 {
+      type = enum("complete" = "All interventions complete", "continue-meds" = "Continuing interventions", "continue-min-risk" = "Continuing interventions - minimal risk")
       label = t("cr1.cr1_4")
+      render = "select"
       section cr1_4_help {
         label = t("cr1.cr1_4.cr1_4_help")
       }
     }
-    group cr1_5 {
+    field cr1_5 {
+      type = enum("active" = "Active", "disapproved" = "Disapproved", "closed-to-accrual" = "Closed to Accrual", "closed-to-accrual-and-intervention" = "Closed to Accrual and Intervention", "completed" = "Completed", "administratively-completed" = "Administratively Completed", "temporarily-closed-to-accrual" = "Temporarily Closed to Accrual", "temporarily-closed-to-accrual-and-intervention" = "Temporarily Closed to Accrual and Intervention", "withdrawn" = "Withdrawn")
       label = t("cr1.cr1_5")
+      render = "select"
       section cr1_5_help {
         label = t("cr1.cr1_5.cr1_5_help")
       }
     }
     repeat cr1_6 {
       label = t("cr1.cr1_6")
-      max = 100
       section cr1_6_help {
         label = t("cr1.cr1_6.cr1_6_help")
       }
@@ -246,6 +251,7 @@ form sirb_continuing_review_questionnaire_populate version = "1.0", title = "Con
     field cr1_7 {
       type = string
       label = t("cr1.cr1_7")
+      when = any(answer in cr1.cr1_6, answer == "otherfund")
     }
   }
   group cr12 {
@@ -257,8 +263,13 @@ form sirb_continuing_review_questionnaire_populate version = "1.0", title = "Con
   }
   group cr9 {
     label = t("cr9")
-    group cr9_1 {
+    field cr9_1 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("cr9.cr9_1")
+      render = "select"
+      validate {
+        required
+      }
       section cr9_1_help {
         label = t("cr9.cr9_1.cr9_1_help")
       }
@@ -266,9 +277,14 @@ form sirb_continuing_review_questionnaire_populate version = "1.0", title = "Con
     field ExternalDataFor_cr9_2 {
       type = array(0..100) of string
       label = t("cr9.ExternalDataFor_cr9_2")
+      hidden = true
     }
-    group cr9_2 {
+    field cr9_2 {
+      type = string
       label = t("cr9.cr9_2")
+      when = cr9.cr9_1 == "N"
+      value = cr9.ExternalDataFor_cr9_2
+      render = "select"
       section cr9_2_help {
         label = t("cr9.cr9_2.cr9_2_help")
       }
@@ -292,25 +308,29 @@ form sirb_continuing_review_questionnaire_populate version = "1.0", title = "Con
   }
   group cr2 {
     label = t("cr2")
-    group cr2_1 {
+    field cr2_1 {
+      type = string
       label = t("cr2.cr2_1")
       section cr2_1_help {
         label = t("cr2.cr2_1.cr2_1_help")
       }
     }
-    group cr2_4 {
+    field cr2_4 {
+      type = string
       label = t("cr2.cr2_4")
       section cr2_4_help {
         label = t("cr2.cr2_4.cr2_4_help")
       }
     }
-    group cr2_5 {
+    field cr2_5 {
+      type = string
       label = t("cr2.cr2_5")
       section cr2_5_help {
         label = t("cr2.cr2_5.cr2_5_help")
       }
     }
-    group cr2_6 {
+    field cr2_6 {
+      type = string
       label = t("cr2.cr2_6")
       section cr2_6_help {
         label = t("cr2.cr2_6.cr2_6_help")
@@ -321,13 +341,15 @@ form sirb_continuing_review_questionnaire_populate version = "1.0", title = "Con
       label = t("cr2.cr2_10")
       render = "select"
     }
-    group cr2_2 {
+    field cr2_2 {
+      type = string
       label = t("cr2.cr2_2")
       section cr2_2_help {
         label = t("cr2.cr2_2.cr2_2_help")
       }
     }
-    group cr2_3 {
+    field cr2_3 {
+      type = string
       label = t("cr2.cr2_3")
       section cr2_3_help {
         label = t("cr2.cr2_3.cr2_3_help")
@@ -336,8 +358,10 @@ form sirb_continuing_review_questionnaire_populate version = "1.0", title = "Con
   }
   group cr7 {
     label = t("cr7")
-    group cr7_1 {
+    field cr7_1 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("cr7.cr7_1")
+      render = "select"
       section cr7_1_help {
         label = t("cr7.cr7_1.cr7_1_help")
       }
@@ -366,6 +390,7 @@ form sirb_continuing_review_questionnaire_populate version = "1.0", title = "Con
         field cr3_1_1_3 {
           type = integer
           label = t("cr3.cr3_1.cr3_1_1.cr3_1_1_3")
+          value = cr3.cr3_1.cr3_1_1.cr3_1_1_1 + cr3.cr3_1.cr3_1_1.cr3_1_1_2
         }
       }
       section cr3_1_31 {
@@ -811,14 +836,18 @@ form sirb_continuing_review_questionnaire_populate version = "1.0", title = "Con
       section cr4_5_50 {
         label = t("cr4.cr4_5.cr4_5_50")
       }
-      group cr4_5_1 {
+      field cr4_5_1 {
+        type = string
         label = t("cr4.cr4_5.cr4_5_1")
+        render = "textarea"
         section cr4_5_1_help {
           label = t("cr4.cr4_5.cr4_5_1.cr4_5_1_help")
         }
       }
-      group cr4_5_2 {
+      field cr4_5_2 {
+        type = enum("Y" = "Yes", "N" = "No")
         label = t("cr4.cr4_5.cr4_5_2")
+        render = "select"
         section cr4_5_2_help {
           label = t("cr4.cr4_5.cr4_5_2.cr4_5_2_help")
         }
@@ -826,6 +855,7 @@ form sirb_continuing_review_questionnaire_populate version = "1.0", title = "Con
       field cr4_5_3 {
         type = string
         label = t("cr4.cr4_5.cr4_5_3")
+        when = cr4.cr4_5.cr4_5_2 == "Y"
         render = "textarea"
       }
       choice cr4_5_4 {
@@ -850,8 +880,10 @@ form sirb_continuing_review_questionnaire_populate version = "1.0", title = "Con
         when = cr4.cr4_5.cr4_5_6 == "Y"
         render = "textarea"
       }
-      group cr4_5_8 {
+      field cr4_5_8 {
+        type = enum("Y" = "Yes", "N" = "No")
         label = t("cr4.cr4_5.cr4_5_8")
+        render = "select"
         section cr4_5_8_help {
           label = t("cr4.cr4_5.cr4_5_8.cr4_5_8_help")
         }
@@ -859,6 +891,7 @@ form sirb_continuing_review_questionnaire_populate version = "1.0", title = "Con
       field cr4_5_9 {
         type = string
         label = t("cr4.cr4_5.cr4_5_9")
+        when = cr4.cr4_5.cr4_5_8 == "Y"
         render = "textarea"
       }
       choice cr4_5_10 {
@@ -994,7 +1027,6 @@ form sirb_continuing_review_questionnaire_populate version = "1.0", title = "Con
   }
   repeat cr17 {
     label = t("cr17")
-    max = 100
     field cr17_1 {
       type = string
       label = t("cr17.cr17_1")
@@ -1009,35 +1041,53 @@ form sirb_continuing_review_questionnaire_populate version = "1.0", title = "Con
   }
   group ADMIN00 {
     label = t("ADMIN00")
+    hidden = true
     field ADMIN01 {
       type = string
       label = t("ADMIN00.ADMIN01")
+      hidden = true
       default = "cr"
     }
     field ADMIN02 {
       type = string
       label = t("ADMIN00.ADMIN02")
+      hidden = true
       default = "temporarily unavailable"
     }
     field ADMIN03 {
       type = string
       label = t("ADMIN00.ADMIN03")
+      hidden = true
       default = "temporarily unavailable"
     }
     field ADMIN04 {
       type = string
       label = t("ADMIN00.ADMIN04")
+      hidden = true
     }
   }
   output {
+    cr1.cr1_1: string
+    cr1.cr1_2: string
     cr1.cr1_3: enum("not-open" = "Not yet open", "open-no-participants" = "Open with no participants", "open" = "Open for enrollment", "closed" = "Closed to enrollment")
+    cr1.cr1_4: enum("complete" = "All interventions complete", "continue-meds" = "Continuing interventions", "continue-min-risk" = "Continuing interventions - minimal risk")
+    cr1.cr1_5: enum("active" = "Active", "disapproved" = "Disapproved", "closed-to-accrual" = "Closed to Accrual", "closed-to-accrual-and-intervention" = "Closed to Accrual and Intervention", "completed" = "Completed", "administratively-completed" = "Administratively Completed", "temporarily-closed-to-accrual" = "Temporarily Closed to Accrual", "temporarily-closed-to-accrual-and-intervention" = "Temporarily Closed to Accrual and Intervention", "withdrawn" = "Withdrawn")
     cr1.cr1_6: array
     cr1.cr1_7: string
     cr12.cr12_1: string
+    cr9.cr9_1: enum("Y" = "Yes", "N" = "No")
     cr9.ExternalDataFor_cr9_2: array(0..100) of string
+    cr9.cr9_2: string
     cr11.cr11_1: string
     cr11.cr11_2: string
+    cr2.cr2_1: string
+    cr2.cr2_4: string
+    cr2.cr2_5: string
+    cr2.cr2_6: string
     cr2.cr2_10: string
+    cr2.cr2_2: string
+    cr2.cr2_3: string
+    cr7.cr7_1: enum("Y" = "Yes", "N" = "No")
     cr3.cr3_1.cr3_1_1.cr3_1_1_1: integer
     cr3.cr3_1.cr3_1_1.cr3_1_1_2: integer
     cr3.cr3_1.cr3_1_1.cr3_1_1_3: integer
@@ -1114,11 +1164,14 @@ form sirb_continuing_review_questionnaire_populate version = "1.0", title = "Con
     cr3.cr3_2.cr3_2_2.cr3_2_2_8: array(0..100) of enum("PreviousAccrual" = "Previous Accrual", "AdditionalEnrollees" = "Additional enrollees this approval period")
     cr3.cr3_2.cr3_2_2.cr3_2_2_9: array(0..100) of enum("PreviousAccrual" = "Previous Accrual", "AdditionalEnrollees" = "Additional enrollees this approval period")
     cr3.cr3_2.cr3_2_2.cr3_2_2_10: string
+    cr4.cr4_5.cr4_5_1: string
+    cr4.cr4_5.cr4_5_2: enum("Y" = "Yes", "N" = "No")
     cr4.cr4_5.cr4_5_3: string
     cr4.cr4_5.cr4_5_4: enum("Y" = "Yes", "N" = "No")
     cr4.cr4_5.cr4_5_5: string
     cr4.cr4_5.cr4_5_6: enum("Y" = "Yes", "N" = "No")
     cr4.cr4_5.cr4_5_7: string
+    cr4.cr4_5.cr4_5_8: enum("Y" = "Yes", "N" = "No")
     cr4.cr4_5.cr4_5_9: string
     cr4.cr4_5.cr4_5_10: enum("Y" = "Yes", "N" = "No")
     cr4.cr4_5.cr4_5_11: string

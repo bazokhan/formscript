@@ -88,22 +88,16 @@ const GAP_MEANING: Readonly<Record<string, string>> = {
     'A question that takes several answers became an array field. The answer set survives; the way a person picks several answers is the renderer\'s business.',
   'GAP-CHOICE-SYSTEM':
     'An option was qualified by a coding system in FHIR. FormScript\'s option keys are bare strings, so the system was dropped and the code alone is the key.',
-  'GAP-VALUESET':
-    'A question drew its options from a value set. Resolving a value set needs a terminology server, so the field was left open.',
-  'GAP-NESTED-LEAF':
-    'A question had child questions. FormScript has no composite question, so it became a group and the question\'s own answer was dropped.',
   'GAP-MIMETYPE': 'An item declared a mime type. FormScript carries that on the file type, which this item does not use.',
   'GAP-ENABLEWHEN-CODING':
     'A condition compared against a coded answer. The code was kept; the coding system was dropped.',
   'GAP-EXTENSION': 'The item carried an extension with no FormScript equivalent.',
-  'GAP-REPEAT-MAX':
-    'A group repeated without an upper bound. FormScript requires one, so a bound was chosen and the choice is recorded here.',
   'GAP-CONSTRAINT-REGEX-DIALECT':
     'A FHIRPath regular-expression constraint became a pattern constraint. The source expression is ECMA-flavoured; the pattern is read as RE2.',
   'GAP-ITEM-SKIPPED': 'The item was a control rather than a question, so it was not converted.',
   'GAP-PREFIX': 'The item carried a prefix, which was folded into its label.',
   'GAP-CALCULATED':
-    'The item carried a calculated expression in FHIRPath. FormScript\'s expression language is not FHIRPath, so the computed value was dropped.',
+    'The item carried a calculated expression in FHIRPath. It was translated into a FormScript expression where the two languages agree, and dropped where they do not.',
   'GAP-CONSTRAINT-REGEX':
     'A FHIRPath constraint used a regular expression that RE2 — the dialect FormScript\'s pattern constraint uses — cannot express.',
   'GAP-ENABLEWHEN-ON-CONTAINER':
@@ -115,14 +109,18 @@ const GAP_MEANING: Readonly<Record<string, string>> = {
   'GAP-TYPE-TIME': 'A time question became a string. FormScript has no time type.',
   'GAP-TYPE-REFERENCE': 'A reference question has no FormScript equivalent.',
   'GAP-TYPE-CODING': 'An item used a type that is not a FHIR Questionnaire item type, so it became a string.',
+  'GAP-TYPE-QUESTION':
+    'An item of type \'question\' holds child questions rather than an answer. With no children it had nothing to ask, so it became a string.',
   'GAP-ENTRYFORMAT': 'The item declared an entry format. FormScript has no equivalent property.',
-  'GAP-HIDDEN': 'The item was marked hidden. FormScript has no hidden state, so it was converted as an ordinary question.',
+  'GAP-NESTED-REPEATING':
+    'A question that repeats and has child questions became a repeating group, and the question\'s own answer was dropped. FormScript cannot hold a repeating question with children.',
   'GAP-TYPE-ATTACHMENT':
     'An attachment question became a file. FormScript\'s file carries a mime type and a size, not a title or a creation date.',
   'GAP-MAXSIZE': 'The item declared a maximum size, which FormScript carries on the file type.',
   'GAP-TYPE-OPEN-CHOICE':
-    'An open choice kept its option set, but FormScript\'s choice set is closed, so a free-text answer is not accepted.',
-  'GAP-ANSWER-EXPRESSION': 'The item carried an answer expression in FHIRPath, which was dropped.',
+    'An open choice may be answered freely, so the field stays a string and the options it offered travel in its hint.',
+  'GAP-ANSWER-EXPRESSION':
+    'The item carried an answer expression in FHIRPath. It was translated into a FormScript expression where the two languages agree, and dropped where they do not.',
   'GAP-ENABLEWHEN-UNKNOWN': 'A condition referred to a question the questionnaire does not declare.',
   'GAP-ENABLEWHEN-OPERATOR': 'A condition used an operator FormScript does not have.',
   'GAP-ENABLEWHEN-QUANTITY': 'A condition compared against a quantity, which FormScript has no type for.',
@@ -130,7 +128,8 @@ const GAP_MEANING: Readonly<Record<string, string>> = {
   'GAP-DATETIME-PRECISION': 'A date and time carried sub-second precision, which FormScript\'s date literal does not hold.',
   'GAP-DATETIME-FORMAT': 'A date and time was not a literal FormScript can hold.',
   'GAP-INITIAL': 'An initial answer had no FormScript equivalent.',
-  'GAP-CHOICE-DUPLICATE': 'Two options shared a key, so the later one was renamed.',
+  'GAP-CHOICE-DUPLICATE':
+    'Two options shared a key. The later one was qualified with its coding system, or renamed when the system did not tell them apart.',
   'GAP-TYPE-UNKNOWN': 'An item had a type the converter does not handle.',
   'GAP-RENDERING': 'The item asked for a rendering FormScript has no hint for.',
   'GAP-TEXT-FORMAT': 'The item\'s text carried markup, which was stripped.',
@@ -140,8 +139,8 @@ const GAP_MEANING: Readonly<Record<string, string>> = {
     'The item is marked with a control code that is not a question — but it carries answers, so it was converted as an ordinary question.',
   'GAP-ENABLEWHEN-ARRAY':
     "The condition asks whether any of the answers of a multi-answer question equals a value. It was written as a membership test, because FHIR's '=' means 'at least one answer equals'.",
-  'GAP-READONLY-CHOICE':
-    "The choice is marked read-only. FormScript's choice entity has no 'readonly' property, so the marking was dropped.",
+  'GAP-VALUESET':
+    'A question drew its options from a value set. A value set the questionnaire contains was expanded into the field\'s options; one that has to be fetched from a terminology server was left open.',
 };
 
 /** The message of the first diagnostic in a list, if there is one. */
@@ -216,12 +215,12 @@ interface SpecQuestion {
 }
 
 /**
- * A question the corpus has raised for the specification.
+ * A question the corpus has raised for the specification, and the answer it got.
  *
  * Each one is checked here, by running the probe, so the report states what
- * the toolchain does rather than what somebody remembers it doing. These are
- * not defects the corpus fixes: they are design questions the corpus found,
- * and the specification settles them.
+ * the toolchain does rather than what somebody remembers it doing. The probe
+ * is what settles the question: the specification is checked against it, not
+ * the other way round.
  */
 function specQuestions(): SpecQuestion[] {
   const probe = [
@@ -255,13 +254,15 @@ function specQuestions(): SpecQuestion[] {
   return [
     {
       title: 'Does a `field` have to be a leaf?',
-      where: 'Spec-7.1',
+      where: 'Spec-7.1 said "leaf"; Spec-7.16 says a field may contain blocks',
       probe: 'a `field` that contains another `field`',
       finding,
       whatTheCorpusDid:
-        'The corpus stayed on the safe side: a source question that had child questions was converted to a ' +
-        '`group`, and the question\'s own answer was dropped and recorded as `GAP-NESTED-LEAF`. If the ' +
-        'specification allows a composite question, those answers come back and the gap closes.',
+        'The corpus asked, and the specification answered in r9: a `field` may contain blocks, and a field that ' +
+        'does is a composite field (Spec-7.16). A source question that has child questions is now converted into ' +
+        'a composite field, so its own answer is kept instead of being dropped as `GAP-NESTED-LEAF`. The one ' +
+        'case the language still cannot hold is a *repeating* question with children, and that is recorded as ' +
+        '`GAP-NESTED-REPEATING`.',
     },
   ];
 }
@@ -490,7 +491,8 @@ function main(): void {
   lines.push('');
   lines.push(
     'These are not defects the corpus fixes. They are design questions the corpus found, and each one is ' +
-      'checked when this report is written rather than asserted from memory.',
+      'checked when this report is written rather than asserted from memory. The probe is what settles the ' +
+      'question: the specification is checked against it, not the other way round.',
   );
   lines.push('');
   for (const question of specQuestions()) {

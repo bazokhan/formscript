@@ -27,6 +27,7 @@ form Ccc_b22_breastfeeding version = "1.0", title = "Ccc.B22.BreastFeeding" {
   field AgeInMonths {
     type = integer
     label = t("AgeInMonths")
+    hidden = true
   }
   section Ccc_B22_DE27 {
     label = t("Ccc_B22_DE27")
@@ -49,8 +50,12 @@ form Ccc_b22_breastfeeding version = "1.0", title = "Ccc.B22.BreastFeeding" {
     type = boolean
     label = t("Ccc_B22_DE29")
   }
-  group Ccc_B22_DE30 {
+  field Ccc_B22_DE30 {
+    type = boolean
     label = t("Ccc_B22_DE30")
+    validate {
+      required
+    }
     section Ccc_B22_DE30_help {
       label = t("Ccc_B22_DE30.Ccc_B22_DE30_help")
     }
@@ -101,18 +106,26 @@ form Ccc_b22_breastfeeding version = "1.0", title = "Ccc.B22.BreastFeeding" {
   field Ccc_B22_DE37 {
     type = boolean
     label = t("Ccc_B22_DE37")
+    hidden = true
+    value = Ccc_B22_DE31 == false or Ccc_B22_DE32 == false or Ccc_B22_DE33 == false or Ccc_B22_DE34 == false
   }
   field Ccc_B22_DE38 {
     type = boolean
     label = t("Ccc_B22_DE38")
+    hidden = true
+    value = Ccc_B22_DE31 == true and Ccc_B22_DE32 == true and Ccc_B22_DE33 == true and Ccc_B22_DE34 == true
   }
   field Ccc_B22_DE39 {
     type = boolean
     label = t("Ccc_B22_DE39")
+    hidden = true
+    value = Ccc_B22_DE35 == false
   }
   field Ccc_B22_DE40 {
     type = boolean
     label = t("Ccc_B22_DE40")
+    hidden = true
+    value = Ccc_B22_DE35 == true
   }
   field Ccc_B22_DE42 {
     type = boolean
@@ -126,12 +139,15 @@ form Ccc_b22_breastfeeding version = "1.0", title = "Ccc.B22.BreastFeeding" {
   }
   field timestamp {
     type = datetime
+    hidden = true
+    value = now()
   }
   output {
     AgeInMonths: integer
     Ccc_B22_DE41: array(0..100) of enum("Ccc.B22.DE41" = "Breastfeeding Assessment Not Possible")
     Ccc_B22_DE28: boolean
     Ccc_B22_DE29: boolean
+    Ccc_B22_DE30: boolean
     Ccc_B22_DE31: boolean
     Ccc_B22_DE32: boolean
     Ccc_B22_DE33: boolean

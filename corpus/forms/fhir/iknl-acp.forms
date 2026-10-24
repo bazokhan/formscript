@@ -183,7 +183,8 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
   }
   group f_26 {
     label = t("f_26")
-    group f_1651 {
+    field f_1651 {
+      type = boolean
       label = t("f_26.f_1651")
       field f_1407 {
         type = string
@@ -211,7 +212,6 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
         label = t("f_26.f_29.f_39")
         repeat f_40 {
           label = t("f_26.f_29.f_39.f_40")
-          max = 100
           field f_976 {
             type = string
             label = t("f_26.f_29.f_39.f_40.f_976")
@@ -231,7 +231,6 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
         }
         repeat f_41 {
           label = t("f_26.f_29.f_39.f_41")
-          max = 100
           field f_980 {
             type = string
             label = t("f_26.f_29.f_39.f_41.f_980")
@@ -244,17 +243,19 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
       }
       repeat f_982 {
         label = t("f_26.f_29.f_982")
-        max = 100
         field f_411 {
           type = string
           label = t("f_26.f_29.f_982.f_411")
+          when = any(answer in f_26.f_29.f_982, answer == "09")
         }
       }
-      group f_983 {
+      field f_983 {
+        type = enum("DOMPART" = "Partner", "HUSB" = "Echtgenoot", "WIFE" = "Echtgenote", "FTH" = "Vader", "MTH" = "Moeder", "SONC" = "Zoon", "DAUC" = "Dochter", "BRO" = "Broer", "SIS" = "Zuster", "OTH" = "Anders")
         label = t("f_26.f_29.f_983")
         field f_408 {
           type = string
           label = t("f_26.f_29.f_983.f_408")
+          when = f_26.f_29.f_983 == "OTH"
         }
       }
       field f_984 {
@@ -282,7 +283,6 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
         when = f_26.f_29.f_984 == false
         repeat f_62 {
           label = t("f_26.f_29.f_61.f_62")
-          max = 100
           field f_988 {
             type = string
             label = t("f_26.f_29.f_61.f_62.f_988")
@@ -302,7 +302,6 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
         }
         repeat f_66 {
           label = t("f_26.f_29.f_61.f_66")
-          max = 100
           field f_992 {
             type = string
             label = t("f_26.f_29.f_61.f_66.f_992")
@@ -316,14 +315,17 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
       choice f_1644 {
         type = enum("01" = "Eerste relatie/contactpersoon")
         label = t("f_26.f_29.f_1644")
+        readonly = true
         when = f_26.f_29.f_984 == false
       }
-      group f_995 {
+      field f_995 {
+        type = enum("DOMPART" = "Partner", "HUSB" = "Echtgenoot", "WIFE" = "Echtgenote", "FTH" = "Vader", "MTH" = "Moeder", "SONC" = "Zoon", "DAUC" = "Dochter", "BRO" = "Broer", "SIS" = "Zuster", "OTH" = "Anders")
         label = t("f_26.f_29.f_995")
         when = f_26.f_29.f_984 == false
         field f_412 {
           type = string
           label = t("f_26.f_29.f_995.f_412")
+          when = f_26.f_29.f_995 == "OTH"
         }
       }
     }
@@ -338,18 +340,18 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
       label = t("f_78.f_1652")
       repeat f_997 {
         label = t("f_78.f_1652.f_997")
-        max = 100
         field f_414 {
           type = string
           label = t("f_78.f_1652.f_997.f_414")
+          when = any(answer in f_78.f_1652.f_997, answer == "09")
         }
       }
       repeat f_998 {
         label = t("f_78.f_1652.f_998")
-        max = 100
         field f_413 {
           type = string
           label = t("f_78.f_1652.f_998.f_413")
+          when = any(answer in f_78.f_1652.f_998, answer == "OTH")
         }
       }
     }
@@ -359,6 +361,7 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
     choice f_1408 {
       type = enum("180771000146100" = "Focus van behandeling (waarneembare entiteit)")
       label = t("f_586.f_1408")
+      readonly = true
     }
     field f_999 {
       type = string
@@ -372,12 +375,15 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
       choice f_1410 {
         type = enum("89666000" = "cardiopulmonale resuscitatie")
         label = t("f_83.f_1409.f_1410")
+        readonly = true
       }
-      group f_1386 {
+      field f_1386 {
+        type = enum("0" = "Wel uitvoeren", "1" = "Anders", "2" = "Niet uitvoeren", "UNK" = "Onbekend")
         label = t("f_83.f_1409.f_1386")
         field f_1001 {
           type = string
           label = t("f_83.f_1409.f_1386.f_1001")
+          when = f_83.f_1409.f_1386 == "1"
         }
         field f_1002 {
           type = string
@@ -390,12 +396,15 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
       choice f_1412 {
         type = enum("40617009" = "kunstmatige beademing")
         label = t("f_83.f_1411.f_1412")
+        readonly = true
       }
-      group f_1387 {
+      field f_1387 {
+        type = enum("0" = "Wel uitvoeren", "1" = "Anders", "2" = "Niet uitvoeren", "UNK" = "Onbekend")
         label = t("f_83.f_1411.f_1387")
         field f_1388 {
           type = string
           label = t("f_83.f_1411.f_1387.f_1388")
+          when = f_83.f_1411.f_1387 == "1"
         }
         field f_1389 {
           type = string
@@ -408,12 +417,15 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
       choice f_1414 {
         type = enum("305351004" = "opname op intensive care")
         label = t("f_83.f_1413.f_1414")
+        readonly = true
       }
-      group f_1390 {
+      field f_1390 {
+        type = enum("0" = "Wel uitvoeren", "1" = "Anders", "2" = "Niet uitvoeren", "UNK" = "Onbekend")
         label = t("f_83.f_1413.f_1390")
         field f_1391 {
           type = string
           label = t("f_83.f_1413.f_1390.f_1391")
+          when = f_83.f_1413.f_1390 == "1"
         }
         field f_1392 {
           type = string
@@ -426,12 +438,15 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
       choice f_1416 {
         type = enum("32485007" = "opname in ziekenhuis")
         label = t("f_83.f_1415.f_1416")
+        readonly = true
       }
-      group f_1393 {
+      field f_1393 {
+        type = enum("0" = "Wel uitvoeren", "1" = "Anders", "2" = "Niet uitvoeren", "UNK" = "Onbekend")
         label = t("f_83.f_1415.f_1393")
         field f_1394 {
           type = string
           label = t("f_83.f_1415.f_1393.f_1394")
+          when = f_83.f_1415.f_1393 == "1"
         }
         field f_1395 {
           type = string
@@ -444,12 +459,15 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
       choice f_1418 {
         type = enum("281789004" = "antibiotische therapie")
         label = t("f_83.f_1417.f_1418")
+        readonly = true
       }
-      group f_1396 {
+      field f_1396 {
+        type = enum("0" = "Wel uitvoeren", "1" = "Anders", "2" = "Niet uitvoeren", "UNK" = "Onbekend")
         label = t("f_83.f_1417.f_1396")
         field f_1397 {
           type = string
           label = t("f_83.f_1417.f_1396.f_1397")
+          when = f_83.f_1417.f_1396 == "1"
         }
         field f_1398 {
           type = string
@@ -462,12 +480,15 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
       choice f_1420 {
         type = enum("116762002" = "toediening van bloedproduct")
         label = t("f_83.f_1419.f_1420")
+        readonly = true
       }
-      group f_1399 {
+      field f_1399 {
+        type = enum("0" = "Wel uitvoeren", "1" = "Anders", "2" = "Niet uitvoeren", "UNK" = "Onbekend")
         label = t("f_83.f_1419.f_1399")
         field f_1400 {
           type = string
           label = t("f_83.f_1419.f_1399.f_1400")
+          when = f_83.f_1419.f_1399 == "1"
         }
         field f_1401 {
           type = string
@@ -477,14 +498,17 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
     }
     group f_1421 {
       label = t("f_83.f_1421")
-      group f_1422 {
+      field f_1422 {
+        type = enum("OTH" = "Anders")
         label = t("f_83.f_1421.f_1422")
+        readonly = true
         field f_1645 {
           type = string
           label = t("f_83.f_1421.f_1422.f_1645")
         }
       }
-      group f_1402 {
+      field f_1402 {
+        type = enum("0" = "Wel uitvoeren", "2" = "Niet uitvoeren", "UNK" = "Onbekend")
         label = t("f_83.f_1421.f_1402")
         field f_1404 {
           type = string
@@ -492,25 +516,32 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
         }
       }
     }
-    group f_1006 {
+    field f_1006 {
+      type = string
       label = t("f_83.f_1006")
       field f_1008 {
         type = string
         label = t("f_83.f_1006.f_1008")
+        when = f_83.f_1006 == "373066001"
       }
       field f_1009 {
         type = string
         label = t("f_83.f_1006.f_1009")
+        when = f_83.f_1006 == "373066001"
       }
     }
     group f_1425 {
       label = t("f_83.f_1425")
+      when = f_83.f_1006 == "373066001"
       choice f_1426 {
         type = enum("400231000146108" = "uitzetten van cardioverter-defibrillator in laatste levensfase (verrichting)")
         label = t("f_83.f_1425.f_1426")
+        readonly = true
       }
-      group f_1005 {
+      field f_1005 {
+        type = enum("0" = "Wel uitvoeren", "ASKU" = "Nee, nog geen besluit genomen", "NASK" = "Niet besproken")
         label = t("f_83.f_1425.f_1005")
+        when = f_83.f_1006 == "373066001"
         field f_1010 {
           type = string
           label = t("f_83.f_1425.f_1005.f_1010")
@@ -525,6 +556,7 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
       choice f_1428 {
         type = enum("153851000146100" = "Wensen en verwachtingen met betrekking tot uitkomst van behandeling")
         label = t("f_107.f_1427.f_1428")
+        readonly = true
       }
       field f_1190 {
         type = string
@@ -533,6 +565,7 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
       choice f_1648 {
         type = enum("370819000" = "Vaststellen van persoonlijke waarden en wensen met betrekking tot zorg")
         label = t("f_107.f_1427.f_1648")
+        readonly = true
       }
     }
     group f_1429 {
@@ -540,12 +573,15 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
       choice f_1649 {
         type = enum("395091006" = "Voorkeur voor plaats van overlijden (waarneembare entiteit)")
         label = t("f_107.f_1429.f_1649")
+        readonly = true
       }
-      group f_1191 {
+      field f_1191 {
+        type = string
         label = t("f_107.f_1429.f_1191")
         field f_1653 {
           type = string
           label = t("f_107.f_1429.f_1191.f_1653")
+          when = f_107.f_1429.f_1191 == "OTH"
         }
         field f_1192 {
           type = string
@@ -558,8 +594,10 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
       choice f_1432 {
         type = enum("340171000146104" = "Standpunt ten opzichte van euthanasie (waarneembare entiteit)")
         label = t("f_107.f_1431.f_1432")
+        readonly = true
       }
-      group f_1193 {
+      field f_1193 {
+        type = string
         label = t("f_107.f_1431.f_1193")
         field f_1194 {
           type = string
@@ -572,6 +610,7 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
       choice f_1434 {
         type = enum("570801000146104" = "Geregistreerd in orgaan donorregister (bevinding)")
         label = t("f_107.f_1433.f_1434")
+        readonly = true
       }
       field f_1435 {
         type = string
@@ -580,6 +619,7 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
       choice f_1650 {
         type = enum("1156040003" = "Self reported (qualifier value)")
         label = t("f_107.f_1433.f_1650")
+        readonly = true
       }
     }
   }
@@ -588,6 +628,7 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
     choice f_1436 {
       type = enum("247751003" = "Gevoel van zingeving (waarneembare entiteit)")
       label = t("f_598.f_1436")
+      readonly = true
     }
     field f_1196 {
       type = string
@@ -596,7 +637,8 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
   }
   group f_115 {
     label = t("f_115")
-    group f_1197 {
+    field f_1197 {
+      type = string
       label = t("f_115.f_1197")
       field f_1198 {
         type = string
@@ -606,6 +648,7 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
     field f_1199 {
       type = string
       label = t("f_115.f_1199")
+      when = f_115.f_1197 == "373066001"
     }
   }
   group f_119 {
@@ -630,6 +673,7 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
     f_8.f_16.f_970: string
     f_8.f_1405: string
     f_26.f_1651.f_1407: string
+    f_26.f_1651: boolean
     f_26.f_29.f_30.f_973: string
     f_26.f_29.f_30.f_974: string
     f_26.f_29.f_30.f_975: string
@@ -638,6 +682,7 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
     f_26.f_29.f_982.f_411: string
     f_26.f_29.f_982: array
     f_26.f_29.f_983.f_408: string
+    f_26.f_29.f_983: enum("DOMPART" = "Partner", "HUSB" = "Echtgenoot", "WIFE" = "Echtgenote", "FTH" = "Vader", "MTH" = "Moeder", "SONC" = "Zoon", "DAUC" = "Dochter", "BRO" = "Broer", "SIS" = "Zuster", "OTH" = "Anders")
     f_26.f_29.f_984: boolean
     f_26.f_29.f_53.f_985: string
     f_26.f_29.f_53.f_986: string
@@ -646,6 +691,7 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
     f_26.f_29.f_61.f_66: array
     f_26.f_29.f_1644: enum("01" = "Eerste relatie/contactpersoon")
     f_26.f_29.f_995.f_412: string
+    f_26.f_29.f_995: enum("DOMPART" = "Partner", "HUSB" = "Echtgenoot", "WIFE" = "Echtgenote", "FTH" = "Vader", "MTH" = "Moeder", "SONC" = "Zoon", "DAUC" = "Dochter", "BRO" = "Broer", "SIS" = "Zuster", "OTH" = "Anders")
     f_78.f_82: enum("Patiënt" = "Patiënt")
     f_78.f_1652.f_997.f_414: string
     f_78.f_1652.f_997: array
@@ -656,41 +702,54 @@ form ACP_zib2020 version = "1.0", title = "Uniform vastleggen proactieve zorgpla
     f_83.f_1409.f_1410: enum("89666000" = "cardiopulmonale resuscitatie")
     f_83.f_1409.f_1386.f_1001: string
     f_83.f_1409.f_1386.f_1002: string
+    f_83.f_1409.f_1386: enum("0" = "Wel uitvoeren", "1" = "Anders", "2" = "Niet uitvoeren", "UNK" = "Onbekend")
     f_83.f_1411.f_1412: enum("40617009" = "kunstmatige beademing")
     f_83.f_1411.f_1387.f_1388: string
     f_83.f_1411.f_1387.f_1389: string
+    f_83.f_1411.f_1387: enum("0" = "Wel uitvoeren", "1" = "Anders", "2" = "Niet uitvoeren", "UNK" = "Onbekend")
     f_83.f_1413.f_1414: enum("305351004" = "opname op intensive care")
     f_83.f_1413.f_1390.f_1391: string
     f_83.f_1413.f_1390.f_1392: string
+    f_83.f_1413.f_1390: enum("0" = "Wel uitvoeren", "1" = "Anders", "2" = "Niet uitvoeren", "UNK" = "Onbekend")
     f_83.f_1415.f_1416: enum("32485007" = "opname in ziekenhuis")
     f_83.f_1415.f_1393.f_1394: string
     f_83.f_1415.f_1393.f_1395: string
+    f_83.f_1415.f_1393: enum("0" = "Wel uitvoeren", "1" = "Anders", "2" = "Niet uitvoeren", "UNK" = "Onbekend")
     f_83.f_1417.f_1418: enum("281789004" = "antibiotische therapie")
     f_83.f_1417.f_1396.f_1397: string
     f_83.f_1417.f_1396.f_1398: string
+    f_83.f_1417.f_1396: enum("0" = "Wel uitvoeren", "1" = "Anders", "2" = "Niet uitvoeren", "UNK" = "Onbekend")
     f_83.f_1419.f_1420: enum("116762002" = "toediening van bloedproduct")
     f_83.f_1419.f_1399.f_1400: string
     f_83.f_1419.f_1399.f_1401: string
+    f_83.f_1419.f_1399: enum("0" = "Wel uitvoeren", "1" = "Anders", "2" = "Niet uitvoeren", "UNK" = "Onbekend")
     f_83.f_1421.f_1422.f_1645: string
+    f_83.f_1421.f_1422: enum("OTH" = "Anders")
     f_83.f_1421.f_1402.f_1404: string
+    f_83.f_1421.f_1402: enum("0" = "Wel uitvoeren", "2" = "Niet uitvoeren", "UNK" = "Onbekend")
     f_83.f_1006.f_1008: string
     f_83.f_1006.f_1009: string
+    f_83.f_1006: string
     f_83.f_1425.f_1426: enum("400231000146108" = "uitzetten van cardioverter-defibrillator in laatste levensfase (verrichting)")
     f_83.f_1425.f_1005.f_1010: string
+    f_83.f_1425.f_1005: enum("0" = "Wel uitvoeren", "ASKU" = "Nee, nog geen besluit genomen", "NASK" = "Niet besproken")
     f_107.f_1427.f_1428: enum("153851000146100" = "Wensen en verwachtingen met betrekking tot uitkomst van behandeling")
     f_107.f_1427.f_1190: string
     f_107.f_1427.f_1648: enum("370819000" = "Vaststellen van persoonlijke waarden en wensen met betrekking tot zorg")
     f_107.f_1429.f_1649: enum("395091006" = "Voorkeur voor plaats van overlijden (waarneembare entiteit)")
     f_107.f_1429.f_1191.f_1653: string
     f_107.f_1429.f_1191.f_1192: string
+    f_107.f_1429.f_1191: string
     f_107.f_1431.f_1432: enum("340171000146104" = "Standpunt ten opzichte van euthanasie (waarneembare entiteit)")
     f_107.f_1431.f_1193.f_1194: string
+    f_107.f_1431.f_1193: string
     f_107.f_1433.f_1434: enum("570801000146104" = "Geregistreerd in orgaan donorregister (bevinding)")
     f_107.f_1433.f_1435: string
     f_107.f_1433.f_1650: enum("1156040003" = "Self reported (qualifier value)")
     f_598.f_1436: enum("247751003" = "Gevoel van zingeving (waarneembare entiteit)")
     f_598.f_1196: string
     f_115.f_1197.f_1198: string
+    f_115.f_1197: string
     f_115.f_1199: string
     f_119.f_1200: boolean
     f_119.f_1201: enum("441898007" = "Akkoord", "UNK" = "Nog onbekend")

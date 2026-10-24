@@ -223,6 +223,12 @@ function fieldSpec(
       error.className = 'fs-error';
       error.id = `${id}-error`;
       wrapper.append(label, control, hint, help, pending, error);
+      // A composite field holds a value and groups questions beneath it (Spec-7.16).
+      if (node.children.length > 0) {
+        const children = ctx.doc.createElement('div');
+        children.className = 'fs-field-children';
+        wrapper.append(children);
+      }
       return wrapper;
     },
     update: (element) => {
@@ -273,6 +279,14 @@ function fieldSpec(
       describeControl(widget, intent.readOnly || !intent.editable);
 
       widget.write(currentValue(ctx.engine, instancePath));
+
+      const children = element.querySelector('.fs-field-children');
+      if (children !== null) {
+        reconcile(
+          children as HTMLElement,
+          nodeSpecs(ctx, node.children, instancePath, indices),
+        );
+      }
 
       ctx.domIds.set(address, id);
     },
@@ -469,6 +483,8 @@ function nodeSpec(
   indices: readonly number[],
 ): ElementSpec | undefined {
   if (!isApplicable(ctx.engine, node.path)) return undefined;
+  // Spec-8.32: a hidden entity is not rendered; its value stays in the data plane.
+  if (node.declaration.hidden) return undefined;
   const intent = node.intent;
   if (intent === undefined) return unmappedSpec(ctx, node, indices);
   switch (intent.intent) {

@@ -179,32 +179,40 @@ form sirb_adverse_event_questionnaire_populate version = "1.0", title = "Adverse
   }
   group mae1 {
     label = t("mae1")
-    group mae1_1 {
+    field mae1_1 {
+      type = string
       label = t("mae1.mae1_1")
       section mae1_1_help {
         label = t("mae1.mae1_1.mae1_1_help")
       }
     }
-    group mae1_2 {
+    field mae1_2 {
+      type = string
       label = t("mae1.mae1_2")
       section mae1_2_help {
         label = t("mae1.mae1_2.mae1_2_help")
       }
     }
-    group mae1_3 {
+    field mae1_3 {
+      type = enum("INT" = "Interventional", "OBS" = "Observational")
       label = t("mae1.mae1_3")
+      render = "select"
       section mae1_3_help {
         label = t("mae1.mae1_3.mae1_3_help")
       }
     }
-    group mae1_4 {
+    field mae1_4 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("mae1.mae1_4")
+      render = "select"
       section mae1_4_help {
         label = t("mae1.mae1_4.mae1_4_help")
       }
     }
-    group mae1_5 {
+    field mae1_5 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("mae1.mae1_5")
+      render = "select"
       section mae1_5_help {
         label = t("mae1.mae1_5.mae1_5_help")
       }
@@ -212,19 +220,26 @@ form sirb_adverse_event_questionnaire_populate version = "1.0", title = "Adverse
     choice mae1_6 {
       type = enum("IND" = "IND", "IDE" = "IDE")
       label = t("mae1.mae1_6")
+      when = mae1.mae1_5 == "Y"
       render = "select"
     }
     field mae1_7 {
       type = string
       label = t("mae1.mae1_7")
+      when = mae1.mae1_5 == "Y"
     }
   }
   group mae4 {
     label = t("mae4")
     group mae4_1 {
       label = t("mae4.mae4_1")
-      group mae4_1_7 {
+      field mae4_1_7 {
+        type = enum("Y" = "Yes", "N" = "No")
         label = t("mae4.mae4_1.mae4_1_7")
+        render = "select"
+        validate {
+          required
+        }
         section mae4_1_7_help {
           label = t("mae4.mae4_1.mae4_1_7.mae4_1_7_help")
         }
@@ -232,9 +247,14 @@ form sirb_adverse_event_questionnaire_populate version = "1.0", title = "Adverse
       field ExternalDataFor_mae4_1_1 {
         type = array(0..100) of string
         label = t("mae4.mae4_1.ExternalDataFor_mae4_1_1")
+        hidden = true
       }
-      group mae4_1_1 {
+      field mae4_1_1 {
+        type = string
         label = t("mae4.mae4_1.mae4_1_1")
+        when = mae4.mae4_1.mae4_1_7 == "N"
+        value = mae4.mae4_1.ExternalDataFor_mae4_1_1
+        render = "select"
         section mae4_1_1_help {
           label = t("mae4.mae4_1.mae4_1_1.mae4_1_1_help")
         }
@@ -242,6 +262,7 @@ form sirb_adverse_event_questionnaire_populate version = "1.0", title = "Adverse
       field mae4_1_2 {
         type = string
         label = t("mae4.mae4_1.mae4_1_2")
+        when = !isEmpty(mae4.mae4_1.mae4_1_7)
       }
       section mae4_1_help {
         label = t("mae4.mae4_1.mae4_1_help")
@@ -249,31 +270,37 @@ form sirb_adverse_event_questionnaire_populate version = "1.0", title = "Adverse
     }
     group mae4_7 {
       label = t("mae4.mae4_7")
-      group mae4_7_1 {
+      when = !isEmpty(mae4.mae4_1.mae4_1_7)
+      field mae4_7_1 {
+        type = string
         label = t("mae4.mae4_7.mae4_7_1")
         section mae4_7_1_help {
           label = t("mae4.mae4_7.mae4_7_1.mae4_7_1_help")
         }
       }
-      group mae4_7_2 {
+      field mae4_7_2 {
+        type = string
         label = t("mae4.mae4_7.mae4_7_2")
         section mae4_7_2_help {
           label = t("mae4.mae4_7.mae4_7_2.mae4_7_2_help")
         }
       }
-      group mae4_7_5 {
+      field mae4_7_5 {
+        type = string
         label = t("mae4.mae4_7.mae4_7_5")
         section mae4_7_5_help {
           label = t("mae4.mae4_7.mae4_7_5.mae4_7_5_help")
         }
       }
-      group mae4_7_6 {
+      field mae4_7_6 {
+        type = string
         label = t("mae4.mae4_7.mae4_7_6")
         section mae4_7_6_help {
           label = t("mae4.mae4_7.mae4_7_6.mae4_7_6_help")
         }
       }
-      group mae4_7_3 {
+      field mae4_7_3 {
+        type = string
         label = t("mae4.mae4_7.mae4_7_3")
         section mae4_7_3_help {
           label = t("mae4.mae4_7.mae4_7_3.mae4_7_3_help")
@@ -289,14 +316,23 @@ form sirb_adverse_event_questionnaire_populate version = "1.0", title = "Adverse
     }
     group mae4_9 {
       label = t("mae4.mae4_9")
-      group mae4_9_1 {
+      when = !isEmpty(mae4.mae4_1.mae4_1_7)
+      field mae4_9_1 {
+        type = enum("Y" = "Yes", "N" = "No")
         label = t("mae4.mae4_9.mae4_9_1")
+        when = mae4.mae4_1.mae4_1_7 == "N"
+        render = "select"
+        validate {
+          required
+        }
         section mae4_9_1_help {
           label = t("mae4.mae4_9.mae4_9_1.mae4_9_1_help")
         }
       }
-      group mae4_9_2 {
+      field mae4_9_2 {
+        type = string
         label = t("mae4.mae4_9.mae4_9_2")
+        when = (mae4.mae4_1.mae4_1_7 == "Y") or (!isEmpty(mae4.mae4_9.mae4_9_1))
         section mae4_9_2_help {
           label = t("mae4.mae4_9.mae4_9_2.mae4_9_2_help")
         }
@@ -308,19 +344,22 @@ form sirb_adverse_event_questionnaire_populate version = "1.0", title = "Adverse
     section mae3_help {
       label = t("mae3.mae3_help")
     }
-    group mae3_1 {
+    field mae3_1 {
+      type = string
       label = t("mae3.mae3_1")
       section mae3_1_help {
         label = t("mae3.mae3_1.mae3_1_help")
       }
     }
-    group mae3_2 {
+    field mae3_2 {
+      type = string
       label = t("mae3.mae3_2")
       section mae3_2_help {
         label = t("mae3.mae3_2.mae3_2_help")
       }
     }
-    group mae3_3 {
+    field mae3_3 {
+      type = string
       label = t("mae3.mae3_3")
       section mae3_3_help {
         label = t("mae3.mae3_3.mae3_3_help")
@@ -333,7 +372,8 @@ form sirb_adverse_event_questionnaire_populate version = "1.0", title = "Adverse
   }
   group mae5 {
     label = t("mae5")
-    group mae5_1 {
+    field mae5_1 {
+      type = string
       label = t("mae5.mae5_1")
       section mae5_1_help {
         label = t("mae5.mae5_1.mae5_1_help")
@@ -348,13 +388,15 @@ form sirb_adverse_event_questionnaire_populate version = "1.0", title = "Adverse
       label = t("mae5.mae5_3")
       render = "select"
     }
-    group mae5_4 {
+    field mae5_4 {
+      type = number
       label = t("mae5.mae5_4")
       section mae5_4_help {
         label = t("mae5.mae5_4.mae5_4_help")
       }
     }
-    group mae5_5 {
+    field mae5_5 {
+      type = number
       label = t("mae5.mae5_5")
       section mae5_5_help {
         label = t("mae5.mae5_5.mae5_5_help")
@@ -370,32 +412,43 @@ form sirb_adverse_event_questionnaire_populate version = "1.0", title = "Adverse
       label = t("mae5.mae5_7")
       render = "checkbox"
     }
-    group mae5_8 {
+    field mae5_8 {
+      type = string
       label = t("mae5.mae5_8")
       section mae5_8_help {
         label = t("mae5.mae5_8.mae5_8_help")
       }
     }
-    group mae5_9 {
+    field mae5_9 {
+      type = enum("Y" = "Yes", "N" = "No", "NI" = "No Information", "NA" = "not applicable")
       label = t("mae5.mae5_9")
+      render = "select"
       section mae5_9_help {
         label = t("mae5.mae5_9.mae5_9_help")
       }
     }
-    group mae5_10 {
+    field mae5_10 {
+      type = enum("SA" = "Study Agent", "PLACEBO" = "Placebo", "BSA" = "Blinded Study Agent")
       label = t("mae5.mae5_10")
+      when = (mae5.mae5_9 == "Y") or (mae5.mae5_9 == "NI")
+      render = "select"
       section mae5_10_help {
         label = t("mae5.mae5_10.mae5_10_help")
       }
     }
-    group mae5_11 {
+    field mae5_11 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("mae5.mae5_11")
+      render = "select"
       section mae5_11_help {
         label = t("mae5.mae5_11.mae5_11_help")
       }
     }
-    group mae5_12 {
+    field mae5_12 {
+      type = string
       label = t("mae5.mae5_12")
+      when = mae5.mae5_11 == "Y"
+      render = "textarea"
       section mae5_12_help {
         label = t("mae5.mae5_12.mae5_12_help")
       }
@@ -403,101 +456,135 @@ form sirb_adverse_event_questionnaire_populate version = "1.0", title = "Adverse
   }
   group mae6 {
     label = t("mae6")
-    group mae6_1 {
+    field mae6_1 {
+      type = enum("INITIAL" = "Initial", "UPDATE" = "Update")
       label = t("mae6.mae6_1")
+      render = "select"
       section mae6_1_help {
         label = t("mae6.mae6_1.mae6_1_help")
       }
     }
-    group mae6_2 {
+    field mae6_2 {
+      type = date
       label = t("mae6.mae6_2")
       section mae6_2_help {
         label = t("mae6.mae6_2.mae6_2_help")
       }
     }
-    group mae6_3 {
+    field mae6_3 {
+      type = date
       label = t("mae6.mae6_3")
       section mae6_3_help {
         label = t("mae6.mae6_3.mae6_3_help")
       }
     }
-    group mae6_4 {
+    field mae6_4 {
+      type = date
       label = t("mae6.mae6_4")
       section mae6_4_help {
         label = t("mae6.mae6_4.mae6_4_help")
       }
     }
-    group mae6_10 {
+    field mae6_10 {
+      type = enum("serious" = "Serious", "non-serious" = "Non-serious")
       label = t("mae6.mae6_10")
+      render = "select"
       section mae6_10_help {
         label = t("mae6.mae6_10.mae6_10_help")
       }
     }
-    group mae6_9 {
+    field mae6_9 {
+      type = enum("mild" = "Mild", "moderate" = "Moderate", "severe" = "Severe")
       label = t("mae6.mae6_9")
+      render = "select"
       section mae6_9_help {
         label = t("mae6.mae6_9.mae6_9_help")
       }
     }
-    group mae6_40 {
+    field mae6_40 {
+      type = string
       label = t("mae6.mae6_40")
+      when = mae6.mae6_10 == "serious"
+      render = "textarea"
       section mae6_40_help {
         label = t("mae6.mae6_40.mae6_40_help")
       }
     }
-    group mae6_5 {
+    field mae6_5 {
+      type = string
       label = t("mae6.mae6_5")
+      render = "textarea"
       section mae6_5_help {
         label = t("mae6.mae6_5.mae6_5_help")
       }
     }
-    group mae6_6 {
+    field mae6_6 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("mae6.mae6_6")
+      render = "select"
       section mae6_6_help {
         label = t("mae6.mae6_6.mae6_6_help")
       }
     }
-    group mae6_7 {
+    field mae6_7 {
+      type = date
       label = t("mae6.mae6_7")
+      when = mae6.mae6_6 == "N"
       section mae6_7_help {
         label = t("mae6.mae6_7.mae6_7_help")
       }
     }
-    group mae6_8 {
+    field mae6_8 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("mae6.mae6_8")
+      render = "select"
       section mae6_8_help {
         label = t("mae6.mae6_8.mae6_8_help")
       }
     }
     group mae6_11 {
       label = t("mae6.mae6_11")
-      group mae6_11_1 {
+      when = mae6.mae6_10 == "serious"
+      field mae6_11_1 {
+        type = enum("ResultsInDeath" = "Results in death", "IsLifeThreatening" = "Is Life-threatening", "ResultsInHospitalization" = "Requires or prolongs inpatient hospitalization", "IsBirthDefect" = "Is a congenital anomaly/birth defect", "ResultsInDisability" = "Results in persistent or significant disability/incapacity", "RequiresPreventImpairment" = "Requires intervention to prevent permanent impairment", "Other" = "Other")
         label = t("mae6.mae6_11.mae6_11_1")
+        when = mae6.mae6_10 == "serious"
+        render = "select"
         section mae6_11_1_help {
           label = t("mae6.mae6_11.mae6_11_1.mae6_11_1_help")
         }
       }
-      group mae6_11_2 {
+      field mae6_11_2 {
+        type = string
         label = t("mae6.mae6_11.mae6_11_2")
+        when = mae6.mae6_11.mae6_11_1 == "Other"
+        render = "textarea"
         section mae6_11_2_help {
           label = t("mae6.mae6_11.mae6_11_2.mae6_11_2_help")
         }
       }
     }
-    group mae6_12 {
+    field mae6_12 {
+      type = date
       label = t("mae6.mae6_12")
+      when = mae6.mae6_10 == "serious"
       section mae6_12_help {
         label = t("mae6.mae6_12.mae6_12_help")
       }
     }
-    group mae6_13 {
+    field mae6_13 {
+      type = enum("RCVRED" = "recovered/resolved", "RCVRING" = "recovering/resolving", "NRCVRED" = "not recovered/not resolved/ongoing", "SEQL" = "recovered/resolved with sequelae", "FATAL" = "fatal", "UNK" = "unknown")
       label = t("mae6.mae6_13")
+      render = "select"
       section mae6_13_help {
         label = t("mae6.mae6_13.mae6_13_help")
       }
     }
-    group mae6_14 {
+    field mae6_14 {
+      type = enum("Y" = "Yes", "N" = "No", "UNK" = "Unknown")
       label = t("mae6.mae6_14")
+      when = mae6.mae6_13 == "FATAL"
+      render = "select"
       section mae6_14_help {
         label = t("mae6.mae6_14.mae6_14_help")
       }
@@ -507,105 +594,136 @@ form sirb_adverse_event_questionnaire_populate version = "1.0", title = "Adverse
       label = t("mae6.mae6_15")
       render = "select"
     }
-    group mae6_16 {
+    field mae6_16 {
+      type = string
       label = t("mae6.mae6_16")
+      render = "textarea"
       section mae6_16_help {
         label = t("mae6.mae6_16.mae6_16_help")
       }
     }
-    group mae6_17 {
+    field mae6_17 {
+      type = enum("PRMYDIS" = "Primary disease", "STDYPRO" = "Study Procedure", "PRE" = "Pre-existing condition", "UNDERLYINGDIS" = "Underlying disease", "CONCMITMED" = "Concomitant medication", "OTHERCAUSE" = "Other known or suspected cause")
       label = t("mae6.mae6_17")
+      render = "select"
       section mae6_17_help {
         label = t("mae6.mae6_17.mae6_17_help")
       }
     }
-    group mae6_18 {
+    field mae6_18 {
+      type = string
       label = t("mae6.mae6_18")
+      when = mae6.mae6_17 == "STDYPRO"
+      render = "textarea"
       section mae6_18_help {
         label = t("mae6.mae6_18.mae6_18_help")
       }
     }
-    group mae6_19 {
+    field mae6_19 {
+      type = string
       label = t("mae6.mae6_19")
+      when = mae6.mae6_17 == "PRE"
+      render = "textarea"
       section mae6_19_help {
         label = t("mae6.mae6_19.mae6_19_help")
       }
     }
-    group mae6_20 {
+    field mae6_20 {
+      type = string
       label = t("mae6.mae6_20")
+      when = mae6.mae6_17 == "UNDERLYINGDIS"
+      render = "textarea"
       section mae6_20_help {
         label = t("mae6.mae6_20.mae6_20_help")
       }
     }
-    group mae6_21 {
+    field mae6_21 {
+      type = string
       label = t("mae6.mae6_21")
+      when = mae6.mae6_17 == "CONCMITMED"
+      render = "textarea"
       section mae6_21_help {
         label = t("mae6.mae6_21.mae6_21_help")
       }
     }
-    group mae6_22 {
+    field mae6_22 {
+      type = string
       label = t("mae6.mae6_22")
+      when = mae6.mae6_17 == "OTHERCAUSE"
+      render = "textarea"
       section mae6_22_help {
         label = t("mae6.mae6_22.mae6_22_help")
       }
     }
     group mae6_23 {
       label = t("mae6.mae6_23")
-      group mae6_23_1 {
+      field mae6_23_1 {
+        type = enum("WP" = "Product withdrawn permanently", "WT" = "Product withdrawn temporarily", "DR" = "Product dose or frequency of use reduced", "DI" = "Product dose or frequency of use increased", "NC" = "Product dose or frequency of use not changed", "UNK" = "Unknown", "NA" = "Not applicable")
         label = t("mae6.mae6_23.mae6_23_1")
+        render = "select"
         section mae6_23_1_help {
           label = t("mae6.mae6_23.mae6_23_1.mae6_23_1_help")
         }
       }
     }
-    group mae6_24 {
+    field mae6_24 {
+      type = enum("Y" = "Yes", "N" = "No", "NA" = "not applicable")
       label = t("mae6.mae6_24")
+      render = "select"
       section mae6_24_help {
         label = t("mae6.mae6_24.mae6_24_help")
       }
     }
-    group mae6_25 {
+    field mae6_25 {
+      type = enum("Y" = "Yes", "N" = "No", "NA" = "not applicable")
       label = t("mae6.mae6_25")
+      render = "select"
       section mae6_25_help {
         label = t("mae6.mae6_25.mae6_25_help")
       }
     }
     group mae6_50 {
       label = t("mae6.mae6_50")
+      when = mae6.mae6_10 == "serious"
       choice mae6_50_26 {
         type = enum("Y" = "Yes", "N" = "No")
         label = t("mae6.mae6_50.mae6_50_26")
+        when = mae6.mae6_10 == "serious"
         render = "select"
       }
       repeat mae6_50_28 {
         label = t("mae6.mae6_50.mae6_50_28")
-        max = 100
         when = mae6.mae6_50.mae6_50_26 == "Y"
-        group mae6_50_28_1 {
+        field mae6_50_28_1 {
+          type = string
           label = t("mae6.mae6_50.mae6_50_28.mae6_50_28_1")
           section mae6_50_28_1_help {
             label = t("mae6.mae6_50.mae6_50_28.mae6_50_28_1.mae6_50_28_1_help")
           }
         }
-        group mae6_50_28_2 {
+        field mae6_50_28_2 {
+          type = string
           label = t("mae6.mae6_50.mae6_50_28.mae6_50_28_2")
           section mae6_50_28_2_help {
             label = t("mae6.mae6_50.mae6_50_28.mae6_50_28_2.mae6_50_28_2_help")
           }
         }
-        group mae6_50_28_3 {
+        field mae6_50_28_3 {
+          type = date
           label = t("mae6.mae6_50.mae6_50_28.mae6_50_28_3")
           section mae6_50_28_3_help {
             label = t("mae6.mae6_50.mae6_50_28.mae6_50_28_3.mae6_50_28_3_help")
           }
         }
-        group mae6_50_28_4 {
+        field mae6_50_28_4 {
+          type = date
           label = t("mae6.mae6_50.mae6_50_28.mae6_50_28_4")
           section mae6_50_28_4_help {
             label = t("mae6.mae6_50.mae6_50_28.mae6_50_28_4.mae6_50_28_4_help")
           }
         }
-        group mae6_50_28_5 {
+        field mae6_50_28_5 {
+          type = enum("Y" = "Yes", "N" = "No")
           label = t("mae6.mae6_50.mae6_50_28.mae6_50_28_5")
           section mae6_50_28_5_help {
             label = t("mae6.mae6_50.mae6_50_28.mae6_50_28_5.mae6_50_28_5_help")
@@ -615,34 +733,41 @@ form sirb_adverse_event_questionnaire_populate version = "1.0", title = "Adverse
           label = t("mae6.mae6_50.mae6_50_28.mae6_50_28_help")
         }
       }
-      group mae6_50_29 {
+      field mae6_50_29 {
+        type = enum("Y" = "Yes", "N" = "No")
         label = t("mae6.mae6_50.mae6_50_29")
+        when = mae6.mae6_10 == "serious"
+        render = "select"
         section mae6_50_29_help {
           label = t("mae6.mae6_50.mae6_50_29.mae6_50_29_help")
         }
       }
       repeat mae6_50_30 {
         label = t("mae6.mae6_50.mae6_50_30")
-        max = 100
-        group mae6_50_30_1 {
+        when = mae6.mae6_50.mae6_50_29 == "Y"
+        field mae6_50_30_1 {
+          type = string
           label = t("mae6.mae6_50.mae6_50_30.mae6_50_30_1")
           section mae6_50_30_1_help {
             label = t("mae6.mae6_50.mae6_50_30.mae6_50_30_1.mae6_50_30_1_help")
           }
         }
-        group mae6_50_30_2 {
+        field mae6_50_30_2 {
+          type = date
           label = t("mae6.mae6_50.mae6_50_30.mae6_50_30_2")
           section mae6_50_30_2_help {
             label = t("mae6.mae6_50.mae6_50_30.mae6_50_30_2.mae6_50_30_2_help")
           }
         }
-        group mae6_50_30_3 {
+        field mae6_50_30_3 {
+          type = date
           label = t("mae6.mae6_50.mae6_50_30.mae6_50_30_3")
           section mae6_50_30_3_help {
             label = t("mae6.mae6_50.mae6_50_30.mae6_50_30_3.mae6_50_30_3_help")
           }
         }
-        group mae6_50_30_4 {
+        field mae6_50_30_4 {
+          type = enum("Y" = "Yes", "N" = "No")
           label = t("mae6.mae6_50.mae6_50_30.mae6_50_30_4")
           section mae6_50_30_4_help {
             label = t("mae6.mae6_50.mae6_50_30.mae6_50_30_4.mae6_50_30_4_help")
@@ -652,15 +777,18 @@ form sirb_adverse_event_questionnaire_populate version = "1.0", title = "Adverse
           label = t("mae6.mae6_50.mae6_50_30.mae6_50_30_help")
         }
       }
-      group mae6_50_37 {
+      field mae6_50_37 {
+        type = enum("Y" = "Yes", "N" = "No")
         label = t("mae6.mae6_50.mae6_50_37")
+        when = mae6.mae6_10 == "serious"
+        render = "select"
         section mae6_50_37_help {
           label = t("mae6.mae6_50.mae6_50_37.mae6_50_37_help")
         }
       }
       repeat mae6_50_38 {
         label = t("mae6.mae6_50.mae6_50_38")
-        max = 100
+        when = mae6.mae6_50.mae6_50_37 == "Y"
         field mae6_50_38_1 {
           type = string
           label = t("mae6.mae6_50.mae6_50_38.mae6_50_38_1")
@@ -696,7 +824,6 @@ form sirb_adverse_event_questionnaire_populate version = "1.0", title = "Adverse
   }
   repeat mae11 {
     label = t("mae11")
-    max = 100
     field mae11_1 {
       type = string
       label = t("mae11.mae11_1")
@@ -711,41 +838,99 @@ form sirb_adverse_event_questionnaire_populate version = "1.0", title = "Adverse
   }
   group ADMIN00 {
     label = t("ADMIN00")
+    hidden = true
     field ADMIN01 {
       type = string
       label = t("ADMIN00.ADMIN01")
+      hidden = true
       default = "mae"
     }
     field ADMIN02 {
       type = string
       label = t("ADMIN00.ADMIN02")
+      hidden = true
       default = "temporarily unavailable"
     }
     field ADMIN03 {
       type = string
       label = t("ADMIN00.ADMIN03")
+      hidden = true
       default = "temporarily unavailable"
     }
     field ADMIN04 {
       type = string
       label = t("ADMIN00.ADMIN04")
+      hidden = true
     }
   }
   output {
+    mae1.mae1_1: string
+    mae1.mae1_2: string
+    mae1.mae1_3: enum("INT" = "Interventional", "OBS" = "Observational")
+    mae1.mae1_4: enum("Y" = "Yes", "N" = "No")
+    mae1.mae1_5: enum("Y" = "Yes", "N" = "No")
     mae1.mae1_6: enum("IND" = "IND", "IDE" = "IDE")
     mae1.mae1_7: string
+    mae4.mae4_1.mae4_1_7: enum("Y" = "Yes", "N" = "No")
     mae4.mae4_1.ExternalDataFor_mae4_1_1: array(0..100) of string
+    mae4.mae4_1.mae4_1_1: string
     mae4.mae4_1.mae4_1_2: string
+    mae4.mae4_7.mae4_7_1: string
+    mae4.mae4_7.mae4_7_2: string
+    mae4.mae4_7.mae4_7_5: string
+    mae4.mae4_7.mae4_7_6: string
+    mae4.mae4_7.mae4_7_3: string
     mae4.mae4_7.mae4_7_4: string
+    mae4.mae4_9.mae4_9_1: enum("Y" = "Yes", "N" = "No")
+    mae4.mae4_9.mae4_9_2: string
+    mae3.mae3_1: string
+    mae3.mae3_2: string
+    mae3.mae3_3: string
     mae3.mae3_4: string
+    mae5.mae5_1: string
     mae5.mae5_2: string
     mae5.mae5_3: enum("F" = "Female", "M" = "Male", "O" = "Other", "U" = "Unknown")
+    mae5.mae5_4: number
+    mae5.mae5_5: number
     mae5.mae5_6: enum("2135-2" = "Hispanic or Latino", "2186-5" = "Not Hispanic or Latino")
     mae5.mae5_7: array(0..100) of enum("2028-9" = "Asian", "1002-5" = "American Indian or Alaska Native", "2054-5" = "Black or African American", "2076-8" = "Native Hawaiian or Other Pacific Islander", "2106-3" = "White")
+    mae5.mae5_8: string
+    mae5.mae5_9: enum("Y" = "Yes", "N" = "No", "NI" = "No Information", "NA" = "not applicable")
+    mae5.mae5_10: enum("SA" = "Study Agent", "PLACEBO" = "Placebo", "BSA" = "Blinded Study Agent")
+    mae5.mae5_11: enum("Y" = "Yes", "N" = "No")
+    mae5.mae5_12: string
+    mae6.mae6_1: enum("INITIAL" = "Initial", "UPDATE" = "Update")
+    mae6.mae6_2: date
+    mae6.mae6_3: date
+    mae6.mae6_4: date
+    mae6.mae6_10: enum("serious" = "Serious", "non-serious" = "Non-serious")
+    mae6.mae6_9: enum("mild" = "Mild", "moderate" = "Moderate", "severe" = "Severe")
+    mae6.mae6_40: string
+    mae6.mae6_5: string
+    mae6.mae6_6: enum("Y" = "Yes", "N" = "No")
+    mae6.mae6_7: date
+    mae6.mae6_8: enum("Y" = "Yes", "N" = "No")
+    mae6.mae6_11.mae6_11_1: enum("ResultsInDeath" = "Results in death", "IsLifeThreatening" = "Is Life-threatening", "ResultsInHospitalization" = "Requires or prolongs inpatient hospitalization", "IsBirthDefect" = "Is a congenital anomaly/birth defect", "ResultsInDisability" = "Results in persistent or significant disability/incapacity", "RequiresPreventImpairment" = "Requires intervention to prevent permanent impairment", "Other" = "Other")
+    mae6.mae6_11.mae6_11_2: string
+    mae6.mae6_12: date
+    mae6.mae6_13: enum("RCVRED" = "recovered/resolved", "RCVRING" = "recovering/resolving", "NRCVRED" = "not recovered/not resolved/ongoing", "SEQL" = "recovered/resolved with sequelae", "FATAL" = "fatal", "UNK" = "unknown")
+    mae6.mae6_14: enum("Y" = "Yes", "N" = "No", "UNK" = "Unknown")
     mae6.mae6_15: enum("certain" = "Certain", "probably-likely" = "Probably/Likely", "possible" = "Possible", "unlikely" = "Unlikely", "conditional-classified" = "Conditional/Classified", "unassessable-unclassifiable" = "Unassessable/Unclassifiable")
+    mae6.mae6_16: string
+    mae6.mae6_17: enum("PRMYDIS" = "Primary disease", "STDYPRO" = "Study Procedure", "PRE" = "Pre-existing condition", "UNDERLYINGDIS" = "Underlying disease", "CONCMITMED" = "Concomitant medication", "OTHERCAUSE" = "Other known or suspected cause")
+    mae6.mae6_18: string
+    mae6.mae6_19: string
+    mae6.mae6_20: string
+    mae6.mae6_21: string
+    mae6.mae6_22: string
+    mae6.mae6_23.mae6_23_1: enum("WP" = "Product withdrawn permanently", "WT" = "Product withdrawn temporarily", "DR" = "Product dose or frequency of use reduced", "DI" = "Product dose or frequency of use increased", "NC" = "Product dose or frequency of use not changed", "UNK" = "Unknown", "NA" = "Not applicable")
+    mae6.mae6_24: enum("Y" = "Yes", "N" = "No", "NA" = "not applicable")
+    mae6.mae6_25: enum("Y" = "Yes", "N" = "No", "NA" = "not applicable")
     mae6.mae6_50.mae6_50_26: enum("Y" = "Yes", "N" = "No")
     mae6.mae6_50.mae6_50_28: array
+    mae6.mae6_50.mae6_50_29: enum("Y" = "Yes", "N" = "No")
     mae6.mae6_50.mae6_50_30: array
+    mae6.mae6_50.mae6_50_37: enum("Y" = "Yes", "N" = "No")
     mae6.mae6_50.mae6_50_38: array
     mae11: array
     ADMIN00.ADMIN01: string

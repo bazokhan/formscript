@@ -37,7 +37,7 @@ describe('the extracted suite', () => {
   });
 
   it('reads the §18.4 documents from the specification', () => {
-    expect(suite.mustCompile.length).toBe(4);
+    expect(suite.mustCompile.length).toBe(5);
   });
 
   it('reads the §17.2 flagship document from the specification', () => {

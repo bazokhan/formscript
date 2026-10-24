@@ -269,6 +269,7 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
     "c20.c20_6.c20_6_help": "Optional field for capturing information on IT related data security policies.  Example, use of encryption when utilizing mobile data collection"
     "c20.c20_7": "Who can use or see participant information?"
     "c20.c20_7.c20_7_1": "Role or group who will have access to data"
+    "c20.c20_7.c20_7_1.hint": "Choose one of: Researchers at other institutions, Researchers outside the study team at this institution, External Regulatory Authorities — or type your own answer."
     "c20.c20_7.c20_7_2": "Description of Information Disclosed"
     "c20.c20_8": "Will the data be released for future use?"
     "c20.c20_8.c20_8_help": "Indicates whether these data will be used beyond the study window"
@@ -343,8 +344,10 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
   }
   group c1 {
     label = t("c1")
-    group c1_1 {
+    field c1_1 {
+      type = string
       label = t("c1.c1_1")
+      render = "textarea"
       section c1_1_help {
         label = t("c1.c1_1.c1_1_help")
       }
@@ -359,15 +362,24 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
     field ExternalDataFor_c38_1 {
       type = array(0..100) of string
       label = t("c38.ExternalDataFor_c38_1")
+      hidden = true
     }
-    group c38_1 {
+    field c38_1 {
+      type = string
       label = t("c38.c38_1")
+      value = c38.ExternalDataFor_c38_1
+      render = "select"
       section c38_1_help {
         label = t("c38.c38_1.c38_1_help")
       }
     }
-    group c38_2 {
+    field c38_2 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("c38.c38_2")
+      render = "select"
+      validate {
+        required
+      }
       section c38_2_help {
         label = t("c38.c38_2.c38_2_help")
       }
@@ -384,42 +396,49 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
     field c40_2 {
       type = string
       label = t("c40.c40_2")
+      when = c38.c38_2 == "Y"
       default = "In multi-site studies, there is a lead institution that is responsible for the overall coordination of the study. The lead institution has a lead Principal Investigator who is responsible for the overall conduct of the study.  The site where you are participating in the study is the lead or main site. The lead study site is responsible for all study activities for the overall study. The principal investigator(PI) is responsible for the conduct of the study.  The PI for your study is the lead principal investigator, responsible for the overall study."
       render = "textarea"
     }
     field c40_3 {
       type = string
       label = t("c40.c40_3")
+      when = c38.c38_2 != "Y"
       default = "This consent form describes your involvement in research at the study site listed below. The site principal investigator (PI) is responsible for the conduct of the study at this site."
       render = "textarea"
     }
     group c40_5 {
       label = t("c40.c40_5")
-      group c40_5_2 {
+      field c40_5_2 {
+        type = string
         label = t("c40.c40_5.c40_5_2")
         section c40_5_2_help {
           label = t("c40.c40_5.c40_5_2.c40_5_2_help")
         }
       }
-      group c40_5_1 {
+      field c40_5_1 {
+        type = string
         label = t("c40.c40_5.c40_5_1")
         section c40_5_1_help {
           label = t("c40.c40_5.c40_5_1.c40_5_1_help")
         }
       }
-      group c40_5_6 {
+      field c40_5_6 {
+        type = string
         label = t("c40.c40_5.c40_5_6")
         section c40_5_6_help {
           label = t("c40.c40_5.c40_5_6.c40_5_6_help")
         }
       }
-      group c40_5_3 {
+      field c40_5_3 {
+        type = string
         label = t("c40.c40_5.c40_5_3")
         section c40_5_3_help {
           label = t("c40.c40_5.c40_5_3.c40_5_3_help")
         }
       }
-      group c40_5_4 {
+      field c40_5_4 {
+        type = string
         label = t("c40.c40_5.c40_5_4")
         section c40_5_4_help {
           label = t("c40.c40_5.c40_5_4.c40_5_4_help")
@@ -427,7 +446,8 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
       }
       group c40_5_8 {
         label = t("c40.c40_5.c40_5_8")
-        group c40_5_8_20 {
+        field c40_5_8_20 {
+          type = string
           label = t("c40.c40_5.c40_5_8.c40_5_8_20")
           section c40_5_8_20_help {
             label = t("c40.c40_5.c40_5_8.c40_5_8_20.c40_5_8_20_help")
@@ -447,7 +467,8 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
     }
     group c40_9 {
       label = t("c40.c40_9")
-      group c40_9_1 {
+      field c40_9_1 {
+        type = string
         label = t("c40.c40_9.c40_9_1")
         section c40_9_1_help {
           label = t("c40.c40_9.c40_9_1.c40_9_1_help")
@@ -483,33 +504,39 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
   }
   group c49 {
     label = t("c49")
+    when = c38.c38_2 != "Y"
     field c49_1 {
       type = string
       label = t("c49.c49_1")
+      when = c38.c38_2 != "Y"
       default = "In multi-site studies, there is a lead institution that is responsible for the overall coordination of the study. The lead institution has a lead Principal Investigator who is responsible for the overall conduct of the study. The lead site and lead Principal Investigator are listed here for your information."
       render = "textarea"
     }
     group c49_2 {
       label = t("c49.c49_2")
-      group c49_2_2 {
+      field c49_2_2 {
+        type = string
         label = t("c49.c49_2.c49_2_2")
         section c49_2_2_help {
           label = t("c49.c49_2.c49_2_2.c49_2_2_help")
         }
       }
-      group c49_2_1 {
+      field c49_2_1 {
+        type = string
         label = t("c49.c49_2.c49_2_1")
         section c49_2_1_help {
           label = t("c49.c49_2.c49_2_1.c49_2_1_help")
         }
       }
-      group c49_2_6 {
+      field c49_2_6 {
+        type = string
         label = t("c49.c49_2.c49_2_6")
         section c49_2_6_help {
           label = t("c49.c49_2.c49_2_6.c49_2_6_help")
         }
       }
-      group c49_2_3 {
+      field c49_2_3 {
+        type = string
         label = t("c49.c49_2.c49_2_3")
         section c49_2_3_help {
           label = t("c49.c49_2.c49_2_3.c49_2_3_help")
@@ -517,7 +544,8 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
       }
       group c49_2_5 {
         label = t("c49.c49_2.c49_2_5")
-        group c49_2_5_20 {
+        field c49_2_5_20 {
+          type = string
           label = t("c49.c49_2.c49_2_5.c49_2_5_20")
           section c49_2_5_20_help {
             label = t("c49.c49_2.c49_2_5.c49_2_5_20.c49_2_5_20_help")
@@ -537,7 +565,9 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
     }
     group c49_5 {
       label = t("c49.c49_5")
-      group c49_5_1 {
+      when = c38.c38_2 != "Y"
+      field c49_5_1 {
+        type = string
         label = t("c49.c49_5.c49_5_1")
         section c49_5_1_help {
           label = t("c49.c49_5.c49_5_1.c49_5_1_help")
@@ -576,31 +606,40 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
     field ExternalDataFor_c4_1 {
       type = array(0..100) of string
       label = t("c4.ExternalDataFor_c4_1")
+      hidden = true
     }
     repeat c4_1 {
       label = t("c4.c4_1")
-      max = 100
       section c4_1_help {
         label = t("c4.c4_1.c4_1_help")
       }
     }
   }
-  group c5 {
+  field c5 {
+    type = string
     label = t("c5")
+    render = "textarea"
     section c5_help {
       label = t("c5.c5_help")
     }
   }
-  group c6 {
+  field c6 {
+    type = enum("Y" = "Yes", "N" = "No")
     label = t("c6")
+    render = "select"
     section c6_help {
       label = t("c6.c6_help")
     }
   }
   group c7 {
     label = t("c7")
-    group c7_1 {
+    field c7_1 {
+      type = string
       label = t("c7.c7_1")
+      render = "textarea"
+      validate {
+        required
+      }
       section c7_1_help {
         label = t("c7.c7_1.c7_1_help")
       }
@@ -623,38 +662,49 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
   }
   group c9 {
     label = t("c9")
-    group c9_1 {
+    field c9_1 {
+      type = string
       label = t("c9.c9_1")
+      render = "textarea"
       section c9_1_help {
         label = t("c9.c9_1.c9_1_help")
       }
     }
-    group c9_2 {
+    field c9_2 {
+      type = string
       label = t("c9.c9_2")
+      render = "textarea"
       section c9_2_help {
         label = t("c9.c9_2.c9_2_help")
       }
     }
-    group c9_3 {
+    field c9_3 {
+      type = string
       label = t("c9.c9_3")
+      render = "textarea"
       section c9_3_help {
         label = t("c9.c9_3.c9_3_help")
       }
     }
-    group c9_4 {
+    field c9_4 {
+      type = integer
       label = t("c9.c9_4")
       section c9_4_help {
         label = t("c9.c9_4.c9_4_help")
       }
     }
-    group c9_5 {
+    field c9_5 {
+      type = string
       label = t("c9.c9_5")
+      render = "textarea"
       section c9_5_help {
         label = t("c9.c9_5.c9_5_help")
       }
     }
-    group c9_6 {
+    field c9_6 {
+      type = string
       label = t("c9.c9_6")
+      render = "textarea"
       section c9_6_help {
         label = t("c9.c9_6.c9_6_help")
       }
@@ -664,15 +714,17 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
     label = t("c10")
     repeat c10_1 {
       label = t("c10.c10_1")
-      max = 100
-      group c10_1_1 {
+      field c10_1_1 {
+        type = string
         label = t("c10.c10_1.c10_1_1")
         section c10_1_1_help {
           label = t("c10.c10_1.c10_1_1.c10_1_1_help")
         }
       }
-      group c10_1_2 {
+      field c10_1_2 {
+        type = string
         label = t("c10.c10_1.c10_1_2")
+        render = "textarea"
         section c10_1_2_help {
           label = t("c10.c10_1.c10_1_2.c10_1_2_help")
         }
@@ -680,23 +732,27 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
     }
     section c10_31 {
     }
-    group c10_2 {
+    field c10_2 {
+      type = string
       label = t("c10.c10_2")
+      render = "textarea"
       section c10_2_help {
         label = t("c10.c10_2.c10_2_help")
       }
     }
     section c10_32 {
     }
-    group c10_3 {
+    field c10_3 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("c10.c10_3")
+      render = "select"
       section c10_3_help {
         label = t("c10.c10_3.c10_3_help")
       }
     }
     repeat c10_4 {
       label = t("c10.c10_4")
-      max = 100
+      when = c10.c10_3 == "Y"
       field c10_4_1 {
         type = string
         label = t("c10.c10_4.c10_4_1")
@@ -711,23 +767,27 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
   }
   group c11 {
     label = t("c11")
-    group c11_1 {
+    field c11_1 {
+      type = string
       label = t("c11.c11_1")
+      render = "textarea"
       section c11_1_help {
         label = t("c11.c11_1.c11_1_help")
       }
     }
     repeat c11_2 {
       label = t("c11.c11_2")
-      max = 100
-      group c11_2_1 {
+      field c11_2_1 {
+        type = string
         label = t("c11.c11_2.c11_2_1")
         section c11_2_1_help {
           label = t("c11.c11_2.c11_2_1.c11_2_1_help")
         }
       }
-      group c11_2_2 {
+      field c11_2_2 {
+        type = string
         label = t("c11.c11_2.c11_2_2")
+        render = "textarea"
         section c11_2_2_help {
           label = t("c11.c11_2.c11_2_2.c11_2_2_help")
         }
@@ -736,8 +796,10 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
         type = number
         label = t("c11.c11_2.c11_2_3")
       }
-      group c11_2_4 {
+      field c11_2_4 {
+        type = enum("min" = "min", "h" = "h", "d" = "d")
         label = t("c11.c11_2.c11_2_4")
+        render = "select"
         section c11_2_4_help {
           label = t("c11.c11_2.c11_2_4.c11_2_4_help")
         }
@@ -749,15 +811,17 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
     }
     section c11_31 {
     }
-    group c11_6 {
+    field c11_6 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("c11.c11_6")
+      render = "select"
       section c11_6_help {
         label = t("c11.c11_6.c11_6_help")
       }
     }
     repeat c11_7 {
       label = t("c11.c11_7")
-      max = 100
+      when = c11.c11_6 == "Y"
       field c11_7_1 {
         type = string
         label = t("c11.c11_7.c11_7_1")
@@ -771,7 +835,6 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
     }
     repeat c11_3 {
       label = t("c11.c11_3")
-      max = 100
       field c11_3_1 {
         type = string
         label = t("c11.c11_3.c11_3_1")
@@ -795,13 +858,15 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
         label = t("c11.c11_3.c11_3_5")
         render = "select"
       }
-      group c11_3_6 {
+      field c11_3_6 {
+        type = string
         label = t("c11.c11_3.c11_3_6")
         section c11_3_6_help {
           label = t("c11.c11_3.c11_3_6.c11_3_6_help")
         }
       }
-      group c11_3_9 {
+      field c11_3_9 {
+        type = integer
         label = t("c11.c11_3.c11_3_9")
         section c11_3_9_help {
           label = t("c11.c11_3.c11_3_9.c11_3_9_help")
@@ -810,23 +875,27 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
     }
     section c11_33 {
     }
-    group c11_4 {
+    field c11_4 {
+      type = string
       label = t("c11.c11_4")
+      render = "textarea"
       section c11_4_help {
         label = t("c11.c11_4.c11_4_help")
       }
     }
     section c11_34 {
     }
-    group c11_9 {
+    field c11_9 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("c11.c11_9")
+      render = "select"
       section c11_9_help {
         label = t("c11.c11_9.c11_9_help")
       }
     }
     repeat c11_10 {
       label = t("c11.c11_10")
-      max = 100
+      when = c11.c11_9 == "Y"
       field c11_10_1 {
         type = string
         label = t("c11.c11_10.c11_10_1")
@@ -838,7 +907,8 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
     }
     section c11_35 {
     }
-    group c11_5 {
+    field c11_5 {
+      type = string
       label = t("c11.c11_5")
       section c11_5_help {
         label = t("c11.c11_5.c11_5_help")
@@ -849,7 +919,6 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
     label = t("c12")
     repeat c12_1 {
       label = t("c12.c12_1")
-      max = 100
       field c12_1_1 {
         type = string
         label = t("c12.c12_1.c12_1_1")
@@ -867,15 +936,17 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
     }
     section c12_33 {
     }
-    group c12_9 {
+    field c12_9 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("c12.c12_9")
+      render = "select"
       section c12_9_help {
         label = t("c12.c12_9.c12_9_help")
       }
     }
     repeat c12_10 {
       label = t("c12.c12_10")
-      max = 100
+      when = c12.c12_9 == "Y"
       field c12_10_1 {
         type = string
         label = t("c12.c12_10.c12_10_1")
@@ -887,20 +958,27 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
     }
     section c12_37 {
     }
-    group c12_2 {
+    field c12_2 {
+      type = string
       label = t("c12.c12_2")
+      render = "textarea"
       section c12_2_help {
         label = t("c12.c12_2.c12_2_help")
       }
     }
-    group c12_3 {
+    field c12_3 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("c12.c12_3")
+      render = "select"
       section c12_3_help {
         label = t("c12.c12_3.c12_3_help")
       }
     }
-    group c12_4 {
+    field c12_4 {
+      type = string
       label = t("c12.c12_4")
+      when = c12.c12_3 == "Y"
+      render = "textarea"
       section c12_4_help {
         label = t("c12.c12_4.c12_4_help")
       }
@@ -908,8 +986,10 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
   }
   group c13 {
     label = t("c13")
-    group c13_1 {
+    field c13_1 {
+      type = string
       label = t("c13.c13_1")
+      render = "textarea"
       section c13_1_help {
         label = t("c13.c13_1.c13_1_help")
       }
@@ -919,7 +999,6 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
     label = t("c14")
     repeat c14_1 {
       label = t("c14.c14_1")
-      max = 100
       field c14_1_1 {
         type = string
         label = t("c14.c14_1.c14_1_1")
@@ -942,15 +1021,17 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
     }
     section c14_31 {
     }
-    group c14_9 {
+    field c14_9 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("c14.c14_9")
+      render = "select"
       section c14_9_help {
         label = t("c14.c14_9.c14_9_help")
       }
     }
     repeat c14_10 {
       label = t("c14.c14_10")
-      max = 100
+      when = c14.c14_9 == "Y"
       field c14_10_1 {
         type = string
         label = t("c14.c14_10.c14_10_1")
@@ -965,21 +1046,26 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
   }
   group c15 {
     label = t("c15")
-    group c15_1 {
+    field c15_1 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("c15.c15_1")
+      render = "select"
       section c15_1_help {
         label = t("c15.c15_1.c15_1_help")
       }
     }
-    group c15_2 {
+    field c15_2 {
+      type = string
       label = t("c15.c15_2")
+      when = c15.c15_1 == "Y"
+      render = "textarea"
       section c15_2_help {
         label = t("c15.c15_2.c15_2_help")
       }
     }
     repeat c15_3 {
       label = t("c15.c15_3")
-      max = 100
+      when = c15.c15_1 == "Y"
       field c15_3_1 {
         type = string
         label = t("c15.c15_3.c15_3_1")
@@ -997,15 +1083,17 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
     }
     section c15_33 {
     }
-    group c15_5 {
+    field c15_5 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("c15.c15_5")
+      render = "select"
       section c15_5_help {
         label = t("c15.c15_5.c15_5_help")
       }
     }
     repeat c15_7 {
       label = t("c15.c15_7")
-      max = 100
+      when = c15.c15_5 == "Y"
       field c15_7_1 {
         type = string
         label = t("c15.c15_7.c15_7_1")
@@ -1020,26 +1108,34 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
   }
   group c16 {
     label = t("c16")
-    group c16_1 {
+    field c16_1 {
+      type = string
       label = t("c16.c16_1")
+      render = "textarea"
       section c16_1_help {
         label = t("c16.c16_1.c16_1_help")
       }
     }
-    group c16_2 {
+    field c16_2 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("c16.c16_2")
+      render = "select"
       section c16_2_help {
         label = t("c16.c16_2.c16_2_help")
       }
     }
-    group c16_3 {
+    field c16_3 {
+      type = enum("TRTNOTCOV" = "Treatment not covered", "RRICOV" = "Research Related injury covered", "ACNOTCICOV" = "Acute but not chronic injury covered")
       label = t("c16.c16_3")
+      render = "select"
       section c16_3_help {
         label = t("c16.c16_3.c16_3_help")
       }
     }
-    group c16_4 {
+    field c16_4 {
+      type = string
       label = t("c16.c16_4")
+      render = "textarea"
       section c16_4_help {
         label = t("c16.c16_4.c16_4_help")
       }
@@ -1047,8 +1143,10 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
   }
   group c17 {
     label = t("c17")
-    group c17_1 {
+    field c17_1 {
+      type = string
       label = t("c17.c17_1")
+      render = "textarea"
       section c17_1_help {
         label = t("c17.c17_1.c17_1_help")
       }
@@ -1087,7 +1185,8 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
         type = string
         label = t("c17.c17_2.c17_2_14")
       }
-      group c17_2_20 {
+      field c17_2_20 {
+        type = string
         label = t("c17.c17_2.c17_2_20")
         section c17_2_20_help {
           label = t("c17.c17_2.c17_2_20.c17_2_20_help")
@@ -1135,7 +1234,8 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
         type = string
         label = t("c17.c17_3.c17_3_14")
       }
-      group c17_3_20 {
+      field c17_3_20 {
+        type = string
         label = t("c17.c17_3.c17_3_20")
         section c17_3_20_help {
           label = t("c17.c17_3.c17_3_20.c17_3_20_help")
@@ -1183,7 +1283,8 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
         type = string
         label = t("c17.c17_4.c17_4_14")
       }
-      group c17_4_20 {
+      field c17_4_20 {
+        type = string
         label = t("c17.c17_4.c17_4_20")
         section c17_4_20_help {
           label = t("c17.c17_4.c17_4_20.c17_4_20_help")
@@ -1200,14 +1301,19 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
   }
   group c18 {
     label = t("c18")
-    group c18_1 {
+    field c18_1 {
+      type = string
       label = t("c18.c18_1")
+      default = "Participation is voluntary, refusal to participate will involve no penalty or loss of benefits to which the participant is otherwise entitled, and the participant may discontinue participation at any time without penalty or loss of benefits to which the participant is otherwise entitled."
+      render = "textarea"
       section c18_1_help {
         label = t("c18.c18_1.c18_1_help")
       }
     }
-    group c18_2 {
+    field c18_2 {
+      type = string
       label = t("c18.c18_2")
+      render = "textarea"
       section c18_2_help {
         label = t("c18.c18_2.c18_2_help")
       }
@@ -1232,9 +1338,11 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
       when = c19.c19_1 == "Y"
       render = "select"
     }
-    group c19_4 {
+    field c19_4 {
+      type = string
       label = t("c19.c19_4")
       when = c19.c19_1 == "Y"
+      render = "textarea"
       section c19_4_help {
         label = t("c19.c19_4.c19_4_help")
       }
@@ -1247,43 +1355,56 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
       label = t("c20.c20_1")
       render = "select"
     }
-    group c20_2 {
+    field c20_2 {
+      type = string
       label = t("c20.c20_2")
       when = c20.c20_1 == "Y"
+      default = "Medical information and billing records are protected by the privacy regulations of the federal Health Insurance Portability and Accountability Act of 1996 (HIPAA).  This type of information is called protected health information (PHI). PHI about you may be obtained from any hospital, doctor, and other health care provider involved in your care."
+      render = "textarea"
       section c20_2_help {
         label = t("c20.c20_2.c20_2_help")
       }
     }
-    group c20_3 {
+    field c20_3 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("c20.c20_3")
+      render = "select"
       section c20_3_help {
         label = t("c20.c20_3.c20_3_help")
       }
     }
-    group c20_4 {
+    field c20_4 {
+      type = string
       label = t("c20.c20_4")
+      when = c20.c20_3 == "Y"
+      render = "textarea"
       section c20_4_help {
         label = t("c20.c20_4.c20_4_help")
       }
     }
-    group c20_5 {
+    field c20_5 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("c20.c20_5")
+      render = "select"
       section c20_5_help {
         label = t("c20.c20_5.c20_5_help")
       }
     }
-    group c20_6 {
+    field c20_6 {
+      type = string
       label = t("c20.c20_6")
+      when = c20.c20_5 == "Y"
+      render = "textarea"
       section c20_6_help {
         label = t("c20.c20_6.c20_6_help")
       }
     }
     repeat c20_7 {
       label = t("c20.c20_7")
-      max = 100
       field c20_7_1 {
-        type = enum("OTHINSTRES" = "Researchers at other institutions", "THISINSTRES" = "Researchers outside the study team at this institution", "EXTREGAUTH" = "External Regulatory Authorities")
+        type = string
         label = t("c20.c20_7.c20_7_1")
+        hint = t("c20.c20_7.c20_7_1.hint")
         render = "select"
       }
       field c20_7_2 {
@@ -1292,26 +1413,37 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
         render = "textarea"
       }
     }
-    group c20_8 {
+    field c20_8 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("c20.c20_8")
+      render = "select"
       section c20_8_help {
         label = t("c20.c20_8.c20_8_help")
       }
     }
-    group c20_9 {
+    field c20_9 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("c20.c20_9")
+      when = c20.c20_8 == "Y"
+      render = "select"
       section c20_9_help {
         label = t("c20.c20_9.c20_9_help")
       }
     }
-    group c20_10 {
+    field c20_10 {
+      type = string
       label = t("c20.c20_10")
+      when = c20.c20_9 == "Y"
+      render = "textarea"
       section c20_10_help {
         label = t("c20.c20_10.c20_10_help")
       }
     }
-    group c20_11 {
+    field c20_11 {
+      type = enum("DEIDUSED" = "Identifiers might be removed from private information or biospecimens, and this information could then be used for future research studies or distributed to another investigator for future research studies without additional informed consent.", "DEIDNOTUSED" = "Information or biospecimens collected will not be used or distributed for future research studies, even if deidentified.")
       label = t("c20.c20_11")
+      when = c20.c20_8 == "Y"
+      render = "select"
       section c20_11_help {
         label = t("c20.c20_11.c20_11_help")
       }
@@ -1324,61 +1456,82 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
       label = t("c21.c21_1")
       render = "select"
     }
-    group c21_2 {
+    field c21_2 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("c21.c21_2")
       when = c21.c21_1 == "Y"
+      render = "select"
       section c21_2_help {
         label = t("c21.c21_2.c21_2_help")
       }
     }
-    group c21_3 {
+    field c21_3 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("c21.c21_3")
       when = c21.c21_1 == "Y"
+      render = "select"
       section c21_3_help {
         label = t("c21.c21_3.c21_3_help")
       }
     }
-    group c21_4 {
+    field c21_4 {
+      type = string
       label = t("c21.c21_4")
+      when = c21.c21_3 == "Y"
+      render = "textarea"
       section c21_4_help {
         label = t("c21.c21_4.c21_4_help")
       }
     }
-    group c21_5 {
+    field c21_5 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("c21.c21_5")
       when = c21.c21_1 == "Y"
+      render = "select"
       section c21_5_help {
         label = t("c21.c21_5.c21_5_help")
       }
     }
-    group c21_6 {
+    field c21_6 {
+      type = string
       label = t("c21.c21_6")
       when = c21.c21_1 == "Y"
+      render = "textarea"
       section c21_6_help {
         label = t("c21.c21_6.c21_6_help")
       }
     }
-    group c21_7 {
+    field c21_7 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("c21.c21_7")
       when = c21.c21_1 == "Y"
+      render = "select"
       section c21_7_help {
         label = t("c21.c21_7.c21_7_help")
       }
     }
   }
-  group c22 {
+  field c22 {
+    type = enum("Y" = "Yes", "N" = "No")
     label = t("c22")
+    render = "select"
     field c22_1 {
       type = string
       label = t("c22.c22_1")
+      when = c22 == "Y"
       default = "Participant identifiable information and identifiable biospecimens will be stored, used and shared for the kinds of future research described in this broad consent form, without anyone asking your permission for each new study.  Identifying information may also be removed from your information and biospecimens, allowing them to be used for any future research or other purpose."
       render = "textarea"
     }
   }
-  group c23 {
+  field c23 {
+    type = enum("Y" = "Yes", "N" = "No")
     label = t("c23")
-    group c23_1 {
+    render = "select"
+    field c23_1 {
+      type = string
       label = t("c23.c23_1")
+      when = c23 == "Y"
+      render = "textarea"
       section c23_1_help {
         label = t("c23.c23_1.c23_1_help")
       }
@@ -1387,27 +1540,37 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
       label = t("c23.c23_help")
     }
   }
-  group c24 {
+  field c24 {
+    type = enum("Y" = "Yes", "N" = "No")
     label = t("c24")
+    render = "select"
     field c24_1 {
       type = string
       label = t("c24.c24_1")
+      when = c24 == "Y"
       render = "textarea"
     }
     section c24_help {
       label = t("c24.c24_help")
     }
   }
-  group c25 {
+  field c25 {
+    type = enum("Y" = "Yes", "N" = "No")
     label = t("c25")
+    render = "select"
     section c25_help {
       label = t("c25.c25_help")
     }
   }
-  group c26 {
+  field c26 {
+    type = enum("Y" = "Yes", "N" = "No")
     label = t("c26")
-    group c26_1 {
+    render = "select"
+    field c26_1 {
+      type = string
       label = t("c26.c26_1")
+      when = c26 == "Y"
+      render = "textarea"
       section c26_1_help {
         label = t("c26.c26_1.c26_1_help")
       }
@@ -1423,23 +1586,35 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
     default = "A description of this clinical trial will be available on http://www.ClinicalTrials.gov, as required by U.S. Law. This Web site will not include information that can identify you. At most, the Web site will include a summary of the results. You can search this Web site at any time."
     render = "textarea"
   }
-  group c28 {
+  field c28 {
+    type = enum("Y" = "Yes", "N" = "No")
     label = t("c28")
-    group c28_1 {
+    render = "select"
+    field c28_1 {
+      type = string
       label = t("c28.c28_1")
+      readonly = true
+      when = c28 == "Y"
+      default = "The Department of Health and Human Services (HHS) has issued a Certificate of Confidentiality to further protect your privacy. With this Certificate, the investigators may not disclose research information that may identify you in any Federal, State, or local civil, criminal, administrative, legislative, or other proceedings, unless you have consented for this use.[trunc]"
+      render = "textarea"
       section c28_1_help {
         label = t("c28.c28_1.c28_1_help")
       }
     }
-    group c28_2 {
+    field c28_2 {
+      type = string
       label = t("c28.c28_2")
+      when = c28 == "Y"
+      render = "textarea"
       section c28_2_help {
         label = t("c28.c28_2.c28_2_help")
       }
     }
   }
-  group c29 {
+  field c29 {
+    type = string
     label = t("c29")
+    render = "textarea"
     section c29_help {
       label = t("c29.c29_help")
     }
@@ -1494,13 +1669,15 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
       type = string
       label = t("c32.c32_1")
     }
-    group c32_2 {
+    field c32_2 {
+      type = date
       label = t("c32.c32_2")
       section c32_2_help {
         label = t("c32.c32_2.c32_2_help")
       }
     }
-    group c32_3 {
+    field c32_3 {
+      type = date
       label = t("c32.c32_3")
       section c32_3_help {
         label = t("c32.c32_3.c32_3_help")
@@ -1513,7 +1690,6 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
   }
   repeat c80 {
     label = t("c80")
-    max = 100
     field c80_1 {
       type = string
       label = t("c80.c80_1")
@@ -1528,40 +1704,61 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
   }
   group ADMIN00 {
     label = t("ADMIN00")
+    hidden = true
     field ADMIN01 {
       type = string
       label = t("ADMIN00.ADMIN01")
+      hidden = true
       default = "c"
     }
     field ADMIN02 {
       type = string
       label = t("ADMIN00.ADMIN02")
+      hidden = true
       default = "temporarily unavailable"
     }
     field ADMIN03 {
       type = string
       label = t("ADMIN00.ADMIN03")
+      hidden = true
       default = "temporarily unavailable"
     }
     field ADMIN04 {
       type = string
       label = t("ADMIN00.ADMIN04")
+      hidden = true
     }
   }
   output {
+    c1.c1_1: string
     c1.c1_2: string
     c38.ExternalDataFor_c38_1: array(0..100) of string
+    c38.c38_1: string
+    c38.c38_2: enum("Y" = "Yes", "N" = "No")
     c40.c40_1: string
     c40.c40_2: string
     c40.c40_3: string
+    c40.c40_5.c40_5_2: string
+    c40.c40_5.c40_5_1: string
+    c40.c40_5.c40_5_6: string
+    c40.c40_5.c40_5_3: string
+    c40.c40_5.c40_5_4: string
+    c40.c40_5.c40_5_8.c40_5_8_20: string
     c40.c40_5.c40_5_8.c40_5_8_21: string
+    c40.c40_9.c40_9_1: string
     c40.c40_9.c40_9_2.c40_9_2_10: string
     c40.c40_9.c40_9_2.c40_9_2_11: string
     c40.c40_9.c40_9_2.c40_9_2_12: string
     c40.c40_9.c40_9_2.c40_9_2_13: string
     c40.c40_9.c40_9_2.c40_9_2_14: string
     c49.c49_1: string
+    c49.c49_2.c49_2_2: string
+    c49.c49_2.c49_2_1: string
+    c49.c49_2.c49_2_6: string
+    c49.c49_2.c49_2_3: string
+    c49.c49_2.c49_2_5.c49_2_5_20: string
     c49.c49_2.c49_2_5.c49_2_5_21: string
+    c49.c49_5.c49_5_1: string
     c49.c49_5.c49_5_2.c49_5_2_10: string
     c49.c49_5.c49_5_2.c49_5_2_11: string
     c49.c49_5.c49_5_2.c49_5_2_12: string
@@ -1569,19 +1766,49 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
     c49.c49_5.c49_5_2.c49_5_2_14: string
     c4.ExternalDataFor_c4_1: array(0..100) of string
     c4.c4_1: array
+    c5: string
+    c6: enum("Y" = "Yes", "N" = "No")
+    c7.c7_1: string
     c8.c8_1: string
+    c9.c9_1: string
+    c9.c9_2: string
+    c9.c9_3: string
+    c9.c9_4: integer
+    c9.c9_5: string
+    c9.c9_6: string
     c10.c10_1: array
+    c10.c10_2: string
+    c10.c10_3: enum("Y" = "Yes", "N" = "No")
     c10.c10_4: array
+    c11.c11_1: string
     c11.c11_2: array
+    c11.c11_6: enum("Y" = "Yes", "N" = "No")
     c11.c11_7: array
     c11.c11_3: array
+    c11.c11_4: string
+    c11.c11_9: enum("Y" = "Yes", "N" = "No")
     c11.c11_10: array
+    c11.c11_5: string
     c12.c12_1: array
+    c12.c12_9: enum("Y" = "Yes", "N" = "No")
     c12.c12_10: array
+    c12.c12_2: string
+    c12.c12_3: enum("Y" = "Yes", "N" = "No")
+    c12.c12_4: string
+    c13.c13_1: string
     c14.c14_1: array
+    c14.c14_9: enum("Y" = "Yes", "N" = "No")
     c14.c14_10: array
+    c15.c15_1: enum("Y" = "Yes", "N" = "No")
+    c15.c15_2: string
     c15.c15_3: array
+    c15.c15_5: enum("Y" = "Yes", "N" = "No")
     c15.c15_7: array
+    c16.c16_1: string
+    c16.c16_2: enum("Y" = "Yes", "N" = "No")
+    c16.c16_3: enum("TRTNOTCOV" = "Treatment not covered", "RRICOV" = "Research Related injury covered", "ACNOTCICOV" = "Acute but not chronic injury covered")
+    c16.c16_4: string
+    c17.c17_1: string
     c17.c17_2.c17_2_1: string
     c17.c17_2.c17_2_8: string
     c17.c17_2.c17_2_9: string
@@ -1590,6 +1817,7 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
     c17.c17_2.c17_2_12: string
     c17.c17_2.c17_2_13: string
     c17.c17_2.c17_2_14: string
+    c17.c17_2.c17_2_20: string
     c17.c17_2.c17_2_21: string
     c17.c17_3.c17_3_1: string
     c17.c17_3.c17_3_8: string
@@ -1599,6 +1827,7 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
     c17.c17_3.c17_3_12: string
     c17.c17_3.c17_3_13: string
     c17.c17_3.c17_3_14: string
+    c17.c17_3.c17_3_20: string
     c17.c17_3.c17_3_21: string
     c17.c17_4.c17_4_1: string
     c17.c17_4.c17_4_8: string
@@ -1608,16 +1837,46 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
     c17.c17_4.c17_4_12: string
     c17.c17_4.c17_4_13: string
     c17.c17_4.c17_4_14: string
+    c17.c17_4.c17_4_20: string
     c17.c17_4.c17_4_21: string
+    c18.c18_1: string
+    c18.c18_2: string
     c19.c19_1: enum("Y" = "Yes", "N" = "No")
     c19.c19_2: enum("Y" = "Yes", "N" = "No")
     c19.c19_3: enum("Y" = "Yes", "N" = "No")
+    c19.c19_4: string
     c20.c20_1: enum("Y" = "Yes", "N" = "No")
+    c20.c20_2: string
+    c20.c20_3: enum("Y" = "Yes", "N" = "No")
+    c20.c20_4: string
+    c20.c20_5: enum("Y" = "Yes", "N" = "No")
+    c20.c20_6: string
     c20.c20_7: array
+    c20.c20_8: enum("Y" = "Yes", "N" = "No")
+    c20.c20_9: enum("Y" = "Yes", "N" = "No")
+    c20.c20_10: string
+    c20.c20_11: enum("DEIDUSED" = "Identifiers might be removed from private information or biospecimens, and this information could then be used for future research studies or distributed to another investigator for future research studies without additional informed consent.", "DEIDNOTUSED" = "Information or biospecimens collected will not be used or distributed for future research studies, even if deidentified.")
     c21.c21_1: enum("Y" = "Yes", "N" = "No")
+    c21.c21_2: enum("Y" = "Yes", "N" = "No")
+    c21.c21_3: enum("Y" = "Yes", "N" = "No")
+    c21.c21_4: string
+    c21.c21_5: enum("Y" = "Yes", "N" = "No")
+    c21.c21_6: string
+    c21.c21_7: enum("Y" = "Yes", "N" = "No")
     c22.c22_1: string
+    c22: enum("Y" = "Yes", "N" = "No")
+    c23.c23_1: string
+    c23: enum("Y" = "Yes", "N" = "No")
     c24.c24_1: string
+    c24: enum("Y" = "Yes", "N" = "No")
+    c25: enum("Y" = "Yes", "N" = "No")
+    c26.c26_1: string
+    c26: enum("Y" = "Yes", "N" = "No")
     c27: string
+    c28.c28_1: string
+    c28.c28_2: string
+    c28: enum("Y" = "Yes", "N" = "No")
+    c29: string
     c30: string
     c31.c31_1: enum("Y" = "Yes", "N" = "No")
     c31.c31_2: enum("Y" = "Yes", "N" = "No")
@@ -1627,6 +1886,8 @@ form sirb_consent_questionnaire_populate version = "1.0", title = "Consent Quest
     c31.c31_6: enum("Y" = "Yes", "N" = "No")
     c31.c31_7: enum("Y" = "Yes", "N" = "No")
     c32.c32_1: string
+    c32.c32_2: date
+    c32.c32_3: date
     c32.c32_6: datetime
     c80: array
     ADMIN00.ADMIN01: string

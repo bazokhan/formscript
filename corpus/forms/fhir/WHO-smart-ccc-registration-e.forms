@@ -29,6 +29,7 @@ form Cccb_registration_e version = "1.0", title = "CccB.Registration.E" {
   }
   field Ccc_A_DE39 {
     type = array(0..100) of enum("Ccc.A.DE39" = "Person/People accompanying child today?")
+    hidden = true
     render = "checkbox"
   }
   field newrelatedperson {
@@ -37,10 +38,12 @@ form Cccb_registration_e version = "1.0", title = "CccB.Registration.E" {
   }
   field relatedpersonuuid {
     type = string
+    hidden = true
     default = "uuid()"
   }
   field Cccrelatedpersoncaregiverid {
     type = string
+    hidden = true
   }
   group Ccc_A_DE39_1 {
     field Ccc_A_DE40 {
@@ -63,6 +66,7 @@ form Cccb_registration_e version = "1.0", title = "CccB.Registration.E" {
     }
     field rppatientid {
       type = string
+      hidden = true
     }
     choice Ccc_A_DE43 {
       type = enum("Ccc.A.DE25" = "Mother", "Ccc.A.DE26" = "Father", "Ccc.A.DE27" = "Sibling", "Ccc.A.DE28" = "Extended family", "Ccc.A.DE29" = "Legal Guardian", "Ccc.A.DE30" = "Not Related")
@@ -74,6 +78,8 @@ form Cccb_registration_e version = "1.0", title = "CccB.Registration.E" {
   }
   field timestamp {
     type = datetime
+    hidden = true
+    value = now()
   }
   output {
     Ccc_B3_DE01: enum("Ccc.B3.DE03" = "Sick Child", "Ccc.B3.DE04" = "Routine visit (Well child/infant)")

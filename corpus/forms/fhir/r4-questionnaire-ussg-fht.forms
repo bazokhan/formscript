@@ -77,8 +77,12 @@ form f_54127_6 version = "1.0", title = "US Surgeon General - Family Health Port
           maxLength = 200
         }
       }
-      group f_1_1_2 {
+      field f_1_1_2 {
+        type = string
         label = t("f_1.f_1_1.f_1_1_2")
+        validate {
+          required
+        }
         field f_1_1_2_1_1 {
           type = string
           label = t("f_1.f_1_1.f_1_1_2.f_1_1_2_1_1")
@@ -104,17 +108,22 @@ form f_54127_6 version = "1.0", title = "US Surgeon General - Family Health Port
         type = string
         label = t("f_1.f_1_1.f_1_1_6")
       }
-      group f_1_1_7 {
+      field f_1_1_7 {
+        type = number
         label = t("f_1.f_1_1.f_1_1_7")
-        field f_1_1_7_1_1 {
-          type = string
+        validate {
+          required
+        }
+        choice f_1_1_7_1_1 {
+          type = enum("[in_i]" = "inches", "cm" = "centimeters")
           label = t("f_1.f_1_1.f_1_1_7.f_1_1_7_1_1")
         }
       }
-      group f_1_1_8 {
+      field f_1_1_8 {
+        type = number
         label = t("f_1.f_1_1.f_1_1_8")
-        field f_1_1_8_1_1 {
-          type = string
+        choice f_1_1_8_1_1 {
+          type = enum("[lb_i]" = "pounds", "km" = "kilograms")
           label = t("f_1.f_1_1.f_1_1_8.f_1_1_8_1_1")
         }
       }
@@ -137,7 +146,6 @@ form f_54127_6 version = "1.0", title = "US Surgeon General - Family Health Port
     }
     repeat f_1_2 {
       label = t("f_1.f_1_2")
-      max = 100
       field f_1_2_1 {
         type = string
         label = t("f_1.f_1_2.f_1_2_1")
@@ -150,7 +158,6 @@ form f_54127_6 version = "1.0", title = "US Surgeon General - Family Health Port
   }
   repeat f_2 {
     label = t("f_2")
-    max = 100
     group f_2_1 {
       field f_2_1_1_0 {
         type = string
@@ -164,7 +171,8 @@ form f_54127_6 version = "1.0", title = "US Surgeon General - Family Health Port
         type = string
         label = t("f_2.f_2_1.f_2_1_1_2")
       }
-      group f_2_1_1_3 {
+      field f_2_1_1_3 {
+        type = string
         label = t("f_2.f_2_1.f_2_1_1_3")
         field f_2_1_1_3_1_1 {
           type = string
@@ -174,10 +182,12 @@ form f_54127_6 version = "1.0", title = "US Surgeon General - Family Health Port
           }
         }
       }
-      group f_2_1_1_4 {
+      field f_2_1_1_4 {
+        type = string
         label = t("f_2.f_2_1.f_2_1_1_4")
         group f_2_1_1_4_1 {
-          group f_2_1_1_4_1_1 {
+          field f_2_1_1_4_1_1 {
+            type = string
             label = t("f_2.f_2_1.f_2_1_1_4.f_2_1_1_4_1.f_2_1_1_4_1_1")
             field f_2_1_1_4_1_1_1 {
               type = string
@@ -218,7 +228,6 @@ form f_54127_6 version = "1.0", title = "US Surgeon General - Family Health Port
       }
       repeat f_2_1_2 {
         label = t("f_2.f_2_1.f_2_1_2")
-        max = 100
         field f_2_1_2_1 {
           type = string
           label = t("f_2.f_2_1.f_2_1_2.f_2_1_2_1")
@@ -252,12 +261,15 @@ form f_54127_6 version = "1.0", title = "US Surgeon General - Family Health Port
     f_0.f_0_4: string
     f_1.f_1_1.f_1_1_1: string
     f_1.f_1_1.f_1_1_2.f_1_1_2_1_1: string
+    f_1.f_1_1.f_1_1_2: string
     f_1.f_1_1.f_1_1_3: date
     f_1.f_1_1.f_1_1_4: string
     f_1.f_1_1.f_1_1_5: string
     f_1.f_1_1.f_1_1_6: string
-    f_1.f_1_1.f_1_1_7.f_1_1_7_1_1: string
-    f_1.f_1_1.f_1_1_8.f_1_1_8_1_1: string
+    f_1.f_1_1.f_1_1_7.f_1_1_7_1_1: enum("[in_i]" = "inches", "cm" = "centimeters")
+    f_1.f_1_1.f_1_1_7: number
+    f_1.f_1_1.f_1_1_8.f_1_1_8_1_1: enum("[lb_i]" = "pounds", "km" = "kilograms")
+    f_1.f_1_1.f_1_1_8: number
     f_1.f_1_1.f_1_1_9: number
     f_1.f_1_1.f_1_1_10: string
     f_1.f_1_1.f_1_1_11: array(0..100) of string

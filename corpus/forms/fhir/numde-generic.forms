@@ -131,6 +131,7 @@ form questionnaire version = "1.0", title = "Generischer COMPASS FHIR Questionna
     field f_2_3 {
       type = string
       label = t("f_2.f_2_3")
+      hidden = true
     }
     group f_2_4 {
       label = t("f_2.f_2_4")
@@ -144,6 +145,7 @@ form questionnaire version = "1.0", title = "Generischer COMPASS FHIR Questionna
       field f_2_4_2 {
         type = string
         label = t("f_2.f_2_4.f_2_4_2")
+        hidden = true
       }
     }
   }
@@ -215,11 +217,16 @@ form questionnaire version = "1.0", title = "Generischer COMPASS FHIR Questionna
         }
       }
     }
-    group f_4_2 {
+    field f_4_2 {
+      type = integer
       label = t("f_4.f_4_2")
+      validate {
+        required
+      }
       field f_4_2_1 {
         type = string
         label = t("f_4.f_4_2.f_4_2_1")
+        when = f_4.f_4_2 == 1
         validate {
           required
         }
@@ -331,6 +338,7 @@ form questionnaire version = "1.0", title = "Generischer COMPASS FHIR Questionna
     f_4.f_4_1.f_4_1_1: number
     f_4.f_4_1.f_4_1_2: string
     f_4.f_4_2.f_4_2_1: string
+    f_4.f_4_2: integer
     f_4.f_4_3.f_4_3_1: date
     f_4.f_4_3.f_4_3_2: string
     f_4.f_4_4: string

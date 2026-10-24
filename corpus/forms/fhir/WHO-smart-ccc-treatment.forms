@@ -67,6 +67,7 @@ form Ccc_treatment version = "1.0", title = "Ccc.Treatment" {
   }
   field AgeInMonths {
     type = integer
+    hidden = true
   }
   group child {
     section Ccc_C10_IT_DE01 {
@@ -254,186 +255,248 @@ form Ccc_treatment version = "1.0", title = "Ccc.Treatment" {
   }
   field load_Ccc_C10_IT_DE01 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE02 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE03 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE04 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE05 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE06 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE07 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE08 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE09 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE10 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE11 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE12 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE13 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE14 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE15 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE16 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE17 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE18 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE19 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE20 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE21 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE22 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE23 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE24 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE25 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE42 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE43 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE44 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE26 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE27 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE28 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE29 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE30 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE31 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE32 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE33 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE34 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE35 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE36 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE37 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE38 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE39 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE40 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE41 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE45 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE46 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE47 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE48 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE49 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE50 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE51 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE52 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE53 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE54 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE55 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE56 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE57 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE58 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE59 {
     type = boolean
+    hidden = true
   }
   field load_Ccc_C10_IT_DE60 {
     type = boolean
+    hidden = true
   }
   field timestamp {
     type = datetime
+    hidden = true
+    value = now()
   }
   output {
     AgeInMonths: integer

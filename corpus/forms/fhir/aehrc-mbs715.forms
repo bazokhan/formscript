@@ -197,6 +197,7 @@ form mbs715 version = "1.0", title = "Aboriginal and Torres Strait Islander heal
     field age {
       type = integer
       label = t("f_715.age")
+      hidden = true
     }
     group f_5b78369f_9007_44d0_b3fd_4d95851b17b5 {
       label = t("f_715.f_5b78369f_9007_44d0_b3fd_4d95851b17b5")
@@ -450,7 +451,6 @@ form mbs715 version = "1.0", title = "Aboriginal and Torres Strait Islander heal
     }
     repeat f6a708b2_043f_4cdb_9213_1894f6fce911 {
       label = t("f_715.f6a708b2_043f_4cdb_9213_1894f6fce911")
-      max = 100
       field cfdc0b14_7271_4145_b57a_9c1faffd6516 {
         type = string
         label = t("f_715.f6a708b2_043f_4cdb_9213_1894f6fce911.cfdc0b14_7271_4145_b57a_9c1faffd6516")
@@ -815,6 +815,7 @@ form mbs715 version = "1.0", title = "Aboriginal and Torres Strait Islander heal
       field d9306be3_fedf_45ca_8b91_71e6f7f6c6f5 {
         type = number
         label = t("f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.d9306be3_fedf_45ca_8b91_71e6f7f6c6f5")
+        value = round(f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.f5308669_d1f9_49a1_bedd_7420946e7288 / ((f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.f_29644716_433e_45ec_a805_8043f35a85e1 / 100) * (f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.f_29644716_433e_45ec_a805_8043f35a85e1 / 100)), 1)
       }
       field aadc1e74_8523_41e4_beaf_a4487bf79606 {
         type = number
@@ -911,10 +912,10 @@ form mbs715 version = "1.0", title = "Aboriginal and Torres Strait Islander heal
       }
       repeat a400fe69_c99f_47ed_bee1_083c3e4be467 {
         label = t("f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.a400fe69_c99f_47ed_bee1_083c3e4be467")
-        max = 100
         field f_40e3933d_77bb_40f3_8609_0c38ebb4421e {
           type = string
           label = t("f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.a400fe69_c99f_47ed_bee1_083c3e4be467.f_40e3933d_77bb_40f3_8609_0c38ebb4421e")
+          hidden = true
         }
         field fece6a3c_f8f1_4592_a166_5ea5a3c60c8e {
           type = string
@@ -929,7 +930,6 @@ form mbs715 version = "1.0", title = "Aboriginal and Torres Strait Islander heal
       }
       repeat f_5760a1f9_d725_4b9e_b74d_50800615a689 {
         label = t("f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.f_5760a1f9_d725_4b9e_b74d_50800615a689")
-        max = 100
         field a52d02c5_bf1d_40af_ae9d_c40ab4f1ed91 {
           type = string
           label = t("f_715.f_7c158125_129f_4fce_9557_32dd372c92c7.f_5760a1f9_d725_4b9e_b74d_50800615a689.a52d02c5_bf1d_40af_ae9d_c40ab4f1ed91")

@@ -11,7 +11,6 @@ form rxterms version = "1.0", title = "RxTerms Lookup" {
   }
   repeat medications_table {
     label = t("medications_table")
-    max = 100
     field medication {
       type = string
       label = t("medications_table.medication")

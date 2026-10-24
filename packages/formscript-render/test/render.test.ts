@@ -95,6 +95,7 @@ function declaration(overrides: Partial<RenderDeclaration> = {}): RenderDeclarat
     type: { kind: 'scalar', name: 'string' },
     required: false,
     readOnly: false,
+    hidden: false,
     derived: false,
     overridable: false,
     ...overrides,

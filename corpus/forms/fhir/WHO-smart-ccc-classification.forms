@@ -128,6 +128,7 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   }
   field DL_XXXX {
     type = boolean
+    hidden = true
   }
   field Ccc_B6_DE06 {
     type = number
@@ -151,20 +152,26 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_G_CL1_07 {
     type = boolean
     label = t("DL_G_CL1_07")
+    hidden = true
   }
   field Ccc_B23_DE04 {
     type = boolean
+    hidden = true
   }
   field Ccc_B23_DE05 {
     type = boolean
+    hidden = true
   }
   field Ccc_B23_DE08 {
     type = boolean
+    hidden = true
   }
   field Measles_in_last_3_months {
     type = boolean
+    hidden = true
   }
-  group Ccc_B23_DE03 {
+  field Ccc_B23_DE03 {
+    type = enum("agree" = "Agree", "disagree" = "Disagree")
     label = t("Ccc_B23_DE03")
     section Ccc_B23_DE04_l {
       label = t("Ccc_B23_DE03.Ccc_B23_DE04_l")
@@ -176,8 +183,10 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_G_CL1_14 {
     type = boolean
     label = t("DL_G_CL1_14")
+    hidden = true
   }
-  group Ccc_B23_DE06 {
+  field Ccc_B23_DE06 {
+    type = enum("agree" = "Agree", "disagree" = "Disagree")
     label = t("Ccc_B23_DE06")
     section Ccc_B23_DE05_l_2 {
       label = t("Ccc_B23_DE06.Ccc_B23_DE05_l_2")
@@ -189,8 +198,10 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_G_CL1_19 {
     type = boolean
     label = t("DL_G_CL1_19")
+    hidden = true
   }
-  group Ccc_B23_DE10 {
+  field Ccc_B23_DE10 {
+    type = enum("agree" = "Agree", "disagree" = "Disagree")
     label = t("Ccc_B23_DE10")
     section Ccc_B23_DE05_l_3 {
       label = t("Ccc_B23_DE10.Ccc_B23_DE05_l_3")
@@ -202,6 +213,7 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_G_CL1_23_30 {
     type = boolean
     label = t("DL_G_CL1_23_30")
+    hidden = true
   }
   choice Ccc_B23_DE13 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -210,6 +222,7 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_G_CL1_24_32 {
     type = boolean
     label = t("DL_G_CL1_24_32")
+    hidden = true
   }
   choice Ccc_B23_DE14 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -218,6 +231,7 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_G_CL1_30 {
     type = boolean
     label = t("DL_G_CL1_30")
+    hidden = true
   }
   choice Ccc_B23_DE15 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -226,6 +240,7 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_G_CL1_31 {
     type = boolean
     label = t("DL_G_CL1_31")
+    hidden = true
   }
   choice Ccc_B23_DE16 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -234,6 +249,7 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_G_CL1_32 {
     type = boolean
     label = t("DL_G_CL1_32")
+    hidden = true
   }
   choice Ccc_B23_DE17 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -242,6 +258,7 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_G_CL1_33 {
     type = boolean
     label = t("DL_G_CL1_33")
+    hidden = true
   }
   choice Ccc_B23_DE18 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -250,6 +267,7 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_I_CL1_01 {
     type = boolean
     label = t("DL_I_CL1_01")
+    hidden = true
   }
   choice Ccc_B23_DE18_a {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -258,6 +276,7 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_I_CL1_05 {
     type = boolean
     label = t("DL_I_CL1_05")
+    hidden = true
   }
   choice Ccc_B23_DE100 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -266,6 +285,7 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_I_CL1_06 {
     type = boolean
     label = t("DL_I_CL1_06")
+    hidden = true
   }
   choice Ccc_B23_DE6101 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -274,6 +294,7 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_I_CL1_07 {
     type = boolean
     label = t("DL_I_CL1_07")
+    hidden = true
   }
   choice Ccc_B23_DE6102 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -282,6 +303,7 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_I_CL1_09 {
     type = boolean
     label = t("DL_I_CL1_09")
+    hidden = true
   }
   choice Ccc_B23_DE6103 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -290,6 +312,7 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_G_CL1_73 {
     type = boolean
     label = t("DL_G_CL1_73")
+    hidden = true
   }
   choice Ccc_B23_DE30 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -298,6 +321,7 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_G_CL1_74_76 {
     type = boolean
     label = t("DL_G_CL1_74_76")
+    hidden = true
   }
   choice Ccc_B23_DE31 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -306,11 +330,14 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_I_CL1_11_12 {
     type = boolean
     label = t("DL_I_CL1_11_12")
+    hidden = true
   }
   field Ccc_B23_DE32a {
     type = boolean
+    hidden = true
   }
-  group Ccc_B23_DE32 {
+  field Ccc_B23_DE32 {
+    type = enum("agree" = "Agree", "disagree" = "Disagree")
     label = t("Ccc_B23_DE32")
     section Ccc_B23_DE32a_l {
       label = t("Ccc_B23_DE32.Ccc_B23_DE32a_l")
@@ -319,6 +346,7 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_G_CL1_79 {
     type = boolean
     label = t("DL_G_CL1_79")
+    hidden = true
   }
   choice Ccc_B23_DE33 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -327,6 +355,7 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_G_CL1_34 {
     type = boolean
     label = t("DL_G_CL1_34")
+    hidden = true
   }
   choice Ccc_B23_DE19 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -335,12 +364,15 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_I_CL1_03 {
     type = boolean
     label = t("DL_I_CL1_03")
+    hidden = true
   }
   field Ccc_B23_DE26a {
     type = boolean
     label = t("Ccc_B23_DE26a")
+    hidden = true
   }
-  group Ccc_B23_DE104 {
+  field Ccc_B23_DE104 {
+    type = enum("agree" = "Agree", "disagree" = "Disagree")
     label = t("Ccc_B23_DE104")
     section Ccc_B23_DE26a_l {
       label = t("Ccc_B23_DE104.Ccc_B23_DE26a_l")
@@ -349,6 +381,7 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_I_CL1_26 {
     type = boolean
     label = t("DL_I_CL1_26")
+    hidden = true
   }
   choice Ccc_B23_DE105 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -357,6 +390,7 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_I_CL1_16_66 {
     type = boolean
     label = t("DL_I_CL1_16_66")
+    hidden = true
   }
   choice Ccc_B23_DE27 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -365,6 +399,7 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_G_CL1_69_70 {
     type = boolean
     label = t("DL_G_CL1_69_70")
+    hidden = true
   }
   choice Ccc_B23_DE28 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -373,6 +408,7 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_G_CL1_71 {
     type = boolean
     label = t("DL_G_CL1_71")
+    hidden = true
   }
   choice Ccc_B23_DE29 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -381,6 +417,7 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_G_CL1_109 {
     type = boolean
     label = t("DL_G_CL1_109")
+    hidden = true
   }
   choice Ccc_B23_DE62 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -389,6 +426,7 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_G_CL1_110 {
     type = boolean
     label = t("DL_G_CL1_110")
+    hidden = true
   }
   choice Ccc_B23_DE63 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -397,6 +435,7 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_G_CL1_111 {
     type = boolean
     label = t("DL_G_CL1_111")
+    hidden = true
   }
   choice Ccc_B23_DE64 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -405,6 +444,7 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_G_CL1_80 {
     type = boolean
     label = t("DL_G_CL1_80")
+    hidden = true
   }
   choice Ccc_B23_DE34 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -413,8 +453,10 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_G_CL1_83 {
     type = boolean
     label = t("DL_G_CL1_83")
+    hidden = true
   }
-  group Ccc_B23_DE35 {
+  field Ccc_B23_DE35 {
+    type = enum("agree" = "Agree", "disagree" = "Disagree")
     label = t("Ccc_B23_DE35")
     section Ccc_B23_DE36_l {
       label = t("Ccc_B23_DE35.Ccc_B23_DE36_l")
@@ -423,10 +465,12 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field Ccc_B23_DE36 {
     type = boolean
     label = t("Ccc_B23_DE36")
+    hidden = true
   }
   field DL_G_CL1_88 {
     type = boolean
     label = t("DL_G_CL1_88")
+    hidden = true
   }
   choice Ccc_B23_DE41 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -435,8 +479,10 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_G_CL1_90 {
     type = boolean
     label = t("DL_G_CL1_90")
+    hidden = true
   }
-  group Ccc_B23_DE42 {
+  field Ccc_B23_DE42 {
+    type = enum("agree" = "Agree", "disagree" = "Disagree")
     label = t("Ccc_B23_DE42")
     section DL_I_CL1_15 {
       label = t("Ccc_B23_DE42.DL_I_CL1_15")
@@ -445,10 +491,12 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field Ccc_B23_DE43a {
     type = boolean
     label = t("Ccc_B23_DE43a")
+    hidden = true
   }
   field DL_G_CL1_91 {
     type = boolean
     label = t("DL_G_CL1_91")
+    hidden = true
   }
   choice Ccc_B23_DE44 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -457,8 +505,10 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_G_CL1_93 {
     type = boolean
     label = t("DL_G_CL1_93")
+    hidden = true
   }
-  group Ccc_B23_DE45 {
+  field Ccc_B23_DE45 {
+    type = enum("agree" = "Agree", "disagree" = "Disagree")
     label = t("Ccc_B23_DE45")
     section DL_I_CL1_16 {
       label = t("Ccc_B23_DE45.DL_I_CL1_16")
@@ -469,13 +519,16 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   }
   field Ccc_B23_DE46A {
     type = boolean
+    hidden = true
   }
   field Ccc_B23_DE46 {
     type = boolean
+    hidden = true
   }
   field DL_G_CL1_95 {
     type = boolean
     label = t("DL_G_CL1_95")
+    hidden = true
   }
   choice Ccc_B23_DE47 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -483,12 +536,14 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   }
   field Ccc_B23_DE48 {
     type = boolean
+    hidden = true
   }
   section DL_G_CL1_94 {
     label = t("DL_G_CL1_94")
   }
   field Ccc_B23_DE48a {
     type = boolean
+    hidden = true
   }
   section DL_I_CL1_17 {
     label = t("DL_I_CL1_17")
@@ -496,8 +551,10 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_G_CL1_98 {
     type = boolean
     label = t("DL_G_CL1_98")
+    hidden = true
   }
-  group Ccc_B23_DE49 {
+  field Ccc_B23_DE49 {
+    type = enum("agree" = "Agree", "disagree" = "Disagree")
     label = t("Ccc_B23_DE49")
     section DL_G_CL1_96 {
       label = t("Ccc_B23_DE49.DL_G_CL1_96")
@@ -508,15 +565,19 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   }
   field Ccc_B23_DE50 {
     type = boolean
+    hidden = true
   }
   field Ccc_B23_DE50a {
     type = boolean
+    hidden = true
   }
   field DL_G_CL1_99 {
     type = boolean
     label = t("DL_G_CL1_99")
+    hidden = true
   }
-  group Ccc_B23_DE52 {
+  field Ccc_B23_DE52 {
+    type = enum("agree" = "Agree", "disagree" = "Disagree")
     label = t("Ccc_B23_DE52")
     section DL_I_CL1_19 {
       label = t("Ccc_B23_DE52.DL_I_CL1_19")
@@ -524,12 +585,15 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   }
   field Ccc_B23_DE52a {
     type = boolean
+    hidden = true
   }
   field DL_G_CL1_100 {
     type = boolean
     label = t("DL_G_CL1_100")
+    hidden = true
   }
-  group Ccc_B23_DE53 {
+  field Ccc_B23_DE53 {
+    type = enum("agree" = "Agree", "disagree" = "Disagree")
     label = t("Ccc_B23_DE53")
     section DL_I_CL1_20 {
       label = t("Ccc_B23_DE53.DL_I_CL1_20")
@@ -537,12 +601,15 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   }
   field Ccc_B23_DE53a {
     type = boolean
+    hidden = true
   }
   field DL_G_CL1_102 {
     type = boolean
     label = t("DL_G_CL1_102")
+    hidden = true
   }
-  group Ccc_B23_DE54 {
+  field Ccc_B23_DE54 {
+    type = enum("agree" = "Agree", "disagree" = "Disagree")
     label = t("Ccc_B23_DE54")
     section DL_G_CL1_101 {
       label = t("Ccc_B23_DE54.DL_G_CL1_101")
@@ -550,9 +617,11 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   }
   field Ccc_B23_DE55 {
     type = boolean
+    hidden = true
   }
   field DL_G_CL1_103 {
     type = boolean
+    hidden = true
   }
   choice Ccc_B23_DE56 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -560,8 +629,10 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   }
   field DL_G_CL1_104 {
     type = boolean
+    hidden = true
   }
-  group Ccc_B23_DE57 {
+  field Ccc_B23_DE57 {
+    type = enum("agree" = "Agree", "disagree" = "Disagree")
     label = t("Ccc_B23_DE57")
     section DL_I_CL1_21 {
       label = t("Ccc_B23_DE57.DL_I_CL1_21")
@@ -575,16 +646,20 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   }
   field Ccc_B23_DE57a {
     type = boolean
+    hidden = true
   }
   field Ccc_B23_DE57b {
     type = boolean
+    hidden = true
   }
   field Ccc_B23_DE57c {
     type = boolean
+    hidden = true
   }
   field DL_G_CL1_105 {
     type = boolean
     label = t("DL_G_CL1_105")
+    hidden = true
   }
   choice Ccc_B23_DE58 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -593,8 +668,10 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_G_CL1_106 {
     type = boolean
     label = t("DL_G_CL1_106")
+    hidden = true
   }
-  group Ccc_B23_DE59 {
+  field Ccc_B23_DE59 {
+    type = enum("agree" = "Agree", "disagree" = "Disagree")
     label = t("Ccc_B23_DE59")
     section DL_G_CL1_107 {
       label = t("Ccc_B23_DE59.DL_G_CL1_107")
@@ -602,10 +679,12 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   }
   field Ccc_B23_DE60 {
     type = boolean
+    hidden = true
   }
   field DL_G_CL1_108 {
     type = boolean
     label = t("DL_G_CL1_108")
+    hidden = true
   }
   choice Ccc_B23_DE61 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -614,6 +693,7 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_I_CL1_28 {
     type = boolean
     label = t("DL_I_CL1_28")
+    hidden = true
   }
   choice Ccc_B23_DE106 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -622,6 +702,7 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_I_CL1_33 {
     type = boolean
     label = t("DL_I_CL1_33")
+    hidden = true
   }
   choice Ccc_B23_DE107 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -630,6 +711,7 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   field DL_I_CL1_34 {
     type = boolean
     label = t("DL_I_CL1_34")
+    hidden = true
   }
   choice Ccc_B23_DE108 {
     type = enum("agree" = "Agree", "disagree" = "Disagree")
@@ -641,6 +723,8 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   }
   field timestamp {
     type = datetime
+    hidden = true
+    value = now()
   }
   output {
     DL_XXXX: boolean
@@ -653,8 +737,11 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
     Ccc_B23_DE05: boolean
     Ccc_B23_DE08: boolean
     Measles_in_last_3_months: boolean
+    Ccc_B23_DE03: enum("agree" = "Agree", "disagree" = "Disagree")
     DL_G_CL1_14: boolean
+    Ccc_B23_DE06: enum("agree" = "Agree", "disagree" = "Disagree")
     DL_G_CL1_19: boolean
+    Ccc_B23_DE10: enum("agree" = "Agree", "disagree" = "Disagree")
     DL_G_CL1_23_30: boolean
     Ccc_B23_DE13: enum("agree" = "Agree", "disagree" = "Disagree")
     DL_G_CL1_24_32: boolean
@@ -683,12 +770,14 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
     Ccc_B23_DE31: enum("agree" = "Agree", "disagree" = "Disagree")
     DL_I_CL1_11_12: boolean
     Ccc_B23_DE32a: boolean
+    Ccc_B23_DE32: enum("agree" = "Agree", "disagree" = "Disagree")
     DL_G_CL1_79: boolean
     Ccc_B23_DE33: enum("agree" = "Agree", "disagree" = "Disagree")
     DL_G_CL1_34: boolean
     Ccc_B23_DE19: enum("agree" = "Agree", "disagree" = "Disagree")
     DL_I_CL1_03: boolean
     Ccc_B23_DE26a: boolean
+    Ccc_B23_DE104: enum("agree" = "Agree", "disagree" = "Disagree")
     DL_I_CL1_26: boolean
     Ccc_B23_DE105: enum("agree" = "Agree", "disagree" = "Disagree")
     DL_I_CL1_16_66: boolean
@@ -706,14 +795,17 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
     DL_G_CL1_80: boolean
     Ccc_B23_DE34: enum("agree" = "Agree", "disagree" = "Disagree")
     DL_G_CL1_83: boolean
+    Ccc_B23_DE35: enum("agree" = "Agree", "disagree" = "Disagree")
     Ccc_B23_DE36: boolean
     DL_G_CL1_88: boolean
     Ccc_B23_DE41: enum("agree" = "Agree", "disagree" = "Disagree")
     DL_G_CL1_90: boolean
+    Ccc_B23_DE42: enum("agree" = "Agree", "disagree" = "Disagree")
     Ccc_B23_DE43a: boolean
     DL_G_CL1_91: boolean
     Ccc_B23_DE44: enum("agree" = "Agree", "disagree" = "Disagree")
     DL_G_CL1_93: boolean
+    Ccc_B23_DE45: enum("agree" = "Agree", "disagree" = "Disagree")
     Ccc_B23_DE46A: boolean
     Ccc_B23_DE46: boolean
     DL_G_CL1_95: boolean
@@ -721,23 +813,29 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
     Ccc_B23_DE48: boolean
     Ccc_B23_DE48a: boolean
     DL_G_CL1_98: boolean
+    Ccc_B23_DE49: enum("agree" = "Agree", "disagree" = "Disagree")
     Ccc_B23_DE50: boolean
     Ccc_B23_DE50a: boolean
     DL_G_CL1_99: boolean
+    Ccc_B23_DE52: enum("agree" = "Agree", "disagree" = "Disagree")
     Ccc_B23_DE52a: boolean
     DL_G_CL1_100: boolean
+    Ccc_B23_DE53: enum("agree" = "Agree", "disagree" = "Disagree")
     Ccc_B23_DE53a: boolean
     DL_G_CL1_102: boolean
+    Ccc_B23_DE54: enum("agree" = "Agree", "disagree" = "Disagree")
     Ccc_B23_DE55: boolean
     DL_G_CL1_103: boolean
     Ccc_B23_DE56: enum("agree" = "Agree", "disagree" = "Disagree")
     DL_G_CL1_104: boolean
+    Ccc_B23_DE57: enum("agree" = "Agree", "disagree" = "Disagree")
     Ccc_B23_DE57a: boolean
     Ccc_B23_DE57b: boolean
     Ccc_B23_DE57c: boolean
     DL_G_CL1_105: boolean
     Ccc_B23_DE58: enum("agree" = "Agree", "disagree" = "Disagree")
     DL_G_CL1_106: boolean
+    Ccc_B23_DE59: enum("agree" = "Agree", "disagree" = "Disagree")
     Ccc_B23_DE60: boolean
     DL_G_CL1_108: boolean
     Ccc_B23_DE61: enum("agree" = "Agree", "disagree" = "Disagree")

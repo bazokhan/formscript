@@ -340,3 +340,84 @@ describe('the live form', () => {
     expect(greeting.value).toBe('Hello, Ada');
   });
 });
+
+describe('Spec-8.32 — a hidden entity', () => {
+  const HIDDEN = `form demo version = "1.0" {
+  field secret {
+    type = string
+    label = "Secret"
+    hidden = true
+  }
+  field shown {
+    type = string
+    label = "Shown"
+  }
+  output {
+    secret: string
+    shown: string
+  }
+}`;
+
+  it('does not render a hidden field', () => {
+    const { container } = mount(HIDDEN);
+    expect(container.querySelectorAll('input').length).toBe(1);
+    expect(container.textContent).not.toContain('Secret');
+  });
+
+  it('keeps the value of a hidden field in the data plane', () => {
+    const { engine } = mount(HIDDEN);
+    engine.applyInput([{ path: ['secret'], value: 'x' }]);
+    expect(engine.output?.secret).toBe('x');
+  });
+});
+
+describe('Spec-7.16 — a composite field', () => {
+  const COMPOSITE = `form demo version = "1.0" {
+  field weight {
+    type = number
+    label = "Weight"
+    field measured_on {
+      type = date
+      label = "Measured on"
+    }
+  }
+  output {
+    weight: number
+    weight.measured_on: date
+  }
+}`;
+
+  it('renders the control of the field and the questions beneath it', () => {
+    const { container } = mount(COMPOSITE);
+    const inputs = container.querySelectorAll('input');
+    expect(inputs.length).toBe(2);
+    expect(inputs[0]?.type).toBe('number');
+    expect(inputs[1]?.type).toBe('date');
+    expect(container.textContent).toContain('Measured on');
+  });
+
+  it('keeps the value of the child in the output document', () => {
+    const { container, engine } = mount(COMPOSITE);
+    const date = container.querySelectorAll('input')[1] as HTMLInputElement;
+    typeInto(date, '2026-10-24');
+    expect(engine.output?.['weight.measured_on']).toBe('2026-10-24');
+  });
+});
+
+describe('a read-only choice', () => {
+  it('marks the choice as not editable', () => {
+    const { container } = mount(`form demo version = "1.0" {
+  choice origin {
+    label = "Origin"
+    type = enum("scale" = "Scale", "estimate" = "Estimate")
+    readonly = true
+  }
+  output {
+    origin: enum("scale", "estimate")
+  }
+}`);
+    const radios = container.querySelectorAll('input[type=radio]');
+    expect(radios.length).toBe(2);
+    expect(radios[0]?.getAttribute('aria-readonly')).toBe('true');
+  });
+});

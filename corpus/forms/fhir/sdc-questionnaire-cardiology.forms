@@ -178,8 +178,12 @@ form CardiologyForm version = "1.0", title = "Cardiology Form" {
         required
       }
     }
-    group patient_hc_pc {
+    field patient_hc_pc {
+      type = string
       label = t("patient_header.patient_hc_pc")
+      validate {
+        maxLength = 2
+      }
       field patient_hc_number {
         type = string
         label = t("patient_header.patient_hc_pc.patient_hc_number")
@@ -195,8 +199,12 @@ form CardiologyForm version = "1.0", title = "Cardiology Form" {
         }
       }
     }
-    group patient_address_line1 {
+    field patient_address_line1 {
+      type = string
       label = t("patient_header.patient_address_line1")
+      validate {
+        required
+      }
       field patient_address_line2 {
         type = string
         label = t("patient_header.patient_address_line1.patient_address_line2")
@@ -256,21 +264,25 @@ form CardiologyForm version = "1.0", title = "Cardiology Form" {
       type = enum("LA3-6" = "Female", "LA2-8" = "Male", "Intersex" = "Intersex", "LA4489-6" = "Unknown")
       label = t("additionalinfo_header.additionalinfo_sexassignedatbirth")
     }
-    group additionalinfo_pronouns {
+    field additionalinfo_pronouns {
+      type = enum("LA29519-8" = "She/Her", "LA29518-0" = "He/Him", "LA29519-8@http://loinc.org" = "They/Them", "OTH" = "other")
       label = t("additionalinfo_header.additionalinfo_pronouns")
       field additionalinfo_pronouns_other {
         type = string
         label = t("additionalinfo_header.additionalinfo_pronouns.additionalinfo_pronouns_other")
+        when = additionalinfo_header.additionalinfo_pronouns == "OTH"
         validate {
           required
         }
       }
     }
-    group additionalinfo_preferredlanguage {
+    field additionalinfo_preferredlanguage {
+      type = enum("en" = "English", "fr" = "French", "OTH" = "other")
       label = t("additionalinfo_header.additionalinfo_preferredlanguage")
       field additionalinfo_preferredlanguage_specify {
         type = string
         label = t("additionalinfo_header.additionalinfo_preferredlanguage.additionalinfo_preferredlanguage_specify")
+        when = additionalinfo_header.additionalinfo_preferredlanguage == "OTH"
         validate {
           required
         }
@@ -278,14 +290,17 @@ form CardiologyForm version = "1.0", title = "Cardiology Form" {
       field additionalinfo_preferredlanguage_translatorrequired {
         type = array(0..100) of string
         label = t("additionalinfo_header.additionalinfo_preferredlanguage.additionalinfo_preferredlanguage_translatorrequired")
+        when = additionalinfo_header.additionalinfo_preferredlanguage == "OTH"
         render = "checkbox"
       }
     }
-    group additionalinfo_bestmethodofcontact {
+    field additionalinfo_bestmethodofcontact {
+      type = enum("mobile" = "Mobile", "home" = "Home", "work" = "Work", "email" = "Email")
       label = t("additionalinfo_header.additionalinfo_bestmethodofcontact")
       field additionalinfo_bestmethodofcontact_voicemails {
         type = array(0..100) of string
         label = t("additionalinfo_header.additionalinfo_bestmethodofcontact.additionalinfo_bestmethodofcontact_voicemails")
+        when = additionalinfo_header.additionalinfo_bestmethodofcontact == "mobile"
         render = "checkbox"
       }
     }
@@ -376,9 +391,13 @@ form CardiologyForm version = "1.0", title = "Cardiology Form" {
       label = t("additionalinfo_header.additionalinfo_sendcopiestoadditionalproviders")
       render = "checkbox"
     }
-    group additionalinfo_sendcopiestoadditionalproviders_names {
+    field additionalinfo_sendcopiestoadditionalproviders_names {
+      type = string
       label = t("additionalinfo_header.additionalinfo_sendcopiestoadditionalproviders_names")
       when = any(answer in additionalinfo_header.additionalinfo_sendcopiestoadditionalproviders, answer == "Send copies of reports to additional providers")
+      validate {
+        required
+      }
       field additionalinfo_sendcopiestoadditionalproviders_contactinfo {
         type = string
         label = t("additionalinfo_header.additionalinfo_sendcopiestoadditionalproviders_names.additionalinfo_sendcopiestoadditionalproviders_contactinfo")
@@ -399,11 +418,16 @@ form CardiologyForm version = "1.0", title = "Cardiology Form" {
     label = t("f_102173268919")
     group cardio_triagecons {
       label = t("f_102173268919.cardio_triagecons")
-      group referral_requestedpriority {
+      field referral_requestedpriority {
+        type = enum("routine" = "Routine", "urgent" = "Urgent")
         label = t("f_102173268919.cardio_triagecons.referral_requestedpriority")
+        validate {
+          required
+        }
         field referral_requestedpriority_urgentreason {
           type = string
           label = t("f_102173268919.cardio_triagecons.referral_requestedpriority.referral_requestedpriority_urgentreason")
+          when = f_102173268919.cardio_triagecons.referral_requestedpriority == "urgent"
           validate {
             required
           }
@@ -426,7 +450,9 @@ form CardiologyForm version = "1.0", title = "Cardiology Form" {
       field referralService {
         type = string
         label = t("f_102173268919.f_695991571585.referralService")
+        hidden = true
         readonly = true
+        value = (if (!isEmpty(f_102173268919.f_695991571585.f_223886162384)) "CARDIOLOGY_SERVICES" else "") + (if (!isEmpty(f_102173268919.f_695991571585.f_223886162384) and !isEmpty(f_102173268919.f_695991571585.f_785727177547)) "|" else "") + (if (!isEmpty(f_102173268919.f_695991571585.f_785727177547)) "CARDIOLOGY" else "")
       }
       field f_223886162384 {
         type = array(0..100) of enum("20001" = "Cardiac Testing")
@@ -816,8 +842,12 @@ form CardiologyForm version = "1.0", title = "Cardiology Form" {
       type = string
       label = t("referrer_header.referrer_sitename")
     }
-    group referrer_address_line1 {
+    field referrer_address_line1 {
+      type = string
       label = t("referrer_header.referrer_address_line1")
+      validate {
+        required
+      }
       field referrer_address_line2 {
         type = string
         label = t("referrer_header.referrer_address_line1.referrer_address_line2")
@@ -888,19 +918,24 @@ form CardiologyForm version = "1.0", title = "Cardiology Form" {
     patient_header.patient_gender: enum("male" = "Male", "female" = "Female", "other" = "Other")
     patient_header.patient_hc_pc.patient_hc_number: string
     patient_header.patient_hc_pc.patient_hc_vc: string
+    patient_header.patient_hc_pc: string
     patient_header.patient_address_line1.patient_address_line2: string
     patient_header.patient_address_line1.patient_address_city: string
     patient_header.patient_address_line1.patient_address_province: string
     patient_header.patient_address_line1.patient_address_postalcode: string
+    patient_header.patient_address_line1: string
     patient_header.patient_phone_mobile: string
     patient_header.patient_phone_home: string
     patient_header.patient_phone_business: string
     patient_header.patient_email: string
     additionalinfo_header.additionalinfo_sexassignedatbirth: enum("LA3-6" = "Female", "LA2-8" = "Male", "Intersex" = "Intersex", "LA4489-6" = "Unknown")
     additionalinfo_header.additionalinfo_pronouns.additionalinfo_pronouns_other: string
+    additionalinfo_header.additionalinfo_pronouns: enum("LA29519-8" = "She/Her", "LA29518-0" = "He/Him", "LA29519-8@http://loinc.org" = "They/Them", "OTH" = "other")
     additionalinfo_header.additionalinfo_preferredlanguage.additionalinfo_preferredlanguage_specify: string
     additionalinfo_header.additionalinfo_preferredlanguage.additionalinfo_preferredlanguage_translatorrequired: array(0..100) of string
+    additionalinfo_header.additionalinfo_preferredlanguage: enum("en" = "English", "fr" = "French", "OTH" = "other")
     additionalinfo_header.additionalinfo_bestmethodofcontact.additionalinfo_bestmethodofcontact_voicemails: array(0..100) of string
+    additionalinfo_header.additionalinfo_bestmethodofcontact: enum("mobile" = "Mobile", "home" = "Home", "work" = "Work", "email" = "Email")
     additionalinfo_header.additionalinfo_preferredname_select: array(0..100) of string
     additionalinfo_header.additionalinfo_preferredname: string
     additionalinfo_header.additionalinfo_alternatecontact_select: array(0..100) of string
@@ -918,7 +953,9 @@ form CardiologyForm version = "1.0", title = "Cardiology Form" {
     additionalinfo_header.additionalinfo_sendcopiestoadditionalproviders: array(0..100) of string
     additionalinfo_header.additionalinfo_sendcopiestoadditionalproviders_names.additionalinfo_sendcopiestoadditionalproviders_contactinfo: string
     additionalinfo_header.additionalinfo_sendcopiestoadditionalproviders_names.additionalinfo_sendcopiestoadditionalproviders_ispcp: array(0..100) of string
+    additionalinfo_header.additionalinfo_sendcopiestoadditionalproviders_names: string
     f_102173268919.cardio_triagecons.referral_requestedpriority.referral_requestedpriority_urgentreason: string
+    f_102173268919.cardio_triagecons.referral_requestedpriority: enum("routine" = "Routine", "urgent" = "Urgent")
     f_102173268919.cardio_triagecons.referral_secondopinion: array(0..100) of enum("77406008" = "Second or third medical opinion")
     f_102173268919.cardio_triagecons.referral_secondopinion_reason: string
     f_102173268919.f_695991571585.referralService: string
@@ -992,6 +1029,7 @@ form CardiologyForm version = "1.0", title = "Cardiology Form" {
     referrer_header.referrer_address_line1.referrer_address_city: string
     referrer_header.referrer_address_line1.referrer_address_province: string
     referrer_header.referrer_address_line1.referrer_address_postalcode: string
+    referrer_header.referrer_address_line1: string
     referrer_header.referrer_phone: string
     referrer_header.referrer_fax: string
     referrer_header.referrer_billing: integer

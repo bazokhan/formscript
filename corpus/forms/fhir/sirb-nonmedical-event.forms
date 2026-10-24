@@ -210,26 +210,33 @@ form sirb_nonmedicalevent_questionnaire_populate version = "1.0", title = "Unant
   }
   group nme1 {
     label = t("nme1")
-    group nme1_1 {
+    field nme1_1 {
+      type = string
       label = t("nme1.nme1_1")
       section nme1_1_help {
         label = t("nme1.nme1_1.nme1_1_help")
       }
     }
-    group nme1_3 {
+    field nme1_3 {
+      type = string
       label = t("nme1.nme1_3")
       section nme1_3_help {
         label = t("nme1.nme1_3.nme1_3_help")
       }
     }
-    group nme1_4 {
+    field nme1_4 {
+      type = enum("nochange" = "No change in research activities", "stopped" = "All research activities temporarily and voluntarily stopped for all participants", "partial" = "Partial voluntary hold on some research activities for all participants (explain below)", "hold" = "Voluntary hold on new participant enrollment only")
       label = t("nme1.nme1_4")
+      render = "select"
       section nme1_4_help {
         label = t("nme1.nme1_4.nme1_4_help")
       }
     }
-    group nme1_5 {
+    field nme1_5 {
+      type = string
       label = t("nme1.nme1_5")
+      when = nme1.nme1_4 == "partial"
+      render = "textarea"
       section nme1_5_help {
         label = t("nme1.nme1_5.nme1_5_help")
       }
@@ -239,8 +246,13 @@ form sirb_nonmedicalevent_questionnaire_populate version = "1.0", title = "Unant
     label = t("nme7")
     group nme7_1 {
       label = t("nme7.nme7_1")
-      group nme7_1_8 {
+      field nme7_1_8 {
+        type = enum("Y" = "Yes", "N" = "No")
         label = t("nme7.nme7_1.nme7_1_8")
+        render = "select"
+        validate {
+          required
+        }
         section nme7_1_8_help {
           label = t("nme7.nme7_1.nme7_1_8.nme7_1_8_help")
         }
@@ -248,6 +260,7 @@ form sirb_nonmedicalevent_questionnaire_populate version = "1.0", title = "Unant
       choice nme7_1_11 {
         type = enum("Y" = "Yes", "N" = "No")
         label = t("nme7.nme7_1.nme7_1_11")
+        when = nme7.nme7_1.nme7_1_8 == "N"
         render = "select"
         validate {
           required
@@ -256,10 +269,14 @@ form sirb_nonmedicalevent_questionnaire_populate version = "1.0", title = "Unant
       field ExternalDataFor_nme7_1_9 {
         type = array(0..100) of string
         label = t("nme7.nme7_1.ExternalDataFor_nme7_1_9")
+        hidden = true
       }
-      group nme7_1_9 {
+      field nme7_1_9 {
+        type = string
         label = t("nme7.nme7_1.nme7_1_9")
-        when = nme7.nme7_1.nme7_1_11 == "Y"
+        when = (nme7.nme7_1.nme7_1_8 == "N") and (nme7.nme7_1.nme7_1_11 == "Y")
+        value = nme7.nme7_1.ExternalDataFor_nme7_1_9
+        render = "select"
         section nme7_1_9_help {
           label = t("nme7.nme7_1.nme7_1_9.nme7_1_9_help")
         }
@@ -270,29 +287,35 @@ form sirb_nonmedicalevent_questionnaire_populate version = "1.0", title = "Unant
       field nme7_1_1 {
         type = string
         label = t("nme7.nme7_1.nme7_1_1")
-        when = !isEmpty(nme7.nme7_1.nme7_1_11)
+        when = (nme7.nme7_1.nme7_1_8 == "Y") or (!isEmpty(nme7.nme7_1.nme7_1_11))
       }
       field nme7_1_2 {
         type = string
         label = t("nme7.nme7_1.nme7_1_2")
-        when = !isEmpty(nme7.nme7_1.nme7_1_11)
+        when = (nme7.nme7_1.nme7_1_8 == "Y") or (!isEmpty(nme7.nme7_1.nme7_1_11))
       }
       field nme7_1_3 {
         type = string
         label = t("nme7.nme7_1.nme7_1_3")
-        when = !isEmpty(nme7.nme7_1.nme7_1_11)
+        when = (nme7.nme7_1.nme7_1_8 == "Y") or (!isEmpty(nme7.nme7_1.nme7_1_11))
       }
       field nme7_1_4 {
         type = string
         label = t("nme7.nme7_1.nme7_1_4")
-        when = !isEmpty(nme7.nme7_1.nme7_1_11)
+        when = (nme7.nme7_1.nme7_1_8 == "Y") or (!isEmpty(nme7.nme7_1.nme7_1_11))
       }
     }
     group nme7_2 {
       label = t("nme7.nme7_2")
-      when = !isEmpty(nme7.nme7_1.nme7_1_11)
-      group nme7_2_8 {
+      when = (nme7.nme7_1.nme7_1_8 == "Y") or (!isEmpty(nme7.nme7_1.nme7_1_11))
+      field nme7_2_8 {
+        type = enum("Y" = "Yes", "N" = "No")
         label = t("nme7.nme7_2.nme7_2_8")
+        when = nme7.nme7_1.nme7_1_8 == "N"
+        render = "select"
+        validate {
+          required
+        }
         section nme7_2_8_help {
           label = t("nme7.nme7_2.nme7_2_8.nme7_2_8_help")
         }
@@ -320,32 +343,37 @@ form sirb_nonmedicalevent_questionnaire_populate version = "1.0", title = "Unant
   }
   group nme8 {
     label = t("nme8")
-    when = !isEmpty(nme7.nme7_1.nme7_1_11)
-    group nme8_1 {
+    when = (nme7.nme7_1.nme7_1_8 == "Y") or (!isEmpty(nme7.nme7_1.nme7_1_11))
+    field nme8_1 {
+      type = string
       label = t("nme8.nme8_1")
       section nme8_1_help {
         label = t("nme8.nme8_1.nme8_1_help")
       }
     }
-    group nme8_4 {
+    field nme8_4 {
+      type = string
       label = t("nme8.nme8_4")
       section nme8_4_help {
         label = t("nme8.nme8_4.nme8_4_help")
       }
     }
-    group nme8_5 {
+    field nme8_5 {
+      type = string
       label = t("nme8.nme8_5")
       section nme8_5_help {
         label = t("nme8.nme8_5.nme8_5_help")
       }
     }
-    group nme8_6 {
+    field nme8_6 {
+      type = string
       label = t("nme8.nme8_6")
       section nme8_6_help {
         label = t("nme8.nme8_6.nme8_6_help")
       }
     }
-    group nme8_2 {
+    field nme8_2 {
+      type = string
       label = t("nme8.nme8_2")
       section nme8_2_help {
         label = t("nme8.nme8_2.nme8_2_help")
@@ -364,14 +392,17 @@ form sirb_nonmedicalevent_questionnaire_populate version = "1.0", title = "Unant
     section nme3_help {
       label = t("nme3.nme3_help")
     }
-    group nme3_1 {
+    field nme3_1 {
+      type = date
       label = t("nme3.nme3_1")
       section nme3_1_help {
         label = t("nme3.nme3_1.nme3_1_help")
       }
     }
-    group nme3_2 {
+    field nme3_2 {
+      type = enum("init" = "Initial", "followup" = "Follow-up")
       label = t("nme3.nme3_2")
+      render = "select"
       section nme3_2_help {
         label = t("nme3.nme3_2.nme3_2_help")
       }
@@ -381,144 +412,186 @@ form sirb_nonmedicalevent_questionnaire_populate version = "1.0", title = "Unant
       section nme3_3_help {
         label = t("nme3.nme3_3.nme3_3_help")
       }
-      group nme3_3_4 {
+      field nme3_3_4 {
+        type = boolean
         label = t("nme3.nme3_3.nme3_3_4")
+        render = "checkbox"
         section nme3_3_4_help {
           label = t("nme3.nme3_3.nme3_3_4.nme3_3_4_help")
         }
       }
       group nme3_3_5 {
         label = t("nme3.nme3_3.nme3_3_5")
-        group nme3_3_5_1 {
+        when = nme3.nme3_3.nme3_3_4 == true
+        field nme3_3_5_1 {
+          type = date
           label = t("nme3.nme3_3.nme3_3_5.nme3_3_5_1")
           section nme3_3_5_1_help {
             label = t("nme3.nme3_3.nme3_3_5.nme3_3_5_1.nme3_3_5_1_help")
           }
         }
-        group nme3_3_5_2 {
+        field nme3_3_5_2 {
+          type = date
           label = t("nme3.nme3_3.nme3_3_5.nme3_3_5_2")
           section nme3_3_5_2_help {
             label = t("nme3.nme3_3.nme3_3_5.nme3_3_5_2.nme3_3_5_2_help")
           }
         }
-        group nme3_3_5_3 {
+        field nme3_3_5_3 {
+          type = string
           label = t("nme3.nme3_3.nme3_3_5.nme3_3_5_3")
+          render = "textarea"
           section nme3_3_5_3_help {
             label = t("nme3.nme3_3.nme3_3_5.nme3_3_5_3.nme3_3_5_3_help")
           }
         }
       }
-      group nme3_3_6 {
+      field nme3_3_6 {
+        type = boolean
         label = t("nme3.nme3_3.nme3_3_6")
+        render = "checkbox"
         section nme3_3_6_help {
           label = t("nme3.nme3_3.nme3_3_6.nme3_3_6_help")
         }
       }
       group nme3_3_7 {
         label = t("nme3.nme3_3.nme3_3_7")
-        group nme3_3_7_1 {
+        when = nme3.nme3_3.nme3_3_6 == true
+        field nme3_3_7_1 {
+          type = date
           label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_1")
           section nme3_3_7_1_help {
             label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_1.nme3_3_7_1_help")
           }
         }
-        group nme3_3_7_2 {
+        field nme3_3_7_2 {
+          type = date
           label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_2")
           section nme3_3_7_2_help {
             label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_2.nme3_3_7_2_help")
           }
         }
-        group nme3_3_7_3 {
+        field nme3_3_7_3 {
+          type = string
           label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_3")
+          render = "textarea"
           section nme3_3_7_3_help {
             label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_3.nme3_3_7_3_help")
           }
         }
-        group nme3_3_7_4 {
+        field nme3_3_7_4 {
+          type = enum("Y" = "Yes", "N" = "No")
           label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_4")
+          render = "select"
           section nme3_3_7_4_help {
             label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_4.nme3_3_7_4_help")
           }
         }
-        group nme3_3_7_5 {
+        field nme3_3_7_5 {
+          type = string
           label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_5")
+          when = nme3.nme3_3.nme3_3_7.nme3_3_7_4 == "Y"
+          render = "textarea"
           section nme3_3_7_5_help {
             label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_5.nme3_3_7_5_help")
           }
         }
-        group nme3_3_7_6 {
+        field nme3_3_7_6 {
+          type = enum("Y" = "Yes", "N" = "No")
           label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_6")
+          render = "select"
           section nme3_3_7_6_help {
             label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_6.nme3_3_7_6_help")
           }
         }
-        group nme3_3_7_7 {
+        field nme3_3_7_7 {
+          type = string
           label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_7")
+          when = nme3.nme3_3.nme3_3_7.nme3_3_7_6 == "Y"
+          render = "textarea"
           section nme3_3_7_7_help {
             label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_7.nme3_3_7_7_help")
           }
         }
-        group nme3_3_7_8 {
+        field nme3_3_7_8 {
+          type = enum("Y" = "Yes", "N" = "No")
           label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_8")
+          render = "select"
           section nme3_3_7_8_help {
             label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_8.nme3_3_7_8_help")
           }
         }
-        group nme3_3_7_9 {
+        field nme3_3_7_9 {
+          type = string
           label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_9")
+          when = nme3.nme3_3.nme3_3_7.nme3_3_7_8 == "Y"
+          render = "textarea"
           section nme3_3_7_9_help {
             label = t("nme3.nme3_3.nme3_3_7.nme3_3_7_9.nme3_3_7_9_help")
           }
         }
       }
-      group nme3_3_8 {
+      field nme3_3_8 {
+        type = boolean
         label = t("nme3.nme3_3.nme3_3_8")
+        render = "checkbox"
         section nme3_3_8_help {
           label = t("nme3.nme3_3.nme3_3_8.nme3_3_8_help")
         }
       }
       group nme3_3_9 {
         label = t("nme3.nme3_3.nme3_3_9")
-        group nme3_3_9_1 {
+        when = nme3.nme3_3.nme3_3_8 == true
+        field nme3_3_9_1 {
+          type = date
           label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_1")
           section nme3_3_9_1_help {
             label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_1.nme3_3_9_1_help")
           }
         }
-        group nme3_3_9_2 {
+        field nme3_3_9_2 {
+          type = date
           label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_2")
           section nme3_3_9_2_help {
             label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_2.nme3_3_9_2_help")
           }
         }
-        group nme3_3_9_3 {
+        field nme3_3_9_3 {
+          type = string
           label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_3")
+          render = "textarea"
           section nme3_3_9_3_help {
             label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_3.nme3_3_9_3_help")
           }
         }
         group nme3_3_9_4 {
           label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_4")
-          group nme3_3_9_4_1 {
+          field nme3_3_9_4_1 {
+            type = boolean
             label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_1")
             section nme3_3_9_4_1_help {
               label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_1.nme3_3_9_4_1_help")
             }
           }
-          group nme3_3_9_4_2 {
+          field nme3_3_9_4_2 {
+            type = boolean
             label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_2")
             section nme3_3_9_4_2_help {
               label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_2.nme3_3_9_4_2_help")
             }
           }
-          group nme3_3_9_4_3 {
+          field nme3_3_9_4_3 {
+            type = boolean
             label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_3")
             section nme3_3_9_4_3_help {
               label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_3.nme3_3_9_4_3_help")
             }
           }
-          group nme3_3_9_4_4 {
+          field nme3_3_9_4_4 {
+            type = string
             label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_4")
+            when = (nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_1 == true) or (nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_2 == true) or (nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_3 == true)
+            render = "textarea"
             section nme3_3_9_4_4_help {
               label = t("nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_4.nme3_3_9_4_4_help")
             }
@@ -546,133 +619,171 @@ form sirb_nonmedicalevent_questionnaire_populate version = "1.0", title = "Unant
           }
         }
       }
-      group nme3_3_10 {
+      field nme3_3_10 {
+        type = boolean
         label = t("nme3.nme3_3.nme3_3_10")
+        render = "checkbox"
         section nme3_3_10_help {
           label = t("nme3.nme3_3.nme3_3_10.nme3_3_10_help")
         }
       }
       group nme3_3_11 {
         label = t("nme3.nme3_3.nme3_3_11")
-        group nme3_3_11_1 {
+        when = nme3.nme3_3.nme3_3_10 == true
+        field nme3_3_11_1 {
+          type = date
           label = t("nme3.nme3_3.nme3_3_11.nme3_3_11_1")
           section nme3_3_11_1_help {
             label = t("nme3.nme3_3.nme3_3_11.nme3_3_11_1.nme3_3_11_1_help")
           }
         }
-        group nme3_3_11_2 {
+        field nme3_3_11_2 {
+          type = date
           label = t("nme3.nme3_3.nme3_3_11.nme3_3_11_2")
           section nme3_3_11_2_help {
             label = t("nme3.nme3_3.nme3_3_11.nme3_3_11_2.nme3_3_11_2_help")
           }
         }
-        group nme3_3_11_3 {
+        field nme3_3_11_3 {
+          type = string
           label = t("nme3.nme3_3.nme3_3_11.nme3_3_11_3")
+          render = "textarea"
           section nme3_3_11_3_help {
             label = t("nme3.nme3_3.nme3_3_11.nme3_3_11_3.nme3_3_11_3_help")
           }
         }
       }
-      group nme3_3_12 {
+      field nme3_3_12 {
+        type = boolean
         label = t("nme3.nme3_3.nme3_3_12")
+        render = "checkbox"
         section nme3_3_12_help {
           label = t("nme3.nme3_3.nme3_3_12.nme3_3_12_help")
         }
       }
       group nme3_3_13 {
         label = t("nme3.nme3_3.nme3_3_13")
-        group nme3_3_13_1 {
+        when = nme3.nme3_3.nme3_3_12 == true
+        field nme3_3_13_1 {
+          type = date
           label = t("nme3.nme3_3.nme3_3_13.nme3_3_13_1")
           section nme3_3_13_1_help {
             label = t("nme3.nme3_3.nme3_3_13.nme3_3_13_1.nme3_3_13_1_help")
           }
         }
-        group nme3_3_13_2 {
+        field nme3_3_13_2 {
+          type = date
           label = t("nme3.nme3_3.nme3_3_13.nme3_3_13_2")
           section nme3_3_13_2_help {
             label = t("nme3.nme3_3.nme3_3_13.nme3_3_13_2.nme3_3_13_2_help")
           }
         }
-        group nme3_3_13_3 {
+        field nme3_3_13_3 {
+          type = string
           label = t("nme3.nme3_3.nme3_3_13.nme3_3_13_3")
+          render = "textarea"
           section nme3_3_13_3_help {
             label = t("nme3.nme3_3.nme3_3_13.nme3_3_13_3.nme3_3_13_3_help")
           }
         }
       }
-      group nme3_3_14 {
+      field nme3_3_14 {
+        type = boolean
         label = t("nme3.nme3_3.nme3_3_14")
+        render = "checkbox"
         section nme3_3_14_help {
           label = t("nme3.nme3_3.nme3_3_14.nme3_3_14_help")
         }
       }
       group nme3_3_15 {
         label = t("nme3.nme3_3.nme3_3_15")
-        group nme3_3_15_1 {
+        when = nme3.nme3_3.nme3_3_14 == true
+        field nme3_3_15_1 {
+          type = date
           label = t("nme3.nme3_3.nme3_3_15.nme3_3_15_1")
           section nme3_3_15_1_help {
             label = t("nme3.nme3_3.nme3_3_15.nme3_3_15_1.nme3_3_15_1_help")
           }
         }
-        group nme3_3_15_2 {
+        field nme3_3_15_2 {
+          type = date
           label = t("nme3.nme3_3.nme3_3_15.nme3_3_15_2")
           section nme3_3_15_2_help {
             label = t("nme3.nme3_3.nme3_3_15.nme3_3_15_2.nme3_3_15_2_help")
           }
         }
-        group nme3_3_15_3 {
+        field nme3_3_15_3 {
+          type = string
           label = t("nme3.nme3_3.nme3_3_15.nme3_3_15_3")
+          render = "textarea"
           section nme3_3_15_3_help {
             label = t("nme3.nme3_3.nme3_3_15.nme3_3_15_3.nme3_3_15_3_help")
           }
         }
       }
-      group nme3_3_16 {
+      field nme3_3_16 {
+        type = boolean
         label = t("nme3.nme3_3.nme3_3_16")
+        render = "checkbox"
         section nme3_3_16_help {
           label = t("nme3.nme3_3.nme3_3_16.nme3_3_16_help")
         }
       }
       group nme3_3_17 {
         label = t("nme3.nme3_3.nme3_3_17")
-        group nme3_3_17_1 {
+        when = nme3.nme3_3.nme3_3_16 == true
+        field nme3_3_17_1 {
+          type = date
           label = t("nme3.nme3_3.nme3_3_17.nme3_3_17_1")
           section nme3_3_17_1_help {
             label = t("nme3.nme3_3.nme3_3_17.nme3_3_17_1.nme3_3_17_1_help")
           }
         }
-        group nme3_3_17_2 {
+        field nme3_3_17_2 {
+          type = date
           label = t("nme3.nme3_3.nme3_3_17.nme3_3_17_2")
           section nme3_3_17_2_help {
             label = t("nme3.nme3_3.nme3_3_17.nme3_3_17_2.nme3_3_17_2_help")
           }
         }
-        group nme3_3_17_3 {
+        field nme3_3_17_3 {
+          type = string
           label = t("nme3.nme3_3.nme3_3_17.nme3_3_17_3")
+          render = "textarea"
           section nme3_3_17_3_help {
             label = t("nme3.nme3_3.nme3_3_17.nme3_3_17_3.nme3_3_17_3_help")
           }
         }
-        group nme3_3_17_4 {
+        field nme3_3_17_4 {
+          type = enum("Y" = "Yes", "N" = "No")
           label = t("nme3.nme3_3.nme3_3_17.nme3_3_17_4")
+          render = "select"
           section nme3_3_17_4_help {
             label = t("nme3.nme3_3.nme3_3_17.nme3_3_17_4.nme3_3_17_4_help")
           }
         }
-        group nme3_3_17_5 {
+        field nme3_3_17_5 {
+          type = string
           label = t("nme3.nme3_3.nme3_3_17.nme3_3_17_5")
+          when = nme3.nme3_3.nme3_3_17.nme3_3_17_4 == "Y"
+          render = "textarea"
           section nme3_3_17_5_help {
             label = t("nme3.nme3_3.nme3_3_17.nme3_3_17_5.nme3_3_17_5_help")
           }
         }
-        group nme3_3_17_6 {
+        field nme3_3_17_6 {
+          type = enum("Y" = "Yes", "N" = "No")
           label = t("nme3.nme3_3.nme3_3_17.nme3_3_17_6")
+          render = "select"
           section nme3_3_17_6_help {
             label = t("nme3.nme3_3.nme3_3_17.nme3_3_17_6.nme3_3_17_6_help")
           }
         }
-        group nme3_3_17_7 {
+        field nme3_3_17_7 {
+          type = string
           label = t("nme3.nme3_3.nme3_3_17.nme3_3_17_7")
+          when = nme3.nme3_3.nme3_3_17.nme3_3_17_6 == "Y"
+          render = "textarea"
           section nme3_3_17_7_help {
             label = t("nme3.nme3_3.nme3_3_17.nme3_3_17_7.nme3_3_17_7_help")
           }
@@ -685,32 +796,42 @@ form sirb_nonmedicalevent_questionnaire_populate version = "1.0", title = "Unant
     section nme4_help {
       label = t("nme4.nme4_help")
     }
-    group nme4_1 {
+    field nme4_1 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("nme4.nme4_1")
+      render = "select"
       section nme4_1_help {
         label = t("nme4.nme4_1.nme4_1_help")
       }
     }
-    group nme4_2 {
+    field nme4_2 {
+      type = date
       label = t("nme4.nme4_2")
+      when = nme4.nme4_1 == "Y"
       section nme4_2_help {
         label = t("nme4.nme4_2.nme4_2_help")
       }
     }
-    group nme4_3 {
+    field nme4_3 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("nme4.nme4_3")
+      render = "select"
       section nme4_3_help {
         label = t("nme4.nme4_3.nme4_3_help")
       }
     }
-    group nme4_4 {
+    field nme4_4 {
+      type = date
       label = t("nme4.nme4_4")
+      when = nme4.nme4_3 == "Y"
       section nme4_4_help {
         label = t("nme4.nme4_4.nme4_4_help")
       }
     }
-    group nme4_5 {
+    field nme4_5 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("nme4.nme4_5")
+      render = "select"
       section nme4_5_help {
         label = t("nme4.nme4_5.nme4_5_help")
       }
@@ -718,49 +839,68 @@ form sirb_nonmedicalevent_questionnaire_populate version = "1.0", title = "Unant
     field nme4_6 {
       type = string
       label = t("nme4.nme4_6")
+      when = nme4.nme4_5 == "Y"
       render = "textarea"
     }
   }
   group nme5 {
     label = t("nme5")
-    group nme5_1 {
+    field nme5_1 {
+      type = enum("completed" = "Done, performed or completed", "pending" = "Pending - Currently under development", "notundertaken" = "Not done or undertaken")
       label = t("nme5.nme5_1")
+      render = "select"
       section nme5_1_help {
         label = t("nme5.nme5_1.nme5_1_help")
       }
     }
-    group nme5_2a {
+    field nme5_2a {
+      type = string
       label = t("nme5.nme5_2a")
+      when = nme5.nme5_1 == "completed"
+      render = "textarea"
       section nme5_2a_help {
         label = t("nme5.nme5_2a.nme5_2a_help")
       }
     }
-    group nme5_2b {
+    field nme5_2b {
+      type = string
       label = t("nme5.nme5_2b")
+      when = nme5.nme5_1 == "pending"
+      render = "textarea"
       section nme5_2b_help {
         label = t("nme5.nme5_2b.nme5_2b_help")
       }
     }
-    group nme5_3 {
+    field nme5_3 {
+      type = enum("completed" = "Done, performed or completed", "pending" = "Pending - Currently under development", "notundertaken" = "Not done or undertaken")
       label = t("nme5.nme5_3")
+      render = "select"
       section nme5_3_help {
         label = t("nme5.nme5_3.nme5_3_help")
       }
     }
-    group nme5_4 {
+    field nme5_4 {
+      type = string
       label = t("nme5.nme5_4")
+      when = (nme5.nme5_3 == "completed") or (nme5.nme5_3 == "pending")
+      render = "textarea"
       section nme5_4_help {
         label = t("nme5.nme5_4.nme5_4_help")
       }
     }
-    group nme5_5 {
+    field nme5_5 {
+      type = enum("completed" = "Done, performed or completed", "notundertaken" = "Not done or undertaken", "pending" = "Pending - Currently under development")
       label = t("nme5.nme5_5")
+      render = "select"
       section nme5_5_help {
         label = t("nme5.nme5_5.nme5_5_help")
       }
     }
-    group nme5_6 {
+    field nme5_6 {
+      type = string
       label = t("nme5.nme5_6")
+      when = (nme5.nme5_5 == "completed") or (nme5.nme5_5 == "pending")
+      render = "textarea"
       section nme5_6_help {
         label = t("nme5.nme5_6.nme5_6_help")
       }
@@ -771,8 +911,10 @@ form sirb_nonmedicalevent_questionnaire_populate version = "1.0", title = "Unant
     section nme6_help {
       label = t("nme6.nme6_help")
     }
-    group nme6_1a {
+    field nme6_1a {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("nme6.nme6_1a")
+      render = "select"
       section nme6_1a_help {
         label = t("nme6.nme6_1a.nme6_1a_help")
       }
@@ -780,20 +922,25 @@ form sirb_nonmedicalevent_questionnaire_populate version = "1.0", title = "Unant
     field nme6_1b {
       type = array(0..100) of enum("mla" = "Adverse Non-Medical Event consisted of a missed lab or assessment by a participant (which does not jeopardize the study or increase risks to other participants)", "mtd" = "Adverse Non-Medical Event consisted of a missed treatment or dose by a participant (which does not jeopardize the study or increase risks to other participants", "otherreason" = "Other reason")
       label = t("nme6.nme6_1b")
+      when = nme6.nme6_1a == "N"
       render = "checkbox"
       validate {
         required
       }
     }
-    group nme6_2 {
+    field nme6_2 {
+      type = string
       label = t("nme6.nme6_2")
-      when = any(answer in nme6.nme6_1b, answer == "otherreason")
+      when = (nme6.nme6_1a == "N") and (any(answer in nme6.nme6_1b, answer == "otherreason"))
+      render = "textarea"
       section nme6_2_help {
         label = t("nme6.nme6_2.nme6_2_help")
       }
     }
-    group nme6_3a {
+    field nme6_3a {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("nme6.nme6_3a")
+      render = "select"
       section nme6_3a_help {
         label = t("nme6.nme6_3a.nme6_3a_help")
       }
@@ -801,32 +948,44 @@ form sirb_nonmedicalevent_questionnaire_populate version = "1.0", title = "Unant
     field nme6_3b {
       type = array(0..100) of enum("mla" = "Adverse Non-Medical Event consisted of a missed lab or assessment by a participant (which does not jeopardize the study or increase risks to other participants)", "mtd" = "Adverse Non-Medical Event consisted of a missed treatment or dose by a participant (which does not jeopardize the study or increase risks to other participants", "otherreason" = "Other reason")
       label = t("nme6.nme6_3b")
+      when = nme6.nme6_3a == "N"
       render = "checkbox"
       validate {
         required
       }
     }
-    group nme6_4 {
+    field nme6_4 {
+      type = string
       label = t("nme6.nme6_4")
-      when = any(answer in nme6.nme6_3b, answer == "otherreason")
+      when = (nme6.nme6_3a == "N") and (any(answer in nme6.nme6_3b, answer == "otherreason"))
+      render = "textarea"
       section nme6_4_help {
         label = t("nme6.nme6_4.nme6_4_help")
       }
     }
-    group nme6_5 {
+    field nme6_5 {
+      type = enum("Y" = "Yes", "N" = "No")
       label = t("nme6.nme6_5")
+      when = (nme6.nme6_1a == "Y") or (nme6.nme6_3a == "Y")
+      render = "select"
       section nme6_5_help {
         label = t("nme6.nme6_5.nme6_5_help")
       }
     }
-    group nme6_6 {
+    field nme6_6 {
+      type = string
       label = t("nme6.nme6_6")
+      when = nme6.nme6_5 == "Y"
+      render = "textarea"
       section nme6_6_help {
         label = t("nme6.nme6_6.nme6_6_help")
       }
     }
-    group nme6_7 {
+    field nme6_7 {
+      type = string
       label = t("nme6.nme6_7")
+      when = nme6.nme6_5 == "N"
+      render = "textarea"
       section nme6_7_help {
         label = t("nme6.nme6_7.nme6_7_help")
       }
@@ -834,7 +993,6 @@ form sirb_nonmedicalevent_questionnaire_populate version = "1.0", title = "Unant
   }
   repeat nme11 {
     label = t("nme11")
-    max = 100
     field nme11_1 {
       type = string
       label = t("nme11.nme11_1")
@@ -849,45 +1007,125 @@ form sirb_nonmedicalevent_questionnaire_populate version = "1.0", title = "Unant
   }
   group ADMIN00 {
     label = t("ADMIN00")
+    hidden = true
     field ADMIN01 {
       type = string
       label = t("ADMIN00.ADMIN01")
+      hidden = true
       default = "nme"
     }
     field ADMIN02 {
       type = string
       label = t("ADMIN00.ADMIN02")
+      hidden = true
       default = "temporarily unavailable"
     }
     field ADMIN03 {
       type = string
       label = t("ADMIN00.ADMIN03")
+      hidden = true
       default = "temporarily unavailable"
     }
     field ADMIN04 {
       type = string
       label = t("ADMIN00.ADMIN04")
+      hidden = true
     }
   }
   output {
+    nme1.nme1_1: string
+    nme1.nme1_3: string
+    nme1.nme1_4: enum("nochange" = "No change in research activities", "stopped" = "All research activities temporarily and voluntarily stopped for all participants", "partial" = "Partial voluntary hold on some research activities for all participants (explain below)", "hold" = "Voluntary hold on new participant enrollment only")
+    nme1.nme1_5: string
+    nme7.nme7_1.nme7_1_8: enum("Y" = "Yes", "N" = "No")
     nme7.nme7_1.nme7_1_11: enum("Y" = "Yes", "N" = "No")
     nme7.nme7_1.ExternalDataFor_nme7_1_9: array(0..100) of string
+    nme7.nme7_1.nme7_1_9: string
     nme7.nme7_1.nme7_1_1: string
     nme7.nme7_1.nme7_1_2: string
     nme7.nme7_1.nme7_1_3: string
     nme7.nme7_1.nme7_1_4: string
+    nme7.nme7_2.nme7_2_8: enum("Y" = "Yes", "N" = "No")
     nme7.nme7_2.nme7_2_1: string
     nme7.nme7_2.nme7_2_2: string
     nme7.nme7_2.nme7_2_3: string
     nme7.nme7_2.nme7_2_4: string
+    nme8.nme8_1: string
+    nme8.nme8_4: string
+    nme8.nme8_5: string
+    nme8.nme8_6: string
+    nme8.nme8_2: string
     nme8.nme8_3: string
+    nme3.nme3_1: date
+    nme3.nme3_2: enum("init" = "Initial", "followup" = "Follow-up")
+    nme3.nme3_3.nme3_3_4: boolean
+    nme3.nme3_3.nme3_3_5.nme3_3_5_1: date
+    nme3.nme3_3.nme3_3_5.nme3_3_5_2: date
+    nme3.nme3_3.nme3_3_5.nme3_3_5_3: string
+    nme3.nme3_3.nme3_3_6: boolean
+    nme3.nme3_3.nme3_3_7.nme3_3_7_1: date
+    nme3.nme3_3.nme3_3_7.nme3_3_7_2: date
+    nme3.nme3_3.nme3_3_7.nme3_3_7_3: string
+    nme3.nme3_3.nme3_3_7.nme3_3_7_4: enum("Y" = "Yes", "N" = "No")
+    nme3.nme3_3.nme3_3_7.nme3_3_7_5: string
+    nme3.nme3_3.nme3_3_7.nme3_3_7_6: enum("Y" = "Yes", "N" = "No")
+    nme3.nme3_3.nme3_3_7.nme3_3_7_7: string
+    nme3.nme3_3.nme3_3_7.nme3_3_7_8: enum("Y" = "Yes", "N" = "No")
+    nme3.nme3_3.nme3_3_7.nme3_3_7_9: string
+    nme3.nme3_3.nme3_3_8: boolean
+    nme3.nme3_3.nme3_3_9.nme3_3_9_1: date
+    nme3.nme3_3.nme3_3_9.nme3_3_9_2: date
+    nme3.nme3_3.nme3_3_9.nme3_3_9_3: string
+    nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_1: boolean
+    nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_2: boolean
+    nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_3: boolean
+    nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_4: string
     nme3.nme3_3.nme3_3_9.nme3_3_9_5.nme3_3_9_5_1: boolean
     nme3.nme3_3.nme3_3_9.nme3_3_9_5.nme3_3_9_5_2: boolean
     nme3.nme3_3.nme3_3_9.nme3_3_9_5.nme3_3_9_5_3: boolean
     nme3.nme3_3.nme3_3_9.nme3_3_9_5.nme3_3_9_5_4: string
+    nme3.nme3_3.nme3_3_10: boolean
+    nme3.nme3_3.nme3_3_11.nme3_3_11_1: date
+    nme3.nme3_3.nme3_3_11.nme3_3_11_2: date
+    nme3.nme3_3.nme3_3_11.nme3_3_11_3: string
+    nme3.nme3_3.nme3_3_12: boolean
+    nme3.nme3_3.nme3_3_13.nme3_3_13_1: date
+    nme3.nme3_3.nme3_3_13.nme3_3_13_2: date
+    nme3.nme3_3.nme3_3_13.nme3_3_13_3: string
+    nme3.nme3_3.nme3_3_14: boolean
+    nme3.nme3_3.nme3_3_15.nme3_3_15_1: date
+    nme3.nme3_3.nme3_3_15.nme3_3_15_2: date
+    nme3.nme3_3.nme3_3_15.nme3_3_15_3: string
+    nme3.nme3_3.nme3_3_16: boolean
+    nme3.nme3_3.nme3_3_17.nme3_3_17_1: date
+    nme3.nme3_3.nme3_3_17.nme3_3_17_2: date
+    nme3.nme3_3.nme3_3_17.nme3_3_17_3: string
+    nme3.nme3_3.nme3_3_17.nme3_3_17_4: enum("Y" = "Yes", "N" = "No")
+    nme3.nme3_3.nme3_3_17.nme3_3_17_5: string
+    nme3.nme3_3.nme3_3_17.nme3_3_17_6: enum("Y" = "Yes", "N" = "No")
+    nme3.nme3_3.nme3_3_17.nme3_3_17_7: string
+    nme4.nme4_1: enum("Y" = "Yes", "N" = "No")
+    nme4.nme4_2: date
+    nme4.nme4_3: enum("Y" = "Yes", "N" = "No")
+    nme4.nme4_4: date
+    nme4.nme4_5: enum("Y" = "Yes", "N" = "No")
     nme4.nme4_6: string
+    nme5.nme5_1: enum("completed" = "Done, performed or completed", "pending" = "Pending - Currently under development", "notundertaken" = "Not done or undertaken")
+    nme5.nme5_2a: string
+    nme5.nme5_2b: string
+    nme5.nme5_3: enum("completed" = "Done, performed or completed", "pending" = "Pending - Currently under development", "notundertaken" = "Not done or undertaken")
+    nme5.nme5_4: string
+    nme5.nme5_5: enum("completed" = "Done, performed or completed", "notundertaken" = "Not done or undertaken", "pending" = "Pending - Currently under development")
+    nme5.nme5_6: string
+    nme6.nme6_1a: enum("Y" = "Yes", "N" = "No")
     nme6.nme6_1b: array(0..100) of enum("mla" = "Adverse Non-Medical Event consisted of a missed lab or assessment by a participant (which does not jeopardize the study or increase risks to other participants)", "mtd" = "Adverse Non-Medical Event consisted of a missed treatment or dose by a participant (which does not jeopardize the study or increase risks to other participants", "otherreason" = "Other reason")
+    nme6.nme6_2: string
+    nme6.nme6_3a: enum("Y" = "Yes", "N" = "No")
     nme6.nme6_3b: array(0..100) of enum("mla" = "Adverse Non-Medical Event consisted of a missed lab or assessment by a participant (which does not jeopardize the study or increase risks to other participants)", "mtd" = "Adverse Non-Medical Event consisted of a missed treatment or dose by a participant (which does not jeopardize the study or increase risks to other participants", "otherreason" = "Other reason")
+    nme6.nme6_4: string
+    nme6.nme6_5: enum("Y" = "Yes", "N" = "No")
+    nme6.nme6_6: string
+    nme6.nme6_7: string
     nme11: array
     ADMIN00.ADMIN01: string
     ADMIN00.ADMIN02: string

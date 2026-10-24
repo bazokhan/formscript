@@ -33,49 +33,78 @@ form mypain_questionnaire_ufl version = "1.0", title = "MyPain Questionnaire" {
     "f_4.f_4_4": "How much did pain <em>interfere</em> with your <strong>family life</strong>?"
     "f_5": "About My Treatments What <strong>medications</strong> have you tried for pain?"
     "f_5.f_5_1": "<strong>Over-the-counter</strong> pain reliever (such as Advil, Aleve, Aspirin, Ibuprofen, Motrin, or Tylenol) Did it work?"
+    "f_5.f_5_1.hint": "Choose one of: Not at all, Slightly, Moderately, Greatly — or type your own answer."
     "f_5.f_5_2": "<strong>Prescription nonsteroidal anti-inflammatory</strong> (such as Celebrex) Did it work?"
+    "f_5.f_5_2.hint": "Choose one of: Not at all, Slightly, Moderately, Greatly — or type your own answer."
     "f_5.f_5_3": "<strong>Prescription nerve pain</strong> medication (such as Lyrica, Neurontin, or Cymbalta) Did it work?"
+    "f_5.f_5_3.hint": "Choose one of: Not at all, Slightly, Moderately, Greatly — or type your own answer."
     "f_5.f_5_4": "<strong>Prescription muscle relaxant</strong> (such as Soma or Baclofen) Did it work?"
+    "f_5.f_5_4.hint": "Choose one of: Not at all, Slightly, Moderately, Greatly — or type your own answer."
     "f_5.f_5_5": "<strong>Prescription opioid</strong> medication (such as Vicodin, hydrocodone, oxycodone, codeine, morphine, or tramadol) Did it work?"
+    "f_5.f_5_5.hint": "Choose one of: Not at all, Slightly, Moderately, Greatly — or type your own answer."
     "f_5.f_5_6": "<strong>Other</strong>: describe other medications you've tried for pain Other: describe other medications you've tried for pain"
     "f_5.f_5_7": "I haven't tried any medications for pain. <strong>I haven't tried any medications for pain.</strong>"
     "f_6": "About My Treatments What <strong>specialists</strong> have you seen for pain?"
     "f_6.f_6_1": "<strong>Chiropractor</strong> Did it work?"
+    "f_6.f_6_1.hint": "Choose one of: Not at all, Slightly, Moderately, Greatly — or type your own answer."
     "f_6.f_6_2": "<strong>Physical therapist</strong> Did it work?"
+    "f_6.f_6_2.hint": "Choose one of: Not at all, Slightly, Moderately, Greatly — or type your own answer."
     "f_6.f_6_3": "<strong>Pain management specialist</strong> Did it work?"
+    "f_6.f_6_3.hint": "Choose one of: Not at all, Slightly, Moderately, Greatly — or type your own answer."
     "f_6.f_6_4": "<strong>Orthopedist</strong> Did it work?"
+    "f_6.f_6_4.hint": "Choose one of: Not at all, Slightly, Moderately, Greatly — or type your own answer."
     "f_6.f_6_5": "<strong>Psychologist</strong> or <strong>counselor</strong> (such as for group or individual therapy, acceptance & commitment therapy, cognitive behavior therapy) Did it work?"
+    "f_6.f_6_5.hint": "Choose one of: Not at all, Slightly, Moderately, Greatly — or type your own answer."
     "f_6.f_6_6": "<strong>Integrative medicine specialist</strong> Did it work?"
+    "f_6.f_6_6.hint": "Choose one of: Not at all, Slightly, Moderately, Greatly — or type your own answer."
     "f_6.f_6_7": "<strong>Other</strong>: describe other specialists you have seen for pain (such as neurologist, spine doctor rheumatologist, or physiatrist) <strong>Other</strong>: describe other specialists you have seen for pain (such as neurologist, spine doctor rheumatologist, or physiatrist)"
     "f_6.f_6_8": "I haven't seen any specialists for pain <strong>I haven't seen any specialists for pain.</strong>"
     "f_7": "About My Treatments What <strong>procedures</strong> or <strong>physical treatments</strong> have you tried for pain?"
     "f_7.f_7_1": "<strong>Surgery</strong> Did it work?"
+    "f_7.f_7_1.hint": "Choose one of: Not at all, Slightly, Moderately, Greatly — or type your own answer."
     "f_7.f_7_2": "<strong>Injection</strong> (such as a shot to relieve inflammation) Did it work?"
+    "f_7.f_7_2.hint": "Choose one of: Not at all, Slightly, Moderately, Greatly — or type your own answer."
     "f_7.f_7_3": "<strong>Massage</strong> Did it work?"
+    "f_7.f_7_3.hint": "Choose one of: Not at all, Slightly, Moderately, Greatly — or type your own answer."
     "f_7.f_7_4": "<strong>Dry needling</strong> or <strong>cupping</strong> Did it work?"
+    "f_7.f_7_4.hint": "Choose one of: Not at all, Slightly, Moderately, Greatly — or type your own answer."
     "f_7.f_7_5": "<strong>Acupuncture</strong> Did it work?"
+    "f_7.f_7_5.hint": "Choose one of: Not at all, Slightly, Moderately, Greatly — or type your own answer."
     "f_7.f_7_6": "<strong>Other</strong>: describe other procedures or physical treatments you've tried for pain Other, please describe"
     "f_7.f_7_7": "I haven't tried any procedures or physical treatments for pain. <strong>I haven't tried any procedures or physical treatments for pain.</strong>"
     "f_8": "About My Treatments What <strong>topical treatments</strong> or <strong>devices</strong> have you tried for pain?"
     "f_8.f_8_1": "<strong>Heat</strong> and/or <strong>ice</strong> Did it work?"
+    "f_8.f_8_1.hint": "Choose one of: Not at all, Slightly, Moderately, Greatly — or type your own answer."
     "f_8.f_8_2": "<strong>Topical medications</strong> (such as creams, lotions, gel, patches, Bengay, Tiger Balm, Salonpas, Biofreeze, or Lidoderm) Did it work?"
+    "f_8.f_8_2.hint": "Choose one of: Not at all, Slightly, Moderately, Greatly — or type your own answer."
     "f_8.f_8_3": "<strong>TENs unit</strong> device Did it work?"
+    "f_8.f_8_3.hint": "Choose one of: Not at all, Slightly, Moderately, Greatly — or type your own answer."
     "f_8.f_8_4": "<strong>Bracing</strong> Did it work?"
+    "f_8.f_8_4.hint": "Choose one of: Not at all, Slightly, Moderately, Greatly — or type your own answer."
     "f_8.f_8_5": "<strong>Other</strong>: describe other topical treatments or devices you've tried for pain <strong>Other</strong>: describe other topical treatments or devices you've tried for pain"
     "f_8.f_8_6": "I haven't tried any topical treatments or devices for pain. <strong>I haven't tried any topical treatments or devices for pain.</strong>"
     "f_9": "About My Treatments What <strong>lifestyle changes</strong> have you tried for pain?"
     "f_9.f_9_1": "<strong>Exercises</strong> or </strong>stretching</strong> (such as walking, yoga, water aerobics) Did it work?"
+    "f_9.f_9_1.hint": "Choose one of: Not at all, Slightly, Moderately, Greatly — or type your own answer."
     "f_9.f_9_2": "<strong>Diet</strong> or <strong>hydration</strong> (such as an anti-inflammatory diet or drinking enough water) Did it work?"
+    "f_9.f_9_2.hint": "Choose one of: Not at all, Slightly, Moderately, Greatly — or type your own answer."
     "f_9.f_9_3": "<strong>Weight loss</strong> Did it work?"
+    "f_9.f_9_3.hint": "Choose one of: Not at all, Slightly, Moderately, Greatly — or type your own answer."
     "f_9.f_9_4": "<strong>Stress reduction</strong> (such as relaxation, meditation, mindfulness, laughter) Did it work?"
+    "f_9.f_9_4.hint": "Choose one of: Not at all, Slightly, Moderately, Greatly — or type your own answer."
     "f_9.f_9_5": "<strong>Posture</strong> or <strong>ergonomics</strong> Did it work?"
+    "f_9.f_9_5.hint": "Choose one of: Not at all, Slightly, Moderately, Greatly — or type your own answer."
     "f_9.f_9_6": "<strong>Other</strong>: describe other lifestyle changes you've tried for pain  <strong>Other</strong>: describe other lifestyle changes you've tried for pain"
     "f_9.f_9_7": "I haven't tried any lifestyle changes for pain. <strong>I haven't tried any lifestyle changes for pain.</strong>"
     "f_10": "About My Treatments What <strong>alternative treatments</strong> have you tried for pain?"
     "f_10.f_10_1": "<strong>Herbal treatments or supplements</strong> (such as ginseng or kava kava) Did it work?"
+    "f_10.f_10_1.hint": "Choose one of: Not at all, Slightly, Moderately, Greatly — or type your own answer."
     "f_10.f_10_2": "<strong>Aromatherapy</strong> Did it work?"
+    "f_10.f_10_2.hint": "Choose one of: Not at all, Slightly, Moderately, Greatly — or type your own answer."
     "f_10.f_10_3": "<strong>CBD oil</strong> Did it work?"
+    "f_10.f_10_3.hint": "Choose one of: Not at all, Slightly, Moderately, Greatly — or type your own answer."
     "f_10.f_10_4": "<strong>Marijuana</strong> used for medical purposes Did it work?"
+    "f_10.f_10_4.hint": "Choose one of: Not at all, Slightly, Moderately, Greatly — or type your own answer."
     "f_10.f_10_5": "<strong>Other</strong>: describe other alternative treatments you've tried for pain <strong>Other</strong>: describe other alternative treatments you've tried for pain"
     "f_10.f_10_6": "I haven't tried any alternative treatments for pain <strong>I haven't tried any alternative treatments for pain</strong>"
     "f_11": "About My Goals <strong>Activity Goals</strong>: what goals do you have for your daily activities?<br/><br/>Examples: <em>I want to walk my dog daily. I want to continue to play guitar with my son.</em>"
@@ -84,57 +113,57 @@ form mypain_questionnaire_ufl version = "1.0", title = "MyPain Questionnaire" {
   group f_1 {
     label = t("f_1")
     choice f_1_1 {
-      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005_2" = "Crushing", "29695002" = "Throbbing")
+      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005@http://snomed.info/sct" = "Crushing", "29695002" = "Throbbing")
       label = t("f_1.f_1_1")
       render = "select"
     }
     choice f_1_2 {
-      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005_2" = "Crushing", "29695002" = "Throbbing")
+      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005@http://snomed.info/sct" = "Crushing", "29695002" = "Throbbing")
       label = t("f_1.f_1_2")
       render = "select"
     }
     choice f_1_3 {
-      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005_2" = "Crushing", "29695002" = "Throbbing")
+      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005@http://snomed.info/sct" = "Crushing", "29695002" = "Throbbing")
       label = t("f_1.f_1_3")
       render = "select"
     }
     choice f_1_4 {
-      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005_2" = "Crushing", "29695002" = "Throbbing")
+      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005@http://snomed.info/sct" = "Crushing", "29695002" = "Throbbing")
       label = t("f_1.f_1_4")
       render = "select"
     }
     choice f_1_6 {
-      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005_2" = "Crushing", "29695002" = "Throbbing")
+      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005@http://snomed.info/sct" = "Crushing", "29695002" = "Throbbing")
       label = t("f_1.f_1_6")
       render = "select"
     }
     choice f_1_5 {
-      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005_2" = "Crushing", "29695002" = "Throbbing")
+      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005@http://snomed.info/sct" = "Crushing", "29695002" = "Throbbing")
       label = t("f_1.f_1_5")
       render = "select"
     }
     choice f_1_7 {
-      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005_2" = "Crushing", "29695002" = "Throbbing")
+      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005@http://snomed.info/sct" = "Crushing", "29695002" = "Throbbing")
       label = t("f_1.f_1_7")
       render = "select"
     }
     choice f_1_8 {
-      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005_2" = "Crushing", "29695002" = "Throbbing")
+      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005@http://snomed.info/sct" = "Crushing", "29695002" = "Throbbing")
       label = t("f_1.f_1_8")
       render = "select"
     }
     choice f_1_9 {
-      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005_2" = "Crushing", "29695002" = "Throbbing")
+      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005@http://snomed.info/sct" = "Crushing", "29695002" = "Throbbing")
       label = t("f_1.f_1_9")
       render = "select"
     }
     choice f_1_10 {
-      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005_2" = "Crushing", "29695002" = "Throbbing")
+      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005@http://snomed.info/sct" = "Crushing", "29695002" = "Throbbing")
       label = t("f_1.f_1_10")
       render = "select"
     }
     choice f_1_11 {
-      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005_2" = "Crushing", "29695002" = "Throbbing")
+      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005@http://snomed.info/sct" = "Crushing", "29695002" = "Throbbing")
       label = t("f_1.f_1_11")
       render = "select"
     }
@@ -211,28 +240,33 @@ form mypain_questionnaire_ufl version = "1.0", title = "MyPain Questionnaire" {
   group f_5 {
     label = t("f_5")
     field f_5_1 {
-      type = enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+      type = string
       label = t("f_5.f_5_1")
+      hint = t("f_5.f_5_1.hint")
       render = "select"
     }
     field f_5_2 {
-      type = enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+      type = string
       label = t("f_5.f_5_2")
+      hint = t("f_5.f_5_2.hint")
       render = "select"
     }
     field f_5_3 {
-      type = enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+      type = string
       label = t("f_5.f_5_3")
+      hint = t("f_5.f_5_3.hint")
       render = "select"
     }
     field f_5_4 {
-      type = enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+      type = string
       label = t("f_5.f_5_4")
+      hint = t("f_5.f_5_4.hint")
       render = "select"
     }
     field f_5_5 {
-      type = enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+      type = string
       label = t("f_5.f_5_5")
+      hint = t("f_5.f_5_5.hint")
       render = "select"
     }
     field f_5_6 {
@@ -248,33 +282,39 @@ form mypain_questionnaire_ufl version = "1.0", title = "MyPain Questionnaire" {
   group f_6 {
     label = t("f_6")
     field f_6_1 {
-      type = enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+      type = string
       label = t("f_6.f_6_1")
+      hint = t("f_6.f_6_1.hint")
       render = "select"
     }
     field f_6_2 {
-      type = enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+      type = string
       label = t("f_6.f_6_2")
+      hint = t("f_6.f_6_2.hint")
       render = "select"
     }
     field f_6_3 {
-      type = enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+      type = string
       label = t("f_6.f_6_3")
+      hint = t("f_6.f_6_3.hint")
       render = "select"
     }
     field f_6_4 {
-      type = enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+      type = string
       label = t("f_6.f_6_4")
+      hint = t("f_6.f_6_4.hint")
       render = "select"
     }
     field f_6_5 {
-      type = enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+      type = string
       label = t("f_6.f_6_5")
+      hint = t("f_6.f_6_5.hint")
       render = "select"
     }
     field f_6_6 {
-      type = enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+      type = string
       label = t("f_6.f_6_6")
+      hint = t("f_6.f_6_6.hint")
     }
     field f_6_7 {
       type = string
@@ -289,28 +329,33 @@ form mypain_questionnaire_ufl version = "1.0", title = "MyPain Questionnaire" {
   group f_7 {
     label = t("f_7")
     field f_7_1 {
-      type = enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+      type = string
       label = t("f_7.f_7_1")
+      hint = t("f_7.f_7_1.hint")
       render = "select"
     }
     field f_7_2 {
-      type = enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+      type = string
       label = t("f_7.f_7_2")
+      hint = t("f_7.f_7_2.hint")
       render = "select"
     }
     field f_7_3 {
-      type = enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+      type = string
       label = t("f_7.f_7_3")
+      hint = t("f_7.f_7_3.hint")
       render = "select"
     }
     field f_7_4 {
-      type = enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+      type = string
       label = t("f_7.f_7_4")
+      hint = t("f_7.f_7_4.hint")
       render = "select"
     }
     field f_7_5 {
-      type = enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+      type = string
       label = t("f_7.f_7_5")
+      hint = t("f_7.f_7_5.hint")
       render = "select"
     }
     field f_7_6 {
@@ -326,23 +371,27 @@ form mypain_questionnaire_ufl version = "1.0", title = "MyPain Questionnaire" {
   group f_8 {
     label = t("f_8")
     field f_8_1 {
-      type = enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+      type = string
       label = t("f_8.f_8_1")
+      hint = t("f_8.f_8_1.hint")
       render = "select"
     }
     field f_8_2 {
-      type = enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+      type = string
       label = t("f_8.f_8_2")
+      hint = t("f_8.f_8_2.hint")
       render = "select"
     }
     field f_8_3 {
-      type = enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+      type = string
       label = t("f_8.f_8_3")
+      hint = t("f_8.f_8_3.hint")
       render = "select"
     }
     field f_8_4 {
-      type = enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+      type = string
       label = t("f_8.f_8_4")
+      hint = t("f_8.f_8_4.hint")
       render = "select"
     }
     field f_8_5 {
@@ -358,28 +407,33 @@ form mypain_questionnaire_ufl version = "1.0", title = "MyPain Questionnaire" {
   group f_9 {
     label = t("f_9")
     field f_9_1 {
-      type = enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+      type = string
       label = t("f_9.f_9_1")
+      hint = t("f_9.f_9_1.hint")
       render = "select"
     }
     field f_9_2 {
-      type = enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+      type = string
       label = t("f_9.f_9_2")
+      hint = t("f_9.f_9_2.hint")
       render = "select"
     }
     field f_9_3 {
-      type = enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+      type = string
       label = t("f_9.f_9_3")
+      hint = t("f_9.f_9_3.hint")
       render = "select"
     }
     field f_9_4 {
-      type = enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+      type = string
       label = t("f_9.f_9_4")
+      hint = t("f_9.f_9_4.hint")
       render = "select"
     }
     field f_9_5 {
-      type = enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+      type = string
       label = t("f_9.f_9_5")
+      hint = t("f_9.f_9_5.hint")
       render = "select"
     }
     field f_9_6 {
@@ -395,23 +449,27 @@ form mypain_questionnaire_ufl version = "1.0", title = "MyPain Questionnaire" {
   group f_10 {
     label = t("f_10")
     field f_10_1 {
-      type = enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+      type = string
       label = t("f_10.f_10_1")
+      hint = t("f_10.f_10_1.hint")
       render = "select"
     }
     field f_10_2 {
-      type = enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+      type = string
       label = t("f_10.f_10_2")
+      hint = t("f_10.f_10_2.hint")
       render = "select"
     }
     field f_10_3 {
-      type = enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+      type = string
       label = t("f_10.f_10_3")
+      hint = t("f_10.f_10_3.hint")
       render = "select"
     }
     field f_10_4 {
-      type = enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+      type = string
       label = t("f_10.f_10_4")
+      hint = t("f_10.f_10_4.hint")
       render = "select"
     }
     field f_10_5 {
@@ -435,17 +493,17 @@ form mypain_questionnaire_ufl version = "1.0", title = "MyPain Questionnaire" {
     render = "textarea"
   }
   output {
-    f_1.f_1_1: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005_2" = "Crushing", "29695002" = "Throbbing")
-    f_1.f_1_2: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005_2" = "Crushing", "29695002" = "Throbbing")
-    f_1.f_1_3: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005_2" = "Crushing", "29695002" = "Throbbing")
-    f_1.f_1_4: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005_2" = "Crushing", "29695002" = "Throbbing")
-    f_1.f_1_6: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005_2" = "Crushing", "29695002" = "Throbbing")
-    f_1.f_1_5: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005_2" = "Crushing", "29695002" = "Throbbing")
-    f_1.f_1_7: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005_2" = "Crushing", "29695002" = "Throbbing")
-    f_1.f_1_8: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005_2" = "Crushing", "29695002" = "Throbbing")
-    f_1.f_1_9: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005_2" = "Crushing", "29695002" = "Throbbing")
-    f_1.f_1_10: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005_2" = "Crushing", "29695002" = "Throbbing")
-    f_1.f_1_11: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005_2" = "Crushing", "29695002" = "Throbbing")
+    f_1.f_1_1: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005@http://snomed.info/sct" = "Crushing", "29695002" = "Throbbing")
+    f_1.f_1_2: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005@http://snomed.info/sct" = "Crushing", "29695002" = "Throbbing")
+    f_1.f_1_3: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005@http://snomed.info/sct" = "Crushing", "29695002" = "Throbbing")
+    f_1.f_1_4: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005@http://snomed.info/sct" = "Crushing", "29695002" = "Throbbing")
+    f_1.f_1_6: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005@http://snomed.info/sct" = "Crushing", "29695002" = "Throbbing")
+    f_1.f_1_5: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005@http://snomed.info/sct" = "Crushing", "29695002" = "Throbbing")
+    f_1.f_1_7: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005@http://snomed.info/sct" = "Crushing", "29695002" = "Throbbing")
+    f_1.f_1_8: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005@http://snomed.info/sct" = "Crushing", "29695002" = "Throbbing")
+    f_1.f_1_9: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005@http://snomed.info/sct" = "Crushing", "29695002" = "Throbbing")
+    f_1.f_1_10: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005@http://snomed.info/sct" = "Crushing", "29695002" = "Throbbing")
+    f_1.f_1_11: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "279093005" = "Cramping", "279093005@http://snomed.info/sct" = "Crushing", "29695002" = "Throbbing")
     f_1.f_1_12: string
     f_2.f_2_1: enum("LA13879-4" = "Had no pain", "LA6752-5" = "Mild", "LA6751-7" = "Moderate", "LA6750-9" = "Severe", "LA13958-6" = "Very Severe")
     f_2.f_2_2: enum("LA13879-4" = "Had no pain", "LA6752-5" = "Mild", "LA6751-7" = "Moderate", "LA6750-9" = "Severe", "LA13958-6" = "Very Severe")
@@ -458,45 +516,45 @@ form mypain_questionnaire_ufl version = "1.0", title = "MyPain Questionnaire" {
     f_4.f_4_2: enum("LA6568-5" = "Not at all", "LA13863-8" = "A little bit", "LA13909-9" = "Somewhat", "LA13902-4" = "Quite a bit", "LA13914-9" = "Very much")
     f_4.f_4_3: enum("LA6568-5" = "Not at all", "LA13863-8" = "A little bit", "LA13909-9" = "Somewhat", "LA13902-4" = "Quite a bit", "LA13914-9" = "Very much")
     f_4.f_4_4: enum("LA6568-5" = "Not at all", "LA13863-8" = "A little bit", "LA13909-9" = "Somewhat", "LA13902-4" = "Quite a bit", "LA13914-9" = "Very much")
-    f_5.f_5_1: enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
-    f_5.f_5_2: enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
-    f_5.f_5_3: enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
-    f_5.f_5_4: enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
-    f_5.f_5_5: enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+    f_5.f_5_1: string
+    f_5.f_5_2: string
+    f_5.f_5_3: string
+    f_5.f_5_4: string
+    f_5.f_5_5: string
     f_5.f_5_6: string
     f_5.f_5_7: boolean
-    f_6.f_6_1: enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
-    f_6.f_6_2: enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
-    f_6.f_6_3: enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
-    f_6.f_6_4: enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
-    f_6.f_6_5: enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
-    f_6.f_6_6: enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+    f_6.f_6_1: string
+    f_6.f_6_2: string
+    f_6.f_6_3: string
+    f_6.f_6_4: string
+    f_6.f_6_5: string
+    f_6.f_6_6: string
     f_6.f_6_7: string
     f_6.f_6_8: boolean
-    f_7.f_7_1: enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
-    f_7.f_7_2: enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
-    f_7.f_7_3: enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
-    f_7.f_7_4: enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
-    f_7.f_7_5: enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+    f_7.f_7_1: string
+    f_7.f_7_2: string
+    f_7.f_7_3: string
+    f_7.f_7_4: string
+    f_7.f_7_5: string
     f_7.f_7_6: string
     f_7.f_7_7: boolean
-    f_8.f_8_1: enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
-    f_8.f_8_2: enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
-    f_8.f_8_3: enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
-    f_8.f_8_4: enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+    f_8.f_8_1: string
+    f_8.f_8_2: string
+    f_8.f_8_3: string
+    f_8.f_8_4: string
     f_8.f_8_5: string
     f_8.f_8_6: boolean
-    f_9.f_9_1: enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
-    f_9.f_9_2: enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
-    f_9.f_9_3: enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
-    f_9.f_9_4: enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
-    f_9.f_9_5: enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+    f_9.f_9_1: string
+    f_9.f_9_2: string
+    f_9.f_9_3: string
+    f_9.f_9_4: string
+    f_9.f_9_5: string
     f_9.f_9_6: string
     f_9.f_9_7: boolean
-    f_10.f_10_1: enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
-    f_10.f_10_2: enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
-    f_10.f_10_3: enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
-    f_10.f_10_4: enum("mpqr-1019" = "Not at all", "mpqr-1020" = "Slightly", "mpqr-1021" = "Moderately", "mpqr-1022" = "Greatly")
+    f_10.f_10_1: string
+    f_10.f_10_2: string
+    f_10.f_10_3: string
+    f_10.f_10_4: string
     f_10.f_10_5: string
     f_10.f_10_6: boolean
     f_11: string
