@@ -274,6 +274,14 @@ describe('the absence tests (Spec-6.15, Spec-6.16)', () => {
     expect(evaluate(is('absent', id('name')))).toBe(false);
   });
 
+  it('treats both absences as empty (Spec-6.15, Spec-6.16)', () => {
+    expect(evaluate(is('empty', id('missing')))).toBe(true);
+    expect(evaluate(is('empty', lit('inapplicable', 'inapplicable')))).toBe(true);
+    expect(evaluate(call('isEmpty', id('missing')))).toBe(true);
+    expect(evaluate(call('isEmpty', lit('inapplicable', 'inapplicable')))).toBe(true);
+    expect(evaluate(call('isEmpty', id('name')))).toBe(false);
+  });
+
   it('treats an empty string as known but empty', () => {
     expect(evaluate(is('known', lit('string', '""', '')))).toBe(true);
     expect(evaluate(is('empty', lit('string', '""', '')))).toBe(true);

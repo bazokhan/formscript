@@ -46,6 +46,17 @@ normative text.
 
 ## Revision history
 
+### r14 — 2026-10-25
+
+Two gaps found by comparing the output documents of two independent runtimes over
+the whole corpus. Neither was about the engine: one was about how a path is read,
+and one was about the wire form of a moment.
+
+| # | Change | Reason |
+|---|---|---|
+| 1 | §6: new Spec-6.55 added at the end of §6 | the specification never said how a path of more than one segment is read. One runtime resolved every segment by declaration, so `repeat.items.name` read the first element of the repeat; the other read the segments as members of the value, so the same path read nothing. The same form therefore meant two different things, and the corpus depends on the second reading |
+| 2 | §4: new Spec-4.46 added at the end of §4 | nothing said how a `date` or a `datetime` value reaches the output document, so two runtimes could have written the same instant in two different strings and produced different output documents from the same form |
+
 ### r13 — 2026-10-25
 
 A gap found by running the corpus through the engine with every field answered.
@@ -1193,6 +1204,20 @@ JSON string. A `repeat` with no elements projects an empty array.
 > have produced different output documents from the same form, and the numbers
 > inside a projected repeat had no specified wire form.
 
+**Spec-4.46 (dates and datetimes on the wire).** A `date` or a `datetime` value
+MUST be serialised as a string in RFC 3339 form. A `date` is serialised as
+`YYYY-MM-DD`. A `datetime` that the runtime computed — a **moment**, such as the
+result of `now()` or `today()` — MUST be serialised in UTC with exactly three
+fractional digits, `YYYY-MM-DDTHH:MM:SS.sssZ`; a runtime MUST NOT omit them,
+because the output document is compared byte for byte (Spec-15.6). A `date` or
+`datetime` that was entered as text is serialised as that text.
+
+> **Rationale.** Both forms are RFC 3339 and denote the same instant, and which
+> one appears is a property of the document rather than of the runtime: a value
+> that was typed keeps its text, and a computed moment has one canonical form.
+> Two implementations that follow this rule produce the same output document from
+> the same form, which is what Spec-15.6 asks of them.
+
 
 ---
 
@@ -2182,6 +2207,25 @@ then evaluates to the error value.
 > repeat the question has no answer, and the error value is the same treatment
 > `self` receives in a context that does not define it (Spec-6.24): saying
 > that it cannot be answered is better than answering `1`.
+
+**Spec-6.55 (how a path is read).** A path is read in two parts. The **first**
+segment names a declaration: it is resolved in the lexical scope chain
+(Spec-6.20) and yields that declaration's **value**. Every **further** segment
+names a member of the value the segment before it yielded: `contact.email`
+reads the member `email` of the value of `contact`, and
+`household.members[0].name` reads the member `name` of the first element of the
+value of `household.members`. A runtime MUST NOT resolve a segment after the
+first to a declaration. A path that names a field inside a `repeat` without
+indexing the element reads no member, and yields `null`, because the value of a
+`repeat` is an array and an array has no member named after one of the fields it
+holds.
+
+> **Rationale.** A path is a way of reading a *value*, not a way of naming a
+> declaration: the same path may read a different value in a different form, and
+> the output document is a value. Resolving the later segments by declaration
+> would also make a path into a `repeat` silently read one particular element —
+> the first — when the author wrote no index, and "the first row" is a question
+> only the author can answer.
 
 
 ---
