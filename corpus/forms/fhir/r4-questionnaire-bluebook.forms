@@ -39,9 +39,11 @@ form bb version = "1.0", title = "NSW Government My Personal Health Record" {
         type = number
         label = t("birthDetails.neonatalInformation.birthLength")
       }
-      group vitaminKgiven {
+      field vitaminKgiven {
+        type = enum("INJECTION" = "INJECTION", "INTRAVENOUS" = "INTRAVENOUS", "ORAL" = "ORAL")
         label = t("birthDetails.neonatalInformation.vitaminKgiven")
         group vitaminKgivenDoses {
+          when = !isEmpty(birthDetails.neonatalInformation.vitaminKgiven)
           field vitaminiKDose1 {
             type = datetime
             label = t("birthDetails.neonatalInformation.vitaminKgiven.vitaminKgivenDoses.vitaminiKDose1")
@@ -52,7 +54,8 @@ form bb version = "1.0", title = "NSW Government My Personal Health Record" {
           }
         }
       }
-      group hepBgiven {
+      field hepBgiven {
+        type = boolean
         label = t("birthDetails.neonatalInformation.hepBgiven")
         field hepBgivenDate {
           type = date
@@ -72,7 +75,9 @@ form bb version = "1.0", title = "NSW Government My Personal Health Record" {
     birthDetails.neonatalInformation.birthLength: number
     birthDetails.neonatalInformation.vitaminKgiven.vitaminKgivenDoses.vitaminiKDose1: datetime
     birthDetails.neonatalInformation.vitaminKgiven.vitaminKgivenDoses.vitaminiKDose2: datetime
+    birthDetails.neonatalInformation.vitaminKgiven: enum("INJECTION" = "INJECTION", "INTRAVENOUS" = "INTRAVENOUS", "ORAL" = "ORAL")
     birthDetails.neonatalInformation.hepBgiven.hepBgivenDate: date
+    birthDetails.neonatalInformation.hepBgiven: boolean
     birthDetails.neonatalInformation.abnormalitiesAtBirth: string
   }
 }

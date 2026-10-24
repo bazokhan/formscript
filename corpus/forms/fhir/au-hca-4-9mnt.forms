@@ -89,7 +89,8 @@ form hca_4_9mnth_q_en_s1 version = "1.0", title = "Health Check Assessment 4-9 W
   }
   group f_4 {
     label = t("f_4")
-    group f_4_1 {
+    field f_4_1 {
+      type = string
       field f_4_1_1 {
         type = string
         label = t("f_4.f_4_1.f_4_1_1")
@@ -108,7 +109,8 @@ form hca_4_9mnth_q_en_s1 version = "1.0", title = "Health Check Assessment 4-9 W
   }
   group f_5 {
     label = t("f_5")
-    group f_5_1 {
+    field f_5_1 {
+      type = string
       field f_5_1_1 {
         type = string
         label = t("f_5.f_5_1.f_5_1_1")
@@ -127,7 +129,8 @@ form hca_4_9mnth_q_en_s1 version = "1.0", title = "Health Check Assessment 4-9 W
   }
   group f_6 {
     label = t("f_6")
-    group f_6_1 {
+    field f_6_1 {
+      type = string
       field f_6_1_1 {
         type = string
         label = t("f_6.f_6_1.f_6_1_1")
@@ -145,7 +148,8 @@ form hca_4_9mnth_q_en_s1 version = "1.0", title = "Health Check Assessment 4-9 W
   }
   group f_7 {
     label = t("f_7")
-    group f_7_1 {
+    field f_7_1 {
+      type = string
       field f_7_1_1 {
         type = string
         label = t("f_7.f_7_1.f_7_1_1")
@@ -197,7 +201,8 @@ form hca_4_9mnth_q_en_s1 version = "1.0", title = "Health Check Assessment 4-9 W
   }
   group f_10 {
     label = t("f_10")
-    group f_10_1 {
+    field f_10_1 {
+      type = string
       field f_10_1_1 {
         type = string
         label = t("f_10.f_10_1.f_10_1_1")
@@ -230,7 +235,8 @@ form hca_4_9mnth_q_en_s1 version = "1.0", title = "Health Check Assessment 4-9 W
   }
   group f_12 {
     label = t("f_12")
-    group f_12_1 {
+    field f_12_1 {
+      type = string
       field f_12_1_1 {
         type = string
         label = t("f_12.f_12_1.f_12_1_1")
@@ -244,7 +250,8 @@ form hca_4_9mnth_q_en_s1 version = "1.0", title = "Health Check Assessment 4-9 W
   }
   group f_13 {
     label = t("f_13")
-    group f_13_1 {
+    field f_13_1 {
+      type = string
       field f_13_1_1 {
         type = string
         label = t("f_13.f_13_1.f_13_1_1")
@@ -258,7 +265,8 @@ form hca_4_9mnth_q_en_s1 version = "1.0", title = "Health Check Assessment 4-9 W
   }
   group f_14 {
     label = t("f_14")
-    group f_14_1 {
+    field f_14_1 {
+      type = string
       field f_14_1_1 {
         type = string
         label = t("f_14.f_14_1.f_14_1_1")
@@ -272,7 +280,8 @@ form hca_4_9mnth_q_en_s1 version = "1.0", title = "Health Check Assessment 4-9 W
   }
   group f_15 {
     label = t("f_15")
-    group f_15_1 {
+    field f_15_1 {
+      type = string
       field f_15_1_1 {
         type = string
         label = t("f_15.f_15_1.f_15_1_1")
@@ -375,14 +384,18 @@ form hca_4_9mnth_q_en_s1 version = "1.0", title = "Health Check Assessment 4-9 W
     f_4.f_4_1.f_4_1_1: string
     f_4.f_4_1.f_4_1_2: string
     f_4.f_4_1.f_4_1_3: string
+    f_4.f_4_1: string
     f_5.f_5_1.f_5_1_1: string
     f_5.f_5_1.f_5_1_2: string
     f_5.f_5_1.f_5_1_3: string
+    f_5.f_5_1: string
     f_6.f_6_1.f_6_1_1: string
     f_6.f_6_1.f_6_1_2: string
     f_6.f_6_1.f_6_1_3: string
+    f_6.f_6_1: string
     f_7.f_7_1.f_7_1_1: string
     f_7.f_7_1.f_7_1_2: string
+    f_7.f_7_1: string
     f_8.f_8_1.f_8_1_1: string
     f_8.f_8_1.f_8_1_2: string
     f_8.f_8_1.f_8_1_3: string
@@ -391,17 +404,22 @@ form hca_4_9mnth_q_en_s1 version = "1.0", title = "Health Check Assessment 4-9 W
     f_9.f_9_1.f_9_1_3: string
     f_10.f_10_1.f_10_1_1: string
     f_10.f_10_1.f_10_1_2: string
+    f_10.f_10_1: string
     f_11.f_11_1.f_11_1_1: string
     f_11.f_11_1.f_11_1_2: string
     f_11.f_11_1.f_11_1_3: string
     f_12.f_12_1.f_12_1_1: string
     f_12.f_12_1.f_12_1_2: string
+    f_12.f_12_1: string
     f_13.f_13_1.f_13_1_1: string
     f_13.f_13_1.f_13_1_2: string
+    f_13.f_13_1: string
     f_14.f_14_1.f_14_1_1: string
     f_14.f_14_1.f_14_1_2: string
+    f_14.f_14_1: string
     f_15.f_15_1.f_15_1_1: string
     f_15.f_15_1.f_15_1_2: string
+    f_15.f_15_1: string
     f_16: string
     f_18.f_18_1.f_18_1_1: string
     f_18.f_18_1.f_18_1_2: string

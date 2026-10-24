@@ -22,10 +22,41 @@ export interface BuiltinContext {
 
 export type Builtin = (args: readonly unknown[]) => unknown;
 
+/**
+ * The builtins that handle absence themselves (Spec-6.28). Every other builtin
+ * is strict (Spec-6.8), so the evaluator propagates an absent argument as
+ * absence instead of dispatching to it.
+ */
+export const ABSENCE_AWARE_BUILTINS: ReadonlySet<string> = new Set([
+  'isEmpty',
+  'isUnknown',
+  'isInapplicable',
+  'isAbsent',
+  'isKnown',
+  'typeOf',
+  'coalesce',
+  'ifNull',
+  'iif',
+  'orDefault',
+  'filledFields',
+  'isActive',
+  'shadow',
+  'isOverridden',
+  'count',
+  't',
+  'formatDate',
+  'formatMoney',
+]);
+
 const DAY = 86_400_000;
 
 function strictString(value: unknown): string | null {
   return typeof value === 'string' ? value : null;
+}
+
+/** Whether a value is one of the two absences (Spec-5.23). */
+function isAbsentValue(value: unknown): boolean {
+  return value === UNKNOWN || value === INAPPLICABLE;
 }
 
 /** A numeric argument of the data plane, as a decimal (Spec-5.28). */
@@ -541,7 +572,11 @@ export function builtinsFor(context: BuiltinContext): Record<string, Builtin> {
     },
     count: (args) => {
       const array = strictArray(args[0]);
-      if (array === null) return ERROR;
+      if (array === null) {
+        // Absence-aware (Spec-6.28): an absent collection has no elements.
+        if (args[0] === UNKNOWN || args[0] === INAPPLICABLE) return Decimal.ZERO;
+        return ERROR;
+      }
       return Decimal.fromInt(BigInt(array.length));
     },
     sum: (args) => {
@@ -560,18 +595,22 @@ export function builtinsFor(context: BuiltinContext): Record<string, Builtin> {
 
     /* PRESENTATION */
     t: (args) => {
+      if (isAbsentValue(args[0])) return '';
       const key = strictString(args[0]);
       if (key === null) return ERROR;
-      const text = context.text?.(key, args.slice(1));
+      const substitutions = args.slice(1).map((arg) => (isAbsentValue(arg) ? '' : arg));
+      const text = context.text?.(key, substitutions);
       return text ?? '';
     },
     formatDate: (args) => {
+      if (isAbsentValue(args[0]) || isAbsentValue(args[1])) return '';
       const date = strictDate(args[0]);
       const pattern = strictString(args[1]);
       if (date === null || pattern === null) return ERROR;
       return formatDate(date, pattern);
     },
     formatMoney: (args) => {
+      if (isAbsentValue(args[0]) || isAbsentValue(args[1])) return '';
       const amount = decimalValue(args[0]);
       const currency = strictString(args[1]);
       if (amount === null || currency === null) return ERROR;

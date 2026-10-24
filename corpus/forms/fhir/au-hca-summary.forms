@@ -23,8 +23,8 @@ form hca_sum_nsw_q_en_s1 version = "1.0", title = "Health Check Summary" {
   }
   repeat f_8 {
     label = t("f_8")
-    max = 100
-    group f_8_1 {
+    field f_8_1 {
+      type = string
       field f_8_1_1 {
         type = string
       }
@@ -36,8 +36,8 @@ form hca_sum_nsw_q_en_s1 version = "1.0", title = "Health Check Summary" {
   }
   repeat f_7 {
     label = t("f_7")
-    max = 100
-    group f_7_1 {
+    field f_7_1 {
+      type = string
       field f_7_1_1 {
         type = string
       }
@@ -49,8 +49,8 @@ form hca_sum_nsw_q_en_s1 version = "1.0", title = "Health Check Summary" {
   }
   repeat f_6 {
     label = t("f_6")
-    max = 100
-    group f_6_1 {
+    field f_6_1 {
+      type = string
       field f_6_1_1 {
         type = string
       }
@@ -62,8 +62,8 @@ form hca_sum_nsw_q_en_s1 version = "1.0", title = "Health Check Summary" {
   }
   repeat f_5 {
     label = t("f_5")
-    max = 100
-    group f_5_1 {
+    field f_5_1 {
+      type = string
       field f_5_1_1 {
         type = string
       }
@@ -75,8 +75,8 @@ form hca_sum_nsw_q_en_s1 version = "1.0", title = "Health Check Summary" {
   }
   repeat f_4 {
     label = t("f_4")
-    max = 100
-    group f_4_1 {
+    field f_4_1 {
+      type = string
       field f_4_1_1 {
         type = string
       }
@@ -88,8 +88,8 @@ form hca_sum_nsw_q_en_s1 version = "1.0", title = "Health Check Summary" {
   }
   repeat f_3 {
     label = t("f_3")
-    max = 100
-    group f_3_1 {
+    field f_3_1 {
+      type = string
       field f_3_1_1 {
         type = string
       }
@@ -101,8 +101,8 @@ form hca_sum_nsw_q_en_s1 version = "1.0", title = "Health Check Summary" {
   }
   repeat f_2 {
     label = t("f_2")
-    max = 100
-    group f_2_1 {
+    field f_2_1 {
+      type = string
       field f_2_1_1 {
         type = string
       }
@@ -114,8 +114,8 @@ form hca_sum_nsw_q_en_s1 version = "1.0", title = "Health Check Summary" {
   }
   repeat f_1 {
     label = t("f_1")
-    max = 100
-    group f_1_1 {
+    field f_1_1 {
+      type = string
       field f_1_1_1 {
         type = string
       }
@@ -128,27 +128,35 @@ form hca_sum_nsw_q_en_s1 version = "1.0", title = "Health Check Summary" {
   output {
     f_8.f_8_1.f_8_1_1: string
     f_8.f_8_1.f_8_1_2: string
+    f_8.f_8_1: string
     f_8: array
     f_7.f_7_1.f_7_1_1: string
     f_7.f_7_1.f_7_1_2: string
+    f_7.f_7_1: string
     f_7: array
     f_6.f_6_1.f_6_1_1: string
     f_6.f_6_1.f_6_1_2: string
+    f_6.f_6_1: string
     f_6: array
     f_5.f_5_1.f_5_1_1: string
     f_5.f_5_1.f_5_1_2: string
+    f_5.f_5_1: string
     f_5: array
     f_4.f_4_1.f_4_1_1: string
     f_4.f_4_1.f_4_1_2: string
+    f_4.f_4_1: string
     f_4: array
     f_3.f_3_1.f_3_1_1: string
     f_3.f_3_1.f_3_1_2: string
+    f_3.f_3_1: string
     f_3: array
     f_2.f_2_1.f_2_1_1: string
     f_2.f_2_1.f_2_1_2: string
+    f_2.f_2_1: string
     f_2: array
     f_1.f_1_1.f_1_1_1: string
     f_1.f_1_1.f_1_1_2: string
+    f_1.f_1_1: string
     f_1: array
   }
 }

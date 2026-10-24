@@ -4,5 +4,5 @@ export { ERROR, isError, truthOf, valueOfTruth, strictEquals, compareValues, toD
 export type { FormValue, Truth } from './value.js';
 export { and, or, negate, dominantAbsence } from './logic.js';
 export type { LogicOutcome } from './logic.js';
-export { builtinsFor, BUILTIN_NAMES } from './builtins.js';
+export { ABSENCE_AWARE_BUILTINS, builtinsFor, BUILTIN_NAMES } from './builtins.js';
 export type { Builtin, BuiltinContext } from './builtins.js';

@@ -6,7 +6,7 @@ import type {
   SourceSpan,
   TypeRef,
 } from '@formscript/ast';
-import { typeRefToDescriptor, type TypeDescriptor } from '@formscript/types';
+import { typeRefToDescriptor, type TypeDescriptor, DEFAULT_REPEAT_MAX } from '@formscript/types';
 
 export type DeclarationKind =
   | 'field'
@@ -175,7 +175,10 @@ export function buildScopes(document: Document): ScopeResult {
           path,
           span: statement.span,
           type: declaredType(statement.body),
-          max: kind === 'repeat' ? literalNumber(attributeValue(statement.body, 'max')) : null,
+          max:
+            kind === 'repeat'
+              ? (literalNumber(attributeValue(statement.body, 'max')) ?? DEFAULT_REPEAT_MAX)
+              : null,
           children: [],
           scope: childScope,
         };

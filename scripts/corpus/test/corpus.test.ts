@@ -191,7 +191,7 @@ describe('the replayed answer set', () => {
       gaps: readonly { code: string; linkId: string }[];
     };
     expect(replay.answersLost).toBe(replay.answersRead - replay.answersCarried);
-    expect(replay.gaps.length).toBeGreaterThan(0);
+    expect(replay.gaps.length).toBe(replay.answersLost);
     for (const gap of replay.gaps) {
       expect(gap.code).toMatch(/^REPLAY-[A-Z-]+$/);
       expect(gap.linkId.length).toBeGreaterThan(0);

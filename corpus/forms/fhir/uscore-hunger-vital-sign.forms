@@ -17,7 +17,8 @@ form hunger_vital_sign_example version = "1.0", title = "Hunger Vital Sign Examp
     type = enum("LA28397-0" = "Often true", "LA6729-3" = "Sometimes true", "LA28398-8" = "Never true", "LA15775-2" = "Don't know/refused")
     label = t("_88123_5")
   }
-  group _88124_3 {
+  field _88124_3 {
+    type = enum("LA19952-3" = "At risk", "LA19983-8" = "No risk")
     label = t("_88124_3")
     section _88124_3_help {
       label = t("_88124_3._88124_3_help")
@@ -26,5 +27,6 @@ form hunger_vital_sign_example version = "1.0", title = "Hunger Vital Sign Examp
   output {
     _88122_7: enum("LA28397-0" = "Often true", "LA6729-3" = "Sometimes true", "LA28398-8" = "Never true", "LA15775-2" = "Don't know/refused")
     _88123_5: enum("LA28397-0" = "Often true", "LA6729-3" = "Sometimes true", "LA28398-8" = "Never true", "LA15775-2" = "Don't know/refused")
+    _88124_3: enum("LA19952-3" = "At risk", "LA19983-8" = "No risk")
   }
 }

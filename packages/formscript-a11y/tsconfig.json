@@ -7,6 +7,9 @@
     "paths": {
       "@formscript/ast": [
         "../formscript-ast/src/index.ts"
+      ],
+      "@formscript/types": [
+        "../formscript-types/src/index.ts"
       ]
     }
   },
@@ -16,6 +19,9 @@
   "references": [
     {
       "path": "../formscript-ast"
+    },
+    {
+      "path": "../formscript-types"
     }
   ]
 }

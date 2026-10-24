@@ -17,7 +17,8 @@ form antenatal_visit_nextvst_progresnts_q_en_s1 version = "1.0", title = "Progre
   }
   group f_2 {
     label = t("f_2")
-    group f_2_1 {
+    field f_2_1 {
+      type = string
       field f_2_1_1 {
         type = string
         label = t("f_2.f_2_1.f_2_1_1")
@@ -40,6 +41,7 @@ form antenatal_visit_nextvst_progresnts_q_en_s1 version = "1.0", title = "Progre
     f_1: string
     f_2.f_2_1.f_2_1_1: string
     f_2.f_2_1.f_2_1_2: datetime
+    f_2.f_2_1: string
     f_3: datetime
     f_4: string
   }

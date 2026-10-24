@@ -188,7 +188,13 @@ export class Engine {
   stateOf(path: readonly string[]): FieldRuntime | null {
     const target = this.targetOf(path);
     if (!target) return null;
-    return this.state.get(target.entity.key, target.index);
+    const runtime = this.state.get(target.entity.key, target.index);
+    // The state holds the entity's own gate; the applicability a caller sees is
+    // the effective one, which also accounts for the enclosing entities (Spec-8.2).
+    const applicability = this.isApplicable(target.entity, target.index)
+      ? 'applicable'
+      : 'inapplicable';
+    return runtime.applicability === applicability ? runtime : { ...runtime, applicability };
   }
 
   /** The choice set of a field, materialised from its `options` or from its source (Spec-4.26). */
@@ -852,7 +858,7 @@ export class Engine {
             state: {
               content: runtime.content,
               touched: runtime.touched,
-              applicability: runtime.applicability,
+              applicability: this.isApplicable(entity, index) ? 'applicable' : 'inapplicable',
             },
             value: this.readValue(entity, index),
             constraints: entity.constraints,
@@ -1154,7 +1160,7 @@ export class Engine {
           index,
           content: runtime.content,
           touched: runtime.touched,
-          applicability: runtime.applicability,
+          applicability: this.isApplicable(entity, index) ? 'applicable' : 'inapplicable',
           source: runtime.source,
           value: serializeValue(runtime.value),
         });
@@ -1210,7 +1216,11 @@ export class Engine {
       this.state.set(entity.key, field.index, {
         content: field.content,
         touched: field.touched,
-        applicability: field.applicability,
+        // The snapshot holds the effective applicability (Spec-8.2). Only an
+        // entity with a gate of its own stores one; for every other entity the
+        // effective value follows the enclosing chain, and the chain is read
+        // from the state.
+        applicability: entity.when ? field.applicability : 'applicable',
         value: deserializeValue(field.value, entity.type),
         raw: null,
         source: field.source,

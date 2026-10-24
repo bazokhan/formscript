@@ -17,14 +17,18 @@ form TAPS version = "1.0", title = "Tobacco, Alcohol, Prescription medications, 
     label = t("_96842_0")
     render = "select"
   }
-  group _88037_7 {
+  field _88037_7 {
+    type = enum("LA18934-2" = "Daily or almost daily", "LA18891-4" = "Weekly", "LA18876-5" = "Monthly", "LA18933-4" = "Less than monthly", "LA6270-8" = "Never")
     label = t("_88037_7")
+    render = "select"
     section _88037_7_help {
       label = t("_88037_7._88037_7_help")
     }
   }
-  group _75889_6 {
+  field _75889_6 {
+    type = enum("LA18934-2" = "Daily or almost daily", "LA18891-4" = "Weekly", "LA18876-5" = "Monthly", "LA18933-4" = "Less than monthly", "LA6270-8" = "Never")
     label = t("_75889_6")
+    render = "select"
     section _75889_6_help {
       label = t("_75889_6._75889_6_help")
     }
@@ -40,6 +44,8 @@ form TAPS version = "1.0", title = "Tobacco, Alcohol, Prescription medications, 
   }
   output {
     _96842_0: enum("LA18934-2" = "Daily or almost daily", "LA18891-4" = "Weekly", "LA18876-5" = "Monthly", "LA18933-4" = "Less than monthly", "LA6270-8" = "Never")
+    _88037_7: enum("LA18934-2" = "Daily or almost daily", "LA18891-4" = "Weekly", "LA18876-5" = "Monthly", "LA18933-4" = "Less than monthly", "LA6270-8" = "Never")
+    _75889_6: enum("LA18934-2" = "Daily or almost daily", "LA18891-4" = "Weekly", "LA18876-5" = "Monthly", "LA18933-4" = "Less than monthly", "LA6270-8" = "Never")
     _96843_8: enum("LA18934-2" = "Daily or almost daily", "LA18891-4" = "Weekly", "LA18876-5" = "Monthly", "LA18933-4" = "Less than monthly", "LA6270-8" = "Never")
     _96844_6: string
   }

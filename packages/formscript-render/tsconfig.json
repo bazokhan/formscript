@@ -11,6 +11,9 @@
   "references": [
     {
       "path": "../formscript-ast"
+    },
+    {
+      "path": "../formscript-types"
     }
   ]
 }

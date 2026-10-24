@@ -108,8 +108,18 @@ describe('properties (Spec-2.3 items 7 and 10)', () => {
     expect(codesOf(`${FORM} field x { label = "X" } }`)).toContain('E-PROP-07');
   });
 
-  it('reports a missing max on a repeat', () => {
-    expect(codesOf(`${FORM} repeat r { min = 1 } }`)).toContain('E-PROP-07');
+  it('accepts a repeat with no max, whose default maximum is 100 (Spec-7.9)', () => {
+    expect(codesOf(`${FORM} repeat r { min = 1 } }`)).toEqual([]);
+  });
+
+  it('reports a hidden property whose value is not a boolean literal (Spec-8.32)', () => {
+    expect(codesOf(`${FORM} field x { type = string, hidden = "yes" } }`)).toContain(
+      'E-PROP-08',
+    );
+  });
+
+  it('accepts a hidden property whose value is a boolean literal', () => {
+    expect(codesOf(`${FORM} field x { type = string, hidden = true } }`)).toEqual([]);
   });
 });
 

@@ -34,10 +34,12 @@ form GMTPQuestionnaire version = "1.0", title = "Example Genetic/Molecular Testi
     "person_filling_out_form.person_filling_out_form_phone_number": "Phone number"
     "person_filling_out_form.person_filling_out_form_facility": "Phone number"
   }
-  group billing_provider_question {
+  field billing_provider_question {
+    type = boolean
     label = t("billing_provider_question")
     group billing_provider_info {
       label = t("billing_provider_question.billing_provider_info")
+      when = billing_provider_question == true
       field billing_provider_info_name {
         type = string
         label = t("billing_provider_question.billing_provider_info.billing_provider_info_name")
@@ -89,11 +91,13 @@ form GMTPQuestionnaire version = "1.0", title = "Example Genetic/Molecular Testi
   }
   group clinical_trial {
     label = t("clinical_trial")
-    group clinical_trial_question {
+    field clinical_trial_question {
+      type = boolean
       label = t("clinical_trial.clinical_trial_question")
       field clinical_trial_yes_clinial_trial {
         type = string
         label = t("clinical_trial.clinical_trial_question.clinical_trial_yes_clinial_trial")
+        when = clinical_trial.clinical_trial_question == true
       }
     }
   }
@@ -148,6 +152,7 @@ form GMTPQuestionnaire version = "1.0", title = "Example Genetic/Molecular Testi
     billing_provider_question.billing_provider_info.billing_provider_info_address: string
     billing_provider_question.billing_provider_info.billing_provider_info_npi: string
     billing_provider_question.billing_provider_info.billing_provider_info_fax: string
+    billing_provider_question: boolean
     test_requested.test_requested_service_date: date
     test_requested.test_requested_test_id: string
     test_requested.test_requested_test_name: string
@@ -155,6 +160,7 @@ form GMTPQuestionnaire version = "1.0", title = "Example Genetic/Molecular Testi
     test_requested.test_requested_diagnosis_icd_code: array(0..100) of string
     test_requested.test_requested_diagnosis_cpt_code: array(0..100) of string
     clinical_trial.clinical_trial_question.clinical_trial_yes_clinial_trial: string
+    clinical_trial.clinical_trial_question: boolean
     history.history_patient_history.history_patient_history_diagnosis: string
     history.history_patient_history.history_patient_history_age_at_onset: string
     history.history_patient_history.history_patient_history_abatement: string

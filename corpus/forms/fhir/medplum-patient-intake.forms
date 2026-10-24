@@ -166,7 +166,6 @@ form questionnaire version = "1.0", title = "Patient Intake Questionnaire" {
   }
   repeat emergency_contact {
     label = t("emergency_contact")
-    max = 100
     field emergency_contact_first_name {
       type = string
       label = t("emergency_contact.emergency_contact_first_name")
@@ -186,7 +185,6 @@ form questionnaire version = "1.0", title = "Patient Intake Questionnaire" {
   }
   repeat allergies {
     label = t("allergies")
-    max = 100
     field allergy_substance {
       type = string
       label = t("allergies.allergy_substance")
@@ -202,7 +200,6 @@ form questionnaire version = "1.0", title = "Patient Intake Questionnaire" {
   }
   repeat medications {
     label = t("medications")
-    max = 100
     field medication_code {
       type = string
       label = t("medications.medication_code")
@@ -214,7 +211,6 @@ form questionnaire version = "1.0", title = "Patient Intake Questionnaire" {
   }
   repeat medical_history {
     label = t("medical_history")
-    max = 100
     field medical_history_problem {
       type = string
       label = t("medical_history.medical_history_problem")
@@ -230,7 +226,6 @@ form questionnaire version = "1.0", title = "Patient Intake Questionnaire" {
   }
   repeat family_member_history {
     label = t("family_member_history")
-    max = 100
     field family_member_history_problem {
       type = string
       label = t("family_member_history.family_member_history_problem")
@@ -246,7 +241,6 @@ form questionnaire version = "1.0", title = "Patient Intake Questionnaire" {
   }
   repeat vaccination_history {
     label = t("vaccination_history")
-    max = 100
     field immunization_vaccine {
       type = string
       label = t("vaccination_history.immunization_vaccine")
@@ -265,7 +259,6 @@ form questionnaire version = "1.0", title = "Patient Intake Questionnaire" {
   }
   repeat coverage_information {
     label = t("coverage_information")
-    max = 100
     field insurance_provider {
       type = string
       label = t("coverage_information.insurance_provider")

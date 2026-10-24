@@ -15,7 +15,6 @@ form child_rel_demo version = "1.0", title = "Demo form on R5 spec QR page" {
   }
   repeat grp1 {
     label = t("grp1")
-    max = 100
     group grp2 {
       label = t("grp1.grp2")
       field Q1 {
@@ -29,12 +28,12 @@ form child_rel_demo version = "1.0", title = "Demo form on R5 spec QR page" {
     }
     repeat Q3 {
       label = t("grp1.Q3")
-      max = 100
       field Q4 {
         type = string
         label = t("grp1.Q3.Q4")
       }
-      group grp3 {
+      field grp3 {
+        type = string
         label = t("grp1.Q3.grp3")
         field Q5 {
           type = string

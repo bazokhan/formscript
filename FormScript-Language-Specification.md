@@ -46,6 +46,25 @@ normative text.
 
 ## Revision history
 
+### r9 — 2026-10-24
+
+Defects found by converting seventy-three real questionnaires from thirteen
+publishers into FormScript and checking every conversion. The corpus is the
+instrument: a document the language cannot state is a gap in the language, and
+this revision closes the ones that were genuinely the language's to close. Each
+change below was made because the corpus produced a real document that the
+previous text could not express.
+
+| # | Change | Reason |
+|---|---|---|
+| 1 | §7.1: the sentence "The leaf. Holds exactly one value of one type." replaced, and new §7.6 added with Spec-7.16, Spec-7.17 and Spec-7.18 | the corpus holds 727 questions that have both an answer and child questions. The grammar always allowed a block inside a block, and the reference implementation always accepted and evaluated one — but the single word "leaf" forbade it, so a question with sub-questions had no form at all |
+| 2 | Spec-7.9: a `repeat` MAY omit `max`, and the default maximum is 100 | the corpus holds 82 repeating groups that carry no upper bound. The only reason `max` was mandatory was the cost model (§6.6), and a default of 100 is a bound the cost model can use |
+| 3 | §8.1: `hidden` added to the common properties, and new §8.12 added with Spec-8.32 and Spec-8.33 | the corpus holds 221 items marked hidden. The language had no way to say "not on screen", so each one became an ordinary question and its purpose was lost |
+| 4 | §8.1: `readonly` added to the `choice` row | the corpus holds 16 read-only choices. A `choice` is semantically a field (Spec-7.13) but had no `readonly` property, so the marking could not be carried |
+| 5 | §7.6: Spec-7.17 states that a composite field's `when` gates its descendants | the rule follows from §8.2, which already requires every enclosing entity to be applicable, but it had only ever been written for a `group` (Spec-7.7). A field with children needed it stated |
+| 6 | §14.3: `E-PROP-07`'s note no longer names `max`, and `E-PROP-08` added | a `repeat` no longer requires `max`, so the code's note named a property that is no longer required; and `hidden` is read statically, so a value that is not a boolean literal needs a code of its own rather than being silently read as `false` |
+| 7 | Spec-6.28: the one-argument form of `count` returns `0` for an absent collection | `count` was listed as absence-aware but said nothing about what it does with an absent argument, so two implementations could answer differently. The corpus found the question: a calculated field that counted an unanswered collection had to have one answer |
+
 ### r8 — 2026-10-24
 
 Defects found by reading this text against the reference implementation and
@@ -1863,7 +1882,9 @@ and `[]`. `isUnknown(x)` is `true` only for `null`; `isInapplicable(x)` only for
 `inapplicable`; `isAbsent(x)` for either; `isKnown(x)` is `true` for a value
 that is neither absent nor the error value. The predicates and `isEmpty`
 **propagate** the error value (`isKnown(E)` is `E`, not `false`), so a failure
-is never mistaken for a missing answer.
+is never mistaken for a missing answer. The one-argument form of `count`
+returns `0` for an absent collection: a collection that was never answered
+has no elements.
 
 **Spec-6.29** Implementations MUST support every builtin listed here to reach
 **Level 2** conformance (§15.1). Additional builtins MAY be added; a document
@@ -2100,7 +2121,8 @@ may also be used as *declaration names* of other entities.
 
 ### 7.1 `field`
 
-The leaf. Holds exactly one value of one type.
+A value of one type. Usually a leaf — but a field MAY contain further blocks,
+which makes it a **composite field** (§7.6).
 
 ```forms
 field email {
@@ -2166,9 +2188,11 @@ repeat members {
 **Spec-7.8** `min` and `max` bounds are normative. A runtime MUST enforce
 `max` and MUST NOT permit a user to add beyond it.
 
-**Spec-7.9** A `repeat` MUST declare `max`. A `repeat` without `max` is
-`E-PROP-07`. This is required because the repeat's `max` is the iteration bound
-used by the cost model (§6.6).
+**Spec-7.9** A `repeat` MAY declare `max`. When it does not, the maximum is
+**100**. The default exists because the repeat's `max` is the iteration bound
+used by the cost model (§6.6): a document whose repeats could not be bounded
+could not be costed. The default of 100 is a bound that is finite, and high
+enough for the long-tailed repeats that real forms contain.
 
 **Spec-7.10** Every `repeat` MUST have a **stable identity strategy**. The
 default is index-based with splice-aware reindexing. Implementations MAY offer
@@ -2236,6 +2260,47 @@ nearest data-bearing ancestor (Spec-6.20).
 skip an unsatisfied page without blocking navigation past it, and MUST NOT count
 its fields toward the form's required-field set.
 
+### 7.6 Composite fields
+
+A `field` MAY contain further blocks. A field that does is a **composite field**:
+it holds one value of its own type *and* groups questions beneath it.
+
+```forms
+field weight {
+  type  = number
+  label = "Weight"
+  field measured_on { type = date }
+  field method {
+    type = enum("scale" = "Scale", "estimate" = "Estimate")
+  }
+}
+```
+
+**Spec-7.16** A `field` MAY contain blocks. Such a field is a **composite
+field**. A composite field holds one value of its declared type, and its
+children extend its path: the child `measured_on` of `weight` is
+`weight.measured_on`. A composite field's children MAY themselves be composite
+fields, to any depth.
+
+**Spec-7.17** A composite field's `when` gates both its own value and every
+descendant. When the field is inapplicable (§8.2), its children are
+inapplicable too, they read as `inapplicable`, and none of their constraints
+run.
+
+**Spec-7.18** A composite field is a `field` for every other purpose. Its own
+value is typed, validated and projected like any other field's; it MAY appear in
+an `output` entry (§4.10), and each of its children MAY appear in an `output`
+entry of its own. The parent and its children are independent entries: an
+`output` entry naming the parent does not name its children.
+
+> **Rationale.** A composite field is what a question that has both an answer
+> and sub-questions looks like: a vital sign with the date it was taken and the
+> method used, a payment with its currency and its date. A `group` cannot hold
+> the answer, and a `field` that could not hold children could not hold the
+> sub-questions. The composite field keeps both and keeps them addressable: the
+> parent's path is a prefix of its children's, so a document that names only the
+> parent projects only the parent.
+
 ---
 
 ## 8. Properties
@@ -2255,6 +2320,7 @@ stated. A property not listed for an entity, or not listed at all, is
 | `help` | expression→string | none | Expandable help, closed by default |
 | `when` | bool | `true` | Whether the entity is active (§8.2) |
 | `id` | string | auto | Stable machine identifier in output |
+| `hidden` | bool literal | `false` | Whether the entity is rendered (§8.12) |
 
 **`field` only**
 
@@ -2279,12 +2345,12 @@ stated. A property not listed for an entity, or not listed at all, is
 
 **`group` only** — `validate` (block)
 
-**`repeat` only** — `min` (int, default 0), `max` (int, **required**),
+**`repeat` only** — `min` (int, default 0), `max` (int, default 100),
 `addLabel`, `removeLabel`, `key`
 
 **`choice` only** — `type` (required, an `enum` type), `default`, `inline`
-(bool), `render`. A `choice` MUST NOT declare `options` or `optionsFrom`
-(Spec-7.13); either is `E-PROP-02`.
+(bool), `render`, `readonly` (bool). A `choice` MUST NOT declare `options` or
+`optionsFrom` (Spec-7.13); either is `E-PROP-02`.
 
 **`section` only** — `columns` (int, default 1)
 
@@ -2576,6 +2642,35 @@ thing twice, and two rules that must agree are a place where they will not.
 A field MAY declare `required = false` together with `accepted`, and
 `required = false` with `accepted` is the normal spelling for an affirmation
 that is required to be `true` rather than merely answered.
+
+### 8.12 Hidden entities
+
+**Spec-8.32** `hidden = true` means the entity is not rendered. `hidden` is a
+**presentation-plane** property (Spec-12.9): it says what a person is shown,
+and nothing else. A hidden entity is otherwise an ordinary entity — it is
+applicable or inapplicable by the rule of §8.2, its value is computed, its
+constraints run, and its value is projected into the output document exactly as
+a visible entity's would be.
+
+**Spec-8.33** `hidden` is not `when`. A hidden entity is still applicable: it
+keeps its value, it is still required if it is `required`, and it is still
+projected into the output document. A runtime MUST NOT treat a hidden entity as
+inapplicable, and MUST NOT omit it from the output document on account of its
+being hidden. What differs is only what a person can see and answer.
+
+Because a hidden entity cannot be answered, a document SHOULD NOT declare
+`hidden = true` together with `required = true` on an input field, unless that
+field's value comes from a `default` or from a `value` expression (Spec-7.4).
+
+> **Rationale.** `when` already answers "does this question apply?", and it
+> answers it in the data plane: an inapplicable field reads as `inapplicable`,
+> is omitted from output, and runs no constraints. `hidden` answers a different
+> question — "is this question on screen?" — and it answers it only for the
+> person. A form that computes a value from another answer and does not show
+> that answer needs exactly this: the value must exist in the data plane and
+> the question must not appear on screen. Folding `hidden` into `when` would
+> have dropped those values from the output document, which is the one thing a
+> hidden field is usually there to provide.
 
 
 ## 9. Reactive evaluation model
@@ -3262,7 +3357,8 @@ Every diagnostic a conforming implementation emits MUST use one of these codes.
 | `E-REF-03` | include target not found | |
 | `E-PROP-01` | unknown property | includes near-miss list |
 | `E-PROP-02` | property not valid for this entity | |
-| `E-PROP-07` | required property missing | `type`, `max`, `version` |
+| `E-PROP-07` | required property missing | `type`, `version` |
+| `E-PROP-08` | property value is not a boolean literal | `hidden` |
 | `E-EXT-01` | unknown extension namespace | Spec-16.7, Spec-16.8 |
 | `E-EXT-02` | two namespaces imported under the same alias | Spec-16.8 |
 | `E-EXT-03` | extension version not implemented by this runtime | Spec-16.10 |
@@ -4074,6 +4170,10 @@ form a version = "1.0" { field x { type = duration, value = PT30M } }
 form a version = "1.0" { field x { type = number, value = a-1 } }
 form a version = "1.0" { field page { type = string } }
 form a version = "1.0" { field type { type = string } }
+form a version = "1.0" { repeat r { field x { type = string } } }
+form a version = "1.0" { field a { type = number, field b { type = string } } }
+form a version = "1.0" { field x { type = string, hidden = true } }
+form a version = "1.0" { choice c { type = enum("a" = "A"), readonly = true } }
 ```
 
 ### 18.2 Must reject
@@ -4095,7 +4195,7 @@ form a version = "1.0" { field type { type = string } }
 | `form a version = "1.0" { field x { type = string, value = "unterminated } }` | `E-LEX-01` |
 | `form a version = "1.0" { field x { type = number, value = nosuchfn(1) } }` | `E-TYPE-06` |
 | `form a version = "1.0" { repeat r { min = 5, max = 2 } }` | `E-BOUND-05` |
-| `form a version = "1.0" { repeat r { field x { type = string } } }` (no max) | `E-PROP-07` |
+| `form a version = "1.0" { field x { type = string, hidden = "yes" } }` (`hidden` is not a boolean literal) | `E-PROP-08` |
 | `form a version = "1.0" { field big { type = array } field x { type = array, value = map(i in big, i) } }` (`big` unbounded) | `E-COST-01` |
 | `form a version = "1.0" { field big { type = array of string } field x { type = integer, value = count(i in big, i) } }` (`big` unbounded) | `E-COST-01` |
 | `form a version = "1.0" { field __x { type = string } }` | `E-SYN-06` |
@@ -4187,6 +4287,34 @@ form d version = "1.0" {
   source rates { url = $env.api + "/rates", type = object { annual_rate: number } }
   field rate { type = number, value = rates.annual_rate }
   field g { type = number, value = rate is known ? rate * 100 : null }
+}
+
+form e version = "1.0" {
+  field weight {
+    type  = number
+    label = "Weight"
+    field measured_on { type = date }
+    field method {
+      type = enum("scale" = "Scale", "estimate" = "Estimate")
+    }
+  }
+  field reported_weight {
+    type   = number
+    value  = weight
+    hidden = true
+  }
+  choice origin {
+    type     = enum("scale" = "Scale", "estimate" = "Estimate")
+    readonly = true
+  }
+  repeat readings {
+    field reading { type = number }
+  }
+  output {
+    weight: number
+    weight.measured_on: date
+    reported_weight: number
+  }
 }
 ```
 

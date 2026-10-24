@@ -90,7 +90,8 @@ form hca_6_8wk_q_en_s1 version = "1.0", title = "Health Check Assessment 6-8 Wee
   }
   group f_4 {
     label = t("f_4")
-    group f_4_1 {
+    field f_4_1 {
+      type = string
       field f_4_1_1 {
         type = string
         label = t("f_4.f_4_1.f_4_1_1")
@@ -109,7 +110,8 @@ form hca_6_8wk_q_en_s1 version = "1.0", title = "Health Check Assessment 6-8 Wee
   }
   group f_5 {
     label = t("f_5")
-    group f_5_1 {
+    field f_5_1 {
+      type = string
       field f_5_1_1 {
         type = string
         label = t("f_5.f_5_1.f_5_1_1")
@@ -128,7 +130,8 @@ form hca_6_8wk_q_en_s1 version = "1.0", title = "Health Check Assessment 6-8 Wee
   }
   group f_6 {
     label = t("f_6")
-    group f_6_1 {
+    field f_6_1 {
+      type = string
       field f_6_1_1 {
         type = string
         label = t("f_6.f_6_1.f_6_1_1")
@@ -146,7 +149,8 @@ form hca_6_8wk_q_en_s1 version = "1.0", title = "Health Check Assessment 6-8 Wee
   }
   group f_7 {
     label = t("f_7")
-    group f_7_1 {
+    field f_7_1 {
+      type = string
       field f_7_1_1 {
         type = string
         label = t("f_7.f_7_1.f_7_1_1")
@@ -160,7 +164,8 @@ form hca_6_8wk_q_en_s1 version = "1.0", title = "Health Check Assessment 6-8 Wee
   }
   group f_8 {
     label = t("f_8")
-    group f_8_1 {
+    field f_8_1 {
+      type = string
       field f_8_1_1 {
         type = string
         label = t("f_8.f_8_1.f_8_1_1")
@@ -212,7 +217,8 @@ form hca_6_8wk_q_en_s1 version = "1.0", title = "Health Check Assessment 6-8 Wee
   }
   group f_11 {
     label = t("f_11")
-    group f_11_1 {
+    field f_11_1 {
+      type = string
       field f_11_1_1 {
         type = string
         label = t("f_11.f_11_1.f_11_1_1")
@@ -226,7 +232,8 @@ form hca_6_8wk_q_en_s1 version = "1.0", title = "Health Check Assessment 6-8 Wee
   }
   group f_12 {
     label = t("f_12")
-    group f_12_1 {
+    field f_12_1 {
+      type = string
       field f_12_1_1 {
         type = string
         label = t("f_12.f_12_1.f_12_1_1")
@@ -259,7 +266,8 @@ form hca_6_8wk_q_en_s1 version = "1.0", title = "Health Check Assessment 6-8 Wee
   }
   group f_14 {
     label = t("f_14")
-    group f_14_1 {
+    field f_14_1 {
+      type = string
       field f_14_1_1 {
         type = string
         label = t("f_14.f_14_1.f_14_1_1")
@@ -273,7 +281,8 @@ form hca_6_8wk_q_en_s1 version = "1.0", title = "Health Check Assessment 6-8 Wee
   }
   group f_15 {
     label = t("f_15")
-    group f_15_1 {
+    field f_15_1 {
+      type = string
       field f_15_1_1 {
         type = string
         label = t("f_15.f_15_1.f_15_1_1")
@@ -306,7 +315,8 @@ form hca_6_8wk_q_en_s1 version = "1.0", title = "Health Check Assessment 6-8 Wee
   }
   group f_17 {
     label = t("f_17")
-    group f_17_1 {
+    field f_17_1 {
+      type = string
       field f_17_1_1 {
         type = string
         label = t("f_17.f_17_1.f_17_1_1")
@@ -320,7 +330,8 @@ form hca_6_8wk_q_en_s1 version = "1.0", title = "Health Check Assessment 6-8 Wee
   }
   group f_18 {
     label = t("f_18")
-    group f_18_1 {
+    field f_18_1 {
+      type = string
       field f_18_1_1 {
         type = string
         label = t("f_18.f_18_1.f_18_1_1")
@@ -334,7 +345,8 @@ form hca_6_8wk_q_en_s1 version = "1.0", title = "Health Check Assessment 6-8 Wee
   }
   group f_19 {
     label = t("f_19")
-    group f_19_1 {
+    field f_19_1 {
+      type = string
       field f_19_1_1 {
         type = string
         label = t("f_19.f_19_1.f_19_1_1")
@@ -348,7 +360,8 @@ form hca_6_8wk_q_en_s1 version = "1.0", title = "Health Check Assessment 6-8 Wee
   }
   group f_20 {
     label = t("f_20")
-    group f_20_1 {
+    field f_20_1 {
+      type = string
       field f_20_1_1 {
         type = string
         label = t("f_20.f_20_1.f_20_1_1")
@@ -386,16 +399,21 @@ form hca_6_8wk_q_en_s1 version = "1.0", title = "Health Check Assessment 6-8 Wee
     f_4.f_4_1.f_4_1_1: string
     f_4.f_4_1.f_4_1_2: string
     f_4.f_4_1.f_4_1_3: string
+    f_4.f_4_1: string
     f_5.f_5_1.f_5_1_1: string
     f_5.f_5_1.f_5_1_2: string
     f_5.f_5_1.f_5_1_3: string
+    f_5.f_5_1: string
     f_6.f_6_1.f_6_1_1: string
     f_6.f_6_1.f_6_1_2: string
     f_6.f_6_1.f_6_1_3: string
+    f_6.f_6_1: string
     f_7.f_7_1.f_7_1_1: string
     f_7.f_7_1.f_7_1_2: string
+    f_7.f_7_1: string
     f_8.f_8_1.f_8_1_1: string
     f_8.f_8_1.f_8_1_2: string
+    f_8.f_8_1: string
     f_9.f_9_1.f_9_1_1: string
     f_9.f_9_1.f_9_1_2: string
     f_9.f_9_1.f_9_1_3: string
@@ -404,26 +422,34 @@ form hca_6_8wk_q_en_s1 version = "1.0", title = "Health Check Assessment 6-8 Wee
     f_10.f_10_1.f_10_1_3: string
     f_11.f_11_1.f_11_1_1: string
     f_11.f_11_1.f_11_1_2: string
+    f_11.f_11_1: string
     f_12.f_12_1.f_12_1_1: string
     f_12.f_12_1.f_12_1_2: string
+    f_12.f_12_1: string
     f_13.f_13_1.f_13_1_1: string
     f_13.f_13_1.f_13_1_2: string
     f_13.f_13_1.f_13_1_3: string
     f_14.f_14_1.f_14_1_1: string
     f_14.f_14_1.f_14_1_2: string
+    f_14.f_14_1: string
     f_15.f_15_1.f_15_1_1: string
     f_15.f_15_1.f_15_1_2: string
+    f_15.f_15_1: string
     f_16.f_16_1.f_16_1_1: string
     f_16.f_16_1.f_16_1_2: string
     f_16.f_16_1.f_16_1_3: string
     f_17.f_17_1.f_17_1_1: string
     f_17.f_17_1.f_17_1_2: string
+    f_17.f_17_1: string
     f_18.f_18_1.f_18_1_1: string
     f_18.f_18_1.f_18_1_2: string
+    f_18.f_18_1: string
     f_19.f_19_1.f_19_1_1: string
     f_19.f_19_1.f_19_1_2: string
+    f_19.f_19_1: string
     f_20.f_20_1.f_20_1_1: string
     f_20.f_20_1.f_20_1_2: string
+    f_20.f_20_1: string
     f_21: string
     f_22.f_22_1: string
     f_22.f_22_2: string

@@ -26,6 +26,7 @@
     "vitest": "^3.0.5"
   },
   "dependencies": {
-    "@formscript/ast": "0.1.0"
+    "@formscript/ast": "0.1.0",
+    "@formscript/types": "0.1.0"
   }
 }

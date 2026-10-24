@@ -11,7 +11,8 @@ form AUDIT_C version = "1.0", title = "Alcohol Use Disorder Identification Test 
     "_75626_2": "Total score [AUDIT-C]"
     "_75626_2._75626_2_help": "The Alcohol Use Disorders Identification Test C (AUDIT-C) is scored on a scale of 0-12 where the higher the score, the more likely the patient's drinking is hazardous. A score of 4 or more for men and 3 or more for women is considered positive for hazardous drinking or active alcohol use disorders. If the points are all from Question 1 alone where 2 and 3 are 0, it is likely the patient is drinking below recommended limits. The care provider may review the patients alcohol intake over that past few months to confirm accuracy. [PMID: 12695273]"
   }
-  group _68517_2 {
+  field _68517_2 {
+    type = number
     label = t("_68517_2")
     section _68517_2_help {
       label = t("_68517_2._68517_2_help")
@@ -27,14 +28,17 @@ form AUDIT_C version = "1.0", title = "Alcohol Use Disorder Identification Test 
     label = t("_68520_6")
     render = "select"
   }
-  group _75626_2 {
+  field _75626_2 {
+    type = number
     label = t("_75626_2")
     section _75626_2_help {
       label = t("_75626_2._75626_2_help")
     }
   }
   output {
+    _68517_2: number
     _68519_8: enum("LA15694-5" = "1 or 2", "LA15695-2" = "3 or 4", "LA18930-0" = "5 or 6", "LA18931-8" = "7 to 9", "LA18932-6" = "10 or more")
     _68520_6: enum("LA6270-8" = "Never", "LA18933-4" = "Less than monthly", "LA18876-5" = "Monthly", "LA18891-4" = "Weekly", "LA18934-2" = "Daily or almost daily")
+    _75626_2: number
   }
 }

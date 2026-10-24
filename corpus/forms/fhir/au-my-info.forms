@@ -13,7 +13,8 @@ form antenatal_visit_my_info_q_en_s1 version = "1.0", title = "My Information Qu
     "f_6": "Emotional Health and Wellbeing"
     "f_6.f_6_1.f_6_1_1": "Additional Information"
   }
-  group f_1 {
+  field f_1 {
+    type = string
     label = t("f_1")
     field f_1_1 {
       type = string
@@ -41,7 +42,8 @@ form antenatal_visit_my_info_q_en_s1 version = "1.0", title = "My Information Qu
   }
   group f_6 {
     label = t("f_6")
-    group f_6_1 {
+    field f_6_1 {
+      type = string
       field f_6_1_1 {
         type = string
         label = t("f_6.f_6_1.f_6_1_1")
@@ -51,10 +53,12 @@ form antenatal_visit_my_info_q_en_s1 version = "1.0", title = "My Information Qu
   output {
     f_1.f_1_1: string
     f_1.f_1_2: string
+    f_1: string
     f_2: string
     f_3: string
     f_4: string
     f_5: string
     f_6.f_6_1.f_6_1_1: string
+    f_6.f_6_1: string
   }
 }

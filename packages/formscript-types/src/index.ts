@@ -6,3 +6,4 @@ export { INITIAL_STATE, contentOf, deriveValidity, mayShowViolation, readValue, 
 export type { Content, Applicability, Validity, FieldState, ConstraintOutcome } from './field-state.js';
 export { COERCIONS, canCoerce, coerce } from './coercion.js';
 export type { Coercion, CoercionKind, CoercionResult } from './coercion.js';
+export { DEFAULT_REPEAT_MAX } from './constants.js';

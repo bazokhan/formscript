@@ -1,4 +1,5 @@
 import type { BlockStatement, Expression, TypeRef } from '@formscript/ast';
+import { DEFAULT_REPEAT_MAX } from '@formscript/types';
 import type { RenderOption } from './intents.js';
 
 /** The entity kinds that render (§7.1: a `state` declaration renders nothing). */
@@ -50,6 +51,8 @@ export interface RenderDeclaration {
   readonly optionsFrom?: string;
   readonly required: boolean;
   readonly readOnly: boolean;
+  /** `true` when the entity declares `hidden` and is therefore not rendered (Spec-8.32). */
+  readonly hidden: boolean;
   /** `true` when the field declares `value` and is therefore derived (Spec-7.4). */
   readonly derived: boolean;
   /** `true` when a derived field may be overridden by the person (Spec-8.9). */
@@ -236,6 +239,7 @@ export function renderDeclarationFromBlock(
     optionsFrom: identifierName(attributes.get('optionsFrom')),
     required: literalBoolean(attributes.get('required')) ?? false,
     readOnly: literalBoolean(attributes.get('readonly')) ?? false,
+    hidden: literalBoolean(attributes.get('hidden')) ?? false,
     derived: attributes.has('value'),
     overridable: literalBoolean(attributes.get('overridable')) ?? false,
     label,
@@ -248,6 +252,9 @@ export function renderDeclarationFromBlock(
     format: text(attributes.get('format')),
     inline: literalBoolean(attributes.get('inline')),
     min: literalNumber(attributes.get('min')),
-    max: literalNumber(attributes.get('max')),
+    max:
+      kind === 'repeat'
+        ? (literalNumber(attributes.get('max')) ?? DEFAULT_REPEAT_MAX)
+        : undefined,
   };
 }

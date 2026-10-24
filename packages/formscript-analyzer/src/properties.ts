@@ -21,6 +21,7 @@ const COMMON: readonly PropertyDefinition[] = [
   { name: 'help', required: false },
   { name: 'when', required: false },
   { name: 'id', required: false },
+  { name: 'hidden', required: false },
 ];
 
 const FIELD: readonly PropertyDefinition[] = [
@@ -45,7 +46,7 @@ const FIELD: readonly PropertyDefinition[] = [
 const GROUP: readonly PropertyDefinition[] = [];
 const REPEAT: readonly PropertyDefinition[] = [
   { name: 'min', required: false },
-  { name: 'max', required: true },
+  { name: 'max', required: false },
   { name: 'addLabel', required: false },
   { name: 'removeLabel', required: false },
   { name: 'key', required: false },
@@ -55,6 +56,7 @@ const CHOICE: readonly PropertyDefinition[] = [
   { name: 'default', required: false },
   { name: 'inline', required: false },
   { name: 'render', required: false },
+  { name: 'readonly', required: false },
 ];
 const SECTION: readonly PropertyDefinition[] = [{ name: 'columns', required: false }];
 const STATE: readonly PropertyDefinition[] = [];

@@ -934,3 +934,145 @@ describe('Spec-6.23 — a `$`-path that does not resolve', () => {
     expect(engine.valueOf(['age'])).toEqual(Decimal.fromInt(41n));
   });
 });
+
+describe('Spec-7.16 — a composite field', () => {
+  const COMPOSITE = `
+    form demo version = "1.0" {
+      field weight {
+        type = number
+        field measured_on { type = date }
+      }
+      output { weight: number, weight.measured_on: date }
+    }
+  `;
+
+  it('holds a value and groups a question beneath it', () => {
+    const engine = engineOf(COMPOSITE);
+    engine.applyInput([
+      { path: ['weight'], value: '70' },
+      { path: ['weight', 'measured_on'], value: '2026-10-24' },
+    ]);
+    expect(engine.valueOf(['weight'])).toEqual(Decimal.fromInt(70n));
+    expect(engine.valueOf(['weight', 'measured_on'])).toEqual('2026-10-24');
+  });
+
+  it('projects the parent and the child as independent output entries', () => {
+    const engine = engineOf(COMPOSITE);
+    engine.applyInput([
+      { path: ['weight'], value: '70' },
+      { path: ['weight', 'measured_on'], value: '2026-10-24' },
+    ]);
+    expect(engine.output).toEqual({ weight: '70', 'weight.measured_on': '2026-10-24' });
+  });
+
+  it('gates its descendants with its own `when` (Spec-7.17)', () => {
+    const engine = engineOf(`
+      form demo version = "1.0" {
+        field flag { type = boolean, default = false }
+        field weight {
+          type = number
+          when = flag == true
+          field measured_on { type = date }
+        }
+      }
+    `);
+    engine.applyInput([]);
+    expect(engine.stateOf(['weight'])?.applicability).toBe('inapplicable');
+    expect(engine.stateOf(['weight', 'measured_on'])?.applicability).toBe('inapplicable');
+  });
+});
+
+describe('Spec-8.2 — the applicability a caller sees', () => {
+  const GATED = `
+    form demo version = "1.0" {
+      field flag { type = boolean, default = false }
+      group g {
+        when = flag == true
+        field x { type = string, validate { required } }
+      }
+    }
+  `;
+
+  it('reports a field inside an inapplicable group as inapplicable', () => {
+    const engine = engineOf(GATED);
+    engine.applyInput([]);
+    expect(engine.stateOf(['g', 'x'])?.applicability).toBe('inapplicable');
+  });
+
+  it('runs no constraint of a field inside an inapplicable group (Spec-8.3)', () => {
+    const engine = engineOf(GATED);
+    engine.applyInput([]);
+    expect(engine.validity.submittable).toBe(true);
+    expect(engine.validity.firstFailing ?? []).toEqual([]);
+  });
+
+  it('reports the field as applicable once the group applies', () => {
+    const engine = engineOf(GATED);
+    engine.applyInput([{ path: ['flag'], value: true }]);
+    expect(engine.stateOf(['g'])?.applicability).toBe('applicable');
+    expect(engine.stateOf(['g', 'x'])?.applicability).toBe('applicable');
+  });
+});
+
+describe('Spec-8.32 — a hidden entity', () => {
+  it('keeps its value in the output document', () => {
+    const engine = engineOf(`
+      form demo version = "1.0" {
+        field computed { type = string, hidden = true }
+        output { computed: string }
+      }
+    `);
+    const result = engine.applyInput([{ path: ['computed'], value: 'x' }]);
+    expect(result.output?.['computed']).toEqual('x');
+    expect(engine.stateOf(['computed'])?.applicability).toBe('applicable');
+  });
+});
+
+describe('Spec-6.8 — a strict builtin and an absent operand', () => {
+  it('leaves a calculated field empty when the field it reads is unanswered', () => {
+    const engine = engineOf(`
+      form demo version = "1.0" {
+        field weight { type = number }
+        field height { type = number }
+        field bmi {
+          type = number
+          value = round(weight / ((height / 100) * (height / 100)), 1)
+        }
+        output { bmi: number }
+      }
+    `);
+    const result = engine.applyInput([]);
+    expect(result.committed).toBe(true);
+    expect(result.output).not.toBeNull();
+    expect(engine.stateOf(['bmi'])?.content).toBe('empty');
+  });
+
+  it('still fails a calculated field whose expression is an error', () => {
+    const engine = engineOf(`
+      form demo version = "1.0" {
+        field zero { type = number }
+        field ratio { type = number, value = 1 / zero }
+        output { ratio: number }
+      }
+    `);
+    const result = engine.applyInput([{ path: ['zero'], value: '0' }]);
+    expect(engine.stateOf(['ratio'])?.content).toBe('failed');
+    expect(result.output).toBeNull();
+  });
+});
+
+describe('Spec-7.9 — the default maximum of a repeat', () => {
+  it('grows a repeat with no `max` to a hundred rows and no further', () => {
+    const engine = engineOf(`
+      form demo version = "1.0" {
+        repeat r { field x { type = string } }
+      }
+    `);
+    for (let index = 0; index < 100; index += 1) {
+      expect(engine.mutateRepeat(['r'], { op: 'add' }).committed).toBe(true);
+    }
+    const overflow = engine.mutateRepeat(['r'], { op: 'add' });
+    expect(overflow.committed).toBe(false);
+    expect(overflow.diagnostics.map((entry) => entry.code)).toContain('E-BOUND-05');
+  });
+});

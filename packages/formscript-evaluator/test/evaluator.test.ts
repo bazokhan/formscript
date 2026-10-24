@@ -117,6 +117,32 @@ describe('strict absence propagation (Spec-6.8)', () => {
   it('lets the error value dominate absence', () => {
     expect(evaluate(binary('+', id('missing'), id('flag')))).toBe(UNKNOWN);
   });
+
+  it('propagates absence through a strict builtin', () => {
+    expect(evaluate(call('round', id('missing'), lit('integer', '1')))).toBe(UNKNOWN);
+    expect(evaluate(call('len', id('missing')))).toBe(UNKNOWN);
+    expect(evaluate(call('first', id('missing')))).toBe(UNKNOWN);
+  });
+
+  it('lets the error value dominate absence in a builtin', () => {
+    const failed = binary('/', lit('integer', '1'), lit('integer', '0'));
+    expect(evaluate(call('round', failed, lit('integer', '1')))).toBe(ERROR);
+  });
+
+  it('leaves the absence-aware builtins to handle absence themselves', () => {
+    expect(evaluate(call('typeOf', id('missing')))).toBe('null');
+    expect(evaluate(call('isAbsent', id('missing')))).toBe(true);
+    expect(evaluate(call('isKnown', id('missing')))).toBe(false);
+  });
+
+  it('counts an absent collection as empty', () => {
+    expect(shown(evaluate(call('count', id('missing'))))).toBe('0');
+  });
+
+  it('formats an absent argument as the empty string', () => {
+    expect(evaluate(call('formatDate', id('missing'), lit('string', '"yyyy"', 'yyyy')))).toBe('');
+    expect(evaluate(call('formatMoney', id('missing'), lit('string', '"GBP"', 'GBP')))).toBe('');
+  });
 });
 
 describe('equality (Spec-6.5)', () => {

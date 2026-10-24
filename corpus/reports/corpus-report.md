@@ -5,12 +5,12 @@ Real questionnaires, published by real organisations, converted to FormScript by
 ## The headline
 
 - **73 sources** from **24 publishers**, covering **31 domains**.
-- **69 forms** converted from **4563 source questions** into **2416 FormScript fields**.
+- **69 forms** converted from **4563 source questions** into **3079 FormScript fields**.
 - **69 of 69** parse and analyse with **no error**.
 - **69 of 69** evaluate: the engine builds a transaction and produces an output document from each one.
-- **4** carry an advisory from the language itself (see below).
+- **5** carry an advisory from the language itself (see below).
 - **2** sources were rejected outright, with a code.
-- **5484 gaps** were recorded, of which **2111 lossy** — something the source said that FormScript cannot say.
+- **4624 gaps** were recorded, of which **274 lossy** — something the source said that FormScript cannot say.
 
 The lossy gaps are the interesting half. They are where the language stops.
 
@@ -61,59 +61,59 @@ The rejects come first, because they are the measurement.
 
 | document | published by | questions | fields | outputs | sha256 |
 |---|---|---|---|---|---|
-| `r4-questionnaire-example` | FHIR R4 (v4.0.1) | 10 | 4 | 4 | `5c8adb2de88a` |
+| `r4-questionnaire-example` | FHIR R4 (v4.0.1) | 10 | 6 | 6 | `5c8adb2de88a` |
 | `r4-questionnaire-lifelines` | FHIR R4 (v4.0.1) | 9 | 7 | 7 | `e1247d40bb0d` |
-| `r4-questionnaire-bluebook` | FHIR R4 (v4.0.1) | 14 | 8 | 8 | `5665f56932e7` |
+| `r4-questionnaire-bluebook` | FHIR R4 (v4.0.1) | 14 | 10 | 10 | `5665f56932e7` |
 | `r4-questionnaire-gcs` | FHIR R4 (v4.0.1) | 3 | 3 | 3 | `5ac030e6715b` |
 | `r4-questionnaire-zika` | FHIR R4 (v4.0.1) | 6 | 6 | 6 | `4532c3a694d1` |
-| `r4-questionnaire-ussg-fht` | FHIR R4 (v4.0.1) | 49 | 34 | 18 | `1ff31f327f07` |
+| `r4-questionnaire-ussg-fht` | FHIR R4 (v4.0.1) | 49 | 40 | 21 | `1ff31f327f07` |
 | `r4-questionnaire-phq9` | FHIR R4 (v4.0.1) | 10 | 10 | 10 | `bcb46e8e566f` |
 | `r5-questionnaire-practitioner-info` | FHIR R5 (v5.0.0) | 12 | 10 | 7 | `76d79254c986` |
-| `r5-questionnaire-child-rel-demo` | FHIR R5 (v5.0.0) | 8 | 4 | 2 | `58584b63a6ae` |
-| `sdc-questionnaire-cardiology` | HL7 SDC implementation guide | 142 | 116 | 116 | `dc18be5e68ae` |
+| `r5-questionnaire-child-rel-demo` | FHIR R5 (v5.0.0) | 8 | 5 | 2 | `58584b63a6ae` |
+| `sdc-questionnaire-cardiology` | HL7 SDC implementation guide | 142 | 124 | 124 | `dc18be5e68ae` |
 | `sdc-questionnaire-rxterms` | HL7 SDC implementation guide | 4 | 3 | 1 | `edcd7d258ee6` |
 | `WHO-smart-anc` | WorldHealthOrganization/smart-anc | 12 | 12 | 12 | `2c7c992ac807` |
 | `WHO-smart-anc-b4` | WorldHealthOrganization/smart-anc | 1 | 1 | 1 | `af31e4eeae09` |
 | `WHO-smart-anc-end` | WorldHealthOrganization/smart-anc | 11 | 11 | 11 | `a20183a409a6` |
 | `WHO-smart-ccc-treatment` | WorldHealthOrganization/smart-ccc | 124 | 62 | 62 | `5279cddb3821` |
 | `WHO-smart-ccc-registration-e` | WorldHealthOrganization/smart-ccc | 14 | 13 | 13 | `0da7089e4e2b` |
-| `WHO-smart-ccc-registration-p` | WorldHealthOrganization/smart-ccc | 37 | 32 | 32 | `d4cbcf13745e` |
-| `WHO-smart-ccc-measurements` | WorldHealthOrganization/smart-ccc | 30 | 21 | 21 | `95564eba2c1a` |
-| `WHO-smart-ccc-danger-signs` | WorldHealthOrganization/smart-ccc | 26 | 8 | 8 | `6f99f20d9745` |
-| `WHO-smart-ccc-breastfeeding` | WorldHealthOrganization/smart-ccc | 21 | 17 | 17 | `9eccefd4adac` |
-| `WHO-smart-ccc-classification` | WorldHealthOrganization/smart-ccc | 140 | 106 | 106 | `81fc61373b3e` |
-| `uscore-taps` | HL7/US-Core | 7 | 3 | 3 | `a76ce63548e0` |
-| `uscore-audit-c` | HL7/US-Core | 6 | 2 | 2 | `be83bc520f1e` |
-| `uscore-prapare` | HL7/US-Core | 28 | 20 | 20 | `dc091a22b660` |
+| `WHO-smart-ccc-registration-p` | WorldHealthOrganization/smart-ccc | 37 | 34 | 34 | `d4cbcf13745e` |
+| `WHO-smart-ccc-measurements` | WorldHealthOrganization/smart-ccc | 30 | 24 | 24 | `95564eba2c1a` |
+| `WHO-smart-ccc-danger-signs` | WorldHealthOrganization/smart-ccc | 26 | 16 | 16 | `6f99f20d9745` |
+| `WHO-smart-ccc-breastfeeding` | WorldHealthOrganization/smart-ccc | 21 | 18 | 18 | `9eccefd4adac` |
+| `WHO-smart-ccc-classification` | WorldHealthOrganization/smart-ccc | 140 | 120 | 120 | `81fc61373b3e` |
+| `uscore-taps` | HL7/US-Core | 7 | 5 | 5 | `a76ce63548e0` |
+| `uscore-audit-c` | HL7/US-Core | 6 | 4 | 4 | `be83bc520f1e` |
+| `uscore-prapare` | HL7/US-Core | 28 | 21 | 21 | `dc091a22b660` |
 | `uscore-exercise-vital-sign` | HL7/US-Core | 2 | 2 | 2 | `83f9a970695f` |
-| `uscore-hunger-vital-sign` | HL7/US-Core | 4 | 2 | 2 | `435d5960d89c` |
+| `uscore-hunger-vital-sign` | HL7/US-Core | 4 | 3 | 3 | `435d5960d89c` |
 | `ecdx-example1` | HL7/davinci-ecdx | 2 | 2 | 2 | `bfe89b039045` |
 | `ecdx-example2` | HL7/davinci-ecdx | 2 | 2 | 2 | `40cbc28b40df` |
 | `crmi-shareable` | HL7/crmi-ig | 4 | 4 | 4 | `4e197c46c6e7` |
 | `crmi-publishable` | HL7/crmi-ig | 4 | 4 | 4 | `24e5274970b2` |
-| `au-hca-1-4wk` | hl7au/au-fhir-childhealth | 90 | 51 | 51 | `d1711fda3601` |
-| `au-hca-6-8wk` | hl7au/au-fhir-childhealth | 83 | 48 | 48 | `3ceb80d63e9b` |
-| `au-hca-4-9mnt` | hl7au/au-fhir-childhealth | 78 | 47 | 47 | `7e7b09b5f791` |
-| `au-hca-12mnt` | hl7au/au-fhir-childhealth | 78 | 47 | 47 | `fbc6b4238630` |
-| `au-hca-18mnt` | hl7au/au-fhir-childhealth | 69 | 42 | 42 | `6da8cc5f18f8` |
-| `au-hca-2yr` | hl7au/au-fhir-childhealth | 74 | 45 | 45 | `166d9cfd5507` |
-| `au-hca-3yr` | hl7au/au-fhir-childhealth | 75 | 46 | 46 | `4f6b6c1fdd06` |
-| `au-hca-4yr` | hl7au/au-fhir-childhealth | 81 | 52 | 52 | `2c72445cb14c` |
-| `au-hca-summary` | hl7au/au-fhir-childhealth | 32 | 16 | 24 | `42fa93d5de8c` |
-| `au-my-info` | hl7au/au-fhir-childhealth | 10 | 7 | 7 | `945a0f7602e9` |
+| `au-hca-1-4wk` | hl7au/au-fhir-childhealth | 90 | 66 | 66 | `d1711fda3601` |
+| `au-hca-6-8wk` | hl7au/au-fhir-childhealth | 83 | 61 | 61 | `3ceb80d63e9b` |
+| `au-hca-4-9mnt` | hl7au/au-fhir-childhealth | 78 | 56 | 56 | `7e7b09b5f791` |
+| `au-hca-12mnt` | hl7au/au-fhir-childhealth | 78 | 56 | 56 | `fbc6b4238630` |
+| `au-hca-18mnt` | hl7au/au-fhir-childhealth | 69 | 49 | 49 | `6da8cc5f18f8` |
+| `au-hca-2yr` | hl7au/au-fhir-childhealth | 74 | 53 | 53 | `166d9cfd5507` |
+| `au-hca-3yr` | hl7au/au-fhir-childhealth | 75 | 53 | 53 | `4f6b6c1fdd06` |
+| `au-hca-4yr` | hl7au/au-fhir-childhealth | 81 | 58 | 58 | `2c72445cb14c` |
+| `au-hca-summary` | hl7au/au-fhir-childhealth | 32 | 24 | 32 | `42fa93d5de8c` |
+| `au-my-info` | hl7au/au-fhir-childhealth | 10 | 9 | 9 | `945a0f7602e9` |
 | `au-baby-info` | hl7au/au-fhir-childhealth | 6 | 5 | 5 | `c16d4ef25da0` |
-| `au-lifestyle` | hl7au/au-fhir-childhealth | 20 | 10 | 10 | `ab2a987a59cf` |
-| `au-nb-delivery` | hl7au/au-fhir-childhealth | 32 | 25 | 25 | `8edc0707fa26` |
-| `au-next-vst` | hl7au/au-fhir-childhealth | 7 | 5 | 5 | `cf1cb11ad3a8` |
+| `au-lifestyle` | hl7au/au-fhir-childhealth | 20 | 15 | 15 | `ab2a987a59cf` |
+| `au-nb-delivery` | hl7au/au-fhir-childhealth | 32 | 28 | 28 | `8edc0707fa26` |
+| `au-next-vst` | hl7au/au-fhir-childhealth | 7 | 6 | 6 | `cf1cb11ad3a8` |
 | `cq-phq9` | cqframework/sample-content-ig | 10 | 10 | 10 | `758e6935be87` |
 | `cq-mypain` | cqframework/cds4cpm | 78 | 67 | 67 | `8a00287d74cf` |
 | `cq-mypain-ufl` | cqframework/cds4cpm | 76 | 66 | 66 | `0474eaac620d` |
 | `cq-hiv-nachce` | cqframework/hiv-cds | 1 | 1 | 1 | `d38be8f22807` |
 | `medplum-patient-intake` | medplum/medplum | 80 | 62 | 44 | `47a0897365e5` |
 | `medplum-sick-note` | medplum/medplum | 3 | 3 | 3 | `cdf07551219d` |
-| `sample-ig` | FHIR/sample-ig | 10 | 4 | 4 | `129844095473` |
-| `multi-lang-ig` | FHIR/multi-lang-test-ig | 10 | 4 | 4 | `7e8b3bdd4773` |
-| `us-cql-gmtp` | HL7/us-cql-ig | 29 | 21 | 21 | `b553fbc61722` |
+| `sample-ig` | FHIR/sample-ig | 10 | 6 | 6 | `129844095473` |
+| `multi-lang-ig` | FHIR/multi-lang-test-ig | 10 | 6 | 6 | `7e8b3bdd4773` |
+| `us-cql-gmtp` | HL7/us-cql-ig | 29 | 23 | 23 | `b553fbc61722` |
 | `us-cql-mnac` | HL7/us-cql-ig | 24 | 16 | 16 | `bbe530f7ca5a` |
 | `us-cql-mboda` | HL7/us-cql-ig | 20 | 15 | 15 | `01391c128176` |
 | `us-cql-coverage` | HL7/us-cql-ig | 26 | 22 | 22 | `0f36b6059698` |
@@ -125,59 +125,59 @@ The upstream files are not redistributed. `corpus/manifest/fhir-sources.json` pi
 
 | document | lexed | parsed | analysed | warnings | transaction | output keys |
 |---|---|---|---|---|---|---|
-| `r4-questionnaire-example` | ok | ok | ok | 0 | committed | 4 |
+| `r4-questionnaire-example` | ok | ok | ok | 0 | committed | 2 |
 | `r4-questionnaire-lifelines` | ok | ok | ok | 0 | committed | 7 |
 | `r4-questionnaire-bluebook` | ok | ok | ok | 0 | committed | 8 |
 | `r4-questionnaire-gcs` | ok | ok | ok | 0 | committed | 3 |
 | `r4-questionnaire-zika` | ok | ok | ok | 0 | committed | 1 |
-| `r4-questionnaire-ussg-fht` | ok | ok | ok | 0 | committed | 18 |
+| `r4-questionnaire-ussg-fht` | ok | ok | ok | 0 | committed | 21 |
 | `r4-questionnaire-phq9` | ok | ok | ok | 0 | committed | 10 |
 | `r5-questionnaire-practitioner-info` | ok | ok | ok | 0 | committed | 7 |
 | `r5-questionnaire-child-rel-demo` | ok | ok | ok | 0 | committed | 2 |
-| `sdc-questionnaire-cardiology` | ok | ok | ok | 0 | committed | 69 |
+| `sdc-questionnaire-cardiology` | ok | ok | ok | 0 | committed | 71 |
 | `sdc-questionnaire-rxterms` | ok | ok | ok | 0 | committed | 1 |
 | `WHO-smart-anc` | ok | ok | ok | 0 | committed | 12 |
 | `WHO-smart-anc-b4` | ok | ok | ok | 0 | committed | 1 |
 | `WHO-smart-anc-end` | ok | ok | ok | 0 | committed | 11 |
 | `WHO-smart-ccc-treatment` | ok | ok | ok | 0 | committed | 62 |
 | `WHO-smart-ccc-registration-e` | ok | ok | ok | 1 | committed | 13 |
-| `WHO-smart-ccc-registration-p` | ok | ok | ok | 0 | committed | 32 |
-| `WHO-smart-ccc-measurements` | ok | ok | ok | 1 | committed | 21 |
-| `WHO-smart-ccc-danger-signs` | ok | ok | ok | 0 | committed | 8 |
-| `WHO-smart-ccc-breastfeeding` | ok | ok | ok | 6 | committed | 17 |
-| `WHO-smart-ccc-classification` | ok | ok | ok | 0 | committed | 106 |
-| `uscore-taps` | ok | ok | ok | 0 | committed | 3 |
-| `uscore-audit-c` | ok | ok | ok | 0 | committed | 2 |
-| `uscore-prapare` | ok | ok | ok | 0 | committed | 20 |
+| `WHO-smart-ccc-registration-p` | ok | ok | ok | 0 | committed | 34 |
+| `WHO-smart-ccc-measurements` | ok | ok | ok | 1 | committed | 24 |
+| `WHO-smart-ccc-danger-signs` | ok | ok | ok | 7 | committed | 16 |
+| `WHO-smart-ccc-breastfeeding` | ok | ok | ok | 7 | committed | 18 |
+| `WHO-smart-ccc-classification` | ok | ok | ok | 0 | committed | 120 |
+| `uscore-taps` | ok | ok | ok | 0 | committed | 5 |
+| `uscore-audit-c` | ok | ok | ok | 0 | committed | 4 |
+| `uscore-prapare` | ok | ok | ok | 0 | committed | 21 |
 | `uscore-exercise-vital-sign` | ok | ok | ok | 0 | committed | 2 |
-| `uscore-hunger-vital-sign` | ok | ok | ok | 0 | committed | 2 |
+| `uscore-hunger-vital-sign` | ok | ok | ok | 0 | committed | 3 |
 | `ecdx-example1` | ok | ok | ok | 0 | committed | 2 |
 | `ecdx-example2` | ok | ok | ok | 0 | committed | 2 |
 | `crmi-shareable` | ok | ok | ok | 0 | committed | 4 |
 | `crmi-publishable` | ok | ok | ok | 0 | committed | 4 |
-| `au-hca-1-4wk` | ok | ok | ok | 0 | committed | 51 |
-| `au-hca-6-8wk` | ok | ok | ok | 0 | committed | 48 |
-| `au-hca-4-9mnt` | ok | ok | ok | 0 | committed | 47 |
-| `au-hca-12mnt` | ok | ok | ok | 0 | committed | 47 |
-| `au-hca-18mnt` | ok | ok | ok | 0 | committed | 42 |
-| `au-hca-2yr` | ok | ok | ok | 0 | committed | 45 |
-| `au-hca-3yr` | ok | ok | ok | 0 | committed | 46 |
-| `au-hca-4yr` | ok | ok | ok | 0 | committed | 52 |
-| `au-hca-summary` | ok | ok | ok | 0 | committed | 24 |
-| `au-my-info` | ok | ok | ok | 0 | committed | 7 |
+| `au-hca-1-4wk` | ok | ok | ok | 0 | committed | 66 |
+| `au-hca-6-8wk` | ok | ok | ok | 0 | committed | 61 |
+| `au-hca-4-9mnt` | ok | ok | ok | 0 | committed | 56 |
+| `au-hca-12mnt` | ok | ok | ok | 0 | committed | 56 |
+| `au-hca-18mnt` | ok | ok | ok | 0 | committed | 49 |
+| `au-hca-2yr` | ok | ok | ok | 0 | committed | 53 |
+| `au-hca-3yr` | ok | ok | ok | 0 | committed | 53 |
+| `au-hca-4yr` | ok | ok | ok | 0 | committed | 58 |
+| `au-hca-summary` | ok | ok | ok | 0 | committed | 32 |
+| `au-my-info` | ok | ok | ok | 0 | committed | 9 |
 | `au-baby-info` | ok | ok | ok | 0 | committed | 5 |
-| `au-lifestyle` | ok | ok | ok | 0 | committed | 10 |
-| `au-nb-delivery` | ok | ok | ok | 0 | committed | 25 |
-| `au-next-vst` | ok | ok | ok | 0 | committed | 5 |
+| `au-lifestyle` | ok | ok | ok | 0 | committed | 15 |
+| `au-nb-delivery` | ok | ok | ok | 0 | committed | 28 |
+| `au-next-vst` | ok | ok | ok | 0 | committed | 6 |
 | `cq-phq9` | ok | ok | ok | 0 | committed | 10 |
 | `cq-mypain` | ok | ok | ok | 0 | committed | 67 |
 | `cq-mypain-ufl` | ok | ok | ok | 0 | committed | 66 |
 | `cq-hiv-nachce` | ok | ok | ok | 0 | committed | 1 |
 | `medplum-patient-intake` | ok | ok | ok | 0 | committed | 43 |
 | `medplum-sick-note` | ok | ok | ok | 0 | committed | 1 |
-| `sample-ig` | ok | ok | ok | 0 | committed | 4 |
-| `multi-lang-ig` | ok | ok | ok | 0 | committed | 4 |
-| `us-cql-gmtp` | ok | ok | ok | 0 | committed | 21 |
+| `sample-ig` | ok | ok | ok | 0 | committed | 2 |
+| `multi-lang-ig` | ok | ok | ok | 0 | committed | 2 |
+| `us-cql-gmtp` | ok | ok | ok | 0 | committed | 17 |
 | `us-cql-mnac` | ok | ok | ok | 0 | committed | 13 |
 | `us-cql-mboda` | ok | ok | ok | 0 | committed | 14 |
 | `us-cql-coverage` | ok | ok | ok | 0 | committed | 22 |
@@ -191,44 +191,42 @@ dropped — or informational, which records something that does not change what 
 
 | code | what it means | times | lossy | documents |
 |---|---|---|---|---|
-| `GAP-CHOICE-SYSTEM` | An option was qualified by a coding system in FHIR. FormScript's option keys are bare strings, so the system was dropped and the code alone is the key. | 1988 | 0 | 28 |
-| `GAP-EXTENSION` | The item carried an extension with no FormScript equivalent. | 864 | 0 | 29 |
-| `GAP-NESTED-LEAF` | A question had child questions. FormScript has no composite question, so it became a group and the question's own answer was dropped. | 727 | 727 | 40 |
-| `GAP-TYPE-OPEN-CHOICE` | An open choice kept its option set, but FormScript's choice set is closed, so a free-text answer is not accepted. | 236 | 236 | 22 |
-| `GAP-HIDDEN` | The item was marked hidden. FormScript has no hidden state, so it was converted as an ordinary question. | 221 | 221 | 19 |
-| `GAP-CHOICE-EMPTY` | A choice question had no options, so it became an open string field. | 217 | 217 | 25 |
-| `GAP-ENABLEWHEN-ON-CONTAINER` | A condition asked whether a question had an answer, but that question had child questions and became a group, so the condition could not be carried over. | 196 | 196 | 15 |
+| `GAP-CHOICE-SYSTEM` | An option was qualified by a coding system in FHIR. FormScript's option keys are bare strings, so the system was dropped and the code alone is the key. | 2366 | 0 | 29 |
+| `GAP-EXTENSION` | The item carried an extension with no FormScript equivalent. | 942 | 0 | 30 |
+| `GAP-ENABLEWHEN-CODING` | A condition compared against a coded answer. The code was kept; the coding system was dropped. | 286 | 0 | 17 |
 | `GAP-PREFIX` | The item carried a prefix, which was folded into its label. | 188 | 0 | 8 |
-| `GAP-ENABLEWHEN-CODING` | A condition compared against a coded answer. The code was kept; the coding system was dropped. | 143 | 0 | 12 |
+| `GAP-CALCULATED` | The item carried a calculated expression in FHIRPath. It was translated into a FormScript expression where the two languages agree, and dropped where they do not. | 156 | 140 | 21 |
 | `GAP-ARRAY-BOUND` | FHIR does not bound how many answers a question may take. FormScript's cost model needs a bound on any iterated collection, so the array was declared with one. | 127 | 0 | 24 |
-| `GAP-REPEATS-LEAF` | A question that takes several answers became an array field. The answer set survives; the way a person picks several answers is the renderer's business. | 127 | 127 | 24 |
-| `GAP-CALCULATED` | The item carried a calculated expression in FHIRPath. FormScript's expression language is not FHIRPath, so the computed value was dropped. | 103 | 103 | 21 |
-| `GAP-VALUESET` | A question drew its options from a value set. Resolving a value set needs a terminology server, so the field was left open. | 94 | 94 | 18 |
-| `GAP-REPEAT-MAX` | A group repeated without an upper bound. FormScript requires one, so a bound was chosen and the choice is recorded here. | 82 | 82 | 16 |
-| `GAP-ENABLEWHEN-ARRAY` | The condition asks whether any of the answers of a multi-answer question equals a value. It was written as a membership test, because FHIR's '=' means 'at least one answer equals'. | 34 | 0 | 5 |
-| `GAP-TYPE-ATTACHMENT` | An attachment question became a file. FormScript's file carries a mime type and a size, not a title or a creation date. | 32 | 32 | 9 |
-| `GAP-TYPE-QUANTITY` | A quantity question kept its magnitude and lost its unit. FormScript has no quantity type. | 30 | 30 | 7 |
-| `GAP-READONLY-CHOICE` | The choice is marked read-only. FormScript's choice entity has no 'readonly' property, so the marking was dropped. | 16 | 16 | 1 |
+| `GAP-REPEATS-LEAF` | A question that takes several answers became an array field. The answer set survives; the way a person picks several answers is the renderer's business. | 127 | 0 | 24 |
+| `GAP-VALUESET` | A question drew its options from a value set. A value set the questionnaire contains was expanded into the field's options; one that has to be fetched from a terminology server was left open. | 108 | 102 | 18 |
+| `GAP-CHOICE-EMPTY` | A choice question had no options, so it became an open string field. | 103 | 0 | 21 |
+| `GAP-ENABLEWHEN-ARRAY` | The condition asks whether any of the answers of a multi-answer question equals a value. It was written as a membership test, because FHIR's '=' means 'at least one answer equals'. | 38 | 0 | 6 |
+| `GAP-TYPE-ATTACHMENT` | An attachment question became a file. FormScript's file carries a mime type and a size, not a title or a creation date. | 34 | 0 | 9 |
+| `GAP-TYPE-QUANTITY` | A quantity question kept its magnitude and lost its unit. FormScript has no quantity type. | 34 | 0 | 8 |
+| `GAP-TYPE-OPEN-CHOICE` | An open choice may be answered freely, so the field stays a string and the options it offered travel in its hint. | 32 | 0 | 4 |
+| `GAP-NESTED-REPEATING` | A question that repeats and has child questions became a repeating group, and the question's own answer was dropped. FormScript cannot hold a repeating question with children. | 16 | 16 | 6 |
 | `GAP-MIMETYPE` | An item declared a mime type. FormScript carries that on the file type, which this item does not use. | 15 | 0 | 1 |
-| `GAP-CHOICE-DUPLICATE` | Two options shared a key, so the later one was renamed. | 11 | 11 | 1 |
+| `GAP-CHOICE-DUPLICATE` | Two options shared a key. The later one was qualified with its coding system, or renamed when the system did not tell them apart. | 12 | 0 | 2 |
+| `GAP-ANSWER-EXPRESSION` | The item carried an answer expression in FHIRPath. It was translated into a FormScript expression where the two languages agree, and dropped where they do not. | 11 | 2 | 8 |
 | `GAP-CONSTRAINT-REGEX-DIALECT` | A FHIRPath regular-expression constraint became a pattern constraint. The source expression is ECMA-flavoured; the pattern is read as RE2. | 6 | 0 | 1 |
 | `GAP-ITEMCONTROL-UNKNOWN` | The item is marked with a control code that is not a question — but it carries answers, so it was converted as an ordinary question. | 6 | 0 | 1 |
-| `GAP-ANSWER-EXPRESSION` | The item carried an answer expression in FHIRPath, which was dropped. | 5 | 5 | 2 |
 | `GAP-ENABLEWHEN-IN-REPEAT` | A condition referred to a question inside a repeating group. FormScript has no way to name one, so the condition was dropped. | 5 | 5 | 2 |
 | `GAP-TYPE-REFERENCE` | A reference question has no FormScript equivalent. | 4 | 4 | 3 |
 | `GAP-CONSTRAINT-REGEX` | A FHIRPath constraint used a regular expression that RE2 — the dialect FormScript's pattern constraint uses — cannot express. | 3 | 3 | 1 |
 | `GAP-ENTRYFORMAT` | The item declared an entry format. FormScript has no equivalent property. | 1 | 0 | 1 |
 | `GAP-MAXSIZE` | The item declared a maximum size, which FormScript carries on the file type. | 1 | 0 | 1 |
+| `GAP-RENDERING` | The item asked for a rendering FormScript has no hint for. | 1 | 0 | 1 |
 | `GAP-TYPE-CODING` | An item used a type that is not a FHIR Questionnaire item type, so it became a string. | 1 | 1 | 1 |
 | `GAP-TYPE-TIME` | A time question became a string. FormScript has no time type. | 1 | 1 | 1 |
 
 ### Advisories from the language itself
 
-4 of the forms carry `W-VAL-01`, which Spec-10.11 requires: a `required` constraint on a `boolean` field is reported at compile time with a message that suggests `accepted`. The converter keeps `required`, because that is what the source asked for: FHIR's `required` on a boolean means *the question must be answered*, not *the answer must be yes*. The advisory is the language steering, and the corpus keeps it visible.
+5 of the forms carry `W-VAL-01`, which Spec-10.11 requires: a `required` constraint on a `boolean` field is reported at compile time with a message that suggests `accepted`. The converter keeps `required`, because that is what the source asked for: FHIR's `required` on a boolean means *the question must be answered*, not *the answer must be yes*. The advisory is the language steering, and the corpus keeps it visible.
 
 - `WHO-smart-ccc-registration-e` — 1 advisory warning
 - `WHO-smart-ccc-measurements` — 1 advisory warning
-- `WHO-smart-ccc-breastfeeding` — 6 advisory warnings
+- `WHO-smart-ccc-danger-signs` — 7 advisory warnings
+- `WHO-smart-ccc-breastfeeding` — 7 advisory warnings
 
 ## Document by document
 
@@ -237,61 +235,61 @@ holds every gap with the FHIR path that produced it.
 
 | document | title | questions | outputs | lossy | what was lost |
 |---|---|---|---|---|---|
-| `r4-questionnaire-example` | Cancer Quality Forum Questionnaire 2012 | 10 | 4 | 7 | `GAP-VALUESET`×3, `GAP-NESTED-LEAF`×2, `GAP-ENABLEWHEN-ON-CONTAINER`×1, `GAP-CHOICE-EMPTY`×1 |
+| `r4-questionnaire-example` | Cancer Quality Forum Questionnaire 2012 | 10 | 6 | 5 | `GAP-VALUESET`×5 |
 | `r4-questionnaire-lifelines` | — | 9 | 7 | 0 | nothing |
-| `r4-questionnaire-bluebook` | NSW Government My Personal Health Record | 14 | 8 | 3 | `GAP-NESTED-LEAF`×2, `GAP-ENABLEWHEN-ON-CONTAINER`×1 |
-| `r4-questionnaire-gcs` | Glasgow Coma Score | 3 | 3 | 3 | `GAP-VALUESET`×3 |
-| `r4-questionnaire-zika` | Example Zika Virus Exposure Assessment | 6 | 6 | 2 | `GAP-TYPE-QUANTITY`×2 |
-| `r4-questionnaire-ussg-fht` | US Surgeon General - Family Health Portrait | 49 | 18 | 31 | `GAP-VALUESET`×17, `GAP-NESTED-LEAF`×6, `GAP-REPEATS-LEAF`×3, `GAP-REPEAT-MAX`×3, `GAP-TYPE-TIME`×1, `GAP-TYPE-REFERENCE`×1 |
+| `r4-questionnaire-bluebook` | NSW Government My Personal Health Record | 14 | 10 | 0 | nothing |
+| `r4-questionnaire-gcs` | Glasgow Coma Score | 3 | 3 | 0 | nothing |
+| `r4-questionnaire-zika` | Example Zika Virus Exposure Assessment | 6 | 6 | 0 | nothing |
+| `r4-questionnaire-ussg-fht` | US Surgeon General - Family Health Portrait | 49 | 21 | 21 | `GAP-VALUESET`×19, `GAP-TYPE-TIME`×1, `GAP-TYPE-REFERENCE`×1 |
 | `r4-questionnaire-phq9` | Patient Health Questionnaire (PHQ-9) | 10 | 10 | 10 | `GAP-VALUESET`×9, `GAP-CALCULATED`×1 |
-| `r5-questionnaire-practitioner-info` | — | 12 | 7 | 3 | `GAP-TYPE-CODING`×1, `GAP-REPEATS-LEAF`×1, `GAP-REPEAT-MAX`×1 |
-| `r5-questionnaire-child-rel-demo` | Demo form on R5 spec QR page | 8 | 2 | 5 | `GAP-REPEAT-MAX`×2, `GAP-NESTED-LEAF`×2, `GAP-REPEATS-LEAF`×1 |
-| `sdc-questionnaire-cardiology` | Cardiology Form | 142 | 116 | 83 | `GAP-REPEATS-LEAF`×64, `GAP-NESTED-LEAF`×8, `GAP-ENABLEWHEN-ON-CONTAINER`×5, `GAP-CONSTRAINT-REGEX`×3, `GAP-CALCULATED`×1, `GAP-HIDDEN`×1, `GAP-TYPE-ATTACHMENT`×1 |
-| `sdc-questionnaire-rxterms` | RxTerms Lookup | 4 | 1 | 6 | `GAP-REPEAT-MAX`×1, `GAP-VALUESET`×1, `GAP-TYPE-OPEN-CHOICE`×1, `GAP-CHOICE-EMPTY`×1, `GAP-ANSWER-EXPRESSION`×1, `GAP-CALCULATED`×1 |
+| `r5-questionnaire-practitioner-info` | — | 12 | 7 | 1 | `GAP-TYPE-CODING`×1 |
+| `r5-questionnaire-child-rel-demo` | Demo form on R5 spec QR page | 8 | 2 | 1 | `GAP-NESTED-REPEATING`×1 |
+| `sdc-questionnaire-cardiology` | Cardiology Form | 142 | 124 | 3 | `GAP-CONSTRAINT-REGEX`×3 |
+| `sdc-questionnaire-rxterms` | RxTerms Lookup | 4 | 1 | 3 | `GAP-VALUESET`×1, `GAP-ANSWER-EXPRESSION`×1, `GAP-CALCULATED`×1 |
 | `WHO-smart-anc` | ANC.A. Registration | 12 | 12 | 1 | `GAP-VALUESET`×1 |
 | `WHO-smart-anc-b4` | ANC.B4 Confirm pregnancy | 1 | 1 | 0 | nothing |
-| `WHO-smart-anc-end` | ANC.End End | 11 | 11 | 6 | `GAP-VALUESET`×5, `GAP-TYPE-QUANTITY`×1 |
-| `WHO-smart-ccc-treatment` | Ccc.Treatment | 124 | 62 | 63 | `GAP-HIDDEN`×62, `GAP-CALCULATED`×1 |
-| `WHO-smart-ccc-registration-e` | CccB.Registration.E | 14 | 13 | 10 | `GAP-HIDDEN`×5, `GAP-CALCULATED`×3, `GAP-REPEATS-LEAF`×2 |
-| `WHO-smart-ccc-registration-p` | CccA.Registration.P | 37 | 32 | 29 | `GAP-HIDDEN`×10, `GAP-TYPE-QUANTITY`×8, `GAP-CALCULATED`×5, `GAP-REPEATS-LEAF`×4, `GAP-NESTED-LEAF`×2 |
-| `WHO-smart-ccc-measurements` | Ccc.B6.Measurements | 30 | 21 | 29 | `GAP-HIDDEN`×8, `GAP-REPEATS-LEAF`×7, `GAP-TYPE-QUANTITY`×7, `GAP-CALCULATED`×4, `GAP-NESTED-LEAF`×3 |
-| `WHO-smart-ccc-danger-signs` | Ccc.B7.LTI-DangerSigns | 26 | 8 | 15 | `GAP-NESTED-LEAF`×8, `GAP-HIDDEN`×4, `GAP-CALCULATED`×2, `GAP-REPEATS-LEAF`×1 |
-| `WHO-smart-ccc-breastfeeding` | Ccc.B22.BreastFeeding | 21 | 17 | 14 | `GAP-HIDDEN`×6, `GAP-CALCULATED`×6, `GAP-REPEATS-LEAF`×1, `GAP-NESTED-LEAF`×1 |
-| `WHO-smart-ccc-classification` | Ccc.B23.Classification | 140 | 106 | 88 | `GAP-HIDDEN`×69, `GAP-NESTED-LEAF`×14, `GAP-TYPE-QUANTITY`×3, `GAP-REPEATS-LEAF`×1, `GAP-CALCULATED`×1 |
-| `uscore-taps` | Tobacco, Alcohol, Prescription medications, and other Substance use screen [TAPS] | 7 | 3 | 2 | `GAP-NESTED-LEAF`×2 |
-| `uscore-audit-c` | Alcohol Use Disorder Identification Test - Consumption [AUDIT-C] | 6 | 2 | 2 | `GAP-NESTED-LEAF`×2 |
-| `uscore-prapare` | Protocol for Responding to and Assessing Patients' Assets, Risks, and Experiences [PRAPARE] | 28 | 20 | 4 | `GAP-REPEATS-LEAF`×3, `GAP-NESTED-LEAF`×1 |
+| `WHO-smart-anc-end` | ANC.End End | 11 | 11 | 5 | `GAP-VALUESET`×5 |
+| `WHO-smart-ccc-treatment` | Ccc.Treatment | 124 | 62 | 0 | nothing |
+| `WHO-smart-ccc-registration-e` | CccB.Registration.E | 14 | 13 | 2 | `GAP-CALCULATED`×2 |
+| `WHO-smart-ccc-registration-p` | CccA.Registration.P | 37 | 34 | 4 | `GAP-CALCULATED`×4 |
+| `WHO-smart-ccc-measurements` | Ccc.B6.Measurements | 30 | 24 | 4 | `GAP-CALCULATED`×4 |
+| `WHO-smart-ccc-danger-signs` | Ccc.B7.LTI-DangerSigns | 26 | 16 | 1 | `GAP-CALCULATED`×1 |
+| `WHO-smart-ccc-breastfeeding` | Ccc.B22.BreastFeeding | 21 | 18 | 1 | `GAP-CALCULATED`×1 |
+| `WHO-smart-ccc-classification` | Ccc.B23.Classification | 140 | 120 | 0 | nothing |
+| `uscore-taps` | Tobacco, Alcohol, Prescription medications, and other Substance use screen [TAPS] | 7 | 5 | 0 | nothing |
+| `uscore-audit-c` | Alcohol Use Disorder Identification Test - Consumption [AUDIT-C] | 6 | 4 | 0 | nothing |
+| `uscore-prapare` | Protocol for Responding to and Assessing Patients' Assets, Risks, and Experiences [PRAPARE] | 28 | 21 | 0 | nothing |
 | `uscore-exercise-vital-sign` | Exercise Vital Sign (EVS) | 2 | 2 | 0 | nothing |
-| `uscore-hunger-vital-sign` | Hunger Vital Sign Example | 4 | 2 | 1 | `GAP-NESTED-LEAF`×1 |
+| `uscore-hunger-vital-sign` | Hunger Vital Sign Example | 4 | 3 | 0 | nothing |
 | `ecdx-example1` | Home Oxygen Therapy Questionnaire | 2 | 2 | 0 | nothing |
 | `ecdx-example2` | Home Oxygen Therapy Questionnaire | 2 | 2 | 0 | nothing |
 | `crmi-shareable` | ANC.B5 Quick check Shareable Example | 4 | 4 | 3 | `GAP-VALUESET`×3 |
 | `crmi-publishable` | ANC.B5 Quick check Publishable Example | 4 | 4 | 3 | `GAP-VALUESET`×3 |
-| `au-hca-1-4wk` | Health Check Assessment 1-4 Week Questionnaire | 90 | 51 | 69 | `GAP-TYPE-OPEN-CHOICE`×25, `GAP-CHOICE-EMPTY`×25, `GAP-NESTED-LEAF`×19 |
-| `au-hca-6-8wk` | Health Check Assessment 6-8 Week Questionnaire | 83 | 48 | 65 | `GAP-TYPE-OPEN-CHOICE`×24, `GAP-CHOICE-EMPTY`×24, `GAP-NESTED-LEAF`×17 |
-| `au-hca-4-9mnt` | Health Check Assessment 4-9 Week Questionnaire | 78 | 47 | 57 | `GAP-TYPE-OPEN-CHOICE`×21, `GAP-CHOICE-EMPTY`×21, `GAP-NESTED-LEAF`×15 |
-| `au-hca-12mnt` | Health Check Assessment 12 Months Questionnaire | 78 | 47 | 57 | `GAP-TYPE-OPEN-CHOICE`×21, `GAP-CHOICE-EMPTY`×21, `GAP-NESTED-LEAF`×15 |
-| `au-hca-18mnt` | Health Check Assessment 3 Year Questionnaire | 69 | 42 | 49 | `GAP-TYPE-OPEN-CHOICE`×18, `GAP-CHOICE-EMPTY`×18, `GAP-NESTED-LEAF`×13 |
-| `au-hca-2yr` | Health Check Assessment 3 Year Questionnaire | 74 | 45 | 52 | `GAP-TYPE-OPEN-CHOICE`×19, `GAP-CHOICE-EMPTY`×19, `GAP-NESTED-LEAF`×14 |
-| `au-hca-3yr` | Health Check Assessment 3 Year Questionnaire | 75 | 46 | 54 | `GAP-TYPE-OPEN-CHOICE`×20, `GAP-CHOICE-EMPTY`×20, `GAP-NESTED-LEAF`×14 |
-| `au-hca-4yr` | Health Check Assessment 4 Year Questionnaire | 81 | 52 | 64 | `GAP-TYPE-OPEN-CHOICE`×25, `GAP-CHOICE-EMPTY`×25, `GAP-NESTED-LEAF`×14 |
-| `au-hca-summary` | Health Check Summary | 32 | 24 | 24 | `GAP-NESTED-LEAF`×16, `GAP-REPEAT-MAX`×8 |
-| `au-my-info` | My Information Questionnaire | 10 | 7 | 4 | `GAP-NESTED-LEAF`×2, `GAP-CHOICE-EMPTY`×2 |
-| `au-baby-info` | Baby's Information Questionnaire | 6 | 5 | 4 | `GAP-CHOICE-EMPTY`×4 |
-| `au-lifestyle` | My Alcohol, Tobacco and Other Drug screening Questionnaire | 20 | 10 | 6 | `GAP-NESTED-LEAF`×5, `GAP-CHOICE-EMPTY`×1 |
-| `au-nb-delivery` | Newborn Delivery Questionnaire | 32 | 25 | 25 | `GAP-CHOICE-EMPTY`×10, `GAP-TYPE-QUANTITY`×6, `GAP-TYPE-OPEN-CHOICE`×5, `GAP-NESTED-LEAF`×4 |
-| `au-next-vst` | Progress Notes and Next Visit Details Questionnaire | 7 | 5 | 1 | `GAP-NESTED-LEAF`×1 |
+| `au-hca-1-4wk` | Health Check Assessment 1-4 Week Questionnaire | 90 | 66 | 0 | nothing |
+| `au-hca-6-8wk` | Health Check Assessment 6-8 Week Questionnaire | 83 | 61 | 0 | nothing |
+| `au-hca-4-9mnt` | Health Check Assessment 4-9 Week Questionnaire | 78 | 56 | 0 | nothing |
+| `au-hca-12mnt` | Health Check Assessment 12 Months Questionnaire | 78 | 56 | 0 | nothing |
+| `au-hca-18mnt` | Health Check Assessment 3 Year Questionnaire | 69 | 49 | 0 | nothing |
+| `au-hca-2yr` | Health Check Assessment 3 Year Questionnaire | 74 | 53 | 0 | nothing |
+| `au-hca-3yr` | Health Check Assessment 3 Year Questionnaire | 75 | 53 | 0 | nothing |
+| `au-hca-4yr` | Health Check Assessment 4 Year Questionnaire | 81 | 58 | 0 | nothing |
+| `au-hca-summary` | Health Check Summary | 32 | 32 | 8 | `GAP-NESTED-REPEATING`×8 |
+| `au-my-info` | My Information Questionnaire | 10 | 9 | 0 | nothing |
+| `au-baby-info` | Baby's Information Questionnaire | 6 | 5 | 0 | nothing |
+| `au-lifestyle` | My Alcohol, Tobacco and Other Drug screening Questionnaire | 20 | 15 | 0 | nothing |
+| `au-nb-delivery` | Newborn Delivery Questionnaire | 32 | 28 | 0 | nothing |
+| `au-next-vst` | Progress Notes and Next Visit Details Questionnaire | 7 | 6 | 0 | nothing |
 | `cq-phq9` | Patient Health Questionnaire (PHQ-9) | 10 | 10 | 10 | `GAP-VALUESET`×9, `GAP-CALCULATED`×1 |
 | `cq-mypain` | MyPain Questionnaire | 78 | 67 | 0 | nothing |
-| `cq-mypain-ufl` | MyPain Questionnaire | 76 | 66 | 40 | `GAP-TYPE-OPEN-CHOICE`×29, `GAP-CHOICE-DUPLICATE`×11 |
+| `cq-mypain-ufl` | MyPain Questionnaire | 76 | 66 | 0 | nothing |
 | `cq-hiv-nachce` | NACHC.E2 Chlamydia test | 1 | 1 | 1 | `GAP-VALUESET`×1 |
-| `medplum-patient-intake` | Patient Intake Questionnaire | 80 | 44 | 33 | `GAP-VALUESET`×20, `GAP-REPEAT-MAX`×7, `GAP-ENABLEWHEN-IN-REPEAT`×3, `GAP-TYPE-REFERENCE`×2, `GAP-REPEATS-LEAF`×1 |
+| `medplum-patient-intake` | Patient Intake Questionnaire | 80 | 44 | 25 | `GAP-VALUESET`×20, `GAP-ENABLEWHEN-IN-REPEAT`×3, `GAP-TYPE-REFERENCE`×2 |
 | `medplum-sick-note` | Sick Note Questionnaire | 3 | 3 | 0 | nothing |
-| `sample-ig` | Cancer Quality Forum Questionnaire 2012 | 10 | 4 | 7 | `GAP-VALUESET`×3, `GAP-NESTED-LEAF`×2, `GAP-ENABLEWHEN-ON-CONTAINER`×1, `GAP-CHOICE-EMPTY`×1 |
-| `multi-lang-ig` | Example Questionnaire | 10 | 4 | 7 | `GAP-VALUESET`×4, `GAP-NESTED-LEAF`×2, `GAP-ENABLEWHEN-ON-CONTAINER`×1 |
-| `us-cql-gmtp` | Example Genetic/Molecular Testing Preauthorization Questionnaire | 29 | 21 | 10 | `GAP-NESTED-LEAF`×2, `GAP-ENABLEWHEN-ON-CONTAINER`×2, `GAP-TYPE-OPEN-CHOICE`×2, `GAP-VALUESET`×2, `GAP-REPEATS-LEAF`×2 |
-| `us-cql-mnac` | Example Medical Necessity For Authorization Of Catheters Questionnaire | 24 | 16 | 2 | `GAP-REPEATS-LEAF`×1, `GAP-TYPE-ATTACHMENT`×1 |
-| `us-cql-mboda` | Example Medical Benefit Outpatient Drug Authorization Questionnaire | 20 | 15 | 11 | `GAP-REPEATS-LEAF`×3, `GAP-TYPE-QUANTITY`×3, `GAP-TYPE-OPEN-CHOICE`×2, `GAP-CHOICE-EMPTY`×2, `GAP-TYPE-ATTACHMENT`×1 |
+| `sample-ig` | Cancer Quality Forum Questionnaire 2012 | 10 | 6 | 5 | `GAP-VALUESET`×5 |
+| `multi-lang-ig` | Example Questionnaire | 10 | 6 | 5 | `GAP-VALUESET`×5 |
+| `us-cql-gmtp` | Example Genetic/Molecular Testing Preauthorization Questionnaire | 29 | 23 | 2 | `GAP-VALUESET`×2 |
+| `us-cql-mnac` | Example Medical Necessity For Authorization Of Catheters Questionnaire | 24 | 16 | 0 | nothing |
+| `us-cql-mboda` | Example Medical Benefit Outpatient Drug Authorization Questionnaire | 20 | 15 | 0 | nothing |
 | `us-cql-coverage` | Example Patient and Coverage Questionnaire | 26 | 22 | 1 | `GAP-VALUESET`×1 |
 
 ## A real answer set, replayed
@@ -299,30 +297,20 @@ holds every gap with the FHIR path that produced it.
 The SDC implementation guide publishes the answers a real clinician gave in the cardiology form — **MOMO ABBAS**. This script pushes those answers through the FormScript document the converter produced and checks the output document against the answers that went in.
 
 - **43** answers in the response
-- **36** of them carried into the converted form
-- **7** could not be carried, and the reason is recorded
-- **35** output values matched the answers exactly, **0** did not
-
-What could not be carried:
-
-- `REPLAY-NESTED-ANSWER` at `patient_hc_pc` — the question had child questions, so the conversion made it a group; its own answer has nowhere to go
-- `REPLAY-NESTED-ANSWER` at `patient_address_line1` — the question had child questions, so the conversion made it a group; its own answer has nowhere to go
-- `REPLAY-NESTED-ANSWER` at `additionalinfo_pronouns` — the question had child questions, so the conversion made it a group; its own answer has nowhere to go
-- `REPLAY-NESTED-ANSWER` at `additionalinfo_preferredlanguage` — the question had child questions, so the conversion made it a group; its own answer has nowhere to go
-- `REPLAY-NESTED-ANSWER` at `additionalinfo_bestmethodofcontact` — the question had child questions, so the conversion made it a group; its own answer has nowhere to go
-- `REPLAY-NESTED-ANSWER` at `referral_requestedpriority` — the question had child questions, so the conversion made it a group; its own answer has nowhere to go
-- `REPLAY-NESTED-ANSWER` at `referrer_address_line1` — the question had child questions, so the conversion made it a group; its own answer has nowhere to go
+- **43** of them carried into the converted form
+- **0** could not be carried, and the reason is recorded
+- **42** output values matched the answers exactly, **0** did not
 
 ## Questions the corpus has raised for the specification
 
-These are not defects the corpus fixes. They are design questions the corpus found, and each one is checked when this report is written rather than asserted from memory.
+These are not defects the corpus fixes. They are design questions the corpus found, and each one is checked when this report is written rather than asserted from memory. The probe is what settles the question: the specification is checked against it, not the other way round.
 
 ### Does a `field` have to be a leaf?
 
-- the specification says: Spec-7.1
+- the specification says: Spec-7.1 said "leaf"; Spec-7.16 says a field may contain blocks
 - the probe is: a `field` that contains another `field`
 - what the toolchain does: the analyzer reports 0 errors and 0 warnings; the engine evaluates it and projects 2 output keys
-- what the corpus did: The corpus stayed on the safe side: a source question that had child questions was converted to a `group`, and the question's own answer was dropped and recorded as `GAP-NESTED-LEAF`. If the specification allows a composite question, those answers come back and the gap closes.
+- what the corpus did: The corpus asked, and the specification answered in r9: a `field` may contain blocks, and a field that does is a composite field (Spec-7.16). A source question that has child questions is now converted into a composite field, so its own answer is kept instead of being dropped as `GAP-NESTED-LEAF`. The one case the language still cannot hold is a *repeating* question with children, and that is recorded as `GAP-NESTED-REPEATING`.
 
 ## Reproducing this
 
