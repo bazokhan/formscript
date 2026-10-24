@@ -1,0 +1,33 @@
+// title: Sick Note Questionnaire
+// source: https://medplum.com/Questionnaire/sick-note-questionnaire
+// converted-from: FHIR Questionnaire (active)
+
+form questionnaire version = "1.0", title = "Sick Note Questionnaire" {
+  text {
+    "sick_note_needed": "Do you need a sick note?"
+    "days_of_sick_note": "How many days should the Patient be excused"
+    "other_information": "Other information"
+  }
+  field sick_note_needed {
+    type = boolean
+    label = t("sick_note_needed")
+  }
+  field days_of_sick_note {
+    type = integer
+    label = t("days_of_sick_note")
+    when = sick_note_needed == true
+    validate {
+      required
+    }
+  }
+  field other_information {
+    type = string
+    label = t("other_information")
+    when = sick_note_needed == true
+  }
+  output {
+    sick_note_needed: boolean
+    days_of_sick_note: integer
+    other_information: string
+  }
+}

@@ -1,0 +1,168 @@
+// title: Example Genetic/Molecular Testing Preauthorization Questionnaire
+// source: http://hl7.org/fhir/us/cql/Questionnaire/GMTPQuestionnaire
+// converted-from: FHIR Questionnaire (active)
+
+form GMTPQuestionnaire version = "1.0", title = "Example Genetic/Molecular Testing Preauthorization Questionnaire" {
+  text {
+    "billing_provider_question": "Is the billing provider/referring lab different from servicing provider?"
+    "billing_provider_question.billing_provider_info": "Billing provider/referring lab information"
+    "billing_provider_question.billing_provider_info.billing_provider_info_name": "Requesting provider name"
+    "billing_provider_question.billing_provider_info.billing_provider_info_phone_number": "Phone"
+    "billing_provider_question.billing_provider_info.billing_provider_info_address": "Ordering provider address"
+    "billing_provider_question.billing_provider_info.billing_provider_info_npi": "Ordering provider Tax ID/NPI #"
+    "billing_provider_question.billing_provider_info.billing_provider_info_fax": "Fax"
+    "test_requested": "Test requested"
+    "test_requested.test_requested_service_date": "Date of service"
+    "test_requested.test_requested_test_id": "Test ID"
+    "test_requested.test_requested_test_name": "Test name"
+    "test_requested.test_requested_diagnosis_description": "Diagnosis description"
+    "test_requested.test_requested_diagnosis_icd_code": "ICD-10 code(s)"
+    "test_requested.test_requested_diagnosis_cpt_code": "CPT code(s)"
+    "clinical_trial": "Clinical Trial Information"
+    "clinical_trial.clinical_trial_question": "Is the requested test part of a clinical trial?"
+    "clinical_trial.clinical_trial_question.clinical_trial_yes_clinial_trial": "If Yes, provide the registration or ID number for the specific trial in which this test is being studied."
+    "history": "Patient history and related findings"
+    "history.history_patient_history": "Patient history including age at diagnosis"
+    "history.history_patient_history.history_patient_history_diagnosis": "Diagnosis"
+    "history.history_patient_history.history_patient_history_age_at_onset": "Age at onset"
+    "history.history_patient_history.history_patient_history_abatement": "Abatement"
+    "history.history_family_history": "Family history, including age at diagnosis, availability for testing e.g., family member deceased, refused testing or patient not in contact with affected family member and any genetic testing performed on family member - attach pedigree, if available"
+    "history.history_other_findings": "Other findings/testing completed - previous genetic testing for condition"
+    "history.history_treatment_relation": "How will testing be used in relation to treatment or management of the patient?"
+    "person_filling_out_form": "Person filling out form"
+    "person_filling_out_form.person_filling_out_form_name": "Name"
+    "person_filling_out_form.person_filling_out_form_phone_number": "Phone number"
+    "person_filling_out_form.person_filling_out_form_facility": "Phone number"
+  }
+  group billing_provider_question {
+    label = t("billing_provider_question")
+    group billing_provider_info {
+      label = t("billing_provider_question.billing_provider_info")
+      field billing_provider_info_name {
+        type = string
+        label = t("billing_provider_question.billing_provider_info.billing_provider_info_name")
+      }
+      field billing_provider_info_phone_number {
+        type = string
+        label = t("billing_provider_question.billing_provider_info.billing_provider_info_phone_number")
+      }
+      field billing_provider_info_address {
+        type = string
+        label = t("billing_provider_question.billing_provider_info.billing_provider_info_address")
+      }
+      field billing_provider_info_npi {
+        type = string
+        label = t("billing_provider_question.billing_provider_info.billing_provider_info_npi")
+      }
+      field billing_provider_info_fax {
+        type = string
+        label = t("billing_provider_question.billing_provider_info.billing_provider_info_fax")
+      }
+    }
+  }
+  group test_requested {
+    label = t("test_requested")
+    field test_requested_service_date {
+      type = date
+      label = t("test_requested.test_requested_service_date")
+    }
+    field test_requested_test_id {
+      type = string
+      label = t("test_requested.test_requested_test_id")
+    }
+    field test_requested_test_name {
+      type = string
+      label = t("test_requested.test_requested_test_name")
+    }
+    field test_requested_diagnosis_description {
+      type = string
+      label = t("test_requested.test_requested_diagnosis_description")
+    }
+    field test_requested_diagnosis_icd_code {
+      type = array(0..100) of string
+      label = t("test_requested.test_requested_diagnosis_icd_code")
+    }
+    field test_requested_diagnosis_cpt_code {
+      type = array(0..100) of string
+      label = t("test_requested.test_requested_diagnosis_cpt_code")
+    }
+  }
+  group clinical_trial {
+    label = t("clinical_trial")
+    group clinical_trial_question {
+      label = t("clinical_trial.clinical_trial_question")
+      field clinical_trial_yes_clinial_trial {
+        type = string
+        label = t("clinical_trial.clinical_trial_question.clinical_trial_yes_clinial_trial")
+      }
+    }
+  }
+  group history {
+    label = t("history")
+    group history_patient_history {
+      label = t("history.history_patient_history")
+      field history_patient_history_diagnosis {
+        type = string
+        label = t("history.history_patient_history.history_patient_history_diagnosis")
+      }
+      field history_patient_history_age_at_onset {
+        type = string
+        label = t("history.history_patient_history.history_patient_history_age_at_onset")
+      }
+      field history_patient_history_abatement {
+        type = string
+        label = t("history.history_patient_history.history_patient_history_abatement")
+      }
+    }
+    field history_family_history {
+      type = string
+      label = t("history.history_family_history")
+    }
+    field history_other_findings {
+      type = string
+      label = t("history.history_other_findings")
+    }
+    field history_treatment_relation {
+      type = string
+      label = t("history.history_treatment_relation")
+    }
+  }
+  group person_filling_out_form {
+    label = t("person_filling_out_form")
+    field person_filling_out_form_name {
+      type = string
+      label = t("person_filling_out_form.person_filling_out_form_name")
+    }
+    field person_filling_out_form_phone_number {
+      type = string
+      label = t("person_filling_out_form.person_filling_out_form_phone_number")
+    }
+    field person_filling_out_form_facility {
+      type = string
+      label = t("person_filling_out_form.person_filling_out_form_facility")
+    }
+  }
+  output {
+    billing_provider_question.billing_provider_info.billing_provider_info_name: string
+    billing_provider_question.billing_provider_info.billing_provider_info_phone_number: string
+    billing_provider_question.billing_provider_info.billing_provider_info_address: string
+    billing_provider_question.billing_provider_info.billing_provider_info_npi: string
+    billing_provider_question.billing_provider_info.billing_provider_info_fax: string
+    test_requested.test_requested_service_date: date
+    test_requested.test_requested_test_id: string
+    test_requested.test_requested_test_name: string
+    test_requested.test_requested_diagnosis_description: string
+    test_requested.test_requested_diagnosis_icd_code: array(0..100) of string
+    test_requested.test_requested_diagnosis_cpt_code: array(0..100) of string
+    clinical_trial.clinical_trial_question.clinical_trial_yes_clinial_trial: string
+    history.history_patient_history.history_patient_history_diagnosis: string
+    history.history_patient_history.history_patient_history_age_at_onset: string
+    history.history_patient_history.history_patient_history_abatement: string
+    history.history_family_history: string
+    history.history_other_findings: string
+    history.history_treatment_relation: string
+    person_filling_out_form.person_filling_out_form_name: string
+    person_filling_out_form.person_filling_out_form_phone_number: string
+    person_filling_out_form.person_filling_out_form_facility: string
+  }
+}

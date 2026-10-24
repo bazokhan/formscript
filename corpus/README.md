@@ -15,7 +15,8 @@ language stops being able to say what a form says.
 | `reports/corpus-report.md` | the human-readable report, regenerated from the documents themselves |
 | `cache/` | the upstream files, fetched fresh. **Not committed.** |
 
-The upstream questionnaires are published by HL7 and are not redistributed
+The upstream questionnaires are published by HL7 and by the organisations
+that build implementation guides around it, and they are not redistributed
 here. `npm run corpus:fetch` reads them from the pinned URLs and checks the
 bytes it receives against the hash in the manifest.
 
@@ -23,11 +24,19 @@ bytes it receives against the hash in the manifest.
 
 The corpus grows in two tiers.
 
-**Tier 1 — the FHIR tier (here now).** Eleven questionnaires published by HL7:
-the seven examples in the FHIR R4 specification, two more from R5, and two
-from the SDC implementation guide. They are converted mechanically by
-`scripts/corpus/convert-fhir.ts`, which records a *gap* everywhere FormScript
-cannot carry over what the source said.
+**Tier 1 — the breadth tier (here now).** Seventy-three sources, published by
+thirteen organisations — HL7, the World Health Organization, Australia's
+digital health agency, and the national and research bodies that build
+questionnaires on top of the specification — covering thirty-one domains.
+They are converted mechanically by `scripts/corpus/convert-fhir.ts`: the
+specification examples, the WHO SMART guidelines for antenatal care and child
+development, the Australian child-health assessment forms, the US Core
+screening instruments, the Dutch advance-care-planning form, the research
+forms from the FHIR SIRB profile, and more. Every one of them is a real form,
+published by the body that uses it.
+
+Each source is pinned to the commit it was read at, and every loss is
+recorded as a *gap*.
 
 **Tier 2 — the sweep.** A mechanical pass over hundreds of real form
 definitions from other ecosystems, published as a count: *N in, M parsed, K

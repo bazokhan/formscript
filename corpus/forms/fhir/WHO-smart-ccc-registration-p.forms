@@ -1,0 +1,227 @@
+// title: CccA.Registration.P
+// source: https://smart.who.int/ccc/Questionnaire/Ccca.registration.p
+// converted-from: FHIR Questionnaire (active)
+
+form Ccca_registration_p version = "1.0", title = "CccA.Registration.P" {
+  text {
+    "Ccc_A_DE01": "National Unique identification"
+    "Ccc_A_DE04": "First Name"
+    "Ccc_A_DE05": "Middle Name"
+    "Ccc_A_DE06": "Last Name"
+    "dob": "Date of Birth"
+    "Ccc_A_DE12": "Provide an estimated age or estimated date of birth"
+    "Ccc_A_DE15_1": "Estimated Date of Birth"
+    "Ccc_A_DE14_d": "Age in days"
+    "Ccc_A_DE14_w": "Age in weeks"
+    "Ccc_A_DE13_mo": "Age in months"
+    "Ccc_A_DE13_a": "Age in years"
+    "Ccc_A_DE13_2_d": "Estimated age in days"
+    "Ccc_A_DE13_2_mo": "Estimated age in months"
+    "Ccc_A_DE13_2_a": "Estimated age in year"
+    "edob": "Calculated Date of Birth"
+    "Ccc_A_DE08": "Consolidated Date of Birth"
+    "Ccc_A_DE16": "Sex"
+    "Ccc_A_DE48": "Caregiver"
+    "Ccc_A_DE21_1.Ccc_A_DE21": "Caregiver First Name"
+    "Ccc_A_DE21_1.Ccc_A_DE22": "Caregiver Middle Name"
+    "Ccc_A_DE21_1.Ccc_A_DE23": "Caregiver Last Name"
+    "Ccc_A_DE21_1.Ccc_A_DE35": "Primary Caregiver&#8217;s Mobile telephone number"
+    "Ccc_A_DE21_1.Ccc_A_DE24": "Caregiver&#8217;s Relationship to Client"
+    "Ccc_A_DE21_1.Ccc_A_DE31": "Biological Mother Vital Status"
+    "Ccc_A_DE21_1.Ccc_A_DE31.Ccc_A_DE31_help": "The client&#8217;s mother and/or father&#8217;s vital status."
+    "Ccc_A_DE21_1.Ccc_A_DE32": "Biological Father Vital Status"
+    "Ccc_A_DE21_1.Ccc_A_DE32.Ccc_A_DE32_help": "The client&#8217;s mother and/or father&#8217;s vital status."
+  }
+  field Ccc_A_DE01 {
+    type = string
+    label = t("Ccc_A_DE01")
+  }
+  field Ccc_A_DE03 {
+    type = array(0..100) of enum("Ccc.A.DE03" = "Child's Identity unknown/prefer to remain anonymous")
+    render = "checkbox"
+  }
+  field Ccc_A_DE04 {
+    type = string
+    label = t("Ccc_A_DE04")
+    validate {
+      required
+    }
+  }
+  field Ccc_A_DE05 {
+    type = string
+    label = t("Ccc_A_DE05")
+  }
+  field Ccc_A_DE06 {
+    type = string
+    label = t("Ccc_A_DE06")
+    validate {
+      required
+    }
+  }
+  field dob {
+    type = date
+    label = t("dob")
+  }
+  field Ccc_A_DE11 {
+    type = array(0..100) of enum("Ccc.A.DE11" = "Date of Birth not known")
+    render = "checkbox"
+  }
+  choice Ccc_A_DE12 {
+    type = enum("Ccc.A.DE13" = "Estimated age in years/months for child (2 months or older)", "Ccc.A.DE14" = "Estimated age in weeks/days for young infant (under 2 months old)", "Ccc.A.DE15" = "Estimated Date of Birth")
+    label = t("Ccc_A_DE12")
+    render = "select"
+  }
+  field Ccc_A_DE15_1 {
+    type = date
+    label = t("Ccc_A_DE15_1")
+  }
+  field Ccc_A_DE14_d {
+    type = number
+    label = t("Ccc_A_DE14_d")
+  }
+  field Ccc_A_DE14_w {
+    type = number
+    label = t("Ccc_A_DE14_w")
+  }
+  field Ccc_A_DE13_mo {
+    type = number
+    label = t("Ccc_A_DE13_mo")
+  }
+  field Ccc_A_DE13_a {
+    type = number
+    label = t("Ccc_A_DE13_a")
+  }
+  field eweek {
+    type = number
+  }
+  field Ccc_A_DE13_2_d {
+    type = number
+    label = t("Ccc_A_DE13_2_d")
+  }
+  field Ccc_A_DE13_2_mo {
+    type = number
+    label = t("Ccc_A_DE13_2_mo")
+  }
+  field Ccc_A_DE13_2_a {
+    type = number
+    label = t("Ccc_A_DE13_2_a")
+  }
+  field edob {
+    type = date
+    label = t("edob")
+    readonly = true
+  }
+  field Ccc_A_DE08 {
+    type = date
+    label = t("Ccc_A_DE08")
+  }
+  choice Ccc_A_DE16 {
+    type = enum("Ccc.A.DE17" = "Female", "Ccc.A.DE18" = "Male", "Ccc.A.DE19" = "Not Specified")
+    label = t("Ccc_A_DE16")
+    validate {
+      required
+    }
+  }
+  field Ccc_A_DE48 {
+    type = boolean
+    label = t("Ccc_A_DE48")
+  }
+  field newrelatedperson {
+    type = array(0..100) of enum("newrelatedperson" = "Register a new Caregiver")
+    render = "checkbox"
+  }
+  field relatedpersonuuid {
+    type = string
+    default = "uuid()"
+  }
+  field Cccrelatedpersoncaregiverid {
+    type = string
+  }
+  group Ccc_A_DE21_1 {
+    field Ccc_A_DE21 {
+      type = string
+      label = t("Ccc_A_DE21_1.Ccc_A_DE21")
+      validate {
+        required
+      }
+    }
+    field Ccc_A_DE22 {
+      type = string
+      label = t("Ccc_A_DE21_1.Ccc_A_DE22")
+    }
+    field Ccc_A_DE23 {
+      type = string
+      label = t("Ccc_A_DE21_1.Ccc_A_DE23")
+      validate {
+        required
+      }
+    }
+    field Ccc_A_DE35 {
+      type = integer
+      label = t("Ccc_A_DE21_1.Ccc_A_DE35")
+    }
+    field relatedpersonid {
+      type = string
+    }
+    choice Ccc_A_DE24 {
+      type = enum("Ccc.A.DE25" = "Mother", "Ccc.A.DE26" = "Father", "Ccc.A.DE27" = "Sibling", "Ccc.A.DE28" = "Extended family", "Ccc.A.DE29" = "Legal Guardian", "Ccc.A.DE30" = "Not Related")
+      label = t("Ccc_A_DE21_1.Ccc_A_DE24")
+      validate {
+        required
+      }
+    }
+    group Ccc_A_DE31 {
+      label = t("Ccc_A_DE21_1.Ccc_A_DE31")
+      section Ccc_A_DE31_help {
+        label = t("Ccc_A_DE21_1.Ccc_A_DE31.Ccc_A_DE31_help")
+      }
+    }
+    group Ccc_A_DE32 {
+      label = t("Ccc_A_DE21_1.Ccc_A_DE32")
+      section Ccc_A_DE32_help {
+        label = t("Ccc_A_DE21_1.Ccc_A_DE32.Ccc_A_DE32_help")
+      }
+    }
+    field Ccc_A_DE38 {
+      type = array(0..100) of enum("Ccc.A.DE38" = "Caregiver wants to receive SMS or other messages regarding the child's visits and health status")
+      render = "checkbox"
+    }
+  }
+  field timestamp {
+    type = datetime
+  }
+  output {
+    Ccc_A_DE01: string
+    Ccc_A_DE03: array(0..100) of enum("Ccc.A.DE03" = "Child's Identity unknown/prefer to remain anonymous")
+    Ccc_A_DE04: string
+    Ccc_A_DE05: string
+    Ccc_A_DE06: string
+    dob: date
+    Ccc_A_DE11: array(0..100) of enum("Ccc.A.DE11" = "Date of Birth not known")
+    Ccc_A_DE12: enum("Ccc.A.DE13" = "Estimated age in years/months for child (2 months or older)", "Ccc.A.DE14" = "Estimated age in weeks/days for young infant (under 2 months old)", "Ccc.A.DE15" = "Estimated Date of Birth")
+    Ccc_A_DE15_1: date
+    Ccc_A_DE14_d: number
+    Ccc_A_DE14_w: number
+    Ccc_A_DE13_mo: number
+    Ccc_A_DE13_a: number
+    eweek: number
+    Ccc_A_DE13_2_d: number
+    Ccc_A_DE13_2_mo: number
+    Ccc_A_DE13_2_a: number
+    edob: date
+    Ccc_A_DE08: date
+    Ccc_A_DE16: enum("Ccc.A.DE17" = "Female", "Ccc.A.DE18" = "Male", "Ccc.A.DE19" = "Not Specified")
+    Ccc_A_DE48: boolean
+    newrelatedperson: array(0..100) of enum("newrelatedperson" = "Register a new Caregiver")
+    relatedpersonuuid: string
+    Cccrelatedpersoncaregiverid: string
+    Ccc_A_DE21_1.Ccc_A_DE21: string
+    Ccc_A_DE21_1.Ccc_A_DE22: string
+    Ccc_A_DE21_1.Ccc_A_DE23: string
+    Ccc_A_DE21_1.Ccc_A_DE35: integer
+    Ccc_A_DE21_1.relatedpersonid: string
+    Ccc_A_DE21_1.Ccc_A_DE24: enum("Ccc.A.DE25" = "Mother", "Ccc.A.DE26" = "Father", "Ccc.A.DE27" = "Sibling", "Ccc.A.DE28" = "Extended family", "Ccc.A.DE29" = "Legal Guardian", "Ccc.A.DE30" = "Not Related")
+    Ccc_A_DE21_1.Ccc_A_DE38: array(0..100) of enum("Ccc.A.DE38" = "Caregiver wants to receive SMS or other messages regarding the child's visits and health status")
+    timestamp: datetime
+  }
+}

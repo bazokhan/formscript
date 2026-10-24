@@ -430,7 +430,19 @@ class Converter {
 
     const label = this.labelAttribute(planned);
     if (label !== null) lines.push(label);
-    if (item.readOnly === true) lines.push('  readonly = true');
+    if (item.readOnly === true) {
+      if (asChoice) {
+        // `readonly` is a field property; a choice entity has none.
+        this.gap(
+          'GAP-READONLY-CHOICE',
+          'lossy',
+          planned.fhirPath,
+          `the choice '${planned.linkId}' is marked read-only; FormScript's choice entity has no 'readonly' property`,
+        );
+      } else {
+        lines.push('  readonly = true');
+      }
+    }
 
     const when = this.whenOf(planned);
     if (when !== null) lines.push(`  when = ${when}`);
@@ -1089,6 +1101,11 @@ class Converter {
   }
 }
 
+/** A slug for a document name. */
+function slug(raw: string): string {
+  return toIdentifier(raw).toLowerCase();
+}
+
 /* ------------------------------------------------------------------ *
  * Driver
  * ------------------------------------------------------------------ */
@@ -1111,6 +1128,26 @@ interface ConvertedDocument {
 interface Report {
   readonly description: string;
   readonly documents: readonly ConvertedDocument[];
+  /** The sources that could not be turned into a form, and why. */
+  readonly rejected: readonly RejectedSource[];
+}
+
+interface RejectedSource {
+  readonly id: string;
+  readonly code: string;
+  readonly detail: string;
+}
+
+/** The questionnaires a source file holds: one, a bundle's one, or a list. */
+function questionnairesIn(raw: unknown): FhirQuestionnaire[] {
+  if (Array.isArray(raw)) {
+    return raw.filter((entry): entry is FhirQuestionnaire => {
+      const resource = entry as { resourceType?: string };
+      return resource.resourceType === 'Questionnaire';
+    });
+  }
+  const questionnaire = unwrapQuestionnaire(raw);
+  return questionnaire ? [questionnaire] : [];
 }
 
 function main(): void {
@@ -1126,6 +1163,7 @@ function main(): void {
   mkdirSync(dirname(REPORT), { recursive: true });
 
   const documents: ConvertedDocument[] = [];
+  const rejected: RejectedSource[] = [];
 
   for (const source of manifest.sources) {
     if (source.kind !== 'questionnaire') continue;
@@ -1134,34 +1172,46 @@ function main(): void {
       throw new Error(`the cache file for '${source.id}' is missing; run \`npm run corpus:fetch\``);
     }
     const raw = JSON.parse(readFileSync(cachePath, 'utf8')) as unknown;
-    const questionnaire = unwrapQuestionnaire(raw);
-    if (!questionnaire) {
-      throw new Error(`the cache file for '${source.id}' holds no Questionnaire`);
+    const questionnaires = questionnairesIn(raw);
+
+    if (questionnaires.length === 0) {
+      const detail = Array.isArray(raw)
+        ? `the file holds a list of ${raw.length} entries` +
+          (raw.length > 0
+            ? ` with the keys '${Object.keys((raw[0] ?? {}) as object).slice(0, 6).join(', ')}'; it is not a FHIR Questionnaire`
+            : '; it is not a FHIR Questionnaire')
+        : `the file holds a '${(raw as { resourceType?: string }).resourceType ?? 'document'}', not a Questionnaire`;
+      rejected.push({ id: source.id, code: 'REJECT-NOT-A-QUESTIONNAIRE', detail });
+      process.stdout.write(`rejected ${source.id}: ${detail}\n`);
+      continue;
     }
-    const converter = new Converter(questionnaire);
-    const converted = converter.convert();
 
-    writeFileSync(join(FORMS_DIR, `${source.id}.forms`), converted.output, 'utf8');
+    questionnaires.forEach((questionnaire, index) => {
+      const converter = new Converter(questionnaire);
+      const converted = converter.convert();
+      const id = questionnaires.length === 1 ? source.id : `${source.id}--${slug(questionnaire.id ?? String(index))}`;
 
-    const document: ConvertedDocument = {
-      id: source.id,
-      name: toIdentifier(questionnaire.id ?? 'questionnaire'),
-      title: questionnaire.title ?? '',
-      status: questionnaire.status ?? 'unknown',
-      itemCount: converted.itemCount,
-      fieldCount: converted.fieldCount,
-      outputCount: converted.outputCount,
-      paths: converter.pathMap(),
-      types: converter.typeMap(),
-      gaps: converted.gaps,
-    };
-    documents.push(document);
+      writeFileSync(join(FORMS_DIR, `${id}.forms`), converted.output, 'utf8');
 
-    const lossy = converted.gaps.filter((g) => g.severity === 'lossy').length;
-    process.stdout.write(
-      `converted ${source.id}: ${converted.itemCount} items, ${converted.outputCount} outputs, ` +
-        `${converted.gaps.length} gaps (${lossy} lossy)\n`,
-    );
+      documents.push({
+        id,
+        name: toIdentifier(questionnaire.id ?? 'questionnaire'),
+        title: questionnaire.title ?? '',
+        status: questionnaire.status ?? 'unknown',
+        itemCount: converted.itemCount,
+        fieldCount: converted.fieldCount,
+        outputCount: converted.outputCount,
+        paths: converter.pathMap(),
+        types: converter.typeMap(),
+        gaps: converted.gaps,
+      });
+
+      const lossy = converted.gaps.filter((g) => g.severity === 'lossy').length;
+      process.stdout.write(
+        `converted ${id}: ${converted.itemCount} items, ${converted.outputCount} outputs, ` +
+          `${converted.gaps.length} gaps (${lossy} lossy)\n`,
+      );
+    });
   }
 
   const report: Report = {
@@ -1169,9 +1219,12 @@ function main(): void {
       'What the FHIR Questionnaire to FormScript converter could and could not carry over. ' +
       'Every gap names the FHIR path that produced it.',
     documents,
+    rejected,
   };
   writeFileSync(REPORT, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
-  process.stdout.write(`report: ${REPORT}\n`);
+  process.stdout.write(
+    `report: ${REPORT} (${documents.length} documents, ${rejected.length} rejected)\n`,
+  );
 }
 
 main();

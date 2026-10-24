@@ -1,0 +1,149 @@
+// title: Ccc.B22.BreastFeeding
+// source: https://smart.who.int/ccc/Questionnaire/Ccc.b22.breastfeeding
+// converted-from: FHIR Questionnaire (active)
+
+form Ccc_b22_breastfeeding version = "1.0", title = "Ccc.B22.BreastFeeding" {
+  text {
+    "AgeInMonths": "Age"
+    "Ccc_B22_DE27": "Breastfeeding Assessment"
+    "Ccc_B22_DE27.Ccc_B22_DE27_help": "If a breastfeeding assessment and an Oral Fluid test is recommended for a child that is only breastfed then a pop up is required to ensure that the health care worker observes the signs for both and provides results for both tests."
+    "Ccc_B22_DE28": "Breastfed in the previous hour"
+    "Ccc_B22_DE29": "Mother able to wait until young infant is willing to breastfeed again"
+    "Ccc_B22_DE30": "Mother reports difficulty breastfeeding"
+    "Ccc_B22_DE30.Ccc_B22_DE30_help": "Provide information on what difficulty breastfeeding may include, such as: the infant feeds too often, doesn&#8217;t feed often enough, she does not have enough milk, her nipples are sore, or she has flat or inverted nipples. After feeds, the infant may be restless, cry or try to suckle again, or continue to breastfeed for a long time."
+    "Ccc_B22_DE31": "Chin Touching Breast"
+    "Ccc_B22_DE32": "Mouth Wide Open"
+    "Ccc_B22_DE33": "Lower Lip Turned Outwards"
+    "Ccc_B22_DE34": "More Areola Visible above than below the Mouth"
+    "Ccc_B22_DE35": "Slow Deep Sucks, Sometimes Pausing"
+    "Ccc_B22_DE36": "Breastfeeding Assessment Results"
+    "Ccc_B22_DE37": "Not well Attached to Breast"
+    "Ccc_B22_DE38": "Good Attachment"
+    "Ccc_B22_DE39": "Not Sucking Effectively"
+    "Ccc_B22_DE40": "Sucking Effectively"
+    "Ccc_B22_DE42": "Difficulty Breastfeeding Reported"
+    "Ccc_B22_DE44": "Difficulty Breastfeeding Observed"
+  }
+  field AgeInMonths {
+    type = integer
+    label = t("AgeInMonths")
+  }
+  section Ccc_B22_DE27 {
+    label = t("Ccc_B22_DE27")
+    section Ccc_B22_DE27_help {
+      label = t("Ccc_B22_DE27.Ccc_B22_DE27_help")
+    }
+  }
+  field Ccc_B22_DE41 {
+    type = array(0..100) of enum("Ccc.B22.DE41" = "Breastfeeding Assessment Not Possible")
+    render = "checkbox"
+  }
+  field Ccc_B22_DE28 {
+    type = boolean
+    label = t("Ccc_B22_DE28")
+    validate {
+      required
+    }
+  }
+  field Ccc_B22_DE29 {
+    type = boolean
+    label = t("Ccc_B22_DE29")
+  }
+  group Ccc_B22_DE30 {
+    label = t("Ccc_B22_DE30")
+    section Ccc_B22_DE30_help {
+      label = t("Ccc_B22_DE30.Ccc_B22_DE30_help")
+    }
+  }
+  field Ccc_B22_DE31 {
+    type = boolean
+    label = t("Ccc_B22_DE31")
+    validate {
+      required
+    }
+  }
+  field Ccc_B22_DE32 {
+    type = boolean
+    label = t("Ccc_B22_DE32")
+    validate {
+      required
+    }
+  }
+  field Ccc_B22_DE33 {
+    type = boolean
+    label = t("Ccc_B22_DE33")
+    validate {
+      required
+    }
+  }
+  field Ccc_B22_DE34 {
+    type = boolean
+    label = t("Ccc_B22_DE34")
+    validate {
+      required
+    }
+  }
+  field Ccc_B22_DE35 {
+    type = boolean
+    label = t("Ccc_B22_DE35")
+    validate {
+      required
+    }
+  }
+  field Ccc_B22_DE36 {
+    type = string
+    label = t("Ccc_B22_DE36")
+    readonly = true
+    validate {
+      required
+    }
+  }
+  field Ccc_B22_DE37 {
+    type = boolean
+    label = t("Ccc_B22_DE37")
+  }
+  field Ccc_B22_DE38 {
+    type = boolean
+    label = t("Ccc_B22_DE38")
+  }
+  field Ccc_B22_DE39 {
+    type = boolean
+    label = t("Ccc_B22_DE39")
+  }
+  field Ccc_B22_DE40 {
+    type = boolean
+    label = t("Ccc_B22_DE40")
+  }
+  field Ccc_B22_DE42 {
+    type = boolean
+    label = t("Ccc_B22_DE42")
+    readonly = true
+  }
+  field Ccc_B22_DE44 {
+    type = boolean
+    label = t("Ccc_B22_DE44")
+    readonly = true
+  }
+  field timestamp {
+    type = datetime
+  }
+  output {
+    AgeInMonths: integer
+    Ccc_B22_DE41: array(0..100) of enum("Ccc.B22.DE41" = "Breastfeeding Assessment Not Possible")
+    Ccc_B22_DE28: boolean
+    Ccc_B22_DE29: boolean
+    Ccc_B22_DE31: boolean
+    Ccc_B22_DE32: boolean
+    Ccc_B22_DE33: boolean
+    Ccc_B22_DE34: boolean
+    Ccc_B22_DE35: boolean
+    Ccc_B22_DE36: string
+    Ccc_B22_DE37: boolean
+    Ccc_B22_DE38: boolean
+    Ccc_B22_DE39: boolean
+    Ccc_B22_DE40: boolean
+    Ccc_B22_DE42: boolean
+    Ccc_B22_DE44: boolean
+    timestamp: datetime
+  }
+}

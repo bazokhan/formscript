@@ -15,7 +15,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { cacheFile, FHIR_SOURCES, type CorpusSource } from './sources.js';
+import { cacheFile, ALL_SOURCES, type CorpusSource } from './sources.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..', '..');
@@ -29,6 +29,7 @@ interface ManifestEntry {
   readonly kind: string;
   readonly release: string;
   readonly licence: string;
+  readonly domain?: string;
   readonly sha256: string;
   readonly bytes: number;
   readonly cacheFile: string;
@@ -63,7 +64,7 @@ async function main(): Promise<void> {
   const entries: ManifestEntry[] = [];
   const failures: string[] = [];
 
-  for (const source of FHIR_SOURCES) {
+  for (const source of ALL_SOURCES) {
     const target = join(CACHE_DIR, cacheFile(source));
     let bytes: Buffer;
 
@@ -90,6 +91,7 @@ async function main(): Promise<void> {
       kind: source.kind,
       release: source.release,
       licence: source.licence,
+      domain: source.domain,
       sha256: sha256(bytes),
       bytes: bytes.byteLength,
       cacheFile: `corpus/cache/${cacheFile(source)}`,

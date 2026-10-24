@@ -1,0 +1,16 @@
+// title: ANC.B4 Confirm pregnancy
+// source: http://smart.who.int/anc/Questionnaire/ANCB4
+// converted-from: FHIR Questionnaire (active)
+
+form ANCB4 version = "1.0", title = "ANC.B4 Confirm pregnancy" {
+  text {
+    "f_1": "Pregnancy confirmed"
+  }
+  field f_1 {
+    type = boolean
+    label = t("f_1")
+  }
+  output {
+    f_1: boolean
+  }
+}

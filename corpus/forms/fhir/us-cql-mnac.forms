@@ -1,0 +1,141 @@
+// title: Example Medical Necessity For Authorization Of Catheters Questionnaire
+// source: http://hl7.org/fhir/us/cql/Questionnaire/MNACQuestionnaire
+// converted-from: FHIR Questionnaire (active)
+
+form MNACQuestionnaire version = "1.0", title = "Example Medical Necessity For Authorization Of Catheters Questionnaire" {
+  text {
+    "request_info": "Request Information"
+    "request_info.request_info_date_of_request": "DATE OF REQUEST"
+    "diagnosis_info": "Diagnosis Information"
+    "diagnosis_info.diagnosis_info_diagnosis": "Diagnosis"
+    "item_requested": "Item Requested"
+    "item_requested.item_requested_item": "Item requested"
+    "uti_history": "UTI History"
+    "uti_history.uti_history_uti_last_year": "The patient has|had documented recurrent urinary tract infections while on a program of clean cathing, twice within a 12 month period prior to beginning sterile cathing"
+    "uti_history.uti_history_uti_dates": "Dates of UTIs in the last year"
+    "uti_history.uti_history_antibiotics_used": "Antibiotics used for UTIs in the last year"
+    "symptoms_info": "Symptoms Information"
+    "symptoms_info.symptoms_info_symptoms": "Check those that apply to your patient"
+    "symptoms_info.symptoms_info_fever_temperature": "If fever, state temperature in degrees"
+    "catheterization_frequency": "Catheterization Frequency"
+    "catheterization_frequency.catheterization_frequency_frequency": "How many times per day does the patient catheterize?"
+    "additional_comments": "Additional Comments"
+    "additional_comments.additional_comments_comments": "Additional Comment"
+    "physician_info": "Physician Information"
+    "physician_info.physician_info_name": "Physician's Name"
+    "physician_info.physician_info_mobile": "Telephone"
+    "physician_info.physician_info_fax": "FAX"
+    "physician_info.physician_info_signature": "Physician's Signature"
+    "physician_info.physician_info_phone_referring": "Referring Physician Telephone"
+    "physician_info.physician_info_date": "Date"
+  }
+  group request_info {
+    label = t("request_info")
+    field request_info_date_of_request {
+      type = date
+      label = t("request_info.request_info_date_of_request")
+    }
+  }
+  group diagnosis_info {
+    label = t("diagnosis_info")
+    field diagnosis_info_diagnosis {
+      type = string
+      label = t("diagnosis_info.diagnosis_info_diagnosis")
+    }
+  }
+  group item_requested {
+    label = t("item_requested")
+    field item_requested_item {
+      type = string
+      label = t("item_requested.item_requested_item")
+    }
+  }
+  group uti_history {
+    label = t("uti_history")
+    field uti_history_uti_last_year {
+      type = boolean
+      label = t("uti_history.uti_history_uti_last_year")
+    }
+    field uti_history_uti_dates {
+      type = string
+      label = t("uti_history.uti_history_uti_dates")
+      when = uti_history.uti_history_uti_last_year == true
+    }
+    field uti_history_antibiotics_used {
+      type = string
+      label = t("uti_history.uti_history_antibiotics_used")
+      when = uti_history.uti_history_uti_last_year == true
+    }
+  }
+  group symptoms_info {
+    label = t("symptoms_info")
+    field symptoms_info_symptoms {
+      type = array(0..100) of enum("Fever" = "Fever; state temperature in degree", "UrinaryUrgencyFrequency" = "Change in urinary urgency, frequency, or incontinence", "AutonomicDysreflexia" = "Appearance of new or increase in autonomic dysreflexia", "PhysicalSignsProstatitis" = "Physical signs of prostatitis, epididymitis, orchitis", "Immunosuppressed" = "The patient is immunosuppressed", "Pyuria" = "Pyuria", "SystemicLeukocytosis" = "Systemic leukocytosis")
+      label = t("symptoms_info.symptoms_info_symptoms")
+    }
+    field symptoms_info_fever_temperature {
+      type = number
+      label = t("symptoms_info.symptoms_info_fever_temperature")
+      when = any(answer in symptoms_info.symptoms_info_symptoms, answer == "Fever")
+    }
+  }
+  group catheterization_frequency {
+    label = t("catheterization_frequency")
+    choice catheterization_frequency_frequency {
+      type = enum("2-4Times" = "2-4 times", "4-6Times" = "4-6 times", "6-8Times" = "6-8 times", "8TimesOrMore" = "8 times or more")
+      label = t("catheterization_frequency.catheterization_frequency_frequency")
+    }
+  }
+  group additional_comments {
+    label = t("additional_comments")
+    field additional_comments_comments {
+      type = string
+      label = t("additional_comments.additional_comments_comments")
+    }
+  }
+  group physician_info {
+    label = t("physician_info")
+    field physician_info_name {
+      type = string
+      label = t("physician_info.physician_info_name")
+    }
+    field physician_info_mobile {
+      type = string
+      label = t("physician_info.physician_info_mobile")
+    }
+    field physician_info_fax {
+      type = string
+      label = t("physician_info.physician_info_fax")
+    }
+    field physician_info_signature {
+      type = file("application/octet-stream")
+      label = t("physician_info.physician_info_signature")
+    }
+    field physician_info_phone_referring {
+      type = string
+      label = t("physician_info.physician_info_phone_referring")
+    }
+    field physician_info_date {
+      type = string
+      label = t("physician_info.physician_info_date")
+    }
+  }
+  output {
+    request_info.request_info_date_of_request: date
+    diagnosis_info.diagnosis_info_diagnosis: string
+    item_requested.item_requested_item: string
+    uti_history.uti_history_uti_last_year: boolean
+    uti_history.uti_history_uti_dates: string
+    uti_history.uti_history_antibiotics_used: string
+    symptoms_info.symptoms_info_symptoms: array(0..100) of enum("Fever" = "Fever; state temperature in degree", "UrinaryUrgencyFrequency" = "Change in urinary urgency, frequency, or incontinence", "AutonomicDysreflexia" = "Appearance of new or increase in autonomic dysreflexia", "PhysicalSignsProstatitis" = "Physical signs of prostatitis, epididymitis, orchitis", "Immunosuppressed" = "The patient is immunosuppressed", "Pyuria" = "Pyuria", "SystemicLeukocytosis" = "Systemic leukocytosis")
+    symptoms_info.symptoms_info_fever_temperature: number
+    catheterization_frequency.catheterization_frequency_frequency: enum("2-4Times" = "2-4 times", "4-6Times" = "4-6 times", "6-8Times" = "6-8 times", "8TimesOrMore" = "8 times or more")
+    additional_comments.additional_comments_comments: string
+    physician_info.physician_info_name: string
+    physician_info.physician_info_mobile: string
+    physician_info.physician_info_fax: string
+    physician_info.physician_info_signature: file("application/octet-stream")
+    physician_info.physician_info_phone_referring: string
+    physician_info.physician_info_date: string
+  }
+}

@@ -1,0 +1,30 @@
+// title: Hunger Vital Sign Example
+// source: http://hl7.org/fhir/us/core/Questionnaire/hunger-vital-sign-example
+// converted-from: FHIR Questionnaire (active)
+
+form hunger_vital_sign_example version = "1.0", title = "Hunger Vital Sign Example" {
+  text {
+    "_88122_7": "Within the past 12 months we worried whether our food would run out before we got money to buy more"
+    "_88123_5": "Within the past 12 months the food we bought just didn't last and we didn't have money to get more"
+    "_88124_3": "Food insecurity risk"
+    "_88124_3._88124_3_help": "An answer of \"often true\" or \"sometimes true\" to either or both of the Hunger Vital Sign™ questions identifies a patient as at risk for food insecurity (FI)."
+  }
+  choice _88122_7 {
+    type = enum("LA28397-0" = "Often true", "LA6729-3" = "Sometimes true", "LA28398-8" = "Never true", "LA15775-2" = "Don't know/refused")
+    label = t("_88122_7")
+  }
+  choice _88123_5 {
+    type = enum("LA28397-0" = "Often true", "LA6729-3" = "Sometimes true", "LA28398-8" = "Never true", "LA15775-2" = "Don't know/refused")
+    label = t("_88123_5")
+  }
+  group _88124_3 {
+    label = t("_88124_3")
+    section _88124_3_help {
+      label = t("_88124_3._88124_3_help")
+    }
+  }
+  output {
+    _88122_7: enum("LA28397-0" = "Often true", "LA6729-3" = "Sometimes true", "LA28398-8" = "Never true", "LA15775-2" = "Don't know/refused")
+    _88123_5: enum("LA28397-0" = "Often true", "LA6729-3" = "Sometimes true", "LA28398-8" = "Never true", "LA15775-2" = "Don't know/refused")
+  }
+}
