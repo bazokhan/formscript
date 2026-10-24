@@ -31,32 +31,27 @@ form enketo_repeat_count version = "1.0", title = "dynamic-repeat-count" {
     }
   }
   field sum_note {
-    type = integer
+    type = string
     label = t("sum_note")
     readonly = true
-    value = count(rep)
+    value = toString(count(rep))
   }
   field txtsum_note {
-    type = integer
+    type = string
     label = t("txtsum_note")
     readonly = true
-    value = count(rep.rep_2.txt)
+    value = toString(count(rep.rep_2.txt))
   }
   field rep_count {
-    type = integer
-    readonly = true
-    value = count_
-  }
-  field instanceID {
     type = string
     readonly = true
+    value = toString(count_)
   }
   output {
     count_: integer
     rep.rep_2: array
-    sum_note: integer
-    txtsum_note: integer
-    rep_count: integer
-    instanceID: string
+    sum_note: string
+    txtsum_note: string
+    rep_count: string
   }
 }

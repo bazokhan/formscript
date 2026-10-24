@@ -29,13 +29,8 @@ form enketo_repeat_count_calculate_irrelevant version = "1.0", title = "Baseline
       }
     }
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     SHD.SHD13: enum("1" = "Yes", "0" = "No")
     SHD.SHD_RPT.SHD_RPT_2: array
-    instanceID: string
   }
 }

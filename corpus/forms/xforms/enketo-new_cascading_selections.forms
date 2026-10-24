@@ -25,6 +25,7 @@ form enketo_new_cascading_selections version = "1.0", title = "cascading select 
     label = t("group1")
     field country {
       type = string
+      options = ["nl" = "Nederland", "usa" = "Verenigde Staten"]
       label = t("group1.country")
     }
     field city {
@@ -40,6 +41,7 @@ form enketo_new_cascading_selections version = "1.0", title = "cascading select 
     label = t("group2")
     field country2 {
       type = string
+      options = ["nl" = "Nederland", "usa" = "Verenigde Staten"]
       label = t("group2.country2")
     }
     field city2 {
@@ -55,6 +57,7 @@ form enketo_new_cascading_selections version = "1.0", title = "cascading select 
     label = t("group3")
     field country3 {
       type = string
+      options = ["nl" = "Nederland", "usa" = "Verenigde Staten"]
       label = t("group3.country3")
       default = "usa"
     }
@@ -71,6 +74,7 @@ form enketo_new_cascading_selections version = "1.0", title = "cascading select 
     label = t("group4")
     field country4 {
       type = string
+      options = ["nl" = "Nederland", "usa" = "Verenigde Staten"]
       label = t("group4.country4")
       default = "usa"
     }
@@ -83,10 +87,6 @@ form enketo_new_cascading_selections version = "1.0", title = "cascading select 
       type = string
       label = t("group4.neighborhood4")
     }
-  }
-  field instanceID {
-    type = string
-    readonly = true
   }
   output {
     group1.country: string
@@ -101,6 +101,5 @@ form enketo_new_cascading_selections version = "1.0", title = "cascading select 
     group4.country4: string
     group4.city4: string
     group4.neighborhood4: string
-    instanceID: string
   }
 }

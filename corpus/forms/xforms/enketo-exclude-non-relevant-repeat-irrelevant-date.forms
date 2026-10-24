@@ -20,12 +20,7 @@ form enketo_exclude_non_relevant_repeat_irrelevant_date version = "1.0", title =
       }
     }
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     rep.rep_2: array
-    instanceID: string
   }
 }

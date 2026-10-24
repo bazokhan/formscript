@@ -12,6 +12,7 @@ form enketo_repeat_radio_itemset version = "1.0", title = "OC-14174 Form" {
     repeat rep_2 {
       field sel {
         type = string
+        options = ["fair" = "Fair", "bad" = "Bad", "good" = "Good", "maybe" = "Maybe"]
         label = t("rep.rep_2.sel")
       }
     }

@@ -10,12 +10,7 @@ form enketo_randomize version = "1.0", title = "randomize" {
     type = array(0..100) of string
     label = t("crop")
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     crop: array(0..100) of string
-    instanceID: string
   }
 }

@@ -18,6 +18,8 @@ form enketo_exclude_non_relevant_repeat_calculate_single version = "1.0", title 
   }
   field is_first_row {
     type = integer
+    when = position() == orDefault(toNumber(yn), 0)
+    value = position()
   }
   output {
     yn: enum("1" = "Yes")

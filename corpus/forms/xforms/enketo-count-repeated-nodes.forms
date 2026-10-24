@@ -20,13 +20,8 @@ form enketo_count_repeated_nodes version = "1.0", title = "Repeat Group Comparis
     label = t("count2")
     readonly = true
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     REP.REP_2: array
     count2: integer
-    instanceID: string
   }
 }

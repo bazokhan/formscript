@@ -37,12 +37,7 @@ form enketo_outputs_in_repeats version = "1.0", title = "outputs_in_repeats" {
       }
     }
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     rep.rep_2: array
-    instanceID: string
   }
 }

@@ -8,6 +8,7 @@ form enketo_images_used_as_labels version = "1.0", title = "Test form title" {
   }
   field satis_global {
     type = string
+    options = ["1" = "Plutôt insatisfait.e", "0" = "Très insatisfait.e"]
     label = t("satis_global")
   }
   output {

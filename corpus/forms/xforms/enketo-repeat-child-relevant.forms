@@ -18,16 +18,11 @@ form enketo_repeat_child_relevant version = "1.0", title = "bug748m" {
     }
   }
   field cal {
-    type = integer
-    value = 1 + 1
-  }
-  field instanceID {
     type = string
-    readonly = true
+    value = toString(1 + 1)
   }
   output {
     nested.nested_2: array
-    cal: integer
-    instanceID: string
+    cal: string
   }
 }

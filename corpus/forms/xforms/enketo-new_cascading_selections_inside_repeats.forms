@@ -26,12 +26,7 @@ form enketo_new_cascading_selections_inside_repeats version = "1.0", title = "ca
       }
     }
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     group1.group1_2: array
-    instanceID: string
   }
 }

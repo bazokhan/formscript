@@ -34,14 +34,9 @@ form enketo_itemset_relevant version = "1.0", title = "broken_repeat_example" {
       }
     }
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     organization: enum("00001" = "00001 - Organization A", "00002" = "00002 - Organization B")
     m_gate: enum("yes" = "Yes", "no" = "No")
     members.members_2: array
-    instanceID: string
   }
 }

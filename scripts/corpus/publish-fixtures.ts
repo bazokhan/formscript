@@ -1,0 +1,179 @@
+/**
+ * Publishes the fixtures a second implementation is judged by.
+ *
+ * The fixtures are the instrument. A second runtime that shares no code with
+ * this one has to be checked against the *specification*, not against this
+ * implementation — otherwise the two implementations agree by construction and
+ * the agreement says nothing.
+ *
+ * So the fixtures come from the specification and from the corpus:
+ *
+ *   - `fixtures/conformance.json` — the rows of §18, read out of the
+ *     specification, with the values the specification says they must have.
+ *   - `fixtures/corpus.json` — every converted questionnaire, with the output
+ *     document this implementation produces for it. The corpus is the
+ *     *differential* instrument: two implementations that disagree on a
+ *     converted form disagree about the language.
+ *   - `fixtures/manifest.json` — the revision of the specification the
+ *     fixtures were taken from, and the hash of every file.
+ *
+ *   npm run corpus:fixtures
+ */
+
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { analyze } from '@formscript/analyzer';
+import { Engine } from '@formscript/engine';
+import { tokenize } from '@formscript/lexer';
+import { parse } from '@formscript/parser';
+import { readSuite } from '@formscript/conformance';
+
+
+const ROOT = process.cwd();
+const SPEC = join(ROOT, 'FormScript-Language-Specification.md');
+const OUT = join(ROOT, 'fixtures');
+
+interface CorpusDocument {
+  readonly id: string;
+  readonly title?: string;
+  readonly gaps: readonly { readonly code: string; readonly severity: string }[];
+}
+
+interface CorpusConversion {
+  readonly documents: readonly CorpusDocument[];
+}
+
+interface CorpusFixture {
+  readonly corpus: 'fhir' | 'xforms';
+  readonly id: string;
+  readonly title: string;
+  /** The converted form, as a path in this repository. */
+  readonly path: string;
+  /** The hash of the converted form. */
+  readonly sha256: string;
+  /** The output document the engine produces for it. */
+  readonly output: Record<string, unknown> | null;
+}
+
+function sha256(content: string | Buffer): string {
+  return createHash('sha256').update(content).digest('hex');
+}
+
+/** The revision the specification is at, read from its revision history. */
+function specRevision(spec: string): number {
+  const start = spec.indexOf('## Revision history');
+  if (start < 0) throw new Error('the specification has no revision history');
+  const match = /^### r(\d+)\b/m.exec(spec.slice(start));
+  if (match === null) throw new Error('the revision history names no revision');
+  return Number.parseInt(match[1] as string, 10);
+}
+
+/** The output document the engine produces for a converted form. */
+function outputOf(source: string, path: string): Record<string, unknown> | null {
+  const lexed = tokenize(source, { file: path });
+  if (lexed.diagnostics.length > 0) return null;
+  const parsed = parse(lexed.tokens, { file: path });
+  if (parsed.document === null) return null;
+  const analysis = analyze(parsed.document, { file: path });
+  if (!analysis.ok) return null;
+  const engine = new Engine(parsed.document);
+  const result = engine.applyInput([]);
+  return result.output;
+}
+
+function corpusFixture(
+  corpus: 'fhir' | 'xforms',
+  document: CorpusDocument,
+  formsDirectory: string,
+): CorpusFixture | null {
+  const path = join(formsDirectory, `${document.id}.forms`);
+  if (!existsSync(path)) return null;
+  const source = readFileSync(path, 'utf8');
+  return {
+    corpus,
+    id: document.id,
+    title: document.title ?? document.id,
+    path: `${corpus}/forms/${corpus}/${document.id}.forms`,
+    sha256: sha256(source),
+    output: outputOf(source, path),
+  };
+}
+
+function main(): void {
+  const spec = readFileSync(SPEC, 'utf8');
+  const revision = specRevision(spec);
+  mkdirSync(OUT, { recursive: true });
+
+  // The rows of §18, read out of the specification.
+  const suite = readSuite(SPEC);
+  const conformance = {
+    description:
+      'The rows of §18 of the FormScript specification, read out of the specification itself. ' +
+      'A second implementation is judged against these rows, not against the first implementation.',
+    specRevision: revision,
+    mustParse: suite.mustParse,
+    mustReject: suite.mustReject,
+    evaluation: suite.evaluation,
+    mustCompile: suite.mustCompile,
+    flagship: suite.flagship,
+  };
+  writeFileSync(join(OUT, 'conformance.json'), `${JSON.stringify(conformance, null, 2)}\n`, 'utf8');
+
+  // The corpus: every converted form, with the output this implementation gives.
+  const fixtures: CorpusFixture[] = [];
+  for (const corpus of ['fhir', 'xforms'] as const) {
+    const conversionPath = join(ROOT, 'corpus', 'reports', `${corpus}-conversion.json`);
+    if (!existsSync(conversionPath)) continue;
+    const conversion = JSON.parse(readFileSync(conversionPath, 'utf8')) as CorpusConversion;
+    const formsDirectory = join(ROOT, 'corpus', 'forms', corpus);
+    if (!existsSync(formsDirectory)) continue;
+    for (const document of conversion.documents) {
+      const fixture = corpusFixture(corpus, document, formsDirectory);
+      if (fixture !== null) fixtures.push(fixture);
+    }
+  }
+  writeFileSync(
+    join(OUT, 'corpus.json'),
+    `${JSON.stringify(
+      {
+        description:
+          'Every converted questionnaire in the corpus, with the output document this implementation ' +
+          'produces for it. Two implementations that disagree here disagree about the language.',
+        specRevision: revision,
+        documents: fixtures,
+      },
+      null,
+      2,
+    )}\n`,
+    'utf8',
+  );
+
+  // The manifest: what the fixtures are and what they hash to.
+  const files = readdirSync(OUT)
+    .filter((name) => name.endsWith('.json') && name !== 'manifest.json')
+    .sort()
+    .map((name) => {
+      const content = readFileSync(join(OUT, name));
+      return { path: `fixtures/${name}`, bytes: content.byteLength, sha256: sha256(content) };
+    });
+  const manifest = {
+    description:
+      'The fixtures a second implementation is judged by, and the revision of the specification they ' +
+      'were taken from. A second implementation pins this revision; when the specification moves on, ' +
+      'the pin has to move with it.',
+    specRevision: revision,
+    specSha256: sha256(spec),
+    files,
+  };
+  writeFileSync(join(OUT, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
+
+  process.stdout.write(
+    `fixtures: revision r${revision}, ${suite.mustParse.length} parse rows, ` +
+      `${suite.mustReject.length} reject rows, ${suite.evaluation.length} evaluation rows, ` +
+      `${suite.mustCompile.length} compile rows, ${fixtures.length} corpus documents\n`,
+  );
+}
+
+main();

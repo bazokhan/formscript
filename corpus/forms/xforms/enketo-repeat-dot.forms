@@ -15,12 +15,7 @@ form enketo_repeat_dot version = "1.0", title = "repeat-dot" {
       }
     }
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     rep_dot.rep_dot_2: array
-    instanceID: string
   }
 }

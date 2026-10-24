@@ -19,6 +19,7 @@ form enketo_repeat_relevant_calculate_single version = "1.0", title = "Vital Sig
         type = integer
         label = t("rg.rg_2.row")
         readonly = true
+        value = position()
       }
     }
   }

@@ -13,19 +13,13 @@
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /S0Q2",
-          "detail": "the select at '/data/S0Q2' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/data/S0Q2' has no options of its own; its options come from 'instance('facility')/root/item[county= /data/S0Q1  or county='0']', and the node-set filters its items, so the field stayed a string"
         },
         {
           "code": "XFORM-RENDER",
           "severity": "informational",
           "where": "control /S0Q5",
           "detail": "the control at '/data/S0Q5' asks to be rendered as 'numbers'; FormScript has no renderer hint for it"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /S0Q5 (constraint)",
-          "detail": "the constraint expression 'regex(., '^[0]{1}[0-9]{9}$')' could not be carried over: the XPath function 'regex' has no FormScript counterpart"
         },
         {
           "code": "XFORM-RENDER",
@@ -40,22 +34,10 @@
           "detail": "the control at '/data/S0Q7_7' asks to be rendered as 'numbers'; FormScript has no renderer hint for it"
         },
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /S0Q7_7 (constraint)",
-          "detail": "the constraint expression 'regex(., '^[0]{1}[0-9]{9}$')' could not be carried over: the XPath function 'regex' has no FormScript counterpart"
-        },
-        {
           "code": "XFORM-RENDER",
           "severity": "informational",
           "where": "control /S0Q8_6",
           "detail": "the control at '/data/S0Q8_6' asks to be rendered as 'numbers'; FormScript has no renderer hint for it"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /S0Q8_6 (constraint)",
-          "detail": "the constraint expression 'regex(., '^[0]{1}[0-9]{9}$')' could not be carried over: the XPath function 'regex' has no FormScript counterpart"
         },
         {
           "code": "XFORM-RENDER",
@@ -112,222 +94,6 @@
           "detail": "the control at '/data/S7_repeat/S7Q1_5' asks to be rendered as 'month-year'; FormScript has no renderer hint for it"
         },
         {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /S1Q1_12_repeat_count (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /S1Q1_12_repeat/position_repeat_S1Q1_12 (calculate)",
-          "detail": "the calculate expression 'position(..)' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /S2Q1_repeat_a_count (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /S2Q1_repeat_a/position_repeat_S2Q1_A (calculate)",
-          "detail": "the calculate expression 'position(..)' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /S2Q1_repeat_b_count (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /S2Q1_repeat_b/position_repeat_S2Q1_B (calculate)",
-          "detail": "the calculate expression 'position(..)' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /S3Q1_repeat_count (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /S3Q1_repeat/position_repeat_S3Q1 (calculate)",
-          "detail": "the calculate expression 'position(..)' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /S3Q2_repeat_count (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /S3Q2_repeat/position_repeat_S3Q2 (calculate)",
-          "detail": "the calculate expression 'position(..)' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /S3Q3_repeat_a_count (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /S3Q3_repeat_a/position_repeat_S3Q3_A (calculate)",
-          "detail": "the calculate expression 'position(..)' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /S3Q3_repeat_b_count (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /S3Q3_repeat_b/position_repeat_S3Q3_B (calculate)",
-          "detail": "the calculate expression 'position(..)' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /S3Q4_repeat_count (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /S3Q4_repeat/position_repeat_S3Q4 (calculate)",
-          "detail": "the calculate expression 'position(..)' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /S3Q5_repeat_count (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /S3Q5_repeat/position_repeat_S3Q5 (calculate)",
-          "detail": "the calculate expression 'position(..)' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /S3Q6_repeat_count (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /S3Q6_repeat/position_repeat_S3Q6 (calculate)",
-          "detail": "the calculate expression 'position(..)' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /S4Q1_repeat_count (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /S4Q1_repeat/position_repeat_S4Q1 (calculate)",
-          "detail": "the calculate expression 'position(..)' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /S6Q2_repeat_A_count (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /S6Q2_repeat_A/position_repeat_S6Q2_A (calculate)",
-          "detail": "the calculate expression 'position(..)' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /S6Q2_repeat_A/S6Q2_2_a_calc (calculate)",
-          "detail": "the source declared the node 'string' but calculated a number into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /S6Q2_repeat_B_count (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /S6Q2_repeat_B/position_repeat_S6Q2_B (calculate)",
-          "detail": "the calculate expression 'position(..)' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /S6Q2_repeat_B/S6Q2_2_b_calc (calculate)",
-          "detail": "the source declared the node 'string' but calculated a number into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /S6Q3_repeat_A_count (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /S6Q3_repeat_A/position_repeat_S6Q3_A (calculate)",
-          "detail": "the calculate expression 'position(..)' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /S6Q3_repeat_A/S6Q3_1_a_total (calculate)",
-          "detail": "the source declared the node 'string' but calculated a number into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /S6Q3_repeat_B_count (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /S6Q3_repeat_B/position_repeat_S6Q3_B (calculate)",
-          "detail": "the calculate expression 'position(..)' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /S6Q3_repeat_B/S6Q3_1_b_total (calculate)",
-          "detail": "the source declared the node 'string' but calculated a number into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /S7_repeat/S7Q3_repeat_count (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /S7_repeat/S7Q3_repeat/position_repeat_S7Q3 (calculate)",
-          "detail": "the calculate expression 'position(..)' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
-        },
-        {
           "code": "XFORM-XPATH-UNRESOLVED",
           "severity": "lossy",
           "where": "bind /meta/instanceName (calculate)",
@@ -339,15 +105,15 @@
       "id": "enketo-XSS-test",
       "name": "enketo-XSS-test",
       "title": "test_title2",
-      "itemCount": 2,
-      "fieldCount": 2,
-      "outputCount": 2,
+      "itemCount": 1,
+      "fieldCount": 1,
+      "outputCount": 1,
       "gaps": [
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceName (calculate)",
-          "detail": "the calculate expression 'concat('fname_', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceName",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -386,152 +152,8 @@
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
-          "where": "control /select_one_widgets/select_one_widget",
-          "detail": "the select at '/data/select_one_widgets/select_one_widget' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /select_one_widgets/select_one_minimal_widget",
-          "detail": "the select at '/data/select_one_widgets/select_one_minimal_widget' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /select_one_widgets/select_one_autoadvance_widget",
-          "detail": "the select at '/data/select_one_widgets/select_one_autoadvance_widget' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /select_one_widgets/select_one_autocomplete_widget",
-          "detail": "the select at '/data/select_one_widgets/select_one_autocomplete_widget' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /select_one_widgets/grid_widget_columns_pack",
-          "detail": "the select at '/data/select_one_widgets/grid_widget_columns_pack' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /select_one_widgets/grid_widget_columns",
-          "detail": "the select at '/data/select_one_widgets/grid_widget_columns' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /select_one_widgets/grid_widget_columns2",
-          "detail": "the select at '/data/select_one_widgets/grid_widget_columns2' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /select_one_widgets/grid_widget_columns_no_buttons",
-          "detail": "the select at '/data/select_one_widgets/grid_widget_columns_no_buttons' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /select_one_widgets/select_one_image_map",
-          "detail": "the select at '/data/select_one_widgets/select_one_image_map' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /select_one_widgets/likert_widget",
-          "detail": "the select at '/data/select_one_widgets/likert_widget' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
           "where": "control /select_one_widgets/map_widget",
-          "detail": "the select at '/data/select_one_widgets/map_widget' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /select_multi_widgets/select_multi_widget",
-          "detail": "the select at '/data/select_multi_widgets/select_multi_widget' has no options of its own; the form names none either, so the field became an array of strings"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /select_multi_widgets/select_multi_widget_autocomplete",
-          "detail": "the select at '/data/select_multi_widgets/select_multi_widget_autocomplete' has no options of its own; the form names none either, so the field became an array of strings"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /select_multi_widgets/grid_multi_widget_columns_pack",
-          "detail": "the select at '/data/select_multi_widgets/grid_multi_widget_columns_pack' has no options of its own; the form names none either, so the field became an array of strings"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /select_multi_widgets/grid_multi_widget_columns",
-          "detail": "the select at '/data/select_multi_widgets/grid_multi_widget_columns' has no options of its own; the form names none either, so the field became an array of strings"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /select_multi_widgets/grid_multi_widget_columns2",
-          "detail": "the select at '/data/select_multi_widgets/grid_multi_widget_columns2' has no options of its own; the form names none either, so the field became an array of strings"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /select_multi_widgets/grid_multi_widget_columns_no_buttons",
-          "detail": "the select at '/data/select_multi_widgets/grid_multi_widget_columns_no_buttons' has no options of its own; the form names none either, so the field became an array of strings"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /select_multi_widgets/select_multi_minimal_widget",
-          "detail": "the select at '/data/select_multi_widgets/select_multi_minimal_widget' has no options of its own; the form names none either, so the field became an array of strings"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /select_multi_widgets/select_multi_image_map",
-          "detail": "the select at '/data/select_multi_widgets/select_multi_image_map' has no options of its own; the form names none either, so the field became an array of strings"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /table_list_test/table_list_test_label",
-          "detail": "the select at '/data/table_list_test/table_list_test_label' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /table_list_test/table_list_test_label_2",
-          "detail": "the select at '/data/table_list_test/table_list_test_label_2' has no options of its own; the form names none either, so the field became an array of strings"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /table_list_test/table_list_1",
-          "detail": "the select at '/data/table_list_test/table_list_1' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /table_list_test/table_list_2",
-          "detail": "the select at '/data/table_list_test/table_list_2' has no options of its own; the form names none either, so the field became an array of strings"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /table_list_test/list_widget",
-          "detail": "the select at '/data/table_list_test/list_widget' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /table_list_test/list_multi_widget",
-          "detail": "the select at '/data/table_list_test/list_multi_widget' has no options of its own; the form names none either, so the field became an array of strings"
+          "detail": "the select at '/data/select_one_widgets/map_widget' has no options of its own; its options come from 'instance('cities')/root/item', and the secondary instance 'cities' is not in the document, so the field stayed a string"
         },
         {
           "code": "XFORM-TRIGGER",
@@ -862,7 +484,7 @@
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /list2",
-          "detail": "the select at '/data/list2' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/data/list2' has no options of its own; its options come from 'instance('list2')/root/item[list1 =  /data/list1 ]', and the node-set filters its items, so the field stayed a string"
         },
         {
           "code": "XFORM-RENDER",
@@ -885,14 +507,7 @@
       "itemCount": 3,
       "fieldCount": 3,
       "outputCount": 3,
-      "gaps": [
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /Pick_one",
-          "detail": "the select at '/aJnH8oDGpMrg7nmU6fvm77/Pick_one' has no options of its own; the form names none either, so the field stayed a string"
-        }
-      ]
+      "gaps": []
     },
     {
       "id": "enketo-calc-control",
@@ -907,15 +522,15 @@
       "id": "enketo-calc-in-group-with-relevant",
       "name": "enketo-calc-in-group-with-relevant",
       "title": "calc-in-group-with-relevant",
-      "itemCount": 8,
-      "fieldCount": 7,
-      "outputCount": 7,
+      "itemCount": 7,
+      "fieldCount": 6,
+      "outputCount": 6,
       "gaps": [
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -932,27 +547,21 @@
       "id": "enketo-calcs",
       "name": "enketo-calcs",
       "title": "calcs",
-      "itemCount": 5,
-      "fieldCount": 5,
-      "outputCount": 5,
+      "itemCount": 4,
+      "fieldCount": 4,
+      "outputCount": 4,
       "gaps": [
         {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /calc1 (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         },
         {
           "code": "XFORM-XPATH-UNSUPPORTED",
           "severity": "lossy",
           "where": "bind /version (calculate)",
           "detail": "the calculate expression 'concat('version: ', version())' could not be carried over: the XPath function 'version' has no FormScript counterpart"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
         }
       ]
     },
@@ -960,27 +569,15 @@
       "id": "enketo-calcs_in_repeats",
       "name": "enketo-calcs_in_repeats",
       "title": "calcs_in_repeats",
-      "itemCount": 12,
-      "fieldCount": 9,
-      "outputCount": 8,
+      "itemCount": 11,
+      "fieldCount": 8,
+      "outputCount": 7,
       "gaps": [
         {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /calc1 (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /rep1/grp/num1 (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -997,12 +594,6 @@
           "severity": "lossy",
           "where": "instance /count",
           "detail": "the instance holds a node at 'count' that the body never shows and that carries no calculation; FormScript has fields, and a field is something the form shows or computes, so the value had nowhere to go"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /rep/calc (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
         }
       ]
     },
@@ -1017,20 +608,14 @@
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
-          "where": "control /state",
-          "detail": "the select at '/form/state' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
           "where": "control /county",
-          "detail": "the select at '/form/county' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/form/county' has no options of its own; its options come from 'instance('choices')/states/state[value=/form/state]/counties/county', and the node-set filters its items, so the field stayed a string"
         },
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /city",
-          "detail": "the select at '/form/city' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/form/city' has no options of its own; its options come from 'instance('choices')/states/state[value=/form/state]/counties/county[value=/form/county]/cities/city', and the node-set filters its items, so the field stayed a string"
         }
       ]
     },
@@ -1046,7 +631,7 @@
           "code": "XFORM-XPATH-UNSUPPORTED",
           "severity": "lossy",
           "where": "bind /rep/rep2/rep2-input (calculate)",
-          "detail": "the calculate expression 'position(..) * position(../..)' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
+          "detail": "the calculate expression 'position(..) * position(../..)' could not be carried over: the XPath function 'position' was called with an argument FormScript cannot answer"
         }
       ]
     },
@@ -1079,10 +664,16 @@
       "id": "enketo-count-repeated-nodes",
       "name": "enketo-count-repeated-nodes",
       "title": "Repeat Group Comparison",
-      "itemCount": 5,
-      "fieldCount": 3,
-      "outputCount": 3,
+      "itemCount": 4,
+      "fieldCount": 2,
+      "outputCount": 2,
       "gaps": [
+        {
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
+        },
         {
           "code": "XFORM-RENDER",
           "severity": "informational",
@@ -1094,12 +685,6 @@
           "severity": "lossy",
           "where": "bind /count2 (calculate)",
           "detail": "the calculate expression 'count(/repeat-group-comparison/REP/text1[normalize-space(.)=\"yes\"])' could not be carried over: a predicate is not read at offset 40"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
         }
       ]
     },
@@ -1107,15 +692,15 @@
       "id": "enketo-dynamic-required",
       "name": "enketo-dynamic-required",
       "title": "Dynamic Required Fields",
-      "itemCount": 3,
-      "fieldCount": 3,
-      "outputCount": 3,
+      "itemCount": 2,
+      "fieldCount": 2,
+      "outputCount": 2,
       "gaps": [
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -1126,32 +711,7 @@
       "itemCount": 20,
       "fieldCount": 15,
       "outputCount": 15,
-      "gaps": [
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /is-group-relevant/is-value-recalculated-while-non-relevant (calculate)",
-          "detail": "the source declared the node 'string' but calculated a datetime into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /is-group-relevant/is-changed-value-preserved-while-non-relevant (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /now (calculate)",
-          "detail": "the source declared the node 'string' but calculated a datetime into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /now-grouped/now (calculate)",
-          "detail": "the source declared the node 'string' but calculated a datetime into it; FormScript types are static, so the field took the type of the calculation"
-        }
-      ]
+      "gaps": []
     },
     {
       "id": "enketo-exclude-non-relevant-cascade-across-repeats",
@@ -1164,18 +724,6 @@
         {
           "code": "XFORM-XPATH-UNSUPPORTED",
           "severity": "lossy",
-          "where": "bind /rg/position-input (calculate)",
-          "detail": "the calculate expression 'position(..)' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /adjacent-repeat/calculated (calculate)",
-          "detail": "the calculate expression 'position(..)' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
           "where": "bind /adjacent-repeat/count (calculate)",
           "detail": "the calculate expression '/data/adjacent-repeat[last()]/calculated - 1' could not be carried over: a predicate is not read at offset 21"
         },
@@ -1184,12 +732,6 @@
           "severity": "lossy",
           "where": "bind /outer-calculated (calculate)",
           "detail": "the calculate expression '/data/adjacent-repeat[last()]/calculated - 1' could not be carried over: a predicate is not read at offset 21"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /always-relevant/always-relevant-calculated (calculate)",
-          "detail": "the calculate expression 'position(..)' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
         },
         {
           "code": "XFORM-XPATH-UNSUPPORTED",
@@ -1208,24 +750,6 @@
           "severity": "lossy",
           "where": "bind /always-relevant/nested/nested-calculated (calculate)",
           "detail": "the calculate expression '/data/rg[position() = position(current()/../..)]/is-first-row' could not be carried over: a predicate is not read at offset 8"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /rg/is-first-row (calculate)",
-          "detail": "the calculate expression 'position(..)' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /rg/is-first-row (relevant)",
-          "detail": "the relevant expression 'position(..) = /data/yn' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /rg/position-output (calculate)",
-          "detail": "the calculate expression 'position(..)' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
         }
       ]
     },
@@ -1236,40 +760,21 @@
       "itemCount": 4,
       "fieldCount": 2,
       "outputCount": 3,
-      "gaps": [
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /rg/is-first-row (calculate)",
-          "detail": "the calculate expression 'position(..)' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /rg/is-first-row (relevant)",
-          "detail": "the relevant expression 'position(..) = /data/yn' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
-        }
-      ]
+      "gaps": []
     },
     {
       "id": "enketo-exclude-non-relevant-repeat-count",
       "name": "enketo-exclude-non-relevant-repeat-count",
       "title": "exclude-non-relevant-repeat-count",
-      "itemCount": 8,
-      "fieldCount": 6,
-      "outputCount": 5,
+      "itemCount": 7,
+      "fieldCount": 5,
+      "outputCount": 4,
       "gaps": [
         {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /rep_count (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -1277,15 +782,15 @@
       "id": "enketo-exclude-non-relevant-repeat-irrelevant-date",
       "name": "enketo-exclude-non-relevant-repeat-irrelevant-date",
       "title": "repeat",
-      "itemCount": 5,
-      "fieldCount": 3,
-      "outputCount": 2,
+      "itemCount": 4,
+      "fieldCount": 2,
+      "outputCount": 1,
       "gaps": [
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -1301,19 +806,19 @@
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /internal-select",
-          "detail": "the select at '/external-data/internal-select' has no options of its own; the form names none either, so the field became an array of strings"
+          "detail": "the select at '/external-data/internal-select' has no options of its own; its options come from 'instance('choices')/root/item[group= /external-data/grp ]', and the node-set filters its items, so the field became an array of strings"
         },
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /external-select",
-          "detail": "the select at '/external-data/external-select' has no options of its own; the form names none either, so the field became an array of strings"
+          "detail": "the select at '/external-data/external-select' has no options of its own; its options come from 'instance('mydata')/root/item[group= /external-data/grp ]', and the node-set filters its items, so the field became an array of strings"
         },
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /external-select-minimal",
-          "detail": "the select at '/external-data/external-select-minimal' has no options of its own; the form names none either, so the field became an array of strings"
+          "detail": "the select at '/external-data/external-select-minimal' has no options of its own; its options come from 'instance('mydata')/root/item[group= /external-data/grp ]', and the node-set filters its items, so the field became an array of strings"
         }
       ]
     },
@@ -1321,10 +826,16 @@
       "id": "enketo-focus",
       "name": "enketo-focus",
       "title": "Focus",
-      "itemCount": 21,
-      "fieldCount": 16,
-      "outputCount": 10,
+      "itemCount": 20,
+      "fieldCount": 15,
+      "outputCount": 9,
       "gaps": [
+        {
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
+        },
         {
           "code": "XFORM-RENDER",
           "severity": "informational",
@@ -1366,12 +877,6 @@
           "severity": "informational",
           "where": "control /repeat-page/repeat-field2",
           "detail": "the control at '/data/repeat-page/repeat-field2' asks to be rendered as 'w6 minimal'; FormScript has no renderer hint for it"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
         }
       ]
     },
@@ -1379,10 +884,16 @@
       "id": "enketo-group-relevant-indexed-repeat",
       "name": "enketo-group-relevant-indexed-repeat",
       "title": "Post Surgery Summary Form",
-      "itemCount": 11,
-      "fieldCount": 5,
-      "outputCount": 5,
+      "itemCount": 10,
+      "fieldCount": 4,
+      "outputCount": 4,
       "gaps": [
+        {
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
+        },
         {
           "code": "XFORM-RENDER",
           "severity": "informational",
@@ -1406,12 +917,6 @@
           "severity": "lossy",
           "where": "bind /LYMPHNODES (relevant)",
           "detail": "the relevant expression 'indexed-repeat( /data/PROCEDURE/PROC_GRID/PROC ,  /data/PROCEDURE/PROC_GRID , 1) = 6 or indexed-repeat( /data/PROCEDURE/PROC_GRID/PROC ,  /data/PROCEDURE/PROC_GRID , 2) = 6' could not be carried over: the XPath function 'indexed-repeat' has no FormScript counterpart"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
         }
       ]
     },
@@ -1441,12 +946,6 @@
       "fieldCount": 1,
       "outputCount": 1,
       "gaps": [
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /satis_global",
-          "detail": "the select at '/data/satis_global' has no options of its own; the form names none either, so the field stayed a string"
-        },
         {
           "code": "XFORM-RENDER",
           "severity": "informational",
@@ -1482,67 +981,67 @@
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /grp1/one",
-          "detail": "the select at '/data/grp1/one' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/data/grp1/one' has no options of its own; its options come from 'instance('state')/root/item[starts-with(label,  /data/start )]', and the node-set filters its items, so the field stayed a string"
         },
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /grp1/two",
-          "detail": "the select at '/data/grp1/two' has no options of its own; the form names none either, so the field became an array of strings"
+          "detail": "the select at '/data/grp1/two' has no options of its own; its options come from 'instance('state')/root/item[starts-with(label,  /data/start )]', and the node-set filters its items, so the field became an array of strings"
         },
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /grp1/three",
-          "detail": "the select at '/data/grp1/three' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/data/grp1/three' has no options of its own; its options come from 'instance('state')/root/item[starts-with(label,  /data/start )]', and the node-set filters its items, so the field stayed a string"
         },
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /grp1/four",
-          "detail": "the select at '/data/grp1/four' has no options of its own; the form names none either, so the field became an array of strings"
+          "detail": "the select at '/data/grp1/four' has no options of its own; its options come from 'instance('state')/root/item[starts-with(label,  /data/start )]', and the node-set filters its items, so the field became an array of strings"
         },
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /grp1/five",
-          "detail": "the select at '/data/grp1/five' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/data/grp1/five' has no options of its own; its options come from 'instance('state')/root/item[starts-with(label,  /data/start )]', and the node-set filters its items, so the field stayed a string"
         },
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /rep/six",
-          "detail": "the select at '/data/rep/six' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/data/rep/six' has no options of its own; its options come from 'instance('state')/root/item[3]', and the node-set filters its items, so the field stayed a string"
         },
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /grp2/seven",
-          "detail": "the select at '/data/grp2/seven' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/data/grp2/seven' has no options of its own; its options come from 'instance('state')/root/item[starts-with(label,  /data/start )]', and the node-set filters its items, so the field stayed a string"
         },
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /grp2/eight",
-          "detail": "the select at '/data/grp2/eight' has no options of its own; the form names none either, so the field became an array of strings"
+          "detail": "the select at '/data/grp2/eight' has no options of its own; its options come from 'instance('state')/root/item[starts-with(label,  /data/start )]', and the node-set filters its items, so the field became an array of strings"
         },
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /grp2/nine",
-          "detail": "the select at '/data/grp2/nine' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/data/grp2/nine' has no options of its own; its options come from 'instance('state')/root/item[starts-with(label,  /data/start )]', and the node-set filters its items, so the field stayed a string"
         },
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /grp2/ten",
-          "detail": "the select at '/data/grp2/ten' has no options of its own; the form names none either, so the field became an array of strings"
+          "detail": "the select at '/data/grp2/ten' has no options of its own; its options come from 'instance('state')/root/item[starts-with(label,  /data/start )]', and the node-set filters its items, so the field became an array of strings"
         },
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /grp2/eleven",
-          "detail": "the select at '/data/grp2/eleven' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/data/grp2/eleven' has no options of its own; its options come from 'instance('state')/root/item[starts-with(label,  /data/start )]', and the node-set filters its items, so the field stayed a string"
         },
         {
           "code": "XFORM-XPATH-UNRESOLVED",
@@ -1616,15 +1115,21 @@
       "id": "enketo-itemset-relevant",
       "name": "enketo-itemset-relevant",
       "title": "broken_repeat_example",
-      "itemCount": 7,
-      "fieldCount": 5,
-      "outputCount": 4,
+      "itemCount": 6,
+      "fieldCount": 4,
+      "outputCount": 3,
       "gaps": [
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /members/member",
-          "detail": "the select at '/broken_repeat_example/members/member' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/broken_repeat_example/members/member' has no options of its own; its options come from 'instance('members')/root/item[organization= /broken_repeat_example/organization ]', and the node-set filters its items, so the field stayed a string"
+        },
+        {
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         },
         {
           "code": "XFORM-RENDER",
@@ -1637,12 +1142,6 @@
           "severity": "informational",
           "where": "control /members/member",
           "detail": "the control at '/broken_repeat_example/members/member' asks to be rendered as 'autocomplete'; FormScript has no renderer hint for it"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
         }
       ]
     },
@@ -1650,27 +1149,27 @@
       "id": "enketo-itemset-repeat-relevant-current-new",
       "name": "enketo-itemset-repeat-relevant-current-new",
       "title": "repeat-relative-current",
-      "itemCount": 7,
-      "fieldCount": 4,
-      "outputCount": 2,
+      "itemCount": 6,
+      "fieldCount": 3,
+      "outputCount": 1,
       "gaps": [
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /rep/sel_a",
-          "detail": "the select at '/repeat-relative-current/rep/sel_a' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/repeat-relative-current/rep/sel_a' has no options of its own; its options come from 'instance('crop_list')/root/item[name =  current()/../crop ]', and the node-set filters its items, so the field stayed a string"
         },
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /rep/group/sel_b",
-          "detail": "the select at '/repeat-relative-current/rep/group/sel_b' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/repeat-relative-current/rep/group/sel_b' has no options of its own; its options come from 'instance('crop_list')/root/item[name =  current()/../../crop ]', and the node-set filters its items, so the field stayed a string"
         },
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -1678,27 +1177,27 @@
       "id": "enketo-itemset-repeat-relevant-current-old",
       "name": "enketo-itemset-repeat-relevant-current-old",
       "title": "repeat-relative-current",
-      "itemCount": 7,
-      "fieldCount": 4,
-      "outputCount": 2,
+      "itemCount": 6,
+      "fieldCount": 3,
+      "outputCount": 1,
       "gaps": [
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /rep/sel_a",
-          "detail": "the select at '/repeat-relative-current/rep/sel_a' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/repeat-relative-current/rep/sel_a' has no options of its own; its options come from 'instance('crop_list')/root/item[name =  current()/../crop ]', and the node-set filters its items, so the field stayed a string"
         },
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /rep/group/sel_b",
-          "detail": "the select at '/repeat-relative-current/rep/group/sel_b' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/repeat-relative-current/rep/group/sel_b' has no options of its own; its options come from 'instance('crop_list')/root/item[name =  current()/../../crop ]', and the node-set filters its items, so the field stayed a string"
         },
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -1706,10 +1205,16 @@
       "id": "enketo-jr-choice-name-autocomplete",
       "name": "enketo-jr-choice-name-autocomplete",
       "title": "Label Test",
-      "itemCount": 4,
-      "fieldCount": 4,
-      "outputCount": 4,
+      "itemCount": 3,
+      "fieldCount": 3,
+      "outputCount": 3,
       "gaps": [
+        {
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
+        },
         {
           "code": "XFORM-RENDER",
           "severity": "informational",
@@ -1721,12 +1226,6 @@
           "severity": "lossy",
           "where": "bind /choice_name (calculate)",
           "detail": "the calculate expression 'jr:choice-name( /Label.Test/choice , ' /Label.Test/choice ')' could not be carried over: the XPath function 'jr:choice-name' has no FormScript counterpart"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
         }
       ]
     },
@@ -1738,12 +1237,6 @@
       "fieldCount": 2,
       "outputCount": 2,
       "gaps": [
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /question",
-          "detail": "the select at '/data/question' has no options of its own; the form names none either, so the field stayed a string"
-        },
         {
           "code": "XFORM-XPATH-UNSUPPORTED",
           "severity": "lossy",
@@ -1764,7 +1257,7 @@
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /r1/county_name",
-          "detail": "the select at '/data/r1/county_name' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/data/r1/county_name' has no options of its own; its options come from 'instance('county')/root/item[cf= current()/../province_name ]', and the node-set filters its items, so the field stayed a string"
         },
         {
           "code": "XFORM-XPATH-UNSUPPORTED",
@@ -1778,21 +1271,21 @@
       "id": "enketo-jr-choice-name.issue-490",
       "name": "enketo-jr-choice-name.issue-490",
       "title": "Test Issue 490 - jr:choice-name()",
-      "itemCount": 4,
-      "fieldCount": 4,
-      "outputCount": 4,
+      "itemCount": 3,
+      "fieldCount": 3,
+      "outputCount": 3,
       "gaps": [
+        {
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
+        },
         {
           "code": "XFORM-XPATH-UNSUPPORTED",
           "severity": "lossy",
           "where": "bind /output (calculate)",
           "detail": "the calculate expression 'if(string-length( /embedded-choice/translator ) !=0, jr:choice-name( /embedded-choice/translator ,' /embedded-choice/translator '),'unspecified')' could not be carried over: the XPath function 'jr:choice-name' has no FormScript counterpart"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
         }
       ]
     },
@@ -1800,10 +1293,16 @@
       "id": "enketo-jr-choice-name",
       "name": "enketo-jr-choice-name",
       "title": "Test Issue 3281",
-      "itemCount": 8,
-      "fieldCount": 8,
-      "outputCount": 8,
+      "itemCount": 7,
+      "fieldCount": 7,
+      "outputCount": 7,
       "gaps": [
+        {
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
+        },
         {
           "code": "XFORM-XPATH-UNSUPPORTED",
           "severity": "lossy",
@@ -1815,12 +1314,6 @@
           "severity": "lossy",
           "where": "bind /output-relative (calculate)",
           "detail": "the calculate expression 'jr:choice-name( ../translator     ,  \" ../translator \"   )    ' could not be carried over: the XPath function 'jr:choice-name' has no FormScript counterpart"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
         }
       ]
     },
@@ -1832,12 +1325,6 @@
       "fieldCount": 1,
       "outputCount": 1,
       "gaps": [
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /something",
-          "detail": "the select at '/aSzEP83LafQr8YE4AgdA5F/something' has no options of its own; the form names none either, so the field stayed a string"
-        },
         {
           "code": "XFORM-RENDER",
           "severity": "informational",
@@ -1858,7 +1345,7 @@
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /A",
-          "detail": "the select at '/data/A' has no options of its own; the form names none either, so the field became an array of strings"
+          "detail": "the select at '/data/A' has no options of its own; its options come from 'instance('A')/root/item[Filter1=\"Filtered\"]', and the node-set filters its items, so the field became an array of strings"
         },
         {
           "code": "XFORM-DEFAULT-TYPE",
@@ -1890,15 +1377,15 @@
       "id": "enketo-multiple_repeats_relevant",
       "name": "enketo-multiple_repeats_relevant",
       "title": "multiple default repeats with relevant questions",
-      "itemCount": 6,
-      "fieldCount": 4,
-      "outputCount": 3,
+      "itemCount": 5,
+      "fieldCount": 3,
+      "outputCount": 2,
       "gaps": [
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -1906,15 +1393,15 @@
       "id": "enketo-nested-branches",
       "name": "enketo-nested-branches",
       "title": "nested-branches",
-      "itemCount": 5,
-      "fieldCount": 4,
-      "outputCount": 4,
+      "itemCount": 4,
+      "fieldCount": 3,
+      "outputCount": 3,
       "gaps": [
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -1927,34 +1414,16 @@
       "outputCount": 9,
       "gaps": [
         {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /top-level-count (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
           "code": "XFORM-XPATH-UNSUPPORTED",
           "severity": "lossy",
           "where": "bind /top-level/top-level-position (calculate)",
           "detail": "the calculate expression 'concat(local-name(..), ': ', position(..))' could not be carried over: the XPath function 'local-name' has no FormScript counterpart: it reads the name of a node"
         },
         {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /top-level/nested-count (calculate)",
-          "detail": "the source declared the node 'string' but calculated a number into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
           "code": "XFORM-XPATH-UNSUPPORTED",
           "severity": "lossy",
           "where": "bind /top-level/nested/nested-position (calculate)",
           "detail": "the calculate expression 'concat(../../top-level-position, ' › ', local-name(..), ': ', position(..))' could not be carried over: the XPath function 'local-name' has no FormScript counterpart: it reads the name of a node"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /top-level/nested/deep-nested-count (calculate)",
-          "detail": "the source declared the node 'string' but calculated a number into it; FormScript types are static, so the field took the type of the calculation"
         },
         {
           "code": "XFORM-XPATH-UNSUPPORTED",
@@ -1977,27 +1446,27 @@
       "id": "enketo-nested-repeats-itemset",
       "name": "enketo-nested-repeats-itemset",
       "title": "bug747",
-      "itemCount": 7,
-      "fieldCount": 3,
-      "outputCount": 3,
+      "itemCount": 6,
+      "fieldCount": 2,
+      "outputCount": 2,
       "gaps": [
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /name_of_region/name_of_zone/zone",
-          "detail": "the select at '/bug747/name_of_region/name_of_zone/zone' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/bug747/name_of_region/name_of_zone/zone' has no options of its own; its options come from 'instance('zone')/root/item[region= /bug747/name_of_region/region ]', and the node-set filters its items, so the field stayed a string"
+        },
+        {
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         },
         {
           "code": "XFORM-RENDER",
           "severity": "informational",
           "where": "control /name_of_region/region",
           "detail": "the control at '/bug747/name_of_region/region' asks to be rendered as 'field_list'; FormScript has no renderer hint for it"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
         }
       ]
     },
@@ -2005,15 +1474,15 @@
       "id": "enketo-nested-repeats-nasty",
       "name": "enketo-nested-repeats-nasty",
       "title": "Test2",
-      "itemCount": 9,
-      "fieldCount": 2,
-      "outputCount": 3,
+      "itemCount": 8,
+      "fieldCount": 1,
+      "outputCount": 2,
       "gaps": [
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -2039,87 +1508,63 @@
       "id": "enketo-new_cascading_selections",
       "name": "enketo-new_cascading_selections",
       "title": "cascading select test",
-      "itemCount": 17,
-      "fieldCount": 13,
-      "outputCount": 13,
+      "itemCount": 16,
+      "fieldCount": 12,
+      "outputCount": 12,
       "gaps": [
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
-          "where": "control /group1/country",
-          "detail": "the select at '/new_cascading_selections/group1/country' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
           "where": "control /group1/city",
-          "detail": "the select at '/new_cascading_selections/group1/city' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/new_cascading_selections/group1/city' has no options of its own; its options come from 'instance('cities')/root/item[country=/new_cascading_selections/group1/country]', and the node-set filters its items, so the field stayed a string"
         },
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /group1/neighborhood",
-          "detail": "the select at '/new_cascading_selections/group1/neighborhood' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /group2/country2",
-          "detail": "the select at '/new_cascading_selections/group2/country2' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/new_cascading_selections/group1/neighborhood' has no options of its own; its options come from 'instance('neighborhoods')/root/item[country=/new_cascading_selections/group1/country and city=/new_cascading_selections/group1/city]', and the node-set filters its items, so the field stayed a string"
         },
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /group2/city2",
-          "detail": "the select at '/new_cascading_selections/group2/city2' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/new_cascading_selections/group2/city2' has no options of its own; its options come from 'instance('cities')/root/item[country=/new_cascading_selections/group2/country2]', and the node-set filters its items, so the field stayed a string"
         },
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /group2/neighborhood2",
-          "detail": "the select at '/new_cascading_selections/group2/neighborhood2' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /group3/country3",
-          "detail": "the select at '/new_cascading_selections/group3/country3' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/new_cascading_selections/group2/neighborhood2' has no options of its own; its options come from 'instance('neighborhoods')/root/item[country=/new_cascading_selections/group2/country2 and city=/new_cascading_selections/group2/city2]', and the node-set filters its items, so the field stayed a string"
         },
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /group3/city3",
-          "detail": "the select at '/new_cascading_selections/group3/city3' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/new_cascading_selections/group3/city3' has no options of its own; its options come from 'instance('cities')/root/item[country=/new_cascading_selections/group3/country3]', and the node-set filters its items, so the field stayed a string"
         },
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /group3/neighborhood3",
-          "detail": "the select at '/new_cascading_selections/group3/neighborhood3' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /group4/country4",
-          "detail": "the select at '/new_cascading_selections/group4/country4' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/new_cascading_selections/group3/neighborhood3' has no options of its own; its options come from 'instance('neighborhoods')/root/item[country=/new_cascading_selections/group3/country3 and city=/new_cascading_selections/group3/city3]', and the node-set filters its items, so the field stayed a string"
         },
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /group4/city4",
-          "detail": "the select at '/new_cascading_selections/group4/city4' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/new_cascading_selections/group4/city4' has no options of its own; its options come from 'instance('cities')/root/item[country=/new_cascading_selections/group4/country4]', and the node-set filters its items, so the field stayed a string"
         },
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /group4/neighborhood4",
-          "detail": "the select at '/new_cascading_selections/group4/neighborhood4' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/new_cascading_selections/group4/neighborhood4' has no options of its own; its options come from 'instance('neighborhoods')/root/item[country=/new_cascading_selections/group4/country4 and city=/new_cascading_selections/group4/city4]', and the node-set filters its items, so the field stayed a string"
         },
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -2127,27 +1572,27 @@
       "id": "enketo-new_cascading_selections_inside_repeats",
       "name": "enketo-new_cascading_selections_inside_repeats",
       "title": "cascading selections inside repeats",
-      "itemCount": 6,
-      "fieldCount": 4,
-      "outputCount": 2,
+      "itemCount": 5,
+      "fieldCount": 3,
+      "outputCount": 1,
       "gaps": [
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /group1/city",
-          "detail": "the select at '/new_cascading_selections_inside_repeats/group1/city' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/new_cascading_selections_inside_repeats/group1/city' has no options of its own; its options come from 'instance('cities')/root/item[country= /new_cascading_selections_inside_repeats/group1/country ]', and the node-set filters its items, so the field stayed a string"
         },
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /group1/neighborhood",
-          "detail": "the select at '/new_cascading_selections_inside_repeats/group1/neighborhood' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/new_cascading_selections_inside_repeats/group1/neighborhood' has no options of its own; its options come from 'instance('neighborhoods')/root/item[country= /new_cascading_selections_inside_repeats/group1/country  and city= /new_cascading_selections_inside_repeats/group1/city ]', and the node-set filters its items, so the field stayed a string"
         },
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -2185,14 +1630,7 @@
       "itemCount": 2,
       "fieldCount": 2,
       "outputCount": 2,
-      "gaps": [
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /select_name",
-          "detail": "the select at '/data/select_name' has no options of its own; the form names none either, so the field stayed a string"
-        }
-      ]
+      "gaps": []
     },
     {
       "id": "enketo-output-dynamic-itemset",
@@ -2206,13 +1644,7 @@
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /specimen_select",
-          "detail": "the select at '/data/specimen_select' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /specimen_count (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
+          "detail": "the select at '/data/specimen_select' has no options of its own; its options come from 'instance('specimens')/root/item[ /data/specimen_count  >= filter1]', and the node-set filters its items, so the field stayed a string"
         },
         {
           "code": "XFORM-XPATH-UNSUPPORTED",
@@ -2241,15 +1673,15 @@
       "id": "enketo-outputs_in_repeats",
       "name": "enketo-outputs_in_repeats",
       "title": "outputs_in_repeats",
-      "itemCount": 8,
-      "fieldCount": 6,
-      "outputCount": 2,
+      "itemCount": 7,
+      "fieldCount": 5,
+      "outputCount": 1,
       "gaps": [
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -2279,15 +1711,15 @@
       "id": "enketo-pages-nolabel",
       "name": "enketo-pages-nolabel",
       "title": "test survey",
-      "itemCount": 5,
-      "fieldCount": 3,
-      "outputCount": 3,
+      "itemCount": 4,
+      "fieldCount": 2,
+      "outputCount": 2,
       "gaps": [
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -2295,15 +1727,21 @@
       "id": "enketo-pages",
       "name": "enketo-pages",
       "title": "pages",
-      "itemCount": 23,
-      "fieldCount": 12,
-      "outputCount": 13,
+      "itemCount": 22,
+      "fieldCount": 11,
+      "outputCount": 12,
       "gaps": [
         {
           "code": "XFORM-TRIGGER",
           "severity": "informational",
           "where": "control /tr",
           "detail": "the control at '/pages/tr' is a trigger — a button that runs an action — not a question, so it was not converted"
+        },
+        {
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         },
         {
           "code": "XFORM-XPATH-UNRESOLVED",
@@ -2358,18 +1796,6 @@
           "severity": "lossy",
           "where": "bind /z (relevant)",
           "detail": "the relevant expression ' /pages/tr != 'OK'' could not be carried over: the node 'tr' has no counterpart in the converted form"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /a (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
         }
       ]
     },
@@ -2394,10 +1820,10 @@
           "detail": "the calculate expression 'once(today())' could not be carried over: the XPath function 'once' has no FormScript counterpart"
         },
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
           "where": "bind /five (calculate)",
-          "detail": "the calculate expression 'once(uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "detail": "the calculate expression 'once(uuid())' minted an identity with 'uuid()'; FormScript assigns the identity of a submission to the runtime that sends it (Spec-11.12), so the calculation was dropped"
         }
       ]
     },
@@ -2414,21 +1840,21 @@
       "id": "enketo-radio",
       "name": "enketo-radio",
       "title": "radio",
-      "itemCount": 2,
-      "fieldCount": 2,
-      "outputCount": 2,
+      "itemCount": 1,
+      "fieldCount": 1,
+      "outputCount": 1,
       "gaps": [
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /settlement_name",
-          "detail": "the select at '/radio/settlement_name' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/radio/settlement_name' has no options of its own; its options come from 'instance('settlement')/root/item[cf= 'North_North' ]', and the node-set filters its items, so the field stayed a string"
         },
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -2445,21 +1871,21 @@
       "id": "enketo-random",
       "name": "enketo-random",
       "title": "Random",
-      "itemCount": 6,
-      "fieldCount": 6,
-      "outputCount": 6,
+      "itemCount": 5,
+      "fieldCount": 5,
+      "outputCount": 5,
       "gaps": [
+        {
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /uuid__",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
+        },
         {
           "code": "XFORM-XPATH-UNSUPPORTED",
           "severity": "lossy",
           "where": "bind /random__ (calculate)",
           "detail": "the calculate expression 'random()' could not be carried over: the XPath function 'random' has no FormScript counterpart"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /uuid__ (calculate)",
-          "detail": "the calculate expression 'uuid()' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
         }
       ]
     },
@@ -2475,7 +1901,7 @@
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /select_fruits1",
-          "detail": "the select at '/data/select_fruits1' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/data/select_fruits1' has no options of its own; its options come from 'randomize(instance('fruits')/root/item)', and the node-set does not name a secondary instance, so the field stayed a string"
         }
       ]
     },
@@ -2483,21 +1909,21 @@
       "id": "enketo-randomize",
       "name": "enketo-randomize",
       "title": "randomize",
-      "itemCount": 2,
-      "fieldCount": 2,
-      "outputCount": 2,
+      "itemCount": 1,
+      "fieldCount": 1,
+      "outputCount": 1,
       "gaps": [
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /crop",
-          "detail": "the select at '/randomize/crop' has no options of its own; the form names none either, so the field became an array of strings"
+          "detail": "the select at '/randomize/crop' has no options of its own; its options come from 'randomize(instance('crop_list')/root/item)', and the node-set does not name a secondary instance, so the field became an array of strings"
         },
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -2521,15 +1947,15 @@
       "id": "enketo-rank",
       "name": "enketo-rank",
       "title": "rank",
-      "itemCount": 2,
-      "fieldCount": 2,
-      "outputCount": 2,
+      "itemCount": 1,
+      "fieldCount": 1,
+      "outputCount": 1,
       "gaps": [
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -2537,15 +1963,15 @@
       "id": "enketo-readonly-invalid",
       "name": "enketo-readonly-invalid",
       "title": "readonly-invalid",
-      "itemCount": 4,
-      "fieldCount": 4,
-      "outputCount": 4,
+      "itemCount": 3,
+      "fieldCount": 3,
+      "outputCount": 3,
       "gaps": [
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -2553,15 +1979,15 @@
       "id": "enketo-readonly",
       "name": "enketo-readonly",
       "title": "readonly",
-      "itemCount": 4,
-      "fieldCount": 4,
-      "outputCount": 4,
+      "itemCount": 3,
+      "fieldCount": 3,
+      "outputCount": 3,
       "gaps": [
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -2578,15 +2004,15 @@
       "id": "enketo-relative",
       "name": "enketo-relative",
       "title": "Relative nodes used in branch logic",
-      "itemCount": 4,
-      "fieldCount": 4,
-      "outputCount": 4,
+      "itemCount": 3,
+      "fieldCount": 3,
+      "outputCount": 3,
       "gaps": [
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -2603,15 +2029,15 @@
       "id": "enketo-relevant-default",
       "name": "enketo-relevant-default",
       "title": "Clearing of irrelevant fields",
-      "itemCount": 6,
-      "fieldCount": 5,
-      "outputCount": 5,
+      "itemCount": 5,
+      "fieldCount": 4,
+      "outputCount": 4,
       "gaps": [
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -2619,27 +2045,27 @@
       "id": "enketo-repeat-autocomplete",
       "name": "enketo-repeat-autocomplete",
       "title": "autocomplete in repeat",
-      "itemCount": 5,
-      "fieldCount": 3,
-      "outputCount": 2,
+      "itemCount": 4,
+      "fieldCount": 2,
+      "outputCount": 1,
       "gaps": [
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /rep/r1",
-          "detail": "the select at '/data/rep/r1' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/data/rep/r1' has no options of its own; its options come from 'instance('crop_list')/root/item[starts-with(name, current()/../s1)]', and the node-set filters its items, so the field stayed a string"
+        },
+        {
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         },
         {
           "code": "XFORM-RENDER",
           "severity": "informational",
           "where": "control /rep/r1",
           "detail": "the control at '/data/rep/r1' asks to be rendered as 'autocomplete'; FormScript has no renderer hint for it"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
         }
       ]
     },
@@ -2647,15 +2073,15 @@
       "id": "enketo-repeat-calc",
       "name": "enketo-repeat-calc",
       "title": "Count() and Sum() demo",
-      "itemCount": 4,
-      "fieldCount": 2,
-      "outputCount": 2,
+      "itemCount": 3,
+      "fieldCount": 1,
+      "outputCount": 1,
       "gaps": [
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -2663,21 +2089,15 @@
       "id": "enketo-repeat-child-relevant",
       "name": "enketo-repeat-child-relevant",
       "title": "bug748m",
-      "itemCount": 5,
-      "fieldCount": 3,
-      "outputCount": 3,
+      "itemCount": 4,
+      "fieldCount": 2,
+      "outputCount": 2,
       "gaps": [
         {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /nested/cal (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -2685,39 +2105,21 @@
       "id": "enketo-repeat-count-calc-only",
       "name": "enketo-repeat-count-calc-only",
       "title": "repeat-count-calc-only",
-      "itemCount": 7,
-      "fieldCount": 5,
-      "outputCount": 6,
+      "itemCount": 6,
+      "fieldCount": 4,
+      "outputCount": 5,
       "gaps": [
+        {
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
+        },
         {
           "code": "XFORM-RENDER",
           "severity": "informational",
           "where": "control /a",
           "detail": "the control at '/repeat-count-calc-only/a' asks to be rendered as 'likert'; FormScript has no renderer hint for it"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /rep_count (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /rep/calc1 (calculate)",
-          "detail": "the calculate expression 'position(..)+1' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /rep/calc2 (calculate)",
-          "detail": "the calculate expression 'position(..)+2' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
         }
       ]
     },
@@ -2725,15 +2127,21 @@
       "id": "enketo-repeat-count-calculate-irrelevant",
       "name": "enketo-repeat-count-calculate-irrelevant",
       "title": "Baseline",
-      "itemCount": 6,
-      "fieldCount": 3,
-      "outputCount": 3,
+      "itemCount": 5,
+      "fieldCount": 2,
+      "outputCount": 2,
       "gaps": [
         {
           "code": "XFORM-UNCONTROLLED-VALUE",
           "severity": "lossy",
           "where": "instance /SHD/SHD_RPT_count",
           "detail": "the instance holds a node at 'SHD/SHD_RPT_count' that the body never shows and that carries no calculation; FormScript has fields, and a field is something the form shows or computes, so the value had nowhere to go"
+        },
+        {
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         },
         {
           "code": "XFORM-RENDER",
@@ -2746,12 +2154,6 @@
           "severity": "informational",
           "where": "control /SHD/SHD_RPT/SHD_NO",
           "detail": "the control at '/data/SHD/SHD_RPT/SHD_NO' asks to be rendered as 'w1'; FormScript has no renderer hint for it"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
         }
       ]
     },
@@ -2759,15 +2161,15 @@
       "id": "enketo-repeat-count-nested-2",
       "name": "enketo-repeat-count-nested-2",
       "title": "Repeat count in nested repeats",
-      "itemCount": 8,
-      "fieldCount": 4,
-      "outputCount": 4,
+      "itemCount": 7,
+      "fieldCount": 3,
+      "outputCount": 3,
       "gaps": [
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -2775,15 +2177,15 @@
       "id": "enketo-repeat-count-nested-3",
       "name": "enketo-repeat-count-nested-3",
       "title": "Repeat count in nested repeats",
-      "itemCount": 8,
-      "fieldCount": 4,
-      "outputCount": 4,
+      "itemCount": 7,
+      "fieldCount": 3,
+      "outputCount": 3,
       "gaps": [
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -2791,15 +2193,15 @@
       "id": "enketo-repeat-count-relative-nested",
       "name": "enketo-repeat-count-relative-nested",
       "title": "relative repeat count",
-      "itemCount": 8,
-      "fieldCount": 4,
-      "outputCount": 4,
+      "itemCount": 7,
+      "fieldCount": 3,
+      "outputCount": 3,
       "gaps": [
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -2807,15 +2209,15 @@
       "id": "enketo-repeat-count-relative",
       "name": "enketo-repeat-count-relative",
       "title": "relative repeat count",
-      "itemCount": 8,
-      "fieldCount": 4,
-      "outputCount": 4,
+      "itemCount": 7,
+      "fieldCount": 3,
+      "outputCount": 3,
       "gaps": [
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -2826,14 +2228,7 @@
       "itemCount": 5,
       "fieldCount": 3,
       "outputCount": 3,
-      "gaps": [
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /repeat/q1_x2 (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        }
-      ]
+      "gaps": []
     },
     {
       "id": "enketo-repeat-count-relevant",
@@ -2857,33 +2252,15 @@
       "id": "enketo-repeat-count",
       "name": "enketo-repeat-count",
       "title": "dynamic-repeat-count",
-      "itemCount": 9,
-      "fieldCount": 7,
-      "outputCount": 6,
+      "itemCount": 8,
+      "fieldCount": 6,
+      "outputCount": 5,
       "gaps": [
         {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /sum_note (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /txtsum_note (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /rep_count (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -2900,15 +2277,15 @@
       "id": "enketo-repeat-dot",
       "name": "enketo-repeat-dot",
       "title": "repeat-dot",
-      "itemCount": 4,
-      "fieldCount": 2,
-      "outputCount": 2,
+      "itemCount": 3,
+      "fieldCount": 1,
+      "outputCount": 1,
       "gaps": [
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -2916,21 +2293,21 @@
       "id": "enketo-repeat-irrelevant-date",
       "name": "enketo-repeat-irrelevant-date",
       "title": "repeat",
-      "itemCount": 5,
-      "fieldCount": 3,
-      "outputCount": 2,
+      "itemCount": 4,
+      "fieldCount": 2,
+      "outputCount": 1,
       "gaps": [
+        {
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
+        },
         {
           "code": "XFORM-RENDER",
           "severity": "informational",
           "where": "control /rep/b",
           "detail": "the control at '/repeat/rep/b' asks to be rendered as 'year'; FormScript has no renderer hint for it"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
         }
       ]
     },
@@ -2946,13 +2323,13 @@
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /rep/item-0",
-          "detail": "the select at '/data/rep/item-0' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/data/rep/item-0' has no options of its own; its options come from 'instance('items-0')/item', and the node-set names no 'item', so the field stayed a string"
         },
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /rep/item-1",
-          "detail": "the select at '/data/rep/item-1' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/data/rep/item-1' has no options of its own; its options come from 'instance('items-1')/item', and the node-set names no 'item', so the field stayed a string"
         },
         {
           "code": "XFORM-RENDER",
@@ -2984,20 +2361,7 @@
       "itemCount": 5,
       "fieldCount": 3,
       "outputCount": 3,
-      "gaps": [
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /cnt (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /P/pos (calculate)",
-          "detail": "the calculate expression 'position(..)' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
-        }
-      ]
+      "gaps": []
     },
     {
       "id": "enketo-repeat-radio-itemset",
@@ -3006,14 +2370,7 @@
       "itemCount": 3,
       "fieldCount": 1,
       "outputCount": 1,
-      "gaps": [
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /rep/sel",
-          "detail": "the select at '/data/rep/sel' has no options of its own; the form names none either, so the field stayed a string"
-        }
-      ]
+      "gaps": []
     },
     {
       "id": "enketo-repeat-radio",
@@ -3031,14 +2388,7 @@
       "itemCount": 4,
       "fieldCount": 2,
       "outputCount": 2,
-      "gaps": [
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /rg/row (calculate)",
-          "detail": "the calculate expression 'position(..)' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
-        }
-      ]
+      "gaps": []
     },
     {
       "id": "enketo-repeat-relevant-calculate",
@@ -3047,14 +2397,7 @@
       "itemCount": 4,
       "fieldCount": 2,
       "outputCount": 2,
-      "gaps": [
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /rg/row (calculate)",
-          "detail": "the calculate expression 'position(..)' could not be carried over: the XPath function 'position' has no FormScript counterpart: it reads the position of a node"
-        }
-      ]
+      "gaps": []
     },
     {
       "id": "enketo-repeat-relevant-on-calculate",
@@ -3063,28 +2406,21 @@
       "itemCount": 4,
       "fieldCount": 2,
       "outputCount": 2,
-      "gaps": [
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /repeat/q1_x2 (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        }
-      ]
+      "gaps": []
     },
     {
       "id": "enketo-repeat-relevant-select",
       "name": "enketo-repeat-relevant-select",
       "title": "data",
-      "itemCount": 6,
-      "fieldCount": 4,
-      "outputCount": 3,
+      "itemCount": 5,
+      "fieldCount": 3,
+      "outputCount": 2,
       "gaps": [
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -3092,15 +2428,15 @@
       "id": "enketo-repeat-relevant-select1",
       "name": "enketo-repeat-relevant-select1",
       "title": "Enketo_tests",
-      "itemCount": 6,
-      "fieldCount": 4,
-      "outputCount": 3,
+      "itemCount": 5,
+      "fieldCount": 3,
+      "outputCount": 2,
       "gaps": [
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -3108,15 +2444,15 @@
       "id": "enketo-repeat-required",
       "name": "enketo-repeat-required",
       "title": "repeat-required",
-      "itemCount": 5,
-      "fieldCount": 3,
-      "outputCount": 3,
+      "itemCount": 4,
+      "fieldCount": 2,
+      "outputCount": 2,
       "gaps": [
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -3136,14 +2472,7 @@
       "itemCount": 1,
       "fieldCount": 1,
       "outputCount": 1,
-      "gaps": [
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /one",
-          "detail": "the select at '/secondary-lang/one' has no options of its own; the form names none either, so the field stayed a string"
-        }
-      ]
+      "gaps": []
     },
     {
       "id": "enketo-secondary-lang",
@@ -3153,12 +2482,6 @@
       "fieldCount": 1,
       "outputCount": 1,
       "gaps": [
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /one",
-          "detail": "the select at '/secondary-lang/one' has no options of its own; the form names none either, so the field stayed a string"
-        },
         {
           "code": "XFORM-RENDER",
           "severity": "informational",
@@ -3179,7 +2502,7 @@
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /a",
-          "detail": "the select at '/data/a' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/data/a' has no options of its own; its options come from 'instance('MEASUNIT')/root/item[filter1 = 2]', and the node-set filters its items, so the field stayed a string"
         }
       ]
     },
@@ -3187,21 +2510,21 @@
       "id": "enketo-select-from-selected",
       "name": "enketo-select-from-selected",
       "title": "select-from-selected",
-      "itemCount": 3,
-      "fieldCount": 3,
-      "outputCount": 3,
+      "itemCount": 2,
+      "fieldCount": 2,
+      "outputCount": 2,
       "gaps": [
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /crop",
-          "detail": "the select at '/select-from-selected/crop' has no options of its own; the form names none either, so the field became an array of strings"
+          "detail": "the select at '/select-from-selected/crop' has no options of its own; its options come from 'instance('crop_list')/root/item[selected( /select-from-selected/crops , name)]', and the node-set filters its items, so the field became an array of strings"
         },
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
         }
       ]
     },
@@ -3428,12 +2751,6 @@
       "outputCount": 1,
       "gaps": [
         {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /something",
-          "detail": "the select at '/aSzEP83LafQr8YE4AgdA5F/something' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
           "code": "XFORM-RENDER",
           "severity": "informational",
           "where": "control /something",
@@ -3445,9 +2762,9 @@
       "id": "enketo-thedata",
       "name": "enketo-thedata",
       "title": "thedata",
-      "itemCount": 7,
-      "fieldCount": 5,
-      "outputCount": 5,
+      "itemCount": 6,
+      "fieldCount": 4,
+      "outputCount": 4,
       "gaps": [
         {
           "code": "XFORM-UNCONTROLLED-VALUE",
@@ -3498,16 +2815,16 @@
           "detail": "the instance holds a node at 'someweights/w.3' that the body never shows and that carries no calculation; FormScript has fields, and a field is something the form shows or computes, so the value had nowhere to go"
         },
         {
+          "code": "XFORM-IDENTITY",
+          "severity": "informational",
+          "where": "instance /meta/instanceID",
+          "detail": "the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to the runtime that sends the submission (Spec-11.12), so the form has no field for it"
+        },
+        {
           "code": "XFORM-RENDER",
           "severity": "informational",
           "where": "control /nodeF",
           "detail": "the control at '/thedata/nodeF' asks to be rendered as 'multiline'; FormScript has no renderer hint for it"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /meta/instanceID (calculate)",
-          "detail": "the calculate expression 'concat('uuid:', uuid())' could not be carried over: the XPath function 'uuid' has no FormScript counterpart"
         }
       ]
     },
@@ -3579,44 +2896,8 @@
         {
           "code": "XFORM-XPATH-UNSUPPORTED",
           "severity": "lossy",
-          "where": "bind /consented/narrat/Id10477 (constraint)",
-          "detail": "the constraint expression 'not((selected(., 'dk') or selected(., 'None')) and count-selected(.)>1)' could not be carried over: the XPath function 'count-selected' has no FormScript counterpart"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /consented/narrat/Id10478 (constraint)",
-          "detail": "the constraint expression 'not((selected(., 'dk') or selected(., 'None')) and count-selected(.)>1)' could not be carried over: the XPath function 'count-selected' has no FormScript counterpart"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /consented/narrat/Id10479 (constraint)",
-          "detail": "the constraint expression 'not((selected(., 'dk') or selected(., 'None')) and count-selected(.)>1)' could not be carried over: the XPath function 'count-selected' has no FormScript counterpart"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /consented/illhistory/signs_symptoms_final_illness/Id10173_nc (constraint)",
-          "detail": "the constraint expression 'not((selected(., 'dk')) and count-selected(.) > 1) and not((selected(., 'ref')) and count-selected(.) > 1) and not((selected(., 'no')) and count-selected(.) > 1)' could not be carried over: the XPath function 'count-selected' has no FormScript counterpart"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /consented/illhistory/signs_symptoms_final_illness/Id10199 (constraint)",
-          "detail": "the constraint expression 'not((selected(., 'all_over')) and count-selected(.)>1)' could not be carried over: the XPath function 'count-selected' has no FormScript counterpart"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /consented/illhistory/signs_symptoms_final_illness/Id10235 (constraint)",
-          "detail": "the constraint expression 'not((selected(., 'DK') or selected(., 'Ref')) and count-selected(.)>1)' could not be carried over: the XPath function 'count-selected' has no FormScript counterpart"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
           "where": "bind /consented/illhistory/signs_symptoms_final_illness/Id10260 (constraint)",
-          "detail": "the constraint expression 'not(selected( /data/consented/illhistory/signs_symptoms_final_illness/Id10259 , 'yes') and (selected(., 'whole_body') or (selected(., 'left_side') and selected(., 'right_side')))) and not((selected(., 'DK') or selected(., 'Ref')) and count-selected(.)>1)' could not be carried over: the XPath function 'count-selected' has no FormScript counterpart"
+          "detail": "the constraint expression 'not(selected( /data/consented/illhistory/signs_symptoms_final_illness/Id10259 , 'yes') and (selected(., 'whole_body') or (selected(., 'left_side') and selected(., 'right_side')))) and not((selected(., 'DK') or selected(., 'Ref')) and count-selected(.)>1)' could not be carried over: 'count-selected' counts the selected values of a node that holds several values"
         },
         {
           "code": "XFORM-RENDER",
@@ -3625,106 +2906,64 @@
           "detail": "the control at '/data/consented/vital_reg_certif/Id10071' asks to be rendered as 'no-calendar'; FormScript has no renderer hint for it"
         },
         {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /consented/deceased_CRVS/info_on_deceased/Id10023 (calculate)",
-          "detail": "the source declared the node 'string' but calculated a date into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /consented/deceased_CRVS/info_on_deceased/ageInDays (calculate)",
-          "detail": "the calculate expression '( /data/consented/deceased_CRVS/info_on_deceased/Id10023  -  /data/consented/deceased_CRVS/info_on_deceased/Id10021 )' could not be carried over: the operands of '-' have kinds that cannot be compared"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /consented/deceased_CRVS/info_on_deceased/ageInDays2 (calculate)",
-          "detail": "the source declared the node 'string' but calculated a number into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
+          "code": "XFORM-INT-TRUNCATION",
+          "severity": "informational",
           "where": "bind /consented/deceased_CRVS/info_on_deceased/ageInYears (calculate)",
-          "detail": "the calculate expression 'int( /data/consented/deceased_CRVS/info_on_deceased/ageInDays  div 365.25)' could not be carried over: the XPath function 'int' has no FormScript counterpart"
+          "detail": "ODK's 'int' truncates towards zero and FormScript's 'floor' rounds down, so the two agree only for a value that is not negative"
         },
         {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /consented/deceased_CRVS/info_on_deceased/ageInYearsRemain (calculate)",
-          "detail": "the source declared the node 'string' but calculated a number into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
+          "code": "XFORM-INT-TRUNCATION",
+          "severity": "informational",
           "where": "bind /consented/deceased_CRVS/info_on_deceased/ageInMonths (calculate)",
-          "detail": "the calculate expression 'int( /data/consented/deceased_CRVS/info_on_deceased/ageInYearsRemain  div 30.4375)' could not be carried over: the XPath function 'int' has no FormScript counterpart"
+          "detail": "ODK's 'int' truncates towards zero and FormScript's 'floor' rounds down, so the two agree only for a value that is not negative"
         },
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
+          "code": "XFORM-INT-TRUNCATION",
+          "severity": "informational",
           "where": "bind /consented/deceased_CRVS/info_on_deceased/ageInMonthsRemain (calculate)",
-          "detail": "the calculate expression 'int( /data/consented/deceased_CRVS/info_on_deceased/ageInYearsRemain  mod 30.4375)' could not be carried over: the XPath function 'int' has no FormScript counterpart"
+          "detail": "ODK's 'int' truncates towards zero and FormScript's 'floor' rounds down, so the two agree only for a value that is not negative"
         },
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
+          "code": "XFORM-INT-TRUNCATION",
+          "severity": "informational",
           "where": "bind /consented/deceased_CRVS/info_on_deceased/ageInMonthsByYear (calculate)",
-          "detail": "the calculate expression 'if ( /data/consented/deceased_CRVS/info_on_deceased/ageInYears != 'NaN' and string-length( /data/consented/deceased_CRVS/info_on_deceased/ageInYears ) > 0, int( /data/consented/deceased_CRVS/info_on_deceased/ageInYears  * 12 +  /data/consented/deceased_CRVS/info_on_deceased/ageInMonths ), if( /data/consented/deceased_CRVS/info_on_deceased/age_group  = 'adult', int( /data/consented/deceased_CRVS/info_on_deceased/age_adult  * 12),if ( /data/consented/deceased_CRVS/info_on_deceased/age_child_unit  = 'months', /data/consented/deceased_CRVS/info_on_deceased/age_child_months , int( /data/consented/deceased_CRVS/info_on_deceased/age_child_years  * 12))))' could not be carried over: the XPath function 'int' has no FormScript counterpart"
+          "detail": "ODK's 'int' truncates towards zero and FormScript's 'floor' rounds down, so the two agree only for a value that is not negative"
         },
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
+          "code": "XFORM-INT-TRUNCATION",
+          "severity": "informational",
+          "where": "bind /consented/deceased_CRVS/info_on_deceased/ageInMonthsByYear (calculate)",
+          "detail": "ODK's 'int' truncates towards zero and FormScript's 'floor' rounds down, so the two agree only for a value that is not negative"
+        },
+        {
+          "code": "XFORM-INT-TRUNCATION",
+          "severity": "informational",
+          "where": "bind /consented/deceased_CRVS/info_on_deceased/ageInMonthsByYear (calculate)",
+          "detail": "ODK's 'int' truncates towards zero and FormScript's 'floor' rounds down, so the two agree only for a value that is not negative"
+        },
+        {
+          "code": "XFORM-INT-TRUNCATION",
+          "severity": "informational",
           "where": "bind /consented/deceased_CRVS/info_on_deceased/ageInYears2 (calculate)",
-          "detail": "the calculate expression 'if( /data/consented/deceased_CRVS/info_on_deceased/age_group  = 'adult',  /data/consented/deceased_CRVS/info_on_deceased/age_adult , int( /data/consented/deceased_CRVS/info_on_deceased/ageInMonthsByYear  div 12))' could not be carried over: the XPath function 'int' has no FormScript counterpart"
+          "detail": "ODK's 'int' truncates towards zero and FormScript's 'floor' rounds down, so the two agree only for a value that is not negative"
         },
         {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /consented/deceased_CRVS/info_on_deceased/ageInDaysNeonate (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /consented/illhistory/illdur/Id10120 (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
+          "code": "XFORM-INT-TRUNCATION",
+          "severity": "informational",
           "where": "bind /consented/illhistory/signs_symptoms_final_illness/Id10148 (calculate)",
-          "detail": "the calculate expression 'if(selected( /data/consented/deceased_CRVS/info_on_deceased/isNeonatal , '1'),  /data/consented/illhistory/signs_symptoms_final_illness/Id10148_a ,if( /data/consented/illhistory/signs_symptoms_final_illness/Id10148_units ='days',  /data/consented/illhistory/signs_symptoms_final_illness/Id10148_b ,int( /data/consented/illhistory/signs_symptoms_final_illness/Id10148_c  * 30)))' could not be carried over: the XPath function 'int' has no FormScript counterpart"
+          "detail": "ODK's 'int' truncates towards zero and FormScript's 'floor' rounds down, so the two agree only for a value that is not negative"
         },
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
+          "code": "XFORM-INT-TRUNCATION",
+          "severity": "informational",
           "where": "bind /consented/illhistory/signs_symptoms_final_illness/Id10154 (calculate)",
-          "detail": "the calculate expression 'if( /data/consented/illhistory/signs_symptoms_final_illness/Id10154_units ='days',  /data/consented/illhistory/signs_symptoms_final_illness/Id10154_a ,int( /data/consented/illhistory/signs_symptoms_final_illness/Id10154_b  * 30))' could not be carried over: the XPath function 'int' has no FormScript counterpart"
+          "detail": "ODK's 'int' truncates towards zero and FormScript's 'floor' rounds down, so the two agree only for a value that is not negative"
         },
         {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /consented/illhistory/signs_symptoms_final_illness/breathdur/Id10161 (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /consented/illhistory/signs_symptoms_final_illness/Id10167 (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /consented/illhistory/signs_symptoms_final_illness/Id10182 (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
+          "code": "XFORM-INT-TRUNCATION",
+          "severity": "informational",
           "where": "bind /consented/illhistory/signs_symptoms_final_illness/abdominal_pain/Id10197 (calculate)",
-          "detail": "the calculate expression 'if(selected( /data/consented/illhistory/signs_symptoms_final_illness/abdominal_pain/id10196_unit , 'days'), /data/consented/illhistory/signs_symptoms_final_illness/abdominal_pain/Id10197_a , if( /data/consented/illhistory/signs_symptoms_final_illness/abdominal_pain/id10196_unit ='months',  /data/consented/illhistory/signs_symptoms_final_illness/abdominal_pain/Id10198  * 30, int( /data/consented/illhistory/signs_symptoms_final_illness/abdominal_pain/Id10196  div 24)))' could not be carried over: the XPath function 'int' has no FormScript counterpart"
+          "detail": "ODK's 'int' truncates towards zero and FormScript's 'floor' rounds down, so the two agree only for a value that is not negative"
         },
         {
           "code": "XFORM-XPATH-UNRESOLVED",
@@ -3737,60 +2976,6 @@
           "severity": "lossy",
           "where": "bind /consented/illhistory/signs_symptoms_final_illness/Id10205 (calculate)",
           "detail": "the calculate expression 'if(selected( /data/consented/illhistory/signs_symptoms_final_illness/Id10205_unit , 'days'), /data/consented/illhistory/signs_symptoms_final_illness/Id10205_a , if( /data/consented/illhistory/signs_symptoms_final_illness/Id10205_unit ='months',  /data/consented/illhistory/signs_symptoms_final_illness/Id10206  * 30, null))' could not be carried over: the node 'consented/illhistory/signs_symptoms_final_illness/Id10205/null' has no counterpart in the converted form"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /consented/illhistory/signs_symptoms_final_illness/Id10209 (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /consented/illhistory/signs_symptoms_final_illness/Id10213 (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /consented/illhistory/signs_symptoms_final_illness/Id10216 (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /consented/illhistory/signs_symptoms_final_illness/Id10232 (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /consented/illhistory/signs_symptoms_final_illness/Id10248 (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /consented/illhistory/signs_symptoms_final_illness/Id10250 (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /consented/illhistory/signs_symptoms_final_illness/Id10262 (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /consented/illhistory/signs_symptoms_final_illness/Id10266 (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /consented/illhistory/signs_symptoms_final_illness/Id10274 (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
         }
       ]
     },
@@ -3812,25 +2997,25 @@
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /cascading_widgets/group1/city",
-          "detail": "the select at '/data/cascading_widgets/group1/city' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/data/cascading_widgets/group1/city' has no options of its own; its options come from 'instance('cities')/root/item[country= /data/cascading_widgets/group1/country ]', and the node-set filters its items, so the field stayed a string"
         },
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /cascading_widgets/group1/neighborhood",
-          "detail": "the select at '/data/cascading_widgets/group1/neighborhood' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/data/cascading_widgets/group1/neighborhood' has no options of its own; its options come from 'instance('neighborhoods')/root/item[country= /data/cascading_widgets/group1/country  and city= /data/cascading_widgets/group1/city ]', and the node-set filters its items, so the field stayed a string"
         },
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /cascading_widgets/group2/city2",
-          "detail": "the select at '/data/cascading_widgets/group2/city2' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/data/cascading_widgets/group2/city2' has no options of its own; its options come from 'instance('cities')/root/item[country= /data/cascading_widgets/group2/country2 ]', and the node-set filters its items, so the field stayed a string"
         },
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
           "where": "control /cascading_widgets/group2/neighborhood2",
-          "detail": "the select at '/data/cascading_widgets/group2/neighborhood2' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/data/cascading_widgets/group2/neighborhood2' has no options of its own; its options come from 'instance('neighborhoods')/root/item[country= /data/cascading_widgets/group2/country2  and city= /data/cascading_widgets/group2/city2 ]', and the node-set filters its items, so the field stayed a string"
         },
         {
           "code": "XFORM-TYPE-BARCODE",
@@ -4121,10 +3306,10 @@
           "detail": "two options shared the key '8'; the later one was renamed so the choice set stays a set"
         },
         {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
+          "code": "XFORM-INT-TRUNCATION",
+          "severity": "informational",
           "where": "bind /estimate (calculate)",
-          "detail": "the calculate expression 'date(int(/data/date) + (/data/zone div /data/urgency))' could not be carried over: the XPath function 'int' has no FormScript counterpart"
+          "detail": "ODK's 'int' truncates towards zero and FormScript's 'floor' rounds down, so the two agree only for a value that is not negative"
         }
       ]
     },
@@ -5016,66 +4201,6 @@
       "outputCount": 36,
       "gaps": [
         {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /skip_to_end",
-          "detail": "the select at '/attribute_columns_test/skip_to_end' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /everything/autocomplete_test",
-          "detail": "the select at '/attribute_columns_test/everything/autocomplete_test' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /everything/autocomplete_chars_test",
-          "detail": "the select at '/attribute_columns_test/everything/autocomplete_chars_test' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /everything/repeat_test/group_test/select_multiple_test",
-          "detail": "the select at '/attribute_columns_test/everything/repeat_test/group_test/select_multiple_test' has no options of its own; the form names none either, so the field became an array of strings"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /everything/repeat_test/labeled_select_group/label-test",
-          "detail": "the select at '/attribute_columns_test/everything/repeat_test/labeled_select_group/label-test' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /everything/repeat_test/labeled_select_group/list-nolabel-test",
-          "detail": "the select at '/attribute_columns_test/everything/repeat_test/labeled_select_group/list-nolabel-test' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /everything/repeat_test/name/reserved_name_for_field_list_labels_25",
-          "detail": "the select at '/attribute_columns_test/everything/repeat_test/name/reserved_name_for_field_list_labels_25' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /everything/repeat_test/name/table_list_question",
-          "detail": "the select at '/attribute_columns_test/everything/repeat_test/name/table_list_question' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /everything/repeat_test/compact-test",
-          "detail": "the select at '/attribute_columns_test/everything/repeat_test/compact-test' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /everything/repeat_test/compact-2-test",
-          "detail": "the select at '/attribute_columns_test/everything/repeat_test/compact-2-test' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
           "code": "XFORM-TRIGGER",
           "severity": "informational",
           "where": "control /everything/acknowledge_test",
@@ -5092,12 +4217,6 @@
           "severity": "lossy",
           "where": "bind /everything/barcode_test",
           "detail": "the node at 'everything/barcode_test' was declared 'barcode'. the node held a barcode; FormScript has no barcode type, so the field became a string"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /everything/email_note (relevant)",
-          "detail": "the relevant expression 'regex( /attribute_columns_test/everything/address , '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,4}')' could not be carried over: the XPath function 'regex' has no FormScript counterpart"
         },
         {
           "code": "XFORM-RENDER",
@@ -5152,18 +4271,6 @@
           "severity": "informational",
           "where": "control /launch",
           "detail": "the control at '/attribute_columns_test/launch' asks to be rendered as 'ex:org.thirdparty.app.ActivityName'; FormScript has no renderer hint for it"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /everything/repeat_test_count (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /everything/calculate_test (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
         }
       ]
     },
@@ -5175,66 +4282,6 @@
       "fieldCount": 42,
       "outputCount": 42,
       "gaps": [
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /skip_to_end",
-          "detail": "the select at '/flat_xlsform_test/skip_to_end' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /autocomplete_test",
-          "detail": "the select at '/flat_xlsform_test/autocomplete_test' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /autocomplete_chars_test",
-          "detail": "the select at '/flat_xlsform_test/autocomplete_chars_test' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /select_multiple_test",
-          "detail": "the select at '/flat_xlsform_test/select_multiple_test' has no options of its own; the form names none either, so the field became an array of strings"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /label-test",
-          "detail": "the select at '/flat_xlsform_test/label-test' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /list-nolabel-test",
-          "detail": "the select at '/flat_xlsform_test/list-nolabel-test' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /reserved_name_for_field_list_labels_25",
-          "detail": "the select at '/flat_xlsform_test/reserved_name_for_field_list_labels_25' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /table_list_question",
-          "detail": "the select at '/flat_xlsform_test/table_list_question' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /compact-test",
-          "detail": "the select at '/flat_xlsform_test/compact-test' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /compact-2-test",
-          "detail": "the select at '/flat_xlsform_test/compact-2-test' has no options of its own; the form names none either, so the field stayed a string"
-        },
         {
           "code": "XFORM-TRIGGER",
           "severity": "informational",
@@ -5252,12 +4299,6 @@
           "severity": "lossy",
           "where": "bind /barcode_test",
           "detail": "the node at 'barcode_test' was declared 'barcode'. the node held a barcode; FormScript has no barcode type, so the field became a string"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /email_note (relevant)",
-          "detail": "the relevant expression 'regex( /flat_xlsform_test/address , '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,4}')' could not be carried over: the XPath function 'regex' has no FormScript counterpart"
         },
         {
           "code": "XFORM-RENDER",
@@ -5312,12 +4353,6 @@
           "severity": "informational",
           "where": "control /launch",
           "detail": "the control at '/flat_xlsform_test/launch' asks to be rendered as 'ex:org.thirdparty.app.ActivityName'; FormScript has no renderer hint for it"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /calculate_test (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
         }
       ]
     },
@@ -5332,14 +4367,8 @@
         {
           "code": "XFORM-ITEMSET",
           "severity": "lossy",
-          "where": "control /fav_color",
-          "detail": "the select at '/or_other/fav_color' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
           "where": "control /fav_pastel",
-          "detail": "the select at '/or_other/fav_pastel' has no options of its own; the form names none either, so the field stayed a string"
+          "detail": "the select at '/or_other/fav_pastel' has no options of its own; its options come from 'instance('colors')/root/item[pastel=yes]', and the node-set filters its items, so the field stayed a string"
         }
       ]
     },
@@ -5366,26 +4395,7 @@
       "itemCount": 7,
       "fieldCount": 5,
       "outputCount": 4,
-      "gaps": [
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /repeat_test/table_list_3",
-          "detail": "the select at '/repeat_date_test/repeat_test/table_list_3' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /repeat_test/table_list_4",
-          "detail": "the select at '/repeat_date_test/repeat_test/table_list_4' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /repeat_count (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        }
-      ]
+      "gaps": []
     },
     {
       "id": "pyxform-survey_no_name",
@@ -5411,18 +4421,6 @@
           "detail": "the node at 'my_time' was declared 'time'. the node held a time of day; FormScript has no time type, so the field became a string"
         },
         {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /my_select",
-          "detail": "the select at '/widgets/my_select' has no options of its own; the form names none either, so the field became an array of strings"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /my_select1",
-          "detail": "the select at '/widgets/my_select1' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
           "code": "XFORM-TRIGGER",
           "severity": "informational",
           "where": "control /my_trigger",
@@ -5433,108 +4431,6 @@
           "severity": "lossy",
           "where": "bind /my_barcode",
           "detail": "the node at 'my_barcode' was declared 'barcode'. the node held a barcode; FormScript has no barcode type, so the field became a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /spinner",
-          "detail": "the select at '/widgets/spinner' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /spinner_all",
-          "detail": "the select at '/widgets/spinner_all' has no options of its own; the form names none either, so the field became an array of strings"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /selectadvance",
-          "detail": "the select at '/widgets/selectadvance' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /grid_test",
-          "detail": "the select at '/widgets/grid_test' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /grid_test_audio",
-          "detail": "the select at '/widgets/grid_test_audio' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /table_list_test/table_list_test_label",
-          "detail": "the select at '/widgets/table_list_test/table_list_test_label' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /table_list_test/table_list_1",
-          "detail": "the select at '/widgets/table_list_test/table_list_1' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /table_list_test/table_list_2",
-          "detail": "the select at '/widgets/table_list_test/table_list_2' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /table_list_test2/reserved_name_for_field_list_labels_30",
-          "detail": "the select at '/widgets/table_list_test2/reserved_name_for_field_list_labels_30' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /table_list_test2/table_list_3",
-          "detail": "the select at '/widgets/table_list_test2/table_list_3' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /table_list_test2/table_list_4",
-          "detail": "the select at '/widgets/table_list_test2/table_list_4' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /happy_sad_table_2/happy_sad_second_method",
-          "detail": "the select at '/widgets/happy_sad_table_2/happy_sad_second_method' has no options of its own; the form names none either, so the field became an array of strings"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /happy_sad_table_2/happy_sad_brian2",
-          "detail": "the select at '/widgets/happy_sad_table_2/happy_sad_brian2' has no options of its own; the form names none either, so the field became an array of strings"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /happy_sad_table_2/happy_sad_michael2",
-          "detail": "the select at '/widgets/happy_sad_table_2/happy_sad_michael2' has no options of its own; the form names none either, so the field became an array of strings"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /happy_sad_table/reserved_name_for_field_list_labels_39",
-          "detail": "the select at '/widgets/happy_sad_table/reserved_name_for_field_list_labels_39' has no options of its own; the form names none either, so the field became an array of strings"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /happy_sad_table/happy_sad_brian",
-          "detail": "the select at '/widgets/happy_sad_table/happy_sad_brian' has no options of its own; the form names none either, so the field became an array of strings"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /happy_sad_table/happy_sad_michael",
-          "detail": "the select at '/widgets/happy_sad_table/happy_sad_michael' has no options of its own; the form names none either, so the field became an array of strings"
         },
         {
           "code": "XFORM-DEFAULT-TYPE",
@@ -5655,66 +4551,6 @@
       "outputCount": 35,
       "gaps": [
         {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /skip_to_end",
-          "detail": "the select at '/xlsform_spec_test/skip_to_end' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /everything/autocomplete_test",
-          "detail": "the select at '/xlsform_spec_test/everything/autocomplete_test' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /everything/autocomplete_chars_test",
-          "detail": "the select at '/xlsform_spec_test/everything/autocomplete_chars_test' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /everything/repeat_test/group_test/select_multiple_test",
-          "detail": "the select at '/xlsform_spec_test/everything/repeat_test/group_test/select_multiple_test' has no options of its own; the form names none either, so the field became an array of strings"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /everything/repeat_test/labeled_select_group/label-test",
-          "detail": "the select at '/xlsform_spec_test/everything/repeat_test/labeled_select_group/label-test' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /everything/repeat_test/labeled_select_group/list-nolabel-test",
-          "detail": "the select at '/xlsform_spec_test/everything/repeat_test/labeled_select_group/list-nolabel-test' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /everything/repeat_test/name/reserved_name_for_field_list_labels_25",
-          "detail": "the select at '/xlsform_spec_test/everything/repeat_test/name/reserved_name_for_field_list_labels_25' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /everything/repeat_test/name/table_list_question",
-          "detail": "the select at '/xlsform_spec_test/everything/repeat_test/name/table_list_question' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /everything/repeat_test/compact-test",
-          "detail": "the select at '/xlsform_spec_test/everything/repeat_test/compact-test' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
-          "code": "XFORM-ITEMSET",
-          "severity": "lossy",
-          "where": "control /everything/repeat_test/compact-2-test",
-          "detail": "the select at '/xlsform_spec_test/everything/repeat_test/compact-2-test' has no options of its own; the form names none either, so the field stayed a string"
-        },
-        {
           "code": "XFORM-TRIGGER",
           "severity": "informational",
           "where": "control /everything/acknowledge_test",
@@ -5731,12 +4567,6 @@
           "severity": "lossy",
           "where": "bind /everything/barcode_test",
           "detail": "the node at 'everything/barcode_test' was declared 'barcode'. the node held a barcode; FormScript has no barcode type, so the field became a string"
-        },
-        {
-          "code": "XFORM-XPATH-UNSUPPORTED",
-          "severity": "lossy",
-          "where": "bind /everything/email_note (relevant)",
-          "detail": "the relevant expression 'regex( /xlsform_spec_test/everything/address , '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,4}')' could not be carried over: the XPath function 'regex' has no FormScript counterpart"
         },
         {
           "code": "XFORM-RENDER",
@@ -5791,18 +4621,6 @@
           "severity": "informational",
           "where": "control /launch",
           "detail": "the control at '/xlsform_spec_test/launch' asks to be rendered as 'ex:org.thirdparty.app.ActivityName'; FormScript has no renderer hint for it"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /everything/repeat_test_count (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
-        },
-        {
-          "code": "XFORM-TYPE-MISMATCH",
-          "severity": "lossy",
-          "where": "bind /everything/calculate_test (calculate)",
-          "detail": "the source declared the node 'string' but calculated a integer into it; FormScript types are static, so the field took the type of the calculation"
         }
       ]
     }

@@ -14,14 +14,9 @@ form enketo_jr_choice_name_autocomplete version = "1.0", title = "Label Test" {
   field choice_name {
     type = string
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     choice: enum("1" = "The First Choice", "2" = "The Second Choice", "3" = "The Third Choice")
     my_note: string
     choice_name: string
-    instanceID: string
   }
 }

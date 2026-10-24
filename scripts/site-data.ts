@@ -412,6 +412,25 @@ export function countCorpusSources(root: string, corpus: 'fhir' | 'xforms'): num
   return manifest.sources?.length ?? 0;
 }
 
+/**
+ * The forms a corpus converted with nothing lost.
+ *
+ * This is the adoptability measurement: a form that lost something is a form
+ * a buyer cannot use without reading the gap log. The count comes from the
+ * conversion log the converter wrote, so the site cannot claim a number the
+ * corpus does not have.
+ */
+export function countZeroLossForms(root: string, corpus: 'fhir' | 'xforms'): number {
+  const path = join(root, 'corpus', 'reports', `${corpus}-conversion.json`);
+  if (!existsSync(path)) return 0;
+  const conversion = JSON.parse(readFileSync(path, 'utf8')) as {
+    documents?: readonly { readonly gaps?: readonly { readonly severity?: string }[] }[];
+  };
+  return (conversion.documents ?? []).filter(
+    (document) => !(document.gaps ?? []).some((gap) => gap.severity === 'lossy'),
+  ).length;
+}
+
 /** The example documents of the gallery. */
 export function readExamples(root: string): readonly Example[] {
   const directory = join(root, 'site', 'examples');

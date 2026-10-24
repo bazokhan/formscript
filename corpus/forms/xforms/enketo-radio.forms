@@ -10,12 +10,7 @@ form enketo_radio version = "1.0", title = "radio" {
     type = string
     label = t("settlement_name")
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     settlement_name: string
-    instanceID: string
   }
 }

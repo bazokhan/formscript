@@ -30,6 +30,7 @@ form enketo_exclude_non_relevant_cascade_across_repeats version = "1.0", title =
       field position_input {
         type = integer
         label = t("rg.rg_2.position_input")
+        value = position()
       }
     }
   }
@@ -41,6 +42,7 @@ form enketo_exclude_non_relevant_cascade_across_repeats version = "1.0", title =
       field calculated {
         type = integer
         label = t("adjacent_repeat.adjacent_repeat_2.calculated")
+        value = position()
       }
       field count_ {
         type = integer
@@ -58,6 +60,7 @@ form enketo_exclude_non_relevant_cascade_across_repeats version = "1.0", title =
       field always_relevant_calculated {
         type = integer
         label = t("always_relevant.always_relevant_2.always_relevant_calculated")
+        value = position()
       }
       group nested {
         repeat nested_2 {
@@ -71,9 +74,12 @@ form enketo_exclude_non_relevant_cascade_across_repeats version = "1.0", title =
   }
   field is_first_row {
     type = integer
+    when = position() == orDefault(toNumber(yn), 0)
+    value = position()
   }
   field position_output {
     type = integer
+    value = position()
   }
   field calculated_model_only {
     type = integer

@@ -25,9 +25,6 @@ form enketo_random version = "1.0", title = "Random" {
     type = string
     required = true
   }
-  field uuid__ {
-    type = string
-  }
   field instanceID {
     type = string
     readonly = true
@@ -38,7 +35,6 @@ form enketo_random version = "1.0", title = "Random" {
     note_uuid: string
     uuid: string
     random__: string
-    uuid__: string
     instanceID: string
   }
 }

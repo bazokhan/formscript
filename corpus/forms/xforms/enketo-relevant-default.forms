@@ -30,15 +30,10 @@ form enketo_relevant_default version = "1.0", title = "Clearing of irrelevant fi
     type = string
     value = toString("fo") + toString("ur")
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     one: string
     two: string
     grp.three: string
     four: string
-    instanceID: string
   }
 }

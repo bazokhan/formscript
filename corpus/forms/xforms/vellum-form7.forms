@@ -35,6 +35,7 @@ form vellum_form7 version = "1.0", title = "Barcode Reg" {
   }
   field estimate {
     type = string
+    value = toString(toDate(toString(floor(toNumber(date)) + orDefault(toNumber(zone), 0) / orDefault(toNumber(urgency), 0))))
   }
   output {
     name: string

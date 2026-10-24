@@ -72,7 +72,7 @@ form pyxform_widgets version = "1.0", title = "widgets" {
     label = t("my_time")
   }
   field my_select {
-    type = array(0..100) of string
+    type = array(0..100) of enum("a" = "option a", "b" = "option b", "c" = "option c", "d" = "option d")
     label = t("my_select")
     validate {
       custom = !(any(answer in my_select, answer == "c") and any(answer in my_select, answer == "d"))
@@ -80,6 +80,7 @@ form pyxform_widgets version = "1.0", title = "widgets" {
   }
   field my_select1 {
     type = string
+    options = ["1" = "option 1", "2" = "option 2", "3" = "option 3", "4" = "option 4", "5" = "option 5", "6" = "option 6", "7" = "option 7", "8" = "option 8"]
     label = t("my_select1")
     default = "8"
   }
@@ -122,36 +123,43 @@ form pyxform_widgets version = "1.0", title = "widgets" {
   }
   field spinner {
     type = string
+    options = ["a" = "option a", "b" = "option b", "c" = "option c", "d" = "option d"]
     label = t("spinner")
   }
   field spinner_all {
-    type = array(0..100) of string
+    type = array(0..100) of enum("a" = "option a", "b" = "option b", "c" = "option c", "d" = "option d")
     label = t("spinner_all")
   }
   field selectadvance {
     type = string
+    options = ["a" = "option a", "b" = "option b", "c" = "option c", "d" = "option d"]
     label = t("selectadvance")
   }
   field grid_test {
     type = string
+    options = ["a" = "a", "b" = "b"]
     label = t("grid_test")
   }
   field grid_test_audio {
     type = string
+    options = ["a" = "a", "b" = "b"]
     label = t("grid_test_audio")
   }
   group table_list_test {
     label = t("table_list_test")
     field table_list_test_label {
       type = string
+      options = ["yes" = "Yes", "no" = "No"]
       label = t("table_list_test.table_list_test_label")
     }
     field table_list_1 {
       type = string
+      options = ["yes" = "Yes", "no" = "No"]
       label = t("table_list_test.table_list_1")
     }
     field table_list_2 {
       type = string
+      options = ["yes" = "Yes", "no" = "No"]
       label = t("table_list_test.table_list_2")
     }
   }
@@ -163,28 +171,31 @@ form pyxform_widgets version = "1.0", title = "widgets" {
     }
     field reserved_name_for_field_list_labels_30 {
       type = string
+      options = ["yes" = "Yes", "no" = "No"]
     }
     field table_list_3 {
       type = string
+      options = ["yes" = "Yes", "no" = "No"]
       label = t("table_list_test2.table_list_3")
     }
     field table_list_4 {
       type = string
+      options = ["yes" = "Yes", "no" = "No"]
       label = t("table_list_test2.table_list_4")
     }
   }
   group happy_sad_table_2 {
     label = t("happy_sad_table_2")
     field happy_sad_second_method {
-      type = array(0..100) of string
+      type = array(0..100) of enum("happy" = "jr://images/happy.jpg", "sad" = "jr://images/sad.jpg")
       label = t("happy_sad_table_2.happy_sad_second_method")
     }
     field happy_sad_brian2 {
-      type = array(0..100) of string
+      type = array(0..100) of enum("happy" = "jr://images/happy.jpg", "sad" = "jr://images/sad.jpg")
       label = t("happy_sad_table_2.happy_sad_brian2")
     }
     field happy_sad_michael2 {
-      type = array(0..100) of string
+      type = array(0..100) of enum("happy" = "jr://images/happy.jpg", "sad" = "jr://images/sad.jpg")
       label = t("happy_sad_table_2.happy_sad_michael2")
     }
   }
@@ -195,14 +206,14 @@ form pyxform_widgets version = "1.0", title = "widgets" {
       readonly = true
     }
     field reserved_name_for_field_list_labels_39 {
-      type = array(0..100) of string
+      type = array(0..100) of enum("happy" = "jr://images/happy.jpg", "sad" = "jr://images/sad.jpg")
     }
     field happy_sad_brian {
-      type = array(0..100) of string
+      type = array(0..100) of enum("happy" = "jr://images/happy.jpg", "sad" = "jr://images/sad.jpg")
       label = t("happy_sad_table.happy_sad_brian")
     }
     field happy_sad_michael {
-      type = array(0..100) of string
+      type = array(0..100) of enum("happy" = "jr://images/happy.jpg", "sad" = "jr://images/sad.jpg")
       label = t("happy_sad_table.happy_sad_michael")
     }
   }
@@ -212,7 +223,7 @@ form pyxform_widgets version = "1.0", title = "widgets" {
     my_decimal: number
     my_date: date
     my_time: string
-    my_select: array(0..100) of string
+    my_select: array(0..100) of enum("a" = "option a", "b" = "option b", "c" = "option c", "d" = "option d")
     my_select1: string
     my_output: string
     my_geopoint: geo
@@ -224,7 +235,7 @@ form pyxform_widgets version = "1.0", title = "widgets" {
     locationMap: geo
     dateTime: datetime
     spinner: string
-    spinner_all: array(0..100) of string
+    spinner_all: array(0..100) of enum("a" = "option a", "b" = "option b", "c" = "option c", "d" = "option d")
     selectadvance: string
     grid_test: string
     grid_test_audio: string
@@ -235,12 +246,12 @@ form pyxform_widgets version = "1.0", title = "widgets" {
     table_list_test2.reserved_name_for_field_list_labels_30: string
     table_list_test2.table_list_3: string
     table_list_test2.table_list_4: string
-    happy_sad_table_2.happy_sad_second_method: array(0..100) of string
-    happy_sad_table_2.happy_sad_brian2: array(0..100) of string
-    happy_sad_table_2.happy_sad_michael2: array(0..100) of string
+    happy_sad_table_2.happy_sad_second_method: array(0..100) of enum("happy" = "jr://images/happy.jpg", "sad" = "jr://images/sad.jpg")
+    happy_sad_table_2.happy_sad_brian2: array(0..100) of enum("happy" = "jr://images/happy.jpg", "sad" = "jr://images/sad.jpg")
+    happy_sad_table_2.happy_sad_michael2: array(0..100) of enum("happy" = "jr://images/happy.jpg", "sad" = "jr://images/sad.jpg")
     happy_sad_table.generated_table_list_label_38: string
-    happy_sad_table.reserved_name_for_field_list_labels_39: array(0..100) of string
-    happy_sad_table.happy_sad_brian: array(0..100) of string
-    happy_sad_table.happy_sad_michael: array(0..100) of string
+    happy_sad_table.reserved_name_for_field_list_labels_39: array(0..100) of enum("happy" = "jr://images/happy.jpg", "sad" = "jr://images/sad.jpg")
+    happy_sad_table.happy_sad_brian: array(0..100) of enum("happy" = "jr://images/happy.jpg", "sad" = "jr://images/sad.jpg")
+    happy_sad_table.happy_sad_michael: array(0..100) of enum("happy" = "jr://images/happy.jpg", "sad" = "jr://images/sad.jpg")
   }
 }

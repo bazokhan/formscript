@@ -18,10 +18,12 @@ form pyxform_repeat_date_test version = "1.0", title = "repeat_date_test" {
     repeat repeat_test_2 {
       field table_list_3 {
         type = string
+        options = ["yes" = "Yes", "no" = "No"]
         label = t("repeat_test.repeat_test_2.table_list_3")
       }
       field table_list_4 {
         type = string
+        options = ["yes" = "Yes", "no" = "No"]
         label = t("repeat_test.repeat_test_2.table_list_4")
       }
     }
@@ -32,13 +34,13 @@ form pyxform_repeat_date_test version = "1.0", title = "repeat_date_test" {
     readonly = true
   }
   field repeat_count {
-    type = integer
-    value = 1
+    type = string
+    value = toString(1)
   }
   output {
     generated_note_name_2: string
     repeat_test.repeat_test_2: array
     generated_note_name_8: string
-    repeat_count: integer
+    repeat_count: string
   }
 }

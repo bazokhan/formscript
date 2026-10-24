@@ -87,12 +87,8 @@ form enketo_pages version = "1.0", title = "pages" {
     label = t("z")
   }
   field a {
-    type = integer
-    value = 1 + 1
-  }
-  field instanceID {
     type = string
-    readonly = true
+    value = toString(1 + 1)
   }
   output {
     b: string
@@ -106,7 +102,6 @@ form enketo_pages version = "1.0", title = "pages" {
     p.p_2: array
     r.r_2: array
     z: string
-    a: integer
-    instanceID: string
+    a: string
   }
 }

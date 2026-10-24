@@ -20,8 +20,8 @@ form enketo_output_dynamic_itemset version = "1.0", title = "Choices From Repeat
     label = t("specimen_select")
   }
   field specimen_count {
-    type = integer
-    value = count(repeat1.repeat1_2.specimen_id)
+    type = string
+    value = toString(count(repeat1.repeat1_2.specimen_id))
   }
   field specimen_1 {
     type = string
@@ -32,7 +32,7 @@ form enketo_output_dynamic_itemset version = "1.0", title = "Choices From Repeat
   output {
     repeat1.repeat1_2: array
     specimen_select: string
-    specimen_count: integer
+    specimen_count: string
     specimen_1: string
     specimen_2: string
   }

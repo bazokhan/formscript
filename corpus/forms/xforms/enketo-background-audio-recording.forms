@@ -10,6 +10,7 @@ form enketo_background_audio_recording version = "1.0", title = "BG Audio" {
   }
   field Pick_one {
     type = string
+    options = ["option_1" = "Option 1", "option_2" = "Option 2", "option_3" = "Option 3", "option_4" = "Option 4"]
     label = t("Pick_one")
   }
   field Type_something {

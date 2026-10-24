@@ -8,6 +8,7 @@ form enketo_svg_xss_test version = "1.0", title = "svg-test" {
   }
   field something {
     type = string
+    options = ["safe-path" = "safe-path"]
     label = t("something")
   }
   output {

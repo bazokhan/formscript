@@ -106,10 +106,6 @@ form enketo_focus version = "1.0", title = "Focus" {
       }
     }
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     field_page: string
     relevant_page: string
@@ -120,6 +116,5 @@ form enketo_focus version = "1.0", title = "Focus" {
     group_page.group_field2: array(0..100) of enum("1" = "One")
     repeats_page.repeats_page_2: array
     repeat_page.repeat_page_2: array
-    instanceID: string
   }
 }

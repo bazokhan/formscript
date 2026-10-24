@@ -17,14 +17,9 @@ form enketo_jr_choice_name_issue_490 version = "1.0", title = "Test Issue 490 - 
   field output {
     type = string
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     translator: enum("district_hospital" = "District", "health_center" = "Health Center", "clinic" = "Area")
     debug: string
     output: string
-    instanceID: string
   }
 }

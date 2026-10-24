@@ -38,30 +38,25 @@ form enketo_calcs_in_repeats version = "1.0", title = "calcs_in_repeats" {
     value = "47eed988240249948e42aadfa6bcdb86"
   }
   field calc1 {
-    type = integer
+    type = string
     when = cond1 == "yes"
-    value = 1 + 2
+    value = toString(1 + 2)
   }
   field calc2 {
     type = string
     value = toString("1") + toString("2")
   }
   field num1_2 {
-    type = integer
-    value = rep1.rep1_2.num1 * 20
-  }
-  field instanceID {
     type = string
-    readonly = true
+    value = toString(rep1.rep1_2.num1 * 20)
   }
   output {
     cond1: string
     rep1.rep1_2: array
     note1: string
     uuid: string
-    calc1: integer
+    calc1: string
     calc2: string
-    num1_2: integer
-    instanceID: string
+    num1_2: string
   }
 }

@@ -37,14 +37,14 @@ form enketo_exclude_non_relevant_basic version = "1.0", title = "exclude-non-rel
       value = "is relevant"
     }
     field is_value_recalculated_while_non_relevant {
-      type = datetime
+      type = string
       label = t("is_group_relevant.is_value_recalculated_while_non_relevant")
-      value = now()
+      value = toString(now())
     }
     field is_changed_value_preserved_while_non_relevant {
-      type = integer
+      type = string
       label = t("is_group_relevant.is_changed_value_preserved_while_non_relevant")
-      value = 1 + 1
+      value = toString(1 + 1)
     }
   }
   field sets_child_relevance {
@@ -61,19 +61,19 @@ form enketo_exclude_non_relevant_basic version = "1.0", title = "exclude-non-rel
     label = t("toggle_now")
   }
   field now_ {
-    type = datetime
+    type = string
     label = t("now_")
     when = orDefault(toNumber(toggle_now), 0) == 1
-    value = now()
+    value = toString(now())
   }
   group now_grouped {
     when = orDefault(toNumber(toggle_now), 0) == 1
     repeat now_grouped_2 {
       when = orDefault(toNumber(toggle_now), 0) == 1
       field now__2 {
-        type = datetime
+        type = string
         label = t("now_grouped.now_grouped_2.now__2")
-        value = now()
+        value = toString(now())
       }
     }
   }
@@ -115,12 +115,12 @@ form enketo_exclude_non_relevant_basic version = "1.0", title = "exclude-non-rel
   output {
     sets_group_relevance: string
     is_group_relevant.is_child_relevant: string
-    is_group_relevant.is_value_recalculated_while_non_relevant: datetime
-    is_group_relevant.is_changed_value_preserved_while_non_relevant: integer
+    is_group_relevant.is_value_recalculated_while_non_relevant: string
+    is_group_relevant.is_changed_value_preserved_while_non_relevant: string
     sets_child_relevance: string
     computed_by_child: string
     toggle_now: string
-    now_: datetime
+    now_: string
     now_grouped.now_grouped_2: array
     sets_assign_any_value_relevance: string
     assign_any_value: string

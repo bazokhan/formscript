@@ -41,10 +41,6 @@ form enketo_jr_choice_name version = "1.0", title = "Test Issue 3281" {
   field output_relative {
     type = string
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     input: string
     translator: enum("district_hospital" = "[] District", "health_center" = "[] Health Center", "clinic" = "[] Area")
@@ -53,6 +49,5 @@ form enketo_jr_choice_name version = "1.0", title = "Test Issue 3281" {
     note_relative: string
     output: string
     output_relative: string
-    instanceID: string
   }
 }

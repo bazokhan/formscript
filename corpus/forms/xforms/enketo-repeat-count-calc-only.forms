@@ -15,26 +15,23 @@ form enketo_repeat_count_calc_only version = "1.0", title = "repeat-count-calc-o
     }
   }
   field rep_count {
-    type = integer
+    type = string
     readonly = true
-    value = 2
+    value = toString(2)
   }
   field calc1 {
     type = string
+    value = toString(position() + 1)
   }
   field calc2 {
     type = string
-  }
-  field instanceID {
-    type = string
-    readonly = true
+    value = toString(position() + 2)
   }
   output {
     a: enum("1" = "strongly disagree", "2" = "disagree", "3" = "neither agree nor disagree", "4" = "agree", "5" = "strongly agree")
     rep.rep_2: array
-    rep_count: integer
+    rep_count: string
     calc1: string
     calc2: string
-    instanceID: string
   }
 }

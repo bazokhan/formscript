@@ -48,15 +48,10 @@ form enketo_group_relevant_indexed_repeat version = "1.0", title = "Post Surgery
       label = t("LYMPHNODES.LYMNDISS")
     }
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     PROCEDURE.PROC_NOTE: string
     PROCEDURE.PROC_GRID.PROC_GRID_2: array
     SPEC.GPT.TUMTYP: enum("1" = "None Present")
     LYMPHNODES.LYMNDISS: enum("1" = "Yes")
-    instanceID: string
   }
 }

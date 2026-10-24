@@ -13,6 +13,7 @@ import {
   countTests,
   countTestFiles,
   countCorpusSources,
+  countZeroLossForms,
   readPackages,
   readSpecMap,
   readApiSurface,
@@ -48,6 +49,8 @@ const counts = {
   properties: 0,
   corpusSources: 0,
   xformsSources: 0,
+  corpusZeroLoss: 0,
+  xformsZeroLoss: 0,
   rows: { '18.1': 0, '18.2': 0, '18.3': 0, '18.4': 0, '18.5': 0 },
 };
 const searchIndex: SearchEntry[] = [];
@@ -65,6 +68,8 @@ function fill(text: string): string {
     .replace(/\{\{properties\}\}/g, String(counts.properties))
     .replace(/\{\{corpusSources\}\}/g, String(counts.corpusSources))
     .replace(/\{\{xformsSources\}\}/g, String(counts.xformsSources))
+    .replace(/\{\{corpusZeroLoss\}\}/g, String(counts.corpusZeroLoss))
+    .replace(/\{\{xformsZeroLoss\}\}/g, String(counts.xformsZeroLoss))
     .replace(/\{\{rows(18\.\d)\}\}/g, (_match, section: string) => String(counts.rows[section as keyof typeof counts.rows]));
 }
 
@@ -1203,6 +1208,8 @@ function main(): void {
   counts.properties = propertiesFor(join(ROOT, 'FormScript-Language-Specification.md')).length;
   counts.corpusSources = countCorpusSources(ROOT, 'fhir');
   counts.xformsSources = countCorpusSources(ROOT, 'xforms');
+  counts.corpusZeroLoss = countZeroLossForms(ROOT, 'fhir');
+  counts.xformsZeroLoss = countZeroLossForms(ROOT, 'xforms');
 
   const pages: Page[] = [];
   pages.push(productHome());

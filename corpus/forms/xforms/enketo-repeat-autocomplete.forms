@@ -21,12 +21,7 @@ form enketo_repeat_autocomplete version = "1.0", title = "autocomplete in repeat
       }
     }
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     rep.rep_2: array
-    instanceID: string
   }
 }

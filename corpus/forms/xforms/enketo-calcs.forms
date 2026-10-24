@@ -11,9 +11,9 @@ form enketo_calcs version = "1.0", title = "calcs" {
     label = t("cond1")
   }
   field calc1 {
-    type = integer
+    type = string
     when = cond1 == "yes"
-    value = 1 + 2
+    value = toString(1 + 2)
   }
   field calc11 {
     type = string
@@ -22,15 +22,10 @@ form enketo_calcs version = "1.0", title = "calcs" {
   field version {
     type = string
   }
-  field instanceID {
-    type = string
-    readonly = true
-  }
   output {
     cond1: string
-    calc1: integer
+    calc1: string
     calc11: string
     version: string
-    instanceID: string
   }
 }

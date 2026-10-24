@@ -16,18 +16,19 @@ form enketo_repeat_position version = "1.0", title = "RepeatGroupTest" {
       }
     }
     field cnt {
-      type = integer
+      type = string
       label = t("P.cnt")
       readonly = true
-      value = count(P)
+      value = toString(count(P))
     }
   }
   field pos {
     type = string
+    value = toString(position())
   }
   output {
     P.P_2: array
-    P.cnt: integer
+    P.cnt: string
     pos: string
   }
 }

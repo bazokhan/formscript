@@ -48,6 +48,7 @@ form pyxform_attribute_columns_test version = "1.0", title = "Spec test" {
   }
   field skip_to_end {
     type = string
+    options = ["yes" = "Yes", "no" = "No"]
     label = t("skip_to_end")
   }
   group everything {
@@ -69,6 +70,7 @@ form pyxform_attribute_columns_test version = "1.0", title = "Spec test" {
       type = string
       label = t("everything.email_note")
       readonly = true
+      when = matches(address, "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,4}")
     }
     field number_label {
       type = string
@@ -86,10 +88,12 @@ form pyxform_attribute_columns_test version = "1.0", title = "Spec test" {
     }
     field autocomplete_test {
       type = string
+      options = ["yes" = "Yes", "no" = "No"]
       label = t("everything.autocomplete_test")
     }
     field autocomplete_chars_test {
       type = string
+      options = ["yes" = "Yes", "no" = "No"]
       label = t("everything.autocomplete_chars_test")
     }
     field a_integer {
@@ -113,7 +117,7 @@ form pyxform_attribute_columns_test version = "1.0", title = "Spec test" {
             required = true
           }
           field select_multiple_test {
-            type = array(0..100) of string
+            type = array(0..100) of enum("yes" = "Yes", "no" = "No")
             label = t("everything.repeat_test.repeat_test_2.group_test.select_multiple_test")
             validate {
               custom = !(any(answer in select_multiple_test, answer == "yes") and any(answer in select_multiple_test, answer == "no"))
@@ -124,10 +128,12 @@ form pyxform_attribute_columns_test version = "1.0", title = "Spec test" {
           label = t("everything.repeat_test.repeat_test_2.labeled_select_group")
           field label_test {
             type = string
+            options = ["yes" = "Yes", "no" = "No"]
             label = t("everything.repeat_test.repeat_test_2.labeled_select_group.label_test")
           }
           field list_nolabel_test {
             type = string
+            options = ["yes" = "Yes", "no" = "No"]
             label = t("everything.repeat_test.repeat_test_2.labeled_select_group.list_nolabel_test")
             required = true
           }
@@ -135,18 +141,22 @@ form pyxform_attribute_columns_test version = "1.0", title = "Spec test" {
         group name {
           field reserved_name_for_field_list_labels_25 {
             type = string
+            options = ["yes" = "Yes", "no" = "No"]
           }
           field table_list_question {
             type = string
+            options = ["yes" = "Yes", "no" = "No"]
             label = t("everything.repeat_test.repeat_test_2.name.table_list_question")
           }
         }
         field compact_test {
           type = string
+          options = ["a" = "jr://images/a.jpg", "b" = "jr://images/b.jpg"]
           label = t("everything.repeat_test.repeat_test_2.compact_test")
         }
         field compact_2_test {
           type = string
+          options = ["a" = "jr://images/a.jpg", "b" = "jr://images/b.jpg"]
           label = t("everything.repeat_test.repeat_test_2.compact_2_test")
         }
       }
@@ -242,13 +252,13 @@ form pyxform_attribute_columns_test version = "1.0", title = "Spec test" {
     label = t("launch")
   }
   field repeat_test_count {
-    type = integer
+    type = string
     readonly = true
-    value = 2
+    value = toString(2)
   }
   field calculate_test {
-    type = integer
-    value = 2 + 2
+    type = string
+    value = toString(2 + 2)
   }
   field instanceName {
     type = string
@@ -288,8 +298,8 @@ form pyxform_attribute_columns_test version = "1.0", title = "Spec test" {
     everything._1: string
     everything.FALSE: string
     launch: integer
-    repeat_test_count: integer
-    calculate_test: integer
+    repeat_test_count: string
+    calculate_test: string
     instanceName: string
   }
 }

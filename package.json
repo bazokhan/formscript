@@ -35,6 +35,7 @@
     "corpus:xfetch": "tsx scripts/corpus/fetch-xforms.ts",
     "corpus:xconvert": "tsx scripts/corpus/convert-xforms.ts",
     "corpus:xreport": "tsx scripts/corpus/report-xforms.ts",
+    "corpus:fixtures": "tsx scripts/corpus/publish-fixtures.ts",
     "corpus:x": "npm run corpus:xfetch && npm run corpus:xconvert && npm run corpus:xreport",
     "formscript": "tsx packages/formscript-cli/src/bin.ts"
   },

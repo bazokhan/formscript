@@ -126,6 +126,8 @@ const SIGNATURES: readonly BuiltinSignature[] = [
   signature('shadow', ANY, [param([STRING_ARRAY])]),
   signature('isOverridden', t('boolean'), [param([STRING_ARRAY])]),
 
+  signature('position', t('integer'), []),
+
   signature('t', t('display'), [param([t('string')])], { minArgs: 1, maxArgs: Number.POSITIVE_INFINITY }),
   signature('formatDate', t('display'), [param(DATE_TYPES), param([t('string')])]),
   signature('formatMoney', t('display'), [param(NUMBER_TYPES), param([t('string')])]),

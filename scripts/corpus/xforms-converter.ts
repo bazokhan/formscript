@@ -20,8 +20,9 @@ import {
   type XBind,
   type XControl,
   type XForms,
+  type XItem,
 } from './xforms.js';
-import { renderXPath, xpathTypeOf, type PathResolver, type XPathType } from './xpath.js';
+import { callsUuid, renderXPath, xpathTypeOf, type PathResolver, type XPathType } from './xpath.js';
 
 /* ------------------------------------------------------------------ *
  * Types
@@ -408,7 +409,19 @@ export class Converter {
         const bind = this.bindAt(node.path);
         const holdsData =
           bind !== null && (bind.calculate !== undefined || bind.default !== undefined);
-        if (holdsData) {
+        const mintsIdentity = holdsData && bind.calculate !== undefined && callsUuid(bind.calculate);
+        if (mintsIdentity) {
+          // The identity of a submission belongs to the runtime that sends
+          // it (Spec-11.12). The form has no field for it, and no field
+          // that computes one.
+          this.gap(
+            'XFORM-IDENTITY',
+            'informational',
+            `instance ${where(node.path)}`,
+            `the source computed the identity of the submission with 'uuid()'; FormScript assigns that identity to ` +
+              'the runtime that sends the submission (Spec-11.12), so the form has no field for it',
+          );
+        } else if (holdsData) {
           const name = this.uniqueName(toIdentifier(node.name));
           const formPath = [name];
           this.instanceToForm.set(key, formPath);
@@ -467,36 +480,37 @@ export class Converter {
   ): string {
     if (control !== null) {
       if (control.kind === 'select1') {
-        if (control.items.length === 0) {
+        const options = this.optionsOf(control);
+        if (options.items.length === 0) {
           this.gap(
             'XFORM-ITEMSET',
             'lossy',
             `control ${where(instancePath)}`,
-            `the select at '${control.ref}' has no options of its own; ${
-              control.itemset === null
-                ? 'the form names none either'
-                : `its options come from '${control.itemset}'`
-            }, so the field stayed a string`,
+            `the select at '${control.ref}' has no options of its own; ${this.itemsetReason(control)}, so the field stayed a string`,
           );
           return 'string';
         }
-        return this.enumType(control.items);
+        if (options.fromItemset) {
+          // A list that comes from an itemset is a list of options, and the
+          // options carry the choice set; the field's type stays a string.
+          return 'string';
+        }
+        return this.enumType(options.items);
       }
       if (control.kind === 'select') {
-        if (control.items.length === 0) {
+        const options = this.optionsOf(control);
+        if (options.items.length === 0) {
           this.gap(
             'XFORM-ITEMSET',
             'lossy',
             `control ${where(instancePath)}`,
-            `the select at '${control.ref}' has no options of its own; ${
-              control.itemset === null
-                ? 'the form names none either'
-                : `its options come from '${control.itemset}'`
-            }, so the field became an array of strings`,
+            `the select at '${control.ref}' has no options of its own; ${this.itemsetReason(control)}, so the field became an array of strings`,
           );
           return `array(0..${ANSWER_MAX}) of string`;
         }
-        return `array(0..${ANSWER_MAX}) of ${this.enumType(control.items)}`;
+        // `options` may not be declared on an array type (Spec-4.24), so a
+        // multi-valued select carries its list in the type of its elements.
+        return `array(0..${ANSWER_MAX}) of ${this.enumType(options.items)}`;
       }
       if (control.kind === 'upload') {
         return 'file("application/octet-stream")';
@@ -531,7 +545,12 @@ export class Converter {
     return 'string';
   }
 
-  private enumType(items: readonly { readonly label: string; readonly value: string }[]): string {
+  private enumType(items: readonly XItem[]): string {
+    return `enum(${this.optionEntries(items).join(', ')})`;
+  }
+
+  /** The option entries of a list of choices, with duplicate keys renamed. */
+  private optionEntries(items: readonly XItem[]): readonly string[] {
     const seen = new Set<string>();
     const parts: string[] = [];
 
@@ -553,7 +572,22 @@ export class Converter {
       parts.push(`${quote(key)} = ${quote(item.label.length > 0 ? item.label : key)}`);
     }
 
-    return `enum(${parts.join(', ')})`;
+    return parts;
+  }
+
+  /** The options of a select: its own items, or the items its itemset names. */
+  private optionsOf(control: XControl): { readonly items: readonly XItem[]; readonly fromItemset: boolean } {
+    if (control.items.length > 0) return { items: control.items, fromItemset: false };
+    const itemset = control.itemset;
+    if (itemset !== null && itemset.items.length > 0) return { items: itemset.items, fromItemset: true };
+    return { items: [], fromItemset: false };
+  }
+
+  /** Why a select has no options, for the gap that says so. */
+  private itemsetReason(control: XControl): string {
+    const itemset = control.itemset;
+    if (itemset === null) return 'the form names none either';
+    return `its options come from '${itemset.nodeset}', and ${itemset.unresolved ?? 'the itemset names no items'}`;
   }
 
   /* ---------------------------------------------------------------- *
@@ -601,11 +635,14 @@ export class Converter {
   }
 
   private renderLeaf(node: Planned): string[] {
-    const calculated = this.calculatedOf(node);
+    const raw = this.calculatedOf(node);
+    const calculated = raw === null ? null : this.castToDeclaredType(node, raw);
     const typeName = calculated === null ? node.typeName : this.typeFor(node, calculated);
-
     const lines: string[] = [`${node.kind} ${node.name} {`];
     lines.push(`  type = ${typeName}`);
+
+    const options = this.optionsProperty(node);
+    if (options !== null) lines.push(options);
 
     const label = this.labelOf(node);
     if (label !== null) lines.push(label);
@@ -643,6 +680,41 @@ export class Converter {
       this.outputEntries.push(`${node.formPath.join('.')}: ${typeName}`);
     }
     return lines;
+  }
+
+  /**
+   * The `options` property of a field whose choices come from an itemset.
+   *
+   * A list written down in the body is a choice set, and it is written in the
+   * type. A list that comes from an itemset is a list of options, and it is
+   * written as the options of a field.
+   */
+  private optionsProperty(node: Planned): string | null {
+    const control = node.control;
+    if (control === null || control.kind !== 'select1') return null;
+    const options = this.optionsOf(control);
+    if (!options.fromItemset) return null;
+    const parts = this.optionEntries(options.items);
+    if (parts.length === 0) return null;
+    return `  options = [${parts.join(', ')}]`;
+  }
+
+  /**
+   * The calculation, cast to the type the source declared.
+   *
+   * XForms casts a calculated value to the type its bind declares: a node
+   * declared `xsd:string` holds the string form of whatever the calculation
+   * produced, and every other expression sees a string. FormScript's types
+   * are static, so the cast is written out — and the field keeps the type the
+   * source declared, which is what the output document has to say.
+   */
+  private castToDeclaredType(
+    node: Planned,
+    calculated: { text: string; type: XPathType },
+  ): { text: string; type: XPathType } {
+    if (node.typeName !== 'string') return calculated;
+    if (calculated.type === 'string' || calculated.type === 'unknown') return calculated;
+    return { text: `toString(${calculated.text})`, type: 'string' };
   }
 
   /**
@@ -794,6 +866,19 @@ export class Converter {
 
     if (rendered.expression === null) {
       const where_ = `bind ${where(node.instancePath)} (${kind})`;
+      if (rendered.unsupportedFunction === 'uuid') {
+        // The identity of a submission belongs to the runtime that sends it
+        // (Spec-11.12), so the calculation is not carried over and the form
+        // does not mint one.
+        this.gap(
+          'XFORM-IDENTITY',
+          'informational',
+          where_,
+          `the ${kind} expression '${source}' minted an identity with 'uuid()'; FormScript assigns the identity of a ` +
+            'submission to the runtime that sends it (Spec-11.12), so the calculation was dropped',
+        );
+        return null;
+      }
       this.gap(
         rendered.unresolved.length > 0 ? 'XFORM-XPATH-UNRESOLVED' : 'XFORM-XPATH-UNSUPPORTED',
         'lossy',
@@ -801,6 +886,10 @@ export class Converter {
         `the ${kind} expression '${source}' could not be carried over: ${rendered.reason ?? 'unknown reason'}`,
       );
       return null;
+    }
+
+    for (const note of rendered.notes) {
+      this.gap(note.code, 'informational', `bind ${where(node.instancePath)} (${kind})`, note.detail);
     }
 
     if (rendered.unresolved.length > 0) {

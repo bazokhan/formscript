@@ -92,6 +92,16 @@ export interface XItem {
   readonly value: string;
 }
 
+/** The `<itemset>` of a select: where its options come from. */
+export interface XItemset {
+  /** The node-set as written. */
+  readonly nodeset: string;
+  /** The items the node-set names, when it could be resolved. */
+  readonly items: readonly XItem[];
+  /** Why the node-set could not be resolved, when it could not. */
+  readonly unresolved: string | null;
+}
+
 export interface XControl {
   readonly kind: XControlKind;
   readonly element: XmlElement;
@@ -102,8 +112,8 @@ export interface XControl {
   readonly label: string | null;
   readonly hint: string | null;
   readonly items: readonly XItem[];
-  /** The `node-set` of a select whose options come from elsewhere. */
-  readonly itemset: string | null;
+  /** The `<itemset>` of a select whose options come from elsewhere. */
+  readonly itemset: XItemset | null;
   readonly children: readonly XControl[];
 }
 
@@ -315,12 +325,123 @@ function readItems(element: XmlElement): readonly XItem[] {
   return items;
 }
 
+/**
+ * The `<itemset>` of a select.
+ *
+ * An itemset is a child element, not an attribute: it names the node-set the
+ * options come from, and the `value` and `label` children say which part of
+ * each item is the value and which is the label.
+ */
+function readItemset(
+  element: XmlElement,
+  roots: ReadonlyMap<string, XmlElement>,
+  texts: ReadonlyMap<string, ReadonlyMap<string, string>>,
+  languages: readonly string[],
+): XItemset | null {
+  const child = childNamed(element, 'itemset');
+  if (child === undefined) return null;
+
+  const nodeset = attr(child, 'nodeset') ?? attr(child, 'node-set') ?? '';
+  if (nodeset.length === 0) return null;
+
+  const value = childNamed(child, 'value');
+  const label = childNamed(child, 'label');
+  const valueRef = value === undefined ? null : (attr(value, 'ref') ?? null);
+  const labelRef = label === undefined ? null : (attr(label, 'ref') ?? null);
+
+  const resolved = resolveItemset(nodeset, roots, texts, languages, valueRef, labelRef);
+  return { nodeset, items: resolved.items, unresolved: resolved.unresolved };
+}
+
+/** The items a static itemset names, and why it could not be resolved when it could not. */
+function resolveItemset(
+  nodeset: string,
+  roots: ReadonlyMap<string, XmlElement>,
+  texts: ReadonlyMap<string, ReadonlyMap<string, string>>,
+  languages: readonly string[],
+  valueRef: string | null,
+  labelRef: string | null,
+): { readonly items: readonly XItem[]; readonly unresolved: string | null } {
+  const match = /^instance\s*\(\s*['"]([^'"]+)['"]\s*\)\s*(.*)$/.exec(nodeset.trim());
+  if (match === null) {
+    return { items: [], unresolved: 'the node-set does not name a secondary instance' };
+  }
+  const id = match[1] ?? '';
+  const rest = (match[2] ?? '').trim();
+
+  if (rest.includes('[')) {
+    return { items: [], unresolved: 'the node-set filters its items' };
+  }
+  if (/[a-zA-Z_][\w.-]*\s*\(/.test(rest)) {
+    return { items: [], unresolved: 'the node-set computes its items' };
+  }
+
+  const root = roots.get(id);
+  if (root === undefined) {
+    return { items: [], unresolved: `the secondary instance '${id}' is not in the document` };
+  }
+
+  const segments = rest.split('/').filter((segment) => segment.length > 0);
+  if (segments.length === 0) {
+    return { items: [], unresolved: 'the node-set names the instance itself' };
+  }
+
+  // The last segment names the items themselves; the ones before it name the
+  // node that holds them.
+  const itemName = segments[segments.length - 1] as string;
+  let element = root;
+  for (const segment of segments.slice(0, -1)) {
+    if (element.local !== segment) {
+      const next = elements(element).find((child) => child.local === segment);
+      if (next === undefined) {
+        return { items: [], unresolved: `the node-set names '${segment}', which the instance does not hold` };
+      }
+      element = next;
+    }
+  }
+
+  const items: XItem[] = [];
+  for (const item of elements(element).filter((child) => child.local === itemName)) {
+    items.push({
+      value: itemText(item, valueRef, texts, languages),
+      label: itemText(item, labelRef, texts, languages),
+    });
+  }
+  if (items.length === 0) {
+    return { items: [], unresolved: `the node-set names no '${itemName}'` };
+  }
+  return { items, unresolved: null };
+}
+
+/** The text an item holds under a reference, relative to the item. */
+function itemText(
+  item: XmlElement,
+  ref: string | null,
+  texts: ReadonlyMap<string, ReadonlyMap<string, string>>,
+  languages: readonly string[],
+): string {
+  if (ref === null) return textOf(item);
+
+  const itext = /^jr:itext\(\s*['"]?([^'")]+)['"]?\s*\)$/.exec(ref);
+  if (itext !== null) {
+    const named = itext[1] ?? '';
+    const quoted = ref.includes("'") || ref.includes('"');
+    const holder = quoted ? undefined : elements(item).find((child) => child.local === named);
+    const id = holder === undefined ? named : textOf(holder);
+    return textFor(texts, id, languages) ?? '';
+  }
+
+  const child = elements(item).find((candidate) => candidate.local === ref);
+  return child === undefined ? '' : textOf(child);
+}
+
 function readControls(
   body: XmlElement,
   base: readonly string[],
   rootName: string,
   texts: ReadonlyMap<string, ReadonlyMap<string, string>>,
   languages: readonly string[],
+  roots: ReadonlyMap<string, XmlElement>,
 ): readonly XControl[] {
   const controls: XControl[] = [];
 
@@ -341,8 +462,8 @@ function readControls(
       label: readLabel(element, texts, languages),
       hint: readHint(element, texts, languages),
       items: readItems(element),
-      itemset: attr(element, 'node-set') ?? attr(element, 'nodeset') ?? null,
-      children: readControls(element, groupBase, rootName, texts, languages),
+      itemset: readItemset(element, roots, texts, languages),
+      children: readControls(element, groupBase, rootName, texts, languages, roots),
     });
   }
 
@@ -391,6 +512,15 @@ export function readXForms(root: XmlElement): XForms {
     .map((instance) => attr(instance, 'id'))
     .filter((id): id is string => id !== undefined);
 
+  const roots = new Map<string, XmlElement>();
+  for (const secondary of childrenNamed(model, 'instance')) {
+    const id = attr(secondary, 'id');
+    if (id === undefined) continue;
+    const root = elements(secondary)[0];
+    if (root === undefined) continue;
+    roots.set(id, root);
+  }
+
   const title = findDescendant(root, 'title');
   const preferred = languages.length > 0 ? [languages[0] as string] : [];
 
@@ -398,7 +528,7 @@ export function readXForms(root: XmlElement): XForms {
     title: title === undefined ? '' : textOf(title),
     instance,
     binds,
-    controls: readControls(body, [], instance.rootName, texts, preferred),
+    controls: readControls(body, [], instance.rootName, texts, preferred, roots),
     texts,
     languages,
     secondaryInstances,

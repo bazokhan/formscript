@@ -5,6 +5,7 @@
 form enketo_jr_choice_name_external version = "1.0", title = "Choice name enketo" {
   field question {
     type = string
+    options = ["a" = "A", "b" = "B", "c" = "C", "d" = "D"]
     default = "a"
     required = true
   }

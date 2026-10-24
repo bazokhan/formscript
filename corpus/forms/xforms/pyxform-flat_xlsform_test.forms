@@ -47,12 +47,14 @@ form pyxform_flat_xlsform_test version = "1.0", title = "Flat test" {
   }
   field skip_to_end {
     type = string
+    options = ["yes" = "Yes", "no" = "No"]
     label = t("skip_to_end")
   }
   field email_note {
     type = string
     label = t("email_note")
     readonly = true
+    when = matches(group.address, "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,4}")
   }
   field number_label {
     type = string
@@ -89,11 +91,13 @@ form pyxform_flat_xlsform_test version = "1.0", title = "Flat test" {
     }
     field autocomplete_test {
       type = string
+      options = ["yes" = "Yes", "no" = "No"]
       label = t("group.autocomplete_test")
       when = !(skip_to_end == "yes")
     }
     field autocomplete_chars_test {
       type = string
+      options = ["yes" = "Yes", "no" = "No"]
       label = t("group.autocomplete_chars_test")
       when = !(skip_to_end == "yes")
     }
@@ -118,7 +122,7 @@ form pyxform_flat_xlsform_test version = "1.0", title = "Flat test" {
         required = true
       }
       field select_multiple_test {
-        type = array(0..100) of string
+        type = array(0..100) of enum("yes" = "Yes", "no" = "No")
         label = t("group.group_2.select_multiple_test")
         when = !(skip_to_end == "yes")
         validate {
@@ -130,11 +134,13 @@ form pyxform_flat_xlsform_test version = "1.0", title = "Flat test" {
       label = t("group.group_3")
       field label_test {
         type = string
+        options = ["yes" = "Yes", "no" = "No"]
         label = t("group.group_3.label_test")
         when = !(skip_to_end == "yes")
       }
       field list_nolabel_test {
         type = string
+        options = ["yes" = "Yes", "no" = "No"]
         label = t("group.group_3.list_nolabel_test")
         when = !(skip_to_end == "yes")
         required = true
@@ -143,21 +149,25 @@ form pyxform_flat_xlsform_test version = "1.0", title = "Flat test" {
     group group_4 {
       field reserved_name_for_field_list_labels_25 {
         type = string
+        options = ["yes" = "Yes", "no" = "No"]
         when = !(skip_to_end == "yes")
       }
       field table_list_question {
         type = string
+        options = ["yes" = "Yes", "no" = "No"]
         label = t("group.group_4.table_list_question")
         when = !(skip_to_end == "yes")
       }
     }
     field compact_test {
       type = string
+      options = ["a" = "jr://images/a.jpg", "b" = "jr://images/b.jpg"]
       label = t("group.compact_test")
       when = !(skip_to_end == "yes")
     }
     field compact_2_test {
       type = string
+      options = ["a" = "jr://images/a.jpg", "b" = "jr://images/b.jpg"]
       label = t("group.compact_2_test")
       when = !(skip_to_end == "yes")
     }
@@ -271,9 +281,9 @@ form pyxform_flat_xlsform_test version = "1.0", title = "Flat test" {
     label = t("launch")
   }
   field calculate_test {
-    type = integer
+    type = string
     when = !(skip_to_end == "yes")
-    value = 2 + 2
+    value = toString(2 + 2)
   }
   field instanceName {
     type = string
@@ -293,7 +303,7 @@ form pyxform_flat_xlsform_test version = "1.0", title = "Flat test" {
     group.a_integer: integer
     group.a_decimal: number
     group.group_2.required_text: string
-    group.group_2.select_multiple_test: array(0..100) of string
+    group.group_2.select_multiple_test: array(0..100) of enum("yes" = "Yes", "no" = "No")
     group.group_3.label_test: string
     group.group_3.list_nolabel_test: string
     group.group_4.reserved_name_for_field_list_labels_25: string
@@ -320,7 +330,7 @@ form pyxform_flat_xlsform_test version = "1.0", title = "Flat test" {
     group._1: string
     group.FALSE: string
     launch: integer
-    calculate_test: integer
+    calculate_test: string
     instanceName: string
   }
 }
