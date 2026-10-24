@@ -25,6 +25,7 @@
     "serve:site": "tsx scripts/serve-site.ts site/dist 4321",
     "verify:all": "npm run verify:spec && npm run typecheck && npm run lint && npm run test",
     "conformance": "tsx packages/formscript-conformance/src/cli.ts",
+    "property": "vitest run packages/formscript-property",
     "generate:catalogue": "tsx packages/formscript-errors/scripts/generate-catalogue.ts",
     "corpus:fetch": "tsx scripts/corpus/fetch-fhir.ts",
     "corpus:convert": "tsx scripts/corpus/convert-fhir.ts",

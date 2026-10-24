@@ -46,6 +46,18 @@ normative text.
 
 ## Revision history
 
+### r10 — 2026-10-24
+
+Defects found by stating properties of the language and checking them against
+the implementation, rather than by trying the cases the specification happens
+to name. A property holds for every input the generator can produce; the
+specification's own suite holds for the rows it lists. A row that is missing
+leaves a whole class of behaviour unchecked.
+
+| # | Change | Reason |
+|---|---|---|
+| 1 | §18.3: three rows added for `x is between 18 and 75` with `x = 30`, `x = 18` and `x = 80` | the suite tested `between` only with an absent operand, so a runtime that compared the *upper* bound in the wrong direction passed it. `between` is `x >= a and x <= b` (Spec-6.13), and the suite now says so with a value, with a bound, and with a value above the bound |
+
 ### r9 — 2026-10-24
 
 Defects found by converting seventy-three real questionnaires from thirteen
@@ -4234,6 +4246,9 @@ form a version = "1.0" { choice c { type = enum("a" = "A"), readonly = true } }
 | `"5" + 1` | `E-TYPE-01` |
 | `list[0]` on empty | `null` (not an error) |
 | `x is between 18 and 75` with `x = null` | `null` (Spec-6.13) |
+| `x is between 18 and 75` with `x = 30` | `true` |
+| `x is between 18 and 75` with `x = 18` | `true` — the bounds are inclusive |
+| `x is between 18 and 75` with `x = 80` | `false` |
 | `a-1` | subtraction — identifiers cannot contain hyphens (§3.6) |
 
 > **Note on the `between` row.** `is between` is sugar for `x >= a and x <= b`

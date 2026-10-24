@@ -102,7 +102,23 @@ The numbers behind the claim, for anyone who wants to check them.
 | Conformance rows executed | {{conformanceRows}}, all five sections of §18 |
 | Error codes | {{errorCodes}}, every one with a stable identity |
 | Builtins | {{builtins}}, checked against §6.4 at build time |
+| Property suite | {{properties}} properties over the evaluator and the engine — [the package](/reference/package/formscript-property/) |
 | Conformance level | **3** of 5 — the declaration, and its evidence |
+
+The two are different instruments. The suite above states *cases*: this
+document must parse, that expression must give that value. The property suite
+states *properties*: the truth tables must be the ones the specification
+prints, a strict builtin must propagate absence, the order of independent
+declarations must not change the answer, the arithmetic must be exact. Where
+the domain is finite the check is exhaustive; where it is not the input is
+generated and shrunk.
+
+The property suite has already paid for itself. It found that `x is between a
+and b` — which §6.13 defines as `x >= a and x <= b` — compared its upper bound
+in the wrong direction, so `10 is between 1 and 20` answered `false`. The
+corpus could not have found that: no converted questionnaire used `between`.
+§18.3 had tested it only with an absent operand, and the suite now has three
+more rows for it.
 
 And the measurement that is not about the implementation at all: seventy-three
 real questionnaires published by health organisations, converted and run. That
