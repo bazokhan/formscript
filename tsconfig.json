@@ -41,6 +41,9 @@
       "path": "./packages/formscript-parser"
     },
     {
+      "path": "./packages/formscript-property"
+    },
+    {
       "path": "./packages/formscript-profile"
     },
     {

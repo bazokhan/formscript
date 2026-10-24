@@ -285,8 +285,10 @@ export class Evaluator {
     const lower = this.evaluate(expression.lower);
     const upper = this.evaluate(expression.upper);
 
-    const lowerOk = this.compareForBetween(operand, lower);
-    const upperOk = this.compareForBetween(operand, upper);
+    // `x is between a and b` is `x >= a and x <= b` (Spec-6.13): the lower
+    // bound is compared upwards and the upper bound downwards.
+    const lowerOk = this.compareWith(operand, lower, '>=');
+    const upperOk = this.compareWith(operand, upper, '<=');
 
     if (lowerOk === ERROR || upperOk === ERROR) return ERROR;
     if (lowerOk === false || upperOk === false) return false;
@@ -295,14 +297,14 @@ export class Evaluator {
     return valueOfTruth(combined.truth);
   }
 
-  private compareForBetween(left: unknown, right: unknown): unknown {
+  private compareWith(left: unknown, right: unknown, direction: '>=' | '<='): unknown {
     if (left === ERROR || right === ERROR) return ERROR;
     if (left === UNKNOWN || left === INAPPLICABLE || right === UNKNOWN || right === INAPPLICABLE) {
       return dominantAbsence(left, right);
     }
     const comparison = compareValues(left, right);
     if (comparison === null) return ERROR;
-    return comparison >= 0;
+    return direction === '>=' ? comparison >= 0 : comparison <= 0;
   }
 
   private evaluateMatches(expression: Extract<Expression, { kind: 'matches' }>): unknown {

@@ -35,6 +35,10 @@ function coalesce(left: Node, right: Node): Node {
   return { kind: 'coalesce', left, right, span: SPAN };
 }
 
+function between(operand: Node, lower: Node, upper: Node): Node {
+  return { kind: 'between', operand, lower, upper, span: SPAN };
+}
+
 function ternary(condition: Node, whenTrue: Node, whenFalse: Node): Node {
   return { kind: 'ternary', condition, whenTrue, whenFalse, span: SPAN };
 }
@@ -290,6 +294,26 @@ describe('in and between (Spec-6.14, Spec-6.13)', () => {
 
   it('is false for an empty list', () => {
     expect(evaluate(binary('in', lit('string', '"a"', 'a'), id('emptyList')))).toBe(false);
+  });
+
+  it('is exactly `x >= a and x <= b` (Spec-6.13)', () => {
+    const operand = lit('integer', '30');
+    const lower = lit('integer', '18');
+    const upper = lit('integer', '75');
+    expect(evaluate(between(operand, lower, upper))).toBe(true);
+    expect(evaluate(binary('and', binary('>=', operand, lower), binary('<=', operand, upper)))).toBe(true);
+
+    const above = lit('integer', '80');
+    expect(evaluate(between(above, lower, upper))).toBe(false);
+    expect(evaluate(binary('and', binary('>=', above, lower), binary('<=', above, upper)))).toBe(false);
+
+    const below = lit('integer', '10');
+    expect(evaluate(between(below, lower, upper))).toBe(false);
+  });
+
+  it('includes the bounds themselves', () => {
+    expect(evaluate(between(lit('integer', '18'), lit('integer', '18'), lit('integer', '75')))).toBe(true);
+    expect(evaluate(between(lit('integer', '75'), lit('integer', '18'), lit('integer', '75')))).toBe(true);
   });
 });
 

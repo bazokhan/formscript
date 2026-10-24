@@ -6,6 +6,7 @@ import { markedHighlight } from 'marked-highlight';
 import { readSuite, runSuite } from '@formscript/conformance';
 import { ERROR_CODES } from '@formscript/errors';
 import { BUILTIN_NAMES } from '@formscript/evaluator';
+import { propertiesFor } from '@formscript/property';
 import {
   type PackageInfo,
   type SpecEntry,
@@ -43,6 +44,7 @@ const counts = {
   errorCodes: 0,
   builtins: 0,
   revisionRows: 0,
+  properties: 0,
   rows: { '18.1': 0, '18.2': 0, '18.3': 0, '18.4': 0, '18.5': 0 },
 };
 const searchIndex: SearchEntry[] = [];
@@ -57,6 +59,7 @@ function fill(text: string): string {
     .replace(/\{\{errorCodes\}\}/g, String(counts.errorCodes))
     .replace(/\{\{builtins\}\}/g, String(counts.builtins))
     .replace(/\{\{revisionRows\}\}/g, String(counts.revisionRows))
+    .replace(/\{\{properties\}\}/g, String(counts.properties))
     .replace(/\{\{rows(18\.\d)\}\}/g, (_match, section: string) => String(counts.rows[section as keyof typeof counts.rows]));
 }
 
@@ -1169,6 +1172,7 @@ function main(): void {
   counts.errorCodes = ERROR_CODES.length;
   counts.builtins = BUILTIN_NAMES.length;
   counts.revisionRows = countRevisionRows(join(ROOT, 'FormScript-Language-Specification.md'));
+  counts.properties = propertiesFor(join(ROOT, 'FormScript-Language-Specification.md')).length;
 
   const pages: Page[] = [];
   pages.push(productHome());
