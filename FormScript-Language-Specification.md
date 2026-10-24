@@ -46,6 +46,16 @@ normative text.
 
 ## Revision history
 
+### r13 — 2026-10-25
+
+A gap found by running the corpus through the engine with every field answered.
+The output projection of a `repeat` had never been specified.
+
+| # | Change | Reason |
+|---|---|---|
+| 1 | §4.10: Spec-4.33 now says that an `output_path` may name a declared field, a declared `choice` or a declared `repeat` | the sentence said "a declared field", but the analyzer has always accepted a `repeat` and more than a hundred converted questionnaires in the corpus project repeats, so a runtime that read it literally would have rejected documents the corpus ships |
+| 2 | §4: new Spec-4.45 added at the end of §4 | nothing said what an output entry that names a `repeat` projects, so two runtimes could have produced different output documents from the same form, and the numbers inside a projected repeat had no specified wire form (Spec-4.36) |
+
 ### r12 — 2026-10-24
 
 Defects found by writing the language a second time. A second implementation, written
@@ -1046,7 +1056,8 @@ output_path     ::= identifier { "." identifier }
 
 **Spec-4.33** The `output` block declares a *projection* of the form's data:
 which fields are submitted, and under what type. Every `output_path` MUST
-resolve to a declared field. A field not listed in `output` is not submitted.
+resolve to a declared field, a declared `choice`, or a declared `repeat`. A field
+not listed in `output` is not submitted.
 
 **Spec-4.34** The declared type of an output entry MUST match the declared
 type of the field it names (§5.2). An output entry whose path names a field
@@ -1166,6 +1177,21 @@ parser MUST NOT require the author to disambiguate by other means.
 `url`, `unique`, `notIn`, `in`, `multipleOf`, `equal`, `notEqual`, `cross`,
 `custom`, and the severity keyword `warn` are recognised as keywords. `when` is
 recognised as a guard only immediately after a complete constraint.
+
+**Spec-4.45 (projecting a repeat).** An `output` entry that names a `repeat`
+projects the repeat's elements as a JSON array, in element order. Each element
+is a JSON object whose members are the repeat's children, named by their own
+names. The rules of Spec-4.35 and Spec-4.36 apply inside an element exactly as
+they apply to a field: an applicable but empty member is an explicit `null`, an
+inapplicable member is omitted, and a number is the canonical decimal form as a
+JSON string. A `repeat` with no elements projects an empty array.
+
+> **Rationale.** The corpus — more than a hundred converted questionnaires —
+> projects repeats, and the analyzer has always accepted such an entry, so a
+> runtime that read Spec-4.33 literally would have rejected documents the corpus
+> ships. Nothing said what such an entry projects, though, so two runtimes could
+> have produced different output documents from the same form, and the numbers
+> inside a projected repeat had no specified wire form.
 
 
 ---

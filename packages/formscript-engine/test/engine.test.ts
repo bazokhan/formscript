@@ -461,6 +461,63 @@ describe('§4.35 — the output projection', () => {
     engine.applyInput([{ path: ['amount'], value: '10.50' }]);
     expect(engine.output).toEqual({ amount: '10.5' });
   });
+
+  it('projects a repeat as an array of its elements (Spec-4.45)', () => {
+    const source = `
+      form demo version = "1.0" {
+        repeat rows {
+          field name { type = string }
+          field amount { type = number }
+        }
+        output { rows: array }
+      }
+    `;
+    const engine = engineOf(source);
+    engine.mutateRepeat(['rows'], { op: 'add' });
+    engine.mutateRepeat(['rows'], { op: 'add' });
+    engine.applyInput([
+      { path: ['rows', '0', 'name'], value: 'first' },
+      { path: ['rows', '0', 'amount'], value: '10.50' },
+      { path: ['rows', '1', 'name'], value: 'second' },
+    ]);
+    expect(engine.output).toEqual({
+      rows: [
+        { name: 'first', amount: '10.5' },
+        { name: 'second', amount: null },
+      ],
+    });
+  });
+
+  it('projects a repeat with no elements as an empty array (Spec-4.45)', () => {
+    const source = `
+      form demo version = "1.0" {
+        repeat rows { field name { type = string } }
+        output { rows: array }
+      }
+    `;
+    const engine = engineOf(source);
+    expect(engine.output).toEqual({ rows: [] });
+  });
+
+  it('omits an inapplicable member of a projected repeat (Spec-4.45, Spec-4.35)', () => {
+    const source = `
+      form demo version = "1.0" {
+        field flag { type = boolean }
+        repeat rows {
+          field name { type = string }
+          field extra { type = string, when = flag }
+        }
+        output { rows: array }
+      }
+    `;
+    const engine = engineOf(source);
+    engine.mutateRepeat(['rows'], { op: 'add' });
+    engine.applyInput([
+      { path: ['flag'], value: false },
+      { path: ['rows', '0', 'name'], value: 'first' },
+    ]);
+    expect(engine.output).toEqual({ rows: [{ name: 'first' }] });
+  });
 });
 
 describe('§10.4 — form validity through the engine', () => {
