@@ -207,12 +207,16 @@ interface EnumMember {
 /** FormScript requires a finite bound on a repeat; FHIR does not. */
 const REPEAT_MAX = 100;
 
+/** FormScript's cost model needs a bound on any iterated collection. */
+const ANSWER_MAX = 100;
+
 class Converter {
   private readonly gaps: Gap[] = [];
   private readonly used = new Set<string>();
   private readonly byLinkId = new Map<string, Planned>();
   private readonly outputEntries: string[] = [];
   private readonly textEntries = new Map<string, string>();
+  private readonly types = new Map<string, string>();
   private fieldCount = 0;
 
   constructor(private readonly questionnaire: FhirQuestionnaire) {}
@@ -231,6 +235,20 @@ class Converter {
     }
     this.used.add(name);
     return name;
+  }
+
+  /** The data path each source question ended up at, keyed by its linkId. */
+  pathMap(): Record<string, string> {
+    const paths: Record<string, string> = {};
+    for (const [linkId, planned] of this.byLinkId) {
+      paths[linkId] = planned.path.join('.');
+    }
+    return paths;
+  }
+
+  /** The declared FormScript type of each source question, keyed by its linkId. */
+  typeMap(): Record<string, string> {
+    return Object.fromEntries(this.types);
   }
 
   /* ---------------------------------------------------------------- *
@@ -325,8 +343,10 @@ class Converter {
       return lines;
     }
 
-    // A push-button is a control, not a question.
-    if (this.itemControl(item) === 'push-button') {
+    // A push-button is a control, not a question — but only when it carries
+    // nothing to answer. Some forms use a non-standard item-control code on
+    // ordinary questions, and a question that carries options is a question.
+    if (this.itemControl(item) === 'push-button' && !this.carriesAnswers(item)) {
       this.gap(
         'GAP-ITEM-SKIPPED',
         'informational',
@@ -334,6 +354,14 @@ class Converter {
         `item '${planned.linkId}' is a push-button, not a question; it was not converted`,
       );
       return [];
+    }
+    if (this.itemControl(item) === 'push-button') {
+      this.gap(
+        'GAP-ITEMCONTROL-UNKNOWN',
+        'informational',
+        planned.fhirPath,
+        `item '${planned.linkId}' is marked as a 'push-button' but carries answers, so it was converted as an ordinary question`,
+      );
     }
 
     if (children.length > 0 && type !== 'group') {
@@ -392,6 +420,7 @@ class Converter {
     const mapped = this.mapType(planned, type, repeats);
     const constraints = this.constraintsOf(planned, mapped);
     const lines: string[] = [];
+    this.types.set(planned.linkId, mapped.declaredType);
 
     // A single-answer choice with a written-down option set is a `choice`
     // entity: it is the one field whose rendering is negotiated (Spec-7.13).
@@ -442,9 +471,17 @@ class Converter {
       planned.fhirPath,
       `item '${planned.linkId}' accepts several answers; it became a field of type 'array of ${base.scalar}'`,
     );
+    this.gap(
+      'GAP-ARRAY-BOUND',
+      'informational',
+      planned.fhirPath,
+      `FHIR does not bound how many answers '${planned.linkId}' may take; FormScript's cost model needs a bound on any ` +
+        `iterated collection, so the array was declared as array(0..${ANSWER_MAX})`,
+    );
+    const declaredType = `array(0..${ANSWER_MAX}) of ${base.declaredType}`;
     return {
-      declaredType: `array of ${base.declaredType}`,
-      outputType: `array of ${base.outputType}`,
+      declaredType,
+      outputType: declaredType,
       scalar: base.scalar,
       isEnum: false,
     };
@@ -689,6 +726,16 @@ class Converter {
     return undefined;
   }
 
+  /** Whether an item has anything a person could answer. */
+  private carriesAnswers(item: FhirItem): boolean {
+    return (
+      (item.answerOption?.length ?? 0) > 0 ||
+      Boolean(item.answerValueSet) ||
+      (item.initial?.length ?? 0) > 0 ||
+      (item.item?.length ?? 0) > 0
+    );
+  }
+
   private renderHint(planned: Planned, mapped: MappedType): string | null {
     const control = this.itemControl(planned.item);
     if (mapped.textarea) return 'textarea';
@@ -777,6 +824,21 @@ class Converter {
 
     const literal = this.answerLiteral(planned, condition);
     if (literal === null) return null;
+
+    // A question that takes several answers holds a set, and FHIR's `=` means
+    // "at least one answer equals the value" (the R4 value set
+    // `questionnaire-enable-operator`). FormScript's `==` on an array is
+    // structural, so the comparison has to be written as a membership test.
+    if (target.item.repeats === true && operator === '=') {
+      this.gap(
+        'GAP-ENABLEWHEN-ARRAY',
+        'informational',
+        planned.fhirPath,
+        `the condition asks whether any of the answers of '${linkId}' equals the value; it was written as a membership test ` +
+          "because FHIR's '=' means 'at least one answer equals'",
+      );
+      return `any(answer in ${path}, answer == ${literal})`;
+    }
 
     switch (operator) {
       case '=':
@@ -1039,6 +1101,10 @@ interface ConvertedDocument {
   readonly itemCount: number;
   readonly fieldCount: number;
   readonly outputCount: number;
+  /** The data path each source question ended up at, keyed by its linkId. */
+  readonly paths: Readonly<Record<string, string>>;
+  /** The declared FormScript type of each source question, keyed by its linkId. */
+  readonly types: Readonly<Record<string, string>>;
   readonly gaps: readonly Gap[];
 }
 
@@ -1085,6 +1151,8 @@ function main(): void {
       itemCount: converted.itemCount,
       fieldCount: converted.fieldCount,
       outputCount: converted.outputCount,
+      paths: converter.pathMap(),
+      types: converter.typeMap(),
       gaps: converted.gaps,
     };
     documents.push(document);

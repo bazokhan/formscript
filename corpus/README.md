@@ -11,6 +11,7 @@ language stops being able to say what a form says.
 | `manifest/fhir-sources.json` | every upstream form, pinned by URL and SHA-256 |
 | `forms/fhir/*.forms` | the converted FormScript documents |
 | `reports/fhir-conversion.json` | every gap the converter recorded, with the FHIR path that caused it |
+| `reports/response-replay.json` | a real answer set pushed through a converted form, and what came out |
 | `reports/corpus-report.md` | the human-readable report, regenerated from the documents themselves |
 | `cache/` | the upstream files, fetched fresh. **Not committed.** |
 
@@ -49,8 +50,9 @@ rejected with a code*. It comes later.
 ```text
 npm run corpus:fetch     # read the upstream files, refresh the manifest
 npm run corpus:convert   # convert them, write the gap log
+npm run corpus:replay    # push a real answer set through a converted form
 npm run corpus:report    # re-check every document and write the report
-npm run corpus           # all three, in order
+npm run corpus           # all four, in order
 ```
 
 ## The gap vocabulary

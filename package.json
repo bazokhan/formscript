@@ -28,8 +28,9 @@
     "generate:catalogue": "tsx packages/formscript-errors/scripts/generate-catalogue.ts",
     "corpus:fetch": "tsx scripts/corpus/fetch-fhir.ts",
     "corpus:convert": "tsx scripts/corpus/convert-fhir.ts",
+    "corpus:replay": "tsx scripts/corpus/apply-response.ts",
     "corpus:report": "tsx scripts/corpus/report-corpus.ts",
-    "corpus": "npm run corpus:fetch && npm run corpus:convert && npm run corpus:report",
+    "corpus": "npm run corpus:fetch && npm run corpus:convert && npm run corpus:replay && npm run corpus:report",
     "formscript": "tsx packages/formscript-cli/src/bin.ts"
   },
   "devDependencies": {

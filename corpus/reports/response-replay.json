@@ -1,0 +1,49 @@
+{
+  "response": "sdc-response-cardiology-maria-santos",
+  "form": "sdc-questionnaire-cardiology",
+  "subject": "MOMO ABBAS",
+  "answersRead": 43,
+  "answersCarried": 36,
+  "answersLost": 7,
+  "carriedQuestions": 35,
+  "outputMatches": 35,
+  "outputMismatches": 0,
+  "gaps": [
+    {
+      "code": "REPLAY-NESTED-ANSWER",
+      "linkId": "patient_hc_pc",
+      "detail": "the question had child questions, so the conversion made it a group; its own answer has nowhere to go"
+    },
+    {
+      "code": "REPLAY-NESTED-ANSWER",
+      "linkId": "patient_address_line1",
+      "detail": "the question had child questions, so the conversion made it a group; its own answer has nowhere to go"
+    },
+    {
+      "code": "REPLAY-NESTED-ANSWER",
+      "linkId": "additionalinfo_pronouns",
+      "detail": "the question had child questions, so the conversion made it a group; its own answer has nowhere to go"
+    },
+    {
+      "code": "REPLAY-NESTED-ANSWER",
+      "linkId": "additionalinfo_preferredlanguage",
+      "detail": "the question had child questions, so the conversion made it a group; its own answer has nowhere to go"
+    },
+    {
+      "code": "REPLAY-NESTED-ANSWER",
+      "linkId": "additionalinfo_bestmethodofcontact",
+      "detail": "the question had child questions, so the conversion made it a group; its own answer has nowhere to go"
+    },
+    {
+      "code": "REPLAY-NESTED-ANSWER",
+      "linkId": "referral_requestedpriority",
+      "detail": "the question had child questions, so the conversion made it a group; its own answer has nowhere to go"
+    },
+    {
+      "code": "REPLAY-NESTED-ANSWER",
+      "linkId": "referrer_address_line1",
+      "detail": "the question had child questions, so the conversion made it a group; its own answer has nowhere to go"
+    }
+  ],
+  "mismatches": []
+}
