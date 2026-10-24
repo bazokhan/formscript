@@ -608,7 +608,7 @@ ${railItems}
   const html = `<header class="ex-head">
 <h1>Examples</h1>
 <p class="lede">Seven complete documents, each one running here in the browser, in the playground, and in the
-conformance suite. Filter the list on the left, or jump straight to one.</p>
+conformance suite. Filter the list, or jump straight to one.</p>
 </header>
 <div class="studio-list">
 ${blocks}

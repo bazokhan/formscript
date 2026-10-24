@@ -1,5 +1,5 @@
 const toggle = document.querySelector('.nav-toggle');
-const sidebar = document.querySelector('.docs-sidebar');
+const panel = document.getElementById('mobile-panel');
 
 /* ---------- the colour theme ---------- */
 
@@ -44,27 +44,33 @@ if (themeToggle) {
   });
 }
 
-/* ---------- the documentation menu ---------- */
+/* ---------- the menu of a narrow screen ---------- */
 
-if (toggle && sidebar) {
+if (toggle && panel) {
   const setOpen = (open) => {
-    sidebar.classList.toggle('open', open);
+    panel.hidden = !open;
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
   };
 
   toggle.addEventListener('click', () => {
-    setOpen(!sidebar.classList.contains('open'));
+    setOpen(panel.hidden);
   });
 
-  sidebar.addEventListener('click', (event) => {
+  panel.addEventListener('click', (event) => {
     if (event.target instanceof HTMLAnchorElement) setOpen(false);
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && sidebar.classList.contains('open')) {
+    if (event.key === 'Escape' && !panel.hidden) {
       setOpen(false);
       toggle.focus();
     }
+  });
+
+  // A wide screen has the navigation in the header, so the panel has to go.
+  const wide = window.matchMedia('(min-width: 901px)');
+  wide.addEventListener('change', (event) => {
+    if (event.matches) setOpen(false);
   });
 }
 

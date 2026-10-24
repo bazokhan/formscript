@@ -82,7 +82,8 @@ ${body}
 </aside>`;
 }
 
-export function topNavHtml(current: string): string {
+/** The links of the primary navigation, shared by the header bar and the mobile panel. */
+function navLinksHtml(current: string): string {
   const link = (href: string, label: string) => {
     const active =
       href === '/'
@@ -91,21 +92,43 @@ export function topNavHtml(current: string): string {
     return `<a href="${href}"${active ? ' class="active"' : ''}>${label}</a>`;
   };
 
+  return [
+    link('/', 'Product'),
+    link('/pains/', 'Why'),
+    link('/docs/', 'Docs'),
+    link('/playground/', 'Playground'),
+    link('/compare/', 'Compare'),
+  ].join('\n');
+}
+
+export function topNavHtml(current: string): string {
   return `<nav class="top-nav" aria-label="Primary">
-${link('/', 'Product')}
-${link('/pains/', 'Why')}
-${link('/docs/', 'Docs')}
-${link('/playground/', 'Playground')}
-${link('/compare/', 'Compare')}
+${navLinksHtml(current)}
 <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Switch theme">
   <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
   <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/></svg>
 </button>
 <button type="button" class="search-trigger" id="search-open" aria-haspopup="dialog" aria-controls="search-dialog">
+  <svg class="icon-search" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.6"/><path d="M15.8 15.8 20.6 20.6"/></svg>
   <span>Search</span>
   <kbd>Ctrl K</kbd>
 </button>
 </nav>`;
+}
+
+/**
+ * The panel the Menu button opens on a narrow screen.
+ *
+ * It carries the primary navigation and, on a documentation page, the
+ * documentation index — the two sidebars the wide layout puts in columns.
+ */
+function mobilePanelHtml(current: string, sidebar: string): string {
+  return `<div class="mobile-panel" id="mobile-panel" hidden>
+<nav class="mm-links" aria-label="Primary">
+${navLinksHtml(current)}
+</nav>
+${sidebar ? `<div class="mm-docs">${sidebar}</div>` : ''}
+</div>`;
 }
 
 export function footerHtml(): string {
@@ -269,7 +292,8 @@ ${jsonLd(canonicalOrigin)}
 <header class="masthead">
 <a class="brand" href="/"><span class="mark">FS</span> FormScript</a>
 ${topNavHtml(page.slug)}
-<button class="nav-toggle" type="button" aria-label="Toggle documentation menu" aria-expanded="false" aria-controls="docs-sidebar">Menu</button>
+<button class="nav-toggle" type="button" aria-label="Toggle the menu" aria-expanded="false" aria-controls="mobile-panel">Menu</button>
+${mobilePanelHtml(page.slug, isDocs ? sidebar : '')}
 </header>
 <main id="main">
 ${mainInner}
