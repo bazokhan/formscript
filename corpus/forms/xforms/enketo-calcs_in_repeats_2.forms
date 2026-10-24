@@ -1,0 +1,26 @@
+// title: data
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/calcs_in_repeats_2.xml
+// converted-from: XForms
+
+form enketo_calcs_in_repeats_2 version = "1.0", title = "data" {
+  text {
+    "rep.rep_2.note": "just a note"
+  }
+  group rep {
+    repeat rep_2 {
+      field note {
+        type = string
+        label = t("rep.rep_2.note")
+      }
+    }
+  }
+  field calc {
+    type = integer
+    when = 2 > 1
+    value = 1 + 2
+  }
+  output {
+    rep.rep_2: array
+    calc: integer
+  }
+}

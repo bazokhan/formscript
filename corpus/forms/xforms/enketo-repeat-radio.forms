@@ -1,0 +1,20 @@
+// title: repeat with radio button question
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-radio.xml
+// converted-from: XForms
+
+form enketo_repeat_radio version = "1.0", title = "repeat with radio button question" {
+  text {
+    "rep.rep_2.num": "13. Known Surgical Intervention Prior to Index Surgery:"
+  }
+  group rep {
+    repeat rep_2 {
+      choice num {
+        type = enum("1" = "Yes", "0" = "No")
+        label = t("rep.rep_2.num")
+      }
+    }
+  }
+  output {
+    rep.rep_2: array
+  }
+}

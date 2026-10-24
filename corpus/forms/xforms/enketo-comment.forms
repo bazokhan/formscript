@@ -1,0 +1,24 @@
+// title: Comment Demo
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/comment.xml
+// converted-from: XForms
+
+form enketo_comment version = "1.0", title = "Comment Demo" {
+  text {
+    "one": "Enter number"
+    "one_comment": "Enter a comment"
+  }
+  field one {
+    type = integer
+    label = t("one")
+    default = 3
+    required = one_comment == ""
+  }
+  field one_comment {
+    type = string
+    label = t("one_comment")
+  }
+  output {
+    one: integer
+    one_comment: string
+  }
+}

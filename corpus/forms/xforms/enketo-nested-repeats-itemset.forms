@@ -1,0 +1,39 @@
+// title: bug747
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/nested-repeats-itemset.xml
+// converted-from: XForms
+
+form enketo_nested_repeats_itemset version = "1.0", title = "bug747" {
+  text {
+    "name_of_region": "Section-Project location"
+    "name_of_region.name_of_region_2.region": "24.Region"
+    "name_of_region.name_of_region_2.name_of_zone": "Section-Name"
+    "name_of_region.name_of_region_2.name_of_zone.name_of_zone_2.zone": "33.Zone name"
+  }
+  group name_of_region {
+    label = t("name_of_region")
+    repeat name_of_region_2 {
+      choice region {
+        type = enum("tigray" = "Tigray", "afar" = "Afar")
+        label = t("name_of_region.name_of_region_2.region")
+      }
+      group name_of_zone {
+        label = t("name_of_region.name_of_region_2.name_of_zone")
+        repeat name_of_zone_2 {
+          field zone {
+            type = string
+            label = t("name_of_region.name_of_region_2.name_of_zone.name_of_zone_2.zone")
+          }
+        }
+      }
+    }
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    name_of_region.name_of_region_2.name_of_zone.name_of_zone_2: array
+    name_of_region.name_of_region_2: array
+    instanceID: string
+  }
+}

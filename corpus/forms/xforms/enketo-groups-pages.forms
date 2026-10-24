@@ -1,0 +1,80 @@
+// title: groups-pages
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/groups-pages.xml
+// converted-from: XForms
+
+form enketo_groups_pages version = "1.0", title = "groups-pages" {
+  text {
+    "a": "a"
+    "one": "group one"
+    "one.b": "b"
+    "one.c": "c"
+    "two.d": "d"
+    "two.e": "e"
+    "three": "group three"
+    "three.three_one.f": "f"
+    "three.three_one.g": "g"
+    "three.three_two": "three-two"
+    "three.three_two.h": "h"
+    "three.three_two.i": "i"
+  }
+  field a {
+    type = string
+    label = t("a")
+  }
+  group one {
+    label = t("one")
+    field b {
+      type = string
+      label = t("one.b")
+    }
+    field c {
+      type = string
+      label = t("one.c")
+    }
+  }
+  group two {
+    field d {
+      type = string
+      label = t("two.d")
+    }
+    field e {
+      type = string
+      label = t("two.e")
+    }
+  }
+  group three {
+    label = t("three")
+    group three_one {
+      field f {
+        type = string
+        label = t("three.three_one.f")
+      }
+      field g {
+        type = string
+        label = t("three.three_one.g")
+      }
+    }
+    group three_two {
+      label = t("three.three_two")
+      field h {
+        type = string
+        label = t("three.three_two.h")
+      }
+      field i {
+        type = string
+        label = t("three.three_two.i")
+      }
+    }
+  }
+  output {
+    a: string
+    one.b: string
+    one.c: string
+    two.d: string
+    two.e: string
+    three.three_one.f: string
+    three.three_one.g: string
+    three.three_two.h: string
+    three.three_two.i: string
+  }
+}

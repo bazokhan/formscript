@@ -1,0 +1,28 @@
+// title: BG Audio
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/background-audio-recording.xml
+// converted-from: XForms
+
+form enketo_background_audio_recording version = "1.0", title = "BG Audio" {
+  text {
+    "Pick_one": "Pick one"
+    "Type_something": "Type something"
+    "Enter_a_number": "Enter a number"
+  }
+  field Pick_one {
+    type = string
+    label = t("Pick_one")
+  }
+  field Type_something {
+    type = string
+    label = t("Type_something")
+  }
+  field Enter_a_number {
+    type = integer
+    label = t("Enter_a_number")
+  }
+  output {
+    Pick_one: string
+    Type_something: string
+    Enter_a_number: integer
+  }
+}

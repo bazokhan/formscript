@@ -1,0 +1,26 @@
+// title: Form in pages mode where first question is the repeat with field-list appearance
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-only-pages.xml
+// converted-from: XForms
+
+form enketo_repeat_only_pages version = "1.0", title = "Form in pages mode where first question is the repeat with field-list appearance" {
+  text {
+    "rep.rep_2.crop": "Select"
+    "b": "b"
+  }
+  group rep {
+    repeat rep_2 {
+      choice crop {
+        type = enum("banana" = "Banana")
+        label = t("rep.rep_2.crop")
+      }
+    }
+  }
+  field b {
+    type = string
+    label = t("b")
+  }
+  output {
+    rep.rep_2: array
+    b: string
+  }
+}

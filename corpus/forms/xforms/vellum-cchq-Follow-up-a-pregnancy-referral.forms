@@ -1,0 +1,100 @@
+// title: safe pregnancy referral
+// source: https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/fromcchq/Follow-up%20a%20pregnancy%20referral.xml
+// converted-from: XForms
+
+form vellum_cchq_Follow_up_a_pregnancy_referral version = "1.0", title = "safe pregnancy referral" {
+  text {
+    "visited_clinic": "Umeshaenda zahanati tangu nikuambie uende?"
+    "days_before_visit": "Ni siku ngapi zimepita toka alipoenda zahanati?"
+    "go_soon": "Je, ataenda hivi karibuni?"
+    "why_not": "Je, ni kwa nini?"
+    "other_why_not": "Shida nyingine"
+    "when": "Je, ataenda lini?"
+    "other_when": "Jibu lingine"
+    "attendant": "Je, ulimwona nani?"
+    "other_attendant": "Mhudumu wa afya mwingine"
+    "treatment": "Je, ulipata matibabu?"
+    "treatment_type": "Matibabu gani?"
+    "treatment_why_not": "Je, ni kwa nini hakupata matibabu?"
+    "treatment_why_not_other": "Nyingineyo"
+  }
+  choice visited_clinic {
+    type = enum("yes" = "yes", "no" = "no")
+    label = t("visited_clinic")
+  }
+  field days_before_visit {
+    type = integer
+    label = t("days_before_visit")
+    when = visited_clinic == "yes"
+  }
+  choice go_soon {
+    type = enum("yes" = "yes", "no" = "no")
+    label = t("go_soon")
+    when = visited_clinic == "no"
+  }
+  choice why_not {
+    type = enum("feeling_better" = "feeling_better", "skeptical_clinic" = "skeptical_clinic", "busy" = "busy", "transport" = "transport", "other" = "other")
+    label = t("why_not")
+    when = go_soon == "no"
+  }
+  field other_why_not {
+    type = string
+    label = t("other_why_not")
+    when = why_not == "other"
+  }
+  choice when {
+    type = enum("today" = "today", "tomorrow" = "tomorrow", "this_week" = "this_week", "other" = "other")
+    label = t("when")
+    when = go_soon == "yes"
+  }
+  field other_when {
+    type = date
+    label = t("other_when")
+    when = when == "other"
+  }
+  choice attendant {
+    type = enum("doctor" = "doctor", "nurse" = "nurse", "chw" = "chw", "other" = "other", "no_one" = "no_one", "dont_know" = "dont_know")
+    label = t("attendant")
+    when = visited_clinic == "yes"
+  }
+  field other_attendant {
+    type = string
+    label = t("other_attendant")
+    when = attendant == "other"
+  }
+  choice treatment {
+    type = enum("yes" = "yes", "no" = "no")
+    label = t("treatment")
+    when = visited_clinic == "yes"
+  }
+  field treatment_type {
+    type = string
+    label = t("treatment_type")
+    when = treatment == "yes"
+  }
+  choice treatment_why_not {
+    type = enum("no_medicine" = "no_medicine", "too_many_patients" = "too_many_patients", "no_doctor" = "no_doctor", "no_health_workers" = "no_health_workers", "other" = "other")
+    label = t("treatment_why_not")
+    when = treatment == "no"
+  }
+  field treatment_why_not_other {
+    type = string
+    label = t("treatment_why_not_other")
+    when = treatment_why_not == "other"
+  }
+  output {
+    visited_clinic: enum("yes" = "yes", "no" = "no")
+    days_before_visit: integer
+    go_soon: enum("yes" = "yes", "no" = "no")
+    why_not: enum("feeling_better" = "feeling_better", "skeptical_clinic" = "skeptical_clinic", "busy" = "busy", "transport" = "transport", "other" = "other")
+    other_why_not: string
+    when: enum("today" = "today", "tomorrow" = "tomorrow", "this_week" = "this_week", "other" = "other")
+    other_when: date
+    attendant: enum("doctor" = "doctor", "nurse" = "nurse", "chw" = "chw", "other" = "other", "no_one" = "no_one", "dont_know" = "dont_know")
+    other_attendant: string
+    treatment: enum("yes" = "yes", "no" = "no")
+    treatment_type: string
+    treatment_why_not: enum("no_medicine" = "no_medicine", "too_many_patients" = "too_many_patients", "no_doctor" = "no_doctor", "no_health_workers" = "no_health_workers", "other" = "other")
+    treatment_why_not_other: string
+  }
+}

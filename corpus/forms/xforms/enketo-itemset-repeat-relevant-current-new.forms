@@ -1,0 +1,38 @@
+// title: repeat-relative-current
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/itemset-repeat-relevant-current-new.xml
+// converted-from: XForms
+
+form enketo_itemset_repeat_relevant_current_new version = "1.0", title = "repeat-relative-current" {
+  text {
+    "rep.rep_2.crop": "Select"
+    "rep.rep_2.sel_a": "Verify"
+    "rep.rep_2.group.sel_b": "Verify"
+  }
+  group rep {
+    repeat rep_2 {
+      choice crop {
+        type = enum("banana" = "banana", "beans" = "beans", "cacao" = "cacao", "coffee" = "coffee")
+        label = t("rep.rep_2.crop")
+      }
+      field sel_a {
+        type = string
+        label = t("rep.rep_2.sel_a")
+        when = crop != ""
+      }
+      group group {
+        field sel_b {
+          type = string
+          label = t("rep.rep_2.group.sel_b")
+        }
+      }
+    }
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    rep.rep_2: array
+    instanceID: string
+  }
+}

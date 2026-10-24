@@ -1,0 +1,43 @@
+// title: readonly-invalid
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/readonly-invalid.xml
+// converted-from: XForms
+
+form enketo_readonly_invalid version = "1.0", title = "readonly-invalid" {
+  text {
+    "txt": "Type \"invalid\" to make question below invalid."
+    "n1": "The first note"
+    "n2": "The second note"
+  }
+  field txt {
+    type = string
+    label = t("txt")
+    default = "valid"
+  }
+  field n1 {
+    type = string
+    label = t("n1")
+    readonly = true
+    value = txt
+    validate {
+      custom = self != "invalid"
+    }
+  }
+  field n2 {
+    type = string
+    label = t("n2")
+    value = txt
+    validate {
+      custom = self != "invalid"
+    }
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    txt: string
+    n1: string
+    n2: string
+    instanceID: string
+  }
+}

@@ -1,0 +1,62 @@
+// title: dynamic-repeat-count
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-count.xml
+// converted-from: XForms
+
+form enketo_repeat_count version = "1.0", title = "dynamic-repeat-count" {
+  text {
+    "count_": "How many repeats?"
+    "rep": "Repeat with count"
+    "rep.rep_2.txt": "Enter text"
+    "rep.rep_2.num": "Enter number"
+    "sum_note": "Number of repeats present"
+    "txtsum_note": "Number text inputs present"
+  }
+  field count_ {
+    type = integer
+    label = t("count_")
+    default = 2
+  }
+  group rep {
+    label = t("rep")
+    repeat rep_2 {
+      field txt {
+        type = string
+        label = t("rep.rep_2.txt")
+      }
+      field num {
+        type = integer
+        label = t("rep.rep_2.num")
+        default = 5
+      }
+    }
+  }
+  field sum_note {
+    type = integer
+    label = t("sum_note")
+    readonly = true
+    value = count(rep)
+  }
+  field txtsum_note {
+    type = integer
+    label = t("txtsum_note")
+    readonly = true
+    value = count(rep.rep_2.txt)
+  }
+  field rep_count {
+    type = integer
+    readonly = true
+    value = count_
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    count_: integer
+    rep.rep_2: array
+    sum_note: integer
+    txtsum_note: integer
+    rep_count: integer
+    instanceID: string
+  }
+}

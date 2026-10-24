@@ -1,0 +1,39 @@
+// title: readonly
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/readonly.xml
+// converted-from: XForms
+
+form enketo_readonly version = "1.0", title = "readonly" {
+  text {
+    "a": "who?"
+    "b": "huh?"
+    "c": "what?"
+  }
+  field a {
+    type = string
+    label = t("a")
+    readonly = true
+    value = "martijn"
+  }
+  field b {
+    type = string
+    label = t("b")
+    readonly = true
+    default = "is"
+  }
+  field c {
+    type = string
+    label = t("c")
+    readonly = true
+    default = "nuts"
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    a: string
+    b: string
+    c: string
+    instanceID: string
+  }
+}

@@ -1,0 +1,26 @@
+// title: Setvalue xforms-value-changed in repeat
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/setvalue-repeat-value-changed.xml
+// converted-from: XForms
+
+form enketo_setvalue_repeat_value_changed version = "1.0", title = "Setvalue xforms-value-changed in repeat" {
+  text {
+    "person.person_2.dob": "Date of birth"
+    "person.person_2.age_note": "Age note"
+  }
+  group person {
+    repeat person_2 {
+      field dob {
+        type = string
+        label = t("person.person_2.dob")
+      }
+      field age_note {
+        type = string
+        label = t("person.person_2.age_note")
+        readonly = true
+      }
+    }
+  }
+  output {
+    person.person_2: array
+  }
+}

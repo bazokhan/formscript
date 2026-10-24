@@ -1,0 +1,70 @@
+// title: Registo
+// source: https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/fromcchq/Registo.xml
+// converted-from: XForms
+
+form vellum_cchq_Registo version = "1.0", title = "Registo" {
+  text {
+    "mother_name": "Name of mother?"
+    "mother_age": "Age of mother?"
+    "know_how_many_months_pregnant": "How many months pregnant?"
+    "how_many_months": "How many months pregnant?"
+    "since_menstrual_period": "How many months since last menstrual period?"
+    "household_id": "Create an identification number for the client."
+    "duplicated_identification_number": "This identification number is already used for another client. Please choose another identification number."
+  }
+  field mother_name {
+    type = string
+    label = t("mother_name")
+    required = true
+  }
+  field mother_age {
+    type = integer
+    label = t("mother_age")
+    validate {
+      custom = self >= 14 and self <= 74
+    }
+  }
+  choice know_how_many_months_pregnant {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("know_how_many_months_pregnant")
+  }
+  field how_many_months {
+    type = integer
+    label = t("how_many_months")
+    when = know_how_many_months_pregnant == "Y"
+    validate {
+      custom = self >= 1 and self <= 10
+    }
+  }
+  field since_menstrual_period {
+    type = integer
+    label = t("since_menstrual_period")
+    when = know_how_many_months_pregnant == "N"
+    validate {
+      custom = self >= 1 and self <= 10
+    }
+  }
+  field household_id {
+    type = integer
+    label = t("household_id")
+    validate {
+      custom = self > 0 and self <= 100
+    }
+  }
+  field duplicated_identification_number {
+    type = enum("OK" = "OK")
+    label = t("duplicated_identification_number")
+    validate {
+      custom = !(self == "OK")
+    }
+  }
+  output {
+    mother_name: string
+    mother_age: integer
+    know_how_many_months_pregnant: enum("Y" = "Yes", "N" = "No")
+    how_many_months: integer
+    since_menstrual_period: integer
+    household_id: integer
+    duplicated_identification_number: enum("OK" = "OK")
+  }
+}

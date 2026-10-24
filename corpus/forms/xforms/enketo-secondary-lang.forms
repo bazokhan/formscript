@@ -1,0 +1,16 @@
+// title: Form to test experimental lang attribute on secondary instances (for external CSV)
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/secondary-lang.xml
+// converted-from: XForms
+
+form enketo_secondary_lang version = "1.0", title = "Form to test experimental lang attribute on secondary instances (for external CSV)" {
+  text {
+    "one": "Kies"
+  }
+  field one {
+    type = string
+    label = t("one")
+  }
+  output {
+    one: string
+  }
+}

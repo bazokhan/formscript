@@ -1,0 +1,16 @@
+// title: radio
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/radio2.xml
+// converted-from: XForms
+
+form enketo_radio2 version = "1.0", title = "radio" {
+  text {
+    "a": "Select One"
+  }
+  choice a {
+    type = enum("0" = "Same Examiner", "1" = "Different Examiner")
+    label = t("a")
+  }
+  output {
+    a: enum("0" = "Same Examiner", "1" = "Different Examiner")
+  }
+}

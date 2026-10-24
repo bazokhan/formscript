@@ -1,0 +1,48 @@
+// title: outputs_in_repeats
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/outputs_in_repeats.xml
+// converted-from: XForms
+
+form enketo_outputs_in_repeats version = "1.0", title = "outputs_in_repeats" {
+  text {
+    "rep": "repeated group"
+    "rep.rep_2.name": "enter name"
+    "rep.rep_2.note": "your name is:"
+    "rep.rep_2.animal": ", please select an animal"
+    "rep.rep_2.color": "what is color of"
+    "rep.rep_2.animal2": ", please select another animal"
+  }
+  group rep {
+    label = t("rep")
+    repeat rep_2 {
+      field name {
+        type = string
+        label = t("rep.rep_2.name")
+      }
+      field note {
+        type = string
+        label = t("rep.rep_2.note")
+        readonly = true
+      }
+      choice animal {
+        type = enum("elephant" = "elephant", "cow" = "cow", "rabbit" = "rabbit")
+        label = t("rep.rep_2.animal")
+      }
+      field color {
+        type = string
+        label = t("rep.rep_2.color")
+      }
+      choice animal2 {
+        type = enum("elephant" = "elephant", "cow" = "cow", "rabbit" = "rabbit")
+        label = t("rep.rep_2.animal2")
+      }
+    }
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    rep.rep_2: array
+    instanceID: string
+  }
+}

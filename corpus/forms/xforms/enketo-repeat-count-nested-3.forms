@@ -1,0 +1,41 @@
+// title: Repeat count in nested repeats
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-count-nested-3.xml
+// converted-from: XForms
+
+form enketo_repeat_count_nested_3 version = "1.0", title = "Repeat count in nested repeats" {
+  text {
+    "number": "How many members stay in this household?"
+    "repeat_A.repeat_A_2.schools": "How many schools have you attended all your life?"
+    "repeat_A.repeat_A_2.repeat_B.repeat_B_2.name_school": "Enter name of school"
+  }
+  field number {
+    type = integer
+    label = t("number")
+  }
+  group repeat_A {
+    repeat repeat_A_2 {
+      field schools {
+        type = integer
+        label = t("repeat_A.repeat_A_2.schools")
+      }
+      group repeat_B {
+        repeat repeat_B_2 {
+          field name_school {
+            type = string
+            label = t("repeat_A.repeat_A_2.repeat_B.repeat_B_2.name_school")
+          }
+        }
+      }
+    }
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    number: integer
+    repeat_A.repeat_A_2.repeat_B.repeat_B_2: array
+    repeat_A.repeat_A_2: array
+    instanceID: string
+  }
+}

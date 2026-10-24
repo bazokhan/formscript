@@ -1,0 +1,21 @@
+// title: Repeat with defaults
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-default.xml
+// converted-from: XForms
+
+form enketo_repeat_default version = "1.0", title = "Repeat with defaults" {
+  text {
+    "rep.rep_2.num": "Enter a number"
+  }
+  group rep {
+    repeat rep_2 {
+      field num {
+        type = integer
+        label = t("rep.rep_2.num")
+        default = 5
+      }
+    }
+  }
+  output {
+    rep.rep_2: array
+  }
+}

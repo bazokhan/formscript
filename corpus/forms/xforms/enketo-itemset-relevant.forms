@@ -1,0 +1,47 @@
+// title: broken_repeat_example
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/itemset-relevant.xml
+// converted-from: XForms
+
+form enketo_itemset_relevant version = "1.0", title = "broken_repeat_example" {
+  text {
+    "organization": "Organization"
+    "m_gate": "Do you have member changes to report?"
+    "members": "Members"
+    "members.members_2.change_type": "Change type"
+    "members.members_2.member": "Member"
+  }
+  choice organization {
+    type = enum("00001" = "00001 - Organization A", "00002" = "00002 - Organization B")
+    label = t("organization")
+  }
+  choice m_gate {
+    type = enum("yes" = "Yes", "no" = "No")
+    label = t("m_gate")
+  }
+  group members {
+    label = t("members")
+    when = m_gate == "yes"
+    repeat members_2 {
+      when = m_gate == "yes"
+      choice change_type {
+        type = enum("add" = "Addition of trustee not previously listed", "correct" = "Correction of existing trustee listing", "delete" = "Deletion of existing trustee listing")
+        label = t("members.members_2.change_type")
+      }
+      field member {
+        type = string
+        label = t("members.members_2.member")
+        when = change_type == "correct" or change_type == "delete"
+      }
+    }
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    organization: enum("00001" = "00001 - Organization A", "00002" = "00002 - Organization B")
+    m_gate: enum("yes" = "Yes", "no" = "No")
+    members.members_2: array
+    instanceID: string
+  }
+}

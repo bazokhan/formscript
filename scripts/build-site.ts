@@ -12,6 +12,7 @@ import {
   type SpecEntry,
   countTests,
   countTestFiles,
+  countCorpusSources,
   readPackages,
   readSpecMap,
   readApiSurface,
@@ -45,6 +46,8 @@ const counts = {
   builtins: 0,
   revisionRows: 0,
   properties: 0,
+  corpusSources: 0,
+  xformsSources: 0,
   rows: { '18.1': 0, '18.2': 0, '18.3': 0, '18.4': 0, '18.5': 0 },
 };
 const searchIndex: SearchEntry[] = [];
@@ -60,6 +63,8 @@ function fill(text: string): string {
     .replace(/\{\{builtins\}\}/g, String(counts.builtins))
     .replace(/\{\{revisionRows\}\}/g, String(counts.revisionRows))
     .replace(/\{\{properties\}\}/g, String(counts.properties))
+    .replace(/\{\{corpusSources\}\}/g, String(counts.corpusSources))
+    .replace(/\{\{xformsSources\}\}/g, String(counts.xformsSources))
     .replace(/\{\{rows(18\.\d)\}\}/g, (_match, section: string) => String(counts.rows[section as keyof typeof counts.rows]));
 }
 
@@ -1136,6 +1141,29 @@ function corpusPage(): Page {
   };
 }
 
+/**
+ * The second corpus page — XForms, the generality probe.
+ *
+ * The first corpus asked what FormScript cannot say about FHIR. This one
+ * asks the same question of a different source language, and says plainly
+ * that it is a probe rather than a census.
+ */
+function xformsCorpusPage(): Page {
+  const path = join(ROOT, 'corpus', 'reports', 'xforms-report.md');
+  if (!existsSync(path)) {
+    throw new Error('the XForms corpus report is missing; run `npm run corpus:xreport`');
+  }
+  const markdown = readFileSync(path, 'utf8');
+  return {
+    slug: '/reference/corpus/xforms/',
+    title: 'The second corpus: XForms — FormScript reference',
+    description:
+      'Real XForms from Enketo, Dimagi Vellum and ODK, converted to FormScript and checked: the rejects, the gaps, and where a language built for FHIR stops.',
+    html: render(markdown),
+    group: 'reference',
+  };
+}
+
 function main(): void {
   rmSync(OUT, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
@@ -1173,6 +1201,8 @@ function main(): void {
   counts.builtins = BUILTIN_NAMES.length;
   counts.revisionRows = countRevisionRows(join(ROOT, 'FormScript-Language-Specification.md'));
   counts.properties = propertiesFor(join(ROOT, 'FormScript-Language-Specification.md')).length;
+  counts.corpusSources = countCorpusSources(ROOT, 'fhir');
+  counts.xformsSources = countCorpusSources(ROOT, 'xforms');
 
   const pages: Page[] = [];
   pages.push(productHome());
@@ -1210,6 +1240,7 @@ function main(): void {
   pages.push(packageIndex(packages));
   pages.push(specPage(spec.entries));
   pages.push(corpusPage());
+  pages.push(xformsCorpusPage());
   for (const info of packages) {
     pages.push(packagePage(info, readApiSurface(join(ROOT, 'packages', info.directory, 'src'))));
   }

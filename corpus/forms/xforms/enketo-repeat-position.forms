@@ -1,0 +1,33 @@
+// title: RepeatGroupTest
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-position.xml
+// converted-from: XForms
+
+form enketo_repeat_position version = "1.0", title = "RepeatGroupTest" {
+  text {
+    "P.P_2.pos_note": "position(..) ="
+    "P.cnt": "number of repeats:"
+  }
+  group P {
+    repeat P_2 {
+      field pos_note {
+        type = string
+        label = t("P.P_2.pos_note")
+        readonly = true
+      }
+    }
+    field cnt {
+      type = integer
+      label = t("P.cnt")
+      readonly = true
+      value = count(P)
+    }
+  }
+  field pos {
+    type = string
+  }
+  output {
+    P.P_2: array
+    P.cnt: integer
+    pos: string
+  }
+}

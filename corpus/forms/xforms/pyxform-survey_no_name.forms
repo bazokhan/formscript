@@ -1,0 +1,16 @@
+// title: survey_no_name
+// source: https://raw.githubusercontent.com/XLSForm/pyxform/5f5f683069b65296f0535c2d645cec69a1b1b185/tests/test_expected_output/survey_no_name.xml
+// converted-from: XForms
+
+form pyxform_survey_no_name version = "1.0", title = "survey_no_name" {
+  text {
+    "state": "The State"
+  }
+  field state {
+    type = string
+    label = t("state")
+  }
+  output {
+    state: string
+  }
+}

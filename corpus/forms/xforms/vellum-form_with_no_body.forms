@@ -1,0 +1,8 @@
+// title: New Form
+// source: https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/form_with_no_body.xml
+// converted-from: XForms
+
+form vellum_form_with_no_body version = "1.0", title = "New Form" {
+  output {
+  }
+}

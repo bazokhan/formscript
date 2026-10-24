@@ -1,0 +1,46 @@
+// title: Dynamic Defaults Coded in XForm
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/preload-input.xml
+// converted-from: XForms
+
+form enketo_preload_input version = "1.0", title = "Dynamic Defaults Coded in XForm" {
+  text {
+    "one": "Enter text"
+    "two": "Enter text"
+    "three": "Enter text"
+    "four": "Enter text"
+    "five": "Enter text"
+    "six": "Enter text"
+  }
+  field one {
+    type = datetime
+    label = t("one")
+  }
+  field two {
+    type = datetime
+    label = t("two")
+  }
+  field three {
+    type = date
+    label = t("three")
+  }
+  field four {
+    type = date
+    label = t("four")
+  }
+  field five {
+    type = string
+    label = t("five")
+  }
+  field six {
+    type = string
+    label = t("six")
+  }
+  output {
+    one: datetime
+    two: datetime
+    three: date
+    four: date
+    five: string
+    six: string
+  }
+}

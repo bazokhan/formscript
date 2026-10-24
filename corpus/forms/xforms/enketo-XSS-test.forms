@@ -1,0 +1,22 @@
+// title: test_title2
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/XSS-test.xml
+// converted-from: XForms
+
+form enketo_XSS_test version = "1.0", title = "test_title2" {
+  text {
+    "fname": "What is the first name?"
+  }
+  field fname {
+    type = string
+    label = t("fname")
+    default = "<img src=x onerror=alert(window.origin)>"
+    required = true
+  }
+  field instanceName {
+    type = string
+  }
+  output {
+    fname: string
+    instanceName: string
+  }
+}

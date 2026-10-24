@@ -1,0 +1,36 @@
+// title: Triple nested repeats
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/nested_repeats_triple.xml
+// converted-from: XForms
+
+form enketo_nested_repeats_triple version = "1.0", title = "Triple nested repeats" {
+  text {
+    "outer": "Outer"
+    "outer.outer_2.inner": "Inner"
+    "outer.outer_2.inner.inner_2.third": "Third"
+    "outer.outer_2.inner.inner_2.third.third_2.value": "Question"
+  }
+  group outer {
+    label = t("outer")
+    repeat outer_2 {
+      group inner {
+        label = t("outer.outer_2.inner")
+        repeat inner_2 {
+          group third {
+            label = t("outer.outer_2.inner.inner_2.third")
+            repeat third_2 {
+              field value {
+                type = string
+                label = t("outer.outer_2.inner.inner_2.third.third_2.value")
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  output {
+    outer.outer_2.inner.inner_2.third.third_2: array
+    outer.outer_2.inner.inner_2: array
+    outer.outer_2: array
+  }
+}

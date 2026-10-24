@@ -1,0 +1,31 @@
+// title: issue208
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/issue208.xml
+// converted-from: XForms
+
+form enketo_issue208 version = "1.0", title = "issue208" {
+  text {
+    "rep.rep_2.nodeA": "Select"
+    "rep.rep_2.nodeB": "Select"
+  }
+  group rep {
+    repeat rep_2 {
+      choice nodeA {
+        type = enum("yes" = "yes", "no" = "no", "dkrf" = "dkrf")
+        label = t("rep.rep_2.nodeA")
+      }
+      choice nodeB {
+        type = enum("yes" = "yes", "no" = "no", "dkrf" = "dkrf")
+        label = t("rep.rep_2.nodeB")
+        when = nodeA == "yes"
+      }
+    }
+  }
+  field uuid {
+    type = string
+    value = "06b37a5069414b1b98cdd92155f6a793"
+  }
+  output {
+    rep.rep_2: array
+    uuid: string
+  }
+}

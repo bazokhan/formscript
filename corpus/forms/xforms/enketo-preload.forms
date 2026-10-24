@@ -1,0 +1,66 @@
+// title: Meta Data
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/preload.xml
+// converted-from: XForms
+
+form enketo_preload version = "1.0", title = "Meta Data" {
+  text {
+    "start_note": "start:"
+    "end_note": "end:"
+    "today_note": "today:"
+    "deviceid_note": "deviceid:"
+    "subscriberid_note": "subscriberid:"
+    "imei_note": "imei:"
+    "phonenumber_note": "phonenumber:"
+    "username_note": "username:"
+  }
+  field start_note {
+    type = string
+    label = t("start_note")
+    readonly = true
+  }
+  field end_note {
+    type = string
+    label = t("end_note")
+    readonly = true
+  }
+  field today_note {
+    type = string
+    label = t("today_note")
+    readonly = true
+  }
+  field deviceid_note {
+    type = string
+    label = t("deviceid_note")
+    readonly = true
+  }
+  field subscriberid_note {
+    type = string
+    label = t("subscriberid_note")
+    readonly = true
+  }
+  field imei_note {
+    type = string
+    label = t("imei_note")
+    readonly = true
+  }
+  field phonenumber_note {
+    type = string
+    label = t("phonenumber_note")
+    readonly = true
+  }
+  field username_note {
+    type = string
+    label = t("username_note")
+    readonly = true
+  }
+  output {
+    start_note: string
+    end_note: string
+    today_note: string
+    deviceid_note: string
+    subscriberid_note: string
+    imei_note: string
+    phonenumber_note: string
+    username_note: string
+  }
+}

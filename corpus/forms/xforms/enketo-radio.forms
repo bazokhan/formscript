@@ -1,0 +1,21 @@
+// title: radio
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/radio.xml
+// converted-from: XForms
+
+form enketo_radio version = "1.0", title = "radio" {
+  text {
+    "settlement_name": "Settlement"
+  }
+  field settlement_name {
+    type = string
+    label = t("settlement_name")
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    settlement_name: string
+    instanceID: string
+  }
+}

@@ -1,0 +1,8 @@
+// title: A Demo Form
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/range.xml
+// converted-from: XForms
+
+form enketo_range version = "1.0", title = "A Demo Form" {
+  output {
+  }
+}

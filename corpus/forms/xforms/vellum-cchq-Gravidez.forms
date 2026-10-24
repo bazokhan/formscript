@@ -1,0 +1,212 @@
+// title: Safe Pregnancy Form
+// source: https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/fromcchq/Gravidez.xml
+// converted-from: XForms
+
+form vellum_cchq_Gravidez version = "1.0", title = "Safe Pregnancy Form" {
+  text {
+    "bleeding_sign": "Bleeding?"
+    "pain_sign": "Pain (abdominal)?"
+    "fever_sign": "Fever?"
+    "fits_convulsions": "Convulsions/fits?"
+    "baby_not_moving": "Baby moving?"
+    "swelling": "Swelling?"
+    "dark_urine": "Dark urine or burning sensation?"
+    "underweight": "Underweight?"
+    "sadness": "Feeling sad?"
+    "antenatal_4_card": "Pre-natal card?"
+    "due_for_antenatal_visit": "Due for antenatal visit?"
+    "plan": "Birth preparation plan?"
+    "birth_attendant": "Skilled birth attendant?"
+    "iron_folic": "Takes iron and folic acid?"
+    "counsel_nutrition": "Nutrition and additional meal?"
+    "additional_rest": "Rest everyday?"
+    "started_tetanus": "Started tetanus immunization?"
+    "second_tetanus": "Complete tetanus immunization?"
+    "mosquito_net": "Mosquito net?"
+    "deworming": "Taken deworming tablet?"
+    "counsel_hiv": "HIV Prevention?"
+    "tested_hiv": "Tested for HIV?"
+    "tested_stds": "Tested for sexually transmitted diseases?"
+    "blood_pressure": "Tested for BP?"
+    "vitamin_a": "Vitamin A?"
+    "breastfeeding": "Counseled on early breastfeeding?"
+    "know_danger_signs": "Reviewed danger signs for mothers/newborns?"
+    "activities_positions": "Importance of activities and positions?"
+    "personal_hygiene": "Personal hygiene?"
+  }
+  choice bleeding_sign {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("bleeding_sign")
+  }
+  choice pain_sign {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("pain_sign")
+    when = bleeding_sign == "N"
+  }
+  choice fever_sign {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("fever_sign")
+    when = bleeding_sign == "N" and pain_sign == "N"
+  }
+  choice fits_convulsions {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("fits_convulsions")
+    when = bleeding_sign == "N" and fever_sign == "N" and pain_sign == "N"
+  }
+  choice baby_not_moving {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("baby_not_moving")
+    when = bleeding_sign == "N" and fever_sign == "N" and fits_convulsions == "N" and pain_sign == "N"
+  }
+  choice swelling {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("swelling")
+    when = bleeding_sign == "N" and fever_sign == "N" and fits_convulsions == "N" and baby_not_moving == "Y" and pain_sign == "N"
+  }
+  choice dark_urine {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("dark_urine")
+    when = bleeding_sign == "N" and fever_sign == "N" and fits_convulsions == "N" and baby_not_moving == "Y" and pain_sign == "N"
+  }
+  choice underweight {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("underweight")
+    when = bleeding_sign == "N" and fever_sign == "N" and fits_convulsions == "N" and baby_not_moving == "Y" and pain_sign == "N"
+  }
+  choice sadness {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("sadness")
+    when = bleeding_sign == "N" and fever_sign == "N" and fits_convulsions == "N" and baby_not_moving == "Y" and pain_sign == "N"
+  }
+  choice antenatal_4_card {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("antenatal_4_card")
+    when = bleeding_sign == "N" and fever_sign == "N" and fits_convulsions == "N" and baby_not_moving == "Y" and pain_sign == "N"
+  }
+  choice due_for_antenatal_visit {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("due_for_antenatal_visit")
+    when = antenatal_4_card == "Y"
+  }
+  choice plan {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("plan")
+    when = bleeding_sign == "N" and fever_sign == "N" and fits_convulsions == "N" and baby_not_moving == "Y" and pain_sign == "N"
+  }
+  choice birth_attendant {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("birth_attendant")
+    when = bleeding_sign == "N" and fever_sign == "N" and fits_convulsions == "N" and baby_not_moving == "Y" and pain_sign == "N"
+  }
+  choice iron_folic {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("iron_folic")
+    when = bleeding_sign == "N" and fever_sign == "N" and fits_convulsions == "N" and baby_not_moving == "Y" and pain_sign == "N"
+  }
+  choice counsel_nutrition {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("counsel_nutrition")
+    when = bleeding_sign == "N" and fever_sign == "N" and fits_convulsions == "N" and baby_not_moving == "Y" and pain_sign == "N"
+  }
+  choice additional_rest {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("additional_rest")
+    when = bleeding_sign == "N" and fever_sign == "N" and fits_convulsions == "N" and baby_not_moving == "Y" and pain_sign == "N"
+  }
+  choice started_tetanus {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("started_tetanus")
+    when = bleeding_sign == "N" and fever_sign == "N" and fits_convulsions == "N" and baby_not_moving == "Y" and pain_sign == "N"
+  }
+  choice second_tetanus {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("second_tetanus")
+    when = bleeding_sign == "N" and fever_sign == "N" and fits_convulsions == "N" and baby_not_moving == "Y" and pain_sign == "N"
+  }
+  choice mosquito_net {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("mosquito_net")
+    when = bleeding_sign == "N" and fever_sign == "N" and fits_convulsions == "N" and baby_not_moving == "Y" and pain_sign == "N"
+  }
+  choice deworming {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("deworming")
+    when = bleeding_sign == "N" and fever_sign == "N" and fits_convulsions == "N" and baby_not_moving == "Y" and pain_sign == "N"
+  }
+  choice counsel_hiv {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("counsel_hiv")
+    when = bleeding_sign == "N" and fever_sign == "N" and fits_convulsions == "N" and baby_not_moving == "Y" and pain_sign == "N"
+  }
+  choice tested_hiv {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("tested_hiv")
+    when = bleeding_sign == "N" and fever_sign == "N" and fits_convulsions == "N" and baby_not_moving == "Y" and pain_sign == "N"
+  }
+  choice tested_stds {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("tested_stds")
+    when = bleeding_sign == "N" and fever_sign == "N" and fits_convulsions == "N" and baby_not_moving == "Y" and pain_sign == "N"
+  }
+  choice blood_pressure {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("blood_pressure")
+    when = bleeding_sign == "N" and fever_sign == "N" and fits_convulsions == "N" and baby_not_moving == "Y" and pain_sign == "N"
+  }
+  choice vitamin_a {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("vitamin_a")
+    when = bleeding_sign == "N" and fever_sign == "N" and fits_convulsions == "N" and baby_not_moving == "Y" and pain_sign == "N"
+  }
+  choice breastfeeding {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("breastfeeding")
+    when = bleeding_sign == "N" and fever_sign == "N" and fits_convulsions == "N" and baby_not_moving == "Y" and pain_sign == "N"
+  }
+  choice know_danger_signs {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("know_danger_signs")
+    when = bleeding_sign == "N" and fever_sign == "N" and fits_convulsions == "N" and baby_not_moving == "Y" and pain_sign == "N"
+  }
+  choice activities_positions {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("activities_positions")
+    when = bleeding_sign == "N" and fever_sign == "N" and fits_convulsions == "N" and baby_not_moving == "Y" and pain_sign == "N"
+  }
+  choice personal_hygiene {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("personal_hygiene")
+    when = bleeding_sign == "N" and pain_sign == "N" and fever_sign == "N" and fits_convulsions == "N" and baby_not_moving == "Y"
+  }
+  output {
+    bleeding_sign: enum("Y" = "Yes", "N" = "No")
+    pain_sign: enum("Y" = "Yes", "N" = "No")
+    fever_sign: enum("Y" = "Yes", "N" = "No")
+    fits_convulsions: enum("Y" = "Yes", "N" = "No")
+    baby_not_moving: enum("Y" = "Yes", "N" = "No")
+    swelling: enum("Y" = "Yes", "N" = "No")
+    dark_urine: enum("Y" = "Yes", "N" = "No")
+    underweight: enum("Y" = "Yes", "N" = "No")
+    sadness: enum("Y" = "Yes", "N" = "No")
+    antenatal_4_card: enum("Y" = "Yes", "N" = "No")
+    due_for_antenatal_visit: enum("Y" = "Yes", "N" = "No")
+    plan: enum("Y" = "Yes", "N" = "No")
+    birth_attendant: enum("Y" = "Yes", "N" = "No")
+    iron_folic: enum("Y" = "Yes", "N" = "No")
+    counsel_nutrition: enum("Y" = "Yes", "N" = "No")
+    additional_rest: enum("Y" = "Yes", "N" = "No")
+    started_tetanus: enum("Y" = "Yes", "N" = "No")
+    second_tetanus: enum("Y" = "Yes", "N" = "No")
+    mosquito_net: enum("Y" = "Yes", "N" = "No")
+    deworming: enum("Y" = "Yes", "N" = "No")
+    counsel_hiv: enum("Y" = "Yes", "N" = "No")
+    tested_hiv: enum("Y" = "Yes", "N" = "No")
+    tested_stds: enum("Y" = "Yes", "N" = "No")
+    blood_pressure: enum("Y" = "Yes", "N" = "No")
+    vitamin_a: enum("Y" = "Yes", "N" = "No")
+    breastfeeding: enum("Y" = "Yes", "N" = "No")
+    know_danger_signs: enum("Y" = "Yes", "N" = "No")
+    activities_positions: enum("Y" = "Yes", "N" = "No")
+    personal_hygiene: enum("Y" = "Yes", "N" = "No")
+  }
+}

@@ -1,0 +1,288 @@
+// title: Spec test
+// source: https://raw.githubusercontent.com/XLSForm/pyxform/5f5f683069b65296f0535c2d645cec69a1b1b185/tests/test_expected_output/xlsform_spec_test.xml
+// converted-from: XForms
+
+form pyxform_xlsform_spec_test version = "1.0", title = "Spec test" {
+  text {
+    "skip_to_end": "-"
+    "everything.my_name": "-"
+    "everything.invalid_variable": "-"
+    "everything.address": "-"
+    "everything.email_note": "-"
+    "everything.number_label": "-"
+    "everything.text_image_audio_video_test": "-"
+    "everything.display_image_test": "jr://images/img_test.jpg"
+    "everything.autocomplete_test": "-"
+    "everything.autocomplete_chars_test": "-"
+    "everything.a_integer": "-"
+    "everything.a_decimal": "-"
+    "everything.repeat_test": "-"
+    "everything.repeat_test.repeat_test_2.group_test.required_text": "-"
+    "everything.repeat_test.repeat_test_2.group_test.select_multiple_test": "-"
+    "everything.repeat_test.repeat_test_2.labeled_select_group": "-"
+    "everything.repeat_test.repeat_test_2.labeled_select_group.label_test": "-"
+    "everything.repeat_test.repeat_test_2.labeled_select_group.list_nolabel_test": "-"
+    "everything.repeat_test.repeat_test_2.name.table_list_question": "-"
+    "everything.repeat_test.repeat_test_2.compact_test": "-"
+    "everything.repeat_test.repeat_test_2.compact_2_test": "-"
+    "everything.date_test": "-"
+    "everything.time_test": "-"
+    "everything.datetime_test": "-"
+    "everything.geopoint_test": "-"
+    "everything.barcode_test": "-"
+    "everything.image_test": "-"
+    "everything.audio_test": "-"
+    "everything.video_test": "-"
+    "everything.note_test": "-"
+    "everything.calculate_test_output": "-"
+    "everything.start_test_output": "-"
+    "everything.end_test_output": "-"
+    "everything.today_test_output": "-"
+    "everything.deviceid_test_output": "-"
+    "everything.uri_deviceid_test_output": "-"
+    "everything.phonenumber_test_output": "-"
+    "everything._1": "-"
+    "everything.FALSE": "-"
+    "launch": "-"
+  }
+  field skip_to_end {
+    type = string
+    label = t("skip_to_end")
+  }
+  group everything {
+    when = !(skip_to_end == "yes")
+    field my_name {
+      type = string
+      label = t("everything.my_name")
+    }
+    field invalid_variable {
+      type = string
+      label = t("everything.invalid_variable")
+      readonly = true
+    }
+    field address {
+      type = string
+      label = t("everything.address")
+    }
+    field email_note {
+      type = string
+      label = t("everything.email_note")
+      readonly = true
+    }
+    field number_label {
+      type = string
+      label = t("everything.number_label")
+      readonly = true
+    }
+    field text_image_audio_video_test {
+      type = string
+      label = t("everything.text_image_audio_video_test")
+    }
+    field display_image_test {
+      type = string
+      label = t("everything.display_image_test")
+      readonly = true
+    }
+    field autocomplete_test {
+      type = string
+      label = t("everything.autocomplete_test")
+    }
+    field autocomplete_chars_test {
+      type = string
+      label = t("everything.autocomplete_chars_test")
+    }
+    field a_integer {
+      type = integer
+      label = t("everything.a_integer")
+    }
+    field a_decimal {
+      type = number
+      label = t("everything.a_decimal")
+      validate {
+        custom = self <= a_integer
+      }
+    }
+    group repeat_test {
+      label = t("everything.repeat_test")
+      repeat repeat_test_2 {
+        group group_test {
+          field required_text {
+            type = string
+            label = t("everything.repeat_test.repeat_test_2.group_test.required_text")
+            required = true
+          }
+          field select_multiple_test {
+            type = array(0..100) of string
+            label = t("everything.repeat_test.repeat_test_2.group_test.select_multiple_test")
+            validate {
+              custom = !(any(answer in select_multiple_test, answer == "yes") and any(answer in select_multiple_test, answer == "no"))
+            }
+          }
+        }
+        group labeled_select_group {
+          label = t("everything.repeat_test.repeat_test_2.labeled_select_group")
+          field label_test {
+            type = string
+            label = t("everything.repeat_test.repeat_test_2.labeled_select_group.label_test")
+          }
+          field list_nolabel_test {
+            type = string
+            label = t("everything.repeat_test.repeat_test_2.labeled_select_group.list_nolabel_test")
+            required = true
+          }
+        }
+        group name {
+          field reserved_name_for_field_list_labels_25 {
+            type = string
+          }
+          field table_list_question {
+            type = string
+            label = t("everything.repeat_test.repeat_test_2.name.table_list_question")
+          }
+        }
+        field compact_test {
+          type = string
+          label = t("everything.repeat_test.repeat_test_2.compact_test")
+        }
+        field compact_2_test {
+          type = string
+          label = t("everything.repeat_test.repeat_test_2.compact_2_test")
+        }
+      }
+    }
+    field date_test {
+      type = date
+      label = t("everything.date_test")
+    }
+    field time_test {
+      type = string
+      label = t("everything.time_test")
+    }
+    field datetime_test {
+      type = datetime
+      label = t("everything.datetime_test")
+    }
+    field geopoint_test {
+      type = geo
+      label = t("everything.geopoint_test")
+    }
+    field barcode_test {
+      type = string
+      label = t("everything.barcode_test")
+    }
+    field image_test {
+      type = file("application/octet-stream")
+      label = t("everything.image_test")
+    }
+    field audio_test {
+      type = file("application/octet-stream")
+      label = t("everything.audio_test")
+    }
+    field video_test {
+      type = file("application/octet-stream")
+      label = t("everything.video_test")
+    }
+    field note_test {
+      type = string
+      label = t("everything.note_test")
+      readonly = true
+    }
+    field calculate_test_output {
+      type = string
+      label = t("everything.calculate_test_output")
+      readonly = true
+    }
+    field start_test_output {
+      type = string
+      label = t("everything.start_test_output")
+      readonly = true
+    }
+    field end_test_output {
+      type = string
+      label = t("everything.end_test_output")
+      readonly = true
+    }
+    field today_test_output {
+      type = string
+      label = t("everything.today_test_output")
+      readonly = true
+    }
+    field deviceid_test_output {
+      type = string
+      label = t("everything.deviceid_test_output")
+      readonly = true
+    }
+    field uri_deviceid_test_output {
+      type = string
+      label = t("everything.uri_deviceid_test_output")
+      readonly = true
+    }
+    field phonenumber_test_output {
+      type = string
+      label = t("everything.phonenumber_test_output")
+      readonly = true
+    }
+    field _1 {
+      type = string
+      label = t("everything._1")
+    }
+    field FALSE {
+      type = string
+      label = t("everything.FALSE")
+    }
+  }
+  field launch {
+    type = integer
+    label = t("launch")
+  }
+  field repeat_test_count {
+    type = integer
+    readonly = true
+    value = 2
+  }
+  field calculate_test {
+    type = integer
+    value = 2 + 2
+  }
+  field instanceName {
+    type = string
+    value = everything.my_name
+  }
+  output {
+    skip_to_end: string
+    everything.my_name: string
+    everything.invalid_variable: string
+    everything.address: string
+    everything.email_note: string
+    everything.number_label: string
+    everything.text_image_audio_video_test: string
+    everything.display_image_test: string
+    everything.autocomplete_test: string
+    everything.autocomplete_chars_test: string
+    everything.a_integer: integer
+    everything.a_decimal: number
+    everything.repeat_test.repeat_test_2: array
+    everything.date_test: date
+    everything.time_test: string
+    everything.datetime_test: datetime
+    everything.geopoint_test: geo
+    everything.barcode_test: string
+    everything.image_test: file("application/octet-stream")
+    everything.audio_test: file("application/octet-stream")
+    everything.video_test: file("application/octet-stream")
+    everything.note_test: string
+    everything.calculate_test_output: string
+    everything.start_test_output: string
+    everything.end_test_output: string
+    everything.today_test_output: string
+    everything.deviceid_test_output: string
+    everything.uri_deviceid_test_output: string
+    everything.phonenumber_test_output: string
+    everything._1: string
+    everything.FALSE: string
+    launch: integer
+    repeat_test_count: integer
+    calculate_test: integer
+    instanceName: string
+  }
+}

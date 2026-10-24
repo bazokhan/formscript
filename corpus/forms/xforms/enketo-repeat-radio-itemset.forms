@@ -1,0 +1,22 @@
+// title: OC-14174 Form
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-radio-itemset.xml
+// converted-from: XForms
+
+form enketo_repeat_radio_itemset version = "1.0", title = "OC-14174 Form" {
+  text {
+    "rep": "Repeat As Needed"
+    "rep.rep_2.sel": "Select"
+  }
+  group rep {
+    label = t("rep")
+    repeat rep_2 {
+      field sel {
+        type = string
+        label = t("rep.rep_2.sel")
+      }
+    }
+  }
+  output {
+    rep.rep_2: array
+  }
+}

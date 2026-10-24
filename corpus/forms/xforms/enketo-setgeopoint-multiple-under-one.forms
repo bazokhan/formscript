@@ -1,0 +1,26 @@
+// title: when-setgeopoint
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/setgeopoint-multiple-under-one.xml
+// converted-from: XForms
+
+form enketo_setgeopoint_multiple_under_one version = "1.0", title = "when-setgeopoint" {
+  text {
+    "a": "Enter text"
+    "d": "Some text"
+  }
+  field a {
+    type = string
+    label = t("a")
+  }
+  field c {
+    type = string
+  }
+  field d {
+    type = string
+    label = t("d")
+  }
+  output {
+    a: string
+    c: string
+    d: string
+  }
+}

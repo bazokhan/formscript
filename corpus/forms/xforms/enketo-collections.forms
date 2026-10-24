@@ -1,0 +1,68 @@
+// title: collections
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/collections.xml
+// converted-from: XForms
+
+form enketo_collections version = "1.0", title = "collections" {
+  text {
+    "initial_default": "initial-default"
+    "rep": "rep"
+    "rep.rep_2.rep_first_load": "rep-first-load"
+    "rep.rep_2.new_rep": "new-rep"
+    "rep.rep_2.rep_val": "rep-val"
+    "rep.rep_2.rep_val_changed": "rep-val-changed"
+    "rep.rep_2.rep2": "rep"
+    "rep.rep_2.rep2.rep2_2.rep2_input": "rep/rep-2"
+    "val": "val"
+    "val_changed": "val-changed"
+  }
+  field initial_default {
+    type = string
+    label = t("initial_default")
+    default = "initial default"
+  }
+  group rep {
+    label = t("rep")
+    repeat rep_2 {
+      field rep_first_load {
+        type = string
+        label = t("rep.rep_2.rep_first_load")
+      }
+      field new_rep {
+        type = string
+        label = t("rep.rep_2.new_rep")
+      }
+      field rep_val {
+        type = integer
+        label = t("rep.rep_2.rep_val")
+      }
+      field rep_val_changed {
+        type = string
+        label = t("rep.rep_2.rep_val_changed")
+      }
+      group rep2 {
+        label = t("rep.rep_2.rep2")
+        repeat rep2_2 {
+          field rep2_input {
+            type = integer
+            label = t("rep.rep_2.rep2.rep2_2.rep2_input")
+          }
+        }
+      }
+    }
+  }
+  field val {
+    type = integer
+    label = t("val")
+  }
+  field val_changed {
+    type = string
+    label = t("val_changed")
+  }
+  output {
+    initial_default: string
+    rep.rep_2.rep2.rep2_2: array
+    rep.rep_2: array
+    val: integer
+    val_changed: string
+  }
+}

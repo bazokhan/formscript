@@ -1,0 +1,32 @@
+// title: autocomplete in repeat
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-autocomplete.xml
+// converted-from: XForms
+
+form enketo_repeat_autocomplete version = "1.0", title = "autocomplete in repeat" {
+  text {
+    "rep.rep_2.s1": "Enter first letter"
+    "rep.rep_2.r1": "Select"
+  }
+  group rep {
+    repeat rep_2 {
+      field s1 {
+        type = string
+        label = t("rep.rep_2.s1")
+        required = true
+      }
+      field r1 {
+        type = string
+        label = t("rep.rep_2.r1")
+        required = true
+      }
+    }
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    rep.rep_2: array
+    instanceID: string
+  }
+}

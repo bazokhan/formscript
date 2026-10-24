@@ -1,0 +1,29 @@
+// title: jr_choice_name in repeats groups
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/jr-choice-name-repeats.xml
+// converted-from: XForms
+
+form enketo_jr_choice_name_repeats version = "1.0", title = "jr_choice_name in repeats groups" {
+  text {
+    "r1.r1_2.province_name": "Province"
+    "r1.r1_2.county_name": "Counties in"
+  }
+  group r1 {
+    repeat r1_2 {
+      choice province_name {
+        type = enum("Central" = "Central")
+        label = t("r1.r1_2.province_name")
+      }
+      field county_name {
+        type = string
+        label = t("r1.r1_2.county_name")
+      }
+    }
+  }
+  field province_label {
+    type = string
+  }
+  output {
+    r1.r1_2: array
+    province_label: string
+  }
+}

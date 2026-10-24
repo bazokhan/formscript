@@ -1,0 +1,215 @@
+// title: safe mothers
+// source: https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/fromcchq/Register%20a%20pregnancy.xml
+// converted-from: XForms
+
+form vellum_cchq_Register_a_pregnancy version = "1.0", title = "safe mothers" {
+  text {
+    "mother_name": "Jina la mama"
+    "household": "Namba ya Kaya"
+    "mother_age": "Umri wa mama"
+    "mother_education": "Elimu ya mama"
+    "mother_height": "Kimo cha Mama ni juu ya au chini ya 150 cm?"
+    "partner_name": "Jina la mume/mwenzi"
+    "partner_age": "Umri wa mume/mwenzi"
+    "partner_education": "Elimu ya mume/mwenzi"
+    "months_pregnant": "Je, una mimba ya miezi mingapi?"
+    "previous_pregnancies": "Je, hii mimba ni ya ngapi?"
+    "previous_deliveries": "Je, umezaa mara ngapi?"
+    "previous_terminations": "Je, mimba ngapi zilizoharibika?"
+    "children": "Je, una watoto wangapi walio hai?"
+    "previous_newborn_death": "Je, ulishawahi kupoteza mtoto ndani ya wiki 1 baada ya kujifungua?"
+    "over_10_years": "Je, imepita miaka 10 toka upate mimba ya mwisho?"
+    "previous_csection": "Je, ulijifungua kwa kupasuliwa au kwa vifaa maalum?"
+    "previous_bleeding": "Je, ulihitaji msaada kutoka kwa wataalam ilikuzuia damu istoke baada ya kujifungua?"
+    "heart_problems": "Una ungonjwa wa shinikizo la juu la damu [BP]?"
+    "diabetes": "Je, una kisukari?"
+    "hip_problems": "Je, una kilema cha nyonga?"
+    "hiv_test": "Je, umekwishawahi kupima Virus vya Ukimwi ndani ya miezi 12?"
+    "hiv_willing": "Je,ungependa kuniaambia majibu yako?"
+    "hiv_result": "Je, majibu ya vipimo hivyo yalikuwaje?"
+    "syphilis_test": "Je, umekwishawahi kupima Kaswende ndani ya miezi 12?"
+    "syphilis_willing": "Je, ungependa kuniaambia majibu yako?"
+    "syphilis_result": "Je, majibu ya vipimo hivyo yalikuwaje?"
+    "more_details": "Kuna mambo mengine uliyoyaona kwa mama huyu?"
+  }
+  field mother_name {
+    type = string
+    label = t("mother_name")
+    required = true
+  }
+  field household {
+    type = integer
+    label = t("household")
+    validate {
+      custom = self > 0 and self <= 200
+    }
+  }
+  field mother_age {
+    type = integer
+    label = t("mother_age")
+    validate {
+      custom = self >= 14 and self <= 60
+    }
+  }
+  field mother_education {
+    type = enum("1" = "1", "2" = "2", "3" = "3", "4" = "4", "5" = "5", "6" = "6", "7" = "7", "0" = "0", "more" = "more")
+    label = t("mother_education")
+    required = true
+  }
+  field mother_height {
+    type = enum("over_150" = "over_150", "under_150" = "under_150")
+    label = t("mother_height")
+    required = true
+  }
+  field partner_name {
+    type = string
+    label = t("partner_name")
+  }
+  field partner_age {
+    type = integer
+    label = t("partner_age")
+    validate {
+      custom = self >= 14 and self <= 70
+    }
+  }
+  choice partner_education {
+    type = enum("1" = "1", "2" = "2", "3" = "3", "4" = "4", "5" = "5", "6" = "6", "7" = "7", "0" = "0", "more" = "more")
+    label = t("partner_education")
+  }
+  field months_pregnant {
+    type = integer
+    label = t("months_pregnant")
+    validate {
+      custom = self < 12
+    }
+  }
+  field previous_pregnancies {
+    type = integer
+    label = t("previous_pregnancies")
+    validate {
+      custom = self > 0 and self < 30
+    }
+  }
+  field previous_deliveries {
+    type = integer
+    label = t("previous_deliveries")
+    when = previous_pregnancies > 1
+    validate {
+      custom = self < previous_pregnancies
+    }
+  }
+  field previous_terminations {
+    type = integer
+    label = t("previous_terminations")
+    when = previous_pregnancies > 1
+    validate {
+      custom = self < previous_pregnancies
+    }
+  }
+  field children {
+    type = integer
+    label = t("children")
+    when = previous_pregnancies > 1
+    validate {
+      custom = self < 12
+    }
+  }
+  choice previous_newborn_death {
+    type = enum("yes" = "yes", "no" = "no")
+    label = t("previous_newborn_death")
+    when = previous_pregnancies > 1
+  }
+  choice over_10_years {
+    type = enum("yes" = "yes", "no" = "no")
+    label = t("over_10_years")
+    when = previous_pregnancies > 1 and mother_age > 24
+  }
+  choice previous_csection {
+    type = enum("yes" = "yes", "no" = "no")
+    label = t("previous_csection")
+    when = previous_pregnancies > 1
+  }
+  choice previous_bleeding {
+    type = enum("yes" = "yes", "no" = "no")
+    label = t("previous_bleeding")
+    when = previous_pregnancies > 1
+  }
+  field heart_problems {
+    type = enum("yes" = "yes", "no" = "no")
+    label = t("heart_problems")
+    required = true
+  }
+  field diabetes {
+    type = enum("yes" = "yes", "no" = "no")
+    label = t("diabetes")
+    required = true
+  }
+  field hip_problems {
+    type = enum("yes" = "yes", "no" = "no")
+    label = t("hip_problems")
+    required = true
+  }
+  field hiv_test {
+    type = enum("yes" = "yes", "no" = "no")
+    label = t("hiv_test")
+    required = true
+  }
+  choice hiv_willing {
+    type = enum("yes" = "yes", "no" = "no")
+    label = t("hiv_willing")
+    when = hiv_test == "yes"
+  }
+  choice hiv_result {
+    type = enum("positive" = "positive", "negative" = "negative")
+    label = t("hiv_result")
+    when = hiv_test == "yes" and hiv_willing == "yes"
+  }
+  field syphilis_test {
+    type = enum("yes" = "yes", "no" = "no")
+    label = t("syphilis_test")
+    required = true
+  }
+  choice syphilis_willing {
+    type = enum("yes" = "yes", "no" = "no")
+    label = t("syphilis_willing")
+    when = syphilis_test == "yes"
+  }
+  choice syphilis_result {
+    type = enum("positive" = "positive", "negative" = "negative")
+    label = t("syphilis_result")
+    when = syphilis_test == "yes" and syphilis_willing == "yes"
+  }
+  field more_details {
+    type = string
+    label = t("more_details")
+  }
+  output {
+    mother_name: string
+    household: integer
+    mother_age: integer
+    mother_education: enum("1" = "1", "2" = "2", "3" = "3", "4" = "4", "5" = "5", "6" = "6", "7" = "7", "0" = "0", "more" = "more")
+    mother_height: enum("over_150" = "over_150", "under_150" = "under_150")
+    partner_name: string
+    partner_age: integer
+    partner_education: enum("1" = "1", "2" = "2", "3" = "3", "4" = "4", "5" = "5", "6" = "6", "7" = "7", "0" = "0", "more" = "more")
+    months_pregnant: integer
+    previous_pregnancies: integer
+    previous_deliveries: integer
+    previous_terminations: integer
+    children: integer
+    previous_newborn_death: enum("yes" = "yes", "no" = "no")
+    over_10_years: enum("yes" = "yes", "no" = "no")
+    previous_csection: enum("yes" = "yes", "no" = "no")
+    previous_bleeding: enum("yes" = "yes", "no" = "no")
+    heart_problems: enum("yes" = "yes", "no" = "no")
+    diabetes: enum("yes" = "yes", "no" = "no")
+    hip_problems: enum("yes" = "yes", "no" = "no")
+    hiv_test: enum("yes" = "yes", "no" = "no")
+    hiv_willing: enum("yes" = "yes", "no" = "no")
+    hiv_result: enum("positive" = "positive", "negative" = "negative")
+    syphilis_test: enum("yes" = "yes", "no" = "no")
+    syphilis_willing: enum("yes" = "yes", "no" = "no")
+    syphilis_result: enum("positive" = "positive", "negative" = "negative")
+    more_details: string
+  }
+}

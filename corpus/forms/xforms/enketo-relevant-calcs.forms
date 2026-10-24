@@ -1,0 +1,47 @@
+// title: relevant-calcs
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/relevant-calcs.xml
+// converted-from: XForms
+
+form enketo_relevant_calcs version = "1.0", title = "relevant-calcs" {
+  text {
+    "a": "Enter text to make next group relevant"
+    "grp": "Group"
+    "grp.one": "Calculated:"
+    "grp.three": "Calculated:"
+  }
+  field a {
+    type = string
+    label = t("a")
+  }
+  group grp {
+    label = t("grp")
+    when = len(a) > 0
+    field one {
+      type = string
+      label = t("grp.one")
+      readonly = true
+      value = toString("o") + toString("ne")
+    }
+    field three {
+      type = string
+      label = t("grp.three")
+      readonly = true
+      value = (a != "ignore") ? (toString("th") + toString("ree")) : ("ignore")
+    }
+  }
+  field two {
+    type = string
+    value = toString("tw") + toString("o")
+  }
+  field four {
+    type = string
+    value = (a != "ignore") ? (toString("fo") + toString("ur")) : ("ignore")
+  }
+  output {
+    a: string
+    grp.one: string
+    grp.three: string
+    two: string
+    four: string
+  }
+}

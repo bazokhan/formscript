@@ -1,0 +1,16 @@
+// title: Test form title
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/images-used-as-labels.xml
+// converted-from: XForms
+
+form enketo_images_used_as_labels version = "1.0", title = "Test form title" {
+  text {
+    "satis_global": "Dans quelle mesure êtes-vous satisfait(e) de l'activité?"
+  }
+  field satis_global {
+    type = string
+    label = t("satis_global")
+  }
+  output {
+    satis_global: string
+  }
+}

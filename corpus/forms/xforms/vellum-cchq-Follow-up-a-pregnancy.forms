@@ -1,0 +1,141 @@
+// title: safe pregnancy followup
+// source: https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/fromcchq/Follow-up%20a%20pregnancy.xml
+// converted-from: XForms
+
+form vellum_cchq_Follow_up_a_pregnancy version = "1.0", title = "safe pregnancy followup" {
+  text {
+    "feeling": "Je, umekuwa ukijisikia vipi tangu siku nilipokutembelea?"
+    "pain_from_vagina": "Je, kuna matatizo yoyote ukeni kama maumivu, vidonda, kutokwa damu au uchafu wowote?"
+    "headache_or_b_vision": "Je, huwa unaumwa na kichwa au kupata kizunguzungu?"
+    "dark_urine": "Je, huwa una mkojo mwekundu?"
+    "swelling": "Je, huwa unavimba miguu au vidole?"
+    "unusual_pain": "Je, huwa una maumivu ya tumbo au maumivu yasio ya kawaida?"
+    "burn_urinate": "Je, huwa unasikia maumivu makali wakati unajisaidia?"
+    "baby_movement": "Umesikia mtoto wako tumboni akicheza wakati wa ujauzito huu?"
+    "baby_not_moving": "Je, mtoto tumboni ameacha kucheza?"
+    "fever": "Je, umepata homa tangu utoke zahanati?"
+    "other_illness": "Je, umeugua magonjwa mengine tangu utoke zahanati?"
+    "which_illness": "Magonjwa gani?"
+    "antenatal_card": "Je, ana kadi ya clinic?"
+    "antenatal_visit": "kadi ya clinic inaonyesha mahudhurio?"
+    "preg_actions": "Maandalizi Kabla ya Kujifungua"
+    "food": "Je, anajua aina ya chakula cha kula?"
+    "umbilical_cord": "Je, anajua nini lakufanya na kitovu cha kichanga baada ya kujifungua?"
+    "newborns": "Je, anajua jinsi ya kumtunza macho ya mtoto baada ya kujifungua?"
+    "breast_feed": "Je, mama anajua wakati wa kuanza kunyonyesha?"
+  }
+  field feeling {
+    type = enum("good" = "good", "not_well" = "not_well")
+    label = t("feeling")
+    required = true
+  }
+  field pain_from_vagina {
+    type = enum("no" = "no", "yes" = "yes")
+    label = t("pain_from_vagina")
+    required = true
+  }
+  field headache_or_b_vision {
+    type = enum("no" = "no", "yes" = "yes")
+    label = t("headache_or_b_vision")
+    required = true
+  }
+  field dark_urine {
+    type = enum("no" = "no", "yes" = "yes")
+    label = t("dark_urine")
+    required = true
+  }
+  field swelling {
+    type = enum("no" = "no", "yes" = "yes")
+    label = t("swelling")
+    required = true
+  }
+  field unusual_pain {
+    type = enum("no" = "no", "yes" = "yes")
+    label = t("unusual_pain")
+    required = true
+  }
+  field burn_urinate {
+    type = enum("no" = "no", "yes" = "yes")
+    label = t("burn_urinate")
+    required = true
+  }
+  field baby_movement {
+    type = enum("no" = "no", "yes" = "yes")
+    label = t("baby_movement")
+    required = true
+  }
+  choice baby_not_moving {
+    type = enum("no" = "no", "yes" = "yes")
+    label = t("baby_not_moving")
+    when = baby_movement == "yes"
+  }
+  field fever {
+    type = enum("no" = "no", "yes" = "yes")
+    label = t("fever")
+    required = true
+  }
+  field other_illness {
+    type = enum("no" = "no", "yes" = "yes")
+    label = t("other_illness")
+    required = true
+  }
+  field which_illness {
+    type = string
+    label = t("which_illness")
+    when = other_illness == "yes"
+  }
+  choice antenatal_card {
+    type = enum("no" = "no", "yes" = "yes")
+    label = t("antenatal_card")
+  }
+  choice antenatal_visit {
+    type = enum("no" = "no", "yes" = "yes")
+    label = t("antenatal_visit")
+    when = antenatal_card == "yes"
+  }
+  field preg_actions {
+    type = array(0..100) of enum("bednet" = "bednet", "iron_folic" = "iron_folic", "start_tt" = "start_tt", "finish_tt" = "finish_tt", "start_ipt" = "start_ipt", "finish_ipt" = "finish_ipt", "deworm" = "deworm", "birth_plan" = "birth_plan", "test_hiv" = "test_hiv", "test_syphilis" = "test_syphilis", "test_bp" = "test_bp", "test_hb" = "test_hb")
+    label = t("preg_actions")
+  }
+  field food {
+    type = enum("no" = "no", "yes" = "yes")
+    label = t("food")
+    required = true
+  }
+  field umbilical_cord {
+    type = enum("no" = "no", "yes" = "yes")
+    label = t("umbilical_cord")
+    required = true
+  }
+  field newborns {
+    type = enum("no" = "no", "yes" = "yes")
+    label = t("newborns")
+    required = true
+  }
+  field breast_feed {
+    type = enum("no" = "no", "yes" = "yes")
+    label = t("breast_feed")
+    required = true
+  }
+  output {
+    feeling: enum("good" = "good", "not_well" = "not_well")
+    pain_from_vagina: enum("no" = "no", "yes" = "yes")
+    headache_or_b_vision: enum("no" = "no", "yes" = "yes")
+    dark_urine: enum("no" = "no", "yes" = "yes")
+    swelling: enum("no" = "no", "yes" = "yes")
+    unusual_pain: enum("no" = "no", "yes" = "yes")
+    burn_urinate: enum("no" = "no", "yes" = "yes")
+    baby_movement: enum("no" = "no", "yes" = "yes")
+    baby_not_moving: enum("no" = "no", "yes" = "yes")
+    fever: enum("no" = "no", "yes" = "yes")
+    other_illness: enum("no" = "no", "yes" = "yes")
+    which_illness: string
+    antenatal_card: enum("no" = "no", "yes" = "yes")
+    antenatal_visit: enum("no" = "no", "yes" = "yes")
+    preg_actions: array(0..100) of enum("bednet" = "bednet", "iron_folic" = "iron_folic", "start_tt" = "start_tt", "finish_tt" = "finish_tt", "start_ipt" = "start_ipt", "finish_ipt" = "finish_ipt", "deworm" = "deworm", "birth_plan" = "birth_plan", "test_hiv" = "test_hiv", "test_syphilis" = "test_syphilis", "test_bp" = "test_bp", "test_hb" = "test_hb")
+    food: enum("no" = "no", "yes" = "yes")
+    umbilical_cord: enum("no" = "no", "yes" = "yes")
+    newborns: enum("no" = "no", "yes" = "yes")
+    breast_feed: enum("no" = "no", "yes" = "yes")
+  }
+}

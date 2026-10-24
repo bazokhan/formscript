@@ -1,0 +1,25 @@
+// title: constraint depends on other value
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/constraint-dependency.xml
+// converted-from: XForms
+
+form enketo_constraint_dependency version = "1.0", title = "constraint depends on other value" {
+  text {
+    "b": "enter text"
+    "c": "enter text"
+  }
+  field b {
+    type = string
+    label = t("b")
+  }
+  field c {
+    type = string
+    label = t("c")
+    validate {
+      custom = b != "a"
+    }
+  }
+  output {
+    b: string
+    c: string
+  }
+}

@@ -344,6 +344,12 @@ function main(): void {
   lines.push('');
   lines.push('The lossy gaps are the interesting half. They are where the language stops.');
   lines.push('');
+  lines.push(
+    'This corpus asks what FormScript cannot say about FHIR. The same question, asked of a ' +
+      'different source language, is [the second corpus](/reference/corpus/xforms/): real XForms ' +
+      'from Enketo, Dimagi Vellum and ODK.',
+  );
+  lines.push('');
 
   lines.push('## The rejects');
   lines.push('');

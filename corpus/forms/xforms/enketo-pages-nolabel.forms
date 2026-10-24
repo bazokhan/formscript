@@ -1,0 +1,26 @@
+// title: test survey
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/pages-nolabel.xml
+// converted-from: XForms
+
+form enketo_pages_nolabel version = "1.0", title = "test survey" {
+  group page1 {
+    field note1 {
+      type = string
+      readonly = true
+    }
+  }
+  group page2 {
+    field text1 {
+      type = string
+    }
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    page1.note1: string
+    page2.text1: string
+    instanceID: string
+  }
+}

@@ -32,6 +32,10 @@
     "corpus:replay": "tsx scripts/corpus/apply-response.ts",
     "corpus:report": "tsx scripts/corpus/report-corpus.ts",
     "corpus": "npm run corpus:fetch && npm run corpus:convert && npm run corpus:replay && npm run corpus:report",
+    "corpus:xfetch": "tsx scripts/corpus/fetch-xforms.ts",
+    "corpus:xconvert": "tsx scripts/corpus/convert-xforms.ts",
+    "corpus:xreport": "tsx scripts/corpus/report-xforms.ts",
+    "corpus:x": "npm run corpus:xfetch && npm run corpus:xconvert && npm run corpus:xreport",
     "formscript": "tsx packages/formscript-cli/src/bin.ts"
   },
   "devDependencies": {

@@ -1,0 +1,45 @@
+// title: relative repeat count
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-count-relative.xml
+// converted-from: XForms
+
+form enketo_repeat_count_relative version = "1.0", title = "relative repeat count" {
+  text {
+    "count_": "How many repeats?"
+    "rep1": "Repeat with count"
+    "rep1.rep1_2.txt": "Enter text"
+    "rep2": "Repeat with count"
+    "rep2.rep2_2.txt2": "Enter text"
+  }
+  field count_ {
+    type = integer
+    label = t("count_")
+  }
+  group rep1 {
+    label = t("rep1")
+    repeat rep1_2 {
+      field txt {
+        type = string
+        label = t("rep1.rep1_2.txt")
+      }
+    }
+  }
+  group rep2 {
+    label = t("rep2")
+    repeat rep2_2 {
+      field txt2 {
+        type = string
+        label = t("rep2.rep2_2.txt2")
+      }
+    }
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    count_: integer
+    rep1.rep1_2: array
+    rep2.rep2_2: array
+    instanceID: string
+  }
+}

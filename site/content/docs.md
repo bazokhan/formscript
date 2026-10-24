@@ -90,8 +90,14 @@ become a "no".
 Everything this site claims is checked by a command you can run. The
 [conformance page](/reference/conformance/) lists the gates and what each one
 reports, and the [corpus page](/reference/corpus/) shows what happened when
-seventy-three real questionnaires published by health organisations were
+{{corpusSources}} real questionnaires published by health organisations were
 converted and run through the engine.
+
+A second corpus asks the same question of a different source language: the
+[second corpus](/reference/corpus/xforms/) converts {{xformsSources}} real
+XForms — the forms Enketo renders, the ones Dimagi's Vellum produces and the
+ones ODK's reference generator writes — and reports where a language shaped by
+FHIR stops.
 
 ## Everything runs in your browser
 

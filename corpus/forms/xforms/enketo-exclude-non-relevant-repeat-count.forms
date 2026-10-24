@@ -1,0 +1,57 @@
+// title: exclude-non-relevant-repeat-count
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/exclude-non-relevant-repeat-count.xml
+// converted-from: XForms
+
+form enketo_exclude_non_relevant_repeat_count version = "1.0", title = "exclude-non-relevant-repeat-count" {
+  text {
+    "count_": "How many repeats?"
+    "rep": "Repeat with count"
+    "rep.rep_2.num": "Enter number"
+    "rep.rep_2.is_num_relevant": "Is number relevant?"
+    "is_repeat_relevant": "Is repeat relevant?"
+  }
+  field count_ {
+    type = integer
+    label = t("count_")
+    default = 2
+  }
+  group rep {
+    label = t("rep")
+    when = is_repeat_relevant == "yes"
+    repeat rep_2 {
+      when = is_repeat_relevant == "yes"
+      field num {
+        type = integer
+        label = t("rep.rep_2.num")
+        when = is_num_relevant == "yes"
+        default = 5
+      }
+      choice is_num_relevant {
+        type = enum("yes" = "Yes", "no" = "No")
+        label = t("rep.rep_2.is_num_relevant")
+        default = "yes"
+      }
+    }
+  }
+  choice is_repeat_relevant {
+    type = enum("yes" = "Yes", "no" = "No")
+    label = t("is_repeat_relevant")
+    default = "yes"
+  }
+  field rep_count {
+    type = integer
+    readonly = true
+    value = count_
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    count_: integer
+    rep.rep_2: array
+    is_repeat_relevant: enum("yes" = "Yes", "no" = "No")
+    rep_count: integer
+    instanceID: string
+  }
+}

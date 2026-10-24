@@ -137,6 +137,22 @@ if (corpusPage === null) {
   }
 }
 
+const xformsCorpusPage = page('reference/corpus/xforms/index.html');
+if (xformsCorpusPage === null) {
+  problems.push('the second corpus page is missing');
+} else {
+  for (const heading of ['The rejects', 'What could not be carried over', 'The three findings']) {
+    expect_(
+      xformsCorpusPage.includes(heading),
+      `the second corpus page does not carry "${heading}"`,
+    );
+  }
+  expect_(
+    xformsCorpusPage.includes('probe, not a census'),
+    'the second corpus page does not say what it is',
+  );
+}
+
 /**
  * Every element id of every page must be unique.
  *

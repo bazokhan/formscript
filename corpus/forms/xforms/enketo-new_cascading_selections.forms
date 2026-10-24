@@ -1,0 +1,106 @@
+// title: cascading select test
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/new_cascading_selections.xml
+// converted-from: XForms
+
+form enketo_new_cascading_selections version = "1.0", title = "cascading select test" {
+  text {
+    "group1": "Cascading Selects with Radio Buttons"
+    "group1.country": "Country"
+    "group1.city": "City"
+    "group1.neighborhood": "Neighborhood"
+    "group2": "Cascading Selects with Pulldowns"
+    "group2.country2": "Country"
+    "group2.city2": "City"
+    "group2.neighborhood2": "Neighborhood"
+    "group3": "Cascading Selects with Radio Buttons With a Default"
+    "group3.country3": "Country (default: USA)"
+    "group3.city3": "City"
+    "group3.neighborhood3": "Neighborhood"
+    "group4": "Cascading Select with Pulldowns and Defaults"
+    "group4.country4": "Country (default: USA)"
+    "group4.city4": "City (default: Denver)"
+    "group4.neighborhood4": "Neighborhood"
+  }
+  group group1 {
+    label = t("group1")
+    field country {
+      type = string
+      label = t("group1.country")
+    }
+    field city {
+      type = string
+      label = t("group1.city")
+    }
+    field neighborhood {
+      type = string
+      label = t("group1.neighborhood")
+    }
+  }
+  group group2 {
+    label = t("group2")
+    field country2 {
+      type = string
+      label = t("group2.country2")
+    }
+    field city2 {
+      type = string
+      label = t("group2.city2")
+    }
+    field neighborhood2 {
+      type = string
+      label = t("group2.neighborhood2")
+    }
+  }
+  group group3 {
+    label = t("group3")
+    field country3 {
+      type = string
+      label = t("group3.country3")
+      default = "usa"
+    }
+    field city3 {
+      type = string
+      label = t("group3.city3")
+    }
+    field neighborhood3 {
+      type = string
+      label = t("group3.neighborhood3")
+    }
+  }
+  group group4 {
+    label = t("group4")
+    field country4 {
+      type = string
+      label = t("group4.country4")
+      default = "usa"
+    }
+    field city4 {
+      type = string
+      label = t("group4.city4")
+      default = "den"
+    }
+    field neighborhood4 {
+      type = string
+      label = t("group4.neighborhood4")
+    }
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    group1.country: string
+    group1.city: string
+    group1.neighborhood: string
+    group2.country2: string
+    group2.city2: string
+    group2.neighborhood2: string
+    group3.country3: string
+    group3.city3: string
+    group3.neighborhood3: string
+    group4.country4: string
+    group4.city4: string
+    group4.neighborhood4: string
+    instanceID: string
+  }
+}

@@ -1,0 +1,22 @@
+// title: merge-empty-instance
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/merge-empty-instance.xml
+// converted-from: XForms
+
+form enketo_merge_empty_instance version = "1.0", title = "merge-empty-instance" {
+  text {
+    "A": "select A"
+    "B": "select B"
+  }
+  field A {
+    type = array(0..100) of string
+    label = t("A")
+  }
+  field B {
+    type = array(0..100) of enum("ch1" = "choice 1", "ch2" = "choice 2")
+    label = t("B")
+  }
+  output {
+    A: array(0..100) of string
+    B: array(0..100) of enum("ch1" = "choice 1", "ch2" = "choice 2")
+  }
+}

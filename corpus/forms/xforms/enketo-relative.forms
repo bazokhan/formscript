@@ -1,0 +1,36 @@
+// title: Relative nodes used in branch logic
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/relative.xml
+// converted-from: XForms
+
+form enketo_relative version = "1.0", title = "Relative nodes used in branch logic" {
+  text {
+    "a": "Enter text"
+    "b": "if above entry is more than 3 characters, the branch below will become relevant"
+    "c": "Relevant!"
+  }
+  field a {
+    type = string
+    label = t("a")
+  }
+  field b {
+    type = string
+    label = t("b")
+    readonly = true
+  }
+  field c {
+    type = string
+    label = t("c")
+    readonly = true
+    when = len(a) > 3
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    a: string
+    b: string
+    c: string
+    instanceID: string
+  }
+}

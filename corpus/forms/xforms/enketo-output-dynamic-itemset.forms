@@ -1,0 +1,39 @@
+// title: Choices From Repeat Items
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/output-dynamic-itemset.xml
+// converted-from: XForms
+
+form enketo_output_dynamic_itemset version = "1.0", title = "Choices From Repeat Items" {
+  text {
+    "repeat1.repeat1_2.specimen_id": "Enter a specimen ID"
+    "specimen_select": "Select a specimen from the list above"
+  }
+  group repeat1 {
+    repeat repeat1_2 {
+      field specimen_id {
+        type = string
+        label = t("repeat1.repeat1_2.specimen_id")
+      }
+    }
+  }
+  field specimen_select {
+    type = string
+    label = t("specimen_select")
+  }
+  field specimen_count {
+    type = integer
+    value = count(repeat1.repeat1_2.specimen_id)
+  }
+  field specimen_1 {
+    type = string
+  }
+  field specimen_2 {
+    type = string
+  }
+  output {
+    repeat1.repeat1_2: array
+    specimen_select: string
+    specimen_count: integer
+    specimen_1: string
+    specimen_2: string
+  }
+}

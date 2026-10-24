@@ -1,0 +1,27 @@
+// title: Label Test
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/jr-choice-name-autocomplete.xml
+// converted-from: XForms
+
+form enketo_jr_choice_name_autocomplete version = "1.0", title = "Label Test" {
+  field choice {
+    type = enum("1" = "The First Choice", "2" = "The Second Choice", "3" = "The Third Choice")
+    required = true
+  }
+  field my_note {
+    type = string
+    readonly = true
+  }
+  field choice_name {
+    type = string
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    choice: enum("1" = "The First Choice", "2" = "The Second Choice", "3" = "The Third Choice")
+    my_note: string
+    choice_name: string
+    instanceID: string
+  }
+}

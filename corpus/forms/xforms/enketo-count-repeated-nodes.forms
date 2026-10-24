@@ -1,0 +1,32 @@
+// title: Repeat Group Comparison
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/count-repeated-nodes.xml
+// converted-from: XForms
+
+form enketo_count_repeated_nodes version = "1.0", title = "Repeat Group Comparison" {
+  text {
+    "REP.REP_2.text1": "text"
+    "count2": "Number of times the word \"yes\" was entered with or without preceding/trailing spaces"
+  }
+  group REP {
+    repeat REP_2 {
+      field text1 {
+        type = string
+        label = t("REP.REP_2.text1")
+      }
+    }
+  }
+  field count2 {
+    type = integer
+    label = t("count2")
+    readonly = true
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    REP.REP_2: array
+    count2: integer
+    instanceID: string
+  }
+}

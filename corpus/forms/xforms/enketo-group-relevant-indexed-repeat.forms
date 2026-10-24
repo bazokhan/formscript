@@ -1,0 +1,62 @@
+// title: Post Surgery Summary Form
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/group-relevant-indexed-repeat.xml
+// converted-from: XForms
+
+form enketo_group_relevant_indexed_repeat version = "1.0", title = "Post Surgery Summary Form" {
+  text {
+    "PROCEDURE": "Procedure(s)"
+    "PROCEDURE.PROC_NOTE": "#####Surgical Procedures#####"
+    "PROCEDURE.PROC_GRID.PROC_GRID_2.PROC": "######Procedure:######"
+    "SPEC": "Specimens"
+    "SPEC.GPT": "Gross Pathology: Tumor"
+    "SPEC.GPT.TUMTYP": "######Tumor Type:######"
+    "LYMPHNODES": "Lymph Nodes"
+    "LYMPHNODES.LYMNDISS": "Lymph node dissection done?"
+  }
+  group PROCEDURE {
+    label = t("PROCEDURE")
+    field PROC_NOTE {
+      type = string
+      label = t("PROCEDURE.PROC_NOTE")
+      readonly = true
+    }
+    group PROC_GRID {
+      repeat PROC_GRID_2 {
+        field PROC {
+          type = enum("1" = "Partial Mastectomy", "6" = "Sentinel Lymph Node Dissection")
+          label = t("PROCEDURE.PROC_GRID.PROC_GRID_2.PROC")
+          required = true
+        }
+      }
+    }
+  }
+  group SPEC {
+    label = t("SPEC")
+    group GPT {
+      label = t("SPEC.GPT")
+      field TUMTYP {
+        type = enum("1" = "None Present")
+        label = t("SPEC.GPT.TUMTYP")
+        required = true
+      }
+    }
+  }
+  group LYMPHNODES {
+    label = t("LYMPHNODES")
+    choice LYMNDISS {
+      type = enum("1" = "Yes")
+      label = t("LYMPHNODES.LYMNDISS")
+    }
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    PROCEDURE.PROC_NOTE: string
+    PROCEDURE.PROC_GRID.PROC_GRID_2: array
+    SPEC.GPT.TUMTYP: enum("1" = "None Present")
+    LYMPHNODES.LYMNDISS: enum("1" = "Yes")
+    instanceID: string
+  }
+}

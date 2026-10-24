@@ -1,0 +1,36 @@
+// title: repeat-required
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-required.xml
+// converted-from: XForms
+
+form enketo_repeat_required version = "1.0", title = "repeat-required" {
+  text {
+    "rep.rep_2.a": "enter text"
+    "d": "invalid if number of repeats is not even"
+  }
+  group rep {
+    repeat rep_2 {
+      field a {
+        type = string
+        label = t("rep.rep_2.a")
+        required = true
+      }
+    }
+  }
+  field d {
+    type = string
+    label = t("d")
+    default = "a"
+    validate {
+      custom = count(rep) % 2 == 0
+    }
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    rep.rep_2: array
+    d: string
+    instanceID: string
+  }
+}

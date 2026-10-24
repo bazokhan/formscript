@@ -1,0 +1,44 @@
+// title: Random
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/random.xml
+// converted-from: XForms
+
+form enketo_random version = "1.0", title = "Random" {
+  text {
+    "note_random": "This is the random number that was generated:"
+    "note_uuid": "This is the uuid that was generated:"
+  }
+  field note_random {
+    type = string
+    label = t("note_random")
+    readonly = true
+  }
+  field note_uuid {
+    type = string
+    label = t("note_uuid")
+    readonly = true
+  }
+  field uuid {
+    type = string
+    value = "9faaa6efd9bc48f9ab32d7ce5e9148d4"
+  }
+  field random__ {
+    type = string
+    required = true
+  }
+  field uuid__ {
+    type = string
+  }
+  field instanceID {
+    type = string
+    readonly = true
+    value = "BAD"
+  }
+  output {
+    note_random: string
+    note_uuid: string
+    uuid: string
+    random__: string
+    uuid__: string
+    instanceID: string
+  }
+}

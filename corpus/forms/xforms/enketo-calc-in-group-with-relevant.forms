@@ -1,0 +1,59 @@
+// title: calc-in-group-with-relevant
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/calc-in-group-with-relevant.xml
+// converted-from: XForms
+
+form enketo_calc_in_group_with_relevant version = "1.0", title = "calc-in-group-with-relevant" {
+  text {
+    "cond": "Enter 'hide' to make group non-relevant"
+    "grp.groupReadonlyCalc": "This is a calculation result:"
+    "grp.num1": "enter a number"
+    "readonlyCalc": "This is a calculation result:"
+  }
+  field cond {
+    type = string
+    label = t("cond")
+  }
+  group grp {
+    when = cond != "hide"
+    field groupReadonlyCalc {
+      type = string
+      label = t("grp.groupReadonlyCalc")
+      readonly = true
+      value = toString("3") + toString("4")
+    }
+    field num1 {
+      type = integer
+      label = t("grp.num1")
+    }
+  }
+  field readonlyCalc {
+    type = string
+    label = t("readonlyCalc")
+    readonly = true
+    when = cond != "hide"
+    value = toString("3") + toString("4")
+  }
+  field groupCalc {
+    type = string
+    value = toString("3") + toString("4")
+  }
+  field calc {
+    type = string
+    readonly = true
+    when = cond != "hide"
+    value = toString("3") + toString("4")
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    cond: string
+    grp.groupReadonlyCalc: string
+    grp.num1: integer
+    readonlyCalc: string
+    groupCalc: string
+    calc: string
+    instanceID: string
+  }
+}

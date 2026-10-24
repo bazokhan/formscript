@@ -1,0 +1,38 @@
+// title: Test2
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/nested-repeats-nasty.xml
+// converted-from: XForms
+
+form enketo_nested_repeats_nasty version = "1.0", title = "Test2" {
+  text {
+    "PROGRAMME.PROJECT.Partner.Partner_2.INFORMATION": "PARTNER PROJECT INFORMATION:"
+    "PROGRAMME.PROJECT.Partner.Partner_2.INFORMATION.Camp.Camp_2.P_Camps": "Camp/Site/Village(s):"
+  }
+  group PROGRAMME {
+    group PROJECT {
+      group Partner {
+        repeat Partner_2 {
+          group INFORMATION {
+            label = t("PROGRAMME.PROJECT.Partner.Partner_2.INFORMATION")
+            group Camp {
+              repeat Camp_2 {
+                field P_Camps {
+                  type = string
+                  label = t("PROGRAMME.PROJECT.Partner.Partner_2.INFORMATION.Camp.Camp_2.P_Camps")
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  field instanceID {
+    type = string
+    readonly = true
+  }
+  output {
+    PROGRAMME.PROJECT.Partner.Partner_2.INFORMATION.Camp.Camp_2: array
+    PROGRAMME.PROJECT.Partner.Partner_2: array
+    instanceID: string
+  }
+}

@@ -1,0 +1,22 @@
+// title: Dynamic Choice Label
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/output-dynamic-itemset-no-repeat.xml
+// converted-from: XForms
+
+form enketo_output_dynamic_itemset_no_repeat version = "1.0", title = "Dynamic Choice Label" {
+  text {
+    "name": "Name"
+    "select_name": "Select Variant"
+  }
+  field name {
+    type = string
+    label = t("name")
+  }
+  field select_name {
+    type = string
+    label = t("select_name")
+  }
+  output {
+    name: string
+    select_name: string
+  }
+}

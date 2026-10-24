@@ -1,0 +1,30 @@
+// title: Setvalue in repeats
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/setvalue-repeat.xml
+// converted-from: XForms
+
+form enketo_setvalue_repeat version = "1.0", title = "Setvalue in repeats" {
+  text {
+    "grp.yn": "Was blood pressure measured?"
+    "grp.rep.rep_2.pos": "Position:"
+  }
+  group grp {
+    choice yn {
+      type = enum("1" = "Yes", "2" = "No")
+      label = t("grp.yn")
+    }
+    group rep {
+      when = orDefault(toNumber(yn), 0) == 1
+      repeat rep_2 {
+        when = orDefault(toNumber(yn), 0) == 1
+        field pos {
+          type = string
+          label = t("grp.rep.rep_2.pos")
+        }
+      }
+    }
+  }
+  output {
+    grp.yn: enum("1" = "Yes", "2" = "No")
+    grp.rep.rep_2: array
+  }
+}

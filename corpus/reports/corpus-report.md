@@ -14,6 +14,8 @@ Real questionnaires, published by real organisations, converted to FormScript by
 
 The lossy gaps are the interesting half. They are where the language stops.
 
+This corpus asks what FormScript cannot say about FHIR. The same question, asked of a different source language, is [the second corpus](/reference/corpus/xforms/): real XForms from Enketo, Dimagi Vellum and ODK.
+
 ## The rejects
 
 The rejects come first, because they are the measurement.

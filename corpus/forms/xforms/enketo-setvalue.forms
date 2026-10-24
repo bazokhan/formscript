@@ -1,0 +1,32 @@
+// title: setvalue
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/setvalue.xml
+// converted-from: XForms
+
+form enketo_setvalue version = "1.0", title = "setvalue" {
+  text {
+    "c": "Enter"
+    "my_age": "Your age"
+    "person.age_": "Person's age"
+  }
+  field c {
+    type = string
+    label = t("c")
+    default = "default"
+  }
+  choice my_age {
+    type = enum("10" = "10", "11" = "11")
+    label = t("my_age")
+  }
+  repeat person {
+    field age_ {
+      type = number
+      label = t("person.age_")
+      default = 100
+    }
+  }
+  output {
+    c: string
+    my_age: enum("10" = "10", "11" = "11")
+    person: array
+  }
+}

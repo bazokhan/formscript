@@ -1,0 +1,91 @@
+// title: Nested repeats Test
+// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/nested_repeats.xml
+// converted-from: XForms
+
+form enketo_nested_repeats version = "1.0", title = "Nested repeats Test" {
+  text {
+    "kids": "Kids"
+    "kids.has_kids": "4. Do you have any kids?"
+    "kids.kids_details": "4.1 Kids Details"
+    "kids.kids_details.kids_details_2.kids_name": "4.1.1 Child's Name"
+    "kids.kids_details.kids_details_2.kids_age": "4.1.2 Child's Age"
+    "kids.kids_details.kids_details_2.immunization_info.immunization_info_2.vaccine": "An immunization record"
+    "kids.kids_details.kids_details_2.immunization_info.immunization_info_2.date": "date"
+    "kids.nested_group": "4.2 A Nested Group"
+    "kids.nested_group.nested_name": "4.3 A Nested Name"
+    "kids.nested_group.nested_age": "4.4 A Nested Age"
+    "gps": "5. Record your GPS coordinates."
+    "web_browsers": "6. What web browsers do you use?"
+  }
+  group kids {
+    label = t("kids")
+    choice has_kids {
+      type = enum("0" = "no", "1" = "yes")
+      label = t("kids.has_kids")
+      default = "1"
+    }
+    group kids_details {
+      label = t("kids.kids_details")
+      when = has_kids == "1"
+      repeat kids_details_2 {
+        when = has_kids == "1"
+        field kids_name {
+          type = string
+          label = t("kids.kids_details.kids_details_2.kids_name")
+          default = "Dick"
+        }
+        field kids_age {
+          type = integer
+          label = t("kids.kids_details.kids_details_2.kids_age")
+          default = 5
+        }
+        group immunization_info {
+          repeat immunization_info_2 {
+            field vaccine {
+              type = string
+              label = t("kids.kids_details.kids_details_2.immunization_info.immunization_info_2.vaccine")
+              default = "Polio"
+            }
+            field date {
+              type = date
+              label = t("kids.kids_details.kids_details_2.immunization_info.immunization_info_2.date")
+            }
+          }
+        }
+      }
+    }
+    group nested_group {
+      label = t("kids.nested_group")
+      field nested_name {
+        type = string
+        label = t("kids.nested_group.nested_name")
+      }
+      field nested_age {
+        type = integer
+        label = t("kids.nested_group.nested_age")
+      }
+    }
+  }
+  field gps {
+    type = string
+    label = t("gps")
+  }
+  field web_browsers {
+    type = array(0..100) of enum("firefox" = "Mozilla Firefox", "chrome" = "Google Chrome", "ie" = "Internet Explorer", "safari" = "Safari")
+    label = t("web_browsers")
+  }
+  field uuid {
+    type = string
+    value = "f19b44ccf710492eb4d1ed6f468324f1"
+  }
+  output {
+    kids.has_kids: enum("0" = "no", "1" = "yes")
+    kids.kids_details.kids_details_2.immunization_info.immunization_info_2: array
+    kids.kids_details.kids_details_2: array
+    kids.nested_group.nested_name: string
+    kids.nested_group.nested_age: integer
+    gps: string
+    web_browsers: array(0..100) of enum("firefox" = "Mozilla Firefox", "chrome" = "Google Chrome", "ie" = "Internet Explorer", "safari" = "Safari")
+    uuid: string
+  }
+}

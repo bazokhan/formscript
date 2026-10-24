@@ -1,0 +1,86 @@
+// title: Pós parto
+// source: https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/fromcchq/Pos%20Parto.xml
+// converted-from: XForms
+
+form vellum_cchq_Pos_Parto version = "1.0", title = "Pós parto" {
+  text {
+    "vaginal_bleeding": "Vaginal bleeding?"
+    "pain_abdomen": "Pain (abdominal)?"
+    "fever_chills": "Fever or chills?"
+    "fits_convulsions": "Convulsions/fits?"
+    "vaginal_discharge": "Foul smelling vaginal discharge?"
+    "swelling_of_breast": "Swelling of breast?"
+    "soreness_of_breast": "Experiencing soreness of breast?"
+    "nipple_problem": "Cracked nipples or discharge?"
+    "birth_or_termination": "Birth or termination?"
+    "infant_survive": "Did infant survive?"
+    "mother_survived": "Did mother survive?"
+  }
+  choice vaginal_bleeding {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("vaginal_bleeding")
+  }
+  choice pain_abdomen {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("pain_abdomen")
+    when = vaginal_bleeding == "N"
+  }
+  choice fever_chills {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("fever_chills")
+    when = vaginal_bleeding == "N" and pain_abdomen == "N"
+  }
+  choice fits_convulsions {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("fits_convulsions")
+    when = vaginal_bleeding == "N" and pain_abdomen == "N" and fever_chills == "N"
+  }
+  choice vaginal_discharge {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("vaginal_discharge")
+    when = vaginal_bleeding == "N" and pain_abdomen == "N" and fever_chills == "N" and fits_convulsions == "N"
+  }
+  choice swelling_of_breast {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("swelling_of_breast")
+    when = vaginal_bleeding == "N" and pain_abdomen == "N" and fever_chills == "N" and fits_convulsions == "N" and vaginal_discharge == "N"
+  }
+  choice soreness_of_breast {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("soreness_of_breast")
+    when = vaginal_bleeding == "N" and pain_abdomen == "N" and fever_chills == "N" and fits_convulsions == "N" and vaginal_discharge == "N"
+  }
+  choice nipple_problem {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("nipple_problem")
+    when = vaginal_bleeding == "N" and pain_abdomen == "N" and fever_chills == "N" and fits_convulsions == "N" and vaginal_discharge == "N"
+  }
+  choice birth_or_termination {
+    type = enum("B" = "Birth", "T" = "Termination")
+    label = t("birth_or_termination")
+    when = vaginal_bleeding == "N" and pain_abdomen == "N" and fever_chills == "N" and fits_convulsions == "N" and vaginal_discharge == "N"
+  }
+  choice infant_survive {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("infant_survive")
+    when = birth_or_termination == "B"
+  }
+  choice mother_survived {
+    type = enum("Y" = "Yes", "N" = "No")
+    label = t("mother_survived")
+    when = birth_or_termination == "B"
+  }
+  output {
+    vaginal_bleeding: enum("Y" = "Yes", "N" = "No")
+    pain_abdomen: enum("Y" = "Yes", "N" = "No")
+    fever_chills: enum("Y" = "Yes", "N" = "No")
+    fits_convulsions: enum("Y" = "Yes", "N" = "No")
+    vaginal_discharge: enum("Y" = "Yes", "N" = "No")
+    swelling_of_breast: enum("Y" = "Yes", "N" = "No")
+    soreness_of_breast: enum("Y" = "Yes", "N" = "No")
+    nipple_problem: enum("Y" = "Yes", "N" = "No")
+    birth_or_termination: enum("B" = "Birth", "T" = "Termination")
+    infant_survive: enum("Y" = "Yes", "N" = "No")
+    mother_survived: enum("Y" = "Yes", "N" = "No")
+  }
+}
