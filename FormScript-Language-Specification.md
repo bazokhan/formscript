@@ -46,6 +46,17 @@ normative text.
 
 ## Revision history
 
+### r12 — 2026-10-24
+
+Defects found by writing the language a second time. A second implementation, written
+against this specification rather than against the first one, disagreed with it in
+three places: two were the first implementation's, and one was a gap in this
+specification.
+
+| # | Change | Reason |
+|---|---|---|
+| 1 | §5: new Spec-5.46 added at the end of §5 | the specification said when a 29 February anniversary falls, but never said how `weekday` numbers the days, what `age` counts, or what an unrecognised unit of `dateAdd` is. Two runtimes could not agree on a value this specification had left open, which is the one thing this specification exists to prevent |
+
 ### r11 — 2026-10-24
 
 Defects found by converting the same real questionnaires into FormScript a
@@ -1581,6 +1592,15 @@ diagnostic order — MUST ship under a new identifier (Spec-5.40).
 specification: `MAX_EXPR_COST` = 100,000, `MAX_DOC_COST` = 1,000,000, Unicode
 16.0, CLDR 46, decimal128 with round-half-even, and the diagnostic order of
 §2.5. A row of §18 whose expected result depends on the profile states so.
+
+**Spec-5.46 (the calendar builtins).** `year(d)`, `month(d)` and `day(d)` are
+the UTC year, the UTC month numbered from one, and the UTC day of the month of
+`d`. `weekday(d)` is the day of the week numbered from zero: 0 for Sunday
+through 6 for Saturday. `age(d)` is the number of whole calendar years between
+`d` and the current transaction date, the anniversary following the convention
+of Spec-5.38, so a 29 February birth date reaches its anniversary on 1 March in
+a non-leap year. A `unit` of `dateAdd` or `dateDiff` that is not one of the
+units of Spec-5.38 is the error value.
 
 ---
 
