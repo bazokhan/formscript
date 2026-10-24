@@ -1,0 +1,34 @@
+// title: RxTerms Lookup
+// source: https://hl7.org/fhir/R4/questionnaire-examples.html
+// converted-from: FHIR Questionnaire (draft)
+
+form rxterms version = "1.0", title = "RxTerms Lookup" {
+  text {
+    "medications_table": "Medications"
+    "medications_table.medication": "Medication Name"
+    "medications_table.strength": "Strength"
+    "medications_table.rxcui": "RxCUI"
+  }
+  repeat medications_table {
+    label = t("medications_table")
+    max = 100
+    field medication {
+      type = string
+      label = t("medications_table.medication")
+      render = "combobox"
+    }
+    field strength {
+      type = string
+      label = t("medications_table.strength")
+      render = "select"
+    }
+    field rxcui {
+      type = string
+      label = t("medications_table.rxcui")
+      readonly = true
+    }
+  }
+  output {
+    medications_table: array
+  }
+}

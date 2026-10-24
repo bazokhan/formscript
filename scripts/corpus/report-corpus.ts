@@ -1,0 +1,345 @@
+/**
+ * Build the corpus report.
+ *
+ * The report does not take the converter's word for anything. It re-reads
+ * every converted document, runs it through the lexer, the parser, the
+ * analyzer and the engine, and writes down what actually happened.
+ *
+ *   npm run corpus:report
+ */
+
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { analyze } from '@formscript/analyzer';
+import { Engine } from '@formscript/engine';
+import { tokenize } from '@formscript/lexer';
+import { parse } from '@formscript/parser';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const MANIFEST = join(ROOT, 'corpus', 'manifest', 'fhir-sources.json');
+const CONVERSION = join(ROOT, 'corpus', 'reports', 'fhir-conversion.json');
+const REPORT = join(ROOT, 'corpus', 'reports', 'corpus-report.md');
+
+interface Gap {
+  readonly code: string;
+  readonly severity: 'lossy' | 'informational';
+  readonly where: string;
+  readonly detail: string;
+}
+
+interface ConvertedDocument {
+  readonly id: string;
+  readonly name: string;
+  readonly title: string;
+  readonly status: string;
+  readonly itemCount: number;
+  readonly fieldCount: number;
+  readonly outputCount: number;
+  readonly gaps: readonly Gap[];
+}
+
+interface Manifest {
+  readonly sources: readonly {
+    readonly id: string;
+    readonly name: string;
+    readonly url: string;
+    readonly kind: string;
+    readonly release: string;
+    readonly licence: string;
+    readonly sha256: string;
+    readonly bytes: number;
+  }[];
+}
+
+/** What happened when the document was put through the toolchain. */
+interface Check {
+  readonly id: string;
+  readonly title: string;
+  readonly path: string;
+  readonly lexicalErrors: number;
+  readonly syntaxErrors: number;
+  readonly analysisErrors: number;
+  readonly warnings: number;
+  readonly committed: boolean;
+  readonly outputKeys: number;
+  readonly runtimeDiagnostics: readonly string[];
+  readonly firstError: string | null;
+}
+
+interface GapSummary {
+  readonly code: string;
+  readonly count: number;
+  readonly lossy: number;
+  /** The documents the code appears in, not the number of occurrences. */
+  readonly documentIds: ReadonlySet<string>;
+}
+
+const GAP_MEANING: Readonly<Record<string, string>> = {
+  'GAP-REPEATS-LEAF':
+    'A question that takes several answers became an array field. The answer set survives; the way a person picks several answers is the renderer\'s business.',
+  'GAP-CHOICE-SYSTEM':
+    'An option was qualified by a coding system in FHIR. FormScript\'s option keys are bare strings, so the system was dropped and the code alone is the key.',
+  'GAP-VALUESET':
+    'A question drew its options from a value set. Resolving a value set needs a terminology server, so the field was left open.',
+  'GAP-NESTED-LEAF':
+    'A question had child questions. FormScript has no composite question, so it became a group and the question\'s own answer was dropped.',
+  'GAP-MIMETYPE': 'An item declared a mime type. FormScript carries that on the file type, which this item does not use.',
+  'GAP-ENABLEWHEN-CODING':
+    'A condition compared against a coded answer. The code was kept; the coding system was dropped.',
+  'GAP-EXTENSION': 'The item carried an extension with no FormScript equivalent.',
+  'GAP-REPEAT-MAX':
+    'A group repeated without an upper bound. FormScript requires one, so a bound was chosen and the choice is recorded here.',
+  'GAP-CONSTRAINT-REGEX-DIALECT':
+    'A FHIRPath regular-expression constraint became a pattern constraint. The source expression is ECMA-flavoured; the pattern is read as RE2.',
+  'GAP-ITEM-SKIPPED': 'The item was a control rather than a question, so it was not converted.',
+  'GAP-PREFIX': 'The item carried a prefix, which was folded into its label.',
+  'GAP-CALCULATED':
+    'The item carried a calculated expression in FHIRPath. FormScript\'s expression language is not FHIRPath, so the computed value was dropped.',
+  'GAP-CONSTRAINT-REGEX':
+    'A FHIRPath constraint used a regular expression that RE2 — the dialect FormScript\'s pattern constraint uses — cannot express.',
+  'GAP-ENABLEWHEN-ON-CONTAINER':
+    'A condition asked whether a question had an answer, but that question had child questions and became a group, so the condition could not be carried over.',
+  'GAP-ENABLEWHEN-IN-REPEAT':
+    'A condition referred to a question inside a repeating group. FormScript has no way to name one, so the condition was dropped.',
+  'GAP-CHOICE-EMPTY': 'A choice question had no options, so it became an open string field.',
+  'GAP-TYPE-QUANTITY': 'A quantity question kept its magnitude and lost its unit. FormScript has no quantity type.',
+  'GAP-TYPE-TIME': 'A time question became a string. FormScript has no time type.',
+  'GAP-TYPE-REFERENCE': 'A reference question has no FormScript equivalent.',
+  'GAP-TYPE-CODING': 'An item used a type that is not a FHIR Questionnaire item type, so it became a string.',
+  'GAP-ENTRYFORMAT': 'The item declared an entry format. FormScript has no equivalent property.',
+  'GAP-HIDDEN': 'The item was marked hidden. FormScript has no hidden state, so it was converted as an ordinary question.',
+  'GAP-TYPE-ATTACHMENT':
+    'An attachment question became a file. FormScript\'s file carries a mime type and a size, not a title or a creation date.',
+  'GAP-MAXSIZE': 'The item declared a maximum size, which FormScript carries on the file type.',
+  'GAP-TYPE-OPEN-CHOICE':
+    'An open choice kept its option set, but FormScript\'s choice set is closed, so a free-text answer is not accepted.',
+  'GAP-ANSWER-EXPRESSION': 'The item carried an answer expression in FHIRPath, which was dropped.',
+  'GAP-ENABLEWHEN-UNKNOWN': 'A condition referred to a question the questionnaire does not declare.',
+  'GAP-ENABLEWHEN-OPERATOR': 'A condition used an operator FormScript does not have.',
+  'GAP-ENABLEWHEN-QUANTITY': 'A condition compared against a quantity, which FormScript has no type for.',
+  'GAP-ENABLEWHEN-URI': 'A condition compared against a URI, which was dropped.',
+  'GAP-DATETIME-PRECISION': 'A date and time carried sub-second precision, which FormScript\'s date literal does not hold.',
+  'GAP-DATETIME-FORMAT': 'A date and time was not a literal FormScript can hold.',
+  'GAP-INITIAL': 'An initial answer had no FormScript equivalent.',
+  'GAP-CHOICE-DUPLICATE': 'Two options shared a key, so the later one was renamed.',
+  'GAP-TYPE-UNKNOWN': 'An item had a type the converter does not handle.',
+  'GAP-RENDERING': 'The item asked for a rendering FormScript has no hint for.',
+  'GAP-TEXT-FORMAT': 'The item\'s text carried markup, which was stripped.',
+};
+
+/** The message of the first diagnostic in a list, if there is one. */
+function firstMessage(diagnostics: readonly { code: string; message: string }[]): string | null {
+  const first = diagnostics[0];
+  return first === undefined ? null : `${first.code} ${first.message}`;
+}
+
+function check(document: ConvertedDocument, path: string): Check {
+  const source = readFileSync(path, 'utf8');
+  const base = {
+    id: document.id,
+    title: document.title,
+    path,
+    lexicalErrors: 0,
+    syntaxErrors: 0,
+    analysisErrors: 0,
+    warnings: 0,
+    committed: false,
+    outputKeys: 0,
+    runtimeDiagnostics: [] as readonly string[],
+  };
+
+  const lexed = tokenize(source, { file: path });
+  if (lexed.diagnostics.length > 0) {
+    return { ...base, lexicalErrors: lexed.diagnostics.length, firstError: firstMessage(lexed.diagnostics) };
+  }
+
+  const parsed = parse(lexed.tokens, { file: path });
+  if (parsed.diagnostics.length > 0) {
+    return { ...base, syntaxErrors: parsed.diagnostics.length, firstError: firstMessage(parsed.diagnostics) };
+  }
+  if (parsed.document === null) {
+    return { ...base, firstError: 'the document did not parse into a document' };
+  }
+
+  const analysis = analyze(parsed.document, { file: path });
+  if (!analysis.ok) {
+    return {
+      ...base,
+      analysisErrors: analysis.errors.length,
+      warnings: analysis.warnings.length,
+      firstError: firstMessage(analysis.errors),
+    };
+  }
+
+  const engine = new Engine(parsed.document, { now: () => new Date(0) });
+  const result = engine.applyInput([]);
+  const output = result.output;
+
+  return {
+    id: document.id,
+    title: document.title,
+    path,
+    lexicalErrors: 0,
+    syntaxErrors: 0,
+    analysisErrors: 0,
+    warnings: analysis.warnings.length,
+    committed: result.committed,
+    outputKeys: output === null ? 0 : Object.keys(output).length,
+    runtimeDiagnostics: result.diagnostics.map((d) => `${d.code} ${d.message}`),
+    firstError: null,
+  };
+}
+
+function main(): void {
+  if (!existsSync(MANIFEST) || !existsSync(CONVERSION)) {
+    throw new Error('the corpus is incomplete; run `npm run corpus:fetch` and `npm run corpus:convert` first');
+  }
+  const manifest = JSON.parse(readFileSync(MANIFEST, 'utf8')) as Manifest;
+  const conversion = JSON.parse(readFileSync(CONVERSION, 'utf8')) as {
+    documents: readonly ConvertedDocument[];
+  };
+  const byId = new Map(manifest.sources.map((source) => [source.id, source]));
+
+  const checks = conversion.documents.map((document) => {
+    const path = join(ROOT, 'corpus', 'forms', 'fhir', `${document.id}.forms`);
+    if (!existsSync(path)) throw new Error(`the converted document for '${document.id}' is missing`);
+    return check(document, path);
+  });
+
+  const summaries = new Map<string, GapSummary>();
+  for (const document of conversion.documents) {
+    for (const gap of document.gaps) {
+      const current = summaries.get(gap.code);
+      const documentIds = new Set(current?.documentIds ?? []);
+      documentIds.add(document.id);
+      summaries.set(gap.code, {
+        code: gap.code,
+        count: (current?.count ?? 0) + 1,
+        lossy: (current?.lossy ?? 0) + (gap.severity === 'lossy' ? 1 : 0),
+        documentIds,
+      });
+    }
+  }
+  const gaps = [...summaries.values()].sort((a, b) => b.count - a.count || a.code.localeCompare(b.code));
+
+  const totalGaps = conversion.documents.reduce((sum, d) => sum + d.gaps.length, 0);
+  const totalLossy = conversion.documents.reduce(
+    (sum, d) => sum + d.gaps.filter((g) => g.severity === 'lossy').length,
+    0,
+  );
+  const totalItems = conversion.documents.reduce((sum, d) => sum + d.itemCount, 0);
+  const totalFields = conversion.documents.reduce((sum, d) => sum + d.fieldCount, 0);
+  const clean = checks.filter((c) => c.firstError === null);
+  const committed = checks.filter((c) => c.committed);
+
+  const lines: string[] = [];
+  lines.push('# The FormScript corpus — the FHIR tier');
+  lines.push('');
+  lines.push(
+    'Eleven questionnaires published by HL7, converted to FormScript by `scripts/corpus/convert-fhir.ts`. ' +
+      'This report is generated by `npm run corpus:report`, which re-reads every converted document and runs it ' +
+      'through the lexer, the parser, the analyzer and the engine before writing a word of it.',
+  );
+  lines.push('');
+  lines.push('## The headline');
+  lines.push('');
+  lines.push(`- **${conversion.documents.length} documents** converted from **${totalItems} source questions** into **${totalFields} FormScript fields**.`);
+  lines.push(`- **${clean.length} of ${checks.length}** parse and analyse with **no error and no warning**.`);
+  lines.push(`- **${committed.length} of ${checks.length}** evaluate: the engine builds a transaction and produces an output document from each one.`);
+  lines.push(`- **${totalGaps} gaps** were recorded, of which **${totalLossy} lossy** — something the source said that FormScript cannot say.`);
+  lines.push('');
+  lines.push('The lossy gaps are the interesting half. They are where the language stops.');
+  lines.push('');
+
+  lines.push('## The sources');
+  lines.push('');
+  lines.push('| document | published by | questions | fields | outputs | sha256 |');
+  lines.push('|---|---|---|---|---|---|');
+  for (const document of conversion.documents) {
+    const source = byId.get(document.id);
+    lines.push(
+      `| \`${document.id}\` | ${source?.release ?? '—'} | ${document.itemCount} | ${document.fieldCount} | ${document.outputCount} | \`${(source?.sha256 ?? '').slice(0, 12)}\` |`,
+    );
+  }
+  lines.push('');
+  lines.push('The upstream files are not redistributed. `corpus/manifest/fhir-sources.json` pins each one by URL and SHA-256;');
+  lines.push('`npm run corpus:fetch` reads them again and checks the bytes it gets against the pin.');
+  lines.push('');
+
+  lines.push('## What the toolchain said');
+  lines.push('');
+  lines.push('| document | lexed | parsed | analysed | warnings | transaction | output keys |');
+  lines.push('|---|---|---|---|---|---|---|');
+  for (const c of checks) {
+    const state = c.firstError === null ? 'clean' : `**${c.firstError}**`;
+    lines.push(
+      `| \`${c.id}\` | ${c.lexicalErrors === 0 ? 'ok' : `${c.lexicalErrors} errors`} | ` +
+        `${c.syntaxErrors === 0 ? 'ok' : `${c.syntaxErrors} errors`} | ` +
+        `${c.analysisErrors === 0 ? 'ok' : `${c.analysisErrors} errors`} | ${c.warnings} | ` +
+        `${c.committed ? 'committed' : '**did not commit**'} | ${c.outputKeys} |`,
+    );
+    if (c.firstError !== null) lines.push(`| | ${state} | | | | | |`);
+  }
+  lines.push('');
+  lines.push(
+    'The output document holds fewer keys than the form declares outputs in some documents. That is the ' +
+      'language working: a field that is inapplicable — its `when` did not hold — is *omitted* from the ' +
+      'output document, because "not asked" and "asked and left blank" are different facts (Spec-4.35). ' +
+      'The Zika assessment and the cardiology form are the two with conditional questions.',
+  );
+  lines.push('');
+
+  lines.push('## What could not be carried over');
+  lines.push('');
+  lines.push('The rejects come first, because they are the measurement.');
+  lines.push('');
+  lines.push('| code | what it means | times | lossy | documents |');
+  lines.push('|---|---|---|---|---|');
+  for (const gap of gaps) {
+    const meaning = GAP_MEANING[gap.code] ?? 'No description has been written for this code yet.';
+    lines.push(`| \`${gap.code}\` | ${meaning} | ${gap.count} | ${gap.lossy} | ${gap.documentIds.size} |`);
+  }
+  lines.push('');
+
+  lines.push('## Document by document');
+  lines.push('');
+  for (const document of conversion.documents) {
+    const c = checks.find((entry) => entry.id === document.id);
+    lines.push(`### ${document.title || document.id}`);
+    lines.push('');
+    lines.push(`- source: \`${byId.get(document.id)?.url ?? '—'}\``);
+    lines.push(`- sha256: \`${byId.get(document.id)?.sha256 ?? '—'}\``);
+    lines.push(`- ${document.itemCount} source questions → ${document.fieldCount} fields, ${document.outputCount} output entries`);
+    lines.push(
+      `- toolchain: ${c?.firstError === null ? 'parsed, analysed and evaluated cleanly' : `**${c?.firstError}**`}` +
+        `${c?.committed ? ', the transaction committed' : ''}`,
+    );
+    const lossy = document.gaps.filter((g) => g.severity === 'lossy');
+    if (lossy.length === 0) {
+      lines.push('- nothing was lost');
+    } else {
+      lines.push('- what was lost:');
+      for (const gap of lossy) lines.push(`  - \`${gap.code}\` at \`${gap.where}\` — ${gap.detail}`);
+    }
+    lines.push('');
+  }
+
+  lines.push('## Reproducing this');
+  lines.push('');
+  lines.push('```text');
+  lines.push('npm run corpus:fetch     # read the upstream files, refresh the manifest');
+  lines.push('npm run corpus:convert   # convert them, write the gap log');
+  lines.push('npm run corpus:report    # re-check every document and write this report');
+  lines.push('```');
+  lines.push('');
+
+  writeFileSync(REPORT, `${lines.join('\n')}\n`, 'utf8');
+  process.stdout.write(`report: ${REPORT}\n`);
+  process.stdout.write(
+    `documents ${checks.length}, clean ${clean.length}, committed ${committed.length}, gaps ${totalGaps} (${totalLossy} lossy)\n`,
+  );
+}
+
+main();

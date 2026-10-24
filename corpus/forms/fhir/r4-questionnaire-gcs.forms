@@ -1,0 +1,20 @@
+// title: Glasgow Coma Score
+// source: http://hl7.org/fhir/Questionnaire/gcs
+// converted-from: FHIR Questionnaire (draft)
+
+form gcs version = "1.0", title = "Glasgow Coma Score" {
+  field f_1_1 {
+    type = string
+  }
+  field f_1_2 {
+    type = string
+  }
+  field f_1_3 {
+    type = string
+  }
+  output {
+    f_1_1: string
+    f_1_2: string
+    f_1_3: string
+  }
+}

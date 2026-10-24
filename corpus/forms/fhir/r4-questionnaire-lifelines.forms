@@ -1,0 +1,60 @@
+// title: Untitled questionnaire
+// source: http://hl7.org/fhir/Questionnaire/f201
+// converted-from: FHIR Questionnaire (active)
+
+form f201 version = "1.0", title = "Untitled questionnaire" {
+  text {
+    "f_1": "Do you have allergies?"
+    "f_2": "General questions"
+    "f_2.f_2_1": "What is your gender?"
+    "f_2.f_2_2": "What is your date of birth?"
+    "f_2.f_2_3": "What is your country of birth?"
+    "f_2.f_2_4": "What is your marital status?"
+    "f_3": "Intoxications"
+    "f_3.f_3_1": "Do you smoke?"
+    "f_3.f_3_2": "Do you drink alchohol?"
+  }
+  field f_1 {
+    type = boolean
+    label = t("f_1")
+  }
+  group f_2 {
+    label = t("f_2")
+    field f_2_1 {
+      type = string
+      label = t("f_2.f_2_1")
+    }
+    field f_2_2 {
+      type = date
+      label = t("f_2.f_2_2")
+    }
+    field f_2_3 {
+      type = string
+      label = t("f_2.f_2_3")
+    }
+    field f_2_4 {
+      type = string
+      label = t("f_2.f_2_4")
+    }
+  }
+  group f_3 {
+    label = t("f_3")
+    field f_3_1 {
+      type = boolean
+      label = t("f_3.f_3_1")
+    }
+    field f_3_2 {
+      type = boolean
+      label = t("f_3.f_3_2")
+    }
+  }
+  output {
+    f_1: boolean
+    f_2.f_2_1: string
+    f_2.f_2_2: date
+    f_2.f_2_3: string
+    f_2.f_2_4: string
+    f_3.f_3_1: boolean
+    f_3.f_3_2: boolean
+  }
+}

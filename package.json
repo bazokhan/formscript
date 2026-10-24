@@ -26,6 +26,10 @@
     "verify:all": "npm run verify:spec && npm run typecheck && npm run lint && npm run test",
     "conformance": "tsx packages/formscript-conformance/src/cli.ts",
     "generate:catalogue": "tsx packages/formscript-errors/scripts/generate-catalogue.ts",
+    "corpus:fetch": "tsx scripts/corpus/fetch-fhir.ts",
+    "corpus:convert": "tsx scripts/corpus/convert-fhir.ts",
+    "corpus:report": "tsx scripts/corpus/report-corpus.ts",
+    "corpus": "npm run corpus:fetch && npm run corpus:convert && npm run corpus:report",
     "formscript": "tsx packages/formscript-cli/src/bin.ts"
   },
   "devDependencies": {

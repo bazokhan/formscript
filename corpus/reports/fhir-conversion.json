@@ -1,0 +1,1643 @@
+{
+  "description": "What the FHIR Questionnaire to FormScript converter could and could not carry over. Every gap names the FHIR path that produced it.",
+  "documents": [
+    {
+      "id": "r4-questionnaire-example",
+      "name": "f_3141",
+      "title": "Cancer Quality Forum Questionnaire 2012",
+      "status": "draft",
+      "itemCount": 10,
+      "fieldCount": 4,
+      "outputCount": 4,
+      "gaps": [
+        {
+          "code": "GAP-NESTED-LEAF",
+          "severity": "lossy",
+          "where": "item[0].item[0]",
+          "detail": "item '1.1' declares type 'choice' and has 1 child item(s); the children were converted and the item's own answer was dropped"
+        },
+        {
+          "code": "GAP-PREFIX",
+          "severity": "informational",
+          "where": "item[0].item[0]",
+          "detail": "the item carried the prefix '1'; it was folded into the label"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-ON-CONTAINER",
+          "severity": "lossy",
+          "where": "item[0].item[0].item[0]",
+          "detail": "the condition asks whether '1.1' has an answer, but that question was converted to a group because it had child questions; the condition could not be carried over, so the item is always applicable"
+        },
+        {
+          "code": "GAP-NESTED-LEAF",
+          "severity": "lossy",
+          "where": "item[0].item[0].item[0].item[0]",
+          "detail": "item '1.1.1.1' declares type 'choice' and has 2 child item(s); the children were converted and the item's own answer was dropped"
+        },
+        {
+          "code": "GAP-PREFIX",
+          "severity": "informational",
+          "where": "item[0].item[0].item[0].item[0]",
+          "detail": "the item carried the prefix '1.1'; it was folded into the label"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[0].item[0].item[0].item[0].item[0]",
+          "detail": "item '1.1.1.1.1' draws its options from the value set 'http://hl7.org/fhir/ValueSet/yesnodontknow'; resolving it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-PREFIX",
+          "severity": "informational",
+          "where": "item[0].item[0].item[0].item[0].item[0]",
+          "detail": "the item carried the prefix '1.1.1'; it was folded into the label"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[0].item[0].item[0].item[0].item[1]",
+          "detail": "item '1.1.1.1.2' draws its options from the value set 'http://hl7.org/fhir/ValueSet/yesnodontknow'; resolving it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-PREFIX",
+          "severity": "informational",
+          "where": "item[0].item[0].item[0].item[0].item[1]",
+          "detail": "the item carried the prefix '1.1.2'; it was folded into the label"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[0].item[0].item[0].item[1]",
+          "detail": "item '1.1.1.2' draws its options from the value set 'http://hl7.org/fhir/ValueSet/yesnodontknow'; resolving it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-PREFIX",
+          "severity": "informational",
+          "where": "item[0].item[0].item[0].item[1]",
+          "detail": "the item carried the prefix '1.2'; it was folded into the label"
+        },
+        {
+          "code": "GAP-CHOICE-EMPTY",
+          "severity": "lossy",
+          "where": "item[1].item[0].item[0]",
+          "detail": "item '2.1.2' is a choice with no options; it became an open string field"
+        }
+      ]
+    },
+    {
+      "id": "r4-questionnaire-lifelines",
+      "name": "f201",
+      "title": "",
+      "status": "active",
+      "itemCount": 9,
+      "fieldCount": 7,
+      "outputCount": 7,
+      "gaps": []
+    },
+    {
+      "id": "r4-questionnaire-bluebook",
+      "name": "bb",
+      "title": "NSW Government My Personal Health Record",
+      "status": "draft",
+      "itemCount": 14,
+      "fieldCount": 8,
+      "outputCount": 8,
+      "gaps": [
+        {
+          "code": "GAP-NESTED-LEAF",
+          "severity": "lossy",
+          "where": "item[0].item[1].item[2]",
+          "detail": "item 'vitaminKgiven' declares type 'choice' and has 1 child item(s); the children were converted and the item's own answer was dropped"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-ON-CONTAINER",
+          "severity": "lossy",
+          "where": "item[0].item[1].item[2].item[0]",
+          "detail": "the condition asks whether 'vitaminKgiven' has an answer, but that question was converted to a group because it had child questions; the condition could not be carried over, so the item is always applicable"
+        },
+        {
+          "code": "GAP-NESTED-LEAF",
+          "severity": "lossy",
+          "where": "item[0].item[1].item[3]",
+          "detail": "item 'hepBgiven' declares type 'boolean' and has 1 child item(s); the children were converted and the item's own answer was dropped"
+        }
+      ]
+    },
+    {
+      "id": "r4-questionnaire-gcs",
+      "name": "gcs",
+      "title": "Glasgow Coma Score",
+      "status": "draft",
+      "itemCount": 3,
+      "fieldCount": 3,
+      "outputCount": 3,
+      "gaps": [
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[0]",
+          "detail": "item '1.1' draws its options from the value set '#verbal', which the questionnaire contains but does not expand; expanding it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[1]",
+          "detail": "item '1.2' draws its options from the value set '#motor', which the questionnaire contains but does not expand; expanding it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[2]",
+          "detail": "item '1.3' draws its options from the value set '#eye', which the questionnaire contains but does not expand; expanding it needs a terminology server, so the field was left open"
+        }
+      ]
+    },
+    {
+      "id": "r4-questionnaire-zika",
+      "name": "zika_virus_exposure_assessment",
+      "title": "Example Zika Virus Exposure Assessment",
+      "status": "draft",
+      "itemCount": 6,
+      "fieldCount": 6,
+      "outputCount": 6,
+      "gaps": [
+        {
+          "code": "GAP-EXTENSION",
+          "severity": "informational",
+          "where": "item[0]",
+          "detail": "the item carries the extension 'http://example.org/additional-information', which has no FormScript equivalent"
+        },
+        {
+          "code": "GAP-EXTENSION",
+          "severity": "informational",
+          "where": "item[1]",
+          "detail": "the item carries the extension 'http://example.org/additional-information', which has no FormScript equivalent"
+        },
+        {
+          "code": "GAP-TYPE-QUANTITY",
+          "severity": "lossy",
+          "where": "item[2]",
+          "detail": "item '3' has type 'quantity'; only the magnitude survived, the unit did not"
+        },
+        {
+          "code": "GAP-EXTENSION",
+          "severity": "informational",
+          "where": "item[3]",
+          "detail": "the item carries the extension 'http://example.org/additional-information', which has no FormScript equivalent"
+        },
+        {
+          "code": "GAP-TYPE-QUANTITY",
+          "severity": "lossy",
+          "where": "item[4]",
+          "detail": "item '5' has type 'quantity'; only the magnitude survived, the unit did not"
+        },
+        {
+          "code": "GAP-EXTENSION",
+          "severity": "informational",
+          "where": "item[5]",
+          "detail": "the item carries the extension 'http://example.org/additional-information', which has no FormScript equivalent"
+        }
+      ]
+    },
+    {
+      "id": "r4-questionnaire-ussg-fht",
+      "name": "f_54127_6",
+      "title": "US Surgeon General - Family Health Portrait",
+      "status": "active",
+      "itemCount": 49,
+      "fieldCount": 34,
+      "outputCount": 18,
+      "gaps": [
+        {
+          "code": "GAP-TYPE-TIME",
+          "severity": "lossy",
+          "where": "item[0].item[1]",
+          "detail": "item '0.2' has type 'time'; FormScript has no time type, so it became a string"
+        },
+        {
+          "code": "GAP-NESTED-LEAF",
+          "severity": "lossy",
+          "where": "item[1].item[0].item[1]",
+          "detail": "item '1.1.2' declares type 'choice' and has 1 child item(s); the children were converted and the item's own answer was dropped"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[1].item[0].item[3]",
+          "detail": "item '1.1.4' draws its options from the value set 'http://hl7.org/fhir/us/sdc/ValueSet/LL623-0'; resolving it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[1].item[0].item[4]",
+          "detail": "item '1.1.5' draws its options from the value set 'http://hl7.org/fhir/us/sdc/ValueSet/LL361-7'; resolving it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[1].item[0].item[5]",
+          "detail": "item '1.1.6' draws its options from the value set 'http://hl7.org/fhir/us/sdc/ValueSet/LL361-7'; resolving it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-NESTED-LEAF",
+          "severity": "lossy",
+          "where": "item[1].item[0].item[6]",
+          "detail": "item '1.1.7' declares type 'decimal' and has 1 child item(s); the children were converted and the item's own answer was dropped"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[1].item[0].item[6].item[0]",
+          "detail": "item '1.1.7.1.1' draws its options from the value set '#length', which the questionnaire contains but does not expand; expanding it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-NESTED-LEAF",
+          "severity": "lossy",
+          "where": "item[1].item[0].item[7]",
+          "detail": "item '1.1.8' declares type 'decimal' and has 1 child item(s); the children were converted and the item's own answer was dropped"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[1].item[0].item[7].item[0]",
+          "detail": "item '1.1.8.1.1' draws its options from the value set '#weight', which the questionnaire contains but does not expand; expanding it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[1].item[0].item[9]",
+          "detail": "item '1.1.10' draws its options from the value set 'http://hl7.org/fhir/us/sdc/ValueSet/LL629-7'; resolving it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[1].item[0].item[10]",
+          "detail": "item '1.1.11' draws its options from the value set 'http://hl7.org/fhir/us/sdc/ValueSet/LL628-9'; resolving it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[1].item[0].item[10]",
+          "detail": "item '1.1.11' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-REPEAT-MAX",
+          "severity": "lossy",
+          "where": "item[1].item[1]",
+          "detail": "group '1.2' repeats without an upper bound in FHIR; FormScript requires one, so max = 100 was chosen"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[1].item[1].item[0]",
+          "detail": "item '1.2.1' draws its options from the value set 'http://hl7.org/fhir/us/sdc/ValueSet/LL626-3'; resolving it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[1].item[1].item[1]",
+          "detail": "item '1.2.2' draws its options from the value set 'http://hl7.org/fhir/us/sdc/ValueSet/LL619-8'; resolving it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-REPEAT-MAX",
+          "severity": "lossy",
+          "where": "item[2]",
+          "detail": "group '2' repeats without an upper bound in FHIR; FormScript requires one, so max = 100 was chosen"
+        },
+        {
+          "code": "GAP-TYPE-REFERENCE",
+          "severity": "lossy",
+          "where": "item[2].item[0].item[0]",
+          "detail": "item '2.1.1.0' has type 'reference'; FormScript has no reference type"
+        },
+        {
+          "code": "GAP-EXTENSION",
+          "severity": "informational",
+          "where": "item[2].item[0].item[0]",
+          "detail": "the item carries the extension 'http://hl7.org/fhir/StructureDefinition/questionnaire-referenceResource', which has no FormScript equivalent"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[2].item[0].item[1]",
+          "detail": "item '2.1.1.1' draws its options from the value set 'http://hl7.org/fhir/us/sdc/ValueSet/LL621-4'; resolving it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-NESTED-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[0].item[3]",
+          "detail": "item '2.1.1.3' declares type 'choice' and has 1 child item(s); the children were converted and the item's own answer was dropped"
+        },
+        {
+          "code": "GAP-NESTED-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[0].item[4]",
+          "detail": "item '2.1.1.4' declares type 'choice' and has 2 child item(s); the children were converted and the item's own answer was dropped"
+        },
+        {
+          "code": "GAP-NESTED-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[0].item[4].item[0].item[0]",
+          "detail": "item '2.1.1.4.1.1' declares type 'choice' and has 1 child item(s); the children were converted and the item's own answer was dropped"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[2].item[0].item[4].item[0].item[1]",
+          "detail": "item '2.1.1.4.1.2' draws its options from the value set 'http://hl7.org/fhir/us/sdc/ValueSet/LL619-8'; resolving it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[2].item[0].item[5]",
+          "detail": "item '2.1.1.5' draws its options from the value set 'http://hl7.org/fhir/us/sdc/ValueSet/LL623-0'; resolving it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[2].item[0].item[6]",
+          "detail": "item '2.1.1.6' draws its options from the value set 'http://hl7.org/fhir/us/sdc/ValueSet/LL623-0'; resolving it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[2].item[0].item[7]",
+          "detail": "item '2.1.1.7' draws its options from the value set 'http://hl7.org/fhir/us/sdc/ValueSet/LL629-7'; resolving it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[0].item[7]",
+          "detail": "item '2.1.1.7' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[2].item[0].item[8]",
+          "detail": "item '2.1.1.8' draws its options from the value set 'http://hl7.org/fhir/us/sdc/ValueSet/LL628-9'; resolving it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[0].item[8]",
+          "detail": "item '2.1.1.8' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-REPEAT-MAX",
+          "severity": "lossy",
+          "where": "item[2].item[0].item[9]",
+          "detail": "group '2.1.2' repeats without an upper bound in FHIR; FormScript requires one, so max = 100 was chosen"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[2].item[0].item[9].item[0]",
+          "detail": "item '2.1.2.1' draws its options from the value set 'http://hl7.org/fhir/us/sdc/ValueSet/LL626-3'; resolving it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[2].item[0].item[9].item[1]",
+          "detail": "item '2.1.2.2' draws its options from the value set 'http://hl7.org/fhir/us/sdc/ValueSet/LL619-8'; resolving it needs a terminology server, so the field was left open"
+        }
+      ]
+    },
+    {
+      "id": "r4-questionnaire-phq9",
+      "name": "phq_9_questionnaire",
+      "title": "Patient Health Questionnaire (PHQ-9)",
+      "status": "draft",
+      "itemCount": 10,
+      "fieldCount": 10,
+      "outputCount": 10,
+      "gaps": [
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[0]",
+          "detail": "item 'LittleInterest' draws its options from the value set 'http://loinc.org/vs/LL358-3'; resolving it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[1]",
+          "detail": "item 'FeelingDown' draws its options from the value set 'http://loinc.org/vs/LL358-3'; resolving it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[2]",
+          "detail": "item 'TroubleSleeping' draws its options from the value set 'http://loinc.org/vs/LL358-3'; resolving it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[3]",
+          "detail": "item 'FeelingTired' draws its options from the value set 'http://loinc.org/vs/LL358-3'; resolving it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[4]",
+          "detail": "item 'BadAppetite' draws its options from the value set 'http://loinc.org/vs/LL358-3'; resolving it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[5]",
+          "detail": "item 'FeelingBadAboutSelf' draws its options from the value set 'http://loinc.org/vs/LL358-3'; resolving it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[6]",
+          "detail": "item 'TroubleConcentrating' draws its options from the value set 'http://loinc.org/vs/LL358-3'; resolving it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[7]",
+          "detail": "item 'MovingSpeaking' draws its options from the value set 'http://loinc.org/vs/LL358-3'; resolving it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-CALCULATED",
+          "severity": "lossy",
+          "where": "item[8]",
+          "detail": "the item carries a calculated expression in FHIRPath; FormScript's expression language is not FHIRPath, so the computed value was dropped"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[9]",
+          "detail": "item 'Difficulty' draws its options from the value set 'http://loinc.org/vs/LL358-3'; resolving it needs a terminology server, so the field was left open"
+        }
+      ]
+    },
+    {
+      "id": "r5-questionnaire-practitioner-info",
+      "name": "example_practitioner_info",
+      "title": "",
+      "status": "draft",
+      "itemCount": 12,
+      "fieldCount": 10,
+      "outputCount": 7,
+      "gaps": [
+        {
+          "code": "GAP-TYPE-CODING",
+          "severity": "lossy",
+          "where": "item[0].item[1]",
+          "detail": "item 'Practitioner.gender' has type 'coding', which is not a FHIR Questionnaire item type; it became a string"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[0].item[4]",
+          "detail": "item 'Practitioner.address.line' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-REPEAT-MAX",
+          "severity": "lossy",
+          "where": "item[1]",
+          "detail": "group 'Practitioner.qualification' repeats without an upper bound in FHIR; FormScript requires one, so max = 100 was chosen"
+        }
+      ]
+    },
+    {
+      "id": "r5-questionnaire-child-rel-demo",
+      "name": "child_rel_demo",
+      "title": "Demo form on R5 spec QR page",
+      "status": "draft",
+      "itemCount": 8,
+      "fieldCount": 4,
+      "outputCount": 2,
+      "gaps": [
+        {
+          "code": "GAP-REPEAT-MAX",
+          "severity": "lossy",
+          "where": "item[0]",
+          "detail": "group 'grp1' repeats without an upper bound in FHIR; FormScript requires one, so max = 100 was chosen"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[0].item[0].item[0]",
+          "detail": "item 'Q1' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-NESTED-LEAF",
+          "severity": "lossy",
+          "where": "item[0].item[1]",
+          "detail": "item 'Q3' declares type 'string' and has 2 child item(s); the children were converted and the item's own answer was dropped"
+        },
+        {
+          "code": "GAP-REPEAT-MAX",
+          "severity": "lossy",
+          "where": "item[0].item[1]",
+          "detail": "group 'Q3' repeats without an upper bound in FHIR; FormScript requires one, so max = 100 was chosen"
+        },
+        {
+          "code": "GAP-NESTED-LEAF",
+          "severity": "lossy",
+          "where": "item[0].item[1].item[1]",
+          "detail": "item 'grp3' declares type 'string' and has 1 child item(s); the children were converted and the item's own answer was dropped"
+        }
+      ]
+    },
+    {
+      "id": "sdc-questionnaire-cardiology",
+      "name": "CardiologyForm",
+      "title": "Cardiology Form",
+      "status": "active",
+      "itemCount": 142,
+      "fieldCount": 109,
+      "outputCount": 109,
+      "gaps": [
+        {
+          "code": "GAP-ENTRYFORMAT",
+          "severity": "informational",
+          "where": "item[0].item[2]",
+          "detail": "the item declares the entry format 'yyyy/MM/dd'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[0].item[3]",
+          "detail": "option 'male' is qualified by the system 'http://hl7.org/fhir/administrative-gender'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[0].item[3]",
+          "detail": "option 'female' is qualified by the system 'http://hl7.org/fhir/administrative-gender'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[0].item[3]",
+          "detail": "option 'other' is qualified by the system 'http://hl7.org/fhir/administrative-gender'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-NESTED-LEAF",
+          "severity": "lossy",
+          "where": "item[0].item[4]",
+          "detail": "item 'patient_hc_pc' declares type 'string' and has 2 child item(s); the children were converted and the item's own answer was dropped"
+        },
+        {
+          "code": "GAP-NESTED-LEAF",
+          "severity": "lossy",
+          "where": "item[0].item[5]",
+          "detail": "item 'patient_address_line1' declares type 'string' and has 4 child item(s); the children were converted and the item's own answer was dropped"
+        },
+        {
+          "code": "GAP-CONSTRAINT-REGEX",
+          "severity": "lossy",
+          "where": "item[0].item[5].item[3]",
+          "detail": "the constraint 'Must be a valid Canadian postal-code' uses a regular expression that RE2 — the dialect FormScript's 'pattern' constraint uses — cannot express; it was dropped"
+        },
+        {
+          "code": "GAP-CONSTRAINT-REGEX-DIALECT",
+          "severity": "informational",
+          "where": "item[0].item[6]",
+          "detail": "the constraint 'Must be a valid phone number' became a 'pattern' constraint; the source expression is ECMA-flavoured and the pattern is interpreted as RE2"
+        },
+        {
+          "code": "GAP-CONSTRAINT-REGEX-DIALECT",
+          "severity": "informational",
+          "where": "item[0].item[7]",
+          "detail": "the constraint 'Must be a valid phone number' became a 'pattern' constraint; the source expression is ECMA-flavoured and the pattern is interpreted as RE2"
+        },
+        {
+          "code": "GAP-CONSTRAINT-REGEX-DIALECT",
+          "severity": "informational",
+          "where": "item[0].item[8]",
+          "detail": "the constraint 'Must be a valid phone number' became a 'pattern' constraint; the source expression is ECMA-flavoured and the pattern is interpreted as RE2"
+        },
+        {
+          "code": "GAP-CONSTRAINT-REGEX",
+          "severity": "lossy",
+          "where": "item[0].item[9]",
+          "detail": "the constraint 'Must be a valid email address' is a FHIRPath expression that FormScript cannot express; it was dropped"
+        },
+        {
+          "code": "GAP-ITEM-SKIPPED",
+          "severity": "informational",
+          "where": "item[1].item[0]",
+          "detail": "item 'additionalinfo_sexassignedatbirth' is a push-button, not a question; it was not converted"
+        },
+        {
+          "code": "GAP-ITEM-SKIPPED",
+          "severity": "informational",
+          "where": "item[1].item[1]",
+          "detail": "item 'additionalinfo_pronouns' is a push-button, not a question; it was not converted"
+        },
+        {
+          "code": "GAP-ITEM-SKIPPED",
+          "severity": "informational",
+          "where": "item[1].item[2]",
+          "detail": "item 'additionalinfo_preferredlanguage' is a push-button, not a question; it was not converted"
+        },
+        {
+          "code": "GAP-ITEM-SKIPPED",
+          "severity": "informational",
+          "where": "item[1].item[3]",
+          "detail": "item 'additionalinfo_bestmethodofcontact' is a push-button, not a question; it was not converted"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[1].item[4]",
+          "detail": "item 'additionalinfo_preferredname_select' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[1].item[6]",
+          "detail": "item 'additionalinfo_alternatecontact_select' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-CONSTRAINT-REGEX-DIALECT",
+          "severity": "informational",
+          "where": "item[1].item[8]",
+          "detail": "the constraint 'Must be a valid phone number' became a 'pattern' constraint; the source expression is ECMA-flavoured and the pattern is interpreted as RE2"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[1].item[10]",
+          "detail": "option 'Y' is qualified by the system 'http://terminology.hl7.org/CodeSystem/v2-0532'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[1].item[10]",
+          "detail": "option 'N' is qualified by the system 'http://terminology.hl7.org/CodeSystem/v2-0532'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[1].item[11]",
+          "detail": "item 'additionalinfo_unsafecontacts_select' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[1].item[12]",
+          "detail": "item 'additionalinfo_unsafecontacts_speakwithpatientdirectly' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[1].item[14]",
+          "detail": "item 'additionalinfo_accessibilityconcernsordisability_selectt' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-ITEM-SKIPPED",
+          "severity": "informational",
+          "where": "item[1].item[15]",
+          "detail": "item 'additionalinfo_accessibilityconcernsordisability' is a push-button, not a question; it was not converted"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[1].item[16]",
+          "detail": "item 'additionalinfo_specialconsiderations_select' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[1].item[18]",
+          "detail": "item 'additionalinfo_sendcopiestoadditionalproviders' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-NESTED-LEAF",
+          "severity": "lossy",
+          "where": "item[1].item[19]",
+          "detail": "item 'additionalinfo_sendcopiestoadditionalproviders_names' declares type 'string' and has 2 child item(s); the children were converted and the item's own answer was dropped"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[1].item[19].item[1]",
+          "detail": "item 'additionalinfo_sendcopiestoadditionalproviders_ispcp' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-ITEM-SKIPPED",
+          "severity": "informational",
+          "where": "item[2].item[0].item[0]",
+          "detail": "item 'referral_requestedpriority' is a push-button, not a question; it was not converted"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[0].item[1]",
+          "detail": "option '77406008' is qualified by the system 'http://snomed.info/sct'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[0].item[1]",
+          "detail": "item 'referral_secondopinion' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-EXTENSION",
+          "severity": "informational",
+          "where": "item[2].item[0].item[1]",
+          "detail": "the item carries the extension 'http://example.com/StructureDefinition/question-note-info', which has no FormScript equivalent"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-CODING",
+          "severity": "informational",
+          "where": "item[2].item[0].item[2]",
+          "detail": "the condition compares against the coding '77406008' from the system 'http://snomed.info/sct'; the system was dropped"
+        },
+        {
+          "code": "GAP-CALCULATED",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[0]",
+          "detail": "the item carries a calculated expression in FHIRPath; FormScript's expression language is not FHIRPath, so the computed value was dropped"
+        },
+        {
+          "code": "GAP-EXTENSION",
+          "severity": "informational",
+          "where": "item[2].item[1].item[0]",
+          "detail": "the item carries the extension 'http://example.com/StructureDefinition/question-note-info', which has no FormScript equivalent"
+        },
+        {
+          "code": "GAP-HIDDEN",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[0]",
+          "detail": "the item is marked hidden; FormScript has no hidden state, so it was converted as an ordinary question"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[1].item[1]",
+          "detail": "option '20001' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[1]",
+          "detail": "item '223886162384' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-CODING",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2]",
+          "detail": "the condition compares against the coding '20001' from the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; the system was dropped"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[0]",
+          "detail": "option '20003' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[0]",
+          "detail": "item '720409326878' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[1]",
+          "detail": "option '20004' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[1]",
+          "detail": "item '960455115596' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[2]",
+          "detail": "option '20005' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[2]",
+          "detail": "item '297634898828' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-CODING",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[3]",
+          "detail": "the condition compares against the coding '20005' from the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; the system was dropped"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[3].item[0]",
+          "detail": "option '20012' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[3].item[0]",
+          "detail": "item '165530569567' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[3].item[1]",
+          "detail": "option '20013' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[3].item[1]",
+          "detail": "item '286552421895' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[3].item[2]",
+          "detail": "option '20014' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[3].item[2]",
+          "detail": "item '910527687300' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[3].item[3]",
+          "detail": "option '20015' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[3].item[3]",
+          "detail": "item '657824763133' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[3].item[4]",
+          "detail": "option '20016' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[3].item[4]",
+          "detail": "item '992743200182' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[4]",
+          "detail": "option '20006' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[4]",
+          "detail": "item '894277763438' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[5]",
+          "detail": "option '20007' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[5]",
+          "detail": "item '279226023495' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-CODING",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[6]",
+          "detail": "the condition compares against the coding '20007' from the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; the system was dropped"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[6].item[0]",
+          "detail": "option '20017' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[6].item[0]",
+          "detail": "item '671328703851' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[6].item[1]",
+          "detail": "option '20018' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[6].item[1]",
+          "detail": "item '423992261841' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[6].item[2]",
+          "detail": "option '20019' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[6].item[2]",
+          "detail": "item '419924239187' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[6].item[3]",
+          "detail": "option '20020' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[6].item[3]",
+          "detail": "item '731054417270' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[6].item[4]",
+          "detail": "option '20021' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[6].item[4]",
+          "detail": "item '235876421044' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[7]",
+          "detail": "option '20008' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[7]",
+          "detail": "item '374742834400' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[8]",
+          "detail": "option '20009' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[8]",
+          "detail": "item '159161544747' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-CODING",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[9]",
+          "detail": "the condition compares against the coding '20009' from the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; the system was dropped"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[9].item[0]",
+          "detail": "option '20022' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[9].item[0]",
+          "detail": "item '814218498309' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[9].item[1]",
+          "detail": "option '20023' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[9].item[1]",
+          "detail": "item '307107493993' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[9].item[2]",
+          "detail": "option '20024' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[9].item[2]",
+          "detail": "item '805303414102' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[9].item[3]",
+          "detail": "option '20025' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[9].item[3]",
+          "detail": "item '193586908489' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[10]",
+          "detail": "option '20010' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[10]",
+          "detail": "item '918517139023' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-CODING",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[11]",
+          "detail": "the condition compares against the coding '20010' from the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; the system was dropped"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[11].item[0]",
+          "detail": "option '20026' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[11].item[0]",
+          "detail": "item '924189648184' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[11].item[1]",
+          "detail": "option '20027' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[11].item[1]",
+          "detail": "item '857163514910' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[11].item[2]",
+          "detail": "option '20028' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[11].item[2]",
+          "detail": "item '892165959617' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-CODING",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[11].item[3]",
+          "detail": "the condition compares against the coding '20028' from the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; the system was dropped"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[11].item[3].item[0]",
+          "detail": "item '373435981917' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[11].item[3].item[1]",
+          "detail": "item '434394942688' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[11].item[3].item[2]",
+          "detail": "item '913594478162' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[12]",
+          "detail": "option '20011' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[12]",
+          "detail": "item '992682216482' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[13]",
+          "detail": "option 'OTH' is qualified by the system 'http://terminology.hl7.org/CodeSystem/v3-NullFlavor'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[2].item[13]",
+          "detail": "item 'cardiology_referral_services_cardiactesting_other' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-CODING",
+          "severity": "informational",
+          "where": "item[2].item[1].item[2].item[14]",
+          "detail": "the condition compares against the coding 'OTH' from the system 'http://terminology.hl7.org/CodeSystem/v3-NullFlavor'; the system was dropped"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[1].item[3]",
+          "detail": "option '20002' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[1].item[3]",
+          "detail": "item '785727177547' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[2].item[0]",
+          "detail": "option '698247007' is qualified by the system 'http://snomed.info/sct'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[2].item[0]",
+          "detail": "item '219569805461' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[2].item[1]",
+          "detail": "option '20033' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[2].item[1]",
+          "detail": "item '571934328499' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[2].item[2]",
+          "detail": "option '20034' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[2].item[2]",
+          "detail": "item '459737733395' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[2].item[3]",
+          "detail": "option '20035' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[2].item[3]",
+          "detail": "item '929919815516' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[2].item[4]",
+          "detail": "option '20036' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[2].item[4]",
+          "detail": "item '832263816528' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[2].item[5]",
+          "detail": "option '20037' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[2].item[5]",
+          "detail": "item '803760213460' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[2].item[6]",
+          "detail": "option '20038' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[2].item[6]",
+          "detail": "item '129767162379' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[2].item[7]",
+          "detail": "option '20039' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[2].item[7]",
+          "detail": "item '116150628533' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[2].item[8]",
+          "detail": "option '20040' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[2].item[8]",
+          "detail": "item '513825527027' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[2].item[9]",
+          "detail": "option '20041' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[2].item[9]",
+          "detail": "item '975075898688' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[2].item[10]",
+          "detail": "option '20042' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[2].item[10]",
+          "detail": "item '704148928571' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[2].item[11]",
+          "detail": "option '20043' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[2].item[11]",
+          "detail": "item '886489617115' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[2].item[12]",
+          "detail": "option '20044' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[2].item[12]",
+          "detail": "item '621745958993' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-CODING",
+          "severity": "informational",
+          "where": "item[2].item[2].item[13]",
+          "detail": "the condition compares against the coding '20044' from the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; the system was dropped"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[2].item[14]",
+          "detail": "option '20045' is qualified by the system 'http://example.com/CodeSystem/standardized-referral-form-codes'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[2].item[14]",
+          "detail": "item '197975129599' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[2].item[15]",
+          "detail": "option '368009' is qualified by the system 'http://snomed.info/sct'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[2].item[15]",
+          "detail": "item '675849150752' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[2].item[2].item[16]",
+          "detail": "option 'OTH' is qualified by the system 'http://terminology.hl7.org/CodeSystem/v3-NullFlavor'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[2].item[2].item[16]",
+          "detail": "item '721982740516' accepts several answers; it became a field of type 'array of enum'"
+        },
+        {
+          "code": "GAP-ENABLEWHEN-CODING",
+          "severity": "informational",
+          "where": "item[2].item[2].item[17]",
+          "detail": "the condition compares against the coding 'OTH' from the system 'http://terminology.hl7.org/CodeSystem/v3-NullFlavor'; the system was dropped"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[3].item[0]",
+          "detail": "item 'cpp_separate' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[4].item[0]",
+          "detail": "item 'preferredconsultlocation_selector' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[4].item[2]",
+          "detail": "item 'preferredconsultlocation_willingtotravel' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-REPEATS-LEAF",
+          "severity": "lossy",
+          "where": "item[5].item[0]",
+          "detail": "item 'supportingdocumentation_details' accepts several answers; it became a field of type 'array of string'"
+        },
+        {
+          "code": "GAP-TYPE-ATTACHMENT",
+          "severity": "lossy",
+          "where": "item[6]",
+          "detail": "item 'supportingdocumentation_attachment' has type 'attachment'; FormScript's 'file' carries a mime type and a size, not a title or a creation date"
+        },
+        {
+          "code": "GAP-MIMETYPE",
+          "severity": "informational",
+          "where": "item[6]",
+          "detail": "the item declares the mime type 'application/pdf'"
+        },
+        {
+          "code": "GAP-MIMETYPE",
+          "severity": "informational",
+          "where": "item[6]",
+          "detail": "the item declares the mime type 'image/gif'"
+        },
+        {
+          "code": "GAP-MIMETYPE",
+          "severity": "informational",
+          "where": "item[6]",
+          "detail": "the item declares the mime type 'image/bmp'"
+        },
+        {
+          "code": "GAP-MIMETYPE",
+          "severity": "informational",
+          "where": "item[6]",
+          "detail": "the item declares the mime type 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'"
+        },
+        {
+          "code": "GAP-MIMETYPE",
+          "severity": "informational",
+          "where": "item[6]",
+          "detail": "the item declares the mime type 'video/mp4'"
+        },
+        {
+          "code": "GAP-MIMETYPE",
+          "severity": "informational",
+          "where": "item[6]",
+          "detail": "the item declares the mime type 'text/csv'"
+        },
+        {
+          "code": "GAP-MIMETYPE",
+          "severity": "informational",
+          "where": "item[6]",
+          "detail": "the item declares the mime type 'image/jpeg'"
+        },
+        {
+          "code": "GAP-MIMETYPE",
+          "severity": "informational",
+          "where": "item[6]",
+          "detail": "the item declares the mime type 'application/msword'"
+        },
+        {
+          "code": "GAP-MIMETYPE",
+          "severity": "informational",
+          "where": "item[6]",
+          "detail": "the item declares the mime type 'image/png'"
+        },
+        {
+          "code": "GAP-MIMETYPE",
+          "severity": "informational",
+          "where": "item[6]",
+          "detail": "the item declares the mime type 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'"
+        },
+        {
+          "code": "GAP-MIMETYPE",
+          "severity": "informational",
+          "where": "item[6]",
+          "detail": "the item declares the mime type 'application/vnd.ms-excel'"
+        },
+        {
+          "code": "GAP-MIMETYPE",
+          "severity": "informational",
+          "where": "item[6]",
+          "detail": "the item declares the mime type 'text/plain'"
+        },
+        {
+          "code": "GAP-MIMETYPE",
+          "severity": "informational",
+          "where": "item[6]",
+          "detail": "the item declares the mime type 'audio/mp4'"
+        },
+        {
+          "code": "GAP-MIMETYPE",
+          "severity": "informational",
+          "where": "item[6]",
+          "detail": "the item declares the mime type 'audio/mpeg'"
+        },
+        {
+          "code": "GAP-MIMETYPE",
+          "severity": "informational",
+          "where": "item[6]",
+          "detail": "the item declares the mime type 'image/tiff'"
+        },
+        {
+          "code": "GAP-MAXSIZE",
+          "severity": "informational",
+          "where": "item[6]",
+          "detail": "the item declares a maximum size; FormScript carries that on the file type, which this item does not use"
+        },
+        {
+          "code": "GAP-EXTENSION",
+          "severity": "informational",
+          "where": "item[6]",
+          "detail": "the item carries the extension 'http://example.com/StructureDefinition/question-note-info', which has no FormScript equivalent"
+        },
+        {
+          "code": "GAP-NESTED-LEAF",
+          "severity": "lossy",
+          "where": "item[8].item[1]",
+          "detail": "item 'referrer_address_line1' declares type 'string' and has 4 child item(s); the children were converted and the item's own answer was dropped"
+        },
+        {
+          "code": "GAP-CONSTRAINT-REGEX",
+          "severity": "lossy",
+          "where": "item[8].item[1].item[3]",
+          "detail": "the constraint 'Must be a valid Canadian postal-code' uses a regular expression that RE2 — the dialect FormScript's 'pattern' constraint uses — cannot express; it was dropped"
+        },
+        {
+          "code": "GAP-CONSTRAINT-REGEX-DIALECT",
+          "severity": "informational",
+          "where": "item[8].item[2]",
+          "detail": "the constraint 'Must be a valid phone number' became a 'pattern' constraint; the source expression is ECMA-flavoured and the pattern is interpreted as RE2"
+        },
+        {
+          "code": "GAP-CONSTRAINT-REGEX-DIALECT",
+          "severity": "informational",
+          "where": "item[8].item[3]",
+          "detail": "the constraint 'Must be a valid phone number' became a 'pattern' constraint; the source expression is ECMA-flavoured and the pattern is interpreted as RE2"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[8].item[7]",
+          "detail": "option '309398001' is qualified by the system 'http://snomed.info/sct'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[8].item[7]",
+          "detail": "option '62247001' is qualified by the system 'http://snomed.info/sct'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[8].item[7]",
+          "detail": "option '449161006' is qualified by the system 'http://snomed.info/sct'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[8].item[7]",
+          "detail": "option '398130009' is qualified by the system 'http://snomed.info/sct'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[8].item[7]",
+          "detail": "option '106292003' is qualified by the system 'http://snomed.info/sct'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[8].item[7]",
+          "detail": "option '224571005' is qualified by the system 'http://snomed.info/sct'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[8].item[7]",
+          "detail": "option '405277009' is qualified by the system 'http://snomed.info/sct'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[8].item[7]",
+          "detail": "option '69280009' is qualified by the system 'http://snomed.info/sct'; FormScript's option keys are bare strings"
+        },
+        {
+          "code": "GAP-CHOICE-SYSTEM",
+          "severity": "informational",
+          "where": "item[8].item[7]",
+          "detail": "option 'OTH' is qualified by the system 'http://terminology.hl7.org/CodeSystem/v3-NullFlavor'; FormScript's option keys are bare strings"
+        }
+      ]
+    },
+    {
+      "id": "sdc-questionnaire-rxterms",
+      "name": "rxterms",
+      "title": "RxTerms Lookup",
+      "status": "draft",
+      "itemCount": 4,
+      "fieldCount": 3,
+      "outputCount": 1,
+      "gaps": [
+        {
+          "code": "GAP-REPEAT-MAX",
+          "severity": "lossy",
+          "where": "item[0]",
+          "detail": "group 'medications_table' repeats without an upper bound in FHIR; FormScript requires one, so max = 100 was chosen"
+        },
+        {
+          "code": "GAP-VALUESET",
+          "severity": "lossy",
+          "where": "item[0].item[0]",
+          "detail": "item 'medication' draws its options from the value set 'https://clinicaltables.nlm.nih.gov/fhir/R4/ValueSet/rxterms'; resolving it needs a terminology server, so the field was left open"
+        },
+        {
+          "code": "GAP-TYPE-OPEN-CHOICE",
+          "severity": "lossy",
+          "where": "item[0].item[1]",
+          "detail": "item 'strength' is an open choice; FormScript's choice set is closed, so free-text answers are not accepted"
+        },
+        {
+          "code": "GAP-CHOICE-EMPTY",
+          "severity": "lossy",
+          "where": "item[0].item[1]",
+          "detail": "item 'strength' is a choice with no options; it became an open string field"
+        },
+        {
+          "code": "GAP-ANSWER-EXPRESSION",
+          "severity": "lossy",
+          "where": "item[0].item[1]",
+          "detail": "the item carries an answer expression in FHIRPath; it was dropped"
+        },
+        {
+          "code": "GAP-CALCULATED",
+          "severity": "lossy",
+          "where": "item[0].item[2]",
+          "detail": "the item carries a calculated expression in FHIRPath; FormScript's expression language is not FHIRPath, so the computed value was dropped"
+        }
+      ]
+    }
+  ]
+}
