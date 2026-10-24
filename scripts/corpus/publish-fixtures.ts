@@ -29,10 +29,11 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { join } from 'node:path';
 
 import { analyze } from '@formscript/analyzer';
-import { Engine } from '@formscript/engine';
+import { buildFormModel, Engine } from '@formscript/engine';
 import { tokenize } from '@formscript/lexer';
 import { parse } from '@formscript/parser';
 import { readSuite } from '@formscript/conformance';
+import type { TypeDescriptor } from '@formscript/types';
 
 
 const ROOT = process.cwd();
@@ -58,6 +59,20 @@ interface CorpusFixture {
   /** The hash of the converted form. */
   readonly sha256: string;
   /** The output document the engine produces for it. */
+  readonly output: Record<string, unknown> | null;
+  /** The filled run: the assignments, and the output document they produce. */
+  readonly filled: CorpusFilled | null;
+}
+
+/** An assignment of the filled run. */
+interface CorpusAssignment {
+  readonly path: string[];
+  readonly value: string | boolean;
+}
+
+/** The filled run of a converted form. */
+interface CorpusFilled {
+  readonly assignments: CorpusAssignment[];
   readonly output: Record<string, unknown> | null;
 }
 
@@ -87,17 +102,78 @@ function specRevision(spec: string): number {
   return Number.parseInt(match[1] as string, 10);
 }
 
-/** The output document the engine produces for a converted form. */
-function outputOf(source: string, path: string): Record<string, unknown> | null {
+/**
+ * The value the filled run assigns to a field of the given type.
+ *
+ * A number is assigned as a *string*, because a value the engine cannot coerce
+ * leaves the field unparsed, and an unparsed field withholds the whole output
+ * document (Spec-9.13).
+ */
+function sampleValue(type: TypeDescriptor | null): string | boolean | null {
+  if (type === null) return 'example';
+  switch (type.name) {
+    case 'number':
+    case 'integer':
+      return '42';
+    case 'boolean':
+      return true;
+    case 'date':
+      return '2026-01-01';
+    case 'datetime':
+      return '2026-01-01T00:00:00Z';
+    case 'duration':
+      return 'P1D';
+    case 'enum':
+      return type.options?.[0] ?? null;
+    case 'array':
+    case 'object':
+      // These are coerced from a structured value, which the fixture does not
+      // carry; the field stays empty and its output entry is null.
+      return null;
+    default:
+      return 'example';
+  }
+}
+
+/** The two runs of a converted form: the empty one, and the filled one. */
+function corpusRuns(
+  source: string,
+  path: string,
+): { output: Record<string, unknown> | null; filled: CorpusFilled | null } {
   const lexed = tokenize(source, { file: path });
-  if (lexed.diagnostics.length > 0) return null;
+  if (lexed.diagnostics.length > 0) return { output: null, filled: null };
   const parsed = parse(lexed.tokens, { file: path });
-  if (parsed.document === null) return null;
+  if (parsed.document === null) return { output: null, filled: null };
   const analysis = analyze(parsed.document, { file: path });
-  if (!analysis.ok) return null;
+  if (!analysis.ok) return { output: null, filled: null };
+
+  const model = buildFormModel(parsed.document);
+  const output = new Engine(parsed.document).applyInput([]).output;
+
+  // Two elements in every repeat, so the repeat machinery is exercised.
   const engine = new Engine(parsed.document);
-  const result = engine.applyInput([]);
-  return result.output;
+  for (const entity of model.entities) {
+    if (entity.kind !== 'repeat') continue;
+    engine.mutateRepeat(entity.path, { op: 'add' });
+    engine.mutateRepeat(entity.path, { op: 'add' });
+  }
+
+  const assignments: CorpusAssignment[] = [];
+  for (const entity of model.entities) {
+    if (entity.kind !== 'field' && entity.kind !== 'choice') continue;
+    const value = sampleValue(entity.type);
+    if (value === null) continue;
+    const repeat = entity.repeatPath;
+    const instances = repeat === null ? 1 : 2;
+    for (let index = 0; index < instances; index += 1) {
+      const prefix = repeat === null ? [] : [...repeat, String(index)];
+      const rest = repeat === null ? entity.path : entity.path.slice(repeat.length);
+      assignments.push({ path: [...prefix, ...rest], value });
+    }
+  }
+
+  const filled = engine.applyInput(assignments);
+  return { output, filled: { assignments, output: filled.output } };
 }
 
 /** The errors this implementation reports for a converted form. */
@@ -126,13 +202,15 @@ function corpusFixture(
   const path = join(formsDirectory, `${document.id}.forms`);
   if (!existsSync(path)) return null;
   const source = readFileSync(path, 'utf8');
+  const runs = corpusRuns(source, path);
   return {
     corpus,
     id: document.id,
     title: document.title ?? document.id,
     path: `${corpus}/forms/${corpus}/${document.id}.forms`,
     sha256: sha256(source),
-    output: outputOf(source, path),
+    output: runs.output,
+    filled: runs.filled,
   };
 }
 
@@ -193,7 +271,8 @@ function main(): void {
       {
         description:
           'Every converted questionnaire in the corpus, with the output document this implementation ' +
-          'produces for it. Two implementations that disagree here disagree about the language.',
+          'produces for it, and the filled run that gives every field a value. Two implementations that ' +
+          'disagree here disagree about the language.',
         specRevision: revision,
         documents: fixtures,
       },

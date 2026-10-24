@@ -981,11 +981,11 @@ export class Engine {
       if (!this.isApplicable(entity, 0)) continue;
       const key = entry.path.join('.');
       if (entity.kind === 'repeat') {
-        output[key] = this.composeRepeat(entity);
+        output[key] = serializeValue(this.composeRepeat(entity));
         continue;
       }
       if (entity.kind === 'group') {
-        output[key] = this.composeGroup(entity, 0);
+        output[key] = serializeValue(this.composeGroup(entity, 0));
         continue;
       }
       const runtime = this.state.get(entity.key, 0);
