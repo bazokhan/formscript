@@ -873,5 +873,102 @@ output pane. Darkening that one token to `#5f6d80` closed the last of them.
 - The site has no automated check that the *contrast* of a new colour passes;
   the sweep catches it after the fact, not before.
 
+---
+
+## Cycle 9 — Two runtimes, one answer, and a contrast gate
+
+**Status:** complete.
+
+The second runtime had been written against the specification's own rows and
+against the corpus, and the two runtimes agreed on every one of them: all 232
+converted forms parse, all 232 reach the same verdict, and the two engines agree
+about the value of every field in every one of them. Then a question was asked
+of both that the specification had never answered: *what is the type of this
+value?*
+
+### What `typeOf` returns
+
+The specification never said. The reference implementation answered in its own
+way, the Kotlin runtime answered in its own way, and the two answers were
+different for the same value:
+
+| Value | The reference | The Kotlin |
+|---|---|---|
+| `30d` | `string` | `duration` |
+| `1.0` | `integer` | `number` |
+| `1 / 0` | the error value | `error` |
+
+The reference's answers were measured by running it. The Kotlin's were read from
+its type table, and the table above is what that table said.
+
+Spec-6.56 now says what `typeOf` returns: the type of the **value**, not the
+type the document declares for it. A decimal whose value has no fractional part
+is an `integer`; a date, a datetime or a duration literal is its own source text
+and so a `string`; only a moment a runtime computed is a `date`; and the error
+value propagates rather than being named, as it does out of the predicates.
+
+The Kotlin runtime answers the same way now. The runtime `duration` value is
+gone — a duration literal is its source text, so it is a `string` as a date
+literal is, and it compares as one — and `TypeOfTest` pins the vocabulary
+against the answers the reference implementation gives.
+
+The pin moved with it: the Kotlin runtime is now written against r16, and the
+fixtures a second implementation is judged by are reissued at that revision.
+
+### The contrast gate
+
+`npm run a11y` measures the rendered pages, but it needs a browser and a built
+site, so it runs after the build and cannot stop a bad commit.
+
+`npm run contrast` is the gate that comes before the merge. It reads the theme
+tokens and the rules that paint the site, and checks **164 pairs** in both
+themes: every text colour on every surface, the links, the ink on the brand,
+the state colours, the code palette on the code surfaces, the eleven campaign
+accents, and the band at the foot of the page. It runs in a second, and it is
+part of `npm run verify:all`.
+
+It found two pairs below the threshold, and both were latent: `--text-faint` on
+`--bg-alt` was 4.40:1, and `--warn` on `--surface-3` was 4.47:1. Neither pair
+is painted today, but the tokens allow them, so the tokens moved —
+`--text-faint` to `#5b697c` and `--warn` to `#a94b06`, the same amber the JSON
+numbers already use.
+
+The gate checks the pairs the design *names*. A new colour on a new surface has
+to be added to it; the sweep is what catches the pair nobody named.
+
+### The advisories
+
+`npm audit` reported four advisories in the test runner — two moderate and two
+critical, in `vitest`, `tinypool` and `@vitest/mocker`. The runner moved to
+vitest 5, and the audit is clean: **0 vulnerabilities**. The 1072 tests pass
+unchanged.
+
+### Verification performed
+
+| Check | Command | Result |
+|---|---|---|
+| Specification consistency | `npm run verify:spec` | 0 errors, 0 warnings, 19 notes |
+| Contrast | `npm run contrast` | 164 pairs in 2 themes; 0 below the minimum |
+| Build, source, test and script typecheck | `npm run typecheck` | exit 0 |
+| Lint | `npm run lint` | 0 findings |
+| Unit tests | `npx vitest run` | 1072 passed / 28 files |
+| Conformance suite | `npm run conformance` | 112 passed, 0 failed |
+| The site | `npm run build:site` | 47 pages; 1096 coverage checks passed |
+| Accessibility | `npm run a11y` | 0 violations on 48 pages, both themes |
+| The second runtime | `./gradlew test` | 120 tests in 18 files; 0 failures |
+
+### Open obligations carried into Cycle 10
+
+- The examples gallery is still static. Each example links into the playground,
+  but the gallery itself does not execute.
+- Spec-8.7 puts a `state`'s name in the *form root scope* while every other
+  block declares in its enclosing scope. The implementation follows the text, so
+  a nested state is visible form-wide. Worth a look in a later revision.
+- Conformance level 4 is still not claimed. The second runtime exists, but it is
+  judged against fixtures taken from this one, so it is a second reading of the
+  same instrument rather than an independent one.
+- The contrast gate names the pairs it checks. A colour on a surface nobody
+  named is still caught by the sweep, and by nothing else.
+
 
 

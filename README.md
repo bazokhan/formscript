@@ -25,6 +25,7 @@ Documentation lives in [`docs/`](./docs):
 ```bash
 npm install          # install workspace dependencies
 npm run verify:spec  # check the specification is internally consistent
+npm run contrast     # check the colour pairs of the site against WCAG AA
 npm run typecheck    # type-check every package
 npm test             # run every package's tests
 npm run verify:all   # all of the above, in sequence

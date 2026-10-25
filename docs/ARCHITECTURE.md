@@ -184,6 +184,15 @@ symbol, every example and every normative statement is actually on a page.
 Both run inside `npm run build:site`, so the site cannot be built with a hole
 in it.
 
+Two more gates stand in front of the merge. `scripts/check-contrast.ts` reads
+the theme tokens and the rules that paint the site, and checks the colour
+pairs the design depends on against WCAG AA in both themes — it runs inside
+`npm run verify:all`, in a second, and it needs no browser.
+`scripts/check-a11y.ts` then measures the built pages with axe-core, over the
+DevTools Protocol, in the light and the dark theme: the contrast failures
+differ per theme, so one theme is not evidence. The first gate names the pairs
+it checks; the second catches the pair nobody named.
+
 The image is `Dockerfile` (node builds the site, nginx serves it) and
 `deploy/nginx.conf` (clean URLs, gzip, security headers). The site runs on
 Coolify — project *Websites*, server `contabo_vps` — and the canonical host
