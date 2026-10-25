@@ -1,9 +1,8 @@
-import { readFileSync } from 'node:fs';
-import { tokenize } from '@formscript/lexer';
-import { parse } from '@formscript/parser';
 import { analyze } from '@formscript/analyzer';
 import { Engine } from '@formscript/engine';
 import type { CliIo } from './io.js';
+import { loadDocument } from './document.js';
+import { formatDiagnostic } from './lint.js';
 
 /**
  * A `path=value` argument.
@@ -26,37 +25,27 @@ export interface RunOptions {
 
 /** Evaluates a form with the given assignments and writes the result. */
 export function runFile(path: string, assignments: readonly string[], options: RunOptions, io: CliIo): number {
-  let source: string;
-  try {
-    source = readFileSync(path, 'utf8');
-  } catch {
+  const loaded = loadDocument(path);
+  if (loaded.kind === 'unreadable') {
     io.err(`formscript: cannot read ${path}\n`);
     return 1;
   }
-
-  const lexed = tokenize(source, { file: path });
-  if (lexed.diagnostics.length > 0) {
-    for (const diagnostic of lexed.diagnostics) io.err(`${diagnostic.code}  ${diagnostic.message}\n`);
+  if (loaded.kind === 'failed') {
+    if (loaded.note !== undefined) {
+      io.err(`formscript: ${loaded.note}\n`);
+      return 1;
+    }
+    for (const diagnostic of loaded.diagnostics) io.err(`${formatDiagnostic(diagnostic, path)}\n`);
     return 1;
   }
 
-  const parsed = parse(lexed.tokens, { file: path });
-  if (parsed.diagnostics.length > 0) {
-    for (const diagnostic of parsed.diagnostics) io.err(`${diagnostic.code}  ${diagnostic.message}\n`);
-    return 1;
-  }
-  if (parsed.document === null) {
-    io.err(`formscript: ${path} did not parse into a document\n`);
-    return 1;
-  }
-
-  const analysis = analyze(parsed.document, { file: path });
+  const analysis = analyze(loaded.document, { file: path });
   if (!analysis.ok) {
-    for (const diagnostic of analysis.errors) io.err(`${diagnostic.code}  ${diagnostic.message}\n`);
+    for (const diagnostic of analysis.errors) io.err(`${formatDiagnostic(diagnostic, path)}\n`);
     return 1;
   }
 
-  const engine = new Engine(parsed.document, { now: () => new Date(0) });
+  const engine = new Engine(loaded.document, { now: () => new Date(0) });
   const result = engine.applyInput(
     assignments.map((entry) => {
       const { path: segments, value } = parseAssignment(entry);

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { existsSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { ERROR_CATALOGUE, type ErrorCode } from '@formscript/errors';
 import { lintSpec } from '@formscript/spec-lint';
 import { parseSpec } from '@formscript/spec-lint';
@@ -17,7 +17,9 @@ export function conformance(specPath: string, io: CliIo): number {
   }
 
   const suite = readSuite(target);
-  const report = runSuite(suite);
+  // The §18.7 rows name directories of documents, and they live beside the
+  // specification they belong to.
+  const report = runSuite(suite, { fixtures: join(dirname(target), 'fixtures', 'includes') });
 
   for (const [section, totals] of Object.entries(report.totals)) {
     const status = totals.failed === 0 ? 'pass' : 'FAIL';

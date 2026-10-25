@@ -180,7 +180,7 @@ export class Analyzer {
     message: string,
     extra: { readonly path?: string; readonly context?: DiagnosticContext; readonly severity?: Severity } = {},
   ): void {
-    const file = this.options.file;
+    const file = span.file ?? this.options.file;
     this.diagnostics.push(
       diagnostic(code, {
         message,

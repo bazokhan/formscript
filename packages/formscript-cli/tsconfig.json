@@ -37,6 +37,9 @@
       "path": "../formscript-lexer"
     },
     {
+      "path": "../formscript-loader"
+    },
+    {
       "path": "../formscript-parser"
     },
     {

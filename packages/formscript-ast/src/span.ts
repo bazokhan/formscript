@@ -2,6 +2,8 @@
 export interface SourceSpan {
   readonly start: SourcePosition;
   readonly end: SourcePosition;
+  /** The file the range is in, when the range came from another document. */
+  readonly file?: string;
 }
 
 export interface SourcePosition {

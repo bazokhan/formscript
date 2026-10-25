@@ -1,0 +1,4 @@
+form loan version = "1.0" {
+  include "./address.forms" as addr
+  output { addr.line1: string }
+}

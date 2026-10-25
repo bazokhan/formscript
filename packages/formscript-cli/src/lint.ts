@@ -1,9 +1,7 @@
-import { readFileSync } from 'node:fs';
-import { tokenize } from '@formscript/lexer';
-import { parse } from '@formscript/parser';
 import { analyze } from '@formscript/analyzer';
 import type { Diagnostic } from '@formscript/errors';
 import type { CliIo } from './io.js';
+import { loadDocument } from './document.js';
 
 /** Where a diagnostic sits, as `file:line:column`. */
 function where(diagnostic: Diagnostic, fallback: string): string {
@@ -31,31 +29,21 @@ export interface LintOptions {
  * Returns the number of errors, so the caller can set the exit code.
  */
 export function lintFile(path: string, options: LintOptions, io: CliIo): number {
-  let source: string;
-  try {
-    source = readFileSync(path, 'utf8');
-  } catch {
+  const loaded = loadDocument(path);
+  if (loaded.kind === 'unreadable') {
     io.err(`formscript: cannot read ${path}\n`);
     return 1;
   }
-
-  const lexed = tokenize(source, { file: path });
-  if (lexed.diagnostics.length > 0) {
-    for (const diagnostic of lexed.diagnostics) io.out(`${formatDiagnostic(diagnostic, path)}\n`);
-    return lexed.diagnostics.length;
+  if (loaded.kind === 'failed') {
+    if (loaded.note !== undefined) {
+      io.err(`formscript: ${loaded.note}\n`);
+      return 1;
+    }
+    for (const diagnostic of loaded.diagnostics) io.out(`${formatDiagnostic(diagnostic, path)}\n`);
+    return loaded.diagnostics.length;
   }
 
-  const parsed = parse(lexed.tokens, { file: path });
-  if (parsed.diagnostics.length > 0) {
-    for (const diagnostic of parsed.diagnostics) io.out(`${formatDiagnostic(diagnostic, path)}\n`);
-    return parsed.diagnostics.length;
-  }
-  if (parsed.document === null) {
-    io.err(`formscript: ${path} did not parse into a document\n`);
-    return 1;
-  }
-
-  const analysis = analyze(parsed.document, { file: path });
+  const analysis = analyze(loaded.document, { file: path });
   const reported = options.all ? analysis.diagnostics : analysis.reported;
   for (const diagnostic of reported) {
     io.out(`${formatDiagnostic(diagnostic, path)}\n`);
@@ -73,30 +61,20 @@ export function lintFile(path: string, options: LintOptions, io: CliIo): number 
 
 /** Parses one document and writes its AST as JSON. */
 export function astFile(path: string, io: CliIo): number {
-  let source: string;
-  try {
-    source = readFileSync(path, 'utf8');
-  } catch {
+  const loaded = loadDocument(path);
+  if (loaded.kind === 'unreadable') {
     io.err(`formscript: cannot read ${path}\n`);
     return 1;
   }
-
-  const lexed = tokenize(source, { file: path });
-  if (lexed.diagnostics.length > 0) {
-    for (const diagnostic of lexed.diagnostics) io.err(`${formatDiagnostic(diagnostic, path)}\n`);
+  if (loaded.kind === 'failed') {
+    if (loaded.note !== undefined) {
+      io.err(`formscript: ${loaded.note}\n`);
+      return 1;
+    }
+    for (const diagnostic of loaded.diagnostics) io.err(`${formatDiagnostic(diagnostic, path)}\n`);
     return 1;
   }
 
-  const parsed = parse(lexed.tokens, { file: path });
-  if (parsed.diagnostics.length > 0) {
-    for (const diagnostic of parsed.diagnostics) io.err(`${formatDiagnostic(diagnostic, path)}\n`);
-    return 1;
-  }
-  if (parsed.document === null) {
-    io.err(`formscript: ${path} did not parse into a document\n`);
-    return 1;
-  }
-
-  io.out(`${JSON.stringify(parsed.document, null, 2)}\n`);
+  io.out(`${JSON.stringify(loaded.document, null, 2)}\n`);
   return 0;
 }

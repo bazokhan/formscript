@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tokenize } from '@formscript/lexer';
 import { readSuite, runSuite } from '../src/index.js';
@@ -13,6 +14,9 @@ import type { ConformanceFailure } from '../src/index.js';
 const SPEC = fileURLToPath(
   new URL('../../../FormScript-Language-Specification.md', import.meta.url),
 );
+
+/** The §18.7 rows name directories of documents, beside the specification. */
+const FIXTURES = join(dirname(SPEC), 'fixtures', 'includes');
 
 const suite = readSuite(SPEC);
 
@@ -65,8 +69,8 @@ describe('§18.1 must parse', () => {
 });
 
 describe('the whole suite', () => {
-  it('passes every case of §18.1, §18.2, §18.3, §18.4 and §18.5', () => {
-    const report = runSuite(suite);
+  it('passes every case of §18.1, §18.2, §18.3, §18.4, §18.5 and §18.7', () => {
+    const report = runSuite(suite, { fixtures: FIXTURES });
     const rendered = report.failures.map(
       (failure) => `${failure.section}: expected ${failure.expected}, got ${failure.actual.join(', ') || '(none)'}\n    ${failure.case}`,
     );
@@ -75,8 +79,8 @@ describe('the whole suite', () => {
   });
 
   it('counts a section for every part of §18', () => {
-    const report = runSuite(suite);
-    expect(Object.keys(report.totals)).toEqual(['18.1', '18.2', '18.3', '18.4', '18.5']);
+    const report = runSuite(suite, { fixtures: FIXTURES });
+    expect(Object.keys(report.totals)).toEqual(['18.1', '18.2', '18.3', '18.4', '18.5', '18.7']);
   });
 });
 
@@ -86,7 +90,7 @@ const TWO_CODE_ROW =
 
 describe('§18.2 must reject', () => {
   it('reports the stated code first for every row', () => {
-    const report = runSuite(suite);
+    const report = runSuite(suite, { fixtures: FIXTURES });
     expect(report.totals['18.2']).toEqual({ passed: suite.mustReject.length, failed: 0 });
   });
 

@@ -33,6 +33,27 @@ function fixture(name: string, source: string): string {
 const cleanPath = fixture('clean.forms', CLEAN);
 const brokenPath = fixture('broken.forms', BROKEN);
 
+const MODULE = `form address version = "1.0" {
+  field street { type = string }
+  field city { type = string }
+}
+`;
+
+const WITH_INCLUDE = `form loan version = "1.0" {
+  include "./address.forms" as addr
+  output { addr.street: string, addr.city: string }
+}
+`;
+
+const MISSING_INCLUDE = `form loan version = "1.0" {
+  include "./absent.forms"
+}
+`;
+
+fixture('address.forms', MODULE);
+const includePath = fixture('include.forms', WITH_INCLUDE);
+const missingIncludePath = fixture('missing-include.forms', MISSING_INCLUDE);
+
 function run(...argv: string[]): { code: number; out: string; err: string } {
   const io = new BufferedIo();
   const code = runCli(argv, io);
@@ -86,6 +107,18 @@ describe('lint', () => {
     expect(result.code).toBe(1);
     expect(result.err).toContain('cannot read');
   });
+
+  it('merges the documents an include names', () => {
+    const result = run('lint', includePath);
+    expect(result.code).toBe(0);
+    expect(result.out).toContain('0 errors');
+  });
+
+  it('reports an include it cannot read', () => {
+    const result = run('lint', missingIncludePath);
+    expect(result.code).toBe(1);
+    expect(result.out).toContain('E-REF-03');
+  });
 });
 
 describe('ast', () => {
@@ -112,6 +145,12 @@ describe('run', () => {
     const result = run('run', cleanPath, 'name=Ada', '--state');
     expect(result.out).toContain('name');
     expect(result.out).toContain('touched');
+  });
+
+  it('evaluates a form whose fields come from another document', () => {
+    const result = run('run', includePath, 'addr.street=High Street');
+    expect(result.code).toBe(0);
+    expect(result.out).toContain('"addr.street":"High Street"');
   });
 
   it('needs a file', () => {
