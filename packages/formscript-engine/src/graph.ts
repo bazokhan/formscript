@@ -124,7 +124,48 @@ export function resolveLongest(scope: Scope, path: readonly string[]): Declarati
   return null;
 }
 
-/** The declaration paths an expression reads. */
+/**
+ * The paths a form-state builtin is given (Spec-6.38, Spec-8.22).
+ *
+ * `isActive(path)`, `shadow(path)`, and `isOverridden(path)` name a path, and the
+ * answer they give is a property of that path, so the expression that calls them
+ * reads it.
+ */
+export function formStateReads(expression: Expression): string[] {
+  const found: string[] = [];
+
+  const walk = (node: Expression): void => {
+    if (
+      node.kind === 'call' &&
+      node.callee.kind === 'identifier' &&
+      FORM_STATE_BUILTINS.has(node.callee.name)
+    ) {
+      const path = pathArgument(node.args[0]);
+      if (path) found.push(path.join('.'));
+    }
+    for (const child of childExpressions(node)) walk(child);
+  };
+
+  walk(expression);
+  return found;
+}
+
+/** The builtins whose argument is a path. */
+const FORM_STATE_BUILTINS: ReadonlySet<string> = new Set(['isActive', 'shadow', 'isOverridden']);
+
+/** The path a form-state builtin is given, when it is written as a literal. */
+function pathArgument(argument: Expression | undefined): string[] | null {
+  if (!argument || argument.kind !== 'array-literal') return null;
+  const segments: string[] = [];
+  for (const element of argument.elements) {
+    if (element.kind !== 'literal' || element.literalKind !== 'string') return null;
+    if (element.value === null) return null;
+    segments.push(element.value);
+  }
+  return segments.length > 0 ? segments : null;
+}
+
+/** The paths an expression reads. */
 export function readPaths(expression: Expression, scope: Scope): string[] {
   const found: string[] = [];
 
@@ -228,7 +269,12 @@ export function buildDependencyGraph(model: FormModel, options: GraphOptions): D
     if (!entity) return null;
     if (entity.kind === 'repeat') return collectionNodeId(key);
     if (entity.kind === 'group') return derivedNodeId(key, 'composition');
-    if (entity.valueExpression) return derivedNodeId(key, 'value');
+    if (entity.valueExpression) {
+      // An overridable field has two producers: the computed value, and the manual
+      // value that overrides it. Its effective content is the value node, which
+      // reads the computed one.
+      return entity.overridable ? valueNodeId(key) : derivedNodeId(key, 'value');
+    }
     const relation = relationOfMember.get(key);
     if (relation && relation.held !== key) return relationNodeId(relation.name, key);
     return valueNodeId(key);
@@ -269,6 +315,7 @@ export function buildDependencyGraph(model: FormModel, options: GraphOptions): D
     entity?: FieldModel,
   ): void => {
     for (const key of readPaths(expression, scope)) addPathReads(nodeId, key);
+    for (const key of formStateReads(expression)) addPathReads(nodeId, key);
     for (const name of stateReads(expression, scope)) addRead(builder, nodeId, stateNodeId(name));
     if (readsFormValid(expression)) addRead(builder, nodeId, FORM_VALID_NODE_ID);
     if (entity && readsPosition(expression)) {
@@ -289,6 +336,15 @@ export function buildDependencyGraph(model: FormModel, options: GraphOptions): D
     const relation = relationOfMember.get(entity.key);
     if (relation && relation.held !== entity.key) continue;
     addNode(builder, valueNodeId(entity.key), 'value', entity.key, entity.path, 'content');
+  }
+
+  // The value node of an overridable derived field holds its effective content: the
+  // manual value while the source is manual, and the computed value otherwise.
+  for (const entity of model.entities) {
+    if (entity.kind !== 'field' && entity.kind !== 'choice') continue;
+    if (!entity.valueExpression || !entity.overridable) continue;
+    const id = addNode(builder, valueNodeId(entity.key), 'value', entity.key, entity.path, 'content');
+    addRead(builder, id, derivedNodeId(entity.key, 'value'));
   }
 
   // Collection nodes for the repeats.

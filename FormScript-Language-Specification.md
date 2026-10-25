@@ -46,6 +46,19 @@ normative text.
 
 ## Revision history
 
+### r15 — 2026-10-25
+
+Two gaps found by writing the engine tests of the second runtime: the dialect of
+the regular expressions did not say what a property name is, and the dependency
+graph did not say what the path of a form-state builtin is.
+
+| # | Change | Reason |
+|---|---|---|
+| 1 | §6: Spec-6.40 amended — the word-boundary assertions `\b \B` are part of the dialect, and a property name is a General_Category when it is a category code or a long name and a Script otherwise | the dialect named the constructs but not the spellings, so one runtime took `\p{Greek}` to be a Script and the other took `\p{Script=Greek}` to be the only spelling of one. The specification names RE2's syntax, and RE2 spells a Script with a bare name |
+| 2 | §6: Spec-6.37 amended — `filledFields()` lists the fields whose content is `value` | the text said "not empty", which would list a field whose content is `unparsed` or `failed`; such a field holds no answer, and a form that asks which questions are answered must not count it |
+| 3 | §9: new Spec-9.15 added at the end of §9 | nothing said what the dependency graph does with the path a form-state builtin is given, so `isActive(path)` and `isOverridden(path)` answered with the state of the last evaluation of their expression rather than the state of the form. A path named as the argument is a read of that path, and `filledFields()` reads the state of every field and therefore has no edge |
+| 4 | §9: the list of nodes in Spec-9.3 now names the effective content of an overridable derived field | the content of an overridable field is the manual value while its source is `manual` and the computed value otherwise (Spec-8.20), and the graph needs a node for it, or a reader of the field would not see the override |
+
 ### r14 — 2026-10-25
 
 Two gaps found by comparing the output documents of two independent runtimes over
@@ -2037,11 +2050,13 @@ that produces user-facing text from a catalogue key. It returns a value of type
 presentation builtins.
 
 **Spec-6.37** `filledFields()` returns an array of the paths of all active
-fields whose content is not `empty` (§5.2), in document order.
+fields whose content is `value` (§5.2), in document order. A field whose content
+is `unparsed` or `failed` holds no answer, and is not in the list.
 
 **Spec-6.38** `isActive(path)` returns whether the field at `path` is currently
 active (§8.2). `shadow(path)` returns the retained value of a field that is
-currently inactive, or `null` if it has none (§8.2).
+currently inactive, or `null` if it has none (§8.2). The path a form-state
+builtin is given is a read of that path (Spec-9.15).
 
 **Spec-6.39** The `matches(s, regex)` builtin and the `pattern` constraint use
 the same regular-expression engine, which MUST have **linear-time matching
@@ -2058,10 +2073,14 @@ that the engine cannot compile is a compile-time error (`E-BOUND-04`).
 syntax of RE2 (linear-time, no backreferences, no lookaround) restricted to:
 literals, `.`, character classes, the Perl classes `\d \w \s` (ASCII only),
 `\p{…}` for Unicode General_Category and Script properties of the pinned
-Unicode version, anchors `^ $`, alternation, groups, and the quantifiers
-`* + ? {m,n}` with their lazy forms. Matching runs over the NFC scalar values
-of the subject (Spec-5.34). `matches(s, re)` is `true` if `re` matches *anywhere*
-in `s` (anchor it to require a full match), so `"abc" matches "^a"` is `true`.
+Unicode version, anchors `^ $`, the word-boundary assertions `\b \B`,
+alternation, groups, and the quantifiers `* + ? {m,n}` with their lazy forms.
+A property name is a General_Category when it is one of the category codes
+(`Lu`, `Nd`, `Zs`, …) or one of their long names (`Letter`, `Uppercase_Letter`,
+…), and a Script otherwise (`Latin`, `Greek`, …); the spelling `Script=Latin`
+names the same Script. Matching runs over the NFC scalar values of the subject
+(Spec-5.34). `matches(s, re)` is `true` if `re` matches *anywhere* in `s`
+(anchor it to require a full match), so `"abc" matches "^a"` is `true`.
 
 ### 6.5 Comprehensions
 
@@ -2834,7 +2853,8 @@ dependence on locale in the data plane (Spec-12.9).
 
 **Spec-9.3** The runtime maintains a directed graph whose nodes are:
 
-- **Value nodes** — the content of each input field
+- **Value nodes** — the content of each input field, and the effective content of
+  each overridable derived field (Spec-8.20)
 - **Applicability nodes** — the result of each entity's `when`
 - **Derived nodes** — the result of each `value`, `required`, `readonly`,
   `options`, constraint-guard, and `validate` expression, and each relation
@@ -2951,6 +2971,26 @@ and not the collection node.
 > count apart from the collection keeps the graph acyclic (Spec-9.4) and keeps
 > the answer to "which element is this?" independent of the answers to "what do
 > the elements hold?".
+
+**Spec-9.15 (the reads of a form-state builtin).** The path a form-state
+builtin is given is a read of that path: `isActive(path)`, `shadow(path)`, and
+`isOverridden(path)` give the expression that calls them an edge to the path's
+value node and to the applicability nodes of the path and of every entity
+enclosing it (Spec-9.3), so their answer is the answer of the current
+transaction. `filledFields()` reads the state of every field and therefore has
+no edge of its own, so its answer is the answer at the moment the calling
+expression is evaluated; an expression whose answer must track a change in the
+set of filled fields MUST read the fields it cares about.
+
+> **Rationale.** A form-state builtin asks about the form, not about a path of
+> the expression, so the static graph cannot see the dependency — and a
+> dependency the graph cannot see is a dependency a transaction does not
+> recompute. Naming the path in the argument is the one case where the
+> dependency is visible, and it is the case where the answer is worth keeping
+> current: a form that hides a question and asks whether it is active has to
+> be told when the answer changes. `filledFields()` has no such path to name,
+> so its answer is the answer of the last evaluation, and the rule for an
+> author is the rule for any other read: read what you depend on.
 
 ---
 
