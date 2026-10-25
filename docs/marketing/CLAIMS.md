@@ -14,18 +14,19 @@ Examples:
 - Diagnostics have stable codes from the §14 catalogue.
 - `@formscript/render-dom` maps the fourteen intents to HTML and keeps focus across updates.
 - `formscript lint` / `run` / `conformance` / `level` exist and the level command checks the declaration.
+- Two conforming runtimes produce identical field values, validity states, validation error codes and output documents for a fixed document and a fixed script of transactions (Spec-15.6, level 4). The second runtime is a Kotlin implementation, pinned to the same revision of the specification.
 
 ## Spec
 
-The language requires it. A second runtime, a host (transport, clock, durable store), or a renderer that is not yet shipped is still missing.
+The language requires it. A host (transport, clock, durable store), or a renderer that is not yet shipped, is still missing.
 
 Examples:
 
-- Two independent runtimes produce identical field values, validity, error codes, and output (Spec-15.6, level 4).
-- A Kotlin / JVM / Android evaluator.
+- A Kotlin runtime for Android; the JVM one exists.
 - Live `source` fetching and `action` execution by the engine (today the host supplies status and values; `@formscript/runtime` builds requests).
 - A PDF, email, iOS, or Compose renderer.
 - Cross-device snapshot restore that has been demonstrated between two runtimes.
+- A second runtime that is *not* pinned to the same revision of the specification as the first.
 
 When using a Spec claim on a page, say so in the same paragraph. Do not bury the gap in a footnote.
 
@@ -36,7 +37,7 @@ The language does not support the claim, or the repository contradicts it.
 - You no longer need a UI library / design system / React.
 - You no longer validate on the server.
 - One file deploys to iOS, Android, web, and PDF *today*.
-- Level 4, or “guaranteed identical on every platform.”
+- “Guaranteed identical on *every* platform.” The claim is two conforming runtimes at one pinned revision of the specification.
 - Replaces JSON Schema, XForms, SurveyJS, and your form builder.
 - Non-engineers can *write* any form (they can *read* a rule).
 - Handles every business rule (credit policy outside the document stays outside).

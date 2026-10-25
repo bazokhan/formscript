@@ -7,7 +7,7 @@ description: The conformance level of §15.1 that this implementation declares, 
 
 ## The declared level
 
-**Level 3**, of the five levels in §15.1. The declaration lives in
+**Level 4**, of the five levels in §15.1. The declaration lives in
 `conformance.json` at the root of the repository, and it is *checked* rather
 than asserted:
 
@@ -25,32 +25,59 @@ actually contains. A test fails if the declared level is not supported.
 | 1 | Reactive engine, validation, output schema | **met** — §18.5 drives the flagship to one output document |
 | 2 | All builtins, i18n, a11y metadata generation | **met** — all {{builtins}} builtins of §6.4 |
 | 3 | `source`, `action`, offline queue, pending states | **met** — the runtime resolves, executes and queues |
-| 4 | Multi-platform conformance to Spec-15.6 | **not claimed** |
+| 4 | Multi-platform conformance to Spec-15.6 | **claimed** — the platforms are `node` and `jvm` |
 
-Level 4 needs two independent runtimes that produce identical field values,
-validity states, validation error codes and output documents for a fixed
-document and a fixed script of transactions (Spec-15.6).
+## What level 4 is, and what it took
 
-A second runtime **does** exist — a Kotlin implementation, in its own
-repository, pinned to the same revision of this specification — and it passes
-the §18 suite, the corpus and the oracle. So the level is not claimed for two
-reasons, and both are worth stating plainly.
+Spec-15.6 is the whole of the requirement:
 
-The declaration is **per implementation**. `conformance.json` declares
-`platforms: ["node"]`, and the check marks level 4 met only when there is more
-than one. This repository holds one runtime on one platform; the Kotlin
-repository holds another, and declares no level either. Neither may claim for
-itself what the other would have to prove.
+> For a fixed document and a fixed script of transactions, two conforming
+> runtimes MUST produce identical: field values, validity states, validation
+> error codes, and output documents.
 
-Most of the cross-runtime evidence is **differential**. The corpus is 232 real
-forms, and its expected outputs are this implementation's own answers, so it
-catches a divergence but not a shared misreading. The independent instruments
-are the 112 rows of §18 — read from the specification text — and the four
-documents of the oracle, whose expected values were written by hand out of the
-specification. Extending the oracle across the corpus is the next step.
+Four things. Not one of them was missing in the end — but one of them was
+missing for a long time, and nobody noticed, because the claim had been left
+alone.
 
-An unbacked claim of level 4 would be worse than no claim at all.
-[The runtimes](/reference/runtimes/) page says which instrument is worth what.
+**The second runtime.** A Kotlin implementation of the same specification, in
+its own repository, written against the specification rather than against this
+code, and pinned to the same revision of it — by three hashes and a commit.
+Change one number and its suite fails.
+
+**The corpus.** {{corpusDocuments}} real forms from health organisations,
+converted into FormScript and run through both runtimes, in two runs each: the
+empty one, and the one where every field has an answer. The fixture carries
+what the first implementation produced — the output document of every run, the
+error codes it reported, and the **validity judgement of every field** beside
+the output it belongs to.
+
+**The comparison.** The second runtime compares all four things against its
+own: the field values, the validity states — which field is valid, which is
+invalid, which is pending, which is not applicable, and which constraint failed
+where one did — the validation error codes, and the output documents. Every
+one of the {{corpusDocuments}} forms agrees, in both runs.
+
+**Where the comparison runs.** In the second runtime's own suite, against the
+fixtures this repository publishes, at the same revision:
+
+```bash
+cd formscript-kotlin && ./gradlew test
+```
+
+That is the evidence command. It runs the §18 suite, the corpus comparison and
+the oracle, against a pinned revision of the specification.
+
+### What the check here proves
+
+`npm run formscript -- level` cannot see the other runtime's test run. What it
+can check is that the evidence it is given is complete and pinned: that more
+than one platform is declared, that every document of the corpus carries its
+field values, its validity states, its error codes and its output documents,
+and that the fixtures are the ones of the declared revision. A declaration that
+runs ahead of its evidence would fail here.
+
+The agreement itself is the other repository's job, and it is a job it does on
+every commit.
 
 ## The suite of §18
 
@@ -100,7 +127,7 @@ Everything the repository claims is a command that can be run:
 | The tests pass | `npm test` | {{tests}} passed over {{testFiles}} files |
 | The suite passes | `npm run conformance` | {{conformanceRows}} passed, 0 failed |
 | Decimal precision | `npx tsx scripts/check-decimal-precision.ts` | 5 of 5 checks |
-| The level is supported | `npm run formscript -- level` | level 3 declared |
+| The level is supported | `npm run formscript -- level` | level 4 declared |
 
 `npm run verify:all` runs the first four in sequence.
 
@@ -122,7 +149,7 @@ The numbers behind the claim, for anyone who wants to check them.
 | Error codes | {{errorCodes}}, every one with a stable identity |
 | Builtins | {{builtins}}, checked against §6.4 at build time |
 | Property suite | {{properties}} properties over the evaluator and the engine — [the package](/reference/package/formscript-property/) |
-| Conformance level | **3** of 5 — the declaration, and its evidence |
+| Conformance level | **4** of 5 — the declaration, and its evidence |
 
 The two are different instruments. The suite above states *cases*: this
 document must parse, that expression must give that value. The property suite

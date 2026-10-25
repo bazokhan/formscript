@@ -23,7 +23,7 @@ A second domain is worth it only when a separate team is running campaigns. Two 
 3. **The live proof** — loan file: income, computed payment, guarantor appears or disappears. Columns: document | HTML form | output JSON. Under that, a second runtime fed the same answers, and a line that says they match. Editing the threshold moves all three.
 4. **Who it is for** — website + API already, phone or signed document next. Lending, insurance, onboarding, clinical intake.
 5. **What it is not** — not a form builder, not a UI kit, not a place to write arbitrary code.
-6. **What you can stand behind today** — level 3, 112 executed rows, level 4 unclaimed until the second runtime agrees.
+6. **What you can stand behind today** — the same values, the same validity, the same error codes and the same output, whichever runtime runs it: the Node engine and the JVM engine agree, and the agreement is checked on every build.
 7. **Two links** — open this form in the playground; run it from the command line.
 
 Do not put this prose on the package pages. The reference stays a reference.

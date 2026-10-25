@@ -72,10 +72,113 @@ export function missingBuiltins(specSource: string): readonly string[] {
   return specBuiltinNames(specSource).filter((name) => !implemented.has(name));
 }
 
+/**
+ * The evidence for Spec-15.6.
+ *
+ * The cross-platform comparison needs two things: a second runtime, and a
+ * corpus that carries everything the comparison is about — the field values,
+ * the validity states, the validation error codes and the output documents —
+ * for every document, at the pinned revision of the specification.
+ *
+ * The comparison itself runs in the second runtime's own suite, against these
+ * fixtures; this checks that what it is given is complete and pinned, so that
+ * "the platforms are: node, jvm" is a statement about evidence rather than
+ * about a wish.
+ */
+export function crossPlatformEvidence(
+  root: string = REPO_ROOT,
+  declaration: LevelDeclaration = readDeclaration(root),
+): { readonly met: boolean; readonly evidence: readonly string[] } {
+  const problems: string[] = [];
+  const notes: string[] = [];
+
+  if (declaration.platforms.length < 2) {
+    problems.push(`the declaration names ${declaration.platforms.length} platform`);
+  } else {
+    notes.push(`the platforms are: ${declaration.platforms.join(', ')}`);
+  }
+
+  interface CorpusField {
+    readonly violations?: readonly unknown[];
+  }
+  interface CorpusValidity {
+    readonly fields?: readonly CorpusField[];
+  }
+  interface CorpusDocument {
+    readonly output?: unknown;
+    readonly validity?: CorpusValidity;
+    readonly filled?: { readonly output?: unknown; readonly validity?: CorpusValidity } | null;
+  }
+
+  let documents = 0;
+  let complete = 0;
+  let judgements = 0;
+  let violations = 0;
+  let outputs = 0;
+  let revision = 0;
+  try {
+    const manifest = JSON.parse(readFileSync(`${root}/fixtures/manifest.json`, 'utf8')) as {
+      readonly specRevision: number;
+    };
+    const corpus = JSON.parse(readFileSync(`${root}/fixtures/corpus.json`, 'utf8')) as {
+      readonly documents: readonly CorpusDocument[];
+    };
+    revision = manifest.specRevision;
+    documents = corpus.documents.length;
+    complete = corpus.documents.filter(
+      (document) => document.validity !== undefined && document.filled?.validity !== undefined,
+    ).length;
+    for (const document of corpus.documents) {
+      const fields = [
+        ...(document.validity?.fields ?? []),
+        ...(document.filled?.validity?.fields ?? []),
+      ];
+      judgements += fields.length;
+      violations += fields.filter((field) => (field.violations?.length ?? 0) > 0).length;
+      if (document.output !== undefined && document.output !== null) outputs += 1;
+    }
+  } catch {
+    problems.push('the cross-platform fixtures are missing');
+  }
+
+  if (documents === 0) {
+    problems.push('the cross-platform corpus is empty');
+  } else {
+    if (complete !== documents) {
+      problems.push(
+        `${documents - complete} of ${documents} documents carry no validity judgement, and the comparison of Spec-15.6 needs one`,
+      );
+    }
+    if (judgements === 0) {
+      problems.push('the corpus carries no field judgement, so the validity states would agree on nothing');
+    }
+    if (violations === 0) {
+      problems.push('the corpus carries no validation error code, so the error codes would agree on nothing');
+    }
+    if (outputs === 0) {
+      problems.push('the corpus carries no output document');
+    }
+  }
+  if (documents > 0 && problems.length === 0) {
+    notes.push(
+      `the corpus carries ${documents} documents, ${judgements} field judgements and ${violations} validation error codes, in the empty run and in the filled run`,
+    );
+  }
+  if (revision > 0) {
+    notes.push(`the fixtures are from revision r${revision}`);
+  }
+
+  return {
+    met: problems.length === 0,
+    evidence: problems.length === 0 ? notes : [...notes, ...problems],
+  };
+}
+
 /** The requirements of each level of §15.1, checked against this repository. */
 export function levelReport(root: string = REPO_ROOT): LevelReport {
   const declaration = readDeclaration(root);
   const specSource = readFileSync(`${root}/${declaration.specification}`, 'utf8');
+  const crossPlatform = crossPlatformEvidence(root, declaration);
 
   const missing = missingBuiltins(specSource);
   const builtinCount = specBuiltinNames(specSource).length;
@@ -134,10 +237,10 @@ export function levelReport(root: string = REPO_ROOT): LevelReport {
     {
       level: 4,
       requires: 'Multi-platform conformance to Spec-15.6',
-      met: declaration.platforms.length > 1,
+      met: crossPlatform.met,
       evidence: [
-        `the platforms are: ${declaration.platforms.join(', ')}`,
-        'Spec-15.6 needs two independent runtimes to produce identical results',
+        ...crossPlatform.evidence,
+        'the second runtime compares them against its own, in its own suite, at the same revision',
       ],
     },
   ];

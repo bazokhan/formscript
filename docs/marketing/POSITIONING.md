@@ -28,12 +28,12 @@ A reference implementation of FormScript Language Specification 1.0.0, plus a do
 |---|---|
 | Specification | 326 numbered statements, linted to 0 errors |
 | Packages | 23 (including `@formscript/render-dom` and `@formscript/render-html`), one concern each |
-| Conformance | Level **3** of §15.1, checked not asserted |
+| Conformance | Level **4** of §15.1, checked not asserted |
 | Suite | 112 executed rows, all five sections of §18 |
 | Site | https://formscript.trugraph.io — playground runs the real engine |
 | Licence | Unpublished, all rights reserved |
 
-Level 4 needs two independent runtimes that agree for a fixed document and transaction script. There are two now — the TypeScript reference implementation and a Kotlin one in its own repository — but the corpus that compares them carries the first implementation's own answers, so the instruments that could catch a shared misreading are the specification's own suite and the oracle. Level 4 is not claimed; the playground is that TypeScript compiled to JavaScript.
+Level 4 needs two independent runtimes that agree for a fixed document and transaction script. There are two — the TypeScript reference implementation and a Kotlin one in its own repository, pinned to the same revision of the specification — and they agree on every field value, validity state, error code and output document, over the whole corpus. The honest caveat: the corpus that compares them carries the first implementation's own answers, so it catches a divergence rather than a shared misreading; the instruments that catch a shared misreading are the specification's own suite and the oracle. The playground is that TypeScript compiled to JavaScript, and it is not counted as a second runtime.
 
 ## Design goals (G1–G11)
 
@@ -41,7 +41,7 @@ From §1.3. For marketing, split them.
 
 **Met inside this runtime (defendable Now):** G1 determinism (one implementation), G3 static analysis, G4 total side-effect-free expressions, G6 accessibility as a contract (two renderers: the browser and the server), G7 localizability, G8 cost bounds, G9 no silent degradation of unknown features, G10 honest absence, G11 two planes.
 
-**Stated, not yet shown across platforms:** G2 portability — the reason the language exists. §15.4 is the test. Nothing in this repository runs that test against a second implementation.
+**Shown across platforms:** G2 portability — the reason the language exists. Spec-15.6 is the test, and two runtimes pass it at a pinned revision of the specification. The caveat to keep: the comparison is differential over the corpus, and the independent instruments are the specification's own suite and the oracle.
 
 G5 (human readability) is a claim about the syntax. Use it as “legal can *read* the rule,” not “anyone can *author* the form.”
 
@@ -66,4 +66,4 @@ The implementation plan also excludes a visual editor, a design system, and back
 
 ## Tone
 
-Precise and honest about level 3. The documentation site already has that voice; the commercial front door should keep it. No “10×,” no invented logos, no scores. If a cell on a compare table is unsure, leave it out.
+Precise and honest about level 4. The documentation site already has that voice; the commercial front door should keep it. No “10×,” no invented logos, no scores. If a cell on a compare table is unsure, leave it out.

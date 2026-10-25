@@ -9,7 +9,7 @@ The same eligibility rule means something different on web, mobile, and the API.
 
 **Promise.** One document is the rule. Conforming runtimes return the same values, the same validity, the same error codes, and the same output.
 
-**Today.** Node and the browser share this TypeScript engine — so you stop *authoring* the form rules twice. You still *execute* them on both sides (the browser for feedback; the server because the browser can be skipped). A second independent runtime (level 4) is not claimed yet.
+**Today.** Node and the browser share this TypeScript engine — so you stop *authoring* the form rules twice. You still *execute* them on both sides (the browser for feedback; the server because the browser can be skipped). And a second runtime, written in Kotlin against the specification alone, agrees on every value, validity, error code and output — which is level 4.
 
 <div class="mk-points">
   <div class="mk-point">

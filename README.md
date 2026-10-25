@@ -109,7 +109,7 @@ output document of §4.33. See
 
 ## Conformance level
 
-**This implementation declares conformance level 3** of §15.1.
+**This implementation declares conformance level 4** of §15.1.
 
 | Level | Requires | Status |
 |---|---|---|
@@ -117,10 +117,15 @@ output document of §4.33. See
 | 1 | Reactive engine, validation, output schema | met |
 | 2 | All builtins, i18n, a11y metadata generation | met — all 68 builtins of §6.4 |
 | 3 | `source`, `action`, offline queue, pending states | met |
-| 4 | Multi-platform conformance to §15.4 | **not claimed** — this repository holds one runtime |
+| 4 | Multi-platform conformance to Spec-15.6 | **claimed** — the platforms are `node` and `jvm` |
 
-Level 4 needs two independent runtimes that produce identical results for a
-fixed document and transaction script (Spec-15.6). There is one here.
+Level 4 needs two independent runtimes that produce identical field values,
+validity states, validation error codes and output documents for a fixed
+document and a fixed script of transactions (Spec-15.6). There are two: this
+TypeScript implementation, and a Kotlin one in
+[`bazokhan/formscript-kotlin`](https://github.com/bazokhan/formscript-kotlin),
+pinned to the same revision of the specification and compared against the
+corpus this repository publishes.
 
 The declaration lives in [`conformance.json`](./conformance.json) and is
 **checked, not asserted**:
@@ -132,7 +137,9 @@ npm run formscript -- level
 It re-reads §6.4 from the specification, compares the builtin list with the
 evaluator's, and reports each level against the evidence in the repository. A
 test (`packages/formscript-cli/test/level.test.ts`) fails if the declared level
-is not supported.
+is not supported, and the level-4 check fails if the corpus it is compared
+against does not carry every field value, validity state, error code and output
+document, or if the fixtures are not the ones of the declared revision.
 
 ## What came before
 

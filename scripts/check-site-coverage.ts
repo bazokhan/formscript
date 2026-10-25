@@ -250,6 +250,11 @@ for (const file of pages) {
   for (const id of repeated) {
     expect_(false, `${relative(OUT, file)}: the id "${id}" is used more than once`);
   }
+  // A placeholder that was never filled is a hole in a published page: the
+  // reader sees the name of a number instead of the number.
+  for (const match of html.matchAll(/\{\{([a-zA-Z][a-zA-Z0-9]*)\}\}/g)) {
+    expect_(false, `${relative(OUT, file)}: the placeholder {{${match[1]}}} was never filled`);
+  }
 }
 
 if (problems.length > 0) {

@@ -89,7 +89,7 @@ store and a session; the document only has to name a URL and a guard.
 | **The command line** | `npm run formscript -- lint \| run \| ast \| conformance \| errors \| level \| spec-lint`. It runs a document, a transaction script and the suites |
 | **The playground** | the reference implementation compiled to the browser. It runs a form in the page and shows the output document |
 | **Server-side rendering** | a form rendered to HTML and read back from a POST, with no JavaScript at all — see [server rendering](/reference/server-rendering/) |
-| **The corpus** | 232 real forms from FHIR and XForms, converted and run — see [the corpus](/reference/corpus/) |
+| **The corpus** | {{corpusDocuments}} real forms from FHIR and XForms, converted and run — see [the corpus](/reference/corpus/) |
 | **The CI gates** | the specification lint, the colour gate, the contrast gate, the tutorial gate, the documents gate, the property suite and the conformance suite |
 
 ## See also

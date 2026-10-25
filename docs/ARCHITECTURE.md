@@ -222,14 +222,19 @@ one it does not meet. The declaration is `conformance.json` at the repository
 root:
 
 ```json
-{ "declaredLevel": 3, "platforms": ["node"] }
+{ "declaredLevel": 4, "platforms": ["node", "jvm"] }
 ```
 
 It is **checked, not asserted**. `formscript level` re-reads §6.4 from the
 specification, compares the builtin list with the evaluator's, and reports
 each level of §15.1 against what the repository actually contains; a test
-fails if the declared level is not supported. Level 4 is not claimed, because
-Spec-15.6 needs two independent runtimes and this repository holds one.
+fails if the declared level is not supported. Level 4 is claimed, because
+Spec-15.6 needs two independent runtimes and there are two: this one and the
+Kotlin runtime in `bazokhan/formscript-kotlin`, pinned to the same revision of
+the specification. The level-4 check verifies the evidence rather than the
+count — that every document of the corpus carries its field values, its
+validity states, its error codes and its output documents, and that the
+fixtures are the ones of the declared revision.
 
 The machine this was built on exhausts its memory if several Node toolchains
 run at once, so the test runner is capped at two workers and the gates are run

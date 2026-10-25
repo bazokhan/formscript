@@ -1,6 +1,6 @@
 {
   "specification": "FormScript-Language-Specification.md",
-  "declaredLevel": 3,
-  "platforms": ["node"],
-  "note": "Level 4 requires two independent runtimes producing identical results for a fixed document and transaction script (§15.4, Spec-15.6). This repository holds one."
+  "declaredLevel": 4,
+  "platforms": ["node", "jvm"],
+  "note": "Level 4 is multi-platform conformance to Spec-15.6: two conforming runtimes must produce identical field values, validity states, validation error codes and output documents for a fixed document and a fixed script of transactions. The second runtime is the Kotlin implementation in bazokhan/formscript-kotlin, pinned to this revision of the specification; the comparison runs in its own suite, against the corpus this repository publishes. `npm run formscript -- level` checks that the evidence is complete and pinned."
 }
