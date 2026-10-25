@@ -1,4 +1,4 @@
-import type { Expression, SourceSpan } from '@formscript/ast';
+import { referencePath, type Expression, type SourceSpan } from '@formscript/ast';
 import { Decimal } from '@formscript/decimal';
 import { diagnostic, type Diagnostic } from '@formscript/errors';
 import { INAPPLICABLE, isEmpty, UNKNOWN } from '@formscript/types';
@@ -18,6 +18,13 @@ import {
 export interface EvaluationEnvironment {
   /** Resolves a field reference by its path segments. */
   resolve(path: readonly string[]): unknown;
+  /**
+   * Resolves a whole reference path, such as `group.member`.
+   *
+   * Returns `undefined` when no such path exists, which tells a member access
+   * to read the member of the value it names instead.
+   */
+  resolvePath?(path: readonly string[]): unknown;
   /** Resolves a `$`-namespace path; unresolvable paths yield `null`. */
   resolveNamespace(namespace: string, path: readonly string[]): unknown;
   /** The transaction timestamp, fixed for the transaction. */
@@ -343,6 +350,13 @@ export class Evaluator {
   }
 
   private evaluateSelector(expression: Extract<Expression, { kind: 'selector' }>): unknown {
+    // A dotted path names a field when such a field exists (Spec-6.20): `group.member`
+    // is the member of the group, not a member of the group's value.
+    const path = referencePath(expression);
+    if (path !== null && this.env.resolvePath) {
+      const resolved = this.env.resolvePath(path);
+      if (resolved !== undefined) return normalizeValue(resolved);
+    }
     const target = this.evaluate(expression.target);
     if (target === ERROR) return ERROR;
     if (target === UNKNOWN || target === INAPPLICABLE) return target;

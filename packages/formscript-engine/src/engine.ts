@@ -13,10 +13,12 @@ import {
   type Violation,
 } from '@formscript/validation';
 import {
+  applicabilityNodeId,
   buildDependencyGraph,
   collectionNodeId,
   countNodeId,
   FORM_VALID_NODE_ID,
+  producerNodeIds,
   relationNodeId,
   valueNodeId,
   type DependencyGraph,
@@ -311,8 +313,28 @@ export class Engine {
       this.swapCells(entity, mutation.from, mutation.to);
     }
 
-    changed.push(collectionNodeId(key), countNodeId(key));
+    changed.push(...this.structuralChangeNodes(entity));
     return this.runTransaction(timestamp, changed, [], []);
+  }
+
+  /**
+   * The nodes a change to the shape of a repeat dirties (Spec-9.12).
+   *
+   * An element added to a repeat is a new instance of every entity the repeat
+   * holds, so their values and their guards are read again in the new element.
+   */
+  private structuralChangeNodes(repeat: FieldModel): string[] {
+    const nodes: string[] = [collectionNodeId(repeat.key), countNodeId(repeat.key)];
+    for (const entity of this.model.entities) {
+      if (!isUnder(entity.path, repeat.path)) continue;
+      if (entity.kind === 'repeat') {
+        nodes.push(collectionNodeId(entity.key), countNodeId(entity.key));
+        continue;
+      }
+      nodes.push(...producerNodeIds(this.model, this.graph, entity.key));
+      nodes.push(applicabilityNodeId(entity.key));
+    }
+    return nodes;
   }
 
   /** Validates and projects the form for submission (Spec-10.13). */
@@ -599,6 +621,7 @@ export class Engine {
   private environment(context: EvaluationContext): EvaluationEnvironment {
     return {
       resolve: (path) => this.resolve(path, context),
+      resolvePath: (path) => this.resolvePath(path, context),
       resolveNamespace: (namespace, path) => this.resolveNamespace(namespace, path),
       now: () => context.now,
       subject: () => context.subject,
@@ -639,6 +662,31 @@ export class Engine {
       if (repeat) return this.composeRepeatElement(repeat, index);
     }
     return this.readValue(entity, index);
+  }
+
+  /**
+   * The value a whole reference path names (Spec-6.20).
+   *
+   * A path names a field when such a field exists, and the answer is that
+   * field's own value — not a member of the value of the entity it starts at.
+   * `undefined` means that no path of that name exists.
+   */
+  private resolvePath(path: readonly string[], context: EvaluationContext): unknown {
+    const entity = this.model.byKey.get(path.join('.'));
+    if (entity) {
+      const index = this.indexFor(entity, context);
+      if (index === null) return UNKNOWN;
+      return this.readValue(entity, index);
+    }
+    const scoped = this.scopedEntity(path, context);
+    if (scoped !== null) {
+      const index = this.indexFor(scoped, context);
+      if (index === null) return UNKNOWN;
+      return this.readValue(scoped, index);
+    }
+    const state = this.model.statesByName.get(path[0] ?? '');
+    if (state) return this.readState(state, path.slice(1), context);
+    return undefined;
   }
 
   private resolve(path: readonly string[], context: EvaluationContext): unknown {
@@ -1424,6 +1472,12 @@ function deserializeValue(value: unknown, type: TypeDescriptor | null): unknown 
     return Number.isNaN(date.getTime()) ? UNKNOWN : date;
   }
   return value;
+}
+
+/** Whether a path lies inside another one. */
+function isUnder(path: readonly string[], prefix: readonly string[]): boolean {
+  if (path.length <= prefix.length) return false;
+  return prefix.every((segment, index) => path[index] === segment);
 }
 
 function cloneState(state: RuntimeState): RuntimeState {

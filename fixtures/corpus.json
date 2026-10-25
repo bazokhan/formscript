@@ -1,6 +1,6 @@
 {
   "description": "Every converted questionnaire in the corpus, with the output document this implementation produces for it, and the filled run that gives every field a value. Two implementations that disagree here disagree about the language.",
-  "specRevision": 16,
+  "specRevision": 18,
   "documents": [
     {
       "corpus": "fhir",
@@ -5398,7 +5398,7 @@
         "c1.c1_1": null,
         "c1.c1_2": null,
         "c38.ExternalDataFor_c38_1": null,
-        "c38.c38_1": null,
+        "c38.c38_1": [],
         "c38.c38_2": null,
         "c40.c40_1": "This research study is part of a multi-site research study. There are other institutions with participants this study. Later in this consent form, more details about the number of participants and sites will be discussed.",
         "c40.c40_5.c40_5_2": null,
@@ -7325,7 +7325,7 @@
           "c1.c1_1": "example",
           "c1.c1_2": "example",
           "c38.ExternalDataFor_c38_1": null,
-          "c38.c38_1": null,
+          "c38.c38_1": [],
           "c38.c38_2": "Y",
           "c40.c40_1": "example",
           "c40.c40_2": "example",
@@ -7580,10 +7580,12 @@
           ],
           "c20.c20_8": "Y",
           "c20.c20_9": "Y",
+          "c20.c20_10": "example",
           "c20.c20_11": "DEIDUSED",
           "c21.c21_1": "Y",
           "c21.c21_2": "Y",
           "c21.c21_3": "Y",
+          "c21.c21_4": "example",
           "c21.c21_5": "Y",
           "c21.c21_6": "example",
           "c21.c21_7": "Y",
@@ -12086,6 +12088,9 @@
         "output": {
           "p1.p1_1": "INT",
           "p1.p1_2": "DBV",
+          "p1.p1_3": "Y",
+          "p1.p1_30": "Y",
+          "p1.p1_4": "IND",
           "p1.p1_5": "example",
           "p1.p1_6": "example",
           "p1.p1_61.p1_61_1": "example",
@@ -12109,7 +12114,13 @@
               "p1_8_8": "example",
               "p1_8_9": "example",
               "p1_8_4": "example",
-              "p1_8_5": {},
+              "p1_8_5": {
+                "p1_8_5_1": "example",
+                "p1_8_5_2": "example",
+                "p1_8_5_3": "example",
+                "p1_8_5_4": "example",
+                "p1_8_5_5": "example"
+              },
               "p1_8_6": "example",
               "p1_8_7": "example"
             },
@@ -12135,23 +12146,24 @@
           "p1.p1_10.ExternalDataFor_p1_10_1_1": null,
           "p1.p1_10.p1_10_1": [
             {
-              "p1_10_1_1": null,
+              "p1_10_1_1": [],
               "p1_10_1_2": "example"
             },
             {
-              "p1_10_1_1": null,
+              "p1_10_1_1": [],
               "p1_10_1_2": "example"
             }
           ],
           "p1.p1_11": "example",
           "p1.p1_12": "example",
           "p1.p1_13": "example",
+          "p1.p1_14": "example",
           "p1.p1_16": "example",
           "p1.p1_17": "example",
           "p1.p1_18.ExternalDataFor_p1_18_1_1": null,
           "p1.p1_18.p1_18_1": [
             {
-              "p1_18_1_1": null,
+              "p1_18_1_1": [],
               "p1_18_1_2": {
                 "p1_18_1_2_1": "example",
                 "p1_18_1_2_2": "example",
@@ -12163,7 +12175,7 @@
               "p1_18_1_4": "example"
             },
             {
-              "p1_18_1_1": null,
+              "p1_18_1_1": [],
               "p1_18_1_2": {
                 "p1_18_1_2_1": "example",
                 "p1_18_1_2_2": "example",
@@ -12178,7 +12190,7 @@
           "p1.p1_19.ExternalDataFor_p1_19_1_1": null,
           "p1.p1_19.p1_19_1": [
             {
-              "p1_19_1_1": null,
+              "p1_19_1_1": [],
               "p1_19_1_2": "example",
               "p1_19_1_3": {
                 "p1_19_1_3_1": "example",
@@ -12191,7 +12203,7 @@
               "p1_19_1_5": "example"
             },
             {
-              "p1_19_1_1": null,
+              "p1_19_1_1": [],
               "p1_19_1_2": "example",
               "p1_19_1_3": {
                 "p1_19_1_3_1": "example",
@@ -12299,6 +12311,7 @@
           "p6.p6_6": "example",
           "p7.p7_1": "example",
           "p7.p7_2": "example",
+          "p7.p7_3": "example",
           "p7.p7_4": "example",
           "p7.p7_5": "example",
           "p7.p7_6": "example",
@@ -12349,7 +12362,9 @@
           "p9.p9_1.p9_1_7.p9_1_7_1": "Y",
           "p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_1": "example",
           "p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_2": "Y",
+          "p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_3": "example",
           "p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_4": "Y",
+          "p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_5": "example",
           "p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_7": "example",
           "p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_8": "example",
           "p9.p9_1.p9_1_7.p9_1_7_2.p9_1_7_2_9": "example",
@@ -12374,6 +12389,10 @@
           "p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_6": "example",
           "p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_7": "example",
           "p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_8": "Y",
+          "p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_9.p9_1_7_5_3_9_1": "example",
+          "p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_9.p9_1_7_5_3_9_2": "example",
+          "p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_9.p9_1_7_5_3_9_3": "example",
+          "p9.p9_1.p9_1_7.p9_1_7_5.p9_1_7_5_3.p9_1_7_5_3_9.p9_1_7_5_3_9_4": "example",
           "p9.p9_1.p9_1_7.p9_1_7_6": "Y",
           "p9.p9_1.p9_1_7.p9_1_7_7.p9_1_7_7_1": "example",
           "p9.p9_1.p9_1_7.p9_1_7_7.p9_1_7_7_2": "example",
@@ -12412,6 +12431,10 @@
           "p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_4": "example",
           "p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_5": "example",
           "p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_6": "Y",
+          "p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_7.p9_1_7_15_7_1": "example",
+          "p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_7.p9_1_7_15_7_2": "example",
+          "p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_7.p9_1_7_15_7_3": "example",
+          "p9.p9_1.p9_1_7.p9_1_7_15.p9_1_7_15_7.p9_1_7_15_7_4": "Y",
           "p9.p9_2.p9_2_1.p9_2_1_1": "example",
           "p9.p9_2.p9_2_1.p9_2_1_2": "example",
           "p9.p9_2.p9_2_1.p9_2_1_3": "example",
@@ -13564,8 +13587,62 @@
           "mae6.mae6_24": "Y",
           "mae6.mae6_25": "Y",
           "mae6.mae6_50.mae6_50_26": "Y",
+          "mae6.mae6_50.mae6_50_28": [
+            {
+              "mae6_50_28_1": "example",
+              "mae6_50_28_2": "example",
+              "mae6_50_28_3": "2026-01-01",
+              "mae6_50_28_4": "2026-01-01",
+              "mae6_50_28_5": "Y",
+              "mae6_50_28_help": null
+            },
+            {
+              "mae6_50_28_1": "example",
+              "mae6_50_28_2": "example",
+              "mae6_50_28_3": "2026-01-01",
+              "mae6_50_28_4": "2026-01-01",
+              "mae6_50_28_5": "Y",
+              "mae6_50_28_help": null
+            }
+          ],
           "mae6.mae6_50.mae6_50_29": "Y",
+          "mae6.mae6_50.mae6_50_30": [
+            {
+              "mae6_50_30_1": "example",
+              "mae6_50_30_2": "2026-01-01",
+              "mae6_50_30_3": "2026-01-01",
+              "mae6_50_30_4": "Y",
+              "mae6_50_30_help": null
+            },
+            {
+              "mae6_50_30_1": "example",
+              "mae6_50_30_2": "2026-01-01",
+              "mae6_50_30_3": "2026-01-01",
+              "mae6_50_30_4": "Y",
+              "mae6_50_30_help": null
+            }
+          ],
           "mae6.mae6_50.mae6_50_37": "Y",
+          "mae6.mae6_50.mae6_50_38": [
+            {
+              "mae6_50_38_1": "example",
+              "mae6_50_38_2": "2026-01-01",
+              "mae6_50_38_3": "example",
+              "mae6_50_38_4": "example",
+              "mae6_50_38_5": "example",
+              "mae6_50_38_6": "example",
+              "mae6_50_38_help": null
+            },
+            {
+              "mae6_50_38_1": "example",
+              "mae6_50_38_2": "2026-01-01",
+              "mae6_50_38_3": "example",
+              "mae6_50_38_4": "example",
+              "mae6_50_38_5": "example",
+              "mae6_50_38_6": "example",
+              "mae6_50_38_help": null
+            }
+          ],
           "mae11": [
             {
               "mae11_1": "example",
@@ -14531,6 +14608,7 @@
           "in7.in7_1.in7_1_10": "example",
           "in7.in7_1.in7_1_3": "example",
           "in7.in7_1.in7_1_4": "Y",
+          "in7.in7_1.in7_1_5": "42",
           "in7.in7_3.in7_3_1": "example",
           "in7.in7_3.in7_3_2": "example",
           "in7.in7_3.in7_3_3": "example",
@@ -14543,8 +14621,8 @@
           "in7.in7_3.in7_3_7.in7_3_7_3": "example",
           "in7.in7_3.in7_3_7.in7_3_7_4": "example",
           "in7.in7_3.in7_3_7.in7_3_7_5": "example",
-          "in7.in7_9": "   |     |     ,    |   ,  ",
-          "in7.in7_10": "   ,  ",
+          "in7.in7_9": "example",
+          "in7.in7_10": "example",
           "in8": [
             {
               "in8_5": {
@@ -15498,8 +15576,11 @@
           "nme3.nme3_3.nme3_3_7.nme3_3_7_2": "2026-01-01",
           "nme3.nme3_3.nme3_3_7.nme3_3_7_3": "example",
           "nme3.nme3_3.nme3_3_7.nme3_3_7_4": "Y",
+          "nme3.nme3_3.nme3_3_7.nme3_3_7_5": "example",
           "nme3.nme3_3.nme3_3_7.nme3_3_7_6": "Y",
+          "nme3.nme3_3.nme3_3_7.nme3_3_7_7": "example",
           "nme3.nme3_3.nme3_3_7.nme3_3_7_8": "Y",
+          "nme3.nme3_3.nme3_3_7.nme3_3_7_9": "example",
           "nme3.nme3_3.nme3_3_8": true,
           "nme3.nme3_3.nme3_3_9.nme3_3_9_1": "2026-01-01",
           "nme3.nme3_3.nme3_3_9.nme3_3_9_2": "2026-01-01",
@@ -15507,9 +15588,11 @@
           "nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_1": true,
           "nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_2": true,
           "nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_3": true,
+          "nme3.nme3_3.nme3_3_9.nme3_3_9_4.nme3_3_9_4_4": "example",
           "nme3.nme3_3.nme3_3_9.nme3_3_9_5.nme3_3_9_5_1": true,
           "nme3.nme3_3.nme3_3_9.nme3_3_9_5.nme3_3_9_5_2": true,
           "nme3.nme3_3.nme3_3_9.nme3_3_9_5.nme3_3_9_5_3": true,
+          "nme3.nme3_3.nme3_3_9.nme3_3_9_5.nme3_3_9_5_4": "example",
           "nme3.nme3_3.nme3_3_10": true,
           "nme3.nme3_3.nme3_3_11.nme3_3_11_1": "2026-01-01",
           "nme3.nme3_3.nme3_3_11.nme3_3_11_2": "2026-01-01",
@@ -15527,7 +15610,9 @@
           "nme3.nme3_3.nme3_3_17.nme3_3_17_2": "2026-01-01",
           "nme3.nme3_3.nme3_3_17.nme3_3_17_3": "example",
           "nme3.nme3_3.nme3_3_17.nme3_3_17_4": "Y",
+          "nme3.nme3_3.nme3_3_17.nme3_3_17_5": "example",
           "nme3.nme3_3.nme3_3_17.nme3_3_17_6": "Y",
+          "nme3.nme3_3.nme3_3_17.nme3_3_17_7": "example",
           "nme4.nme4_1": "Y",
           "nme4.nme4_2": "2026-01-01",
           "nme4.nme4_3": "Y",
@@ -15543,6 +15628,7 @@
           "nme6.nme6_1a": "Y",
           "nme6.nme6_3a": "Y",
           "nme6.nme6_5": "Y",
+          "nme6.nme6_6": "example",
           "nme11": [
             {
               "nme11_1": "example",
@@ -16791,7 +16877,7 @@
           "cr7.cr7_1": "Y",
           "cr3.cr3_1.cr3_1_1.cr3_1_1_1": "42",
           "cr3.cr3_1.cr3_1_1.cr3_1_1_2": "42",
-          "cr3.cr3_1.cr3_1_1.cr3_1_1_3": null,
+          "cr3.cr3_1.cr3_1_1.cr3_1_1_3": "84",
           "cr3.cr3_1.cr3_1_2.cr3_1_2_1": "42",
           "cr3.cr3_1.cr3_1_2.cr3_1_2_2": "42",
           "cr3.cr3_1.cr3_1_2.cr3_1_2_3": "42",
@@ -16932,7 +17018,7 @@
         "dl5.dl5_3": null,
         "dl11.dl11_1": null,
         "dl7.dl7_5.ExternalDataFor_dl7_5_1": null,
-        "dl7.dl7_5.dl7_5_1": null,
+        "dl7.dl7_5.dl7_5_1": [],
         "dl7.dl7_1.dl7_1_1": null,
         "dl7.dl7_1.dl7_1_2": null,
         "dl7.dl7_2.dl7_2_1": null,
@@ -17174,7 +17260,7 @@
           "dl5.dl5_3": "example",
           "dl11.dl11_1": "example",
           "dl7.dl7_5.ExternalDataFor_dl7_5_1": null,
-          "dl7.dl7_5.dl7_5_1": null,
+          "dl7.dl7_5.dl7_5_1": [],
           "dl7.dl7_1.dl7_1_1": "example",
           "dl7.dl7_1.dl7_1_2": "42",
           "dl7.dl7_2.dl7_2_1": "example",
@@ -18467,11 +18553,141 @@
           "rm3.rm3_4": "example",
           "rm4.rm4_1": "Y",
           "rm4.rm4_2": "Y",
+          "rm4.rm4_3.rm4_3_1": true,
+          "rm4.rm4_3.rm4_3_2": "example",
+          "rm4.rm4_3.rm4_3_3": true,
+          "rm4.rm4_3.rm4_3_4": "example",
+          "rm4.rm4_3.rm4_3_5": true,
+          "rm4.rm4_3.rm4_3_6": "example",
+          "rm4.rm4_3.rm4_3_7": true,
+          "rm4.rm4_3.rm4_3_8": "example",
           "rm4.rm4_4": "Y",
+          "rm4.rm4_5.rm4_5_1": true,
+          "rm4.rm4_5.rm4_5_2": "example",
+          "rm4.rm4_5.rm4_5_3": true,
+          "rm4.rm4_5.rm4_5_4": "example",
+          "rm4.rm4_5.rm4_5_5": true,
+          "rm4.rm4_5.rm4_5_6": "example",
+          "rm4.rm4_5.rm4_5_7": true,
+          "rm4.rm4_5.rm4_5_8": "example",
+          "rm4.rm4_5.rm4_5_9": true,
+          "rm4.rm4_5.rm4_5_10": "example",
+          "rm4.rm4_5.rm4_5_11": true,
+          "rm4.rm4_5.rm4_5_12": "example",
+          "rm4.rm4_5.rm4_5_13": true,
+          "rm4.rm4_5.rm4_5_14": "example",
+          "rm4.rm4_5.rm4_5_15": true,
+          "rm4.rm4_5.rm4_5_16": "example",
+          "rm4.rm4_5.rm4_5_17": true,
+          "rm4.rm4_5.rm4_5_18": "example",
           "rm4.rm4_6": "Y",
+          "rm4.rm4_7.rm4_7_1": true,
+          "rm4.rm4_7.rm4_7_2": "example",
+          "rm4.rm4_7.rm4_7_3": true,
+          "rm4.rm4_7.rm4_7_4": "example",
+          "rm4.rm4_7.rm4_7_5": true,
+          "rm4.rm4_7.rm4_7_6": "example",
+          "rm4.rm4_7.rm4_7_7": true,
+          "rm4.rm4_7.rm4_7_8": "example",
+          "rm4.rm4_7.rm4_7_11": true,
+          "rm4.rm4_7.rm4_7_12": "example",
+          "rm4.rm4_7.rm4_7_13": true,
+          "rm4.rm4_7.rm4_7_14": "example",
+          "rm4.rm4_7.rm4_7_15": true,
+          "rm4.rm4_7.rm4_7_16": "example",
+          "rm4.rm4_7.rm4_7_17": true,
+          "rm4.rm4_7.rm4_7_18": "example",
+          "rm4.rm4_7.rm4_7_19": true,
+          "rm4.rm4_7.rm4_7_20": "example",
+          "rm4.rm4_7.rm4_7_21": true,
+          "rm4.rm4_7.rm4_7_22": "example",
           "rm4.rm4_8": "Y",
+          "rm4.rm4_9.rm4_9_1": true,
+          "rm4.rm4_9.rm4_9_2": "example",
+          "rm4.rm4_9.rm4_9_3": true,
+          "rm4.rm4_9.rm4_9_4": "example",
+          "rm4.rm4_9.rm4_9_5": true,
+          "rm4.rm4_9.rm4_9_6": "example",
           "rm4.rm4_10": "Y",
+          "rm4.rm4_11.rm4_11_1": true,
+          "rm4.rm4_11.rm4_11_2": "example",
+          "rm4.rm4_11.rm4_11_3": true,
+          "rm4.rm4_11.rm4_11_4": "example",
+          "rm4.rm4_11.rm4_11_5": true,
+          "rm4.rm4_11.rm4_11_6": "example",
+          "rm4.rm4_11.rm4_11_7": true,
+          "rm4.rm4_11.rm4_11_8": "example",
+          "rm4.rm4_11.rm4_11_9": true,
+          "rm4.rm4_11.rm4_11_10": "example",
           "rm4.rm4_12": "Y",
+          "rm4.rm4_13.rm4_13_1": true,
+          "rm4.rm4_13.rm4_13_2": "example",
+          "rm4.rm4_13.rm4_13_3": true,
+          "rm4.rm4_13.rm4_13_4": "example",
+          "rm4.rm4_13.rm4_13_5": true,
+          "rm4.rm4_13.rm4_13_6": "example",
+          "rm4.rm4_13.rm4_13_7": true,
+          "rm4.rm4_13.rm4_13_8": "example",
+          "rm4.rm4_33": [
+            {
+              "rm4_33_1": "example",
+              "rm4_33_2": "example"
+            },
+            {
+              "rm4_33_1": "example",
+              "rm4_33_2": "example"
+            }
+          ],
+          "rm4.rm4_35": [
+            {
+              "rm4_35_1": "example",
+              "rm4_35_2": "example"
+            },
+            {
+              "rm4_35_1": "example",
+              "rm4_35_2": "example"
+            }
+          ],
+          "rm4.rm4_37": [
+            {
+              "rm4_37_1": "example",
+              "rm4_37_2": "example"
+            },
+            {
+              "rm4_37_1": "example",
+              "rm4_37_2": "example"
+            }
+          ],
+          "rm4.rm4_39": [
+            {
+              "rm4_39_1": "example",
+              "rm4_39_2": "example"
+            },
+            {
+              "rm4_39_1": "example",
+              "rm4_39_2": "example"
+            }
+          ],
+          "rm4.rm4_41": [
+            {
+              "rm4_41_1": "example",
+              "rm4_41_2": "example"
+            },
+            {
+              "rm4_41_1": "example",
+              "rm4_41_2": "example"
+            }
+          ],
+          "rm4.rm4_43": [
+            {
+              "rm4_43_1": "example",
+              "rm4_43_2": "example"
+            },
+            {
+              "rm4_43_1": "example",
+              "rm4_43_2": "example"
+            }
+          ],
           "rm6.rm6_1": "example",
           "rm6.rm6_2": "example",
           "rm6.rm6_3": "Y",
@@ -27343,6 +27559,9 @@
           "f_1.f_1_23.f_1_23_5.f_1_23_5_1": "Y",
           "f_1.f_1_23.f_1_23_5.f_1_23_5_2": "2026-01-01",
           "f_1.f_1_23.f_1_23_5.f_1_23_5_3": "COMIRNATY",
+          "f_1.f_1_23.f_1_23_6.f_1_23_6_1": "Y",
+          "f_1.f_1_23.f_1_23_6.f_1_23_6_2": "2026-01-01",
+          "f_1.f_1_23.f_1_23_6.f_1_23_6_3": "COMIRNATY",
           "f_1.f_1_24": "304252001",
           "f_2.f_2_1": "male",
           "f_2.f_2_3": "14045001",
@@ -29071,7 +29290,9 @@
           "f_715.age": "42",
           "f_715.f_5b78369f_9007_44d0_b3fd_4d95851b17b5.f_661dd4c2_3092_4eb0_92d6_a8b18865c4b4": "Y",
           "f_715.f_5b78369f_9007_44d0_b3fd_4d95851b17b5.f_48d34fc9_f10e_4ddd_9aba_8948ce5bffb5": "2026-01-01",
+          "f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.b7a9e23c_b875_4536_b72d_81d361c18e2c": "Y",
           "f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_8272b807_6751_489f_8f5c_f380e37edd30": "Y",
+          "f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_8272b807_6751_489f_8f5c_f380e37edd31": "example",
           "f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_6dcb36ba_8ce1_471a_bd5a_98c63791b4f3": "2026-01-01",
           "f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.e51a2862_72a0_4640_b516_712b574210f1": "example",
           "f_715.f_2edd4de8_8bc6_43b1_85ae_9bcd92565e60.f_85deb7bc_ead9_4574_99d0_c26a3cce3289": "example",
@@ -29095,7 +29316,10 @@
           "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_33313ddc_c726_4982_8a64_2171d4c68cd3": "example",
           "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_463b60d2_5ce6_4cd8_89df_9ee4d99551f4": "Y",
           "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_218fba3b_2fa1_404e_9583_0b1b38a7354a.f_163c34a2_4c95_4afe_8af1_16bb68856635": "Y",
+          "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_218fba3b_2fa1_404e_9583_0b1b38a7354a.f_2b6ea01d_77f3_4fbc_8663_080222f196a6": "example",
           "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.b4172a40_3a20_41f8_a90f_afa7eb174b70": "Y",
+          "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_3fbc6d2d_f217_4521_91a1_4da336dc1394": "42",
+          "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f9f5314b_f9a5_4a09_8b4b_b1ab42144f44": "42",
           "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.b59c5fb3_b9b0_4bfb_b931_84e21fb9ae31.f_3d6ff846_040e_46cc_9121_109321420985": true,
           "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.b59c5fb3_b9b0_4bfb_b931_84e21fb9ae31.f_36b62a30_abad_4c63_aedf_6a20c0067b07": "example",
           "f_715.f_0db82ad3_fd45_4c0c_a603_9fbe6bbb9aca.f_664c9680_5c7e_407f_b853_2fd2ed65509d.f_1a3e5e7f_aac6_4828_95c3_c4da24ae1351": "Y",
@@ -29171,7 +29395,7 @@
           "f_715.f_86103809_161e_4029_a208_4470b0bf3ac0.ba822d90_2d1f_496d_8cdc_ca61637c99c2.f_7e2b62e2_ef69_446e_a3ee_0b98e9d06965": "example",
           "f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.f_29644716_433e_45ec_a805_8043f35a85e1": "42",
           "f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.f5308669_d1f9_49a1_bedd_7420946e7288": "42",
-          "f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.d9306be3_fedf_45ca_8b91_71e6f7f6c6f5": null,
+          "f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.d9306be3_fedf_45ca_8b91_71e6f7f6c6f5": "238.1",
           "f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.aadc1e74_8523_41e4_beaf_a4487bf79606": "42",
           "f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.f_8b2f93a9_564f_4229_9522_2a4e145badc9": "example",
           "f_715.ac1559c8_f03a_43a6_818f_9b31892ec2a7.f_0c6fe11b_1fd4_482f_a805_d17aef2b8d6b": "42",
@@ -31193,20 +31417,35 @@
               "f_981": "HP"
             }
           ],
+          "f_26.f_29.f_982.f_411": "example",
           "f_26.f_29.f_982": [
-            {},
-            {}
+            {
+              "f_411": "example"
+            },
+            {
+              "f_411": "example"
+            }
           ],
           "f_26.f_29.f_983": "DOMPART",
           "f_26.f_29.f_984": true,
           "f_78.f_82": "Patiënt",
+          "f_78.f_1652.f_997.f_414": "example",
           "f_78.f_1652.f_997": [
-            {},
-            {}
+            {
+              "f_414": "example"
+            },
+            {
+              "f_414": "example"
+            }
           ],
+          "f_78.f_1652.f_998.f_413": "example",
           "f_78.f_1652.f_998": [
-            {},
-            {}
+            {
+              "f_413": "example"
+            },
+            {
+              "f_413": "example"
+            }
           ],
           "f_586.f_1408": "180771000146100",
           "f_586.f_999": "example",
@@ -37981,7 +38220,7 @@
           "note1": "example",
           "uuid": "47eed988240249948e42aadfa6bcdb86",
           "calc2": "12",
-          "num1_2": null
+          "num1_2": "840"
         }
       }
     },
@@ -38742,8 +38981,8 @@
           ],
           "is_first_row": null,
           "position_output": null,
-          "calculated_model_only": null,
-          "calculated_model_only_2": null
+          "calculated_model_only": "3",
+          "calculated_model_only_2": "5"
         }
       }
     },
@@ -39082,13 +39321,13 @@
           "repeats_page.repeats_page_2": [
             {
               "repeats_readonly_empty_field": "example",
-              "repeats_readonly_calc_field": null,
+              "repeats_readonly_calc_field": "calculated",
               "repeats_field": [],
               "repeats_field2": []
             },
             {
               "repeats_readonly_empty_field": "example",
-              "repeats_readonly_calc_field": null,
+              "repeats_readonly_calc_field": "calculated",
               "repeats_field": [],
               "repeats_field2": []
             }
@@ -39096,13 +39335,13 @@
           "repeat_page.repeat_page_2": [
             {
               "repeat_readonly_empty_field": "example",
-              "repeat_readonly_calc_field": null,
+              "repeat_readonly_calc_field": "calculated",
               "repeat_field": [],
               "repeat_field2": []
             },
             {
               "repeat_readonly_empty_field": "example",
-              "repeat_readonly_calc_field": null,
+              "repeat_readonly_calc_field": "calculated",
               "repeat_field": [],
               "repeat_field2": []
             }
@@ -40509,39 +40748,23 @@
         ],
         "output": {
           "region.region_2.livestock.livestock_2": [
-            {
-              "type": "d"
-            },
-            {
-              "type": "d"
-            }
+            {},
+            {}
           ],
           "region.region_2": [
             {
               "livestock": {
                 "livestock_2": [
-                  {
-                    "type": "d",
-                    "type_other": "example"
-                  },
-                  {
-                    "type": "d",
-                    "type_other": "example"
-                  }
+                  {},
+                  {}
                 ]
               }
             },
             {
               "livestock": {
                 "livestock_2": [
-                  {
-                    "type": "d",
-                    "type_other": "example"
-                  },
-                  {
-                    "type": "d",
-                    "type_other": "example"
-                  }
+                  {},
+                  {}
                 ]
               }
             }
@@ -41423,20 +41646,7 @@
             "value": "example"
           }
         ],
-        "output": {
-          "repeat1.repeat1_2": [
-            {
-              "specimen_id": "example"
-            },
-            {
-              "specimen_id": "example"
-            }
-          ],
-          "specimen_select": "example",
-          "specimen_count": "0",
-          "specimen_1": "example",
-          "specimen_2": "example"
-        }
+        "output": null
       }
     },
     {
@@ -41822,10 +42032,10 @@
           ],
           "r.r_2": [
             {
-              "s": null
+              "s": {}
             },
             {
-              "s": null
+              "s": {}
             }
           ],
           "z": "example",
@@ -42514,10 +42724,10 @@
         "output": {
           "rep.rep_2": [
             {
-              "num": null
+              "num": "2"
             },
             {
-              "num": null
+              "num": "2"
             }
           ]
         }
@@ -42653,10 +42863,10 @@
           "SHD.SHD13": "1",
           "SHD.SHD_RPT.SHD_RPT_2": [
             {
-              "SHD_NO": null
+              "SHD_NO": "something"
             },
             {
-              "SHD_NO": null
+              "SHD_NO": "something"
             }
           ]
         }
@@ -43094,7 +43304,8 @@
             {
               "q1": "42"
             }
-          ]
+          ],
+          "q1_x2": "84"
         }
       }
     },
@@ -43798,7 +44009,8 @@
             {
               "q1": "42"
             }
-          ]
+          ],
+          "q1_x2": "84"
         }
       }
     },
@@ -43824,12 +44036,10 @@
         "output": {
           "details.details_2": [
             {
-              "fruits": [],
-              "location": []
+              "fruits": []
             },
             {
-              "fruits": [],
-              "location": []
+              "fruits": []
             }
           ],
           "uuid": "65b585404b4c47cc921d142d219c5368"
@@ -48746,62 +48956,20 @@
           }
         ],
         "output": {
-          "Interviewer.Id10010": "example",
-          "Interviewer.Id10010a": "42",
-          "Interviewer.Id10010b": "female",
-          "Interviewer.Id10010c": "example",
-          "Interviewer.language": "1",
-          "presets.Id10002": "high",
-          "presets.Id10003": "high",
-          "presets.Id10004": "wet",
-          "respondent_backgr.Id10007": "example",
-          "respondent_backgr.Id10007a": "female",
-          "respondent_backgr.Id10007b": "42",
-          "respondent_backgr.Id10008": "parent",
-          "respondent_backgr.Id10009": "yes",
-          "respondent_backgr.Id10013": "yes",
-          "consented.deceased_CRVS.info_on_deceased.Id10017": "example",
-          "consented.deceased_CRVS.info_on_deceased.Id10018": "example",
-          "consented.deceased_CRVS.info_on_deceased.Id10019": "female",
-          "consented.deceased_CRVS.info_on_deceased.Id10020": "yes",
-          "consented.deceased_CRVS.info_on_deceased.Id10021": "2026-01-01",
-          "consented.deceased_CRVS.info_on_deceased.Id10022": "yes",
-          "consented.deceased_CRVS.info_on_deceased.Id10023_a": "2026-01-01",
-          "consented.deceased_CRVS.info_on_deceased.displayAgeNeonate": "example",
-          "consented.deceased_CRVS.info_on_deceased.Id10058": "hospital",
-          "consented.deceased_CRVS.info_on_deceased.Id10487": "yes",
-          "consented.deceased_CRVS.info_on_deceased.Id10051": "yes",
-          "consented.deceased_CRVS.info_on_deceased.Id10052": "citizen_at_birth",
-          "consented.deceased_CRVS.info_on_deceased.Id10053": "example",
-          "consented.deceased_CRVS.info_on_deceased.Id10054": "example",
-          "consented.deceased_CRVS.info_on_deceased.Id10055": "example",
-          "consented.deceased_CRVS.info_on_deceased.Id10057": "example",
-          "consented.narrat.noteon": "example",
-          "consented.narrat.Id10476_audio": "example",
-          "consented.narrat.notenarr": "example",
-          "consented.nmh": "example",
-          "consented.vital_reg_certif.botecrn": "example",
-          "consented.vital_reg_certif.Id10069_a": "yes",
-          "consented.vital_reg_certif.Id10070": "example",
-          "consented.vital_reg_certif.Id10071_check": "yes",
-          "consented.vital_reg_certif.Id10071": "2026-01-01",
-          "consented.vital_reg_certif.Id10072": "example",
-          "consented.vital_reg_certif.Id10073": "example",
-          "consented.deathcert.noteccd": "example",
-          "consented.deathcert.Id10462": "yes",
-          "consented.deathcert.Id10463": "yes",
-          "consented.deathcert.Id10464": "example",
-          "consented.deathcert.Id10465": "example",
-          "consented.deathcert.Id10466": "example",
-          "consented.deathcert.Id10467": "example",
-          "consented.deathcert.Id10468": "example",
-          "consented.deathcert.Id10469": "example",
-          "consented.deathcert.Id10470": "example",
-          "consented.deathcert.Id10471": "example",
-          "consented.deathcert.Id10472": "example",
-          "consented.deathcert.Id10473": "example",
-          "consented.noteend": "example",
-          "consented.comment": "example",
+          "Interviewer.Id10010": null,
+          "Interviewer.Id10010a": null,
+          "Interviewer.Id10010b": null,
+          "Interviewer.Id10010c": null,
+          "Interviewer.language": null,
+          "presets.Id10002": null,
+          "presets.Id10003": null,
+          "presets.Id10004": null,
+          "respondent_backgr.Id10007": null,
+          "respondent_backgr.Id10007a": null,
+          "respondent_backgr.Id10007b": null,
+          "respondent_backgr.Id10008": null,
+          "respondent_backgr.Id10009": null,
+          "respondent_backgr.Id10013": null,
           "Id10023": null,
           "ageInDays": null,
           "ageInDays2": null,
@@ -52293,9 +52461,18 @@
           "everything.a_decimal": "42",
           "everything.repeat_test.repeat_test_2": [
             {
-              "group_test": {},
-              "labeled_select_group": {},
-              "name": {},
+              "group_test": {
+                "required_text": "example",
+                "select_multiple_test": []
+              },
+              "labeled_select_group": {
+                "label_test": "example",
+                "list_nolabel_test": "example"
+              },
+              "name": {
+                "reserved_name_for_field_list_labels_25": "example",
+                "table_list_question": "example"
+              },
               "compact_test": "example",
               "compact_2_test": "example"
             },
@@ -52338,7 +52515,7 @@
           "launch": "42",
           "repeat_test_count": "2",
           "calculate_test": "4",
-          "instanceName": null
+          "instanceName": "example"
         }
       }
     },
@@ -52684,7 +52861,7 @@
           "group.FALSE": "example",
           "launch": "42",
           "calculate_test": "4",
-          "instanceName": null
+          "instanceName": "example"
         }
       }
     },
@@ -53533,9 +53710,18 @@
           "everything.a_decimal": "42",
           "everything.repeat_test.repeat_test_2": [
             {
-              "group_test": {},
-              "labeled_select_group": {},
-              "name": {},
+              "group_test": {
+                "required_text": "example",
+                "select_multiple_test": []
+              },
+              "labeled_select_group": {
+                "label_test": "example",
+                "list_nolabel_test": "example"
+              },
+              "name": {
+                "reserved_name_for_field_list_labels_25": "example",
+                "table_list_question": "example"
+              },
               "compact_test": "example",
               "compact_2_test": "example"
             },
@@ -53577,7 +53763,7 @@
           "launch": "42",
           "repeat_test_count": "2",
           "calculate_test": "4",
-          "instanceName": null
+          "instanceName": "example"
         }
       }
     }

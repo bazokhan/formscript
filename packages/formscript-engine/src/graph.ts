@@ -1,4 +1,4 @@
-import { childExpressions, type Expression } from '@formscript/ast';
+import { childExpressions, referencePath, type Expression } from '@formscript/ast';
 import { resolveReference, type Declaration, type Scope } from '@formscript/scope';
 import { enclosingRepeat, type FieldModel, type FormModel } from './model.js';
 
@@ -102,18 +102,7 @@ export function readsPosition(expression: Expression): boolean {
 }
 
 /** The path of a reference expression, or `null` when it is not a plain path. */
-export function referencePath(expression: Expression): string[] | null {
-  switch (expression.kind) {
-    case 'identifier':
-      return [expression.name];
-    case 'selector': {
-      const base = referencePath(expression.target);
-      return base ? [...base, expression.property] : null;
-    }
-    default:
-      return null;
-  }
-}
+export { referencePath } from '@formscript/ast';
 
 /** The longest prefix of a path that names a declaration (Spec-6.20). */
 export function resolveLongest(scope: Scope, path: readonly string[]): Declaration | null {
@@ -456,21 +445,18 @@ export function buildDependencyGraph(model: FormModel, options: GraphOptions): D
   }
 
   // A composition node reads its members; a collection node reads its elements.
+  // A read of a path is a read of the applicability of every entity that encloses
+  // it (Spec-9.3), so a composition is computed after the guard of its own group
+  // has been read, and not one transaction behind it.
   for (const entity of model.entities) {
     if (entity.kind === 'group') {
       const id = derivedNodeId(entity.key, 'composition');
-      for (const child of entity.children) {
-        const producer = producerOf(child.key);
-        if (producer) addRead(builder, id, producer);
-      }
+      for (const child of entity.children) addPathReads(id, child.key);
       continue;
     }
     if (entity.kind === 'repeat') {
       const id = collectionNodeId(entity.key);
-      for (const child of entity.children) {
-        const producer = producerOf(child.key);
-        if (producer) addRead(builder, id, producer);
-      }
+      for (const child of entity.children) addPathReads(id, child.key);
     }
   }
 

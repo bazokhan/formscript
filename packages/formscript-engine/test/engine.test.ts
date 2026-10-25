@@ -1162,3 +1162,73 @@ describe('Spec-6.54 — the position of the current element', () => {
     expect(engine.valueOf(['index'])).toBe(ERROR);
   });
 });
+
+describe('Spec-9.12 — the applicability of the entities a repeat holds', () => {
+  const GUARDED = `
+    form demo version = "1.0" {
+      field flag { type = boolean }
+      repeat rows {
+        field name { type = string }
+        field extra { type = string, when = flag }
+      }
+      output { rows: array }
+    }
+  `;
+
+  it('reads the guard of an element that is added', () => {
+    const engine = engineOf(GUARDED);
+    engine.mutateRepeat(['rows'], { op: 'add' });
+    expect(engine.stateOf(['rows', '0', 'extra'])?.applicability).toBe('inapplicable');
+    expect(engine.output).toEqual({ rows: [{ name: null }] });
+  });
+
+  it('reads the guard of an element that is added after the answer it reads was known', () => {
+    const engine = engineOf(GUARDED);
+    engine.applyInput([{ path: ['flag'], value: false }]);
+    engine.mutateRepeat(['rows'], { op: 'add' });
+    expect(engine.stateOf(['rows', '0', 'extra'])?.applicability).toBe('inapplicable');
+    expect(engine.output).toEqual({ rows: [{ name: null }] });
+  });
+
+  it('applies the guard again when the answer it reads changes', () => {
+    const engine = engineOf(GUARDED);
+    engine.mutateRepeat(['rows'], { op: 'add' });
+    engine.applyInput([{ path: ['flag'], value: true }]);
+    expect(engine.stateOf(['rows', '0', 'extra'])?.applicability).toBe('applicable');
+    expect(engine.output).toEqual({ rows: [{ name: null, extra: null }] });
+  });
+
+  it('reads a guard that names a sibling of the element', () => {
+    const engine = engineOf(`
+      form demo version = "1.0" {
+        repeat rows {
+          field name { type = string }
+          field extra { type = string, when = len(name) > 0 }
+        }
+        output { rows: array }
+      }
+    `);
+    engine.mutateRepeat(['rows'], { op: 'add' });
+    expect(engine.stateOf(['rows', '0', 'extra'])?.applicability).toBe('inapplicable');
+    engine.applyInput([{ path: ['rows', '0', 'name'], value: 'x' }]);
+    expect(engine.stateOf(['rows', '0', 'extra'])?.applicability).toBe('applicable');
+  });
+
+  it('reads the guard of every element, not only of the first', () => {
+    const engine = engineOf(`
+      form demo version = "1.0" {
+        repeat rows {
+          field name { type = string }
+          field extra { type = string, when = len(name) > 0 }
+        }
+        output { rows: array }
+      }
+    `);
+    engine.mutateRepeat(['rows'], { op: 'add' });
+    engine.mutateRepeat(['rows'], { op: 'add' });
+    engine.applyInput([{ path: ['rows', '0', 'name'], value: 'x' }]);
+    expect(engine.stateOf(['rows', '0', 'extra'])?.applicability).toBe('applicable');
+    expect(engine.stateOf(['rows', '1', 'extra'])?.applicability).toBe('inapplicable');
+    expect(engine.output).toEqual({ rows: [{ name: 'x', extra: null }, { name: null }] });
+  });
+});

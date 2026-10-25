@@ -174,8 +174,25 @@ export function childExpressions(expression: Expression): Expression[] {
   }
 }
 
-/** Every expression in a document, in source order, each node once. */
-export function allExpressions(document: Document): Expression[] {
+/**
+ * The path of a reference expression, or `null` when it is not a plain path.
+ *
+ * A path is a name, or a name followed by property names: `a`, `a.b`, `a.b.c`.
+ */
+export function referencePath(expression: Expression): string[] | null {
+  switch (expression.kind) {
+    case 'identifier':
+      return [expression.name];
+    case 'selector': {
+      const base = referencePath(expression.target);
+      return base ? [...base, expression.property] : null;
+    }
+    default:
+      return null;
+  }
+}
+
+/** Every expression in a document, in source order, each node once. */export function allExpressions(document: Document): Expression[] {
   const found: Expression[] = [];
 
   const visitBlock = (block: Block): void => {
