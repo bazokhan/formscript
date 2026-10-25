@@ -477,10 +477,43 @@ export class Evaluator {
 /** A regular expression compiled under the RE2 subset (Spec-6.40). */
 export function matchesPattern(subject: string, pattern: string): boolean {
   try {
-    return new RegExp(pattern, 'u').test(subject.normalize('NFC'));
+    return compilePattern(pattern).test(subject.normalize('NFC'));
   } catch {
     return false;
   }
+}
+
+/**
+ * Compiles a pattern of the dialect (Spec-6.40).
+ *
+ * The property escapes are spelled RE2's way: a bare name is a Script. The engine of
+ * the host spells a Script `Script=…`, so the spelling is rewritten where the host
+ * does not take the bare one.
+ */
+function compilePattern(pattern: string): RegExp {
+  try {
+    return new RegExp(pattern, 'u');
+  } catch {
+    return new RegExp(rewriteProperties(pattern), 'u');
+  }
+}
+
+/** Rewrites the property escapes the host spells differently. */
+function rewriteProperties(pattern: string): string {
+  return pattern.replace(/\\p\{([^}]*)\}/g, (whole, name: string) => {
+    try {
+      new RegExp(`\\p{${name}}`, 'u');
+      return whole;
+    } catch {
+      /* the host does not take the bare name */
+    }
+    try {
+      new RegExp(`\\p{Script=${name}}`, 'u');
+      return `\\p{Script=${name}}`;
+    } catch {
+      return whole;
+    }
+  });
 }
 
 export { ABSENCE_TESTS };

@@ -1086,6 +1086,7 @@ export class Engine {
     const filled: string[] = [];
     for (const entity of this.model.entities) {
       if (entity.kind !== 'field' && entity.kind !== 'choice') continue;
+      if (!this.isApplicable(entity, 0)) continue;
       if (this.state.get(entity.key, 0).content === 'value') filled.push(entity.key);
     }
     return filled;
