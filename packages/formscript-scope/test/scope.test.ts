@@ -104,6 +104,31 @@ describe('a state declaration (Spec-7.1, Spec-8.5, Spec-8.7)', () => {
     expect(duplicates.map((entry) => entry.name)).toEqual(['name']);
     expect(root.declarations.get('name')?.kind).toBe('field');
   });
+
+  it('declares a nested state in the root scope (Spec-8.7)', () => {
+    const { root } = buildScopes(
+      parseOk('form a version = "1.0" { group g { state draft { page = "applicant" } } }'),
+    );
+    expect(root.declarations.get('draft')?.kind).toBe('state');
+  });
+
+  it('resolves the members of a state in the root scope, not the enclosing one (Spec-8.7)', () => {
+    const { root } = buildScopes(
+      parseOk('form a version = "1.0" { group g { field x { type = string } state draft { page = "applicant" } } }'),
+    );
+    const members = root.declarations.get('draft')?.scope ?? root;
+    expect(resolveReference(members, ['x'])).toBeNull();
+    expect(resolveReference(members, ['g', 'x'])?.name).toBe('x');
+  });
+
+  it('reports two states of the same name as a duplicate (Spec-8.7)', () => {
+    const { duplicates } = buildScopes(
+      parseOk(
+        'form a version = "1.0" { group g { state draft { page = "one" } } group h { state draft { page = "two" } } }',
+      ),
+    );
+    expect(duplicates.map((entry) => entry.name)).toEqual(['draft']);
+  });
 });
 
 describe('resolveReference', () => {

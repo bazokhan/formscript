@@ -1,4 +1,4 @@
-import { childExpressions, type Expression } from '@formscript/ast';
+import { childExpressions, referencePath, type Expression } from '@formscript/ast';
 import { resolveReference, type Declaration, type Scope } from '@formscript/scope';
 import type { IterationResolver } from '@formscript/cost';
 
@@ -27,19 +27,7 @@ function memberKey(name: string): string {
 }
 
 /** The path of a reference expression, or `null` when it is not a plain path. */
-export function referencePath(expression: Expression): string[] | null {
-  switch (expression.kind) {
-    case 'identifier':
-      return [expression.name];
-    case 'selector': {
-      const base = referencePath(expression.target);
-      return base ? [...base, expression.property] : null;
-    }
-    default:
-      return null;
-  }
-}
-
+export { referencePath } from '@formscript/ast';
 /** The declaration paths an expression reads. */
 export function readPaths(expression: Expression, scope: Scope): string[] {
   const found: string[] = [];

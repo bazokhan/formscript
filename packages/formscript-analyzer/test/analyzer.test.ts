@@ -401,6 +401,20 @@ describe('a state declaration (Spec-7.1, Spec-8.6, Spec-8.7)', () => {
     ).not.toContain('E-OUT-01');
   });
 
+  it('reports a nested state that reads a field of the enclosing group (Spec-8.7)', () => {
+    expect(
+      codesOf(`${FORM} group g { field x { type = string } state draft { page = x } } }`),
+    ).toContain('E-REF-01');
+  });
+
+  it('reports two states of the same name (Spec-8.7)', () => {
+    expect(
+      codesOf(
+        `${FORM} group g { state draft { page = "one" } } group h { state draft { page = "two" } } }`,
+      ),
+    ).toContain('E-REF-02');
+  });
+
   it('reports an output path that names a state', () => {
     expect(
       codesOf(

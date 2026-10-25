@@ -46,6 +46,24 @@ normative text.
 
 ## Revision history
 
+### r18 — 2026-10-25
+
+A gap found by writing an oracle: the expected outputs read out of the specification
+rather than out of an implementation.
+
+| # | Change | Reason |
+|---|---|---|
+| 1 | §9: Spec-9.12 reworded in place | the list of what a change to the shape of a `repeat` recomputes did not include the applicability of the entities the repeat holds. Spec-8.2 decides applicability with an *if and only if*, so an element added to a repeat without its guard being read is applicable whatever its guard says, and the same field with the same guard is inapplicable in one element and applicable in the next |
+| 2 | §6.3: Spec-6.20 reworded in place | a dotted path was read as a member of the value of the entity it starts at, while the dependency graph read it as the field it names. The two disagree about when the value changes, and the value a guard saw was the group's composition as it stood when the group was last composed, so a change to the member did not reach the guard. The text now says which of the two readings holds, and it is the one the graph already used |
+
+### r17 — 2026-10-25
+
+A question about the scope of a `state` that the text answered in two ways.
+
+| # | Change | Reason |
+|---|---|---|
+| 1 | §8: Spec-8.7 reworded in place | the sentence said a `state` name is visible "exactly as a field name is", but a field's name lives in the scope that declares it, while a `state`'s name lives in the form root scope wherever the block is written. A `state` written inside a group was visible in two ways at once, and the text said nothing about two states of the same name or about a state that shadows something other than a field |
+
 ### r16 — 2026-10-25
 
 A gap found by asking the same question of two runtimes: the specification never
@@ -1915,6 +1933,23 @@ self                       the current subject value (§6.3.1)
 **Spec-6.20** Reference resolution walks the lexical scope chain: current block,
 then enclosing blocks, then form root, then the environment (`$env`).
 
+A **dotted path** names a field when the form has such a field: `group.member` is
+the member of the group, and the value of the reference is that field's own
+value. A dotted path that names no field is a member access on the value it
+starts at, and the value of the reference is that member.
+
+> **Rationale.** The two readings of a dotted path give the same answer most of
+> the time, which is why the text could leave it open. They differ when the
+> value of the group is not the one the reference means: a guard that reads
+> `group.member` and asks whether the member is answered must see the member's
+> own answer, and not the group's composition as it stood when the group was
+> last composed. The reading that names the field is also the one the
+> dependency graph already used, so a guard read the member's own value node
+> and was recomputed when that value changed, while the value it actually saw
+> came from the group's composition, and a change to the member did not reach
+> the guard. Naming the field makes the reference, the graph and the value
+> one thing.
+
 **Spec-6.21** An unqualified reference that resolves to nothing is a
 compile-time error `E-REF-01`. FormScript does not support dynamic name
 lookup; it is exactly the kind of magic that G3 forbids.
@@ -2614,11 +2649,27 @@ runtime MUST expose the resulting map under the state's name (e.g. `draft`).
 builtins of §6.4. A `state` block does not declare a data model and MUST NOT
 appear in output.
 
-**Spec-8.7 (scope).** A `state` name is a declaration in the form root scope
-and is visible to every expression in the form, exactly as a field name is
-(Spec-6.20). Referencing a `state` name evaluates its members in the current
-transaction and yields an object. A `state` name MUST NOT shadow a field
-name; a collision is `E-REF-02`.
+**Spec-8.7 (scope).** A `state` name is a declaration in the form root scope,
+wherever the `state` block is written, and is visible to every expression in
+the form. A `state` block does not take the scope of the block that encloses
+it: its members are resolved in the form root scope, so they read the form's
+own fields by name and the fields of an enclosing group only by path.
+Referencing a `state` name evaluates its members in the current transaction
+and yields an object.
+
+A `state` name MUST NOT shadow a field name or any other declaration of the
+form root scope; such a collision is `E-REF-02`. Two `state` blocks with the
+same name are two declarations in the same scope, and the second is `E-REF-02`.
+
+> **Rationale.** The sentence used to say that a `state` name is visible
+> "exactly as a field name is", and the two halves of it disagreed: a field's
+> name lives in the scope that declares it (Spec-6.20), while a `state`'s name
+> lives in the form root scope wherever the block is written. A `state` written
+> inside a group was therefore visible in two different ways at once. The rule
+> is one rule now: a `state` is a form-level thing, so its name is form-wide
+> and its members read the form's own fields. The text said nothing about two
+> states of the same name, or about a state that shadows something other than a
+> field, and both are collisions in one scope.
 
 ### 8.4 Effects
 
@@ -2981,9 +3032,31 @@ mapping. This prevents an action result from fighting the expression.
 ### 9.5 Structural propagation
 
 **Spec-9.12** Changes to the *shape* of a `repeat` (add, remove, reorder) MUST
-recompute, in a single transaction: the repeat's element count, every derived
-value whose expression iterates that repeat, and the validation state of every
-element. This is the Spec-7.11 requirement stated as an engine rule.
+recompute, in a single transaction: the repeat's element count, the applicability
+of every entity the repeat holds, every derived value whose expression iterates
+that repeat, and the validation state of every element. This is the Spec-7.11
+requirement stated as an engine rule.
+
+An element that is added to a `repeat` is a new instance of every entity the
+repeat holds, so the `when` of each of them is evaluated in the context of that
+element, and the answer of that `when` is the answer for that element alone
+(Spec-8.2). A repeat therefore cannot hold an element whose guard is not exactly
+`true`, and the guard of an element that is added after the answer it reads was
+already known is read in the new element rather than carried over from the old
+one.
+
+> **Rationale.** The list said what a structural change recomputes, and the
+> applicability was not on it. The rule that decides it is Spec-8.2, and it is
+> an *if and only if*: an entity is applicable exactly when its own `when` is
+> exactly `true` and every enclosing entity is applicable. An entity that was
+> added to a repeat without its guard being read is applicable whatever its
+> guard says, so the rule and the state contradict each other, and the same
+> field with the same guard is inapplicable in one element and applicable in the
+> next. A guard belongs to the element it is written in, because a guard reads
+> the element's own answers: a repeat of questions whose later questions depend
+> on the earlier ones has to behave the way the author wrote it, and the answer
+> to "is this question asked in this element?" is the guard read in this
+> element.
 
 **Spec-9.13** A runtime MUST NOT evaluate a comprehension over a `repeat`
 whose element set is mid-mutation. Structural changes are atomic.

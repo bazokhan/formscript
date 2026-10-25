@@ -298,8 +298,8 @@ h1 > .anchor:hover, h2 > .anchor:hover, h3 > .anchor:hover { text-decoration: un
   width: 2rem;
   height: 2rem;
   border-radius: 8px;
-  background: linear-gradient(140deg, var(--brand), var(--accent));
-  color: #fff;
+  background: linear-gradient(140deg, var(--brand-strong), var(--brand));
+  color: var(--brand-contrast);
   font-family: var(--mono);
   font-size: 0.7rem;
   font-weight: 500;
@@ -699,17 +699,6 @@ blockquote {
 .copy-code:hover { color: var(--brand); border-color: var(--brand); }
 .code-block pre { margin: 0; border: 0; border-radius: 0; background: transparent; }
 
-/* A code surface that always reads as code, in either theme. */
-.code-dark {
-  background: var(--code-surface);
-  border-color: var(--code-surface-2);
-  color: var(--code-text);
-}
-.code-dark .code-toolbar { background: var(--code-surface-2); border-bottom-color: #2b3a52; }
-.code-dark .code-lang { color: var(--code-muted); }
-.code-dark .copy-code { background: transparent; border-color: #2b3a52; color: var(--code-muted); }
-.code-dark pre { color: var(--code-text); background: transparent; }
-
 .hljs-comment, .hljs-quote { color: var(--hl-comment); font-style: italic; }
 .hljs-string { color: var(--hl-string); }
 .hljs-number { color: var(--hl-number); }
@@ -723,7 +712,6 @@ blockquote {
 
 /* A code surface is dark in either theme, so it carries the highlight colours
    that read on a dark surface, whichever theme the page is in. */
-.code-dark,
 .studio-source,
 .hero-panel,
 .proof-grid .pane.pane-dark {
@@ -1019,7 +1007,7 @@ blockquote {
   line-height: 1.04;
 }
 .lede { font-size: 1.18rem; line-height: 1.55; color: var(--text-soft); max-width: 46ch; }
-.band-hero .lede { color: var(--text-soft); }
+.band-hero .lede { color: var(--text); }
 
 .hero-panel {
   border-radius: var(--radius-lg);
@@ -1041,8 +1029,8 @@ blockquote {
 .hero-panel-title { margin: 0 0 0 0.6rem; font-family: var(--mono); font-size: 0.78rem; color: var(--text-faint); }
 .hero-panel .code-block { margin: 0; border: 0; border-radius: 0; background: var(--code-surface); }
 .hero-panel .code-toolbar { background: var(--code-surface-2); border-bottom-color: #2b3a52; }
-.hero-panel .code-lang { color: var(--code-muted); }
-.hero-panel pre { background: transparent; color: var(--code-text); }
+.hero-panel .code-toolbar .code-lang { color: var(--code-muted); }
+.hero-panel .code-block pre { background: transparent; color: var(--code-text); }
 .hero-panel-foot {
   display: flex;
   flex-wrap: wrap;
@@ -1086,9 +1074,12 @@ blockquote {
   height: 1.25rem;
   border-radius: 50%;
   background: color-mix(in srgb, var(--page-accent, var(--brand)) 16%, transparent);
-  color: var(--page-accent, var(--brand));
+  color: color-mix(in srgb, var(--page-accent, var(--brand)) 50%, black);
   font-size: 0.72rem;
   font-weight: 700;
+}
+:root[data-theme="dark"] .claim-tick {
+  color: color-mix(in srgb, var(--page-accent, var(--brand)) 50%, white);
 }
 
 .band-proof { background: var(--bg); }
@@ -1128,7 +1119,7 @@ blockquote {
 .proof-grid .pane.pane-dark h3 { color: var(--code-muted); border-bottom-color: #2b3a52; background: var(--code-surface-2); }
 .proof-grid .pane.pane-paper { background: var(--surface-2); }
 .proof-grid .pane.pane-out { background: var(--code-bg); }
-.proof-source { margin: 0; background: transparent; border: 0; color: var(--code-text); font-size: 0.78rem; }
+.proof-grid .pane.pane-dark .proof-source { margin: 0; background: transparent; border: 0; color: var(--code-text); font-size: 0.78rem; }
 .proof-grid .pane.pane-out pre { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.8rem; }
 
 .band-split { background: var(--surface); border-block: 1px solid var(--border); }
@@ -1262,16 +1253,16 @@ blockquote {
   --band-from: #4338ca;
   --band-to: #4f46e5;
   background:
-    radial-gradient(700px 340px at 88% 0%, color-mix(in srgb, var(--accent) 40%, transparent), transparent 62%),
+    radial-gradient(700px 340px at 88% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 62%),
     linear-gradient(120deg, var(--band-from), var(--band-to));
   box-shadow: var(--shadow-lg);
 }
 :root[data-theme="dark"] .cta-band { --band-from: #312e81; --band-to: #4338ca; }
 .cta-band h2 { margin: 0 0 0.6rem; color: #fff; font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.3rem); }
-.cta-band p { margin: 0 0 1.4rem; color: rgb(255 255 255 / 86%); max-width: 46ch; font-size: 1.05rem; }
+.cta-band p { margin: 0 0 1.4rem; color: rgb(255 255 255 / 92%); max-width: 46ch; font-size: 1.05rem; }
 .cta-band .button { background: #fff; color: #312e81; }
 .cta-band .button.ghost { background: transparent; color: #fff; border-color: rgb(255 255 255 / 45%); }
-.cta-band .button.ghost:hover { background: rgb(255 255 255 / 12%); color: #fff; }
+.cta-band .button.ghost:hover { background: #fff; color: #312e81; }
 .cta-band .cta { margin: 0; }
 
 /* ---------- marketing page ---------- */
@@ -1304,11 +1295,14 @@ blockquote {
   border-radius: 999px;
   background: color-mix(in srgb, var(--page-accent, var(--brand)) 14%, transparent);
   border: 1px solid color-mix(in srgb, var(--page-accent, var(--brand)) 34%, transparent);
-  color: var(--page-accent, var(--brand));
+  color: color-mix(in srgb, var(--page-accent, var(--brand)) 50%, black);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+:root[data-theme="dark"] .mk-kicker {
+  color: color-mix(in srgb, var(--page-accent, var(--brand)) 50%, white);
 }
 .mk-hero h1 {
   max-width: 17ch;
@@ -1355,6 +1349,9 @@ blockquote {
 .mk-body ul { padding-left: 1.2rem; }
 .mk-body li { margin: 0.4rem 0; }
 .mk-body li::marker { color: var(--page-accent, var(--brand)); }
+:root[data-theme="dark"] .mk-body li::marker {
+  color: color-mix(in srgb, var(--page-accent, var(--brand)) 70%, white);
+}
 
 .mk-points {
   display: grid;
@@ -1439,8 +1436,8 @@ blockquote {
 .studio-source { background: var(--code-surface); min-width: 0; overflow: auto; }
 .studio-source .code-block { margin: 0; border: 0; border-radius: 0; background: transparent; }
 .studio-source .code-toolbar { background: var(--code-surface-2); border-bottom-color: #2b3a52; }
-.studio-source .code-lang { color: var(--code-muted); }
-.studio-source pre { background: transparent; color: var(--code-text); }
+.studio-source .code-toolbar .code-lang { color: var(--code-muted); }
+.studio-source .code-block pre { background: transparent; color: var(--code-text); }
 .studio-form { min-width: 0; background: var(--surface-2); display: flex; }
 .studio-form .pane { border: 0; border-radius: 0; width: 100%; display: flex; flex-direction: column; background: var(--surface); }
 .studio-form .pane h3 {
