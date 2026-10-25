@@ -444,6 +444,125 @@ export function countConvertedForms(root: string, corpus: 'fhir' | 'xforms'): nu
   return (conversion.documents ?? []).length;
 }
 
+/**
+ * The campaign pages — one per problem a team already has.
+ *
+ * Each one is a marketing page with its own accent colour, so the set reads
+ * as a series rather than eleven variations of the same template.
+ */
+export interface Campaign {
+  readonly slug: string;
+  readonly title: string;
+  readonly kicker: string;
+  readonly text: string;
+  readonly accent: string;
+  readonly href: string;
+  /** The three claims the page earns, shown beside the headline. */
+  readonly claims: readonly string[];
+}
+
+export const CAMPAIGNS: readonly Campaign[] = [
+  {
+    slug: 'one-rule',
+    href: '/one-rule/',
+    title: 'One rule on the web and the API',
+    kicker: 'Duplication',
+    text: 'The same eligibility rule means something different on web, mobile and the API. That disagreement is a compliance incident.',
+    accent: '#4f46e5',
+    claims: ['Same values on both sides', 'Same validity verdict', 'Same error codes', 'Same output document'],
+  },
+  {
+    slug: 'payload',
+    href: '/payload/',
+    title: 'The payload is the contract',
+    kicker: 'Contract',
+    text: 'Omitted means not asked. null means asked and left blank. A missing field is never ambiguous.',
+    accent: '#0284c7',
+    claims: ['Omitted means not asked', 'null means asked and blank', 'Pages add no data level', 'The output block is the allowlist'],
+  },
+  {
+    slug: 'money',
+    href: '/money/',
+    title: 'Money that matches',
+    kicker: 'Arithmetic',
+    text: 'A repayment is wrong by a fraction of a cent because 0.1 + 0.2 is not 0.3 in binary floating point.',
+    accent: '#0d9488',
+    claims: ['decimal128 in the data plane', 'Round-half-even', 'An integer is not a number', 'The canonical form on the wire'],
+  },
+  {
+    slug: 'stack',
+    href: '/stack/',
+    title: 'Stop maintaining the form stack',
+    kicker: 'Toolchain',
+    text: 'One document instead of a client schema, a server schema, show/hide code, calculated hooks and a private label file.',
+    accent: '#7c3aed',
+    claims: ['One schema, not two', 'One visibility layer', 'One error dictionary', 'One label file'],
+  },
+  {
+    slug: 'a11y',
+    href: '/a11y/',
+    title: 'Accessible by construction',
+    kicker: 'Accessibility',
+    text: 'Error summary, labels, focus and the placeholder ban are normative — not a library’s optional add-on.',
+    accent: '#db2777',
+    claims: ['A labelled control per field', 'Focus moves to the error summary', 'No placeholder-only labels', 'Summary entries link to fields'],
+  },
+  {
+    slug: 'audit',
+    href: '/audit/',
+    title: 'Legal can read the rule',
+    kicker: 'Audit',
+    text: 'The eligibility rule is buried in three codebases, and support cannot tell which rule was live when an application was decided.',
+    accent: '#b45309',
+    claims: ['The document is the rule', 'Stable diagnostic codes', 'Versioned snapshots', 'Refuse what you cannot implement'],
+  },
+  {
+    slug: 'i18n',
+    href: '/i18n/',
+    title: 'Every locale, same answers',
+    kicker: 'Localisation',
+    text: 'Labels follow locale. Submitted values must not. The two planes are enforced by the type checker.',
+    accent: '#059669',
+    claims: ['Text lives in text blocks', 'CLDR plural categories', 'Values never depend on locale', 'A hole in a translation is visible'],
+  },
+  {
+    slug: 'offline',
+    href: '/offline/',
+    title: 'Offline without a double charge',
+    kicker: 'Offline',
+    text: 'An offline retry sends a payment twice, and a rate on screen was computed from a stale cache.',
+    accent: '#2563eb',
+    claims: ['Skip by default', 'Failed is not empty', 'No trap states', 'Sources declare a cache lifetime'],
+  },
+  {
+    slug: 'sandbox',
+    href: '/sandbox/',
+    title: 'Forms other people may write',
+    kicker: 'Safety',
+    text: 'Total, pure, cost-bounded expressions. Unknown features fail the build. Extensions are namespaced.',
+    accent: '#dc2626',
+    claims: ['Total and pure expressions', 'No I/O, no loops', 'Static cost bounds', 'Unknown features fail the build'],
+  },
+  {
+    slug: 'drafts',
+    href: '/drafts/',
+    title: 'Drafts that survive a device change',
+    kicker: 'Resilience',
+    text: 'They start on the phone and finish on a laptop, and the in-progress answers have changed meaning.',
+    accent: '#9333ea',
+    claims: ['Specified JSON snapshots', 'Restore recomputes validity', 'Your edit survives', 'Unimplemented versions are refused'],
+  },
+  {
+    slug: 'compare',
+    href: '/compare/',
+    title: 'Compared honestly',
+    kicker: 'Comparison',
+    text: 'What React Hook Form, Zod, JSON Schema, SurveyJS and XForms still own — and which copy of the rule they do not remove.',
+    accent: '#475569',
+    claims: ['React Hook Form still owns state', 'Zod still owns schemas', 'FormScript removes the copy of the rule', 'Level 4 is not claimed yet'],
+  },
+];
+
 /** The example documents of the gallery. */
 export function readExamples(root: string): readonly Example[] {
   const directory = join(root, 'site', 'examples');
