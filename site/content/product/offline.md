@@ -11,15 +11,15 @@ An offline retry sends a payment twice. A rate on screen was computed from a sta
 
 <div class="mk-points">
   <div class="mk-point">
-    <h3>Skip by default</h3>
+    <h2>Skip by default</h2>
     <p>An action declares a conflict policy, and the default is <code>skip</code>. A payment is never re-sent by accident.</p>
   </div>
   <div class="mk-point">
-    <h3>Failed is not empty</h3>
+    <h2>Failed is not empty</h2>
     <p>A source that errored is a different state from a source that returned nothing. The UI can say which happened.</p>
   </div>
   <div class="mk-point">
-    <h3>No trap states</h3>
+    <h2>No trap states</h2>
     <p>Pending options do not present as “empty”, so nobody is asked to pick from a list that has not arrived yet.</p>
   </div>
 </div>

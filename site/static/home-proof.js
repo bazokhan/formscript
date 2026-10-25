@@ -25,7 +25,7 @@ if (!sourceNode || !formNode || !outputNode) {
     } else {
       const engine = new Engine(parsed.document, { now: () => new Date(0) });
       const paint = (result) => {
-        outputNode.innerHTML = `<pre class="output-json">${JSON.stringify(result.output, null, 2)}</pre>`;
+        outputNode.innerHTML = `<pre class="output-json" tabindex="0">${JSON.stringify(result.output, null, 2)}</pre>`;
       };
       /* Seed the same answers the playground starts with, so the output pane
          shows a committed document rather than a null transaction. */

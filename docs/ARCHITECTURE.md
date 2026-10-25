@@ -52,6 +52,8 @@ one cross-cutting concern, and depends only on the stages before it.
 | `i18n` | §12 | — | Text catalogue, ICU parsing, CLDR plural rules |
 | `a11y` | §13 | `ast` | Accessibility metadata and the error summary |
 | `render` | §15.2 | `ast` | Render intents |
+| `render-dom` | §15.3 | `a11y`, `ast`, `engine`, `render`, `validation` | The browser binding of the render intents |
+| `render-html` | §15.3 | `a11y`, `ast`, `engine`, `render`, `validation` | The server-side HTML binding of the render intents |
 | `runtime` | §11 | `ast`, `decimal`, `errors`, `evaluator`, `types` | Sources, actions, the offline queue |
 | `conformance` | §18 | `analyzer`, `ast`, `decimal`, `engine`, `errors`, `evaluator`, `lexer`, `parser`, `types` | The conformance suite and its runner |
 | `cli` | — | `analyzer`, `ast`, `conformance`, `engine`, `errors`, `lexer`, `parser`, `spec-lint`, `types` | Command-line entry point |

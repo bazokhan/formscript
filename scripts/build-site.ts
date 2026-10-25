@@ -7,6 +7,10 @@ import { readSuite, runSuite } from '@formscript/conformance';
 import { ERROR_CODES } from '@formscript/errors';
 import { BUILTIN_NAMES } from '@formscript/evaluator';
 import { propertiesFor } from '@formscript/property';
+import { Engine } from '@formscript/engine';
+import { tokenize } from '@formscript/lexer';
+import { parse } from '@formscript/parser';
+import { renderFormHtml } from '@formscript/render-html';
 import {
   type PackageInfo,
   type SpecEntry,
@@ -57,9 +61,12 @@ const counts = {
   rows: { '18.1': 0, '18.2': 0, '18.3': 0, '18.4': 0, '18.5': 0 },
 };
 const searchIndex: SearchEntry[] = [];
+/** The form the server-side renderer wrote, shown on the server-rendering page. */
+let serverForm = '';
 
 function fill(text: string): string {
   return text
+    .replace(/<!--server-form-->/g, serverForm)
     .replace(/\{\{packages\}\}/g, String(counts.packages))
     .replace(/\{\{tests\}\}/g, String(counts.tests))
     .replace(/\{\{testFiles\}\}/g, String(counts.testFiles))
@@ -135,7 +142,7 @@ marked.use({
 });
 
 function codeBlock(highlighted: string, language: string): string {
-  return `<div class="code-block"><div class="code-toolbar"><span class="code-lang">${escapeHtml(language)}</span><button type="button" class="copy-code" data-copy>Copy</button></div><pre><code class="hljs language-${escapeHtml(language)}">${highlighted}</code></pre></div>`;
+  return `<div class="code-block"><div class="code-toolbar"><span class="code-lang">${escapeHtml(language)}</span><button type="button" class="copy-code" data-copy>Copy</button></div><pre tabindex="0"><code class="hljs language-${escapeHtml(language)}">${highlighted}</code></pre></div>`;
 }
 
 /** Wraps highlighted <pre><code> blocks with a language label and copy button. */
@@ -325,7 +332,9 @@ function packageIndex(packages: readonly PackageInfo[]): Page {
           )
           .join('\n')}</div>`;
 
-  const markdown = `The reference implementation is {{packages}} packages, one concern each. The dependency
+  const markdown = `# The packages
+
+The reference implementation is {{packages}} packages, one concern each. The dependency
 direction is strictly downward, so every package can be read on its own.
 
 Each page carries the package's own documentation, the specification sections it
@@ -599,7 +608,7 @@ function examplesPage(examples: readonly Example[]): Page {
   <div class="studio-source">${codeBlock(highlighted, 'forms')}</div>
   <div class="studio-form">
     <div class="pane">
-      <h4>Live form</h4>
+      <h3>Live form</h3>
       <div class="body example-form" data-source-id="${example.id}"></div>
     </div>
   </div>
@@ -664,6 +673,7 @@ ${blocks}
 
 function playgroundPage(): Page {
   const body = `<div class="pg-app" id="playground">
+  <h1 class="sr-only">The FormScript playground</h1>
   <header class="pg-bar">
     <label class="pg-pick">
       <span>Example</span>
@@ -680,7 +690,7 @@ function playgroundPage(): Page {
     <section class="pg-col pg-source">
       <div class="pg-col-head">Source</div>
       <div id="editor" class="cm-host" aria-label="FormScript source"></div>
-      <textarea id="source" class="sr-only" spellcheck="false" aria-hidden="true"></textarea>
+      <textarea id="source" class="sr-only" spellcheck="false" aria-hidden="true" tabindex="-1"></textarea>
       <details class="assignments-panel">
         <summary>Seed assignments</summary>
         <p class="muted">One per line: <code>name=Ada</code>. The engine applies §5.16 coercions.</p>
@@ -690,21 +700,21 @@ applicant.annual_income=25000</textarea>
     </section>
     <section class="pg-col pg-live">
       <div class="pane">
-        <h4>Live form</h4>
+        <h2>Live form</h2>
         <div class="body" id="live-form"></div>
       </div>
     </section>
     <section class="pg-col pg-results">
       <div class="pane">
-        <h4>Document</h4>
+        <h2>Document</h2>
         <div class="body" id="diagnostics"></div>
       </div>
       <div class="pane">
-        <h4>Validation</h4>
+        <h2>Validation</h2>
         <div class="body" id="validation"><p class="muted">No validation messages yet.</p></div>
       </div>
       <div class="pane pane-grow">
-        <h4>Output</h4>
+        <h2>Output</h2>
         <div class="body" id="output"></div>
       </div>
     </section>
@@ -720,6 +730,28 @@ applicant.annual_income=25000</textarea>
     html: body,
     group: 'guide',
   };
+}
+
+/**
+ * The form the server-side renderer writes, shown on the server-rendering page.
+ *
+ * The build runs on the server, so the markup on that page is the markup a
+ * server produces: no browser took part in writing it.
+ */
+function renderServerForm(): string {
+  const source = readFileSync(join(SITE, 'examples', 'loan-application.forms'), 'utf8');
+  const lexed = tokenize(source, { file: 'loan-application.forms' });
+  const parsed = parse(lexed.tokens, { file: 'loan-application.forms' });
+  if (parsed.document === null) throw new Error('the loan application did not parse');
+  const engine = new Engine(parsed.document);
+  const html = renderFormHtml({
+    document: parsed.document,
+    engine,
+    method: 'get',
+    submitLabel: 'Put the answers in the address bar',
+    summaryTitle: 'The form still needs attention',
+  });
+  return `<div class="fs-demo">${html}</div>`;
 }
 
 function productHome(): Page {
@@ -762,7 +794,7 @@ the same values, the same validity, the same error codes and the same output.</p
 <p class="hero-panel-title">loan_application.forms</p>
 </div>
 <div class="code-block">
-<pre><code class="hljs language-forms">${heroSource}</code></pre>
+<pre tabindex="0"><code class="hljs language-forms">${heroSource}</code></pre>
 </div>
 <div class="hero-panel-foot">
 <span><b>One file</b></span>
@@ -779,9 +811,9 @@ the same values, the same validity, the same error codes and the same output.</p
 <h2>One document. Watch the guarantor leave.</h2>
 <p class="band-lead">Change the income. The live form, the output JSON, and a second evaluation of the same engine move together.</p>
 <div class="proof-grid" id="home-proof">
-  <div class="pane pane-dark"><h4>Document</h4><div class="body"><pre class="proof-source" id="proof-source"></pre></div></div>
-  <div class="pane pane-paper"><h4>Live form</h4><div class="body" id="proof-form"></div></div>
-  <div class="pane pane-out"><h4>Output</h4><div class="body" id="proof-output"></div></div>
+  <div class="pane pane-dark"><h3>Document</h3><div class="body"><pre class="proof-source" id="proof-source" tabindex="0"></pre></div></div>
+  <div class="pane pane-paper"><h3>Live form</h3><div class="body" id="proof-form"></div></div>
+  <div class="pane pane-out"><h3>Output</h3><div class="body" id="proof-output"></div></div>
 </div>
 <p class="band-foot">Second execution: the same TypeScript engine. Level 4 needs an independent runtime — not claimed yet.</p>
 </div>
@@ -1217,6 +1249,7 @@ function main(): void {
   counts.xformsZeroLoss = countZeroLossForms(ROOT, 'xforms');
   counts.corpusConverted = countConvertedForms(ROOT, 'fhir');
   counts.xformsConverted = countConvertedForms(ROOT, 'xforms');
+  serverForm = renderServerForm();
 
   const pages: Page[] = [];
   pages.push(productHome());
@@ -1237,6 +1270,10 @@ function main(): void {
     }
     if (name === 'conformance') {
       slug = '/reference/conformance/';
+      group = 'reference';
+    }
+    if (name === 'server-rendering') {
+      slug = '/reference/server-rendering/';
       group = 'reference';
     }
 

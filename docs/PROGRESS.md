@@ -759,5 +759,119 @@ twice — a mistake this cycle made, when the live form pane was given the id
   contribution) and the §19 migration tool are still unimplemented, and the
   runtime is not yet driven from the command line.
 
+## Cycle 8 — A form a server writes, and an accessibility sweep
+
+**Status:** complete.
+
+Two things were missing. A FormScript form could only be rendered by a browser,
+so a server that wanted to serve one had to ship a runtime to the person; and
+the site had never been measured against an accessibility standard, so nobody
+knew which of its pages a person using a keyboard or a screen reader could
+actually use.
+
+### The server-side binding
+
+`@formscript/render-html` is a new package: the server-side HTML binding of the
+render intents of §15.2. The specification says FormScript emits *intents, never
+markup*, and that "a renderer maps intents to platform widgets" — so a renderer
+is a host-side concern, and the reference implementation now ships two: one for
+the browser, one for a server.
+
+The obligations of §15.3 are the same ones the browser binding meets, because
+they are the specification's:
+
+- a labelled control for every active field, the label in a `<legend>` where the
+  control carries it
+- the field state exposed to the assistive technology — `aria-required`,
+  `aria-invalid`, `aria-describedby` pointing at the hint, the help and the
+  error message
+- no value rendered without its label
+- the `pending` source state shown, not trapped
+- the identity of a field preserved across re-renders, because the identity of a
+  control is the path the engine addresses the field by
+- a failed submit answered with the error summary of §13.4, every entry linking
+  to its field, and the same message written inline at the field
+
+`readPostedForm` reads a posted body against the model of the engine, so a
+checkbox that was not ticked still writes `false` and a multiple choice that
+chose nothing still writes an empty list. The buttons that change the shape of a
+repeat are submit buttons, not script: they post `__fs_repeat`, and the server
+calls `mutateRepeat`. A form served without JavaScript can still change the
+shape of a repeat.
+
+The choices the specification does not make — the path as the identity of a
+control, the six-option threshold, the hidden answer beside a toggle, the typed
+signature — are recorded in the package README, because they are this
+implementation's choices and not the language's.
+
+`npm run demo:server` serves the loan application at
+`http://127.0.0.1:4310/`. The page is written by the server; posting it back
+reads the body, runs the engine and writes the answer. The site page
+`/reference/server-rendering/` shows a form the *build* wrote, the same way a
+server would.
+
+### The accessibility sweep
+
+The sweep is `npm run a11y`: it serves the built site, drives a real Chrome
+over the DevTools Protocol, and runs axe-core against **every page in both the
+light and the dark theme** — the contrast failures differ per theme, so one
+theme is not evidence.
+
+The first sweep found a violation on **every one of the 46 pages**: 113 in
+total. Some were real defects, and one was a defect in the sweep itself.
+
+The sweep was measuring a CSS transition in flight. The theme attribute changes
+the background colour over 120 ms, and axe read the colour mid-animation — a
+button whose foreground had already changed but whose background had not. That
+is why the first report showed `#ffffff` on `#818cf8`, a pairing that appears
+nowhere in the stylesheet. The fix was in the tool: transitions and animations
+are switched off for the measurement, and the page settles for a frame before
+the rules that read colours run.
+
+The rest were real, and they were in the site's own colours:
+
+- the campaign cards mixed their accent with white at 85 % in the dark theme,
+  which lands at 3.74:1 on the card; 70 % passes for every campaign accent
+- a code surface is dark in *either* theme, but the light theme's highlight
+  colours were painted on it — the keyword colour was 1.97:1
+- the call-to-action band used the brand gradient, which is a light indigo in
+  the dark theme, under white text
+- the playground's panes were `h3` under an `h1`, a skipped level
+- the editor used CodeMirror's default highlight colours, which are made for a
+  white page, on a dark code surface
+
+After the fixes the sweep found 18 violations, all of them the light theme's
+comment colour at 4.43:1 against a 4.5:1 threshold, in the code blocks and the
+output pane. Darkening that one token to `#5f6d80` closed the last of them.
+
+**The sweep now reports 0 violations on all 48 pages, in both themes.**
+
+### Verification performed
+
+| Check | Command | Result |
+|---|---|---|
+| Specification consistency | `npm run verify:spec` | 0 errors, 0 warnings, 19 notes |
+| Build, source, test and script typecheck | `npm run typecheck` | exit 0 |
+| Lint | `npm run lint` | 0 findings |
+| Unit tests | `npx vitest run` | 1072 passed / 28 files |
+| Conformance suite | `npm run conformance` | 112 passed, 0 failed |
+| The site | `npm run build:site` | 47 pages; 1095 coverage checks passed |
+| Accessibility | `npm run a11y` | 0 violations on 48 pages, both themes |
+| The server-side form | a real server | a posted body is read, the payment is computed, the answer is written back |
+
+### Open obligations carried into Cycle 9
+
+- The examples gallery is still static. Each example links into the playground,
+  but the gallery itself does not execute.
+- Spec-8.7 puts a `state`'s name in the *form root scope* while every other
+  block declares in its enclosing scope. The implementation follows the text, so
+  a nested state is visible form-wide. Worth a look in a later revision.
+- Conformance level 4 is still not claimed: it needs two independent runtimes,
+  and there is one.
+- `npm audit` reports four advisories in `vitest` and `tinypool`. They are
+  development-time only, and the fix is a major upgrade of the test runner.
+- The site has no automated check that the *contrast* of a new colour passes;
+  the sweep catches it after the fact, not before.
+
 
 

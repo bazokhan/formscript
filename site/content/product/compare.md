@@ -71,15 +71,15 @@ FormScript is a synthesis, not a novelty claim. The product sentence is: **the r
 
 <div class="mk-points">
   <div class="mk-point">
-    <h3>Keep what you own</h3>
+    <h2>Keep what you own</h2>
     <p>React Hook Form, Zod and JSON Schema are good at what they do. FormScript removes the copy of the rule, not the tools.</p>
   </div>
   <div class="mk-point">
-    <h3>Not a novelty claim</h3>
+    <h2>Not a novelty claim</h2>
     <p>This is a synthesis of ideas that already exist, aimed at one gap: a rule that two runtimes can both read.</p>
   </div>
   <div class="mk-point">
-    <h3>Honest about level</h3>
+    <h2>Honest about level</h2>
     <p>Level 3 of 5 is claimed today. A second independent runtime is level 4, and it is not claimed yet.</p>
   </div>
 </div>

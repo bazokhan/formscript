@@ -94,7 +94,7 @@ housekeeping the specification still owes its reader.
 
 The numbers behind the claim, for anyone who wants to check them.
 
-| | |
+| What | How many |
 |---|---|
 | Packages | {{packages}} packages, one concern each, no cycles |
 | Specification statements | {{statements}}, all listed in [the reference](/reference/specification/) |

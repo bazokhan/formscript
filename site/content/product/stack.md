@@ -18,15 +18,15 @@ What a team can stop *duplicating* once both sides run a conforming runtime:
 
 <div class="mk-points">
   <div class="mk-point">
-    <h3>Fewer moving parts</h3>
+    <h2>Fewer moving parts</h2>
     <p>One document replaces the schema, the visibility layer, the calculated-field hooks and the label file.</p>
   </div>
   <div class="mk-point">
-    <h3>Your stack stays</h3>
+    <h2>Your stack stays</h2>
     <p>React, Vue, your design system, HTTP, auth and the database are all still yours. FormScript replaces the rule layer only.</p>
   </div>
   <div class="mk-point">
-    <h3>One opinionated format</h3>
+    <h2>One opinionated format</h2>
     <p>Render intents mean the document drives the screen, so the screen stops inventing its own validation rules.</p>
   </div>
 </div>

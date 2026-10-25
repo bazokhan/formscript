@@ -1,0 +1,35 @@
+{
+  "name": "@formscript/render-html",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The server-side HTML binding of FormScript render intents (specification §15.2, §15.3).",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "~5.7.2",
+    "vitest": "^3.0.5"
+  },
+  "dependencies": {
+    "@formscript/a11y": "0.1.0",
+    "@formscript/ast": "0.1.0",
+    "@formscript/engine": "0.1.0",
+    "@formscript/render": "0.1.0",
+    "@formscript/validation": "0.1.0"
+  }
+}

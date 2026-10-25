@@ -11,15 +11,15 @@ The eligibility rule is buried in three codebases. Support cannot tell which rul
 
 <div class="mk-points">
   <div class="mk-point">
-    <h3>The file is the evidence</h3>
+    <h2>The file is the evidence</h2>
     <p>Reviewers read the same document the engine runs. The rule is visible in the diff, not buried in three codebases.</p>
   </div>
   <div class="mk-point">
-    <h3>Stable codes</h3>
+    <h2>Stable codes</h2>
     <p>Diagnostics carry codes like <code>E-VAL-01</code>. Messages can be translated; the code never moves.</p>
   </div>
   <div class="mk-point">
-    <h3>Refuse, do not guess</h3>
+    <h2>Refuse, do not guess</h2>
     <p>A snapshot from an unimplemented version is rejected outright rather than restored halfway.</p>
   </div>
 </div>

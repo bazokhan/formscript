@@ -1,4 +1,4 @@
-import { StreamLanguage } from '/assets/editor-bundle.js';
+import { StreamLanguage, HighlightStyle, syntaxHighlighting, tags } from '/assets/editor-bundle.js';
 
 const keywords = new Set([
   'form',
@@ -70,4 +70,21 @@ export function formsLanguage() {
       return null;
     },
   });
+}
+
+// The editor reads on a dark code surface in either theme, so its colours are
+// the ones that read on a dark surface.
+const formsHighlightStyle = HighlightStyle.define([
+  { tag: tags.comment, color: '#8d9bb0', fontStyle: 'italic' },
+  { tag: tags.keyword, color: '#a5b4fc', fontWeight: '600' },
+  { tag: tags.string, color: '#5eead4' },
+  { tag: tags.number, color: '#fbbf24' },
+  { tag: tags.atom, color: '#38bdf8' },
+  { tag: tags.standard(tags.variableName), color: '#c4b5fd' },
+  { tag: tags.operator, color: '#d7e0ec' },
+  { tag: tags.variableName, color: '#d7e0ec' },
+]);
+
+export function formsHighlight() {
+  return syntaxHighlighting(formsHighlightStyle);
 }

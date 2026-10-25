@@ -11,15 +11,15 @@ The PDF or the email omits a field the API requires — or includes one the pers
 
 <div class="mk-points">
   <div class="mk-point">
-    <h3>Absent means absent</h3>
+    <h2>Absent means absent</h2>
     <p>A field the person was never asked about does not appear. No nulls to filter out downstream.</p>
   </div>
   <div class="mk-point">
-    <h3>Blank means blank</h3>
+    <h2>Blank means blank</h2>
     <p>An applicable field the person left empty is <code>null</code> — which is a real answer, not a missing one.</p>
   </div>
   <div class="mk-point">
-    <h3>Steps do not add levels</h3>
+    <h2>Steps do not add levels</h2>
     <p>Pages and sections are presentation. Moving a field from step one to step three does not change the JSON.</p>
   </div>
 </div>
