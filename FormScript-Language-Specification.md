@@ -46,6 +46,18 @@ normative text.
 
 ## Revision history
 
+### r20 — 2026-10-26
+
+The `include` directive had no semantics. The grammar had it, the parser read
+it, and nothing said what it did.
+
+| # | Change | Reason |
+|---|---|---|
+| 1 | §4: new §4.15 and Spec-4.47 – Spec-4.52 added at the end of §4 | Spec-4.2 said an `include` "names a file to be merged into the current document", which is not a definition. It did not say how the path is resolved, what is merged, where it is merged, what the alias does, what may be merged, or what happens when a document includes itself. Two implementations could have read the same sentence, merged different trees, and produced different output documents from the same pair of files — and a composition rule that two runtimes read differently is not a composition rule, it is a coincidence |
+| 2 | §14.3: new `E-REF-04` | a cycle between documents is neither a computed cycle (`E-CYCLE-01`, which is about the dependency graph of one document) nor a missing target (`E-REF-03`), and the code is the interface (Spec-18.3): a runtime that reported a document cycle as a missing file would send the reader looking for a file that is there |
+| 3 | §2.3: item 17 added to the static-error commitment | the list is normative and exhaustive for what must be caught before any evaluation, and a document that names a file which cannot be read cannot be evaluated at all |
+| 4 | §18: new §18.7 and Spec-18.5 | §18 is the minimum test surface a conforming implementation must pass, and the semantics of an include cannot be tested by a row that holds a single document: the file the row names has to exist for the row to mean anything |
+
 ### r19 — 2026-10-25
 
 The closing line of the document named a revision that had been overtaken eleven times.
@@ -438,6 +450,8 @@ evaluation, all errors in the following list:
 15. Fields that provably have no satisfiable value under their own type and
     constraints (§10.6, analysis tier A1, `E-SAT-01`)
 16. An unknown or unsupported `profile` (§5.6, `E-PROF-01`)
+17. Include targets that cannot be read, include cycles, and block forms that
+    may not be merged (§4.15, `E-REF-03`, `E-REF-04`, `E-BLOCK-01`)
 
 This list is normative and exhaustive for the "must be caught at compile time"
 claim. A runtime that defers any of these to evaluation time is non-conforming.
@@ -1266,6 +1280,84 @@ because the output document is compared byte for byte (Spec-15.6). A `date` or
 > Two implementations that follow this rule produce the same output document from
 > the same form, which is what Spec-15.6 asks of them.
 
+### 4.15 Including other documents
+
+A form is usually assembled from parts: an address, a household, a payment. The
+`include` directive names another document and merges it into the one that
+names it. §2.1 calls a document that may be included a **module**.
+
+```forms
+include "./address.forms"
+
+form loan version = "1.0" {
+  include "./guarantor.forms" as guarantor
+  field amount { type = number }
+}
+```
+
+**Spec-4.47 (resolution).** The path of an `include` is resolved relative to
+the directory of the document that names it. A runtime MUST report a target it
+cannot read as `E-REF-03`, naming the path it could not read, and MUST NOT
+merge a document it has not read.
+
+**Spec-4.48 (what is merged).** The named file MUST be a document: it MUST
+contain exactly one `form` definition (Spec-4.1). The **body** of that form —
+its statements — is merged into the body of the including form. The included
+form's name and version are not merged: they identify the module, not the form
+that includes it. The included document's `namespace` blocks and `import`
+directives are not merged either; they belong to the module's own document.
+
+**Spec-4.49 (where it is merged).** An `include` written before the `form`
+definition merges at the start of the form body. An `include` written inside
+the form body merges at that point in the body. The merged statements keep the
+order of the includes, and the including form's own statements follow them.
+
+**Spec-4.50 (the alias).** `include "path" as alias` merges the included
+statements into a `group` named `alias`. The names the module declares are
+then addressed as `alias.name`, and their paths are `alias.name` (Spec-6.20).
+`include "path"` merges them at the level of the statement that names them, so
+their names and their paths are unchanged.
+
+**Spec-4.51 (what may be merged).** Only entity blocks — `field`, `group`,
+`repeat`, `choice`, `section`, `page` (Spec-7.2) — and `text` blocks
+(Spec-12.1) may be merged. A statement of any other form in an included
+document is `E-BLOCK-01`. The entries of a merged `text` block join the
+including document's catalogue (Spec-12.3).
+
+**Spec-4.52 (the cycle).** A document that includes itself, directly or
+through other documents, is `E-REF-04`, reported with the path of the cycle.
+
+> **Rationale.** A form that is reused is reused in two ways: the same module
+> in several forms, and several modules in one form. The first is what a path
+> is for; the second is what this section is for.
+>
+> The merge happens on the tree rather than on the text, because a form is a
+> tree and two trees that are spliced textually are not two forms any more.
+> Everything downstream — the scope, the dependency graph, the output
+> projection, the render intents — reads the tree, so a module that is merged
+> is a module that the engine understands like any other part of the form.
+>
+> The alias is a `group` because a `group` already does the two things the
+> alias needs. It introduces a data level, so the module's fields have the
+> paths `alias.name` and are addressed that way from the including form; and
+> it opens a scope, so a reference the module makes to one of its own fields
+> resolves inside the group and keeps meaning what it meant in the module. A
+> module that reads its own fields therefore needs no rewriting, and a module
+> that reads a field of the including form still finds it, because resolution
+> walks outward from the current scope (Spec-6.20).
+>
+> The other block forms are excluded because they declare the *document*
+> rather than a part of it: the `output` block is the form's projection of
+> itself, a `relation` ties fields together, a `state` is a named capture,
+> and an `action` or a `source` is a call the host makes. Merging two of them
+> would give one document two output schemas or two relations over the same
+> fields, which is not a composition but a conflict. A module that needs a
+> cross-field rule of its own states it in the form that owns the data.
+>
+> The module's version is not merged because it is not the including form's
+> version. What a runtime does with a version it cannot implement is decided
+> by Spec-16.2, and a module that is included is part of the form that
+> includes it: the form's version is the version of the whole.
 
 ---
 
@@ -3675,7 +3767,8 @@ Every diagnostic a conforming implementation emits MUST use one of these codes.
 |---|---|---|
 | `E-REF-01` | undefined reference | includes suggestion via edit distance |
 | `E-REF-02` | duplicate declaration in scope | |
-| `E-REF-03` | include target not found | |
+| `E-REF-03` | include target not found | §4.15 |
+| `E-REF-04` | include cycle | §4.15 — reports the cycle's path |
 | `E-PROP-01` | unknown property | includes near-miss list |
 | `E-PROP-02` | property not valid for this entity | |
 | `E-PROP-07` | required property missing | `type`, `version` |
@@ -4685,6 +4778,33 @@ unresolvable output paths — require the static analyser of §2.3 and are not
 claimed by the reference parser. A conforming implementation MUST implement
 both halves.
 
+### 18.7 Multi-document cases
+
+Some rows need more than one document: an `include` names a file, and the file
+has to exist. Each row names a directory under `fixtures/includes/` in the
+repository that accompanies this specification, and states what an
+implementation must do with the document in it. The document that is loaded is
+the one named `main.forms`.
+
+| case | expected |
+|---|---|
+| `plain` | output key `street` |
+| `aliased` | output key `addr.line1` |
+| `missing` | rejected with `E-REF-03` |
+| `cycle` | rejected with `E-REF-04` |
+| `not-mergeable` | rejected with `E-BLOCK-01` |
+
+The expectations of this table have three forms:
+
+- `output key `path`` — the output document has that key. A dotted path names
+  a member of a nested object.
+- `output document is `json`` — the output document is exactly that JSON.
+- `rejected with `E-XXX-NN`` — the document is rejected with that code, and
+  that code is the first error reported (Spec-18.3).
+
+**Spec-18.5** A conforming implementation MUST pass the rows of §18.7 against
+the fixture directories published with this specification.
+
 ---
 
 ## 19. Migration from the legacy form format
@@ -4814,4 +4934,4 @@ analysis over unbounded collections (§6.6), and the keyword-resolution table
 
 ---
 
-*End of specification. FormScript 1.0.0, revision r19.*
+*End of specification. FormScript 1.0.0, revision r20.*
