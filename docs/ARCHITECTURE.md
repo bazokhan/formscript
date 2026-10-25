@@ -49,18 +49,20 @@ one cross-cutting concern, and depends only on the stages before it.
 | `analyzer` | §2.3, §9.4 | `ast`, `cost`, `errors`, `scope`, `types` | The static-error commitment |
 | `validation` | §10 | `ast`, `decimal`, `errors`, `evaluator`, `types` | Constraint evaluation, validity derivation |
 | `engine` | §9 | `ast`, `decimal`, `errors`, `evaluator`, `scope`, `types`, `validation` | Transactions, the dependency graph, output projection |
+| `property` | — | `analyzer`, `ast`, `decimal`, `engine`, `errors`, `evaluator`, `lexer`, `parser`, `types` | Property-based and metamorphic tests of the language (private, test-only) |
 | `i18n` | §12 | — | Text catalogue, ICU parsing, CLDR plural rules |
-| `a11y` | §13 | `ast` | Accessibility metadata and the error summary |
-| `render` | §15.2 | `ast` | Render intents |
+| `a11y` | §13 | `ast`, `types` | Accessibility metadata and the error summary |
+| `render` | §15.2 | `ast`, `types` | Render intents |
 | `render-dom` | §15.3 | `a11y`, `ast`, `engine`, `render`, `validation` | The browser binding of the render intents |
 | `render-html` | §15.3 | `a11y`, `ast`, `engine`, `render`, `validation` | The server-side HTML binding of the render intents |
 | `runtime` | §11 | `ast`, `decimal`, `errors`, `evaluator`, `types` | Sources, actions, the offline queue |
 | `conformance` | §18 | `analyzer`, `ast`, `decimal`, `engine`, `errors`, `evaluator`, `lexer`, `parser`, `types` | The conformance suite and its runner |
-| `cli` | — | `analyzer`, `ast`, `conformance`, `engine`, `errors`, `lexer`, `parser`, `spec-lint`, `types` | Command-line entry point |
+| `cli` | — | `a11y`, `analyzer`, `ast`, `conformance`, `engine`, `errors`, `evaluator`, `i18n`, `lexer`, `parser`, `runtime`, `spec-lint`, `types`, `validation` | Command-line entry point |
 
 Packages marked "—" have no workspace dependency. They are the leaves of the
 graph and can be read in isolation. The table is the `dependencies` field of
-each package's `package.json`, so it cannot drift from the build.
+each package's `package.json`, and `scripts/check-docs.ts` reads the table and
+compares it with that field, so it cannot drift from the build.
 
 ## Why these seams
 
@@ -140,9 +142,12 @@ until the earlier one is resolved.
 
 ```
 npm run verify:spec   # the specification is internally consistent
+npm run contrast      # the colour pairs of the site against WCAG AA
 npm run typecheck     # tsc -b over every package, then the test tree
+npm run tutorial      # every example in the tutorial analyses and runs
+npm run docs          # the repository's documents describe the repository
 npm test              # every package's tests
-npm run verify:all    # all three, in sequence
+npm run verify:all    # all of them, in sequence
 npm run conformance   # the §18 suite on its own
 npm run formscript    # the command line
 ```
@@ -166,6 +171,7 @@ from the repository:
 | Page | Generated from |
 |---|---|
 | the guide | the Markdown in `site/content` |
+| the tutorial | the Markdown in `site/content/tutorial`, one file per section |
 | a package's reference page | that package's README, plus the exported symbols extracted from its `src/` |
 | the packages index | every `packages/*/package.json` |
 | the specification | every normative statement of the specification file |
@@ -183,6 +189,16 @@ Two gates stand between the repository and the published site:
 symbol, every example and every normative statement is actually on a page.
 Both run inside `npm run build:site`, so the site cannot be built with a hole
 in it.
+
+A third gate stands in front of the *tutorial*, because a tutorial that shows
+code which does not compile is worse than no tutorial:
+`scripts/check-tutorial.ts` reads every example out of the course and puts it
+through the same lexer, parser and analyser the conformance suite uses. A
+complete document must analyse without an error and must run; a fragment must
+parse in the context of a form; and an example that is deliberately broken must
+produce exactly the code it says it produces. The output documents the pages
+show are checked too: a `json` block is compared with the output of the nearest
+complete document before it, given the answers the prose in between names.
 
 Two more gates stand in front of the merge. `scripts/check-contrast.ts` reads
 the theme tokens and the rules that paint the site, and checks the colour

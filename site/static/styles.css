@@ -507,6 +507,75 @@ main {
 .docs-main { min-width: 0; }
 .toc-h3 { padding-left: 0.7rem; }
 
+/* ---------- the tutorial ---------- */
+
+.tutorial-list a {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  gap: 0.3rem;
+  align-items: baseline;
+}
+.tutorial-num {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  text-align: right;
+  color: var(--text-faint);
+}
+.docs-sidebar a.active .tutorial-num { color: var(--brand); }
+.tutorial-label { min-width: 0; }
+.tutorial-index {
+  list-style: none;
+  margin: 1.6rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.tutorial-index a {
+  display: grid;
+  grid-template-columns: 2.1rem 1fr;
+  gap: 0.7rem;
+  align-items: baseline;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-decoration: none;
+  color: inherit;
+}
+.tutorial-index a:hover { border-color: var(--brand); box-shadow: var(--shadow-sm); }
+.tutorial-index-body { display: grid; gap: 0.15rem; min-width: 0; }
+.tutorial-index .tutorial-label { font-weight: 650; color: var(--text); }
+.tutorial-summary { color: var(--text-soft); font-size: 0.9rem; }
+.course-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 2.6rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--border);
+}
+.course-nav-link {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-decoration: none;
+  color: inherit;
+}
+.course-nav-link:hover { border-color: var(--brand); box-shadow: var(--shadow-sm); }
+.course-nav-link.next { text-align: right; }
+.course-nav-kind {
+  font-size: 0.68rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  font-weight: 700;
+}
+.course-nav-label { font-weight: 650; color: var(--text); }
+.course-nav-empty { display: block; }
+
 /* ---------- rail (examples page) ---------- */
 
 .rail-layout {
@@ -1642,6 +1711,8 @@ blockquote {
   th, td { padding: 0.5rem 0.55rem; }
   .band-hero { padding: 3.4rem 0 3.2rem; }
   .cta-band { padding: 2.2rem 1.5rem; }
+  .course-nav { grid-template-columns: 1fr; }
+  .course-nav-link.next { text-align: left; }
   .studio-head { flex-direction: column; gap: 0.5rem; }
   /* A table squeezed into a phone is unreadable; let it scroll instead. */
   .table-scroll table { min-width: 30rem; }

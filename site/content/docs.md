@@ -44,9 +44,9 @@ form loan_application version = "1.0" {
 ```
 
 <div class="cta">
-  <a class="button" href="/playground/">Open the playground</a>
+  <a class="button" href="/guide/tutorial/">Start the tutorial</a>
+  <a class="button ghost" href="/playground/">Open the playground</a>
   <a class="button ghost" href="/guide/language/">Read the language</a>
-  <a class="button ghost" href="/guide/examples/">See the examples</a>
 </div>
 
 ## What the specification says, and what follows from it
@@ -113,6 +113,7 @@ output document is the one §4.33 describes.
 
 ## Where to go next
 
+- **[The tutorial](/guide/tutorial/)** — seventeen short sections, from your first form to the whole language.
 - **[Getting started](/guide/getting-started/)** — install it, write a form, run it.
 - **[The language](/guide/language/)** — a guided tour, section by section.
 - **[Examples](/guide/examples/)** — complete documents you can run.

@@ -33,6 +33,8 @@ export interface Example {
 export interface FrontMatter {
   readonly title?: string;
   readonly description?: string;
+  /** The one line that says what the page is for. */
+  readonly summary?: string;
   /** The small line above the headline on a marketing page. */
   readonly kicker?: string;
   /** The standfirst under the headline. */
@@ -46,6 +48,7 @@ export interface FrontMatter {
 interface Meta {
   readonly title?: string;
   readonly description?: string;
+  readonly summary?: string;
   readonly kicker?: string;
   readonly lede?: string;
   readonly accent?: string;
@@ -69,6 +72,7 @@ function parseMeta(block: string): Meta {
   return {
     title: value('title'),
     description: value('description'),
+    summary: value('summary'),
     kicker: value('kicker'),
     lede: value('lede'),
     accent: value('accent'),

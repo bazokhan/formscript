@@ -26,9 +26,16 @@ None of these are “add a visual builder.” They are places a buyer will ask �
 
 4. **Level 4 evidence command.** `formscript level` already refuses to claim 4 with one runtime. When Kotlin exists, marketing will want a single command that runs Spec-15.6 on the loan fixture against two binaries. That is a conformance/tooling request, not a language change.
 
-5. **Nested `state` visibility (already in PROGRESS).** Spec-8.7 puts a state’s name in the form root. Marketing should not promise “state is local to a page” until that is decided.
+5. **Nested `state` visibility (decided in r17).** Spec-8.7 puts a state’s name in
+   the form root scope, and r17 says so in the text rather than in a footnote:
+   a `state` is visible form-wide wherever the block is written. Marketing may
+   say “the state of the form”, and must not say “state is local to a page”.
 
-6. **Homepage numbers vs reality.** Current site copy still says twenty packages and 718 tests while `@formscript/render-dom` exists and the test count has moved. That is a site-generation issue; it will undermine every **Now** claim if left stale. Track it here until the site agent fixes it — do not fight them in `site/`.
+6. **Homepage numbers vs reality (fixed).** The stale “twenty packages / 718
+   tests” copy is gone from the home page, and
+   `scripts/check-site-coverage.ts` now fails the build if a package count or a
+   test count comes back onto it. The numbers live on the conformance page,
+   where they are explained.
 
 ## Language work that would *not* help marketing
 

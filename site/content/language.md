@@ -8,6 +8,10 @@ description: A guided tour of FormScript — forms, types, expressions, constrai
 This is the whole language, in the order the specification introduces it. Each
 section links to the statement that binds it.
 
+If the language is new to you, the [tutorial](/guide/tutorial/) is the
+gentler route: the same ground, seventeen short sections at a time, with a
+runnable example on every page.
+
 ## A document
 
 ```forms
@@ -120,8 +124,8 @@ iif(age >= 18, "adult", "minor")
 `floor`, `round`, `min`, `max`, `avg`, `clamp`, `pmt`, `now`, `today`,
 `dateAdd`, `dateDiff`, `year`, `month`, `day`, `weekday`, `isBefore`,
 `isAfter`, `age`, `first`, `last`, `sort`, `unique`, `flatten`, `take`,
-`skip`, `minOf`, `maxOf`, `count`, `sum`, `filledFields`, `isActive`, `shadow`,
-`isOverridden`, `t`, `formatDate`, `formatMoney`, `coalesce`, `ifNull`,
+`skip`, `minOf`, `maxOf`, `count`, `sum`, `position`, `filledFields`, `isActive`,
+`shadow`, `isOverridden`, `t`, `formatDate`, `formatMoney`, `coalesce`, `ifNull`,
 `iif`, `orDefault`.
 
 Every one of them is implemented and the list is checked against §6.4 at build
@@ -151,14 +155,18 @@ field age {
     min = 0
     max = 130
     required
-    matches("^[0-9]+$")
+    pattern = "^[0-9]+$"
   }
 }
 ```
 
-The constraint kinds are `required`, `min`, `max`, `minLength`, `maxLength`,
-`pattern`, `email`, `phone`, `unique`, `custom` and `between`. A `custom`
-constraint carries its own message, and it may use a `display` value — a value
+The constraint kinds are `required`, `accepted`, `min`, `max`, `minLength`,
+`maxLength`, `pattern`, `email`, `phone`, `url`, `unique`, `in`, `notIn`,
+`multipleOf`, `equal`, `notEqual`, `cross` and `custom`. Every one of them may
+carry a `when` guard, and every one may be prefixed with `warn`, which makes
+a failure a warning rather than an error.
+
+A `custom` constraint carries its own message, and it may use a `display` value — a value
 that exists only to be shown to a person:
 
 ```forms
@@ -180,6 +188,50 @@ field guarantor_name {
 is absent from the output document, and does not block submission. The
 comparison is three-valued: if the condition is unknown, the entity is
 inapplicable — the answer is not yet known, so the question is not asked.
+
+A structural change to a repeat recomputes the applicability of every entity
+it holds (Spec-9.12), and a new element's guard is read **in that element** —
+with that element's own answers, not with the answers of the first row.
+
+## Names and paths
+
+A name is resolved in the lexical scope chain: the current block, then the
+blocks that enclose it, then the form root, then the environment. A **dotted
+path** names a field when the form has such a field, and is a member access on
+a value otherwise (Spec-6.20):
+
+```forms
+group address {
+  field street { type = string }
+}
+
+field label {
+  type = string
+  value = address.street
+}
+```
+
+`address.street` is the field `street` of the group `address`, so the value
+of the path is that field's own answer — not the group's composition as it
+stood when the group was last composed.
+
+## State
+
+```forms
+state draft {
+  currentPage = "applicant"
+  filled      = filledFields()
+}
+```
+
+A `state` block declares a named snapshot of runtime state — the supported
+way to write save-and-resume without a runtime-specific API. Its members are
+expressions, it declares no data model, and it never appears in the output.
+
+A `state` name is a declaration in the **form root scope**, wherever the
+block is written, and its members are resolved in the root scope too
+(Spec-8.7). A name that collides with another declaration of the root scope
+is `E-REF-02`, and so are two `state` blocks with the same name.
 
 ## Groups, repeats and choices
 

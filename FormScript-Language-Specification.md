@@ -46,6 +46,14 @@ normative text.
 
 ## Revision history
 
+### r19 — 2026-10-25
+
+The closing line of the document named a revision that had been overtaken eleven times.
+
+| # | Change | Reason |
+|---|---|---|
+| 1 | the closing line now names version 1.0.0 and revision r19 | the file ended with "*End of specification. FormScript.0-draft r7.*" while the text was at r18. A reader who opened the file was told they were reading r7 — eleven revisions of normative text behind the text actually in front of them — and the "0-draft" named a version that was never published. It was the one line in the file that could drift without anything noticing, because nothing checked it |
+
 ### r18 — 2026-10-25
 
 A gap found by writing an oracle: the expected outputs read out of the specification
@@ -4806,4 +4814,4 @@ analysis over unbounded collections (§6.6), and the keyword-resolution table
 
 ---
 
-*End of specification. FormScript.0-draft r7.*
+*End of specification. FormScript 1.0.0, revision r19.*

@@ -1,7 +1,7 @@
 # FormScript — Implementation Plan
 
 A phased plan for building a reference implementation of the FormScript Language
-Specification 1.0.0 (Draft r5 → r7) as a packages monorepo.
+Specification 1.0.0 (revision r19) as a packages monorepo.
 
 **Status:** the implementation, the conformance suite and the documentation
 website are complete and deployed — see [`PROGRESS.md`](./PROGRESS.md) for the
@@ -67,11 +67,13 @@ packages/
   formscript-a11y/         §13  Accessibility metadata generation
   formscript-render/       §15.2  Render-intent emission
   formscript-render-dom/   §15.2/§15.3  The DOM binding of render intents
+  formscript-render-html/  §15.2/§15.3  The server-side HTML binding of render intents
   formscript-profile/      §5.6  Profile pinning: decimal, Unicode, CLDR, cost thresholds
   formscript-runtime/      §11  Source/action execution, offline queue
   formscript-conformance/  §18  Machine-readable conformance suite + runner
   formscript-cli/            Command-line entry point
   formscript-spec-lint/      Static consistency checker for the specification itself
+  formscript-property/       Property-based and metamorphic tests of the language
 ```
 
 Dependency direction is strictly downward: `errors` ← `ast` ← `lexer`/`parser` ←
@@ -209,7 +211,10 @@ package imports upward, and no cycles are permitted.
 | Command | Checks |
 |---|---|
 | `npm run verify:spec` | The specification is internally consistent |
+| `npm run contrast` | The colour pairs of the site meet WCAG AA in both themes |
 | `npm run typecheck` | Every package **and every test file** type-checks under strict mode |
+| `npm run tutorial` | Every example in the tutorial analyses and runs |
+| `npm run docs` | The repository's own documents still describe the repository |
 | `npm test` | Every package's unit and integration tests pass |
 | `npm run conformance` | §18 rows pass against the reference implementation |
 | `npm run verify:all` | All of the above, in sequence |

@@ -34,7 +34,9 @@ import {
   layout,
   type Page,
   type SearchEntry,
+  type TutorialSection,
   docsSidebarHtml,
+  tutorialSidebarHtml,
   tocFromHtml,
   escapeHtml,
 } from './site-layout.js';
@@ -65,10 +67,16 @@ const counts = {
 const searchIndex: SearchEntry[] = [];
 /** The form the server-side renderer wrote, shown on the server-rendering page. */
 let serverForm = '';
+/** The list of the tutorial's sections, for the index page. */
+let tutorialSections = '';
+/** The address of the first section, for the index page. */
+let tutorialFirstUrl = '';
 
 function fill(text: string): string {
   return text
     .replace(/<!--server-form-->/g, serverForm)
+    .replace(/\{\{tutorialSections\}\}/g, tutorialSections)
+    .replace(/\{\{tutorialFirstUrl\}\}/g, tutorialFirstUrl)
     .replace(/\{\{packages\}\}/g, String(counts.packages))
     .replace(/\{\{tests\}\}/g, String(counts.tests))
     .replace(/\{\{testFiles\}\}/g, String(counts.testFiles))
@@ -89,7 +97,7 @@ function fill(text: string): string {
 
 hljs.registerLanguage('forms', () => ({
   name: 'FormScript',
-  aliases: ['formscript'],
+  aliases: ['formscript', 'forms-fragment', 'forms-invalid'],
   keywords: {
     keyword:
       'form field group repeat choice section page state action source namespace relation text include import when validate output const let if else for each in all any none sum map filter count min max now today',
@@ -1089,6 +1097,98 @@ function xformsCorpusPage(): Page {
   };
 }
 
+/** One section of the tutorial, as the content directory holds it. */
+interface TutorialSectionFile {
+  readonly number: string;
+  readonly slug: string;
+  readonly title: string;
+  readonly summary: string;
+  readonly description: string;
+  readonly html: string;
+}
+
+/**
+ * The tutorial: a course of numbered sections, read in order.
+ *
+ * The files are named `01-what-is-formscript.md`, so the order of the course is
+ * in the directory and the number of each section is in its name.
+ */
+function readTutorialSections(): readonly TutorialSectionFile[] {
+  const directory = join(SITE, 'content', 'tutorial');
+  if (!existsSync(directory)) return [];
+  const found: TutorialSectionFile[] = [];
+  for (const file of readdirSync(directory).sort()) {
+    if (!file.endsWith('.md') || file === 'index.md') continue;
+    const number = String(Number.parseInt(file.slice(0, 2), 10));
+    const name = file.replace(/^\d\d-/, '').replace(/\.md$/, '');
+    const front = readFrontMatter(readFileSync(join(directory, file), 'utf8'));
+    found.push({
+      number,
+      slug: `/guide/tutorial/${name}/`,
+      title: front.title ?? name,
+      summary: front.summary ?? front.description ?? '',
+      description: front.description ?? '',
+      html: fill(render(front.body)),
+    });
+  }
+  return found;
+}
+
+/** The pages of the tutorial: the index, and every section in order. */
+function tutorialPages(): readonly Page[] {
+  const sections = readTutorialSections();
+  if (sections.length === 0) return [];
+
+  const list: TutorialSection[] = sections.map((section) => ({
+    number: section.number,
+    href: section.slug,
+    label: section.title,
+    summary: section.summary,
+  }));
+
+  tutorialSections = `<ul class="tutorial-index">
+${list
+  .map(
+    (section) =>
+      `<li><a href="${section.href}"><span class="tutorial-num">${section.number}</span><span class="tutorial-index-body"><span class="tutorial-label">${escapeHtml(section.label)}</span><span class="tutorial-summary">${escapeHtml(section.summary)}</span></span></a></li>`,
+  )
+  .join('\n')}
+</ul>`;
+
+  const pages: Page[] = [];
+  const indexSource = readFileSync(join(SITE, 'content', 'tutorial', 'index.md'), 'utf8');
+  const indexFront = readFrontMatter(indexSource);
+  const first = sections[0];
+  tutorialFirstUrl = first?.slug ?? '';
+  pages.push({
+    slug: '/guide/tutorial/',
+    title: indexFront.title ?? 'The FormScript tutorial',
+    description: indexFront.description ?? '',
+    html: fill(render(indexFront.body)),
+    group: 'tutorial',
+    sidebar: tutorialSidebarHtml(list, '/guide/tutorial/'),
+    next: first === undefined ? undefined : { href: first.slug, label: first.title },
+  });
+
+  sections.forEach((section, index) => {
+    const previous = index > 0 ? sections[index - 1] : undefined;
+    const next = index + 1 < sections.length ? sections[index + 1] : undefined;
+    pages.push({
+      slug: section.slug,
+      title: `${section.number}. ${section.title}`,
+      description: section.description,
+      html: section.html,
+      group: 'tutorial',
+      sidebar: tutorialSidebarHtml(list, section.slug),
+      toc: tocFromHtml(section.html),
+      previous: previous === undefined ? undefined : { href: previous.slug, label: previous.title },
+      next: next === undefined ? undefined : { href: next.slug, label: next.title },
+    });
+  });
+
+  return pages;
+}
+
 function main(): void {
   rmSync(OUT, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
@@ -1170,6 +1270,7 @@ function main(): void {
   }
 
   pages.push(...readProductPages());
+  pages.push(...tutorialPages());
   pages.push(playgroundPage());
   pages.push(packageIndex(packages));
   pages.push(specPage(spec.entries));
@@ -1184,7 +1285,9 @@ function main(): void {
     const chrome =
       entry.group === 'product' || entry.slug === '/playground/'
         ? entry
-        : withDocsChrome(entry, packages);
+        : entry.sidebar !== undefined
+          ? { ...entry, toc: entry.toc ?? tocFromHtml(entry.html) }
+          : withDocsChrome(entry, packages);
     indexPage(chrome);
     writePage(chrome);
   }
