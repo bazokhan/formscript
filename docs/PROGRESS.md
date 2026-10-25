@@ -862,7 +862,8 @@ output pane. Darkening that one token to `#5f6d80` closed the last of them.
 ### Open obligations carried into Cycle 9
 
 - The examples gallery is still static. Each example links into the playground,
-  but the gallery itself does not execute.
+  but the gallery itself does not execute. *(Out of date when it was written: the
+  gallery renders each example live in the browser, as of Cycle 7c.)*
 - Spec-8.7 puts a `state`'s name in the *form root scope* while every other
   block declares in its enclosing scope. The implementation follows the text, so
   a nested state is visible form-wide. Worth a look in a later revision.
@@ -959,8 +960,9 @@ unchanged.
 
 ### Open obligations carried into Cycle 10
 
-- The examples gallery is still static. Each example links into the playground,
-  but the gallery itself does not execute.
+- The note carried from Cycle 8 that the examples gallery is static was out of
+  date: `site/static/examples-live.js` lexes, parses, analyses and renders every
+  example in the browser, and the live page mounts seven of them.
 - Spec-8.7 puts a `state`'s name in the *form root scope* while every other
   block declares in its enclosing scope. The implementation follows the text, so
   a nested state is visible form-wide. Worth a look in a later revision.
