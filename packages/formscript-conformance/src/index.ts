@@ -1,9 +1,18 @@
-export { extractSuite, parseEvaluationTable, parseRejectTable, readSuite, splitDocuments } from './spec.js';
+export {
+  extractSuite,
+  parseEvaluationTable,
+  parseMultiDocumentTable,
+  parseRejectTable,
+  readSuite,
+  splitDocuments,
+} from './spec.js';
 export type {
   ConformanceSuite,
   EvaluationBinding,
   EvaluationCase,
   EvaluationExpectation,
+  MultiDocumentCase,
+  MultiDocumentExpectation,
   MustParseCase,
   MustRejectCase,
 } from './spec.js';
@@ -13,3 +22,5 @@ export { literalValue, runEvaluationCase } from './evaluation.js';
 export type { EvaluationOutcome } from './evaluation.js';
 export { FLAGSHIP_ASSIGNMENTS, FLAGSHIP_OUTPUT_KEYS, flattenOutput, runFlagship } from './flagship.js';
 export type { FlagshipOutcome } from './flagship.js';
+export { runMultiDocumentCase } from './multi.js';
+export type { MultiDocumentOutcome } from './multi.js';

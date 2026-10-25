@@ -1,11 +1,15 @@
+import { dirname, join, resolve } from 'node:path';
+
 import { readSuite } from './spec.js';
 import { runSuite } from './runner.js';
 
 const DEFAULT_SPEC = 'FormScript-Language-Specification.md';
 
-const specPath = process.argv[2] ?? DEFAULT_SPEC;
+const specPath = resolve(process.argv[2] ?? DEFAULT_SPEC);
 const suite = readSuite(specPath);
-const report = runSuite(suite);
+// The §18.7 rows name directories of documents, and they live beside the
+// specification they belong to.
+const report = runSuite(suite, { fixtures: join(dirname(specPath), 'fixtures', 'includes') });
 
 for (const [section, totals] of Object.entries(report.totals)) {
   const status = totals.failed === 0 ? 'pass' : 'FAIL';

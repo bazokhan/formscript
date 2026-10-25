@@ -2,9 +2,16 @@ import { tokenize } from '@formscript/lexer';
 import { parse } from '@formscript/parser';
 import { analyze } from '@formscript/analyzer';
 import type { Diagnostic } from '@formscript/errors';
-import type { ConformanceSuite, EvaluationCase, MustParseCase, MustRejectCase } from './spec.js';
+import type {
+  ConformanceSuite,
+  EvaluationCase,
+  MultiDocumentCase,
+  MustParseCase,
+  MustRejectCase,
+} from './spec.js';
 import { runEvaluationCase, isPrimaryDiagnostic } from './evaluation.js';
 import { FLAGSHIP_ABSENT_KEYS, FLAGSHIP_OUTPUT, flattenOutput, runFlagship } from './flagship.js';
+import { runMultiDocumentCase } from './multi.js';
 
 export interface ConformanceFailure {
   readonly section: string;
@@ -263,8 +270,38 @@ function runUnreadable(
   return { passed: 0, failed };
 }
 
-/** Runs the suite of §18.1, §18.2, §18.3, §18.4 and §18.5. */
-export function runSuite(suite: ConformanceSuite): ConformanceReport {
+/** Runs the §18.7 rows: each of them names a directory of documents. */
+function runMultiDocument(
+  cases: readonly MultiDocumentCase[],
+  fixturesRoot: string | null,
+  failures: ConformanceFailure[],
+): { passed: number; failed: number } {
+  let passed = 0;
+  let failed = 0;
+
+  for (const testCase of cases) {
+    const outcome = runMultiDocumentCase(testCase, fixturesRoot);
+    if (outcome.passed) {
+      passed += 1;
+      continue;
+    }
+    failed += 1;
+    failures.push({
+      section: '18.7',
+      case: testCase.name,
+      expected: outcome.expected,
+      actual: outcome.actual,
+    });
+  }
+
+  return { passed, failed };
+}
+
+/** Runs the suite of §18.1, §18.2, §18.3, §18.4, §18.5 and §18.7. */
+export function runSuite(
+  suite: ConformanceSuite,
+  options: { readonly fixtures?: string | null } = {},
+): ConformanceReport {
   const failures: ConformanceFailure[] = [];
   const totals: Record<string, { passed: number; failed: number }> = {};
 
@@ -297,16 +334,26 @@ export function runSuite(suite: ConformanceSuite): ConformanceReport {
   const flagship = runFlagshipCase(suite.flagship, failures);
   totals['18.5'] = flagship;
 
+  const multiDocument = runMultiDocument(suite.multiDocument, options.fixtures ?? null, failures);
+  totals['18.7'] = multiDocument;
+
   const unreadableFailed = unreadable.failed;
 
   return {
-    passed: parse.passed + reject.passed + evaluation.passed + compile.passed + flagship.passed,
+    passed:
+      parse.passed +
+      reject.passed +
+      evaluation.passed +
+      compile.passed +
+      flagship.passed +
+      multiDocument.passed,
     failed:
       parse.failed +
       reject.failed +
       evaluation.failed +
       compile.failed +
       flagship.failed +
+      multiDocument.failed +
       unreadableFailed,
     failures,
     totals,

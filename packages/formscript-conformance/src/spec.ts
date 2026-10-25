@@ -50,6 +50,8 @@ export interface ConformanceSuite {
   readonly evaluation: readonly EvaluationCase[];
   /** The §17.2 flagship document. */
   readonly flagship: string | null;
+  /** The §18.7 rows, each of which needs more than one document. */
+  readonly multiDocument: readonly MultiDocumentCase[];
   /**
    * Rows the tables contain that the extractors could not read.
    *
@@ -58,6 +60,21 @@ export interface ConformanceSuite {
    * of these into a failure.
    */
   readonly unreadable: readonly UnreadableRow[];
+}
+
+/** What a §18.7 row expects of the documents it names. */
+export type MultiDocumentExpectation =
+  /** The output document has this key. */
+  | { readonly kind: 'output-key'; readonly path: string }
+  /** The output document is exactly this JSON. */
+  | { readonly kind: 'output-document'; readonly json: string }
+  /** The document is rejected with this code. */
+  | { readonly kind: 'rejected'; readonly code: string };
+
+export interface MultiDocumentCase {
+  /** The directory of the case, under the fixture root. */
+  readonly name: string;
+  readonly expectation: MultiDocumentExpectation;
 }
 
 export interface UnreadableRow {
@@ -242,11 +259,60 @@ function expectationOf(cell: string): EvaluationExpectation {
   return { kind: 'note', text: cell };
 }
 
+/** Reads the §18.7 table rows. */
+export function parseMultiDocumentTable(
+  body: string,
+): { readonly cases: readonly MultiDocumentCase[]; readonly unreadable: readonly string[] } {
+  const cases: MultiDocumentCase[] = [];
+  const unreadable: string[] = [];
+
+  for (const line of body.split(/\r?\n/)) {
+    if (!line.startsWith('|')) continue;
+    const cells = splitCells(line);
+    if (cells.length < 3) continue;
+
+    const nameCell = cells[1]?.trim() ?? '';
+    const expectedCell = cells[2]?.trim() ?? '';
+    if (!nameCell.startsWith('`')) continue;
+
+    const closing = nameCell.indexOf('`', 1);
+    if (closing === -1) {
+      unreadable.push(line);
+      continue;
+    }
+
+    const expectation = multiDocumentExpectation(expectedCell);
+    if (expectation === null) {
+      unreadable.push(line);
+      continue;
+    }
+
+    cases.push({ name: nameCell.slice(1, closing), expectation });
+  }
+
+  return { cases, unreadable };
+}
+
+/** Classifies the expected cell of a §18.7 row. */
+function multiDocumentExpectation(cell: string): MultiDocumentExpectation | null {
+  const rejected = /^rejected with `([EW]-[A-Z]+-\d+)`/.exec(cell);
+  if (rejected?.[1] !== undefined) return { kind: 'rejected', code: rejected[1] };
+
+  const key = /^output key `([^`]+)`/.exec(cell);
+  if (key?.[1] !== undefined) return { kind: 'output-key', path: key[1] };
+
+  const document = /^output document is `(.+)`$/.exec(cell);
+  if (document?.[1] !== undefined) return { kind: 'output-document', json: document[1] };
+
+  return null;
+}
+
 export function extractSuite(markdown: string): ConformanceSuite {
   const parseBody = sectionBody(markdown, '### 18.1 Must parse') ?? '';
   const rejectBody = sectionBody(markdown, '### 18.2 Must reject') ?? '';
   const compileBody = sectionBody(markdown, '### 18.4 Must compile') ?? '';
   const evaluationBody = sectionBody(markdown, '### 18.3 Evaluation semantics') ?? '';
+  const multiBody = sectionBody(markdown, '### 18.7 Multi-document cases') ?? '';
   const flagshipBody = sectionBody(markdown, '### 17.2 A loan application') ?? '';
 
   const parseBlock = FORMS_BLOCK.exec(parseBody)?.[1] ?? '';
@@ -255,10 +321,12 @@ export function extractSuite(markdown: string): ConformanceSuite {
 
   const reject = parseRejectTable(rejectBody);
   const evaluation = parseEvaluationTable(evaluationBody);
+  const multiDocument = parseMultiDocumentTable(multiBody);
 
   const unreadable: UnreadableRow[] = [
     ...reject.unreadable.map((row) => ({ section: '18.2', row })),
     ...evaluation.unreadable.map((row) => ({ section: '18.3', row })),
+    ...multiDocument.unreadable.map((row) => ({ section: '18.7', row })),
   ];
 
   return {
@@ -267,6 +335,7 @@ export function extractSuite(markdown: string): ConformanceSuite {
     mustCompile: splitDocuments(compileBlock).map((source) => ({ source })),
     evaluation: evaluation.cases,
     flagship: flagshipBlock,
+    multiDocument: multiDocument.cases,
     unreadable,
   };
 }

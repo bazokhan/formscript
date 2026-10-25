@@ -1,0 +1,3 @@
+form a version = "1.0" {
+  include "./b.forms"
+}

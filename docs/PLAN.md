@@ -55,6 +55,7 @@ packages/
   formscript-ast/          §4  Abstract syntax tree node definitions
   formscript-lexer/        §3  Lexical analysis: source text → tokens
   formscript-parser/       §4  Grammar: tokens → AST
+  formscript-loader/       §4.15  Include resolution: merging one document into another
   formscript-types/        §5  Type lattice, type references, coercion, absence, field state
   formscript-scope/        §3.4/§6.3/§6.11  Symbol table and lexical scoping
   formscript-decimal/      §5.6  Exact decimal128 arithmetic (round-half-even)

@@ -40,6 +40,7 @@ one cross-cutting concern, and depends only on the stages before it.
 | `ast` | §4 | — | Node definitions, spans, tree walking |
 | `lexer` | §3 | `errors`, `ast` | Source text → tokens |
 | `parser` | §4 | `errors`, `ast`, `lexer` | Tokens → AST |
+| `loader` | §4.15 | `ast`, `errors`, `lexer`, `parser` | Include resolution: the merge of one document into another |
 | `types` | §5 | `ast` | The type lattice, coercion, absence, field state |
 | `scope` | §6.3 | `ast`, `types` | The symbol table and lexical scoping |
 | `decimal` | §5.6 | — | Exact decimal128 arithmetic |
@@ -56,8 +57,8 @@ one cross-cutting concern, and depends only on the stages before it.
 | `render-dom` | §15.3 | `a11y`, `ast`, `engine`, `render`, `validation` | The browser binding of the render intents |
 | `render-html` | §15.3 | `a11y`, `ast`, `engine`, `render`, `validation` | The server-side HTML binding of the render intents |
 | `runtime` | §11 | `ast`, `decimal`, `errors`, `evaluator`, `types` | Sources, actions, the offline queue |
-| `conformance` | §18 | `analyzer`, `ast`, `decimal`, `engine`, `errors`, `evaluator`, `lexer`, `parser`, `types` | The conformance suite and its runner |
-| `cli` | — | `a11y`, `analyzer`, `ast`, `conformance`, `engine`, `errors`, `evaluator`, `i18n`, `lexer`, `parser`, `runtime`, `spec-lint`, `types`, `validation` | Command-line entry point |
+| `conformance` | §18 | `analyzer`, `ast`, `decimal`, `engine`, `errors`, `evaluator`, `lexer`, `loader`, `parser`, `types` | The conformance suite and its runner |
+| `cli` | — | `a11y`, `analyzer`, `ast`, `conformance`, `engine`, `errors`, `evaluator`, `i18n`, `lexer`, `loader`, `parser`, `runtime`, `spec-lint`, `types`, `validation` | Command-line entry point |
 
 Packages marked "—" have no workspace dependency. They are the leaves of the
 graph and can be read in isolation. The table is the `dependencies` field of

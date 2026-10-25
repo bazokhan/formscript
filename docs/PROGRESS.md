@@ -1612,3 +1612,94 @@ declaration reads.
   and the conformance package reads the specification for its rows. The two
   have to meet.
 
+---
+
+## Cycle 16 — The include directive, implemented
+
+### What was built
+
+`@formscript/loader`, a new package, and one line of the analyser.
+
+The loader takes a parsed document and returns a new one in which every
+included document has been merged in. The merge is a transformation of the
+tree, not of the text: the statements of an included document become
+statements of the including form, and an alias becomes a `group` around them.
+Everything downstream — the scope, the dependency graph, the output projection,
+the render intents — reads the tree, so a module that is merged is a module
+the engine understands like any other part of the form.
+
+The package reads no files itself. A `SourceResolver` says how a path becomes
+a canonical path and how a canonical path is read, so the merge can be driven
+by a file system, by a test, or by an editor holding its documents in memory.
+`@formscript/loader/node` provides the one over the file system.
+
+### What it reports
+
+| Code | When |
+|---|---|
+| `E-REF-03` | the target could not be read |
+| `E-REF-04` | the documents include each other in a cycle, reported with the path of the cycle |
+| `E-BLOCK-01` | the included document declares something that may not be merged |
+
+A document that did not parse stops the merge of that document, and the
+parser's own diagnostics are reported in their place.
+
+### The one line of the analyser
+
+A diagnostic inside a module has to name the module. The spans of the
+statements that came from an included document now carry the file they came
+from, and the analyser prefers a span's own file over the one it was given.
+Without it, an error in a module would be reported against the form that
+included it, at a line number that belonged to another file.
+
+### The rows
+
+§18.7's five rows run in the conformance suite, against the fixture
+directories under `fixtures/includes/`. They are directories of documents
+rather than documents, because an `include` names a file and the file has to
+exist for the row to mean anything:
+
+| Case | What it proves |
+|---|---|
+| `plain` | an included document's fields become the form's fields |
+| `aliased` | an aliased include becomes a group, and its fields have the paths `alias.name` |
+| `missing` | a target that cannot be read is `E-REF-03` |
+| `cycle` | two documents that include each other are `E-REF-04` |
+| `not-mergeable` | an `output` block in an included document is `E-BLOCK-01` |
+
+The suite is 117 rows now, and the loader has its own nine tests.
+
+### The command line
+
+`formscript lint`, `ast` and `run` resolve the includes before they analyse
+the document. A form whose fields come from another document is now a form
+the command line can read:
+
+```
+output: {"addr.street":"High Street","addr.city":"Cairo","addr.upper":"Cairo","amount":null}
+```
+
+The `addr.upper` value is the module's own field, computed from the module's
+other field, inside the group the alias made. Nothing had to be rewritten for
+it to keep meaning what it meant.
+
+### Verification performed
+
+| Check | Command | Result |
+|---|---|---|
+| Specification consistency | `npm run verify:spec` | 0 errors, 0 warnings, 17 notes |
+| Build, source, test and script typecheck | `npm run typecheck` | exit 0 |
+| Unit tests | `npx vitest run` | 1112 passed / 30 files |
+| Conformance suite | `npm run conformance` | 117 passed, 0 failed |
+| The level | `npm run formscript -- level` | level 4 met, with its evidence |
+
+### Open obligations carried into Cycle 17
+
+- The second runtime does not implement §4.15. The rows of §18.7 pass in one
+  implementation and in none of the others, which is not conformance.
+- The fixtures are still pinned at r19. They cannot move to r20 until both
+  runtimes pass the rows of §18.7.
+- The fixture directories are not published to the second runtime, and the
+  manifest lists only the JSON files. The rows need documents as well as
+  definitions.
+

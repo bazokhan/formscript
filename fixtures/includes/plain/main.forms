@@ -1,0 +1,4 @@
+form loan version = "1.0" {
+  include "./address.forms"
+  output { street: string, city: string }
+}

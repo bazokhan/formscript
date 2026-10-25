@@ -33,6 +33,7 @@
     "@formscript/evaluator": "0.1.0",
     "@formscript/i18n": "0.1.0",
     "@formscript/lexer": "0.1.0",
+    "@formscript/loader": "0.1.0",
     "@formscript/parser": "0.1.0",
     "@formscript/runtime": "0.1.0",
     "@formscript/spec-lint": "0.1.0",

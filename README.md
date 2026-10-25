@@ -88,6 +88,7 @@ output document of §4.33. See
 | `@formscript/ast` | §4 | Abstract syntax tree node definitions |
 | `@formscript/lexer` | §3 | Source text → tokens |
 | `@formscript/parser` | §4 | Tokens → AST |
+| `@formscript/loader` | §4.15 | Include resolution: merging one document into another |
 | `@formscript/types` | §5 | Type lattice, type references, absence, field state |
 | `@formscript/scope` | §3.4, §6.3 | Symbol table and lexical scoping |
 | `@formscript/decimal` | §5.6 | Exact decimal128 arithmetic |
