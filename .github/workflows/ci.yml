@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify the specification and the implementation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Build the workspace
+        run: npm run build
+      - name: The specification, the sources and the tests
+        run: npm run verify:all
+      - name: The conformance suite
+        run: npm run conformance
+      - name: The declared conformance level, and the evidence behind it
+        run: npm run formscript -- level
+
+  site:
+    name: Build the site and sweep it for accessibility
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - name: Build the site
+        run: npm run build:site
+      - name: Sweep every page for accessibility violations
+        run: npm run a11y
+
+  corpus:
+    name: The corpus report is generated from the documents
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - name: Regenerate the report
+        run: npm run corpus:report
+      - name: The committed report must be the one the documents produce
+        run: git diff --exit-code -- corpus/reports
