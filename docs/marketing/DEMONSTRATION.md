@@ -31,7 +31,7 @@ Marketing should not invent a different hero form. Adding fields for a campaign 
 |---|---|
 | Source in a highlighted block | The same source |
 | Playground: source + JSON output | Live HTML form + JSON output + second execution |
-| “312 statements, 718 tests” | The guarantor rule moving in three places |
+| “326 statements, 1072 tests” | The guarantor rule moving in three places |
 | Package API pages | Link from the demo, do not lead with them |
 
 The documentation website is a strong *reference* site and a quiet *product* site. Do not gut it. Put the demo on `/` (see [`PAGES.md`](./PAGES.md)).

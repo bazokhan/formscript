@@ -1,0 +1,2 @@
+# The fixtures carry the hashes of their own bytes, so they keep their endings.
+fixtures/*.json text eol=lf

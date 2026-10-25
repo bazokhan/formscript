@@ -46,6 +46,15 @@ normative text.
 
 ## Revision history
 
+### r16 — 2026-10-25
+
+A gap found by asking the same question of two runtimes: the specification never
+said what `typeOf` answers.
+
+| # | Change | Reason |
+|---|---|---|
+| 1 | §6: new Spec-6.56 added at the end of §6 | nothing said what `typeOf` returns, so two runtimes answered the same question differently: one called a duration literal a `duration` and the other called it a `string`, and one called the decimal `1.0` a `number` while the other called it an `integer`. The answer is the type of the **value**, which is the one thing the two runtimes can be made to agree on, and the error value propagates rather than being named |
+
 ### r15 — 2026-10-25
 
 Two gaps found by writing the engine tests of the second runtime: the dialect of
@@ -2245,6 +2254,28 @@ holds.
 > would also make a path into a `repeat` silently read one particular element —
 > the first — when the author wrote no index, and "the first row" is a question
 > only the author can answer.
+
+**Spec-6.56 (the type names `typeOf` returns).** `typeOf(x)` returns the name of
+the type of the **value** of `x`. The name MUST be one of `string`, `integer`,
+`number`, `boolean`, `array`, `object`, `date`, `null` or `inapplicable`. The
+name is the type of the value and not the type the document declares for it: a
+decimal whose value has no fractional part is an `integer`, and one whose value
+has a fractional part is a `number`. A literal has the type its value has, and
+a `date`, a `datetime` or a `duration` literal is its own source text, so the
+value of such a literal is a `string`; only a date or a datetime a runtime
+computed — a **moment** (Spec-4.46) — is a `date`. The error value propagates:
+`typeOf` of a value that failed is the error value and not a name.
+
+> **Rationale.** The names were not stated, so two runtimes answered the same
+> question differently: one called a duration literal a `duration` and the other
+> called it a `string`, and one called the decimal `1.0` a `number` while the
+> other called it an `integer`. The type of the **value** is the one answer both
+> runtimes can be made to agree on, because the type a document declares and the
+> type of the value in it are two different things: a `date` field holds the
+> text that was typed (Spec-4.46), and a decimal written as `1.0` is the integer
+> one. A literal is its own source text, so it is a `string` until a runtime
+> interprets it, and the error value is propagated as it is by the predicates
+> (Spec-6.28), because a failure is not a type.
 
 
 ---
