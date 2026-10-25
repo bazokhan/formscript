@@ -149,4 +149,10 @@ engine produced for the rest. A second corpus does the same for XForms.
   of this course.
 - [The specification](/reference/specification/) — the normative text.
 - [Conformance](/reference/conformance/) — what is checked, and how.
+- [Runtimes](/reference/runtimes/) — the three runtimes, and the instruments
+  that judge each of them.
+- [Renderers](/reference/renderers/) — the renderer contract, and the two that
+  exist.
+- [Integrations](/reference/integrations/) — what a host must supply around a
+  runtime, and what is wired up today.
 - [The examples](/guide/examples/) — complete documents you can run.

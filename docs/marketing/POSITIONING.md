@@ -33,7 +33,7 @@ A reference implementation of FormScript Language Specification 1.0.0, plus a do
 | Site | https://formscript.trugraph.io — playground runs the real engine |
 | Licence | Unpublished, all rights reserved |
 
-Level 4 needs two independent runtimes that agree for a fixed document and transaction script. There is one runtime here. The playground is that runtime compiled to JavaScript.
+Level 4 needs two independent runtimes that agree for a fixed document and transaction script. There are two now — the TypeScript reference implementation and a Kotlin one in its own repository — but the corpus that compares them carries the first implementation's own answers, so the instruments that could catch a shared misreading are the specification's own suite and the oracle. Level 4 is not claimed; the playground is that TypeScript compiled to JavaScript.
 
 ## Design goals (G1–G11)
 

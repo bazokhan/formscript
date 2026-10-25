@@ -22,9 +22,9 @@ None of these are “add a visual builder.” They are places a buyer will ask �
 
 2. **Confirmation / PDF / email as projections.** §1.2 names the printable document and the email. The spec specifies the output document, not those projections. A one-paragraph “conforming confirmation is a function of `$form.output`” would let cluster 2 stay honest without promising a PDF engine.
 
-3. **Host obligations for the demo.** Engine does not fetch sources or run actions; the host supplies status and values. That split is correct (Spec-11.1) and invisible on the current site. A “minimal host” appendix (transport, clock, store, `sourceValue` / `actionStatus`) would give the flagship demo a spec hook.
+3. **Host obligations for the demo.** Engine does not fetch sources or run actions; the host supplies status and values. That split is correct (Spec-11.1) and invisible on the current site. A “minimal host” appendix (transport, clock, store, `sourceValue` / `actionStatus`) would give the flagship demo a spec hook. **Now written up**: the site has an *Integrations* page that lists the host obligations and the parameter mapping, so the demo can point at it instead of restating it.
 
-4. **Level 4 evidence command.** `formscript level` already refuses to claim 4 with one runtime. When Kotlin exists, marketing will want a single command that runs Spec-15.6 on the loan fixture against two binaries. That is a conformance/tooling request, not a language change.
+4. **Level 4 evidence command.** `formscript level` already refuses to claim 4 with one runtime, and the Kotlin runtime now exists and is pinned to the same revision — it passes the §18 suite, the corpus and the oracle. What is still missing is a **single command** that runs Spec-15.6 on the loan fixture against two binaries: today the comparison lives inside the Kotlin test suite, and its corpus fixtures carry the first implementation's own answers. The command should read an **oracle-derived** corpus, not a differential one. That is a conformance/tooling request, not a language change.
 
 5. **Nested `state` visibility (decided in r17).** Spec-8.7 puts a state’s name in
    the form root scope, and r17 says so in the text rather than in a footnote:

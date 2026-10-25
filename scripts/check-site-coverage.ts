@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 import { BUILTIN_NAMES } from '@formscript/evaluator';
+import { RENDER_INTENT_KINDS } from '@formscript/render';
 
 import { readApiSurface, countTests, countTestFiles, readExamples, readPackages, readSpecMap } from './site-data.js';
 
@@ -137,6 +138,38 @@ if (packagesPage === null) {
 } else {
   for (const info of packages) {
     expect_(packagesPage.includes(info.name), `${info.name} is not on the packages index`);
+  }
+}
+
+/**
+ * The landscape pages — the runtimes, the renderers and the integrations —
+ * have to be there, reachable, and true.
+ *
+ * A page that lists what exists is a page that can rot, so the lists are read
+ * back out of the code: the renderers page has to name every intent the
+ * renderer package defines, and the pages have to be linked from the docs
+ * home, which is where a reader lands.
+ */
+const landscapePages = ['runtimes', 'renderers', 'integrations'] as const;
+const docsHome = page('docs/index.html');
+for (const name of landscapePages) {
+  const built = page(`reference/${name}/index.html`);
+  expect_(built !== null, `the reference/${name}/ page was not built`);
+  expect_(
+    docsHome !== null && docsHome.includes(`/reference/${name}/`),
+    `the docs home does not link to /reference/${name}/`,
+  );
+}
+
+const renderersPage = page('reference/renderers/index.html');
+if (renderersPage === null) {
+  problems.push('the renderers page is missing');
+} else {
+  for (const kind of RENDER_INTENT_KINDS) {
+    expect_(
+      renderersPage.includes(kind),
+      `the renderers page does not list the intent "${kind}"`,
+    );
   }
 }
 
