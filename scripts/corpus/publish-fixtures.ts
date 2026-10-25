@@ -293,6 +293,22 @@ function corpusFormFixture(
   };
 }
 
+/** Every document of a case directory, keyed by its path below the fixture root. */
+function documentsOf(directory: string, prefix: string): Record<string, string> {
+  if (!existsSync(directory)) return {};
+  const files: Record<string, string> = {};
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) {
+      Object.assign(files, documentsOf(path, `${prefix}/${entry.name}`));
+      continue;
+    }
+    if (!entry.name.endsWith('.forms')) continue;
+    files[`${prefix}/${entry.name}`] = readFileSync(path, 'utf8');
+  }
+  return files;
+}
+
 function main(): void {
   const spec = readFileSync(SPEC, 'utf8');
   const revision = specRevision(spec);
@@ -312,6 +328,30 @@ function main(): void {
     flagship: suite.flagship,
   };
   writeFileSync(join(OUT, 'conformance.json'), `${JSON.stringify(conformance, null, 2)}\n`, 'utf8');
+
+  // The §18.7 rows: the cases, and the documents each of them names. An
+  // include names a file, and the file has to exist for the row to mean
+  // anything, so these rows are directories of documents.
+  const includeCases = suite.multiDocument.map((testCase) => ({
+    name: testCase.name,
+    expectation: testCase.expectation,
+    files: documentsOf(join(ROOT, 'fixtures', 'includes', testCase.name), testCase.name),
+  }));
+  writeFileSync(
+    join(OUT, 'includes.json'),
+    `${JSON.stringify(
+      {
+        description:
+          'The §18.7 rows of the FormScript specification: the cases that need more than one document, ' +
+          'with the documents each of them names and what the implementation has to do with them.',
+        specRevision: revision,
+        cases: includeCases,
+      },
+      null,
+      2,
+    )}\n`,
+    'utf8',
+  );
 
   // The corpus: every converted form, with the output this implementation gives.
   const fixtures: CorpusFixture[] = [];

@@ -42,18 +42,23 @@ plane: the input of a form is text, and Spec-5.3 governs its coercion.
 
 ```ts
 const suite = readSuite('FormScript-Language-Specification.md');
-const report = runSuite(suite);
+const report = runSuite(suite, { fixtures: 'fixtures/includes' });
 
-report.passed;    // 101
+report.passed;    // 117
 report.failed;    // 0
-report.totals;    // { '18.1': { passed: 46, failed: 0 }, ... }
+report.totals;    // { '18.1': { passed: 50, failed: 0 }, ... }
 report.failures;  // one entry per failing row
 ```
 
+The `fixtures` option is where the §18.7 rows look for the directories of
+documents they name. A row that holds in one implementation and in none of the
+others is not conformance.
+
 Also exported: `extractSuite`, `parseEvaluationTable`, `parseRejectTable`,
-`splitDocuments`, `diagnose`, `reportedDiagnostics`, `literalValue`,
-`runEvaluationCase`, `runFlagship`, `flattenOutput`, `FLAGSHIP_ASSIGNMENTS`,
-`FLAGSHIP_OUTPUT`, `FLAGSHIP_ABSENT_KEYS` and `FLAGSHIP_OUTPUT_KEYS`.
+`parseMultiDocumentTable`, `splitDocuments`, `diagnose`, `reportedDiagnostics`,
+`literalValue`, `runEvaluationCase`, `runMultiDocumentCase`, `runFlagship`,
+`flattenOutput`, `FLAGSHIP_ASSIGNMENTS`, `FLAGSHIP_OUTPUT`,
+`FLAGSHIP_ABSENT_KEYS` and `FLAGSHIP_OUTPUT_KEYS`.
 
 ## Running it
 
