@@ -60,8 +60,33 @@ interface CorpusFixture {
   readonly sha256: string;
   /** The output document the engine produces for it. */
   readonly output: Record<string, unknown> | null;
+  /** The validity judgement of the empty run. */
+  readonly validity: CorpusValidity | null;
   /** The filled run: the assignments, and the output document they produce. */
   readonly filled: CorpusFilled | null;
+}
+
+/**
+ * The validity judgement of a run.
+ *
+ * Spec-15.6 asks two runtimes to agree on the validity states as well as on the
+ * output, so the judgement travels with the output. The values are the
+ * specification's own (Spec-5.2): `valid`, `invalid`, `pending` and
+ * `not_applicable`.
+ */
+interface CorpusValidity {
+  readonly valid: boolean;
+  readonly submittable: boolean;
+  readonly firstFailing: readonly string[] | null;
+  readonly fields: readonly CorpusFieldValidity[];
+}
+
+/** The judgement of one field. */
+interface CorpusFieldValidity {
+  readonly path: readonly string[];
+  readonly validity: string;
+  /** The violations of the field, by the code the specification names. */
+  readonly violations: readonly { readonly code: string; readonly kind: string }[];
 }
 
 /** An assignment of the filled run. */
@@ -74,6 +99,7 @@ interface CorpusAssignment {
 interface CorpusFilled {
   readonly assignments: CorpusAssignment[];
   readonly output: Record<string, unknown> | null;
+  readonly validity: CorpusValidity | null;
 }
 
 /** One converted form, with the errors this implementation reports for it. */
@@ -135,20 +161,50 @@ function sampleValue(type: TypeDescriptor | null): string | boolean | null {
   }
 }
 
+/**
+ * The validity judgement of a run: the form's, and every field's.
+ *
+ * Spec-15.6 asks two runtimes to agree on the validity states as well as on
+ * the output, so the judgement travels with the output. The values are the
+ * specification's own (Spec-5.2) and the violation codes are the catalogue's.
+ */
+function validityOf(engine: Engine): CorpusValidity {
+  const judgement = engine.validity;
+  return {
+    valid: judgement.valid,
+    submittable: judgement.submittable,
+    firstFailing: judgement.firstFailing,
+    fields: engine.fieldValidities().map((field) => ({
+      path: field.path,
+      validity: field.result.validity,
+      violations: field.result.violations.map((violation) => ({
+        code: violation.code,
+        kind: violation.kind,
+      })),
+    })),
+  };
+}
+
 /** The two runs of a converted form: the empty one, and the filled one. */
 function corpusRuns(
   source: string,
   path: string,
-): { output: Record<string, unknown> | null; filled: CorpusFilled | null } {
+): {
+  output: Record<string, unknown> | null;
+  validity: CorpusValidity | null;
+  filled: CorpusFilled | null;
+} {
   const lexed = tokenize(source, { file: path });
-  if (lexed.diagnostics.length > 0) return { output: null, filled: null };
+  if (lexed.diagnostics.length > 0) return { output: null, validity: null, filled: null };
   const parsed = parse(lexed.tokens, { file: path });
-  if (parsed.document === null) return { output: null, filled: null };
+  if (parsed.document === null) return { output: null, validity: null, filled: null };
   const analysis = analyze(parsed.document, { file: path });
-  if (!analysis.ok) return { output: null, filled: null };
+  if (!analysis.ok) return { output: null, validity: null, filled: null };
 
   const model = buildFormModel(parsed.document);
-  const output = new Engine(parsed.document).applyInput([]).output;
+  const emptyEngine = new Engine(parsed.document);
+  const output = emptyEngine.applyInput([]).output;
+  const validity = validityOf(emptyEngine);
 
   // Two elements in every repeat, so the repeat machinery is exercised.
   const engine = new Engine(parsed.document);
@@ -173,7 +229,11 @@ function corpusRuns(
   }
 
   const filled = engine.applyInput(assignments);
-  return { output, filled: { assignments, output: filled.output } };
+  return {
+    output,
+    validity,
+    filled: { assignments, output: filled.output, validity: validityOf(engine) },
+  };
 }
 
 /** The errors this implementation reports for a converted form. */
@@ -210,6 +270,7 @@ function corpusFixture(
     path: `${corpus}/forms/${corpus}/${document.id}.forms`,
     sha256: sha256(source),
     output: runs.output,
+    validity: runs.validity,
     filled: runs.filled,
   };
 }

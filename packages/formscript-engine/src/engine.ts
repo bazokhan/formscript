@@ -146,6 +146,8 @@ export class Engine {
     deferred: [],
   };
   private outputValue: Record<string, unknown> | null = null;
+  /** The judgement of every field, in document order (Spec-10.5). */
+  private fieldJudgements: FormFieldValidation[] = [];
   private readonly options: EngineOptions;
   /** The states being read, so a self-referential state yields the unknown value. */
   private readonly evaluatingStates = new Set<string>();
@@ -934,7 +936,18 @@ export class Engine {
       }
     }
 
+    this.fieldJudgements = fields;
     return judgeForm({ strict: this.model.strict, fields });
+  }
+
+  /**
+   * The judgement of every field, in document order.
+   *
+   * The form-level judgement is a summary; this is the detail behind it, and a
+   * renderer needs it to know which field to point at (Spec-15.4).
+   */
+  fieldValidities(): readonly FormFieldValidation[] {
+    return this.fieldJudgements;
   }
 
   private validationEnvironment(entity: FieldModel, index: number): ValidationEnvironment {
