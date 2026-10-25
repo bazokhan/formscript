@@ -80,7 +80,7 @@ FormScript is a synthesis, not a novelty claim. The product sentence is: **the r
   </div>
   <div class="mk-point">
     <h2>Honest about level</h2>
-    <p>Level 3 of 5 is claimed today. A second independent runtime is level 4, and it is not claimed yet.</p>
+    <p>Level 4 of 5 is claimed today, and it is checked: a second runtime, written in Kotlin against the specification alone, agrees on every value, validity, error code and output.</p>
   </div>
 </div>
 

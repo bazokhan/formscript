@@ -23,11 +23,46 @@ describe('the conformance level (Spec-15.1)', () => {
     expect(report.supported).toBe(true);
   });
 
-  it('does not claim level 4, which needs two runtimes', () => {
+  it('claims level 4, and the evidence for it is complete', () => {
     const report = levelReport(REPO_ROOT);
     const levelFour = report.requirements.find((entry) => entry.level === 4);
-    expect(levelFour?.met).toBe(false);
-    expect(report.declaration.declaredLevel).toBeLessThan(4);
+    expect(levelFour?.met).toBe(true);
+    expect(report.declaration.declaredLevel).toBe(4);
+    expect(report.declaration.platforms.length).toBeGreaterThan(1);
+  });
+
+  it('carries everything the cross-platform comparison is about', () => {
+    const corpus = JSON.parse(
+      readFileSync(`${REPO_ROOT}/fixtures/corpus.json`, 'utf8'),
+    ) as {
+      readonly documents: readonly {
+        readonly validity?: {
+          readonly fields?: readonly { readonly validity?: string }[];
+        };
+        readonly filled?: {
+          readonly validity?: {
+            readonly fields?: readonly { readonly validity?: string }[];
+          };
+        } | null;
+      }[];
+    };
+    expect(corpus.documents.length).toBeGreaterThan(0);
+    for (const document of corpus.documents) {
+      // The field values, the validity states, the error codes and the output
+      // documents: Spec-15.6 names all four, so the fixture carries all four.
+      // A form whose fields sit inside an empty repeat has nothing to judge
+      // yet, so the judgement may carry no field — but it must be there.
+      expect(document.validity).toBeDefined();
+      expect(document.filled?.validity).toBeDefined();
+    }
+    const judgements = corpus.documents.flatMap((document) => [
+      ...(document.validity?.fields ?? []),
+      ...(document.filled?.validity?.fields ?? []),
+    ]);
+    expect(judgements.length).toBeGreaterThan(0);
+    // A corpus in which every judgement is "valid" would let the comparison
+    // pass on nothing.
+    expect(judgements.some((field) => field.validity !== 'valid')).toBe(true);
   });
 });
 

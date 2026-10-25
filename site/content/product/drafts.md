@@ -43,7 +43,7 @@ form loan version = "1.0" {
 A phone that saved with income `8000` and a laptop that resumes it must agree the guarantor was never asked — and must not invent a blank `guarantor_name`.
 
 <div class="boundary">
-<strong>Boundary.</strong> Byte-stable restore across *two* runtimes is level 4 — not claimed until a second implementation agrees. There is no automatic migration between form revisions; the application binds a session to a file.
+<strong>Boundary.</strong> Byte-stable restore across *two* runtimes is level 4, and it is claimed — a second implementation agrees on every value, validity, error code and output. There is no automatic migration between form revisions; the application binds a session to a file.
 </div>
 
 <div class="cta">

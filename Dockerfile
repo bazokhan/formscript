@@ -18,6 +18,7 @@ COPY tsconfig.json tsconfig.base.json tsconfig.site.json tsconfig.scripts.json v
 COPY scripts/ ./scripts/
 COPY site/ ./site/
 COPY corpus/ ./corpus/
+COPY fixtures/manifest.json ./fixtures/manifest.json
 COPY conformance.json ./
 COPY FormScript-Language-Specification.md ./
 

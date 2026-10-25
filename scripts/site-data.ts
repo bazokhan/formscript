@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 
 export interface PackageInfo {
   readonly name: string;
@@ -417,6 +418,48 @@ export function countCorpusSources(root: string, corpus: 'fhir' | 'xforms'): num
 }
 
 /**
+ * The documents of the cross-platform corpus.
+ *
+ * This is the corpus a second runtime is compared against. The count comes
+ * from the conversion logs rather than from the fixture, because the fixture
+ * is not part of the image the site is built in, and a number that is only
+ * right in one of the two build contexts is a number that is wrong in the
+ * other.
+ */
+export function countCorpusDocuments(root: string): number {
+  return countConvertedForms(root, 'fhir') + countConvertedForms(root, 'xforms');
+}
+
+export interface FixturePin {
+  /** The revision of the specification the fixtures were taken from. */
+  readonly specRevision: number;
+  /** The SHA-256 of the specification at that revision. */
+  readonly specSha256: string;
+  /** The SHA-256 of the fixture manifest — the value a second runtime pins. */
+  readonly manifestSha256: string;
+}
+
+/**
+ * The pin a second runtime holds: the revision, the specification's hash and
+ * the manifest's hash.
+ *
+ * Every value is read out of the artefacts themselves, so the page cannot
+ * quote a hash that has moved on.
+ */
+export function readFixturePin(root: string): FixturePin {
+  const path = join(root, 'fixtures', 'manifest.json');
+  const empty: FixturePin = { specRevision: 0, specSha256: '', manifestSha256: '' };
+  if (!existsSync(path)) return empty;
+  const content = readFileSync(path);
+  const manifest = JSON.parse(content.toString('utf8')) as { specRevision?: number; specSha256?: string };
+  return {
+    specRevision: manifest.specRevision ?? 0,
+    specSha256: manifest.specSha256 ?? '',
+    manifestSha256: createHash('sha256').update(content).digest('hex'),
+  };
+}
+
+/**
  * The forms a corpus converted with nothing lost.
  *
  * This is the adoptability measurement: a form that lost something is a form
@@ -563,7 +606,7 @@ export const CAMPAIGNS: readonly Campaign[] = [
     kicker: 'Comparison',
     text: 'What React Hook Form, Zod, JSON Schema, SurveyJS and XForms still own — and which copy of the rule they do not remove.',
     accent: '#475569',
-    claims: ['React Hook Form still owns state', 'Zod still owns schemas', 'FormScript removes the copy of the rule', 'Level 4 is not claimed yet'],
+    claims: ['React Hook Form still owns state', 'Zod still owns schemas', 'FormScript removes the copy of the rule', 'Level 4 is claimed: two runtimes agree'],
   },
 ];
 

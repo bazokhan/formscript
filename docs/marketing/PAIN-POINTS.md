@@ -179,4 +179,4 @@ Do not build a consumer marketing site aimed at people filling forms. They are t
 
 **Proof:** The loan form. Change the income threshold. Watch the guarantor leave the JSON on every execution you show.
 
-**Honesty:** Conformance level 3. Level 4 when a second runtime agrees. Not claimed today.
+**Honesty:** Two runtimes, one specification, and the agreement between them is checked rather than promised.

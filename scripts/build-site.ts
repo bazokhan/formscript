@@ -26,6 +26,8 @@ import {
   readApiSurface,
   readExamples,
   readFrontMatter,
+  countCorpusDocuments,
+  readFixturePin,
   type ApiSymbol,
   type Example,
 } from './site-data.js';
@@ -71,6 +73,10 @@ const counts = {
   xformsZeroLoss: 0,
   corpusConverted: 0,
   xformsConverted: 0,
+  corpusDocuments: 0,
+  specRevision: 0,
+  specSha: '',
+  manifestSha: '',
   rows: { '18.1': 0, '18.2': 0, '18.3': 0, '18.4': 0, '18.5': 0 },
 };
 const searchIndex: SearchEntry[] = [];
@@ -101,6 +107,10 @@ function fill(text: string): string {
     .replace(/\{\{xformsZeroLoss\}\}/g, String(counts.xformsZeroLoss))
     .replace(/\{\{corpusConverted\}\}/g, String(counts.corpusConverted))
     .replace(/\{\{xformsConverted\}\}/g, String(counts.xformsConverted))
+    .replace(/\{\{corpusDocuments\}\}/g, String(counts.corpusDocuments))
+    .replace(/\{\{specRevision\}\}/g, String(counts.specRevision))
+    .replace(/\{\{specSha\}\}/g, counts.specSha)
+    .replace(/\{\{manifestSha\}\}/g, counts.manifestSha)
     .replace(/\{\{rows(18\.\d)\}\}/g, (_match, section: string) => String(counts.rows[section as keyof typeof counts.rows]));
 }
 
@@ -365,8 +375,9 @@ ${orphanHtml}
   return {
     slug: '/reference/packages/',
     title: 'The packages — FormScript reference',
-    description:
+    description: fill(
       'The {{packages}} packages of the FormScript reference implementation, with the specification sections each one implements.',
+    ),
     html: render(markdown),
     group: 'reference',
   };
@@ -715,7 +726,7 @@ the same values, the same validity, the same error codes and the same output.</p
   <div class="pane pane-paper"><h3>Live form</h3><div class="body" id="proof-form"></div></div>
   <div class="pane pane-out"><h3>Output</h3><div class="body" id="proof-output"></div></div>
 </div>
-<p class="band-foot">Second execution: the same TypeScript engine. Level 4 needs an independent runtime — not claimed yet.</p>
+<p class="band-foot">Second execution: the same TypeScript engine. The independent runtime is the Kotlin one — level 4 is claimed.</p>
 </div>
 </section>
 
@@ -1241,6 +1252,11 @@ function main(): void {
   counts.xformsZeroLoss = countZeroLossForms(ROOT, 'xforms');
   counts.corpusConverted = countConvertedForms(ROOT, 'fhir');
   counts.xformsConverted = countConvertedForms(ROOT, 'xforms');
+  counts.corpusDocuments = countCorpusDocuments(ROOT);
+  const pin = readFixturePin(ROOT);
+  counts.specRevision = pin.specRevision;
+  counts.specSha = pin.specSha256;
+  counts.manifestSha = pin.manifestSha256;
   serverForm = renderServerForm();
 
   const pages: Page[] = [];

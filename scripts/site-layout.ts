@@ -186,7 +186,7 @@ export function footerHtml(): string {
 <div class="footer-grid">
   <div>
     <p class="footer-brand">FormScript</p>
-    <p>The rule is the document. Two runtimes, one specification; level 3 is claimed, level 4 is not.</p>
+    <p>The rule is the document. Two runtimes, one specification; level 4 is claimed, and checked.</p>
   </div>
   <div>
     <p class="footer-label">Product</p>

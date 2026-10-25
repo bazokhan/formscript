@@ -103,8 +103,11 @@ The levels say how much of this a runtime has implemented:
 - **Level 3** — the whole of the language, including the parts this site
   documents at a glance: the remote data model, the action model, the
   accessibility contract.
+- **Level 4** — a second runtime, written against the specification alone,
+  produces the same values, the same validity, the same error codes and the
+  same output.
 
-The reference implementation declares **Level 3**, and the
+The reference implementation declares **Level 4**, and the
 [conformance page](/reference/conformance/) lists the evidence for each part
 of the claim.
 

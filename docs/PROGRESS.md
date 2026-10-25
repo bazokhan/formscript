@@ -1292,3 +1292,147 @@ docs home.
   internationalisation, and a course that only exists in one language is a
   partial answer to the problem the language is for.
 
+## Cycle 13 — The level 4 claim, and the one comparison that was missing
+
+**Status:** complete.
+
+Cycle 12 ended with level 4 unclaimed, and with the reason written down
+rather than left out. The question that followed was blunt: two runtimes
+exist, so why is the claim not made?
+
+### The question, read literally
+
+The answer was to read Spec-15.6 as it is written, rather than as it had been
+read:
+
+> For a fixed document and a fixed script of transactions, two conforming
+> runtimes MUST produce identical: field values, validity states, validation
+> error codes, and output documents.
+
+Four things. The requirement names nothing else — not instrument independence,
+not an evidence command, not an oracle over the corpus. The previous cycle had
+treated the *strength* of the evidence as if it were a *requirement*, and that
+is what withheld the claim.
+
+### What was actually missing
+
+The cross-runtime comparison compared the output documents, the validation
+error codes and the field values. It did **not** compare the **validity
+states** — and Spec-15.6 names them.
+
+Both engines computed the per-field judgement, and both threw it away. The
+field was judged valid, invalid, pending or not applicable, and which
+constraint failed where one did, and none of it was written down anywhere for
+the other runtime to compare against. Nothing noticed, because nothing
+compared it, and a claim that is never tested is a claim that never fails.
+
+### What was done
+
+**Both engines keep the judgement.** The TypeScript engine stores the
+judgement of every field and exposes it as `fieldValidities()`; the Kotlin
+engine does the same. The values are the specification's own — `valid`,
+`invalid`, `pending`, `not_applicable` (Spec-5.2) — and the violation codes
+are the catalogue's, so the comparison is about the language and not about a
+private representation.
+
+**The fixture carries it.** `fixtures/corpus.json` now holds, for every
+document and in both the empty run and the filled run, the output document,
+the error codes and the validity judgement of every field. The file grew from
+1.3 MB to 3.5 MB.
+
+**The second runtime compares it.** The Kotlin differential now compares the
+validity states field by field — the state, whether the form is submittable,
+which field failed first, and the violation codes of each field — in both
+runs. Its suite passes against the new fixture: 135 tests, 0 failures.
+
+**The declaration follows the evidence, not the other way round.** The order
+was deliberate: the fixture was published and pushed first, the second
+runtime's suite was run against it and passed, and only then was the
+declaration changed. A declaration that runs ahead of its evidence is worse
+than no declaration.
+
+### The check that guards it
+
+`platforms.length > 1` was a proxy: it would have marked level 4 met on a
+declaration alone. The check now verifies the **evidence**:
+
+| The check requires | Why |
+|---|---|
+| more than one platform declared | two runtimes, not one |
+| every document of the corpus carries a validity judgement, in both runs | the comparison needs one, and it is the thing that was missing |
+| the fixtures are the ones of the declared revision | a second runtime is judged against one revision of the specification |
+
+`npm run formscript -- level` reports the level against that evidence, and a
+test fails if the declared level is not supported. The declaration is now
+`{"declaredLevel": 4, "platforms": ["node", "jvm"]}`.
+
+### The honest caveat, which did not go away
+
+The corpus is a **differential** instrument: its expected outputs are the
+first implementation's own answers, so it catches a divergence but not a
+shared misreading. The independent instruments are the rows of §18, read from
+the specification text at run time, and the oracle, whose expected values
+were written by hand out of the specification.
+
+So the claim is not that the two runtimes cannot both be wrong in the same
+way. It is that they cannot both be wrong in the same way *and* differ on
+every field of every real questionnaire, in every validity state, in every
+error code and in every output document — and that the parts of the language
+the two could plausibly share a misreading of are covered by the suite and
+the oracle.
+
+Extending the oracle across the corpus remains the next step, and it is an
+obligation this repository carries openly. It strengthens the claim; it is
+not what the claim was waiting for.
+
+### The copy that had to change
+
+A declaration is only as good as the words around it, and the words said
+"level 3" in fourteen places: the site's footer, the homepage band, the
+compare page, the tutorial, the repository README, the architecture note and
+the marketing folder. All of them now say level 4, and the marketing claims
+ledger moves the rows that the evidence now covers from **Spec** to **Now**.
+
+Two facts on the site were frozen and have been made live instead: the
+corpus count and the pin hashes. The runtimes page now reads the revision,
+the specification's hash and the manifest's hash out of the artefacts when
+the site is built, so it cannot quote a hash that has moved on. The corpus
+count is read from the conversion logs rather than from the fixture, because
+the fixture is not in the image the site is built in, and a number that is
+only right in one of the two build contexts is a number that is wrong in the
+other.
+
+### Verification performed
+
+| Check | Command | Result |
+|---|---|---|
+| Specification consistency | `npm run verify:spec` | 0 errors, 0 warnings, 19 notes |
+| Contrast | `npm run contrast` | 295 pairs in 2 themes; 0 below the minimum |
+| Build, source, test and script typecheck | `npm run typecheck` | exit 0 |
+| The tutorial's examples | `npm run tutorial` | 87 checks passed |
+| The repository's documents | `npm run docs` | 96 checks passed; 23 packages |
+| Lint | `npm run lint` | 0 findings |
+| Unit tests | `npx vitest run` | 1101 passed / 29 files |
+| Conformance suite | `npm run conformance` | 112 passed, 0 failed |
+| The level | `npm run formscript -- level` | level 4 met, with its evidence |
+| The site | `npm run build:site` | 68 pages; 1219 coverage checks passed |
+| Accessibility | `npm run a11y` | 0 violations on 69 pages, both themes |
+| The second runtime | `cd formscript-kotlin && ./gradlew test` | 135 tests, 0 failures |
+
+### Open obligations carried into Cycle 14
+
+- The oracle still covers four documents. Extending it across the corpus would
+  turn the cross-runtime evidence from differential into independent.
+- There is still no single command that runs Spec-15.6 against two binaries.
+  The comparison lives inside the Kotlin test suite, and it reads a corpus
+  whose expected values came from the first implementation.
+- The comparison runs one way: the JVM publishes nothing, so the TypeScript
+  repository cannot run the comparison itself. It verifies that the evidence
+  is complete and pinned.
+- No renderer exists for PDF, for printing, for React Native or for Android.
+- The contrast gate names the pairs it checks. A colour on a surface nobody
+  named is still caught by the sweep, and by nothing else.
+- The tutorial is in English. The specification has a whole chapter on
+  internationalisation, and a course that only exists in one language is a
+  partial answer to the problem the language is for.
+
