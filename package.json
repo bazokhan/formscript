@@ -13,7 +13,7 @@
   "scripts": {
     "build": "tsc -b",
     "clean": "tsc -b --clean",
-    "typecheck": "tsc -b && tsc -p tsconfig.test.json && tsc -p tsconfig.scripts.json",
+    "typecheck": "tsc -b && tsc -p tsconfig.site.json && tsc -p tsconfig.test.json && tsc -p tsconfig.scripts.json",
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",

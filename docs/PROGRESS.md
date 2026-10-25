@@ -1,7 +1,7 @@
 # FormScript — Implementation Progress
 
 
-**Published specification: 1.0.0** (revision r19). The specification's own
+**Published specification: 1.0.0** (revision r20). The specification's own
 revision history records every change to its normative text; the rows below are
 the build log of the work that made it.
 
@@ -1435,4 +1435,180 @@ other.
 - The tutorial is in English. The specification has a whole chapter on
   internationalisation, and a course that only exists in one language is a
   partial answer to the problem the language is for.
+
+---
+
+## Cycle 14 — The CI, and the gate that failed on a clean checkout
+
+### What was not there
+
+The repository had no CI. Every gate — the specification check, the contrast
+sweep, the type-check, the tutorial, the documents, the lint, the tests, the
+conformance suite, the site build, the accessibility sweep, the corpus report
+— ran on one machine, by hand, by whoever remembered. A change could be pushed
+without any of them running, and the only evidence that they had ever passed
+was somebody's memory.
+
+### What was added
+
+`.github/workflows/ci.yml`, with three jobs.
+
+| Job | What it runs | What it protects |
+|---|---|---|
+| `verify` | `npm run build`, then `npm run verify:all`, then `npm run conformance`, then `npm run formscript -- level` | the specification's consistency, the sources, the tests, and the declaration's own evidence |
+| `site` | `npm run build`, then `npm run build:site`, then `npm run a11y` | the site builds, and every page on it is free of accessibility violations |
+| `corpus` | `npm run corpus:report`, then `git diff --exit-code -- corpus/reports` | the committed report is the one the documents produce |
+
+The last one is the interesting one. The corpus report is a document about
+other documents, and it had never been compared with anything.
+
+### What the first run found
+
+Two things, and both of them were true before the workflow existed.
+
+**The type-check failed on a clean checkout.** `scripts/check-browser-bundle.ts`
+imports the site's compiled bundle, and that bundle is produced by
+`tsc -p tsconfig.site.json` — which nothing in the type-check chain ran. On
+this machine it passed, because the site had been built here. On the runner it
+failed with `Cannot find module '../site/build/js/formscript-lexer/src/index.js'`.
+The fix is in `package.json`: the type-check builds the site's JavaScript
+before it checks the scripts, so the chain produces what it depends on.
+
+**The corpus report was stale.** The committed report said the
+`sirb-nonmedical-event` questionnaire produced 41 output keys. The engine
+produces 27, and the fixture the two runtimes are compared against says 27.
+The report had not been regenerated when the output projection gained its
+rule, and nothing had ever compared it with anything. The fixture was current,
+so the cross-runtime evidence was never wrong; the report was a number that
+had rotted silently.
+
+### Verification performed
+
+| Check | Command | Result |
+|---|---|---|
+| Specification consistency | `npm run verify:spec` | 0 errors, 0 warnings, 17 notes |
+| Build, source, test and script typecheck | `npm run typecheck` | exit 0 |
+| Unit tests | `npx vitest run` | 1100 passed / 29 files |
+| Conformance suite | `npm run conformance` | 112 passed, 0 failed |
+| The corpus report | `npm run corpus:report` | 69 documents, 4624 gaps (274 lossy) |
+| The CI | `gh run view 40242103521` | the `site` and `corpus` jobs passed; the `verify` job found the type-check defect and failed |
+
+### Open obligations carried into Cycle 15
+
+- The `corpus` job is a gate on a report, and the report is still written by
+  hand into the prose of `docs/marketing/`. The numbers in the marketing
+  documents are not yet generated from the artefacts.
+- The second runtime is not in this workflow. Its suite runs in its own
+  repository, and the two are pinned to each other by three hashes and a
+  commit that a human has to move.
+- The `verify` job runs the specification's own consistency check. It does not
+  yet run the multi-document rows, because the specification has none.
+
+---
+
+## Cycle 15 — What an `include` does
+
+### What was wrong
+
+The `include` directive had no semantics.
+
+The grammar had it. The parser read it, and kept it in the document's
+directives. The analyser skipped it, deliberately: `case 'include': break;`.
+Nothing else in the repository mentioned it. A file named by an `include` was
+never opened.
+
+This matters more than a missing feature, because the specification already
+said what it did. Spec-4.2 read:
+
+> An `include` directive names a file to be merged into the current FormScript
+> document at the point of inclusion.
+
+That is a sentence, not a definition. It does not say how the path is
+resolved, what is merged, where it is merged, what the alias does, what may
+be merged, or what happens when a document includes itself. Two
+implementations could have read it, merged different trees, and produced
+different output documents from the same pair of files. And §2.1 already
+called a document that may be included a **module**, which is the word for the
+thing this project is missing.
+
+The directive was in the language, in the parser, and in the conformance
+suite's "must parse" rows, and it meant nothing.
+
+### What the specification now says
+
+§4.15 is new, with six statements, and it says the things the sentence left
+out.
+
+| Statement | What it settles |
+|---|---|
+| Spec-4.47 | the path is resolved relative to the directory of the document that names it; a target that cannot be read is `E-REF-03` |
+| Spec-4.48 | the named file is a document with one form; its **body** is merged; its name, version, namespaces and imports are not |
+| Spec-4.49 | an include before the form merges at the start of the body; an include inside the body merges at that point; the order is the order of the includes |
+| Spec-4.50 | `as alias` merges into a `group` named `alias`, so the names are addressed as `alias.name` and their paths are `alias.name` |
+| Spec-4.51 | only entity blocks and `text` blocks may be merged; anything else is `E-BLOCK-01` |
+| Spec-4.52 | a document that includes itself, directly or through others, is `E-REF-04`, reported with the cycle's path |
+
+Two of those decisions are worth stating here, because they are the ones a
+reader will question.
+
+**The alias is a `group`.** A group already does the two things the alias
+needs. It introduces a data level, so the module's fields have the paths
+`alias.name` and the including form addresses them that way; and it opens a
+scope, so a reference the module makes to one of its own fields resolves
+inside the group and keeps meaning what it meant in the module. A module that
+reads its own fields therefore needs no rewriting, and a module that reads a
+field of the including form still finds it, because resolution walks outward
+from the current scope (Spec-6.20).
+
+**The other block forms are excluded.** The `output` block is the form's
+projection of itself, a `relation` ties fields together, a `state` is a named
+capture, an `action` or a `source` is a call the host makes. Merging two of
+them would give one document two output schemas, or two relations over the
+same fields. That is not a composition; it is a conflict.
+
+### What it does not do yet
+
+The specification is at r20 and the implementation is not. The parser still
+recognises the directive and the analyser still skips it, because that is
+Cycle 16's work.
+
+The state is stated rather than hidden: the fixtures are pinned at r19, the
+text is at r20, and `conformance.json` says so in the note the level
+declaration reads.
+
+### The other things this cycle changed
+
+- `E-REF-04` is in the catalogue, and the generated catalogue follows it.
+- §2.3's static-error commitment, which is normative and exhaustive, has its
+  seventeenth item: an include that names a file which cannot be read cannot
+  be evaluated at all.
+- §18.7 is new. §18 is the minimum test surface, and the semantics of an
+  include cannot be tested by a row that holds one document — the file the row
+  names has to exist for the row to mean anything. The rows name fixture
+  directories and say what must happen: a merged field, an aliased field, a
+  missing target, a cycle, and a block that may not be merged.
+- The oracle was moved to r20 and re-verified against it. It covers the
+  statements the change did not touch, and the test proves the values still
+  hold.
+
+### Verification performed
+
+| Check | Command | Result |
+|---|---|---|
+| Specification consistency | `npm run verify:spec` | 0 errors, 0 warnings, 17 notes |
+| The oracle against r20 | `npx vitest run packages/formscript-engine/test/oracle.test.ts` | 17 passed |
+| Build, source, test and script typecheck | `npm run typecheck` | exit 0 |
+| Unit tests | `npx vitest run` | 1100 passed / 29 files |
+| Conformance suite | `npm run conformance` | 112 passed, 0 failed |
+
+### Open obligations carried into Cycle 16
+
+- Nothing implements §4.15 yet. The merge, the alias group, the cycle and the
+  missing target are specified and absent.
+- The fixtures are pinned at r19 while the text is at r20. Both runtimes have
+  to implement §4.15 before either can be re-pinned, because §18.7's rows have
+  to pass in both.
+- The multi-document rows of §18.7 need a runner that can read a directory,
+  and the conformance package reads the specification for its rows. The two
+  have to meet.
 

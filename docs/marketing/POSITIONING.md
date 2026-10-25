@@ -26,7 +26,7 @@ A reference implementation of FormScript Language Specification 1.0.0, plus a do
 
 | What | How much |
 |---|---|
-| Specification | 326 numbered statements, linted to 0 errors |
+| Specification | 333 numbered statements, linted to 0 errors |
 | Packages | 23 (including `@formscript/render-dom` and `@formscript/render-html`), one concern each |
 | Conformance | Level **4** of §15.1, checked not asserted |
 | Suite | 112 executed rows, all five sections of §18 |
