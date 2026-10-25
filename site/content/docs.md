@@ -74,10 +74,12 @@ Two examples:
 A form is a **form block**. It holds **fields**, **groups**, **repeats**,
 **choices**, **sections** and **pages**. A field declares a **type** —
 `string`, `number`, `integer`, `boolean`, `date`, `datetime`, `duration`,
-`enum`, `array`, `object` — and may declare a `value`, a `default`, a `label`,
-constraints under `validate`, and a guard under `when`. A `section` and a
-`page` are presentation only: they introduce neither a scope nor a data
-level, so a field inside `section address` is addressed as `address`.
+`enum`, `array`, `object`, and, for the answers that are documents rather than
+values, `file`, `signature`, `location` and `geo` — and may declare a `value`, a
+`default`, a `label`, constraints under `validate`, and a guard under `when`. A
+`section` and a `page` are presentation only: they introduce neither a scope
+nor a data level, so a field inside `section address` is addressed as
+`address`.
 
 Expressions are total. There is no `undefined` and no exception: an operation
 that cannot succeed returns the **error value**, and a field that has never
@@ -119,3 +121,6 @@ output document is the one §4.33 describes.
 - **[Examples](/guide/examples/)** — complete documents you can run.
 - **[The packages](/reference/packages/)** — every package, its API and the statements it implements.
 - **[Conformance](/reference/conformance/)** — the level declaration, and what is checked.
+- **[Runtimes](/reference/runtimes/)** — the three runtimes, and the instruments that judge them.
+- **[Renderers](/reference/renderers/)** — the renderer contract, and the two that exist.
+- **[Integrations](/reference/integrations/)** — what a host must supply, and what is wired up today.

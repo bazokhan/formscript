@@ -29,9 +29,28 @@ actually contains. A test fails if the declared level is not supported.
 
 Level 4 needs two independent runtimes that produce identical field values,
 validity states, validation error codes and output documents for a fixed
-document and a fixed script of transactions (Spec-15.6). This repository holds
-one runtime, so the level is not claimed. That is the honest position: a claim
-of level 4 that cannot be checked is worse than no claim.
+document and a fixed script of transactions (Spec-15.6).
+
+A second runtime **does** exist — a Kotlin implementation, in its own
+repository, pinned to the same revision of this specification — and it passes
+the §18 suite, the corpus and the oracle. So the level is not claimed for two
+reasons, and both are worth stating plainly.
+
+The declaration is **per implementation**. `conformance.json` declares
+`platforms: ["node"]`, and the check marks level 4 met only when there is more
+than one. This repository holds one runtime on one platform; the Kotlin
+repository holds another, and declares no level either. Neither may claim for
+itself what the other would have to prove.
+
+Most of the cross-runtime evidence is **differential**. The corpus is 232 real
+forms, and its expected outputs are this implementation's own answers, so it
+catches a divergence but not a shared misreading. The independent instruments
+are the 112 rows of §18 — read from the specification text — and the four
+documents of the oracle, whose expected values were written by hand out of the
+specification. Extending the oracle across the corpus is the next step.
+
+An unbacked claim of level 4 would be worse than no claim at all.
+[The runtimes](/reference/runtimes/) page says which instrument is worth what.
 
 ## The suite of §18
 
@@ -154,9 +173,6 @@ is missing:
 - The **engine** does not execute `action` blocks, and does not fetch
   `source` blocks — those belong to §11 and to the runtime, which implements
   them. A field that reads a source sees `null` in the engine.
-- The `optionsFrom` **option set** is modelled in the dependency graph but not
-  materialised.
-- `state` blocks are parsed but are not exposed to expressions.
 - The §18.2 runner checks that the expected code is the **first** error reported
   for the row (Spec-18.2), not merely one of the codes. It does not require the
   row to yield exactly one code: the `options`/`optionsFrom` row reports

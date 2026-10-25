@@ -59,6 +59,9 @@ const DOCS_SIDEBAR: readonly { readonly title: string; readonly items: readonly 
       { href: '/reference/packages/', label: 'The packages' },
       { href: '/reference/specification/', label: 'The specification' },
       { href: '/reference/conformance/', label: 'Conformance' },
+      { href: '/reference/runtimes/', label: 'Runtimes' },
+      { href: '/reference/renderers/', label: 'Renderers' },
+      { href: '/reference/integrations/', label: 'Integrations' },
       { href: '/reference/corpus/', label: 'The corpus' },
       { href: '/reference/corpus/xforms/', label: 'The corpus: XForms' },
     ],
@@ -183,7 +186,7 @@ export function footerHtml(): string {
 <div class="footer-grid">
   <div>
     <p class="footer-brand">FormScript</p>
-    <p>The rule is the document. One runtime today; a second is not claimed.</p>
+    <p>The rule is the document. Two runtimes, one specification; level 3 is claimed, level 4 is not.</p>
   </div>
   <div>
     <p class="footer-label">Product</p>
@@ -199,8 +202,10 @@ export function footerHtml(): string {
     <a href="/guide/examples/">Examples</a>
     <a href="/reference/specification/">Specification 1.0</a>
     <a href="/reference/conformance/">Conformance</a>
+    <a href="/reference/runtimes/">Runtimes</a>
+    <a href="/reference/renderers/">Renderers</a>
+    <a href="/reference/integrations/">Integrations</a>
     <a href="/reference/corpus/">The corpus</a>
-    <a href="/reference/corpus/xforms/">The corpus: XForms</a>
   </div>
   <div>
     <p class="footer-label">Problems</p>

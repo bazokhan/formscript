@@ -39,9 +39,12 @@ field tags      { type = array of string }
 field address   { type = object { street: string, city: string } }
 ```
 
-Ten types, and no implicit conversions beyond the four that §5.3 names
-explicitly. There is no "truthy" coercion and no silent string-to-number
-conversion: `age + "x"` is a type error, not a surprise.
+There are **fourteen** types. The example above shows nine of the ten ordinary
+ones; the other is `datetime`, and the remaining four hold documents rather
+than values — `file`, `signature`, `location` and `geo`. And there are no
+implicit conversions beyond the four that §5.3 names explicitly. There is no
+"truthy" coercion and no silent string-to-number conversion: `age + "x"` is a
+type error, not a surprise.
 
 **`integer` is not `number`.** An `integer` is a signed 64-bit whole number; a
 `number` is a decimal128. `1 + 1` is an integer; `1 + 1.0` is a number, and
@@ -300,6 +303,9 @@ computes them, and the page below is the real output of the real code for the
 document above:
 
 {{RENDER_TABLE}}
+
+[The renderers page](/reference/renderers/) sets out the contract a renderer
+owes, and names the two that exist.
 
 ## The error catalogue
 

@@ -85,6 +85,13 @@ The packages are:
 | `@formscript/render-dom` | renders intents into a DOM |
 | `@formscript/render-html` | renders intents into HTML |
 
+There is no renderer for PDF, for printing, for React Native or for Android.
+Writing one is a bounded job — compute the intents, map each to a widget, and
+honour the obligations — and it changes neither the language nor the runtime.
+[What a renderer owes](/reference/renderers/) sets out the contract, and
+[server rendering](/reference/server-rendering/) is one of the two answers to it
+that exist.
+
 ## The conformance levels
 
 The levels say how much of this a runtime has implemented:

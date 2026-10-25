@@ -1189,4 +1189,106 @@ specification again.
   internationalisation, and a course that only exists in one language is a
   partial answer to the problem the language is for.
 
+## Cycle 12 — The landscape: what runs, what renders, what connects
+
+**Status:** complete.
+
+Cycle 11 asked whether the documents described the repository. They did. It did
+not ask whether the site told a reader **what exists**, and that turned out to
+be a different question with a different answer: nowhere on the site was there
+a list of the runtimes, of the renderers, or of the things a FormScript form
+integrates with. A reader who asked "what can I actually run this in?" had to
+assemble the answer out of four places and infer the rest.
+
+### What was already wrong
+
+The gap was not only a gap. Four claims were false or stale, and each was
+checked against the code rather than against a memory of it.
+
+| Where | It said | The truth |
+|---|---|---|
+| `site/content/conformance.md` | the `optionsFrom` option set is "modelled in the dependency graph but not materialised" | it **is** materialised — `choiceSetOf` returns the options of the source, and a test asserts it |
+| `site/content/conformance.md` | "`state` blocks are parsed but are not exposed to expressions" | a state member reads in an expression: `draft.currentPage` evaluated to `"applicant"` in the output document |
+| `site/content/conformance.md` | "This repository holds one runtime, so the level is not claimed" | true of *this* repository, and true — but it read as "no second runtime exists", which the site never said anywhere |
+| the site's footer | "One runtime today; a second is not claimed" | two runtimes exist |
+| `site/content/docs.md`, `site/content/language.md` | the language has **ten** types | the lattice of Spec-5.1 has **fourteen** |
+| `docs/marketing/RUNTIME.md` | "This repository has one runtime", and "Highest-value next runtime: Kotlin" | the Kotlin runtime exists, in its own repository, pinned to r19 |
+
+### The three pages
+
+| Page | What it answers |
+|---|---|
+| [`/reference/runtimes/`](/reference/runtimes/) | the three runtimes — the TypeScript reference, the browser bundle, the Kotlin runtime — and which instrument is worth what |
+| [`/reference/renderers/`](/reference/renderers/) | the renderer contract: the fourteen intents, the obligations of Spec-15.4 and Spec-15.5, the two renderers that exist and what does not |
+| [`/reference/integrations/`](/reference/integrations/) | the host obligations — transport, clock, store, the status of a source and an action — and what is wired up today |
+
+They are in the docs sidebar, in the footer, and on the docs home, and the
+tutorial's last two sections point at them.
+
+### The instruments, and which of them is worth what
+
+The runtimes page says plainly what the cross-runtime evidence is made of,
+because that is the question behind "why not level 4?":
+
+| Instrument | Independent of the reference implementation? |
+|---|---|
+| The §18 suite — 112 rows read from the specification text at run time | **Yes** |
+| The oracle — documents whose expected outputs were written by hand out of the specification | **Yes** |
+| The corpus — 232 real forms, empty run and filled run | **No.** Its expected outputs are the reference implementation's own answers, so it catches a divergence but not a shared misreading |
+| The property suite — 11 properties | **Partly** |
+
+So the honest claim is not "one runtime" and it is not "two runtimes, level 4".
+It is: *two independent implementations exist and they agree on everything
+measurable; the instruments that could catch a shared misreading are the
+specification's own suite and the oracle.*
+
+### Level 4
+
+Still not claimed, and now for the reasons stated on the page itself rather
+than by omission:
+
+1. **The declaration is per implementation.** `conformance.json` declares
+   `platforms: ["node"]`, and the check marks level 4 met only when there is
+   more than one. Each repository holds one runtime and each declares no level.
+   Neither may claim for itself what the other would have to prove.
+2. **Most of the cross-runtime evidence is differential.** Extending the oracle
+   across the corpus is the step that would change this, and it is an
+   obligation this repository carries openly.
+
+### The new check
+
+The renderers page lists every intent, so the site coverage gate reads the
+list back out of the code: `RENDER_INTENT_KINDS` is compared against the
+built page, and a new intent that nobody documented fails the build. The
+three landscape pages are also required to be built and to be linked from the
+docs home.
+
+### Verification performed
+
+| Check | Command | Result |
+|---|---|---|
+| Specification consistency | `npm run verify:spec` | 0 errors, 0 warnings, 19 notes |
+| Contrast | `npm run contrast` | 295 pairs in 2 themes; 0 below the minimum |
+| Build, source, test and script typecheck | `npm run typecheck` | exit 0 |
+| The tutorial's examples | `npm run tutorial` | 87 checks passed |
+| The repository's documents | `npm run docs` | 96 checks passed; 23 packages |
+| Lint | `npm run lint` | 0 findings |
+| Unit tests | `npx vitest run` | 1099 passed / 29 files |
+| Conformance suite | `npm run conformance` | 112 passed, 0 failed |
+| The site | `npm run build:site` | 68 pages; 1219 coverage checks passed |
+| Accessibility | `npm run a11y` | 0 violations on 69 pages, both themes |
+
+### Open obligations carried into Cycle 13
+
+- The oracle covers four documents. Until it covers the corpus, the cross-runtime
+  evidence is mostly differential, and level 4 cannot honestly be claimed.
+- There is still no single command that runs Spec-15.6 against two binaries.
+  The comparison lives inside the Kotlin test suite, and it reads a corpus
+  whose expected values came from the first implementation.
+- No renderer exists for PDF, for printing, for React Native or for Android.
+- The contrast gate names the pairs it checks. A colour on a surface nobody
+  named is still caught by the sweep, and by nothing else.
+- The tutorial is in English. The specification has a whole chapter on
+  internationalisation, and a course that only exists in one language is a
+  partial answer to the problem the language is for.
 

@@ -34,7 +34,7 @@ Iterate here. Do not treat these files as a source of truth for the specificatio
 ## Canonical evidence (do not restated as stronger)
 
 - Conformance level **3** of §15.1, in `conformance.json`. Level 4 is not claimed.
-- One runtime in this repository (`platforms: ["node"]`). The playground is that runtime compiled to the browser, not a second implementation.
+- One runtime in this repository (`platforms: ["node"]`). The playground is that runtime compiled to the browser, not a second implementation. A second implementation — Kotlin — is in `bazokhan/formscript-kotlin`, pinned to the same revision; it is not declared by this repository and does not claim a level either.
 - §18 suite executed: 112 rows across all five sections.
 - Licence: unpublished, all rights reserved. Packages are `"private": true`.
 - Site: https://formscript.trugraph.io

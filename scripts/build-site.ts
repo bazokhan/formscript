@@ -46,6 +46,15 @@ const SITE = join(ROOT, 'site');
 const OUT = join(SITE, 'dist');
 const CANONICAL = 'https://formscript.trugraph.io';
 
+/** The pages that live under /reference/ rather than /guide/. */
+const REFERENCE_SLUGS: Readonly<Record<string, string>> = {
+  conformance: '/reference/conformance/',
+  integrations: '/reference/integrations/',
+  renderers: '/reference/renderers/',
+  runtimes: '/reference/runtimes/',
+  'server-rendering': '/reference/server-rendering/',
+};
+
 const counts = {
   packages: 0,
   tests: 0,
@@ -1251,12 +1260,9 @@ function main(): void {
       slug = '/docs/';
       group = 'guide';
     }
-    if (name === 'conformance') {
-      slug = '/reference/conformance/';
-      group = 'reference';
-    }
-    if (name === 'server-rendering') {
-      slug = '/reference/server-rendering/';
+    const reference = REFERENCE_SLUGS[name];
+    if (reference !== undefined) {
+      slug = reference;
       group = 'reference';
     }
 
