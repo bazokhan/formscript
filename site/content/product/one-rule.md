@@ -13,15 +13,15 @@ The same eligibility rule means something different on web, mobile, and the API.
 
 <div class="mk-points">
   <div class="mk-point">
-    <h3>One schema, two runtimes</h3>
+    <h2>One schema, two runtimes</h2>
     <p>The browser and the server read the same file. There is no second DTO to keep quietly in step.</p>
   </div>
   <div class="mk-point">
-    <h3>One error dictionary</h3>
+    <h2>One error dictionary</h2>
     <p><code>E-VAL-01</code> means the same thing in the console, in the API response and in the support ticket.</p>
   </div>
   <div class="mk-point">
-    <h3>One place to change it</h3>
+    <h2>One place to change it</h2>
     <p>When the rule changes, the diff is one file — and the reviewer sees the rule, not a spread of conditionals.</p>
   </div>
 </div>

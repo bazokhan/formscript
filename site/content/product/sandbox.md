@@ -11,15 +11,15 @@ You cannot let tenants upload form logic because a general language is a securit
 
 <div class="mk-points">
   <div class="mk-point">
-    <h3>Total and pure</h3>
+    <h2>Total and pure</h2>
     <p>No I/O, no loops, no hidden state. An expression either returns a value or fails to compile.</p>
   </div>
   <div class="mk-point">
-    <h3>Cost you can budget</h3>
+    <h2>Cost you can budget</h2>
     <p>Every expression carries a static cost bound, so a document cannot become a denial of service.</p>
   </div>
   <div class="mk-point">
-    <h3>Unknown means failed</h3>
+    <h2>Unknown means failed</h2>
     <p>Unknown features and namespaces fail the build. Extensions are namespaced and versioned — no silent downgrade.</p>
   </div>
 </div>

@@ -11,15 +11,15 @@ They start on the phone and finish on a laptop, and the in-progress answers have
 
 <div class="mk-points">
   <div class="mk-point">
-    <h3>Specified JSON</h3>
+    <h2>Specified JSON</h2>
     <p>Content, touched, applicability, overrides, page, document version and profile — a shape, not a blob.</p>
   </div>
   <div class="mk-point">
-    <h3>Restore recomputes validity</h3>
+    <h2>Restore recomputes validity</h2>
     <p>Resuming a draft re-evaluates the rules against the restored answers instead of trusting stored state.</p>
   </div>
   <div class="mk-point">
-    <h3>Your edit survives</h3>
+    <h2>Your edit survives</h2>
     <p>An overridable suggested value keeps the person’s edit rather than overwriting it with the default.</p>
   </div>
 </div>

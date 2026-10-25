@@ -143,7 +143,7 @@ function report(result, submitted = false) {
     return;
   }
   const node = element('output');
-  if (node) node.innerHTML = `<pre class="output-json">${highlightJson(result.output)}</pre>`;
+  if (node) node.innerHTML = `<pre class="output-json" tabindex="0">${highlightJson(result.output)}</pre>`;
 }
 
 /** Puts the parsed document into the live form pane. */

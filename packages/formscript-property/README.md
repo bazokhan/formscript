@@ -12,7 +12,7 @@ language cannot *do*.
 
 ## What is here
 
-| | |
+| File | What it holds |
 |---|---|
 | `src/tables.ts` | the truth tables of Spec-6.12, read out of the specification |
 | `src/generators.ts` | the generators: expressions, documents, operands |

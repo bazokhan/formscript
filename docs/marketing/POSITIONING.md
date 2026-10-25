@@ -24,12 +24,12 @@ The rule currently lives in the web app, the phone, the API, and the PDF. They d
 
 A reference implementation of FormScript Language Specification 1.0.0, plus a documentation site.
 
-| | |
+| What | How much |
 |---|---|
-| Specification | 312 numbered statements, linted to 0 errors |
-| Packages | 21 (including `@formscript/render-dom`), one concern each |
+| Specification | 325 numbered statements, linted to 0 errors |
+| Packages | 23 (including `@formscript/render-dom` and `@formscript/render-html`), one concern each |
 | Conformance | Level **3** of §15.1, checked not asserted |
-| Suite | 101 executed rows, all five sections of §18 |
+| Suite | 112 executed rows, all five sections of §18 |
 | Site | https://formscript.trugraph.io — playground runs the real engine |
 | Licence | Unpublished, all rights reserved |
 
@@ -39,7 +39,7 @@ Level 4 needs two independent runtimes that agree for a fixed document and trans
 
 From §1.3. For marketing, split them.
 
-**Met inside this runtime (defendable Now):** G1 determinism (one implementation), G3 static analysis, G4 total side-effect-free expressions, G6 accessibility as a contract (DOM renderer), G7 localizability, G8 cost bounds, G9 no silent degradation of unknown features, G10 honest absence, G11 two planes.
+**Met inside this runtime (defendable Now):** G1 determinism (one implementation), G3 static analysis, G4 total side-effect-free expressions, G6 accessibility as a contract (two renderers: the browser and the server), G7 localizability, G8 cost bounds, G9 no silent degradation of unknown features, G10 honest absence, G11 two planes.
 
 **Stated, not yet shown across platforms:** G2 portability — the reason the language exists. §15.4 is the test. Nothing in this repository runs that test against a second implementation.
 

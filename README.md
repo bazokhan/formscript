@@ -9,7 +9,7 @@ validation *codes* everywhere.
 
 This repository contains two things:
 
-| | |
+| What | What it is |
 |---|---|
 | [`FormScript-Language-Specification.md`](./FormScript-Language-Specification.md) | The normative specification. Self-contained, machine-checkable grammar, and a conformance suite that the implementation in this repository executes. |
 | [`packages/`](./packages) | The reference implementation, one package per concern. |
@@ -94,6 +94,8 @@ output document of §4.33. See
 | `@formscript/i18n` | §12 | Text catalogue and locale resolution |
 | `@formscript/a11y` | §13 | Accessibility metadata |
 | `@formscript/render` | §15.2 | Render intents |
+| `@formscript/render-dom` | §15.3 | The browser binding of the render intents |
+| `@formscript/render-html` | §15.3 | The server-side HTML binding of the render intents |
 | `@formscript/profile` | §5.6 | Profile pinning |
 | `@formscript/runtime` | §11 | Sources, actions, offline queue |
 | `@formscript/conformance` | §18 | The conformance suite and its runner |

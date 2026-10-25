@@ -11,15 +11,15 @@ A fee, a tax, or a repayment is wrong by a fraction of a cent because `0.1 + 0.2
 
 <div class="mk-points">
   <div class="mk-point">
-    <h3>Decimal128 in the data plane</h3>
+    <h2>Decimal128 in the data plane</h2>
     <p>34 significant digits, round-half-even. <code>0.1 + 0.2 == 0.3</code> is true, and the suite checks it.</p>
   </div>
   <div class="mk-point">
-    <h3>Integer is not number</h3>
+    <h2>Integer is not number</h2>
     <p><code>1 + 1</code> and <code>1 + 1.0</code> differ by type. Quantity and price stop being interchangeable by accident.</p>
   </div>
   <div class="mk-point">
-    <h3>Canonical form on the wire</h3>
+    <h2>Canonical form on the wire</h2>
     <p>A number that cannot ride in a JSON number without losing its canonical form is emitted as a JSON string.</p>
   </div>
 </div>

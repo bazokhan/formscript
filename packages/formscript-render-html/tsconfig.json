@@ -1,0 +1,45 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "tsBuildInfoFile": "./dist/.tsbuildinfo",
+    "paths": {
+      "@formscript/a11y": [
+        "../formscript-a11y/src/index.ts"
+      ],
+      "@formscript/ast": [
+        "../formscript-ast/src/index.ts"
+      ],
+      "@formscript/engine": [
+        "../formscript-engine/src/index.ts"
+      ],
+      "@formscript/render": [
+        "../formscript-render/src/index.ts"
+      ],
+      "@formscript/validation": [
+        "../formscript-validation/src/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "src/**/*.ts"
+  ],
+  "references": [
+    {
+      "path": "../formscript-a11y"
+    },
+    {
+      "path": "../formscript-ast"
+    },
+    {
+      "path": "../formscript-engine"
+    },
+    {
+      "path": "../formscript-render"
+    },
+    {
+      "path": "../formscript-validation"
+    }
+  ]
+}
