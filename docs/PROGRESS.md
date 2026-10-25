@@ -1388,7 +1388,7 @@ not what the claim was waiting for.
 ### The copy that had to change
 
 A declaration is only as good as the words around it, and the words said
-"level 3" in fourteen places: the site's footer, the homepage band, the
+"level 3" in twenty-one files: the site's footer, the homepage band, the
 compare page, the tutorial, the repository README, the architecture note and
 the marketing folder. All of them now say level 4, and the marketing claims
 ledger moves the rows that the evidence now covers from **Spec** to **Now**.
@@ -1412,10 +1412,10 @@ other.
 | The tutorial's examples | `npm run tutorial` | 87 checks passed |
 | The repository's documents | `npm run docs` | 96 checks passed; 23 packages |
 | Lint | `npm run lint` | 0 findings |
-| Unit tests | `npx vitest run` | 1101 passed / 29 files |
+| Unit tests | `npx vitest run` | 1100 passed / 29 files |
 | Conformance suite | `npm run conformance` | 112 passed, 0 failed |
 | The level | `npm run formscript -- level` | level 4 met, with its evidence |
-| The site | `npm run build:site` | 68 pages; 1219 coverage checks passed |
+| The site | `npm run build:site` | 68 pages; 1220 coverage checks passed |
 | Accessibility | `npm run a11y` | 0 violations on 69 pages, both themes |
 | The second runtime | `cd formscript-kotlin && ./gradlew test` | 135 tests, 0 failures |
 
