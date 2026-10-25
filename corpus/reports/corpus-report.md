@@ -176,7 +176,7 @@ The upstream files are not redistributed. `corpus/manifest/fhir-sources.json` pi
 | `sirb-protocol` | ok | ok | ok | 0 | committed | 279 |
 | `sirb-adverse-event` | ok | ok | ok | 0 | committed | 42 |
 | `sirb-initiate-study` | ok | ok | ok | 0 | committed | 41 |
-| `sirb-nonmedical-event` | ok | ok | ok | 0 | committed | 41 |
+| `sirb-nonmedical-event` | ok | ok | ok | 0 | committed | 27 |
 | `sirb-continuing-review` | ok | ok | ok | 0 | committed | 116 |
 | `sirb-determination-letter` | ok | ok | ok | 0 | committed | 29 |
 | `sirb-recruitment-materials` | ok | ok | ok | 0 | committed | 23 |
