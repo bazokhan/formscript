@@ -35,6 +35,6 @@ Iterate here. Do not treat these files as a source of truth for the specificatio
 
 - Conformance level **3** of §15.1, in `conformance.json`. Level 4 is not claimed.
 - One runtime in this repository (`platforms: ["node"]`). The playground is that runtime compiled to the browser, not a second implementation.
-- §18 suite executed: 101 rows across all five sections.
+- §18 suite executed: 112 rows across all five sections.
 - Licence: unpublished, all rights reserved. Packages are `"private": true`.
 - Site: https://formscript.trugraph.io

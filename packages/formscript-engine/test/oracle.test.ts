@@ -52,6 +52,15 @@ function sha256(content: string): string {
   return createHash('sha256').update(content).digest('hex');
 }
 
+/** The revision the specification is at, read from its own revision history. */
+function specRevision(): number {
+  const spec = readFileSync(join(ROOT, 'FormScript-Language-Specification.md'), 'utf8');
+  const start = spec.indexOf('## Revision history');
+  const match = /^### r(\d+)\b/m.exec(spec.slice(start));
+  if (match === null) throw new Error('the specification names no revision');
+  return Number.parseInt(match[1] as string, 10);
+}
+
 function parseSource(source: string): ReturnType<typeof parse>['document'] {
   const lexed = tokenize(source, { file: 'oracle' });
   const parsed = parse(lexed.tokens, { file: 'oracle' });
@@ -62,6 +71,10 @@ function parseSource(source: string): ReturnType<typeof parse>['document'] {
 describe('the specification oracle', () => {
   it('carries a document for every corpus sample', () => {
     expect(oracle.documents.length).toBeGreaterThan(0);
+  });
+
+  it('is written against the revision the specification is at', () => {
+    expect(oracle.specRevision).toBe(specRevision());
   });
 
   for (const document of oracle.documents) {

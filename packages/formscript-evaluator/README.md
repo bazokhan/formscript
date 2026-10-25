@@ -48,7 +48,7 @@ toDisplayString(evaluator.evaluate(expression));  // the canonical text
 | Spec-6.5 | Structural, order-sensitive equality for `array` and `object` |
 | §6.2, Spec-6.8 | The operators, and absence propagation: a strict operation yields the error value for an error operand and the dominant absence for an absent one |
 | Spec-6.12 | The three-valued logic of `and`, `or` and `!` |
-| §6.4, Spec-6.27 | The builtin library — **all 67 builtins**, side-effect free and total |
+| §6.4, Spec-6.27 | The builtin library — **all 68 builtins**, side-effect free and total |
 | §6.5 | The comprehension forms: `map`, `filter`, `sum`, `any`, `all`, `reduce` |
 | Spec-6.40 | The RE2-subset regular-expression dialect |
 | §6.6 | The cost of an expression is read from the document, not computed here |

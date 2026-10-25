@@ -53,8 +53,10 @@ npm install
 npm run verify:all
 ```
 
-`verify:all` runs four gates in sequence: the specification's own consistency
-lint, the TypeScript build, ESLint, and the test suite.
+`verify:all` runs the gates in sequence: the specification's own consistency
+lint, the colour gate that reads the stylesheet, the TypeScript build, the
+tutorial gate that runs every example on this site, the gate that checks this
+repository's documents against the repository, ESLint, and the test suite.
 
 ## The command line
 
@@ -76,10 +78,15 @@ npm run formscript -- errors
 
 # The conformance level of §15.1, with its evidence
 npm run formscript -- level
+
+# Lint the specification document itself
+npm run formscript -- spec-lint
 ```
 
 `lint` exits non-zero when a document has errors, so it drops straight into a
-CI pipeline.
+CI pipeline. `--all` reports every diagnostic rather than only the errors of
+the earliest stage, and `--json` prints the output document as indented
+JSON.
 
 The output document looks like this:
 
@@ -127,6 +134,7 @@ with a typo in a name does not also report every downstream consequence.
 
 ## Where to go next
 
+- [The tutorial](/guide/tutorial/) — seventeen short sections, from your first form to the whole language.
 - [The language](/guide/language/) — the whole language, section by section.
 - [Examples](/guide/examples/) — complete documents.
 - [The packages](/reference/packages/) — the full API of every package.

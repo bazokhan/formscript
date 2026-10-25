@@ -1,6 +1,6 @@
 # FormScript
 
-A reference implementation of the **FormScript Language Specification v2.0**.
+A reference implementation of the **FormScript Language Specification 1.0.0**.
 
 FormScript is a declarative language for describing form experiences that
 behave identically on any platform. One source file renders on web, mobile and
@@ -27,6 +27,8 @@ npm install          # install workspace dependencies
 npm run verify:spec  # check the specification is internally consistent
 npm run contrast     # check the colour pairs of the site against WCAG AA
 npm run typecheck    # type-check every package
+npm run tutorial     # check that every example in the tutorial runs
+npm run docs         # check that this README describes the repository
 npm test             # run every package's tests
 npm run verify:all   # all of the above, in sequence
 ```
@@ -34,8 +36,10 @@ npm run verify:all   # all of the above, in sequence
 ## The documentation website
 
 The site in [`site/`](./site) is the documentation website: the guide, the
-examples, a reference page for every package with its complete public API, and
-every one of the 326 normative statements of the specification.
+**tutorial** — a course of seventeen sections that teaches the language from
+its first line to its output document — the examples, a reference page for
+every package with its complete public API, and every one of the 326 normative
+statements of the specification.
 
 ```bash
 npm run build:site      # build it into site/dist
@@ -92,6 +96,7 @@ output document of §4.33. See
 | `@formscript/analyzer` | §2.3, §9.4 | Static analysis |
 | `@formscript/validation` | §10 | Constraint evaluation and validity derivation |
 | `@formscript/engine` | §9 | Transactions, dependency graph, output projection |
+| `@formscript/property` | — | Property-based and metamorphic tests of the language (private, test-only) |
 | `@formscript/i18n` | §12 | Text catalogue and locale resolution |
 | `@formscript/a11y` | §13 | Accessibility metadata |
 | `@formscript/render` | §15.2 | Render intents |
@@ -110,7 +115,7 @@ output document of §4.33. See
 |---|---|---|
 | 0 | Lexer, parser, semantic analysis, error catalogue | met |
 | 1 | Reactive engine, validation, output schema | met |
-| 2 | All builtins, i18n, a11y metadata generation | met — all 67 builtins of §6.4 |
+| 2 | All builtins, i18n, a11y metadata generation | met — all 68 builtins of §6.4 |
 | 3 | `source`, `action`, offline queue, pending states | met |
 | 4 | Multi-platform conformance to §15.4 | **not claimed** — this repository holds one runtime |
 

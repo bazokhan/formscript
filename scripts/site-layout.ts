@@ -1,4 +1,20 @@
-export type PageGroup = 'product' | 'guide' | 'reference' | 'packages';
+export type PageGroup = 'product' | 'guide' | 'reference' | 'packages' | 'tutorial';
+
+/** A link to another page of a course. */
+export interface PageLink {
+  readonly href: string;
+  readonly label: string;
+}
+
+/** One section of the tutorial, as the sidebar lists it. */
+export interface TutorialSection {
+  /** The number the section carries, as a string. */
+  readonly number: string;
+  readonly href: string;
+  readonly label: string;
+  /** The one line the index page shows for the section. */
+  readonly summary: string;
+}
 
 export interface Page {
   readonly slug: string;
@@ -12,6 +28,9 @@ export interface Page {
   readonly toc?: string;
   /** Optional left rail HTML, rendered next to the page body. */
   readonly rail?: string;
+  /** The pages either side of this one in a course. */
+  readonly previous?: PageLink;
+  readonly next?: PageLink;
 }
 
 export interface SearchEntry {
@@ -27,6 +46,7 @@ const DOCS_SIDEBAR: readonly { readonly title: string; readonly items: readonly 
     title: 'Guide',
     items: [
       { href: '/docs/', label: 'Docs home' },
+      { href: '/guide/tutorial/', label: 'The tutorial' },
       { href: '/guide/getting-started/', label: 'Getting started' },
       { href: '/guide/language/', label: 'The language' },
       { href: '/guide/examples/', label: 'Examples' },
@@ -81,6 +101,30 @@ export function docsSidebarHtml(current: string, packageLinks: readonly { readon
 
   return `<aside class="docs-sidebar" aria-label="Documentation">
 ${body}
+</aside>`;
+}
+
+/**
+ * The sidebar of the tutorial.
+ *
+ * The tutorial is a course, so its index is the list of the sections in the
+ * order they are meant to be read, with the number each section carries.
+ */
+export function tutorialSidebarHtml(sections: readonly TutorialSection[], current: string): string {
+  const items = sections
+    .map((section) => {
+      const active = section.href === current ? ' class="active"' : '';
+      return `<li><a href="${section.href}"${active}><span class="tutorial-num">${escapeHtml(section.number)}</span><span class="tutorial-label">${escapeHtml(section.label)}</span></a></li>`;
+    })
+    .join('\n');
+
+  return `<aside class="docs-sidebar" aria-label="The tutorial">
+<div class="side-group">
+<p class="side-title">The tutorial</p>
+<ul class="tutorial-list">
+${items}
+</ul>
+</div>
 </aside>`;
 }
 
@@ -151,6 +195,7 @@ export function footerHtml(): string {
   <div>
     <p class="footer-label">Docs</p>
     <a href="/docs/">Start here</a>
+    <a href="/guide/tutorial/">The tutorial</a>
     <a href="/guide/examples/">Examples</a>
     <a href="/reference/specification/">Specification 1.0</a>
     <a href="/reference/conformance/">Conformance</a>
@@ -219,6 +264,23 @@ function jsonLd(canonicalOrigin: string): string {
   return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
 }
 
+/**
+ * The links either side of a page of a course.
+ *
+ * A course is read in order, so the page under the body says what comes next.
+ */
+function courseNavHtml(page: Page): string {
+  if (page.previous === undefined && page.next === undefined) return '';
+  const link = (target: PageLink | undefined, className: string, kind: string): string =>
+    target === undefined
+      ? '<span class="course-nav-empty"></span>'
+      : `<a class="course-nav-link ${className}" href="${target.href}" rel="${className === 'prev' ? 'prev' : 'next'}"><span class="course-nav-kind">${kind}</span><span class="course-nav-label">${escapeHtml(target.label)}</span></a>`;
+  return `<nav class="course-nav" aria-label="The tutorial">
+${link(page.previous, 'prev', 'Previous')}
+${link(page.next, 'next', 'Next')}
+</nav>`;
+}
+
 export function layout(page: Page, canonicalOrigin: string): string {
   const canonical = `${canonicalOrigin}${page.slug}`;
   const description =
@@ -229,7 +291,10 @@ export function layout(page: Page, canonicalOrigin: string): string {
   const isPlayground = page.slug === '/playground/';
   const isExamples = page.slug === '/guide/examples/';
   const isDocs =
-    (page.group === 'guide' || page.group === 'reference' || page.group === 'packages') &&
+    (page.group === 'guide' ||
+      page.group === 'reference' ||
+      page.group === 'packages' ||
+      page.group === 'tutorial') &&
     !isPlayground &&
     !isExamples;
   const shellClass = [
@@ -251,6 +316,7 @@ export function layout(page: Page, canonicalOrigin: string): string {
 ${sidebar}
 <div class="docs-main">
 ${page.html}
+${courseNavHtml(page)}
 </div>
 ${toc}
 </div>`

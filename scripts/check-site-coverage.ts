@@ -1,6 +1,8 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
+import { BUILTIN_NAMES } from '@formscript/evaluator';
+
 import { readApiSurface, countTests, countTestFiles, readExamples, readPackages, readSpecMap } from './site-data.js';
 
 /** Every built HTML page of the site. */
@@ -86,6 +88,46 @@ if (examplesPage === null) {
 } else {
   for (const example of readExamples(ROOT)) {
     expect_(examplesPage.includes(example.title), `example "${example.title}" is not on the examples page`);
+  }
+}
+
+/**
+ * The language page has to name every builtin.
+ *
+ * The list of builtins is the implementation's, and the page quotes it — so a
+ * builtin that is added without being written down is a gap in the
+ * documentation, and a name on the page that no longer exists is a gap in the
+ * implementation.
+ */
+const languagePage = page('guide/language/index.html');
+if (languagePage === null) {
+  problems.push('the language page is missing');
+} else {
+  for (const name of BUILTIN_NAMES) {
+    expect_(
+      languagePage.includes(`<code>${name}</code>`),
+      `the language page does not list the builtin "${name}"`,
+    );
+  }
+}
+
+/** The tutorial is a course, and every section of it has to be there. */
+const tutorialDirectory = join(ROOT, 'site', 'content', 'tutorial');
+const tutorialIndex = page('guide/tutorial/index.html');
+if (tutorialIndex === null) {
+  problems.push('the tutorial index is missing');
+} else {
+  for (const file of readdirSync(tutorialDirectory).sort()) {
+    if (!file.endsWith('.md') || file === 'index.md') continue;
+    const name = file.replace(/^\d\d-/, '').replace(/\.md$/, '');
+    expect_(
+      tutorialIndex.includes(`/guide/tutorial/${name}/`),
+      `the tutorial index does not link to the section "${name}"`,
+    );
+    expect_(
+      page(`guide/tutorial/${name}/index.html`) !== null,
+      `the tutorial section "${name}" was not built`,
+    );
   }
 }
 

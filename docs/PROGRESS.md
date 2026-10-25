@@ -1,7 +1,9 @@
 # FormScript — Implementation Progress
 
 
-**Published specification: 1.0.0.** The r5–r7 rows below are the repair history that produced it.
+**Published specification: 1.0.0** (revision r19). The specification's own
+revision history records every change to its normative text; the rows below are
+the build log of the work that made it.
 
 Running log of the build. The plan is in [`PLAN.md`](./PLAN.md); the
 specification being implemented is
@@ -958,19 +960,233 @@ unchanged.
 | Accessibility | `npm run a11y` | 0 violations on 48 pages, both themes |
 | The second runtime | `./gradlew test` | 120 tests in 18 files; 0 failures |
 
-### Open obligations carried into Cycle 10
+## Cycle 10 — An oracle, and a stylesheet that says the pairs
 
-- The note carried from Cycle 8 that the examples gallery is static was out of
-  date: `site/static/examples-live.js` lexes, parses, analyses and renders every
-  example in the browser, and the live page mounts seven of them.
-- Spec-8.7 puts a `state`'s name in the *form root scope* while every other
-  block declares in its enclosing scope. The implementation follows the text, so
-  a nested state is visible form-wide. Worth a look in a later revision.
+**Status:** complete.
+
+The two runtimes agreed with each other. That was the problem: the fixtures a
+second implementation is judged by are the *first* implementation's answers, so
+agreement between the two only proved that the first one had not changed. A
+question the two runtimes answered differently would have found a defect; a
+question they answered the same way would never.
+
+So the instrument had to come from somewhere else.
+
+### The oracle
+
+`fixtures/spec-oracle.json` is a set of documents whose expected outputs were
+written **by hand out of the specification**, each one citing the statement that
+gives it. It is independent of the reference implementation's *code*, which is
+the point: an oracle copied from the implementation only proves the
+implementation still agrees with itself.
+
+It found three real defects in the reference in one pass:
+
+1. a `repeat` that grew an element never re-read the guards of the entities it
+   held, so a field that had become applicable stayed inapplicable;
+2. the dependency graph ordered a group's composition *after* the group's own
+   guard, so the guard read the previous composition;
+3. a dotted path was read as a member of the value of the entity it starts at
+   by the runtime, and as the field it names by the graph.
+
+The first and the second are now the subject of **r17** and **r18**:
+
+| Revision | Statement | What it settles |
+|---|---|---|
+| r17 | Spec-8.7 | a `state`'s name lives in the form root scope, and the text says what two states of the same name do |
+| r18 | Spec-9.12 | what a change to the shape of a `repeat` recomputes, including the applicability of the entities the repeat holds |
+| r18 | Spec-6.20 | that a dotted path names the field, and not a member of the value |
+
+The Kotlin runtime answers the oracle now, and the pin moved to r18: the
+specification's SHA-256, the fixture manifest's SHA-256 and the commit of this
+repository that the fixtures were taken from.
+
+### The stylesheet that says the pairs
+
+`npm run contrast` used to check a list of pairs that a human had written down.
+It now **derives** the pairs from the stylesheet: it resolves the theme tokens,
+finds the rules that paint one surface with one colour, composites any alpha
+over what is underneath, and compares the result against WCAG AA. The pairs the
+design depends on are declared as a contract, so a token that drifts fails in a
+second.
+
+It found two pairs below the threshold that the hand-written list had missed,
+and both were in the tutorial's own colours once the tutorial arrived. The
+stylesheet changed as well: the selectors now name the panel that encloses them,
+which is both more honest CSS and what makes the gate agree with the browser.
+
+### Verification performed
+
+| Check | Command | Result |
+|---|---|---|
+| Specification consistency | `npm run verify:spec` | 0 errors, 0 warnings |
+| Contrast | `npm run contrast` | 295 pairs in 2 themes; 0 below the minimum |
+| Build, source, test and script typecheck | `npm run typecheck` | exit 0 |
+| Lint | `npm run lint` | 0 findings |
+| Unit tests | `npx vitest run` | 1098 passed / 29 files |
+| The site | `npm run build:site` | 47 pages; coverage checks passed |
+| Accessibility | `npm run a11y` | 0 violations on 48 pages, both themes |
+| The second runtime | `./gradlew test` | 134 tests; 0 failures |
+
+### Open obligations carried into Cycle 11
+
+- The examples gallery is not static: `site/static/examples-live.js` lexes,
+  parses, analyses and renders every example in the browser, and the live page
+  mounts seven of them. The note carried from Cycle 8 is retired.
+- Spec-8.7 is now settled in r17, so the "worth a look in a later revision"
+  is done.
 - Conformance level 4 is still not claimed. The second runtime exists, but it is
   judged against fixtures taken from this one, so it is a second reading of the
-  same instrument rather than an independent one.
+  same instrument rather than an independent one. The oracle is the first step
+  towards an independent judgement, not the whole of it.
 - The contrast gate names the pairs it checks. A colour on a surface nobody
   named is still caught by the sweep, and by nothing else.
+- The documentation site had no course. A reader who wanted to learn the
+  language had a reference and a specification and no way in between.
 
+## Cycle 11 — A course that runs, and documents that agree
+
+**Status:** complete.
+
+The site had a guide, a language reference, a package reference and the
+specification, and no way in between. A reader who wanted to *write* FormScript
+had to read a reference and then guess.
+
+### The audit came first
+
+Before writing anything, the site's pages and the repository's own documents
+were checked against the repository. The findings were not cosmetic:
+
+| Where | What it said | What is true |
+|---|---|---|
+| `site/content/language.md` | 67 builtins | 68 |
+| `site/content/language.md` | `between` is a constraint; `matches(…)` is the pattern constraint | `between` is an operator; the constraint is `pattern = …` |
+| `site/content/getting-started.md` | `verify:all` runs four gates | it runs six |
+| `README.md` | FormScript Language Specification **v2.0** | **1.0.0** |
+| `README.md`, `packages/formscript-evaluator/README.md` | all 67 builtins | all 68 |
+| `docs/ARCHITECTURE.md` | `a11y` and `render` depend on `ast` | on `ast` **and** `types` |
+| `docs/ARCHITECTURE.md` | `cli` depends on nine packages | on fourteen |
+| `docs/ARCHITECTURE.md` | — | `formscript-property` was missing from the table |
+| `docs/PROGRESS.md` | ended at Cycle 9 | two cycles had no entry |
+| `docs/marketing/*` | 101 conformance rows, 718 tests | 112 rows, and the home page carries no counts at all |
+| the specification's own footer | `FormScript.0-draft r7` | r19, and the published version is 1.0.0 |
+
+The architecture table claimed it "cannot drift from the build". Nothing read
+it. Three rows had drifted and one package had been left out, so the claim was
+false and the table is now read by a gate.
+
+### The tutorial
+
+`site/content/tutorial/` is a course of **seventeen sections**, from what
+FormScript is to how to run it outside the site. The sections are files named
+`NN-slug.md`; the order, the numbers and the index are generated from the
+files, so the course cannot describe itself wrongly.
+
+The important part is that it is **checked**. `scripts/check-tutorial.ts` reads
+every example out of the course and puts it through the same lexer, parser,
+analyser and engine the conformance suite uses:
+
+- a `forms` block is a complete document, and must analyse without an error and
+  run;
+- a `forms-fragment` block is a fragment, and must parse in the context of a
+  form;
+- a `forms-invalid` block is broken on purpose, and must produce exactly the
+  code it says it produces.
+
+**83 examples, every one of them analyses and runs.** The gate is part of
+`npm run verify:all`.
+
+A fourth rule came later, and it is the one that caught the worst of it. A
+`json` block states an output document, so the engine has to produce it: the
+block is compared with the output document of the nearest complete document
+before it, given the answers the prose in between names as `path=value`. The
+four JSON blocks in the course are checked this way, and **87 checks** run in
+total.
+
+Writing the course found four rules the reference implementation enforces and
+the prose had never said:
+
+1. an iterated `array` must declare a bound (`array(0..20) of …`) or the
+   document is rejected — `E-COST-01`;
+2. `pmt` takes `(rate, periods, principal)`;
+3. `isActive` and `shadow` take a path **as an array of segments**
+   (`["address", "city"]`), not as a string;
+4. `$this` may not be the bound position of a comprehension — use the bound
+   identifier, and `position()` inside a repeat's field.
+
+A `page` or a `section` introduces no scope, so a root field and a section
+field of the same name collide (`E-REF-02`), and a `state` member resolves in
+the root scope, so a group field of that name is `E-REF-01`.
+
+And three claims the prose made were simply wrong, which is what the fourth
+rule exists to prevent:
+
+- the page on the builtin library listed the *declared* type names as the
+  answer `typeOf` gives. `typeOf` answers with the type of the **value**, and
+  the specification names nine of them (Spec-6.56); a duration literal is a
+  `string`, because a duration is its own source text;
+- the course said the language has ten types. The lattice of §5.1 has fourteen
+  — the ten common ones and `file`, `signature`, `location` and `geo`;
+- the worked example of the output document showed a monthly payment of
+  `85.61` and then `485.61`. The engine produces
+  `94.35616822005466422484060584474639` and
+  `471.780841100273321124203029223732`, because a `number` is a decimal128 and
+  the arithmetic is exact to the end of its thirty-four digits. The example
+  now shows what the engine really prints, and says why it is not rounded.
+
+### The gates
+
+Two new gates stand in front of the merge, both of them cheap:
+
+| Gate | What it reads | What it holds |
+|---|---|---|
+| `npm run tutorial` | every example in the course, and every output document it shows | the course teaches working code, and shows the numbers the engine really prints |
+| `npm run docs` | `README.md`, `docs/ARCHITECTURE.md`, `docs/PLAN.md` | the repository's documents describe the repository |
+
+The second one is the answer to a claim that was not true. It checks that every
+workspace package has a row in the architecture table and that the row's
+dependencies are the ones `package.json` declares, that the plan's package tree
+names every package and names nothing that is not there, that the README's
+package table is complete, and that the number of builtins the README states is
+the number the evaluator has. **96 checks over 23 packages.**
+
+### The specification
+
+**r19** changes one line: the closing line of the document. It said
+`*End of specification. FormScript.0-draft r7.*` while the text was at r18, and
+"0-draft" named a version that was never published. Nothing checked it, which is
+why it was eleven revisions behind. It now names version 1.0.0 and revision
+r19.
+
+The oracle was moved to r19 with it, and it now carries a test that says which
+revision it was written against, so it cannot quietly fall behind the
+specification again.
+
+### Verification performed
+
+| Check | Command | Result |
+|---|---|---|
+| Specification consistency | `npm run verify:spec` | 0 errors, 0 warnings, 19 notes |
+| Contrast | `npm run contrast` | 295 pairs in 2 themes; 0 below the minimum |
+| Build, source, test and script typecheck | `npm run typecheck` | exit 0 |
+| The tutorial's examples | `npm run tutorial` | 87 checks passed; every example runs and every output document is the engine's |
+| The repository's documents | `npm run docs` | 96 checks passed; 23 packages |
+| Lint | `npm run lint` | 0 findings |
+| Unit tests | `npx vitest run` | 1098 passed / 29 files |
+| Conformance suite | `npm run conformance` | 112 passed, 0 failed |
+| The site | `npm run build:site` | 65 pages; 1199 coverage checks passed |
+| Accessibility | `npm run a11y` | 0 violations on 66 pages, both themes |
+| The fixtures | `npm run corpus:fixtures` | revision r19; 232 corpus documents |
+
+### Open obligations carried into Cycle 12
+
+- Conformance level 4 is still not claimed. The second runtime exists, but the
+  oracle is a handful of documents and the corpus fixtures are still the first
+  implementation's answers. An oracle over the whole corpus is the next step.
+- The contrast gate names the pairs it checks. A colour on a surface nobody
+  named is still caught by the sweep, and by nothing else.
+- The tutorial is in English. The specification has a whole chapter on
+  internationalisation, and a course that only exists in one language is a
+  partial answer to the problem the language is for.
 
 
