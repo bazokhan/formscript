@@ -34,7 +34,7 @@ npm run verify:all   # all of the above, in sequence
 
 The site in [`site/`](./site) is the documentation website: the guide, the
 examples, a reference page for every package with its complete public API, and
-every one of the 312 normative statements of the specification.
+every one of the 326 normative statements of the specification.
 
 ```bash
 npm run build:site      # build it into site/dist
