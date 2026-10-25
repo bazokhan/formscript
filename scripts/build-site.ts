@@ -1222,7 +1222,9 @@ function main(): void {
   counts.testFiles = countTestFiles(ROOT);
   counts.statements = spec.entries.length;
   const suite = readSuite(join(ROOT, 'FormScript-Language-Specification.md'));
-  const report = runSuite(suite);
+  // The §18.7 rows name directories of documents, and they live beside the
+  // specification they belong to.
+  const report = runSuite(suite, { fixtures: join(ROOT, 'fixtures', 'includes') });
   if (report.failures.length > 0) {
     const first = report.failures[0];
     if (first) {
