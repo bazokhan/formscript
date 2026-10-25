@@ -19,7 +19,7 @@ The second runtime is written. It lives in `bazokhan/formscript-kotlin`, in anot
 | The corpus | all 232 converted forms parse, reach the same verdict, and produce the same output document in the empty run and in the filled run — and agree on every field's validity state and every error code |
 | The oracle | all 4 documents, whose expected values were written by hand out of the specification |
 
-It is held to a **pinned revision** — r19 — by three hashes and a commit. Change one number and the suite fails.
+It is held to a **pinned revision** — r20 — by three hashes and a commit. Change one number and the suite fails.
 
 ## Why level 4 is claimed
 

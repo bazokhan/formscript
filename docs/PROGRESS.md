@@ -1703,3 +1703,66 @@ it to keep meaning what it meant.
   manifest lists only the JSON files. The rows need documents as well as
   definitions.
 
+---
+
+## Cycle 17 — The second runtime, and the pin at r20
+
+### What was built
+
+The Kotlin runtime has the same merge now, in `ast/Includes.kt`: the same
+tree transformation, the same three codes, and the same rules about what may
+be merged. An alias is a group there too, and a module that reads its own
+field still reads it inside the group the alias made.
+
+The rows of §18.7 run in the JVM as well, against the same documents. A row
+that holds in one implementation and in none of the others is not
+conformance, and a row that holds in both by reading the same fixture is.
+
+### The pin
+
+The fixtures moved to r20 with the specification, and the pin moved with
+them. The pin is three hashes and a commit, and it is checked by a test that
+reads the manifest and compares every fixture against it:
+
+| | Before | Now |
+|---|---|---|
+| The revision | r19 | r20 |
+| The specification's SHA-256 | `4b09eeb0…` | `e332de74…` |
+| The manifest's SHA-256 | `61661ec2…` | `6400f7f4…` |
+| The commit | `a663dd7c…` | `1ba14eed…` |
+
+The fixture set carries a new file. The §18.7 rows are directories of
+documents, and a directory is not a JSON file, so the publish step packs each
+case and its documents into `fixtures/includes.json`. The first runtime
+reads the directories; the second reads the packed file; the manifest hashes
+the packed file, so the two cannot drift.
+
+### The sites that broke
+
+The site build runs the conformance suite, so it failed on the new rows for
+want of a fixture root — a row that fails is a row that fails, even when the
+failure is the runner's own setup. The build passes the root now, and the
+pages that quote the row count were wrong by five: it is 117 rows, across
+six sections.
+
+### Verification performed
+
+| Check | Command | Result |
+|---|---|---|
+| The first implementation | `npm run conformance` | 117 passed, 0 failed |
+| The second implementation | `cd formscript-kotlin && ./gradlew test` | 136 tests, 0 failures |
+| The fixture snapshot | `PinTest` in the second implementation | the manifest is the pinned one, and every fixture matches its SHA-256 |
+| The specification consistency | `npm run verify:spec` | 0 errors, 0 warnings, 17 notes |
+| The unit tests | `npx vitest run` | 1112 passed / 30 files |
+
+### Open obligations carried into Cycle 18
+
+- The comparison still runs one way. The JVM publishes nothing, so this
+  repository cannot run the comparison itself; it checks that the evidence is
+  complete and pinned.
+- There is still no single command that runs Spec-15.6 against two binaries.
+- The oracle still covers four documents, so most of the cross-runtime
+  evidence is still differential.
+- Nothing yet measures what a shared module *saves*. The rows show that the
+  composition works; they do not show that it is worth a team.
+
