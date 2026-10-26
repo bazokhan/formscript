@@ -29,7 +29,7 @@ A reference implementation of FormScript Language Specification 1.0.0, plus a do
 | Specification | 343 numbered statements, linted to 0 errors |
 | Packages | 24 (including `@formscript/render-dom` and `@formscript/render-html`), one concern each |
 | Conformance | Level **4** of §15.1, checked not asserted |
-| Suite | 120 executed rows, all five sections of §18 |
+| Suite | 127 executed rows, all five sections of §18 |
 | Site | https://formscript.trugraph.io — playground runs the real engine |
 | Licence | Unpublished, all rights reserved |
 
