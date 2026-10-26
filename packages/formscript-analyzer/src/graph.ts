@@ -1,5 +1,14 @@
-import { childExpressions, referencePath, type Expression } from '@formscript/ast';
-import { resolveReference, type Declaration, type Scope } from '@formscript/scope';
+import {
+  childExpressions,
+  expressionsOf,
+  referencePath,
+  type Block,
+  type BlockStatement,
+  type Document,
+  type Expression,
+  type Statement,
+} from '@formscript/ast';
+import { buildScopes, resolveReference, type Declaration, type Scope } from '@formscript/scope';
 import type { IterationResolver } from '@formscript/cost';
 
 export type Graph = Map<string, readonly string[]>;
@@ -46,8 +55,74 @@ export function readPaths(expression: Expression, scope: Scope): string[] {
   return found;
 }
 
-/** Finds a cycle by depth-first search with a colouring scheme (Spec-9.4). */
-export function findCycle(graph: Graph): string[] | null {
+/** The scope a block's body sits in; a `section` and a `page` open none (Spec-7.14). */
+function childScopeOf(statement: BlockStatement, scope: Scope, root: Scope): Scope {
+  if (statement.blockKind === 'section' || statement.blockKind === 'page') return scope;
+  const declaration =
+    statement.blockKind === 'state'
+      ? root.declarations.get(statement.name)
+      : scope.declarations.get(statement.name);
+  return declaration?.scope ?? scope;
+}
+
+/**
+ * Every declaration path a document reads, as paths from the form root.
+ *
+ * A reference is resolved in the scope it was written in, walking outward
+ * (Spec-6.20), so the paths are absolute: `household.members` names the
+ * declaration at that path, wherever the reference was written.
+ */
+export function documentReadPaths(document: Document): string[] {
+  const scopes = buildScopes(document);
+  const found: string[] = [];
+
+  const record = (scope: Scope, path: readonly string[]): void => {
+    const declaration = resolvePath(scope, path);
+    if (declaration) found.push(declaration.path.join('.'));
+  };
+
+  const visitStatement = (statement: Statement, scope: Scope): void => {
+    if (statement.kind === 'block') {
+      visitBlock(statement.body, childScopeOf(statement, scope, scopes.root));
+      return;
+    }
+    if (statement.kind === 'action' || statement.kind === 'source') {
+      visitBlock(statement.body, scope.declarations.get(statement.name)?.scope ?? scope);
+      return;
+    }
+    for (const expression of expressionsOf(statement)) {
+      found.push(...readPaths(expression, scope));
+    }
+    if (statement.kind === 'output') {
+      for (const entry of statement.entries) record(scope, entry.path);
+    }
+    if (statement.kind === 'validate') {
+      for (const validation of statement.validations) {
+        const constraint = validation.constraint;
+        if (
+          constraint.kind === 'unique' ||
+          constraint.kind === 'equality' ||
+          constraint.kind === 'cross'
+        ) {
+          record(scope, constraint.path);
+        }
+      }
+    }
+    if (statement.kind === 'relation') {
+      record(scope, statement.hold);
+      for (const equation of statement.equations) record(scope, equation.path);
+    }
+  };
+
+  const visitBlock = (block: Block, scope: Scope): void => {
+    for (const statement of block.statements) visitStatement(statement, scope);
+  };
+
+  visitBlock(document.form.body, scopes.root);
+  return found;
+}
+
+/** Finds a cycle by depth-first search with a colouring scheme (Spec-9.4). */export function findCycle(graph: Graph): string[] | null {
   const state = new Map<string, 'visiting' | 'done'>();
   const stack: string[] = [];
 

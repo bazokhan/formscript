@@ -46,6 +46,16 @@ normative text.
 
 ## Revision history
 
+### r21 — 2026-10-26
+
+The merge point of an `include` was only defined for the top level of the form
+body, and the grammar allows an `include` anywhere a statement may be written.
+
+| # | Change | Reason |
+|---|---|---|
+| 1 | §4.15: new Spec-4.53 | Spec-4.50 said an include "merges them at the level of the statement that names them", which fixes the merge point but not the *path* the merged declarations take — and the output document is a flat projection keyed by path (Spec-4.10), so a module merged one level too deep produces an output document whose keys are wrong. Two runtimes could read the same sentence, place the module at different paths, and disagree about every key |
+| 2 | §18.7: three rows added — `nested`, `nested-aliased`, `nested-section` | the behaviour of Spec-4.53 cannot be tested by a row that holds a single document: the merge point is the thing being tested, and it only exists when the module is merged inside a block |
+
 ### r20 — 2026-10-26
 
 The `include` directive had no semantics. The grammar had it, the parser read
@@ -1326,6 +1336,15 @@ including document's catalogue (Spec-12.3).
 
 **Spec-4.52 (the cycle).** A document that includes itself, directly or
 through other documents, is `E-REF-04`, reported with the path of the cycle.
+
+**Spec-4.53 (where a nested include lands).** An `include` may be written at
+any level of the form body. The declarations of the module it names take the
+path of the scope the `include` was written in, followed by the module's own
+path: an `include` written inside a `group` named `applicant` puts the
+module's `street` at `applicant.street`, and an `include` written there with
+the alias `addr` puts it at `applicant.addr.street`. A `section` and a `page`
+introduce no data level of their own (Spec-7.14), so an `include` written
+inside one keeps the path of the scope around it.
 
 > **Rationale.** A form that is reused is reused in two ways: the same module
 > in several forms, and several modules in one form. The first is what a path
@@ -4790,6 +4809,9 @@ the one named `main.forms`.
 |---|---|
 | `plain` | output key `street` |
 | `aliased` | output key `addr.line1` |
+| `nested` | output key `applicant.street` |
+| `nested-aliased` | output key `applicant.addr.street` |
+| `nested-section` | output key `street` |
 | `missing` | rejected with `E-REF-03` |
 | `cycle` | rejected with `E-REF-04` |
 | `not-mergeable` | rejected with `E-BLOCK-01` |
@@ -4934,4 +4956,4 @@ analysis over unbounded collections (§6.6), and the keyword-resolution table
 
 ---
 
-*End of specification. FormScript 1.0.0, revision r20.*
+*End of specification. FormScript 1.0.0, revision r21.*
