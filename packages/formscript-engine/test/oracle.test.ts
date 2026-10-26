@@ -69,6 +69,8 @@ interface OracleRun {
   readonly codes: readonly string[];
   /** The deferred constraints, as `path: code` (Spec-5.12). */
   readonly deferred: readonly string[];
+  /** The diagnostics the transaction reports, by code (Spec-14.1). */
+  readonly diagnostics: readonly string[];
   readonly output: unknown;
   readonly rule: string;
 }
@@ -201,6 +203,7 @@ describe('the specification oracle', () => {
         expect(result.deferred.map((entry) => `${entry.path.join('.')}: ${entry.code}`)).toEqual([
           ...run.deferred,
         ]);
+        expect(result.diagnostics.map((entry) => entry.code)).toEqual([...run.diagnostics]);
 
         // The output document.
         expect(result.output).toEqual(run.output);
