@@ -87,7 +87,7 @@ interface CorpusFieldValidity {
   readonly path: readonly string[];
   readonly validity: string;
   /** The violations of the field, by the code the specification names. */
-  readonly violations: readonly { readonly code: string; readonly kind: string }[];
+  readonly violations: readonly { readonly code: string; readonly kind: string; readonly severity: string }[];
 }
 
 /** An assignment of the filled run. */
@@ -193,6 +193,7 @@ function validityOf(engine: Engine): CorpusValidity {
       violations: field.result.violations.map((violation) => ({
         code: violation.code,
         kind: violation.kind,
+        severity: violation.severity,
       })),
     })),
   };

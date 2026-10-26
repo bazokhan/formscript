@@ -375,6 +375,71 @@ function checkGrammarReachability(model: SpecModel): Finding[] {
   return findings;
 }
 
+/**
+ * The closing line names the revision the document is at.
+ *
+ * The line is the one thing in the file that states, to a reader who opens it,
+ * which revision they are holding. It drifted twice — it named r7 while the
+ * text was at r18, and r24 while the text was at r26 — because nothing checked
+ * it. The revision history is the authority, so the line is compared with it.
+ */
+function checkClosingLine(model: SpecModel): Finding[] {
+  const findings: Finding[] = [];
+  const lines = model.raw.split('\n');
+  let closing = -1;
+  for (let index = 0; index < lines.length; index += 1) {
+    if (/^\*End of specification\./.test(lines[index] ?? '')) closing = index;
+  }
+
+  if (closing < 0) {
+    findings.push({
+      rule: 'closing-line-missing',
+      severity: 'error',
+      message: 'The document has no closing line naming its version and revision',
+      line: model.lineCount,
+    });
+    return findings;
+  }
+
+  const text = lines[closing] ?? '';
+  const named = /^\*End of specification\.\s+FormScript\s+(\S+?),?\s+revision\s+r(\d+)\.\*\s*$/.exec(
+    text.trim(),
+  );
+  if (named === null) {
+    findings.push({
+      rule: 'closing-line-malformed',
+      severity: 'error',
+      message: 'The closing line does not name a version and a revision',
+      line: closing + 1,
+      detail: text.trim(),
+    });
+    return findings;
+  }
+
+  const namedRevision = Number.parseInt(named[2] ?? '', 10);
+  if (namedRevision !== model.revision) {
+    findings.push({
+      rule: 'closing-line-revision-mismatch',
+      severity: 'error',
+      message: `The closing line names revision r${namedRevision}, and the document is at r${model.revision}`,
+      line: closing + 1,
+      detail: 'the revision history is the authority; the closing line is a statement about it',
+    });
+  }
+
+  const namedVersion = (named[1] ?? '').replace(/,$/, '');
+  if (model.version !== 'unknown' && namedVersion !== model.version) {
+    findings.push({
+      rule: 'closing-line-version-mismatch',
+      severity: 'error',
+      message: `The closing line names version ${namedVersion}, and the document declares ${model.version}`,
+      line: closing + 1,
+    });
+  }
+
+  return findings;
+}
+
 export function lintSpec(model: SpecModel): LintReport {
   const findings = [
     ...checkDuplicateStatements(model),
@@ -385,6 +450,7 @@ export function lintSpec(model: SpecModel): LintReport {
     ...checkErrorCodes(model),
     ...checkKeywordLists(model),
     ...checkGrammarReachability(model),
+    ...checkClosingLine(model),
   ].sort((a, b) => a.line - b.line);
 
   return {
