@@ -1,7 +1,7 @@
 # FormScript — Implementation Progress
 
 
-**Published specification: 1.0.0** (revision r23). The specification's own
+**Published specification: 1.0.0** (revision r24). The specification's own
 revision history records every change to its normative text; the rows below are
 the build log of the work that made it.
 
@@ -2271,3 +2271,125 @@ now, and the separator is visible.
   needs a cross-field rule of its own has to state it in the form that owns
   the data, which is a rule about composition that has not been written down
   anywhere yet.
+
+---
+
+## Cycle 23 — The oracle checks all four surfaces, and the hole it found
+
+**Status:** complete.
+
+### What was done
+
+**The oracle checked one surface out of four.** Spec-15.6 asks two conforming
+runtimes to produce identical *field values*, *validity states*, *validation
+error codes* and *output documents*. The oracle — the instrument that judges a
+runtime against the **words** of the specification rather than against the first
+implementation's answers — checked the output document and nothing else. A
+runtime that agreed on the output and disagreed on every validity state would
+have passed it.
+
+Each of the nineteen runs now states all four surfaces:
+
+| Surface | What the run states | The specification |
+|---|---|---|
+| Field values | the content, the applicability, the Touched flag, and the value an expression reads, for every field of the form | Spec-5.2, Spec-5.8 |
+| Validity states | `$form.valid`, whether the form is submittable, the first failing field, the invalid fields, the pending fields | Spec-10.13, Spec-10.16, Spec-10.17 |
+| Error codes | every violation as `path: code`, and every deferred constraint | Spec-10.5, Spec-5.12 |
+| Output documents | the document itself, as before | Spec-4.35 |
+
+The two absences are told apart in the values — `null` is not `inapplicable`
+(Spec-5.22) — and a number is its canonical decimal form (Spec-5.32). The
+second runtime now checks the same four surfaces against the same file, in its
+own suite, and not the output document alone.
+
+**The oracle found a hole in the specification on its first run.** A field whose
+content is `unparsed` — one the user typed into a number field, where the type
+refused it — was:
+
+- kept, with the raw text, so that typing is not lost (Spec-5.6) ✓
+- read as `null` by other expressions (Spec-5.6) ✓
+- **judged `valid`**, so the form was valid and submittable ✗
+- **reported under no code at all** ✗
+- and the output document was correctly withheld (Spec-4.35) ✓
+
+Three statements wanted that field to be invalid — Spec-4.35 ("blocks
+submission"), Spec-5.6 ("is itself a type finding") and the `E-EVAL-05` row of
+§14.6 ("the field is invalid by type finding") — and the derivation of validity
+in Spec-5.11 could not produce `invalid` from it, because it read only the
+applicability and the constraint outcomes. A field with no constraints at all
+was `valid` by derivation, whatever it held. The hole was in the **words** as
+much as in the code, and the words are now closed:
+
+- **§5.2.1** — the validity table names the content axis: `invalid` means a
+  binding constraint fails **or** the content is `unparsed` or `failed`.
+- **Spec-5.11** — the derivation yields `invalid` for those contents.
+- **Spec-5.6** — the finding is reported *against the field*, under `E-EVAL-05`.
+- **Spec-4.35** — the sentence cites the invalidity, so the reason a form is not
+  submittable is written down.
+- **Spec-10.13** — "every active, **required** field is valid" became "every
+  active field is valid", with a `pending` field carved out. The word
+  "required" let a field that was *not* required but held the wrong type pass,
+  which contradicted Spec-4.35.
+- **§14.6** — the `E-EVAL-05` row says the finding is reported against the field.
+
+The specification is at **r24**. The engine judges such a field invalid, reports
+the finding against it under `E-EVAL-05`, judges no constraint on it — there is
+no value to test — and the form is neither valid nor submittable. The second
+runtime does the same.
+
+**A snapshot that did not restore the state it described.** A date entered as
+text is serialised as that text (Spec-4.46). The first implementation kept the
+text in the data plane and turned it into an instant on the way back in, so a
+form that was saved and reloaded produced a different output document:
+
+```text
+before the restore   {"d":"2024-01-01"}
+after the restore    {"d":"2024-01-01T00:00:00.000Z"}
+```
+
+A snapshot that does not restore the state it describes is not save-and-resume
+(Spec-8.24). The restore keeps the text now, in both runtimes, and the output
+document is the same on both sides of a save.
+
+**The command line now shows the code of a violation.** `formscript run` printed
+the path and the message of a violation and not its code, and the code is the
+part two runtimes have to agree on (Spec-15.6). It is printed now.
+
+### Verification performed
+
+| Check | Command | Result |
+|---|---|---|
+| The unit tests | `npx vitest run` | 1167 passed / 32 files |
+| The specification | `npm run verify:spec` | 0 errors, 0 warnings, 17 notes |
+| The first implementation | `npm run conformance` | 127 passed, 0 failed |
+| The second implementation | `cd formscript-kotlin && ./gradlew test --rerun-tasks` | 152 tests, 0 failures |
+| Both, together | `npm run conformance:cross` | both satisfy the same pinned revision, r24 |
+| The declared level | `npm run formscript -- level` | the declared level is supported |
+| The site | `npm run build:site` | 69 pages, 1276 coverage checks |
+| Accessibility | `npm run a11y` | 0 violations on 70 pages |
+
+### Open obligations carried into Cycle 24
+
+- The oracle is still seven documents out of 232. It now checks four surfaces
+  instead of one, which is four times the evidence, and it is still seven
+  documents. The corpus fixtures are differential: they catch a divergence and
+  not a shared misreading, and the oracle is the instrument that catches a
+  shared misreading.
+- The oracle has no document that exercises a `choice` bound to a source, a
+  cross-field constraint, or a `group` that is not a repeat's parent. The
+  features are in the corpus and in the conformance rows, and they are not in
+  the instrument.
+- A type finding is a violation, and a violation carries the kind of the
+  constraint that failed. The kind of a type finding is `type`, which is not a
+  constraint kind, and the renderers show a violation's message without asking
+  what kind it was.
+- The specification's rule for a `date` on the wire is two sentences that pull
+  in different directions for a value the runtime computed: "a `date` is
+  serialised as `YYYY-MM-DD`" and "a `datetime` that the runtime computed — a
+  moment, such as the result of `now()` or `today()` — is serialised in UTC
+  with exactly three fractional digits". Both runtimes serialise a computed
+  `today()` as the instant, and both serialise an entered date as its text,
+  and the words should say which is which without a reader having to decide.
+- The impact report names the documents that include a module directly, and
+  does not say "this document takes the value of that parameter" across two
+  levels. The second runtime has no equivalent of the report at all.
