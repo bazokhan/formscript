@@ -2764,3 +2764,117 @@ moved.
   cross-runtime evidence is mostly differential: the corpus fixtures carry the
   first implementation's own answers, so they catch a divergence and not a
   shared misreading.
+
+## Cycle 27 — A failed source carries its failure, and the report says who includes a module
+
+**Three things, found by holding the words against the runtimes and by
+reading a report against the tree it described.**
+
+**A source that failed and a source that yielded nothing were the same
+state.** Spec-11.11 says that a source that fails to resolve leaves the fields
+that depend on it without a choice set and that the failure is reported as
+`E-IO-01`, and that a field whose source failed is not in the state of a field
+whose source yielded no values. Neither runtime reported the failure:
+
+```text
+before   a field whose source failed   choice set empty, not pending, no diagnostic
+         a field whose source yielded   choice set empty, not pending, no diagnostic
+         nothing                          the same state
+after    a field whose source failed   choice set empty, not pending, E-IO-01
+         a field whose source yielded   choice set empty, not pending, no diagnostic
+```
+
+The two states the statement tells apart were one state, and a runtime with no
+source resolver of its own could not tell them apart at all. Both engines now
+report the failure as `E-IO-01` when a field depends on a source whose status
+is `error`. The failure is a notice and not a failure of the transaction: the
+fields that depend on the source are left without a choice set, the form still
+works (Spec-11.7), and one failure is reported once however many fields depend
+on the source.
+
+**No run exercised a choice set the host had resolved.** The rule of §10.7 for
+such a choice set was the same rule in the words and in no run at all: no
+document of the corpus declares a `source`, and a questionnaire converted from
+XForms cannot carry one. The oracle now says what the host said — each run may
+name the status of a source and the value it yielded, and both runtimes read
+it — and `examples/sources.forms` carries the three states the specification
+names, in four runs whose expected values were written out of the
+specification before the runtime was run. The oracle is at thirteen documents
+and thirty-nine runs.
+
+**The impact report told a document that includes a module from one that
+reaches it through another.** A document's edge list carries the includes of
+the modules it includes, so the report listed a document as including a module
+whose include it does not write:
+
+```text
+before   address.forms  2 dependents
+           loan.forms          the loan includes the address module
+           person.forms        the person module includes the address module
+after    address.forms  2 dependents
+           includes  person.forms
+           reaches   loan.forms
+```
+
+A change to the module reaches both, and the reader of the report needs to
+know which is which.
+
+**One carried obligation was wrong, and the report was already right.** The
+obligation carried from Cycle 25 said that the report "does not say 'this
+document takes the value of that parameter' across two levels". It does. A
+document two levels up takes the value a module declares when the include
+between them supplies none, and does not take it when that include supplies
+one — and the report said exactly that in both cases, as a tree of three
+documents confirms. What the report did not do was tell a document that
+includes a module from one that reaches it through another, and that is what
+this cycle fixed. The obligation is closed as wrong, not as unfinished.
+
+### What was done
+
+**The words did not change; the code did.** Spec-11.11 already said that the
+failure is reported as `E-IO-01`, so there was nothing to amend. The
+catalogue's row for `E-IO-01` cited nothing, and now cites Spec-11.11 and
+says what the failure leaves behind — that is the one normative change, and
+it is r27.
+
+**The oracle carries the state of the sources.** The fixture says, per run,
+the status of each source and the value it yielded; the first runtime reads
+them from the fixture and the second runtime reads them from its own copy of
+it, so the two cannot disagree about a source by running at different moments
+— the same argument the fixed clock makes about a computed value.
+
+### Verification performed
+
+| Check | Command | Result |
+|---|---|---|
+| The unit tests | `npx vitest run` | 1224 passed / 32 files |
+| The specification | `npm run verify:spec` | 0 errors, 0 warnings, 14 notes |
+| The first implementation | `npm run conformance` | 127 passed, 0 failed |
+| The second implementation | `cd formscript-kotlin && ./gradlew test --rerun-tasks` | 161 tests, 0 failures |
+| Both, together | `npm run conformance:cross` | both satisfy the same pinned revision, r27 |
+| The declared level | `npm run formscript -- level` | the declared level is supported |
+| The corpus | `npm run corpus:fixtures` | r27, 232 corpus documents |
+| The oracle | `npx vitest run packages/formscript-engine/test/oracle.test.ts` | 54 passed — 13 documents, 39 runs |
+| The site | `npm run build:site` | 69 pages, 1281 coverage checks |
+| Accessibility | `npm run a11y` | 0 violations on 70 pages |
+
+The specification is at **r27**, with 347 statements, and no statement number
+moved.
+
+### Open obligations carried into Cycle 28
+
+- The second runtime has no equivalent of the impact report at all: it has no
+  CLI. The report is a tool and not part of the specification, so there is no
+  rule for it to break — but a runtime that cannot answer "what does a change
+  to this module break?" cannot be used the way the first one is.
+- The oracle is thirteen documents out of 232. Until it covers the corpus, the
+  cross-runtime evidence is mostly differential: the corpus fixtures carry the
+  first implementation's own answers, so they catch a divergence and not a
+  shared misreading.
+- The corpus's 424 violations are all of severity `error`: no converted form
+  of the corpus declares a `warn` constraint, because a questionnaire
+  converted from XForms cannot carry one. The corpus's severity comparison
+  therefore catches a runtime that mislabels every violation and nothing more.
+  The warning path is covered by the oracle alone.
+- The runtime-resolved choice set is covered by the oracle alone too, for the
+  same reason: no converted form of the corpus declares a `source`.
