@@ -100,6 +100,31 @@ build can fail on it.
 npm run formscript -- impact examples/composition
 ```
 
+A module may also declare parameters, so that one module serves several uses
+with different values: an applicant's address and an employer's address are
+the same shape, and they are not the same form.
+
+```forms
+form address version = "1.0" {
+  param street_label = "Street"
+
+  field street {
+    type  = string
+    label = street_label
+  }
+}
+```
+
+```forms
+include "./address.forms" as applicant with {
+  street_label = "Address of applicant"
+}
+```
+
+The value is substituted when the module is merged, so the composed form holds
+no parameter and is a form like any other.
+[`docs/PARAMETERS.md`](./docs/PARAMETERS.md) says why.
+
 ## Packages
 
 | Package | Specification section | Responsibility |
@@ -109,7 +134,7 @@ npm run formscript -- impact examples/composition
 | `@formscript/ast` | §4 | Abstract syntax tree node definitions |
 | `@formscript/lexer` | §3 | Source text → tokens |
 | `@formscript/parser` | §4 | Tokens → AST |
-| `@formscript/loader` | §4.15 | Include resolution: merging one document into another |
+| `@formscript/loader` | §4.15, §4.16 | Include resolution: merging one document into another, and the parameters of a module |
 | `@formscript/types` | §5 | Type lattice, type references, absence, field state |
 | `@formscript/scope` | §3.4, §6.3 | Symbol table and lexical scoping |
 | `@formscript/decimal` | §5.6 | Exact decimal128 arithmetic |

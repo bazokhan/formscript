@@ -108,6 +108,27 @@ formscript impact — 8 documents, 4 modules, 1 changes
 Both forms that read the postcode are named, and the exit code is 1, so a
 build can fail on it.
 
+## One module, two uses
+
+The two forms above share a module, and the shared module is the same module
+in both: same fields, same rules, same labels. What an applicant's address
+and an employer's address do *not* share is their labels, and their
+requiredness — one is required and the other is not.
+
+A module may now declare parameters, and the form that includes it may give
+them values:
+
+```forms
+include "./modules/address.forms" as applicant with {
+  street_label = "Address of applicant"
+}
+```
+
+The value is substituted when the module is merged, so the composed form
+holds no parameter, and the four surfaces above are the same as they would
+be for the hand-written form. [`PARAMETERS.md`](./PARAMETERS.md) has the
+reasoning.
+
 ## What this does not claim
 
 - It does not claim that composition is right for every form. It is right

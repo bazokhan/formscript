@@ -1,7 +1,7 @@
 # FormScript — Implementation Progress
 
 
-**Published specification: 1.0.0** (revision r21). The specification's own
+**Published specification: 1.0.0** (revision r22). The specification's own
 revision history records every change to its normative text; the rows below are
 the build log of the work that made it.
 
@@ -2058,3 +2058,130 @@ reference implementation, and runs the command.
   the data, which is a rule about composition that has not been written down
   anywhere yet.
 
+
+## Cycle 21 — Parameters, and a cross-runtime job that could read both repositories
+
+**Status:** complete.
+
+### What was done
+
+**The cross-runtime job was red, and the reason was a credential.** The `cross`
+job checked out `bazokhan/formscript-kotlin` with the workflow's own
+`GITHUB_TOKEN`. That token is scoped to the repository the workflow runs in, so
+the checkout of the second private repository failed with "Not Found" and the
+job never reached the conformance run. A **read-only deploy key** replaces it:
+the key grants that job nothing but the contents of that one repository, and
+nothing anywhere else, which is narrower than any personal access token would
+have been. The public host keys are GitHub's own, taken from
+`https://api.github.com/meta`.
+
+**A module may now declare parameters.** Composition reuses a module by path,
+and the path was the only thing that could vary between two uses of one
+module. An applicant's address and an employer's address are the same shape
+with the same rules, but they are not the same form: one is required, the
+other is not; one is labelled "Address of applicant", the other "Address of
+employer". Without parameters the only way to get that was to copy the module
+file and edit the copy — the duplication composition exists to remove.
+
+```forms
+form address version = "1.0" {
+  param street_label = "Street"
+  param street_required = true
+
+  field street {
+    type     = string
+    label    = street_label
+    required = street_required
+  }
+}
+```
+
+```forms
+include "./address.forms" as applicant with {
+  street_label = "Address of applicant"
+}
+```
+
+The design is in [`PARAMETERS.md`](../docs/PARAMETERS.md). The decision that
+shapes everything else is that **the value is substituted when the module is
+merged**: the merged form holds no parameter, so it is the tree an author
+would have written by hand, and the runtime of the merged form is the runtime
+of an ordinary form. Nothing about the data plane changes, in either runtime,
+because neither runtime ever learns that parameters exist.
+
+The alternative — a parameter as a runtime constant — is more expressive, and
+it was rejected for the guarantee it costs. It would put a new declaration
+kind into the scope model, the type checker and the evaluator of every
+runtime, for a benefit the composition step already provides: a module on its
+own is analysed with its declared values.
+
+Every value of a parameter is a **literal**, or the name of a parameter of the
+including document. A value is written in the including form's scope and
+lands in the module's scope; a literal has no scope, so it cannot be captured
+by a name the module happens to use, and two implementations cannot disagree
+about what it means.
+
+The specification moved to **r22** with it: §4.16 and Spec-4.54 to
+Spec-4.62, `param` and `with` as soft keywords, five new error codes
+(`E-SYN-09`, `E-REF-05` to `E-REF-08`) and `E-REF-09` for a document that
+declares parameters and was never composed. The statement count is 343.
+
+**Seven rows were added to §18.7**, because a parameter only means something
+where a module is included with a value:
+
+| Row | What it holds |
+|---|---|
+| `parameterized` | the declared value is used |
+| `parameterized-supplied` | the supplied value is used |
+| `parameterized-twice` | one module, two values, two output paths |
+| `parameter-unknown` | `E-REF-05` |
+| `parameter-no-value` | `E-REF-06` |
+| `parameter-not-literal` | `E-REF-08` |
+| `parameter-name-clash` | `E-REF-07` |
+
+**The second runtime reached the same place, and found a gap of its own.** The
+comparison of a whole output document had never been exercised there: the rows
+compared *keys*, and a Java map prints as `{street=Main Street}` rather than
+as JSON. Three of the new rows compare whole documents, so the comparison is
+now made against the JSON model, with numbers compared by value so that `1.50`
+and `1.5` are the same number.
+
+### Verification performed
+
+| Check | Command | Result |
+|---|---|---|
+| The unit tests | `npx vitest run` | 1150 passed / 32 files |
+| The specification | `npm run verify:spec` | 0 errors, 0 warnings, 17 notes |
+| The first implementation | `npm run conformance` | 127 passed, 0 failed |
+| The second implementation | `cd formscript-kotlin && ./gradlew test --rerun-tasks` | 151 tests, 0 failures |
+| Both, together | `npm run conformance:cross` | both satisfy the same pinned revision, r22 |
+| The published fixtures | `npm run corpus:fixtures` | revision r22, 232 corpus documents |
+| The declared level | `npm run formscript -- level` | the declared level is supported |
+
+### Open obligations carried into Cycle 22
+
+- The oracle is seven documents out of 232. Until it covers the corpus, the
+  cross-runtime evidence is still mostly differential: the corpus fixtures
+  carry the first implementation's own answers, so they catch a divergence
+  and not a shared misreading. The oracle is the instrument that catches a
+  shared misreading, and it is still a handful of documents.
+- The impact report does not follow a parameter. It compares the contract of a
+  declaration, and a module's declaration now reads `default = street_default`
+  — a name the reader has to resolve by looking at the include. Renaming a
+  parameter is reported as a change to the declaration that uses it, but the
+  report does not yet name the *includes* that supply the value, which are the
+  things that break.
+- The impact report is a TypeScript tool. The second runtime has no
+  equivalent, and a report only one implementation can produce is a report
+  only one team can trust.
+- A parameter's value is a literal. A module that needs a value which depends
+  on the form cannot have one; it must read the fields of the form that
+  includes it instead, which is possible but not obvious, and the
+  specification does not yet say so in the place a reader would look.
+- The measurement compares one form against itself. It does not yet measure
+  a form that a *team* maintains: how many forms share a module across a
+  repository, and what the module graph of a real estate looks like.
+- A module may still only contribute entity blocks and text. A module that
+  needs a cross-field rule of its own has to state it in the form that owns
+  the data, which is a rule about composition that has not been written down
+  anywhere yet.
