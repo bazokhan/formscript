@@ -2484,7 +2484,12 @@ revision that says it.
 - The oracle has no document with a `choice` bound to a `source`. The
   corpus has a hundred and four, and the case is the choice set of a field
   whose source has not resolved: the set is empty (Spec-11.7), and the field
-  is judged against an empty set.
+  is judged against an empty set. **Corrected in Cycle 25:** the number is
+  wrong and the premise is wrong with it. No document of the corpus declares
+  a `source` at all, and a `choice` cannot be bound to one — Spec-7.13 says a
+  `choice` MUST NOT declare `options` or `optionsFrom`. The case that was
+  really missing was the choice set of a field that declares `options`, and
+  the rule behind it was not implemented at all.
 - The specification's rule for a `date` on the wire is two sentences that pull
   in different directions for a value the runtime computed: "a `date` is
   serialised as `YYYY-MM-DD`" and "a `datetime` that the runtime computed — a
@@ -2495,3 +2500,132 @@ revision that says it.
 - The impact report names the documents that include a module directly, and
   does not say "this document takes the value of that parameter" across two
   levels. The second runtime has no equivalent of the report at all.
+
+## Cycle 25 — The choice set constrains the value, and the words say so
+
+**A field's choice set constrained nothing.** Spec-4.24 says that `options`
+constrains a field's value to one of the option keys. Neither runtime
+enforced it. A field that declared `options = ["a" = "A"]` accepted the value
+`z`, the form was valid, the form was submittable, and the output document
+carried `z`:
+
+```text
+before   field country { type = string, options = ["nl" = "Netherlands", "usa" = "United States"] }
+         assigned "de"
+after    validity valid, no violation, output {"country":"de"}
+```
+
+The specification never said what such a value is. It said that the choice
+set constrains the value, and it did not say what a value outside the set
+reports, whether the field is invalid, or whether the output document keeps
+the value. So the two implementations agreed on nothing, and a third
+implementation that read Spec-4.24 and enforced it would have disagreed with
+both.
+
+**§10.7 says what the choice set does.** A field whose choice set is not
+empty — the option keys of its `options`, or the values its `source` yielded —
+accepts only values among those keys. A value outside them violates the choice
+set: the field is `invalid` (Spec-5.11), the violation is reported under
+`E-VAL-02`, and the value keeps its content and is still projected into the
+output document (Spec-4.35). The choice set does not change the field's type:
+a value among the keys that does not fit the declared type is a type finding
+(Spec-5.6), and a value that fits the type but is not among the keys violates
+the choice set.
+
+**§10.7 says what an empty choice set does.** A field whose choice set is
+empty accepts any value of its declared type. The set is empty when the field
+declares neither `options` nor `optionsFrom` (Spec-4.27), when its source has
+not resolved (Spec-11.7), when its source failed (Spec-11.11), and when its
+source yielded no values (Spec-4.28). Spec-4.27 already said this for the
+first case; the rest of the cases are the same rule seen from the runtime.
+
+**§10.8 says what a constraint over a field that holds nothing does.** This
+was the silence the previous cycle named, and it is now closed in three
+parts:
+
+- A constraint that judges the field's own value — `min`, `max`,
+  `minLength`, `maxLength`, `pattern`, `email`, `phone`, `url`, `unique`,
+  `in`, `notIn`, `multipleOf`, and the choice set — is **vacuous** when the
+  field's content is `empty`: it is not evaluated, and it neither passes nor
+  fails.
+- `required` and `accepted` judge whether the field was answered, and are
+  evaluated whatever the field holds. A `custom` constraint is evaluated
+  whatever the field holds, and an absent result is valid (Spec-10.6).
+- A cross-field constraint whose comparison is absent is **deferred**
+  (Spec-10.33). `equal`, `notEqual` and `cross` compare two values; when
+  either is absent the comparison is absent (Spec-5.23), so the constraint
+  cannot be judged. It is reported under `E-VAL-05` and the field is
+  `pending` rather than `invalid`.
+
+The last part fixes a defect both runtimes had. A `notEqual` over two
+unanswered fields compared two absent values and found them different, so
+the field was invalid and the form was not submittable before anybody had
+typed anything. A form that cannot be submitted before anybody has typed
+anything is a form nobody can submit. The comparison is now absent, the
+constraint is deferred, and the form is pending and submittable.
+
+**The catalogue now says which code a kind of constraint reports.** §14.6
+carries a table of the kinds and the codes: `required` is `E-VAL-01`,
+`accepted` is `E-VAL-04`, the cross-field kinds are `E-VAL-03`, and the rest
+— with the choice set — are `E-VAL-02`. The messages carried this mapping
+before, and both implementations read the messages that way, but a runtime
+that read them differently would report the same failure under another code
+and agree with the other runtime on everything else. The `E-STATE-01` row now
+cites Spec-7.4, the rule it describes, rather than §7.1, where `field` is
+defined.
+
+**The corpus answers a field with a choice set with one of its option keys.**
+The filled run assigned the string `example` to every field it could, and
+`example` is not among the option keys of the sixty-eight fields of the
+corpus that declare `options`. A fill the form forbids is not an answer any
+person could have given, and the fixture said about the generator rather
+than about the form. The filled run now answers with a permitted key, as it
+already answered an `enum` field with a member of the enum.
+
+**The oracle carries the three rules.** A new document,
+`examples/constraints.forms`, holds a field with a choice set, a field that
+compares itself with another, and a field with a bound, and six runs state
+what the specification says for each: nothing answered, a value inside the
+choice set, a value outside it, the comparison holding, the comparison
+failing, and the bound failing. The expected values were written from the
+specification before the runtime was run, and the runtime agreed with them on
+every one of the six. The oracle is at ten documents and thirty-one runs.
+
+The specification is at **r25**, with 347 statements.
+
+### Verification performed
+
+| Check | Command | Result |
+|---|---|---|
+| The unit tests | `npx vitest run` | 1193 passed / 32 files |
+| The specification | `npm run verify:spec` | 0 errors, 0 warnings, 14 notes |
+| The first implementation | `npm run conformance` | 127 passed, 0 failed |
+| The second implementation | `cd formscript-kotlin && ./gradlew test --rerun-tasks` | 155 tests, 0 failures |
+| Both, together | `npm run conformance:cross` | both satisfy the same pinned revision, r25 |
+| The declared level | `npm run formscript -- level` | the declared level is supported |
+| The corpus | `npm run corpus:fixtures` | r25, 232 documents |
+| The site | `npm run build:site` | 69 pages, 1280 coverage checks |
+| Accessibility | `npm run a11y` | 0 violations on 70 pages |
+
+### Open obligations carried into Cycle 26
+
+- The specification's rule for a `date` on the wire is two sentences that pull
+  in different directions for a value the runtime computed: "a `date` is
+  serialised as `YYYY-MM-DD`" and "a `datetime` that the runtime computed — a
+  moment, such as the result of `now()` or `today()` — is serialised in UTC
+  with exactly three fractional digits". Both runtimes serialise a computed
+  `today()` as the instant, and both serialise an entered date as its text,
+  and the words should say which is which without a reader having to decide.
+- The impact report names the documents that include a module directly, and
+  does not say "this document takes the value of that parameter" across two
+  levels. The second runtime has no equivalent of the report at all.
+- The specification says that a `source` that yields no values leaves the
+  field with an empty choice set (Spec-4.28) and that a source that failed
+  leaves the fields that depend on it without one (Spec-11.11). Both are
+  now the same rule in §10.7, but no document of the corpus declares a
+  `source`, so no run of the oracle or the corpus exercises a choice set that
+  was resolved at runtime rather than declared.
+- The catalogue's codes are now mapped to the kinds of constraint, but the
+  `severity` of a constraint — a `warn` prefix, §10.5 — is not in the
+  catalogue, and a runtime that read the severity from somewhere else would
+  report the same failure with a different severity.
