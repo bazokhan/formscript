@@ -1,0 +1,329 @@
+form loan_application version = "1.0", title = "Loan application" {
+
+  text {
+    "form.title":            "Loan application"
+    "form.subtitle":         "Takes about 5 minutes"
+    "form.reviews":          "{count, plural, =0 {No reviews yet} one {# review} other {# reviews}}"
+    "form.submit":           "Submit application"
+
+    "applicant.page":        "Applicant"
+    "applicant.section":     "About you"
+    "applicant.first_name":  "First name"
+    "applicant.last_name":   "Last name"
+    "applicant.dob":         "Date of birth"
+    "applicant.dob_hint":    "Format: YYYY-MM-DD"
+    "applicant.dob_required": "We need your date of birth to check eligibility"
+
+    "address.section":       "Where do you live?"
+    "address.country":       "Country"
+    "address.postcode":      "Postcode"
+
+    "income.page":           "Income"
+    "income.employment":     "Employment status"
+    "income.employer":       "Employer"
+    "income.annual":         "Annual income"
+    "income.payslip":        "Payslip"
+    "income.payslip_hint":   "PDF, JPEG or PNG, up to 5 MB"
+    "income.extra":          "Employment details"
+    "income.job_title":      "Job title"
+    "income.years":          "Years in this role"
+
+    "loan.page":             "The loan"
+    "loan.amount":           "Loan amount"
+    "loan.term":             "Repayment term"
+    "loan.rate":             "Annual rate"
+    "loan.monthly":          "Monthly payment"
+    "loan.affordable":       "I can afford this repayment"
+    "loan.guarantor_needed": "A guarantor is required"
+    "loan.guarantor":        "Guarantor"
+    "loan.guarantor_name":   "Guarantor's full name"
+    "loan.guarantor_consent": "The guarantor has agreed"
+    "loan.previous":         "Previous loans"
+    "loan.lender":           "Lender"
+    "loan.balance":          "Outstanding balance"
+    "loan.overdue":          "Currently overdue"
+    "loan.total_debt":       "Total existing debt"
+    "loan.max_advance":      "Maximum advance for you"
+    "loan.within_limit":     "Requested amount is within your limit"
+
+    "review.page":           "Review"
+    "review.terms":          "I confirm the information above is accurate"
+    "review.contact":        "You may contact me about this application"
+  }
+
+  source rate_card {
+    url    = $env.api + "/rates"
+    method = "GET"
+    cache  = "1h"
+    params = { product: "personal", term_months: term }
+    type   = object { annual_rate: number }
+  }
+
+  action submit_application {
+    method  = "POST"
+    url     = $env.api + "/applications"
+    when    = $form.valid
+    body    = $form.output
+    timeout = 15000
+    retry   = 2
+  }
+
+  state draft {
+    currentPage = "applicant"
+    filled      = filledFields()
+  }
+
+  page "applicant" {
+    label = t("applicant.page")
+    section identity {
+      label = t("applicant.section")
+      field first_name {
+        type = string
+        label = t("applicant.first_name")
+        validate { required; minLength = 1 }
+      }
+      field last_name {
+        type = string
+        label = t("applicant.last_name")
+        validate { required; minLength = 1 }
+      }
+      field birthdate {
+        type = date("YYYY-MM-DD")
+        label = t("applicant.dob")
+        hint  = t("applicant.dob_hint")
+        validate {
+          required
+          custom = age(self) is between 18 and 75
+                    ? true
+                    : t("applicant.dob_required")
+        }
+      }
+    }
+
+    section address {
+      label = t("address.section")
+      field country {
+        type    = string
+        label   = t("address.country")
+        options = [ "GB" = "United Kingdom", "IE" = "Ireland", "FR" = "France" ]
+        validate { required }
+      }
+      field postcode {
+        type    = string(2..10)
+        label   = t("address.postcode")
+        when    = country in ["GB", "IE"]
+        validate {
+          required when country in ["GB", "IE"]
+          pattern  = "^[A-Z0-9][A-Z0-9 ]{1,8}[A-Z0-9]$"
+        }
+      }
+    }
+  }
+
+  page "income" {
+    label = t("income.page")
+
+    field employment {
+      type    = enum("employed" = "Employed",
+                     "self"    = "Self-employed",
+                     "unemployed" = "Unemployed",
+                     "retired" = "Retired")
+      label   = t("income.employment")
+      default = "employed"
+      validate { required }
+    }
+
+    field employer {
+      type  = string
+      label = t("income.employer")
+      when  = employment in ["employed", "self"]
+      validate {
+        required when employment in ["employed", "self"]
+        maxLength = 120
+      }
+    }
+
+    field annual_income {
+      type  = number(0..10_000_000)
+      unit  = "GBP"
+      label = t("income.annual")
+      when  = employment in ["employed", "self"]
+      validate {
+        required when employment in ["employed", "self"]
+        min = 6000
+        warn max = 250_000
+      }
+    }
+
+    field payslip {
+      type    = file("pdf,jpeg,png", 5MB)
+      label   = t("income.payslip")
+      hint    = t("income.payslip_hint")
+      when    = employment in ["employed", "self"]
+      validate { required when employment in ["employed", "self"] }
+    }
+
+    group employment_extra {
+      label = t("income.extra")
+      when  = employment == "employed"
+
+      field job_title {
+        type  = string
+        label = t("income.job_title")
+        validate { required; maxLength = 80 }
+      }
+
+      field years_in_role {
+        type  = number(0..60)
+        label = t("income.years")
+        validate {
+          required
+          min = 0
+          max = 60
+        }
+      }
+    }
+  }
+
+  page "loan" {
+    label = t("loan.page")
+
+    field amount {
+      type    = number(500..250_000)
+      unit    = "GBP"
+      label   = t("loan.amount")
+      default = 10000
+      validate { required; min = 500; max = 250_000 }
+    }
+
+    field term {
+      type    = integer(1..40)
+      unit    = "months"
+      label   = t("loan.term")
+      default = 24
+      validate { required; min = 1; max = 40 }
+    }
+
+    field rate {
+      type  = number(0..60)
+      unit  = "%"
+      label = t("loan.rate")
+      value = rate_card.annual_rate
+    }
+
+    field monthly_payment {
+      type  = number
+      unit  = "GBP"
+      label = t("loan.monthly")
+      value = rate is known ? pmt(rate / 100 / 12, term, amount) : null
+    }
+
+    field affordable {
+      type  = boolean
+      label = t("loan.affordable")
+      value = monthly_payment is known and annual_income is known
+             ? monthly_payment * 12 <= annual_income * 0.35
+             : null
+    }
+
+    field guarantor_required {
+      type  = boolean
+      label = t("loan.guarantor_needed")
+      value = annual_income is known ? annual_income < 25_000 : null
+    }
+
+    group guarantor {
+      label = t("loan.guarantor")
+      when  = guarantor_required
+      field guarantor_name {
+        type  = string
+        label = t("loan.guarantor_name")
+        validate { required when guarantor_required }
+      }
+      field guarantor_consent {
+        type  = boolean
+        label = t("loan.guarantor_consent")
+        validate { accepted when guarantor_required }
+      }
+    }
+
+    repeat previous_loans {
+      label = t("loan.previous")
+      min   = 0
+      max   = 10
+      field lender {
+        type  = string
+        label = t("loan.lender")
+        validate { required }
+      }
+      field balance {
+        type  = number(0..1_000_000)
+        label = t("loan.balance")
+        validate { required; min = 0 }
+      }
+      field overdue {
+        type  = boolean
+        label = t("loan.overdue")
+      }
+    }
+
+    field total_existing_debt {
+      type  = number
+      label = t("loan.total_debt")
+      value = sum(item in previous_loans, item.balance)
+    }
+
+    field max_advance {
+      type  = number
+      label = t("loan.max_advance")
+      value = (annual_income * 0.35) - total_existing_debt
+    }
+
+    field within_limit {
+      type  = boolean
+      label = t("loan.within_limit")
+      value = max_advance is known and amount is known
+             ? amount <= max_advance
+             : null
+    }
+  }
+
+  page "review" {
+    label = t("review.page")
+
+    field consent_terms {
+      type  = boolean
+      label = t("review.terms")
+      validate { accepted }
+    }
+
+    field consent_contact {
+      type  = boolean
+      label = t("review.contact")
+      validate { accepted }
+    }
+  }
+
+  output {
+    first_name:        string
+    last_name:         string
+    birthdate:         date
+    country:           string
+    postcode:          string
+    employment:        enum("employed", "self", "unemployed", "retired")
+    employer:          string
+    annual_income:     number
+    amount:            number
+    term:              integer
+    rate:              number
+    monthly_payment:   number
+    guarantor.guarantor_name:    string
+    guarantor.guarantor_consent: boolean
+    total_existing_debt: number
+    previous_loans: array(0..10) of object {
+      lender:  string
+      balance: number
+      overdue: boolean
+    }
+  }
+}

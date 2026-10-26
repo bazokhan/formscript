@@ -1,0 +1,31 @@
+// The contact form, with the address block shared.
+//
+// The same form as `contact-monolith.forms`: the address rules are not
+// written here at all, they are merged in from the module that both forms
+// use. A change to them is one edit, and `formscript impact` names the forms
+// that read them.
+
+form contact version = "1.0", title = "Contact preferences" {
+
+  text {
+    "contact.page":  "Contact"
+    "contact.email": "Email"
+  }
+
+  page "contact" {
+    label = t("contact.page")
+    include "./modules/address.forms"
+
+    field email {
+      type  = string
+      label = t("contact.email")
+      validate { required; pattern = "^[^@]+@[^@]+$" }
+    }
+  }
+
+  output {
+    country:  string
+    postcode: string
+    email:    string
+  }
+}

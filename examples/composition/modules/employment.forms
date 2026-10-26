@@ -1,0 +1,79 @@
+// How the applicant earns: a shared module, merged inside the income page.
+//
+// The fields of the page are merged, not the page itself: a page is
+// presentation, and the form that owns it decides where it goes.
+
+form employment version = "1.0" {
+
+  text {
+    "income.employment":   "Employment status"
+    "income.employer":     "Employer"
+    "income.annual":       "Annual income"
+    "income.payslip":      "Payslip"
+    "income.payslip_hint": "PDF, JPEG or PNG, up to 5 MB"
+    "income.extra":        "Employment details"
+    "income.job_title":    "Job title"
+    "income.years":        "Years in this role"
+  }
+
+  field employment {
+    type    = enum("employed" = "Employed",
+                   "self"    = "Self-employed",
+                   "unemployed" = "Unemployed",
+                   "retired" = "Retired")
+    label   = t("income.employment")
+    default = "employed"
+    validate { required }
+  }
+
+  field employer {
+    type  = string
+    label = t("income.employer")
+    when  = employment in ["employed", "self"]
+    validate {
+      required when employment in ["employed", "self"]
+      maxLength = 120
+    }
+  }
+
+  field annual_income {
+    type  = number(0..10_000_000)
+    unit  = "GBP"
+    label = t("income.annual")
+    when  = employment in ["employed", "self"]
+    validate {
+      required when employment in ["employed", "self"]
+      min = 6000
+      warn max = 250_000
+    }
+  }
+
+  field payslip {
+    type    = file("pdf,jpeg,png", 5MB)
+    label   = t("income.payslip")
+    hint    = t("income.payslip_hint")
+    when    = employment in ["employed", "self"]
+    validate { required when employment in ["employed", "self"] }
+  }
+
+  group employment_extra {
+    label = t("income.extra")
+    when  = employment == "employed"
+
+    field job_title {
+      type  = string
+      label = t("income.job_title")
+      validate { required; maxLength = 80 }
+    }
+
+    field years_in_role {
+      type  = number(0..60)
+      label = t("income.years")
+      validate {
+        required
+        min = 0
+        max = 60
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+// The contact form, with the address block written out.
+//
+// This is the "before": the address rules are written here as well as in the
+// loan application, so a change to them has to be made twice, and nothing
+// says which other forms carry a copy.
+
+form contact version = "1.0", title = "Contact preferences" {
+
+  text {
+    "contact.page":      "Contact"
+    "contact.email":     "Email"
+    "address.section":   "Where do you live?"
+    "address.country":   "Country"
+    "address.postcode":  "Postcode"
+  }
+
+  page "contact" {
+    label = t("contact.page")
+
+    section address {
+      label = t("address.section")
+      field country {
+        type    = string
+        label   = t("address.country")
+        options = [ "GB" = "United Kingdom", "IE" = "Ireland", "FR" = "France" ]
+        validate { required }
+      }
+      field postcode {
+        type    = string(2..10)
+        label   = t("address.postcode")
+        when    = country in ["GB", "IE"]
+        validate {
+          required when country in ["GB", "IE"]
+          pattern  = "^[A-Z0-9][A-Z0-9 ]{1,8}[A-Z0-9]$"
+        }
+      }
+    }
+
+    field email {
+      type  = string
+      label = t("contact.email")
+      validate { required; pattern = "^[^@]+@[^@]+$" }
+    }
+  }
+
+  output {
+    country:  string
+    postcode: string
+    email:    string
+  }
+}

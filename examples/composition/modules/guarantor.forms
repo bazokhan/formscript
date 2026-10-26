@@ -1,0 +1,29 @@
+// The guarantor: a shared module, merged inside the loan page.
+//
+// The module reads a field of the form that includes it — `guarantor_required`
+// is declared in the loan page — so the module is not closed over its own
+// data: it is a part of a form, not a form.
+
+form guarantor version = "1.0" {
+
+  text {
+    "loan.guarantor":         "Guarantor"
+    "loan.guarantor_name":    "Guarantor's full name"
+    "loan.guarantor_consent": "The guarantor has agreed"
+  }
+
+  group guarantor {
+    label = t("loan.guarantor")
+    when  = guarantor_required
+    field guarantor_name {
+      type  = string
+      label = t("loan.guarantor_name")
+      validate { required when guarantor_required }
+    }
+    field guarantor_consent {
+      type  = boolean
+      label = t("loan.guarantor_consent")
+      validate { accepted when guarantor_required }
+    }
+  }
+}

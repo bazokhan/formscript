@@ -79,6 +79,27 @@ defines. `formscript run` evaluates a form with the engine of §9 and prints the
 output document of §4.33. See
 [`packages/formscript-cli/README.md`](./packages/formscript-cli/README.md).
 
+## Composing a form
+
+A form may include other documents, so a part of a form can be written once
+and used by every form that needs it. The loan application in
+[`examples/composition/`](./examples/composition) is in two shapes — one
+document, and a parent with four shared modules — and the measurement says
+they are the same form:
+
+```bash
+npm run measure:composition
+```
+
+[`docs/COMPOSITION.md`](./docs/COMPOSITION.md) holds the numbers and what they
+do and do not claim. `formscript impact` is the other half: it compares two
+trees and reports what a change to one breaks in the forms that use it, so a
+build can fail on it.
+
+```bash
+npm run formscript -- impact examples/composition
+```
+
 ## Packages
 
 | Package | Specification section | Responsibility |

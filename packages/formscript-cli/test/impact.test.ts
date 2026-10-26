@@ -71,10 +71,12 @@ const removed = tree('removed', {
 });
 
 const extended = tree('extended', {
-  'modules/address.forms': MODULE.replace(
-    '}\n',
-    '  field postcode { type = string }\n}\n',
-  ),
+  'modules/address.forms': `form address version = "1.0" {
+  field street { type = string }
+  field city { type = string }
+  field postcode { type = string }
+}
+`,
   'loan.forms': LOAN,
   'application.forms': APPLICATION,
 });
@@ -92,6 +94,28 @@ const nestedBefore = tree('nested-before', {
 const nestedAfter = tree('nested-after', {
   'modules/address.forms': MODULE.replace('field city { type = string }', 'field city { type = number }'),
   'loan.forms': NESTED,
+});
+
+const MODULE_WITH_RULES = `form address version = "1.0" {
+  field street { type = string }
+  field city { type = string, validate { required } }
+}
+`;
+
+const RULES_BEFORE = tree('rules-before', {
+  'modules/address.forms': MODULE_WITH_RULES,
+  'loan.forms': LOAN,
+});
+
+const RULES_AFTER = tree('rules-after', {
+  'modules/address.forms': MODULE_WITH_RULES.replace('validate { required }', 'validate { required; minLength = 2 }'),
+  'loan.forms': LOAN,
+});
+
+const LABEL_AFTER = tree('label-after', {
+  'modules/address.forms': MODULE.replace('field city { type = string }', 'field city { type = string, label = "City" }'),
+  'loan.forms': LOAN,
+  'application.forms': APPLICATION,
 });
 
 describe('the impact report', () => {
@@ -119,6 +143,19 @@ describe('the impact report', () => {
     expect(result.code).toBe(1);
     expect(result.out).toContain('removed');
     expect(result.out).toContain('application.forms reads city');
+  });
+
+  it('fails when the rules of a declaration change', () => {
+    const result = run('impact', RULES_BEFORE, RULES_AFTER);
+    expect(result.code).toBe(1);
+    expect(result.out).toContain('the rules changed');
+    expect(result.out).toContain('1 breaking change');
+  });
+
+  it('does not fail when only the label of a declaration changes', () => {
+    const result = run('impact', before, LABEL_AFTER);
+    expect(result.code).toBe(0);
+    expect(result.out).toContain('0 breaking changes');
   });
 
   it('does not fail when a declaration is only added', () => {

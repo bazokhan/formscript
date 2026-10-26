@@ -1878,3 +1878,92 @@ Three of them, and none of them was the code:
   the data, which is a rule about composition that has not been written down
   anywhere yet.
 
+---
+
+## Cycle 19 — Composition, measured
+
+### What was built
+
+**A measured demonstration that composition changes nothing about a form.**
+
+`examples/composition/` holds one loan application — the §17.2 document,
+unchanged — in two shapes: `loan-monolith.forms`, and `loan.forms` with four
+shared modules. The composed version moves the identity section, the address
+section, the income fields and the guarantor group into modules and includes
+them where they were. A second form, the contact form, shares the address
+module, which is the point of a shared module: two forms need the same
+address rules.
+
+`npm run measure:composition` runs both forms with the same transactions —
+the four the §18.5 flagship row uses, plus three that make the form answer
+more of itself — and compares everything a runtime produces.
+
+| Surface | | |
+|---|---|---|
+| the field values | the same | 24 |
+| the validity states | the same | 6 |
+| the validation error codes | the same | 6 |
+| the output document | the same | 14 keys |
+| the render intents | the same | 36 |
+
+The four surfaces are the four Spec-15.6 names. The render intents are
+checked as well, because the labels of a composed form come from the merged
+text catalogue, and that is worth checking rather than assuming.
+
+**The numbers, before and after.**
+
+| | one document | composed |
+|---|---|---|
+| the loan application | 294 lines, 1 document | 314 lines, 5 documents |
+| the address block | 2 copies | 1 copy, read by 2 forms |
+| a change to the postcode's type | 2 files to edit, and nothing names the forms | 1 file to edit, 2 forms named |
+
+The cost is twenty lines and four files, and it is a cost worth paying only
+when two forms need the same part. That is in the demonstration rather than
+hidden in it: a form that is only one form should stay one document.
+
+**The impact report learned to read a contract, not only a type.**
+
+The report said nothing about a change from `string(2..10)` to
+`string(4..10)`, because it compared the *type* of a declaration and the
+type of both is `string`. A declaration's contract is its type, its rules
+and its options; a change to any of them can break a consumer, and a change
+to the label cannot. The report now compares the contract — the shape of the
+statements that declare it, with the spans removed — and says "the rules
+changed" when the type held and the rules moved.
+
+The spans had to go: a statement's span in this parser runs to the end of
+the next token, so the text of `type = string` is `type = string }` in one
+document and `type = string,` in another. Comparing the text of a
+declaration therefore reported a change whenever a label was added next to
+it. Comparing the shape does not.
+
+### Verification performed
+
+| Check | Command | Result |
+|---|---|---|
+| The unit tests | `npx vitest run` | 1128 passed / 31 files |
+| The first implementation | `npm run conformance` | 120 passed, 0 failed |
+| The declared level | `npm run formscript -- level` | the declared level is supported |
+| The specification consistency | `npm run verify:spec` | 0 errors, 0 warnings, 17 notes |
+| The site | `npm run build:site` | 69 pages, 1256 coverage checks passed |
+| The accessibility | `npm run a11y` | 0 violations on 70 pages |
+| The measurement | `npm run measure:composition` | the four surfaces are the same |
+
+### Open obligations carried into Cycle 20
+
+- The impact report is a TypeScript tool. The second runtime has no
+  equivalent, and a report only one implementation can produce is a report
+  only one team can trust.
+- The measurement compares one form against itself. It does not yet measure
+  a form that a *team* maintains: how many forms share a module across a
+  repository, and what the module graph of a real estate looks like.
+- The comparison still runs one way: there is still no single command that
+  runs Spec-15.6 against two binaries.
+- The oracle still covers four documents, so most of the cross-runtime
+  evidence is still differential.
+- A module may still only contribute entity blocks and text. A module that
+  needs a cross-field rule of its own has to state it in the form that owns
+  the data, which is a rule about composition that has not been written down
+  anywhere yet.
+
