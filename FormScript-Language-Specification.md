@@ -48,11 +48,14 @@ normative text.
 
 ### r26 — 2026-10-27
 
-The rule for a date on the wire contradicted itself.
+A date on the wire contradicted itself, a warning stopped a form, and the
+closing line had drifted.
 
 | # | Change | Reason |
 |---|---|---|
 | 1 | §4.10: Spec-4.46 now says that a `date` or a `datetime` that was entered as text is serialised as that text, and that a `date` or a `datetime` the runtime computed is a moment | the sentence "a `date` is serialised as `YYYY-MM-DD`" and the sentence "a `datetime` that the runtime computed — a moment, such as the result of `now()` or `today()` — is serialised in UTC with exactly three fractional digits" pull in different directions for the result of `today()`, which is both a date and a moment. Spec-6.35 says that `today()` returns the UTC *date* of the transaction timestamp, and Spec-6.56 says that only a date or a datetime a runtime computed is a `date` rather than its own source text. Both runtimes serialise a computed date as the instant, and the rationale of the statement had said so all along; the normative sentences now say it too, and no statement number moves |
+| 2 | §5.2.1, Spec-5.11, Spec-10.13 and Spec-10.18: only a constraint of severity `error` invalidates a field or blocks submission | §10.5 said that a `warning` does not block submit, and the rest of the chapter made every failing constraint invalid whatever its severity. Both runtimes blocked submission on a `warn` constraint, so the flagship loan example could not be submitted by a high-income applicant. The words now agree with each other |
+| 3 | the closing line names revision r26 | it named r24 while the text was at r26. The r19 revision had found the same drift and fixed it by hand, and said that the line was the one thing in the file that could drift unnoticed because nothing checked it. Something checks it now: the specification linter compares the closing line with the revision history and fails when the two disagree |
 
 ### r25 — 2026-10-26
 
@@ -5261,4 +5264,4 @@ analysis over unbounded collections (§6.6), and the keyword-resolution table
 
 ---
 
-*End of specification. FormScript 1.0.0, revision r24.*
+*End of specification. FormScript 1.0.0, revision r26.*

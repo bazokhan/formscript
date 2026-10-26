@@ -38,6 +38,8 @@ export interface SpecModel {
   sourcePath: string;
   lineCount: number;
   version: string;
+  /** The revision the document is at: the newest entry of its revision history. */
+  revision: number;
   sections: SpecSection[];
   statements: SpecStatement[];
   errorCodes: SpecErrorCode[];
@@ -51,6 +53,19 @@ const HEADING_RE = /^#{2,3}\s+(\d+(?:\.\d+)?)\.?\s+(.*?)\s*$/;
 const STATEMENT_DEF_RE = /^\*\*Spec-(\d+)\.(\d+[a-z]?)(?:\s*\([^)]*\))?\.?\*\*/;
 const ERROR_CODE_DEF_RE = /^\|\s*`([EW]-[A-Z]+-\d{2})`\s*\|\s*([^|]*?)\s*\|/;
 const VERSION_RE = /\*\*Version\s+(\d+\.\d+\.\d+[^*]*)\*\*/;
+
+/**
+ * The revision the document is at: the newest entry of its revision history.
+ *
+ * The history is the authority. Every change to the normative text is recorded
+ * there, so the first entry under the heading is the revision the text is at.
+ */
+export function parseRevision(source: string): number {
+  const start = source.indexOf('## Revision history');
+  if (start < 0) return 0;
+  const match = /^###\s+r(\d+)\b/m.exec(source.slice(start));
+  return match?.[1] === undefined ? 0 : Number.parseInt(match[1], 10);
+}
 
 function parseSeq(raw: string): number {
   const numeric = Number.parseInt(raw, 10);
@@ -280,6 +295,7 @@ export function parseSpec(source: string, sourcePath = '<memory>'): SpecModel {
     sourcePath,
     lineCount: lines.length,
     version: VERSION_RE.exec(source)?.[1]?.trim() ?? 'unknown',
+    revision: parseRevision(source),
     sections,
     statements,
     errorCodes,

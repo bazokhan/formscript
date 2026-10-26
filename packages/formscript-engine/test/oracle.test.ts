@@ -65,9 +65,9 @@ interface OracleRun {
   readonly repeats?: readonly { readonly path: readonly string[]; readonly count: number }[];
   readonly fields: readonly OracleField[];
   readonly validity: OracleValidity;
-  /** The violations, as `path: code`, in document order (Spec-10.5). */
+  /** The violations, as `path: code: severity`, in document order (Spec-10.5). */
   readonly codes: readonly string[];
-  /** The deferred constraints, as `path: code` (Spec-5.12). */
+  /** The deferred constraints, as `path: code: severity` (Spec-5.12). */
   readonly deferred: readonly string[];
   /** The diagnostics the transaction reports, by code (Spec-14.1). */
   readonly diagnostics: readonly string[];
@@ -198,13 +198,14 @@ describe('the specification oracle', () => {
           pending: result.validity.pendingFields.map((path) => path.join('.')),
         }).toEqual(run.validity);
 
-        // The validation error codes: what failed, and what was deferred.
-        expect(result.violations.map((entry) => `${entry.path.join('.')}: ${entry.code}`)).toEqual([
-          ...run.codes,
-        ]);
-        expect(result.deferred.map((entry) => `${entry.path.join('.')}: ${entry.code}`)).toEqual([
-          ...run.deferred,
-        ]);
+        // The validation error codes: what failed, what was deferred, and how
+        // severe each of them is (Spec-10.18).
+        expect(
+          result.violations.map((entry) => `${entry.path.join('.')}: ${entry.code}: ${entry.severity}`),
+        ).toEqual([...run.codes]);
+        expect(
+          result.deferred.map((entry) => `${entry.path.join('.')}: ${entry.code}: ${entry.severity}`),
+        ).toEqual([...run.deferred]);
         expect(result.diagnostics.map((entry) => entry.code)).toEqual([...run.diagnostics]);
 
         // The output document.

@@ -72,7 +72,7 @@ What a runtime is judged by, and what each instrument is worth.
 | Instrument | What it is | Independent of the reference implementation? |
 |---|---|---|
 | **The §18 suite** | 127 rows read from the specification text at run time: 50 documents that must parse, 24 that must be rejected with a named code, 32 evaluation rows, 5 that must compile, the flagship end to end, and 15 multi-document rows that need more than one file | **Yes.** The rows are written in the specification, so a row added to §18.3 is picked up by the next run — there is no second copy to keep in step |
-| **The oracle** | 7 corpus documents whose expected outputs were written **by hand out of the specification**, each one citing the statement that gives it | **Yes.** This is the instrument that makes the second runtime a second reading rather than a second copy |
+| **The oracle** | 12 documents — 9 converted from the corpus and 3 written for the oracle — whose expected outputs were written **by hand out of the specification**, each one citing the statement that gives it | **Yes.** This is the instrument that makes the second runtime a second reading rather than a second copy |
 | **The corpus** | {{corpusDocuments}} real forms from FHIR and XForms, each run empty and filled | **No.** The corpus fixtures carry the reference implementation's own answers, so this is a *differential* test: it catches a divergence, not a shared misreading |
 | **The property suite** | 11 properties over the evaluator and the engine | **Partly.** The properties are written in the reference repository's own tests |
 

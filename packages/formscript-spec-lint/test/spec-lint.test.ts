@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { lintSpec } from '../src/checks.js';
-import { parseSpec, stripProse, stripTerminals } from '../src/parse.js';
+import { parseSpec, parseRevision, stripProse, stripTerminals } from '../src/parse.js';
 
 const SPEC_PATH = fileURLToPath(
   new URL('../../../FormScript-Language-Specification.md', import.meta.url),
@@ -181,6 +181,12 @@ describe('the shipped specification', () => {
     expect(report.version).toContain('1.0');
   });
 
+  it('closes with the revision it is at', () => {
+    const model = parseSpec(source, SPEC_PATH);
+    expect(model.revision).toBeGreaterThan(0);
+    expect(source).toContain(`*End of specification. FormScript 1.0.0, revision r${model.revision}.*`);
+  });
+
   it('parses every statement in the document', () => {
     const model = parseSpec(source, SPEC_PATH);
     expect(model.statements.length).toBeGreaterThan(300);
@@ -196,5 +202,54 @@ describe('the shipped specification', () => {
     }
     const missing = [...referenced].filter((code) => !defined.has(code));
     expect(missing).toEqual([]);
+  });
+});
+
+describe('lintSpec — the closing line', () => {
+  const document = (revision: number, closing: string): string =>
+    [
+      '# T',
+      '',
+      '**Version 1.0.0** · Normative',
+      '',
+      '## Revision history',
+      '',
+      `### r${revision} — 2026-10-27`,
+      '',
+      'A change.',
+      '',
+      '---',
+      '',
+      closing,
+    ].join('\n');
+
+  it('reports a closing line that names another revision', () => {
+    const source = document(26, '*End of specification. FormScript 1.0.0, revision r24.*');
+    expect(rules(source)).toContain('closing-line-revision-mismatch');
+  });
+
+  it('reports a closing line that names another version', () => {
+    const source = document(26, '*End of specification. FormScript 0.9.0, revision r26.*');
+    expect(rules(source)).toContain('closing-line-version-mismatch');
+  });
+
+  it('reports a document with no closing line', () => {
+    expect(rules(document(26, 'The end.'))).toContain('closing-line-missing');
+  });
+
+  it('reports a closing line that names no revision', () => {
+    const source = document(26, '*End of specification. FormScript 1.0.0.*');
+    expect(rules(source)).toContain('closing-line-malformed');
+  });
+
+  it('accepts a closing line that names the revision the document is at', () => {
+    const source = document(26, '*End of specification. FormScript 1.0.0, revision r26.*');
+    const found = rules(source);
+    expect(found).not.toContain('closing-line-revision-mismatch');
+    expect(found).not.toContain('closing-line-version-mismatch');
+  });
+
+  it('reads the revision from the revision history', () => {
+    expect(parseRevision(document(26, ''))).toBe(26);
   });
 });
