@@ -1967,3 +1967,94 @@ it. Comparing the shape does not.
   the data, which is a rule about composition that has not been written down
   anywhere yet.
 
+---
+
+## Cycle 20 — The oracle, extended, and Spec-15.6 against both runtimes
+
+### What was built
+
+**The oracle holds seven documents.** It held four, and the four covered a
+number, a choice, a repeat and a boolean. The three that were added cover
+ground the four did not:
+
+| Document | What it pins |
+|---|---|
+| `enketo-setvalue-triggered-by-calc` | a derived field takes the value of the field it reads, and is recomputed when that value changes (Spec-7.4) |
+| `enketo-repeat-relevant-select1` | a group contributes a data level (Spec-7.14); a guard is read in the element of the repeat it is written in (Spec-9.12); an inapplicable field is omitted and an empty one is an explicit null (Spec-4.35) |
+| `enketo-repeat-calc` | a repeat projects its elements as JSON objects (Spec-4.45), and an integer is carried as the canonical decimal string (Spec-4.36) |
+
+**The oracle found a misreading, and it was mine.** One of the new runs
+expected *no* output document, on the reading that a form with an unanswered
+required field cannot be submitted and so has no output document
+(Spec-10.13). The implementation produced one. The implementation is right
+and the reading was not: Spec-5.2 makes the content of an input field that
+was never answered `empty`, and only `unparsed` and `failed` keep a form
+from having an output document (Spec-4.35). **A form that is not submittable
+still has an output document.** The distinction is worth a row of its own,
+so the oracle now pins it — and the second runtime agrees with the first
+about it, which is worth more than it sounds: the Kotlin comparison is
+stricter than the TypeScript one about a key that is absent rather than
+null, so the two of them agreeing about it is not an accident of the
+comparison.
+
+**`npm run conformance:cross` runs Spec-15.6 against both binaries.** It
+runs the suite of §18 in this repository, runs the suite of the second
+runtime in the Kotlin repository, and checks that both repositories hold the
+same pinned fixtures — the same revision and the same hashes. One verdict,
+and the exit code says whether the obligation is discharged:
+
+```text
+FormScript — Spec-15.6, both runtimes
+
+  the first runtime — TypeScript, this repository
+    18.1     50 passed,    0 failed  pass
+    18.2     24 passed,    0 failed  pass
+    18.3     32 passed,    0 failed  pass
+    18.4      5 passed,    0 failed  pass
+    18.5      1 passed,    0 failed  pass
+    18.7      8 passed,    0 failed  pass
+    total   120 passed,    0 failed
+
+  the second runtime — Kotlin, D:\Trugraph\formscript-kotlin
+    suite   140 tests,    0 failed  pass
+
+  the pin
+    this repository   r21
+    the second one    r21
+    the same fixtures  yes
+
+both runtimes satisfy the same pinned revision of the specification — r21
+```
+
+The CI has a job for it: it checks out both repositories, builds the
+reference implementation, and runs the command.
+
+### Verification performed
+
+| Check | Command | Result |
+|---|---|---|
+| The unit tests | `npx vitest run` | 1139 passed / 31 files |
+| The oracle | `npx vitest run packages/formscript-engine/test/oracle.test.ts` | 28 passed — 7 documents, 15 runs |
+| The first implementation | `npm run conformance` | 120 passed, 0 failed |
+| The second implementation | `cd formscript-kotlin && ./gradlew test --rerun-tasks` | 140 tests, 0 failures |
+| Both, together | `npm run conformance:cross` | both satisfy the same pinned revision, r21 |
+| The declared level | `npm run formscript -- level` | the declared level is supported |
+
+### Open obligations carried into Cycle 21
+
+- The oracle is seven documents out of 232. Until it covers the corpus, the
+  cross-runtime evidence is still mostly differential: the corpus fixtures
+  carry the first implementation's own answers, so they catch a divergence
+  and not a shared misreading. The oracle is the instrument that catches a
+  shared misreading, and it is still a handful of documents.
+- The impact report is a TypeScript tool. The second runtime has no
+  equivalent, and a report only one implementation can produce is a report
+  only one team can trust.
+- The measurement compares one form against itself. It does not yet measure
+  a form that a *team* maintains: how many forms share a module across a
+  repository, and what the module graph of a real estate looks like.
+- A module may still only contribute entity blocks and text. A module that
+  needs a cross-field rule of its own has to state it in the form that owns
+  the data, which is a rule about composition that has not been written down
+  anywhere yet.
+

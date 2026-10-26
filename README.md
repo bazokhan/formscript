@@ -163,6 +163,18 @@ is not supported, and the level-4 check fails if the corpus it is compared
 against does not carry every field value, validity state, error code and output
 document, or if the fixtures are not the ones of the declared revision.
 
+The comparison itself is one command, which runs Spec-15.6 against **both**
+runtimes and reports one verdict:
+
+```bash
+npm run conformance:cross
+```
+
+It runs the suite of §18 here, runs the suite of the Kotlin runtime beside
+this repository, and checks that the two repositories hold the same pinned
+fixtures. Set `FORMSCRIPT_KOTLIN_REPO` if the second runtime is somewhere
+else.
+
 ## What came before
 
 This repository was a Vite + React visual editor with a Docusaurus site. Both

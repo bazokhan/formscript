@@ -30,6 +30,34 @@ jobs:
       - name: The declared conformance level, and the evidence behind it
         run: npm run formscript -- level
 
+  cross:
+    name: Spec-15.6 against both runtimes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: bazokhan/formscript-kotlin
+          path: formscript-kotlin
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.8.2'
+      - run: npm ci --no-audit --no-fund
+      - name: Build the workspace
+        run: npm run build
+      - name: Both runtimes, against the same pinned fixtures
+        run: npm run conformance:cross
+        env:
+          FORMSCRIPT_KOTLIN_REPO: ${{ github.workspace }}/formscript-kotlin
+
   site:
     name: Build the site and sweep it for accessibility
     runs-on: ubuntu-latest
