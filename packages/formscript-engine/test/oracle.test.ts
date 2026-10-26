@@ -86,6 +86,8 @@ interface OracleDocument {
 
 interface Oracle {
   readonly specRevision: number;
+  /** The instant every run is evaluated at, so a computed value can be pinned. */
+  readonly now: string;
   readonly documents: readonly OracleDocument[];
 }
 
@@ -163,7 +165,7 @@ describe('the specification oracle', () => {
         expect(parsed).not.toBeNull();
         expect(analyze(parsed!).ok).toBe(true);
 
-        const engine = new Engine(parsed!);
+        const engine = new Engine(parsed!, { now: () => new Date(oracle.now) });
         for (const repeat of run.repeats ?? []) {
           for (let index = 0; index < repeat.count; index += 1) {
             engine.mutateRepeat(repeat.path, { op: 'add' });

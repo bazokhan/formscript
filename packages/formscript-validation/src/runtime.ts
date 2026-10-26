@@ -246,7 +246,7 @@ export function evaluateField(
     if (guardOutcome.kind === 'skipped') continue;
 
     if (guardOutcome.kind === 'deferred') {
-      outcomes.push(DEFERRED);
+      outcomes.push({ ...DEFERRED, severity: spec.severity });
       deferred.push(
         violation(
           spec,
@@ -261,18 +261,18 @@ export function evaluateField(
 
     if (guardOutcome.kind === 'error') {
       error = true;
-      outcomes.push(FAILED);
+      outcomes.push({ ...FAILED, severity: spec.severity });
       continue;
     }
 
     const outcome = checkConstraint(spec, input, context, environment);
     if (outcome.kind === 'error') {
       error = true;
-      outcomes.push(FAILED);
+      outcomes.push({ ...FAILED, severity: spec.severity });
       continue;
     }
     if (outcome.kind === 'deferred') {
-      outcomes.push(DEFERRED);
+      outcomes.push({ ...DEFERRED, severity: spec.severity });
       deferred.push(
         violation(
           spec,
@@ -285,7 +285,7 @@ export function evaluateField(
       continue;
     }
     if (outcome.kind === 'fail') {
-      outcomes.push(FAILED);
+      outcomes.push({ ...FAILED, severity: spec.severity });
       violations.push(
         violation(
           spec,
@@ -298,7 +298,7 @@ export function evaluateField(
       continue;
     }
 
-    outcomes.push(PASSED);
+    outcomes.push({ ...PASSED, severity: spec.severity });
   }
 
   return {

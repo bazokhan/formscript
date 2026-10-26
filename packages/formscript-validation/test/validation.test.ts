@@ -462,12 +462,33 @@ describe('§10.5 — error severity', () => {
   it('does not let a warning block the form (Spec-10.18)', () => {
     const fixture = fieldFixture('type = integer, validate { warn max = 400 }');
     const result = judge(fixture, Decimal.fromInt(500n));
+    // Spec-5.11: a warning is guidance, and guidance does not invalidate a field.
+    expect(result.validity).toBe('valid');
+    const form = judgeForm({
+      strict: false,
+      fields: [{ path: ['f'], result }],
+    });
+    expect(form.submittable).toBe(true);
+    expect(form.violations[0]?.severity).toBe('warning');
+  });
+
+  it('still invalidates the field when a constraint of severity `error` fails (Spec-5.11)', () => {
+    const fixture = fieldFixture('type = integer, validate { max = 400 }');
+    const result = judge(fixture, Decimal.fromInt(500n));
     expect(result.validity).toBe('invalid');
     const form = judgeForm({
       strict: false,
       fields: [{ path: ['f'], result }],
     });
-    expect(form.violations[0]?.severity).toBe('warning');
+    expect(form.submittable).toBe(false);
+  });
+
+  it('reports a warning that fails without reporting it as a failure of the field (Spec-10.18)', () => {
+    const fixture = fieldFixture('type = integer, validate { warn max = 400 }');
+    const result = judge(fixture, Decimal.fromInt(500n));
+    expect(result.violations.map((violation) => `${violation.code} ${violation.severity}`)).toEqual([
+      'E-VAL-02 warning',
+    ]);
   });
 });
 
@@ -711,5 +732,35 @@ describe('§10.8 — a constraint over a field that holds nothing', () => {
     const result = judge(fixture, 'yes', { values: { other: 'yes' } });
     expect(result.validity).toBe('valid');
     expect(result.deferred).toEqual([]);
+  });
+});
+
+describe('§10.5 — error severity', () => {
+  it('reports a warning that fails, and does not invalidate the field (Spec-5.11, Spec-10.18)', () => {
+    const fixture = fieldFixture(`type = number, validate { warn max = 5 }`);
+    const result = judge(fixture, Decimal.fromInt(10n));
+    expect(result.validity).toBe('valid');
+    expect(result.violations.map((violation) => `${violation.code} ${violation.severity}`)).toEqual([
+      'E-VAL-02 warning',
+    ]);
+  });
+
+  it('reports a warning that fails as no violation at all (Spec-10.18)', () => {
+    const fixture = fieldFixture(`type = number, validate { warn max = 5 }`);
+    const result = judge(fixture, Decimal.fromInt(1n));
+    expect(result.validity).toBe('valid');
+    expect(result.violations).toEqual([]);
+  });
+});
+
+describe('the severity of a violation', () => {
+  it('carries the severity of the constraint that produced it (Spec-10.18)', () => {
+    const error = judge(fieldFixture('type = integer, validate { max = 400 }'), Decimal.fromInt(500n));
+    const warning = judge(
+      fieldFixture('type = integer, validate { warn max = 400 }'),
+      Decimal.fromInt(500n),
+    );
+    expect(error.violations.map((violation) => violation.severity)).toEqual(['error']);
+    expect(warning.violations.map((violation) => violation.severity)).toEqual(['warning']);
   });
 });

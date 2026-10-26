@@ -46,6 +46,14 @@ normative text.
 
 ## Revision history
 
+### r26 — 2026-10-27
+
+The rule for a date on the wire contradicted itself.
+
+| # | Change | Reason |
+|---|---|---|
+| 1 | §4.10: Spec-4.46 now says that a `date` or a `datetime` that was entered as text is serialised as that text, and that a `date` or a `datetime` the runtime computed is a moment | the sentence "a `date` is serialised as `YYYY-MM-DD`" and the sentence "a `datetime` that the runtime computed — a moment, such as the result of `now()` or `today()` — is serialised in UTC with exactly three fractional digits" pull in different directions for the result of `today()`, which is both a date and a moment. Spec-6.35 says that `today()` returns the UTC *date* of the transaction timestamp, and Spec-6.56 says that only a date or a datetime a runtime computed is a `date` rather than its own source text. Both runtimes serialise a computed date as the instant, and the rationale of the statement had said so all along; the normative sentences now say it too, and no statement number moves |
+
 ### r25 — 2026-10-26
 
 A field's choice set constrained nothing. Spec-4.24 said that `options`
@@ -1351,12 +1359,13 @@ JSON string. A `repeat` with no elements projects an empty array.
 > inside a projected repeat had no specified wire form.
 
 **Spec-4.46 (dates and datetimes on the wire).** A `date` or a `datetime` value
-MUST be serialised as a string in RFC 3339 form. A `date` is serialised as
-`YYYY-MM-DD`. A `datetime` that the runtime computed — a **moment**, such as the
-result of `now()` or `today()` — MUST be serialised in UTC with exactly three
-fractional digits, `YYYY-MM-DDTHH:MM:SS.sssZ`; a runtime MUST NOT omit them,
-because the output document is compared byte for byte (Spec-15.6). A `date` or
-`datetime` that was entered as text is serialised as that text.
+MUST be serialised as a string in RFC 3339 form. A `date` or `datetime` that
+was entered as text is serialised as that text, and a date literal is
+serialised as `YYYY-MM-DD`. A `date` or `datetime` that the runtime computed —
+a **moment**, such as the result of `now()` or `today()` — MUST be serialised
+in UTC with exactly three fractional digits, `YYYY-MM-DDTHH:MM:SS.sssZ`; a
+runtime MUST NOT omit them, because the output document is compared byte for
+byte (Spec-15.6).
 
 > **Rationale.** Both forms are RFC 3339 and denote the same instant, and which
 > one appears is a property of the document rather than of the runtime: a value
@@ -1697,10 +1706,10 @@ the field's constraints. Its domain is exactly four values:
 
 | Validity | Meaning |
 |---|---|
-| `valid` | Every binding constraint passes |
-| `invalid` | At least one binding constraint fails, or the field's content is `unparsed` or `failed` (Spec-5.6) |
+| `valid` | No binding constraint of severity `error` fails |
+| `invalid` | At least one binding constraint of severity `error` fails, or the field's content is `unparsed` or `failed` (Spec-5.6) |
 | `not_applicable` | The field is inapplicable; no constraint was evaluated (§8.3) |
-| `pending` | The field is applicable, no binding constraint fails, and at least one constraint is **deferred** |
+| `pending` | The field is applicable, no binding constraint of severity `error` fails, and at least one constraint is **deferred** |
 
 **Spec-5.10** A constraint **binds** when its guard — absent guard meaning the
 literal `true` — evaluates to exactly `true` (Spec-8.2). A constraint whose
@@ -1714,11 +1723,15 @@ not evaluated, and it is not reported as either passing or failing.
 validity(F) =
   not_applicable  if F is inapplicable (§8.2)
   invalid         if F's content is `unparsed` or `failed` (§5.6), or if any
-                  binding constraint of F fails
-  pending         if F is applicable, no binding constraint fails, and at
-                  least one of F's constraints is deferred
+                  binding constraint of F of severity `error` fails
+  pending         if F is applicable, no binding constraint of severity `error`
+                  fails, and at least one of F's constraints is deferred
   valid           otherwise
 ```
+
+A constraint of severity `warning` that fails is reported like any other
+failure (Spec-10.5) and does not make the field `invalid`: a warning is
+guidance, and guidance does not stop a form from being submitted.
 
 **Spec-5.12** A deferred constraint MUST NOT be reported as a violation and
 MUST NOT be reported as satisfied. A runtime MUST report deferred constraints
@@ -3522,8 +3535,10 @@ between two field updates.
 ### 10.4 Form-level validity
 
 **Spec-10.13** A form is submittable iff every active field is valid and every
-active constraint passes, save that a `pending` field does not block submission
-unless the form is `strict` (Spec-10.14).
+active constraint of severity `error` passes, save that a `pending` field does
+not block submission unless the form is `strict` (Spec-10.14). A constraint of
+severity `warning` that fails is reported and does not block submission
+(§10.5).
 
 **Spec-10.14 (strict forms).** A form that declares `strict = true` is
 submittable only if every active field is `valid`. A `pending` field (Spec-5.13)
@@ -3554,7 +3569,9 @@ severity: warning → does not block submit
 **Spec-10.18** Every validation message MUST carry a severity. Default is
 `error` for all constraints in §4.8. Warnings are declared with a `warn`
 prefix: `warn max = 400` (credit-bureau guidance style, e.g. "this is above
-typical").
+typical"). A constraint of severity `warning` that fails is reported under the
+code its kind carries (§14.6), with the severity `warning`, and does not make
+the field `invalid` (Spec-5.11) and does not block submission (Spec-10.13).
 
 
 ### 10.6 Satisfiability analysis
