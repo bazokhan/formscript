@@ -2,6 +2,7 @@ import { astFile, lintFile } from './lint.js';
 import { runFile } from './run.js';
 import { conformance, errorCatalogue, specLint } from './tools.js';
 import { levelReport } from './level.js';
+import { impact } from './impact.js';
 import type { CliIo } from './io.js';
 
 export { consoleIo, BufferedIo } from './io.js';
@@ -22,6 +23,8 @@ usage:
   formscript conformance [spec.md]  run the conformance suite of §18
   formscript spec-lint [spec.md]   lint the specification document
   formscript errors                list the error catalogue of §14
+  formscript impact <tree>         the modules of a tree and who depends on them
+  formscript impact <before> <after>  what a change breaks
   formscript level                 declare the conformance level of §15.1
   formscript help                  show this text
 
@@ -108,6 +111,15 @@ export function runCli(argv: readonly string[], io: CliIo): number {
 
     case 'errors':
       return errorCatalogue(io);
+
+    case 'impact': {
+      const [first, second] = flags.rest;
+      if (first === undefined) {
+        io.err('formscript: impact needs a tree, or two\n');
+        return 2;
+      }
+      return impact(first, second ?? null, { json: flags.json }, io);
+    }
 
     case 'level': {
       const report = levelReport();

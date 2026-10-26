@@ -1,0 +1,171 @@
+import { describe, expect, it } from 'vitest';
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+import { BufferedIo } from '../src/io.js';
+import { runCli } from '../src/index.js';
+
+const MODULE = `form address version = "1.0" {
+  field street { type = string }
+  field city { type = string }
+}
+`;
+
+const LOAN = `form loan version = "1.0" {
+  include "./modules/address.forms" as addr
+  field amount { type = number }
+  output { addr.street: string, addr.city: string, amount: number }
+}
+`;
+
+const APPLICATION = `form application version = "1.0" {
+  include "./modules/address.forms"
+  output { street: string, city: string }
+}
+`;
+
+const NESTED = `form loan version = "1.0" {
+  group applicant {
+    include "./modules/address.forms"
+  }
+  output { applicant.street: string, applicant.city: string }
+}
+`;
+
+const root = mkdtempSync(join(tmpdir(), 'formscript-impact-'));
+
+/** Writes a tree of documents and returns its path. */
+function tree(name: string, documents: Readonly<Record<string, string>>): string {
+  const path = join(root, name);
+  for (const [file, source] of Object.entries(documents)) {
+    const target = join(path, file);
+    mkdirSync(join(target, '..'), { recursive: true });
+    writeFileSync(target, source, 'utf8');
+  }
+  return path;
+}
+
+function run(...argv: string[]): { code: number; out: string; err: string } {
+  const io = new BufferedIo();
+  const code = runCli(argv, io);
+  return { code, out: io.outText, err: io.errText };
+}
+
+const before = tree('before', {
+  'modules/address.forms': MODULE,
+  'loan.forms': LOAN,
+  'application.forms': APPLICATION,
+});
+
+const retyped = tree('retyped', {
+  'modules/address.forms': MODULE.replace('field city { type = string }', 'field city { type = number }'),
+  'loan.forms': LOAN,
+  'application.forms': APPLICATION,
+});
+
+const removed = tree('removed', {
+  'modules/address.forms': MODULE.replace('  field city { type = string }\n', ''),
+  'loan.forms': LOAN,
+  'application.forms': APPLICATION,
+});
+
+const extended = tree('extended', {
+  'modules/address.forms': MODULE.replace(
+    '}\n',
+    '  field postcode { type = string }\n}\n',
+  ),
+  'loan.forms': LOAN,
+  'application.forms': APPLICATION,
+});
+
+const deleted = tree('deleted', {
+  'loan.forms': LOAN,
+  'application.forms': APPLICATION,
+});
+
+const nestedBefore = tree('nested-before', {
+  'modules/address.forms': MODULE,
+  'loan.forms': NESTED,
+});
+
+const nestedAfter = tree('nested-after', {
+  'modules/address.forms': MODULE.replace('field city { type = string }', 'field city { type = number }'),
+  'loan.forms': NESTED,
+});
+
+describe('the impact report', () => {
+  it('lists the modules of a tree and who depends on them', () => {
+    const result = run('impact', before);
+    expect(result.code).toBe(0);
+    expect(result.out).toContain('modules/address.forms');
+    expect(result.out).toContain('2 dependents');
+    expect(result.out).toContain('loan.forms');
+    expect(result.out).toContain('application.forms');
+  });
+
+  it('fails when a change breaks a consumer, and names the consumers', () => {
+    const result = run('impact', before, retyped);
+    expect(result.code).toBe(1);
+    expect(result.out).toContain('changed');
+    expect(result.out).toContain('city');
+    expect(result.out).toContain('application.forms reads city');
+    expect(result.out).toContain('loan.forms reads addr.city');
+    expect(result.out).toContain('1 breaking change');
+  });
+
+  it('fails when a declaration a consumer reads is removed', () => {
+    const result = run('impact', before, removed);
+    expect(result.code).toBe(1);
+    expect(result.out).toContain('removed');
+    expect(result.out).toContain('application.forms reads city');
+  });
+
+  it('does not fail when a declaration is only added', () => {
+    const result = run('impact', before, extended);
+    expect(result.code).toBe(0);
+    expect(result.out).toContain('added');
+    expect(result.out).toContain('0 breaking changes');
+  });
+
+  it('fails when a module is deleted, and names the documents that depended on it', () => {
+    const result = run('impact', before, deleted);
+    expect(result.code).toBe(1);
+    expect(result.out).toContain('removed');
+    expect(result.out).toContain('modules/address.forms');
+    expect(result.out).toContain('application.forms reads street');
+  });
+
+  it('places a module merged inside a group under that group', () => {
+    const result = run('impact', nestedBefore, nestedAfter);
+    expect(result.code).toBe(1);
+    expect(result.out).toContain('loan.forms reads applicant.city');
+  });
+
+  it('does not fail when nothing changed', () => {
+    const result = run('impact', before, before);
+    expect(result.code).toBe(0);
+    expect(result.out).toContain('0 breaking changes');
+  });
+
+  it('prints the report as JSON', () => {
+    const result = run('impact', before, retyped, '--json');
+    expect(result.code).toBe(1);
+    const report = JSON.parse(result.out) as {
+      changes: { name: string; kind: string }[];
+      breaking: { uses: { consumer: string; reference: string }[] }[];
+    };
+    expect(report.changes).toHaveLength(1);
+    expect(report.changes[0]?.name).toBe('city');
+    expect(report.breaking[0]?.uses.map((use) => use.consumer)).toEqual([
+      'application.forms',
+      'loan.forms',
+    ]);
+  });
+
+  it('fails with no tree', () => {
+    const result = run('impact');
+    expect(result.code).toBe(2);
+    expect(result.err).toContain('impact needs a tree');
+  });
+});

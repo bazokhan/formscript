@@ -1,0 +1,6 @@
+form loan version = "1.0" {
+  group applicant {
+    include "./address.forms"
+  }
+  output { applicant.street: string }
+}

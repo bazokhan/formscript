@@ -16,7 +16,7 @@ export {
 export type { EntityKind, PropertyDefinition } from './properties.js';
 export { inferType, compatible } from './types.js';
 export type { TypeContext } from './types.js';
-export { findCycle, readPaths, referencePath, resolvePath } from './graph.js';
+export { documentReadPaths, findCycle, readPaths, referencePath, resolvePath } from './graph.js';
 export type { Graph } from './graph.js';
 
 /**

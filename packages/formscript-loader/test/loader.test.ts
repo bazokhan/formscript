@@ -212,4 +212,116 @@ describe('the loader', () => {
     expect(result.diagnostics).toHaveLength(0);
     expect(result.document.form.body.statements).toHaveLength(2);
   });
+
+  it('merges an include written inside a group, at the level of the group', () => {
+    const result = load(
+      `form loan version = "1.0" {
+         group applicant {
+           include "./address.forms"
+           field name { type = string }
+         }
+         output { applicant.street: string, applicant.name: string }
+       }`,
+      {
+        '/forms/address.forms': `form address version = "1.0" {
+          field street { type = string }
+        }`,
+      },
+    );
+
+    expect(result.diagnostics).toHaveLength(0);
+    expect(analyze(result.document).errors).toHaveLength(0);
+    const output = new Engine(result.document).submit().output;
+    expect(Object.keys(output ?? {})).toEqual(['applicant.street', 'applicant.name']);
+  });
+
+  it('merges an aliased include written inside a group, under the alias', () => {
+    const result = load(
+      `form loan version = "1.0" {
+         group applicant {
+           include "./address.forms" as addr
+         }
+         output { applicant.addr.street: string }
+       }`,
+      {
+        '/forms/address.forms': `form address version = "1.0" {
+          field street { type = string }
+        }`,
+      },
+    );
+
+    expect(result.diagnostics).toHaveLength(0);
+    expect(analyze(result.document).errors).toHaveLength(0);
+    const output = new Engine(result.document).submit().output;
+    expect(Object.keys(output ?? {})).toEqual(['applicant.addr.street']);
+  });
+
+  it('merges an include written inside a section, at the level of the form', () => {
+    const result = load(
+      `form loan version = "1.0" {
+         section details {
+           include "./address.forms"
+         }
+         output { street: string }
+       }`,
+      {
+        '/forms/address.forms': `form address version = "1.0" {
+          field street { type = string }
+        }`,
+      },
+    );
+
+    expect(result.diagnostics).toHaveLength(0);
+    expect(analyze(result.document).errors).toHaveLength(0);
+    const output = new Engine(result.document).submit().output;
+    expect(Object.keys(output ?? {})).toEqual(['street']);
+  });
+
+  it('records the scope an include was written in', () => {
+    const result = load(
+      `form loan version = "1.0" {
+         group applicant {
+           include "./address.forms" as addr
+         }
+       }`,
+      {
+        '/forms/address.forms': `form address version = "1.0" {
+          field street { type = string }
+        }`,
+      },
+    );
+
+    expect(result.edges).toEqual([
+      {
+        from: '/forms/main.forms',
+        to: '/forms/address.forms',
+        prefix: ['applicant'],
+        alias: 'addr',
+      },
+    ]);
+  });
+
+  it('merges an include written inside an included document', () => {
+    const result = load(
+      `form loan version = "1.0" {
+         include "./applicant.forms"
+         output { person.street: string }
+       }`,
+      {
+        '/forms/applicant.forms': `form applicant version = "1.0" {
+          group person {
+            include "./address.forms"
+          }
+        }`,
+        '/forms/address.forms': `form address version = "1.0" {
+          field street { type = string }
+        }`,
+      },
+    );
+
+    expect(result.diagnostics).toHaveLength(0);
+    expect(analyze(result.document).errors).toHaveLength(0);
+    const output = new Engine(result.document).submit().output;
+    expect(Object.keys(output ?? {})).toEqual(['person.street']);
+  });
 });

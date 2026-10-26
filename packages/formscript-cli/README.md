@@ -17,6 +17,8 @@ npm run formscript -- <command> [options]
 | `lint <file...>` | Lex, parse and analyse a document; print every diagnostic with its location |
 | `ast <file>` | Print the parsed document as JSON |
 | `run <file> [p=v ...]` | Evaluate a form and print its output document |
+| `impact <tree>` | List the modules of a tree and the documents that depend on them |
+| `impact <before> <after>` | Report what a change to a tree breaks in the documents that use it |
 | `conformance [spec.md]` | Run the conformance suite of §18 against the specification |
 | `spec-lint [spec.md]` | Lint the specification document itself |
 | `errors` | List the error catalogue of §14, by category |
@@ -27,12 +29,12 @@ npm run formscript -- <command> [options]
 |---|---|
 | `--all` | Report every diagnostic, not only the earliest stage's errors (Spec-2.5) |
 | `--state` | Print the state of every field as well as the output |
-| `--json` | Print the output document as indented JSON |
+| `--json` | Print the output document as indented JSON; for `impact`, print the report |
 
 | Exit code | Meaning |
 |---|---|
 | `0` | Success |
-| `1` | The document has errors, or the transaction did not commit |
+| `1` | The document has errors, the transaction did not commit, or the change broke a consumer |
 | `2` | The command line or the input file could not be used |
 
 ## Examples
@@ -53,6 +55,36 @@ npm run formscript -- spec-lint
 # The declared conformance level of §15.1, with its evidence.
 npm run formscript -- level
 ```
+
+## The impact report
+
+`impact` reads a **tree** of documents: every `.forms` file under a path, and
+the includes between them.
+
+```bash
+# Which modules are there, and who depends on them?
+npm run formscript -- impact forms/
+
+# What does a change break? The exit code is 1 when it breaks something.
+npm run formscript -- impact main/ feature/
+```
+
+A change breaks a consumer when the consumer reads a declaration the change
+removed, or one whose type changed. The report names the consumer and the
+path it reads the declaration by, so the failure is a sentence rather than a
+diff to read:
+
+```text
+formscript impact — 3 documents, 1 modules, 1 changes
+  changed modules/address.forms  city  string → number
+            application.forms reads city
+            loan.forms reads addr.city
+
+1 breaking change
+```
+
+The two trees are matched by the path of each document relative to its own
+root, so the same tree in two checkouts compares cleanly.
 
 ## The conformance level
 

@@ -18,7 +18,7 @@ engine understands like any other part of the form.
 import { resolveIncludes } from '@formscript/loader';
 import { nodeResolver } from '@formscript/loader/node';
 
-const { document, diagnostics, files } = resolveIncludes(parsed, {
+const { document, diagnostics, files, edges } = resolveIncludes(parsed, {
   path: '/forms/loan.forms',
   resolver: nodeResolver,
 });
@@ -37,11 +37,23 @@ is not modified.
 | Spec-4.50 | `as alias` merges the statements into a `group` named `alias`, so their paths are `alias.name` |
 | Spec-4.51 | only entity blocks and `text` blocks are merged; anything else is `E-BLOCK-01` |
 | Spec-4.52 | a document that includes itself, directly or through others, is `E-REF-04` |
+| Spec-4.53 | an include inside a block merges the module at the level of that block, so the module's declarations take the path of the scope around them |
 
 The alias is a `group` because that is what an alias has to do: it introduces
 a data level, so the module's fields have the paths `alias.name`, and it opens
 a scope, so a reference the module makes to one of its own fields still
 resolves to that field.
+
+## The edges
+
+`edges` is every include that was resolved: the document that wrote it, the
+document it names, the data path of the scope it was written in, and the alias
+when it had one. It is what a change-impact tool needs — the path is what says
+where the module's declarations land in the form that includes it.
+
+```ts
+{ from: '/forms/loan.forms', to: '/forms/address.forms', prefix: ['applicant'], alias: 'addr' }
+```
 
 ## What it reports
 

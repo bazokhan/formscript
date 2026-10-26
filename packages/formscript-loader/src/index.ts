@@ -1,4 +1,5 @@
 import type {
+  Block,
   BlockStatement,
   Document,
   IncludeStatement,
@@ -37,12 +38,27 @@ export interface ResolveResult {
   readonly diagnostics: readonly Diagnostic[];
   /** Every file that was read, the document's own path first. */
   readonly files: readonly string[];
+  /** Every include that was resolved, in the order it was resolved. */
+  readonly edges: readonly IncludeEdge[];
+}
+
+/** One include: the document that names the other, and the other. */
+export interface IncludeEdge {
+  /** The canonical path of the document that names the other. */
+  readonly from: string;
+  /** The canonical path of the document that is named. */
+  readonly to: string;
+  /** The data path of the scope the include was written in (Spec-4.50). */
+  readonly prefix: readonly string[];
+  /** The alias, when the include had one. */
+  readonly alias?: string;
 }
 
 interface Context {
   readonly resolver: SourceResolver;
   readonly diagnostics: Diagnostic[];
   readonly files: string[];
+  readonly edges: IncludeEdge[];
   /** The canonical paths of the documents being resolved, outermost first. */
   readonly stack: string[];
 }
@@ -85,7 +101,7 @@ function describe(statement: Statement): string {
 
 /**
  * Merges every included document into the document that names it (Spec-4.47
- * to Spec-4.52).
+ * to Spec-4.53).
  *
  * The merge is a transformation of the tree, not of the text: the statements
  * of an included document become statements of the including form, and an
@@ -96,35 +112,114 @@ export function resolveIncludes(document: Document, options: ResolveOptions): Re
     resolver: options.resolver,
     diagnostics: [],
     files: [options.path],
+    edges: [],
     stack: [options.path],
   };
   return {
     document: expandDocument(document, options.path, context),
     diagnostics: context.diagnostics,
     files: context.files,
+    edges: context.edges,
   };
 }
 
 function expandDocument(document: Document, path: string, context: Context): Document {
   const leading = document.directives
     .filter((directive) => directive.kind === 'include')
-    .flatMap((directive) => expandInclude(directive, path, context));
+    .flatMap((directive) => expandInclude(directive, path, context, []));
 
-  const rest = document.form.body.statements.flatMap((statement) =>
-    isInclude(statement) ? expandInclude(statement, path, context) : [statement],
-  );
+  const body = expandBlock(document.form.body, path, context, []);
 
   return {
     ...document,
     directives: document.directives.filter((directive) => directive.kind === 'import'),
     form: {
       ...document.form,
-      body: { ...document.form.body, statements: [...leading, ...rest] },
+      body: { ...document.form.body, statements: [...leading, ...body.statements] },
     },
   };
 }
 
-function expandInclude(directive: IncludeStatement, from: string, context: Context): Statement[] {
+/**
+ * Expands the includes written inside a block, at any depth.
+ *
+ * The prefix is the data path of the scope the block sits in. An include
+ * merges its module at the level of the statement that names it (Spec-4.50),
+ * so the module's own paths keep their names under that prefix.
+ */
+function expandBlock(
+  block: Block,
+  path: string,
+  context: Context,
+  prefix: readonly string[],
+): Block {
+  return { ...block, statements: expandStatements(block.statements, path, context, prefix) };
+}
+
+function expandStatements(
+  statements: readonly Statement[],
+  path: string,
+  context: Context,
+  prefix: readonly string[],
+): Statement[] {
+  const expanded: Statement[] = [];
+
+  for (const statement of statements) {
+    if (isInclude(statement)) {
+      expanded.push(...expandInclude(statement, path, context, prefix));
+      continue;
+    }
+    if (statement.kind === 'block') {
+      expanded.push({
+        ...statement,
+        body: expandBlock(statement.body, path, context, childPrefix(statement, prefix)),
+      });
+      continue;
+    }
+    if (statement.kind === 'action' || statement.kind === 'source') {
+      expanded.push({
+        ...statement,
+        body: expandBlock(statement.body, path, context, [...prefix, statement.name]),
+      });
+      continue;
+    }
+    if (statement.kind === 'match') {
+      expanded.push({
+        ...statement,
+        arms: statement.arms.map((arm) => ({
+          ...arm,
+          body:
+            'statements' in arm.body
+              ? { ...arm.body, statements: expandStatements(arm.body.statements, path, context, prefix) }
+              : arm.body,
+        })),
+      });
+      continue;
+    }
+    expanded.push(statement);
+  }
+
+  return expanded;
+}
+
+/**
+ * The data path a block's body sits at.
+ *
+ * A `section` and a `page` introduce no data level (Spec-7.14), so their
+ * contents keep the path of the scope around them.
+ */
+function childPrefix(statement: BlockStatement, prefix: readonly string[]): readonly string[] {
+  if (statement.blockKind === 'section' || statement.blockKind === 'page') return prefix;
+  if (statement.blockKind === 'state') return [statement.name];
+  return [...prefix, statement.name];
+}
+
+function expandInclude(
+  directive: IncludeStatement,
+  from: string,
+  context: Context,
+  prefix: readonly string[],
+): Statement[] {
   const target = context.resolver.resolve(from, directive.path);
 
   if (context.stack.includes(target)) {
@@ -174,6 +269,12 @@ function expandInclude(directive: IncludeStatement, from: string, context: Conte
   }
 
   context.files.push(target);
+  context.edges.push({
+    from,
+    to: target,
+    prefix: [...prefix],
+    ...(directive.alias !== undefined ? { alias: directive.alias } : {}),
+  });
   context.stack.push(target);
   const included = expandDocument(stampFile(parsed.document, target), target, context);
   context.stack.pop();
