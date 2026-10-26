@@ -1,7 +1,7 @@
 # FormScript — Implementation Progress
 
 
-**Published specification: 1.0.0** (revision r20). The specification's own
+**Published specification: 1.0.0** (revision r21). The specification's own
 revision history records every change to its normative text; the rows below are
 the build log of the work that made it.
 
@@ -1765,4 +1765,116 @@ six sections.
   evidence is still differential.
 - Nothing yet measures what a shared module *saves*. The rows show that the
   composition works; they do not show that it is worth a team.
+
+---
+
+## Cycle 18 — Nested includes, and the impact report
+
+### What was built
+
+**An `include` written inside a block was silently ignored.** The loader
+expanded the includes at the top level of the form body and nowhere else, so
+a module merged inside a `group` produced a form that did not contain the
+module — and no diagnostic said so, because the analyzer ignores a statement
+it does not recognise as its business. A form that merged three modules into
+three groups would have passed every gate and submitted two thirds of its
+fields.
+
+The merge now recurses through the block tree, and each include records the
+data path of the scope it was written in. That prefix is what says where the
+module's declarations land: a `group` adds a level, a `section` and a `page`
+do not, because they introduce no data level (Spec-7.14).
+
+The second runtime had the same hole and the same fix, in `ast/Includes.kt`.
+
+**`formscript impact` is new.** It reads a tree of documents — every `.forms`
+file under a path, and the includes between them — and answers two questions:
+
+- *What is the graph?* Which modules are there, and which documents depend on
+  each of them.
+- *What does a change break?* Given two trees, what a change to one breaks in
+  the documents that use it.
+
+A change breaks a consumer when the consumer reads a declaration the change
+removed, or one whose type changed. The report names the consumer and the path
+it reads the declaration by, so the failure is a sentence rather than a diff
+to read:
+
+```text
+formscript impact — 3 documents, 1 modules, 1 changes
+  changed modules/address.forms  city  string → number
+            application.forms reads city
+            loan.forms reads addr.city
+
+1 breaking change
+```
+
+The exit code is 1 when something breaks, so a build can fail on it. That is
+the point of the tool: a shared module is a contract, and a contract nobody
+checks is a contract nobody keeps.
+
+To find that, the tool resolves what a document *reads* against the scopes it
+reads them in, which is the same resolution the analyzer does — so the report
+names the declaration a reference actually reaches, not the one it looks like.
+
+### The specification
+
+**Spec-4.53** says where a nested include lands, and §18.7 gains three rows
+that pin it: a module merged inside a `group`, inside a `group` with an alias,
+and inside a `section` — the last of which keeps the path of the scope around
+it.
+
+The revision moved to r21 with them.
+
+### The pin
+
+| | Before | Now |
+|---|---|---|
+| The revision | r20 | r21 |
+| The specification's SHA-256 | `e332de74…` | `47eecf0b…` |
+| The manifest's SHA-256 | `6400f7f4…` | `65f2a374…` |
+| The commit | `1ba14eed…` | `414783f9…` |
+
+### The sites that broke
+
+Three of them, and none of them was the code:
+
+- The oracle's revision was r20, so the oracle test failed against the new
+  specification. The oracle's *answers* are unchanged — none of its four
+  documents uses an include — but the revision it certifies is not, and a
+  stale certificate is worse than none.
+- `docs/marketing/POSITIONING.md` said 23 packages and 112 executed rows. It
+  was 24 packages (the loader is the twenty-fourth) and 117 rows, and is now
+  120. A number in a document about numbers rots silently.
+- The site page that quotes the row count said 117 rows across six sections.
+  It is 120 across six sections.
+
+### Verification performed
+
+| Check | Command | Result |
+|---|---|---|
+| The first implementation | `npm run conformance` | 120 passed, 0 failed |
+| The second implementation | `cd formscript-kotlin && ./gradlew test --rerun-tasks` | 140 tests, 0 failures |
+| The fixture snapshot | `PinTest` in the second implementation | the manifest is the pinned one, and every fixture matches its SHA-256 |
+| The specification consistency | `npm run verify:spec` | 0 errors, 0 warnings, 17 notes |
+| The unit tests | `npx vitest run` | 1126 passed / 31 files |
+| The declared level | `npm run formscript -- level` | the declared level is supported |
+| The site | `npm run build:site` | 69 pages, 1256 coverage checks passed |
+| The accessibility | `npm run a11y` | 0 violations on 70 pages |
+
+### Open obligations carried into Cycle 19
+
+- The impact report is a TypeScript tool. The second runtime has no
+  equivalent, and a report only one implementation can produce is a report
+  only one team can trust.
+- Nothing yet measures what a shared module *saves*. The rows show that the
+  composition works; they do not show that it is worth a team.
+- The comparison still runs one way: there is still no single command that
+  runs Spec-15.6 against two binaries.
+- The oracle still covers four documents, so most of the cross-runtime
+  evidence is still differential.
+- A module may still only contribute entity blocks and text. A module that
+  needs a cross-field rule of its own has to state it in the form that owns
+  the data, which is a rule about composition that has not been written down
+  anywhere yet.
 
