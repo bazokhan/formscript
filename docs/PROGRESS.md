@@ -2929,6 +2929,24 @@ are not the same check, and now both are run.
 context are not a rule of the language. The specification is at **r27**, with
 347 statements, and no statement number moved.
 
+### The same trap, in the same place, once more
+
+The counts were made to come from the tools, and the tools read the fixtures.
+The image carried the manifest and the §18.7 directories and not the oracle's
+fixture, so the build inside the image found nothing to count, and the page
+that had said "12 documents" said "0 documents" instead. A zero is not a
+failure: the build passed, the deployment passed, the page was served, and it
+was wrong.
+
+So the whole of `fixtures/` is copied into the image, and two things are true
+from now on:
+
+- a count that is published is never zero, because there is no such thing as
+  none of the oracle's documents — and the build fails if a page says there
+  is;
+- the CI job that builds the image reads the page the container serves and
+  refuses a zero in it. A build that starts and answers is not a build that
+  is right.
 ### Verification performed
 
 | Check | Command | Result |
@@ -2941,7 +2959,8 @@ context are not a rule of the language. The specification is at **r27**, with
 | The deployed pin | `https://formscript.trugraph.io/reference/runtimes/` | r27, spec `4a145f7a…`, manifest `4f37aefc…` |
 | The published counts | `npm run docs` | 120 checks passed, and the numbers it compares are the tools' own |
 | The gate, proved | a number changed by one | `FAIL … it says 128 rows of the suite, and there are 127` |
-| The site | `npm run build:site` | 69 pages, 1283 coverage checks, and no placeholder left unfilled |
+| The site | `npm run build:site` | 69 pages, 1287 coverage checks, and no placeholder left unfilled |
+| The image, served again | a container on port 8098 | 13 documents of the oracle, 127 rows of the suite, the pin at r27 |
 
 The outage was twenty-three failed deployments. The site served the build of
 `d099364` throughout it.

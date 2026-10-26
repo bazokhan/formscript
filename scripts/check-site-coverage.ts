@@ -259,6 +259,34 @@ for (const file of pages) {
   }
 }
 
+/**
+ * A count that is published must not be zero, because a count of zero means
+ * the thing it counts was not there to be counted.
+ *
+ * The build runs inside the image, from a context that carries its own set of
+ * files. A fixture the build reads and the image does not carry does not make
+ * the build fail — it makes it publish zeroes. The suite's rows and the
+ * oracle's documents are never zero, so a page that says they are is wrong.
+ */
+const runtimesPage = page('reference/runtimes/index.html');
+if (runtimesPage === null) {
+  problems.push('the runtimes page is missing');
+} else {
+  for (const [what, pattern] of [
+    ['rows of the suite', /<strong>The §18 suite<\/strong><\/td>\s*<td>(\d+) rows/],
+    ['documents of the oracle', /<strong>The oracle<\/strong><\/td>\s*<td>(\d+) documents/],
+  ] as const) {
+    const match = pattern.exec(runtimesPage);
+    expect_(match !== null, `the runtimes page does not publish the ${what}`);
+    if (match !== null) {
+      expect_(
+        Number(match[1]) > 0,
+        `the runtimes page publishes ${match[1]} ${what}, and there is no such thing as none of them`,
+      );
+    }
+  }
+}
+
 if (problems.length > 0) {
   for (const problem of problems) console.error(`FAIL ${problem}`);
   console.error(`site coverage: ${problems.length} of ${checks} checks failed`);
