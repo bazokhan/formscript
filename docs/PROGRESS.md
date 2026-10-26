@@ -2185,3 +2185,89 @@ and `1.5` are the same number.
   needs a cross-field rule of its own has to state it in the form that owns
   the data, which is a rule about composition that has not been written down
   anywhere yet.
+
+## Cycle 22 — The impact report follows a parameter
+
+**Status:** complete.
+
+### What was done
+
+**A parameter is part of the contract of the module that declares it, and the
+change-impact report said nothing about it.** The report compares the contract
+of a declaration — its type, its rules and its options — and names the
+documents that read it. A parameter is not a declaration, so a rename read as
+a change to every declaration that used the parameter, and a changed value
+read as nothing at all.
+
+Now the report says which is which. A document that **supplies** a value for a
+parameter depends on the module declaring it; a document that supplies none
+**takes the value the module declares**. So a change to a declared value
+reaches the documents that take it and not the ones that bring their own, and
+a parameter that is removed or renamed breaks the documents that supply it:
+
+```text
+formscript impact — 3 documents, 1 modules, 1 changes
+  changed modules/address.forms  street_default  "Main Street" → "Broadway"
+            application.forms takes the declared value of street_default
+
+1 breaking change
+```
+
+A reference to a parameter is a marker in a contract rather than a name, so a
+rename is reported against the parameter and not against every declaration
+that reads it.
+
+**The specification moved to r23**, for a reason the implementations had
+already settled and the words had not. A parameter's value belongs to the
+`include` that names the document and not to the document: one module
+included twice is two uses, and each use may have its own value. Both
+implementations bind the value per include, as the module is expanded, and the
+`parameterized-twice` row of §18.7 holds in both. The words now say it.
+
+The rationale also says what to reach for **instead of** a parameter when the
+value depends on the form: the fields of the form that includes it, because
+reference resolution walks outward (Spec-6.20). The rule that a value is a
+literal reads, on its own, like a dead end.
+
+**A NUL byte was in the source of the impact report.** It separated the
+consumer from the reference in the key that deduplicates a use, which is
+right, and it was invisible: a reader saw `${use.consumer}${use.reference}`
+and could not tell that the two were not joined directly. It is an escape
+now, and the separator is visible.
+
+### Verification performed
+
+| Check | Command | Result |
+|---|---|---|
+| The unit tests | `npx vitest run` | 1154 passed / 32 files |
+| The specification | `npm run verify:spec` | 0 errors, 0 warnings, 17 notes |
+| The first implementation | `npm run conformance` | 127 passed, 0 failed |
+| The second implementation | `cd formscript-kotlin && ./gradlew test --rerun-tasks` | 151 tests, 0 failures |
+| Both, together | `npm run conformance:cross` | both satisfy the same pinned revision, r23 |
+| The declared level | `npm run formscript -- level` | the declared level is supported |
+
+### Open obligations carried into Cycle 23
+
+- The oracle is seven documents out of 232. Until it covers the corpus, the
+  cross-runtime evidence is still mostly differential: the corpus fixtures
+  carry the first implementation's own answers, so they catch a divergence
+  and not a shared misreading. The oracle is the instrument that catches a
+  shared misreading, and it is still a handful of documents.
+- The impact report names the documents that include a module directly. A
+  document that reaches the module through another module is named by that
+  module, and the module graph shows the chain — but the report does not say
+  "this document takes the value of that parameter" across two levels.
+- The impact report is a TypeScript tool. The second runtime has no
+  equivalent, and a report only one implementation can produce is a report
+  only one team can trust.
+- There is no example of a parameterised composition in the tree the
+  measurement runs on, and no example a reader can copy. The feature is in
+  the specification and in the conformance rows; it is not in
+  `examples/`, where the composition story is told.
+- The measurement compares one form against itself. It does not yet measure
+  a form that a *team* maintains: how many forms share a module across a
+  repository, and what the module graph of a real estate looks like.
+- A module may still only contribute entity blocks and text. A module that
+  needs a cross-field rule of its own has to state it in the form that owns
+  the data, which is a rule about composition that has not been written down
+  anywhere yet.
