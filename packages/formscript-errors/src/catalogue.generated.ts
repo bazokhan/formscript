@@ -94,7 +94,7 @@ export const ERROR_CATALOGUE = {
   'E-EVAL-07': { code: 'E-EVAL-07', message: "transaction aborted: an error value reached a non-field node", category: 'runtime', notes: "§6.3 — e.g. a `when` expression" },
   'E-EVAL-05': { code: 'E-EVAL-05', message: "wrong value for field type", category: 'runtime', notes: "raw input retained as `unparsed` content (§5.6); the field is invalid by type finding, and the finding is reported against the field" },
   'E-STATE-01': { code: 'E-STATE-01', message: "write to derived field", category: 'runtime', notes: "Spec-7.4" },
-  'E-IO-01': { code: 'E-IO-01', message: "source fetch failed", category: 'runtime', notes: "" },
+  'E-IO-01': { code: 'E-IO-01', message: "source fetch failed", category: 'runtime', notes: "Spec-11.11 — the fields that depend on the source are left without a choice set" },
   'E-IO-02': { code: 'E-IO-02', message: "action failed", category: 'runtime', notes: "includes status" },
   'E-IO-03': { code: 'E-IO-03', message: "action timed out", category: 'runtime', notes: "" },
   'E-IO-04': { code: 'E-IO-04', message: "offline queue full", category: 'runtime', notes: "" },

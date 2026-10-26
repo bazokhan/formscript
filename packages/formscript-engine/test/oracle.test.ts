@@ -71,6 +71,13 @@ interface OracleRun {
   readonly deferred: readonly string[];
   /** The diagnostics the transaction reports, by code (Spec-14.1). */
   readonly diagnostics: readonly string[];
+  /**
+   * The state of the sources the host resolves, by name (Spec-11.7).
+   *
+   * A source is resolved by the host, not by the document, so the oracle says
+   * what the host said: the status of each source, and the value it yielded.
+   */
+  readonly sources?: Readonly<Record<string, { readonly status: string; readonly value?: unknown }>>;
   readonly output: unknown;
   readonly rule: string;
 }
@@ -165,7 +172,12 @@ describe('the specification oracle', () => {
         expect(parsed).not.toBeNull();
         expect(analyze(parsed!).ok).toBe(true);
 
-        const engine = new Engine(parsed!, { now: () => new Date(oracle.now) });
+        const sources = run.sources ?? {};
+        const engine = new Engine(parsed!, {
+          now: () => new Date(oracle.now),
+          sourceStatus: (name) => sources[name]?.status as never,
+          sourceValue: (name) => sources[name]?.value,
+        });
         for (const repeat of run.repeats ?? []) {
           for (let index = 0; index < repeat.count; index += 1) {
             engine.mutateRepeat(repeat.path, { op: 'add' });
