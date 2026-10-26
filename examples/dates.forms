@@ -1,0 +1,25 @@
+// title: Dates on the wire
+// source: written for the specification oracle
+//
+// A date or a datetime the runtime computed is a moment and is serialised as
+// the instant; a date that was entered keeps its text. Both forms appear in
+// one output document, and the specification says which is which.
+
+form dates version = "1.0", title = "Dates on the wire" {
+  field computed_date {
+    type = date
+    value = today()
+  }
+  field computed_datetime {
+    type = datetime
+    value = now()
+  }
+  field entered_date {
+    type = date
+  }
+  output {
+    computed_date: date
+    computed_datetime: datetime
+    entered_date: date
+  }
+}

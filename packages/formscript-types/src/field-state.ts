@@ -28,11 +28,13 @@ export interface ConstraintOutcome {
   readonly passed: boolean;
   /** The constraint's guard was undetermined, so the constraint is deferred. */
   readonly deferred: boolean;
+  /** The severity of the constraint that produced the outcome (Spec-10.18). */
+  readonly severity: 'error' | 'warning';
 }
 
-export const PASSED: ConstraintOutcome = { passed: true, deferred: false };
-export const FAILED: ConstraintOutcome = { passed: false, deferred: false };
-export const DEFERRED: ConstraintOutcome = { passed: true, deferred: true };
+export const PASSED: ConstraintOutcome = { passed: true, deferred: false, severity: 'error' };
+export const FAILED: ConstraintOutcome = { passed: false, deferred: false, severity: 'error' };
+export const DEFERRED: ConstraintOutcome = { passed: true, deferred: true, severity: 'error' };
 
 /**
  * Derives a field's validity from its three stored axes and its constraint
@@ -45,7 +47,8 @@ export function deriveValidity(
   if (state.applicability === 'inapplicable') return 'not_applicable';
   // Spec-5.6: a field that holds no answer is invalid by type finding.
   if (state.content === 'unparsed' || state.content === 'failed') return 'invalid';
-  if (outcomes.some((outcome) => !outcome.passed)) return 'invalid';
+  // Spec-5.11: a warning is guidance, and guidance does not invalidate a field.
+  if (outcomes.some((outcome) => !outcome.passed && outcome.severity === 'error')) return 'invalid';
   if (outcomes.some((outcome) => outcome.deferred)) return 'pending';
   return 'valid';
 }

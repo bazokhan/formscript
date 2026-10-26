@@ -1,0 +1,13 @@
+// title: A warning does not block the form
+// source: written for the specification oracle
+//
+// A constraint with the `warn` prefix is guidance: it is reported, and it
+// does not make the field invalid or the form unsubmittable.
+
+form warnings version = "1.0", title = "A warning does not block the form" {
+  field income {
+    type = number
+    validate { warn max = 250_000 }
+  }
+  output { income: number }
+}

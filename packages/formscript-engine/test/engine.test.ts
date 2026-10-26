@@ -1322,3 +1322,21 @@ describe('§10.7 — the choice set as a constraint', () => {
     expect(result.validity.valid).toBe(true);
   });
 });
+
+describe('§10.5 — error severity', () => {
+  it('reports a warning that fails and still lets the form be submitted (Spec-10.5, Spec-10.18)', () => {
+    const engine = engineOf(`
+      form demo version = "1.0" {
+        field income { type = number, validate { warn max = 250000 } }
+        output { income: number }
+      }
+    `);
+    const result = engine.applyInput([{ path: ['income'], value: '900000' }]);
+    expect(result.violations.map((violation) => `${violation.code} ${violation.severity}`)).toEqual([
+      'E-VAL-02 warning',
+    ]);
+    expect(result.validity.valid).toBe(true);
+    expect(result.validity.submittable).toBe(true);
+    expect(result.validity.invalidFields).toEqual([]);
+  });
+});

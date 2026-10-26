@@ -108,30 +108,44 @@ describe('validity derivation (Spec-5.2)', () => {
   const state = { content: 'value', touched: true, applicability: 'applicable' } as const;
 
   it('is valid when every constraint passes', () => {
-    expect(deriveValidity(state, [{ passed: true, deferred: false }])).toBe('valid');
+    expect(deriveValidity(state, [{ passed: true, deferred: false, severity: 'error' }])).toBe('valid');
   });
 
   it('is invalid when a constraint fails', () => {
-    expect(deriveValidity(state, [{ passed: false, deferred: false }])).toBe('invalid');
+    expect(deriveValidity(state, [{ passed: false, deferred: false, severity: 'error' }])).toBe('invalid');
   });
 
   it('is pending when a constraint is deferred', () => {
-    expect(deriveValidity(state, [{ passed: true, deferred: true }])).toBe('pending');
+    expect(deriveValidity(state, [{ passed: true, deferred: true, severity: 'error' }])).toBe('pending');
   });
 
   it('is not applicable regardless of constraints', () => {
     const inapplicable = { ...state, applicability: 'inapplicable' } as const;
-    expect(deriveValidity(inapplicable, [{ passed: false, deferred: false }])).toBe('not_applicable');
+    expect(deriveValidity(inapplicable, [{ passed: false, deferred: false, severity: 'error' }])).toBe(
+      'not_applicable',
+    );
   });
 
   it('is invalid when the content is unparsed (Spec-5.6, Spec-5.11)', () => {
     const unparsed = { ...state, content: 'unparsed' } as const;
-    expect(deriveValidity(unparsed, [{ passed: true, deferred: false }])).toBe('invalid');
+    expect(deriveValidity(unparsed, [{ passed: true, deferred: false, severity: 'error' }])).toBe('invalid');
   });
 
   it('is invalid when the content is failed (Spec-5.9, Spec-5.11)', () => {
     const failed = { ...state, content: 'failed' } as const;
-    expect(deriveValidity(failed, [{ passed: true, deferred: false }])).toBe('invalid');
+    expect(deriveValidity(failed, [{ passed: true, deferred: false, severity: 'error' }])).toBe('invalid');
+  });
+
+  it('is valid when the only failing constraint is a warning (Spec-5.11)', () => {
+    expect(deriveValidity(state, [{ passed: false, deferred: false, severity: 'warning' }])).toBe('valid');
+  });
+
+  it('is invalid when an error fails beside a warning (Spec-5.11)', () => {
+    const outcomes = [
+      { passed: false, deferred: false, severity: 'warning' as const },
+      { passed: false, deferred: false, severity: 'error' as const },
+    ];
+    expect(deriveValidity(state, outcomes)).toBe('invalid');
   });
 });
 
