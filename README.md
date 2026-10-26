@@ -38,7 +38,7 @@ npm run verify:all   # all of the above, in sequence
 The site in [`site/`](./site) is the documentation website: the guide, the
 **tutorial** — a course of seventeen sections that teaches the language from
 its first line to its output document — the examples, a reference page for
-every package with its complete public API, and every one of the 334 normative
+every package with its complete public API, and every one of the 343 normative
 statements of the specification.
 
 ```bash

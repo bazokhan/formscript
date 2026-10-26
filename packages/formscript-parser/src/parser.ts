@@ -1,5 +1,6 @@
 import type {
   AcceptedConstraint,
+  ArgumentEntry,
   AttributeStatement,
   Block,
   BlockKind,
@@ -27,6 +28,7 @@ import type {
   OptionEntry,
   OutputEntry,
   PathRef,
+  ParamStatement,
   PatternConstraint,
   RelationEquation,
   RequiredConstraint,
@@ -239,13 +241,20 @@ class Parser {
     if (path === null) return null;
 
     if (isInclude) {
+      let alias: string | undefined;
       if (this.isKeyword('as')) {
         this.advance();
-        const alias = this.expectIdentifier('an alias');
-        if (alias === null) return null;
-        return { kind: 'include', span: this.spanFrom(start), path, alias };
+        alias = this.expectIdentifier('an alias') ?? undefined;
+        if (alias === undefined) return null;
       }
-      return { kind: 'include', span: this.spanFrom(start), path };
+      const args = this.parseIncludeArguments();
+      return {
+        kind: 'include',
+        span: this.spanFrom(start),
+        path,
+        ...(alias !== undefined ? { alias } : {}),
+        ...(args.length > 0 ? { arguments: args } : {}),
+      };
     }
 
     if (!this.isKeyword('as')) {
@@ -267,7 +276,7 @@ class Parser {
     const meta = this.parseFormMeta();
     if (!meta) return null;
 
-    const body = this.parseBlock();
+    const body = this.parseBlock(true);
     return { kind: 'form', span: this.spanFrom(start), name, meta, body };
   }
 
@@ -313,7 +322,7 @@ class Parser {
 
   /* ---------------- blocks and statements ---------------- */
 
-  private parseBlock(): Block {
+  private parseBlock(allowParameters = false): Block {
     const start = this.current.span;
     const statements: Statement[] = [];
 
@@ -333,7 +342,7 @@ class Parser {
       }
 
       const before = this.index;
-      const statement = this.parseStatement();
+      const statement = this.parseStatement(allowParameters);
       if (statement) statements.push(statement);
       lastWasSeparator = false;
 
@@ -346,7 +355,7 @@ class Parser {
     return { span: this.spanFrom(start), statements };
   }
 
-  private parseStatement(): Statement | null {
+  private parseStatement(allowParameters = false): Statement | null {
     const token = this.current;
 
     if (token.kind === 'boolean' || token.kind === 'null' || token.kind === 'inapplicable') {
@@ -415,6 +424,18 @@ class Parser {
         case 'include':
         case 'import':
           return this.parseDirective();
+        case 'param':
+          if (this.peek(1).kind === 'identifier') {
+            if (!allowParameters) {
+              this.report(
+                'E-SYN-09',
+                'a parameter declaration must be at the top level of the form body',
+                this.current.span,
+              );
+            }
+            return this.parseParamStatement();
+          }
+          break;
         default:
           break;
       }
@@ -456,6 +477,45 @@ class Parser {
     this.expectPunctuation('=');
     const value = this.parseExpression();
     return { kind: 'attribute', span: this.spanFrom(start), name, value };
+  }
+
+  /** A parameter of the document that declares it (Spec-4.54). */
+  private parseParamStatement(): ParamStatement | null {
+    const start = this.current.span;
+    this.advance();
+    const name = this.expectIdentifier('a parameter name');
+    if (name === null) return null;
+    if (!this.isPunctuation('=')) {
+      return { kind: 'param', span: this.spanFrom(start), name };
+    }
+    this.advance();
+    const value = this.parseExpression();
+    return { kind: 'param', span: this.spanFrom(start), name, value };
+  }
+
+  /** The values an include supplies to the module's parameters (Spec-4.56). */
+  private parseIncludeArguments(): ArgumentEntry[] {
+    if (!this.isSoftKeyword('with') || !this.isPunctuation('{', 1)) return [];
+    this.advance();
+
+    const entries: ArgumentEntry[] = [];
+    if (!this.expectPunctuation('{')) return entries;
+
+    while (!this.atEnd && !this.isPunctuation('}')) {
+      if (this.isPunctuation(',') || this.isPunctuation(';')) {
+        this.advance();
+        continue;
+      }
+      const start = this.current.span;
+      const name = this.expectIdentifier('a parameter name');
+      if (name === null) break;
+      this.expectPunctuation('=');
+      const value = this.parseExpression();
+      entries.push({ name, value, span: this.spanFrom(start, value.span) });
+    }
+
+    this.expectPunctuation('}');
+    return entries;
   }
 
   private parseTypeStatement(): Statement {

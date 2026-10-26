@@ -2,7 +2,7 @@
 
 ## Docs vs commercial front door
 
-Keep the guide, package reference, specification, playground, and examples. They are doing a different job. A buyer who must read 334 statements to learn why the language exists will leave.
+Keep the guide, package reference, specification, playground, and examples. They are doing a different job. A buyer who must read 343 statements to learn why the language exists will leave.
 
 Add the commercial explanation as a **front door on the same site**. Move today’s homepage content to `/docs` (or keep current guide URLs and link them from the new `/`).
 

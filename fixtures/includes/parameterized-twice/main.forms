@@ -1,0 +1,6 @@
+form loan version = "1.0" {
+  include "./address.forms" as applicant with { street_default = "Applicant Street" }
+  include "./address.forms" as employer with { street_default = "Employer Street" }
+
+  output { applicant.street: string, employer.street: string }
+}

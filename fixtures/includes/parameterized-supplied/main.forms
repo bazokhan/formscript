@@ -1,0 +1,5 @@
+form loan version = "1.0" {
+  include "./address.forms" with { street_default = "High Street" }
+
+  output { street: string }
+}
