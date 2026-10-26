@@ -91,6 +91,7 @@ five sections run:
 | §18.3 | Evaluation semantics — the value **and** the static type | {{rows18.3}} | pass |
 | §18.4 | Documents that must compile | {{rows18.4}} | pass |
 | §18.5 | The §17.2 flagship document, end to end | {{rows18.5}} | pass |
+| §18.7 | Multi-document rows, each of which needs more than one file | {{rows18.7}} | pass |
 
 ```bash
 npm run conformance
@@ -121,7 +122,7 @@ Everything the repository claims is a command that can be run:
 
 | Gate | Command | Result |
 |---|---|---|
-| The specification is self-consistent | `npm run verify:spec` | 0 errors, 0 warnings, 19 notes |
+| The specification is self-consistent | `npm run verify:spec` | {{specErrors}} errors, {{specWarnings}} warnings, {{specNotes}} notes |
 | The packages build | `npm run typecheck` | exit 0 |
 | The code lints | `npm run lint` | 0 findings |
 | The tests pass | `npm test` | {{tests}} passed over {{testFiles}} files |
@@ -145,7 +146,7 @@ The numbers behind the claim, for anyone who wants to check them.
 | Packages | {{packages}} packages, one concern each, no cycles |
 | Specification statements | {{statements}}, all listed in [the reference](/reference/specification/) |
 | Unit tests | {{tests}} over {{testFiles}} files |
-| Conformance rows executed | {{conformanceRows}}, all five sections of §18 |
+| Conformance rows executed | {{conformanceRows}} — {{rows18.1}} in §18.1, {{rows18.2}} in §18.2, {{rows18.3}} in §18.3, {{rows18.4}} in §18.4, {{rows18.5}} in §18.5 and {{rows18.7}} in §18.7 |
 | Error codes | {{errorCodes}}, every one with a stable identity |
 | Builtins | {{builtins}}, checked against §6.4 at build time |
 | Property suite | {{properties}} properties over the evaluator and the engine — [the package](/reference/package/formscript-property/) |

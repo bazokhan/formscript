@@ -7,6 +7,7 @@ import { readSuite, runSuite } from '@formscript/conformance';
 import { ERROR_CODES } from '@formscript/errors';
 import { BUILTIN_NAMES } from '@formscript/evaluator';
 import { propertiesFor } from '@formscript/property';
+import { parseSpec, lintSpec } from '@formscript/spec-lint';
 import { Engine } from '@formscript/engine';
 import { tokenize } from '@formscript/lexer';
 import { parse } from '@formscript/parser';
@@ -28,6 +29,7 @@ import {
   readFrontMatter,
   countCorpusDocuments,
   readFixturePin,
+  readOracleCounts,
   type ApiSymbol,
   type Example,
 } from './site-data.js';
@@ -77,7 +79,14 @@ const counts = {
   specRevision: 0,
   specSha: '',
   manifestSha: '',
-  rows: { '18.1': 0, '18.2': 0, '18.3': 0, '18.4': 0, '18.5': 0 },
+  specErrors: 0,
+  specWarnings: 0,
+  specNotes: 0,
+  oracleDocuments: 0,
+  oracleConverted: 0,
+  oracleWritten: 0,
+  oracleRuns: 0,
+  rows: { '18.1': 0, '18.2': 0, '18.3': 0, '18.4': 0, '18.5': 0, '18.7': 0 },
 };
 const searchIndex: SearchEntry[] = [];
 /** The form the server-side renderer wrote, shown on the server-rendering page. */
@@ -111,6 +120,13 @@ function fill(text: string): string {
     .replace(/\{\{specRevision\}\}/g, String(counts.specRevision))
     .replace(/\{\{specSha\}\}/g, counts.specSha)
     .replace(/\{\{manifestSha\}\}/g, counts.manifestSha)
+    .replace(/\{\{specErrors\}\}/g, String(counts.specErrors))
+    .replace(/\{\{specWarnings\}\}/g, String(counts.specWarnings))
+    .replace(/\{\{specNotes\}\}/g, String(counts.specNotes))
+    .replace(/\{\{oracleDocuments\}\}/g, String(counts.oracleDocuments))
+    .replace(/\{\{oracleConverted\}\}/g, String(counts.oracleConverted))
+    .replace(/\{\{oracleWritten\}\}/g, String(counts.oracleWritten))
+    .replace(/\{\{oracleRuns\}\}/g, String(counts.oracleRuns))
     .replace(/\{\{rows(18\.\d)\}\}/g, (_match, section: string) => String(counts.rows[section as keyof typeof counts.rows]));
 }
 
@@ -1235,13 +1251,8 @@ function main(): void {
     }
     throw new Error(`the conformance suite has ${report.failures.length} failing row(s)`);
   }
-  counts.conformanceRows =
-    suite.mustParse.length +
-    suite.mustReject.length +
-    suite.evaluation.length +
-    suite.mustCompile.length +
-    (suite.flagship === null ? 0 : 1);
-  for (const section of ['18.1', '18.2', '18.3', '18.4', '18.5'] as const) {
+  counts.conformanceRows = report.passed;
+  for (const section of ['18.1', '18.2', '18.3', '18.4', '18.5', '18.7'] as const) {
     counts.rows[section] = report.totals[section]?.passed ?? 0;
   }
   counts.errorCodes = ERROR_CODES.length;
@@ -1259,6 +1270,20 @@ function main(): void {
   counts.specRevision = pin.specRevision;
   counts.specSha = pin.specSha256;
   counts.manifestSha = pin.manifestSha256;
+  const lint = lintSpec(
+    parseSpec(
+      readFileSync(join(ROOT, 'FormScript-Language-Specification.md'), 'utf8'),
+      join(ROOT, 'FormScript-Language-Specification.md'),
+    ),
+  );
+  counts.specErrors = lint.errorCount;
+  counts.specWarnings = lint.warningCount;
+  counts.specNotes = lint.infoCount;
+  const oracle = readOracleCounts(ROOT);
+  counts.oracleDocuments = oracle.documents;
+  counts.oracleConverted = oracle.converted;
+  counts.oracleWritten = oracle.written;
+  counts.oracleRuns = oracle.runs;
   serverForm = renderServerForm();
 
   const pages: Page[] = [];

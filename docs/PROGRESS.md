@@ -1,7 +1,7 @@
 # FormScript — Implementation Progress
 
 
-**Published specification: 1.0.0** (revision r26). The specification's own
+**Published specification: 1.0.0** (revision r27). The specification's own
 revision history records every change to its normative text; the rows below are
 the build log of the work that made it.
 
@@ -2867,6 +2867,139 @@ moved.
   CLI. The report is a tool and not part of the specification, so there is no
   rule for it to break — but a runtime that cannot answer "what does a change
   to this module break?" cannot be used the way the first one is.
+- The oracle is thirteen documents out of 232. Until it covers the corpus, the
+  cross-runtime evidence is mostly differential: the corpus fixtures carry the
+  first implementation's own answers, so they catch a divergence and not a
+  shared misreading.
+- The corpus's 424 violations are all of severity `error`: no converted form
+  of the corpus declares a `warn` constraint, because a questionnaire
+  converted from XForms cannot carry one. The corpus's severity comparison
+  therefore catches a runtime that mislabels every violation and nothing more.
+  The warning path is covered by the oracle alone.
+- The runtime-resolved choice set is covered by the oracle alone too, for the
+  same reason: no converted form of the corpus declares a `source`.
+
+## Cycle 28 — The deployment builds the image, and the image carries what it reads
+
+**The site had been serving a build from eight cycles ago, and nothing had said so.**
+
+The deployment of `bazokhan/formscript` to Coolify failed on every push from
+2026-10-25 23:25 UTC to 2026-10-26 08:24 UTC: twenty-three deployments in a
+row, all of them red. The container was healthy, the router held the host, the
+certificate was valid, and every URL returned 200 — and none of it was the
+repository. The image that was running had been built from `d099364`, and the
+page that publishes the specification's pin said **r19** while the repository
+was at **r27**.
+
+Nothing was red, because the thing that failed was the build of the image, and
+the build of the image was not run by anything that reports.
+
+**The cause was the build context.** The site build runs the §18 conformance
+suite, and the suite's §18.7 rows name directories of documents that live in
+`fixtures/includes`. The image copied `fixtures/manifest.json` and nothing else
+from `fixtures/`, so inside the image the suite could not read a document it
+named:
+
+```text
+Error: the conformance suite has 15 failing row(s); the first is 18.7 "plain":
+expected the document main.forms, got it could not be read
+```
+
+`npm run build:site` exits 1, the image never builds, and the deployment fails.
+
+**Nothing in the repository could have caught it.** The site job builds the site
+on the host, where every file is present. The image is a different build, from
+a different context, with a different set of files in it. The two were never the
+same build, and only one of them was ever run — so the repository was green, the
+deployment was red, and the site quietly served a build from before the last
+eight cycles.
+
+### What was done
+
+**The image carries the documents the suite reads.** `fixtures/includes/` is
+copied into the image beside the manifest, and the build inside the image
+passes.
+
+**The image is built in CI, and asked to serve the site.** A new `image` job
+builds the image and runs it, so a change the deployment would reject is
+rejected before the push rather than after it. The site job and the image job
+are not the same check, and now both are run.
+
+**The words of the specification did not change.** The contents of a build
+context are not a rule of the language. The specification is at **r27**, with
+347 statements, and no statement number moved.
+
+### Verification performed
+
+| Check | Command | Result |
+|---|---|---|
+| The image, built here | `docker build -t formscript-site:local .` | builds; the site inside it passes every check |
+| The image, served | a container on port 8099 | 200; the pin reads r27, spec `4a145f7a…`, manifest `4f37aefc…` |
+| CI | run 40302753009 | 5 jobs, all successful — including the new image job |
+| The deployment | Coolify, deployment 872 for `806706a` | `finished` — the first success since deployment 827 (`d099364`) |
+| The deployed site | every URL in the sitemap | 69 / 69 returned 200 |
+| The deployed pin | `https://formscript.trugraph.io/reference/runtimes/` | r27, spec `4a145f7a…`, manifest `4f37aefc…` |
+| The published counts | `npm run docs` | 120 checks passed, and the numbers it compares are the tools' own |
+| The gate, proved | a number changed by one | `FAIL … it says 128 rows of the suite, and there are 127` |
+| The site | `npm run build:site` | 69 pages, 1283 coverage checks, and no placeholder left unfilled |
+
+The outage was twenty-three failed deployments. The site served the build of
+`d099364` throughout it.
+
+### The counts the site publishes, and the four that were wrong
+
+With the site serving again, the pages that publish numbers were read against
+the tools that produce them. Four of them were wrong, and they were wrong in
+the way Cycle 26 found: a number written by hand beside a number written by a
+tool, and only the second one checked.
+
+| What the page said | What the tool says |
+|---|---|
+| "the suite passes … 112 passed, 0 failed" | `npm run conformance` prints **127 passed, 0 failed** — the placeholder counted the five §18 tables and forgot the fifteen rows of §18.7 |
+| "Conformance rows executed … all five sections of §18" | there are **six** sections: 18.1, 18.2, 18.3, 18.4, 18.5 and 18.7 |
+| "the specification is self-consistent … 0 errors, 0 warnings, 19 notes" | `npm run verify:spec` says **14 notes** |
+| "The oracle … 12 documents — 9 converted from the corpus and 3 written for the oracle" | the fixture holds **13 documents**: 9 converted and **4** written (`constraints`, `dates`, `warnings`, `sources`) |
+
+The first is the serious one: the page names a command and reports a number the
+command does not print. The other three are counts that moved and were not
+moved with them — the oracle's own count, in the very cycle that added a
+document to it.
+
+**A number on a page comes from the thing it describes, or it does not go on
+the page.** So it is that way now, everywhere:
+
+- `{{conformanceRows}}` is the number of rows the suite runs, not the sum of
+  five of its six tables, and §18.7 is counted and published as a section of
+  its own.
+- `{{specErrors}}`, `{{specWarnings}}` and `{{specNotes}}` come from the
+  specification linter.
+- `{{oracleDocuments}}`, `{{oracleConverted}}` and `{{oracleWritten}}` come out
+  of the fixture, so a document added to the oracle moves the number by
+  itself.
+- The rows of each section are published where they already were: the site had
+  a table of them, and it had no row for §18.7.
+
+**The documents that are not templates are checked instead.** The README and
+the marketing documents state the same numbers in prose, and prose cannot be
+filled in. So `npm run docs` now reads the number each of them states and
+compares it with the tool that produces it: the suite's rows and its per-
+section rows, the oracle's documents and their two kinds, the revision the
+fixtures are pinned to, the number of sections, and the linter's three counts.
+A number that is not read out of the thing it describes is a claim, and a claim
+that is never checked is a claim that never fails.
+
+**A placeholder that cannot be filled is a hole in a published page.** The site
+already refused to publish an unfilled `{{word}}`, but the pattern it refused
+did not match `{{rows18.1}}`, so the rows table was one shape away from
+publishing the names of numbers. Every shape is now refused.
+### Open obligations carried into Cycle 29
+
+- The second runtime has no equivalent of the impact report at all: it has no
+  CLI. The report is a tool and not part of the specification, so there is no
+  rule for it to break — but a runtime that cannot answer "what does a change
+  to this module break?" cannot be used the way the first one is. The fixture
+  the two are judged against is published (`fixtures/impact.json`, eleven cases
+  and nine breaking changes); the Kotlin side of it is not written.
 - The oracle is thirteen documents out of 232. Until it covers the corpus, the
   cross-runtime evidence is mostly differential: the corpus fixtures carry the
   first implementation's own answers, so they catch a divergence and not a

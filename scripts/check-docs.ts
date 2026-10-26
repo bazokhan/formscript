@@ -14,12 +14,24 @@
  *   that is not there;
  * - the package table in `README.md` names every package;
  * - the number of builtins the README states is the number the evaluator has.
+ *
+ * The fifth thing is the one that kept going wrong. The documents publish
+ * numbers — the rows of the §18 suite, the documents of the oracle, the revision
+ * the fixtures are pinned to — and each of them moved while the prose beside it
+ * did not. A published number that is not read out of the thing it describes is
+ * a claim, and a claim that is never checked is a claim that never fails. So
+ * every number the documents state about those three things is compared with the
+ * tool that produces it.
  */
 
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { BUILTIN_NAMES } from '@formscript/evaluator';
+import { readSuite } from '@formscript/conformance';
+import { parseSpec, lintSpec } from '@formscript/spec-lint';
+
+import { readOracleCounts } from './site-data.js';
 
 const ROOT = process.cwd();
 
@@ -139,12 +151,156 @@ for (const path of ['README.md', join('packages', 'formscript-evaluator', 'READM
   }
 }
 
+// The numbers the documents publish, and the tools that produce them.
+//
+// The suite's rows are counted out of the specification text, the oracle's
+// documents out of the fixture, the revision out of the manifest, and the notes
+// out of the specification linter. Each number the documents state about them
+// is compared with the number the tool gives.
+const specPath = join(ROOT, 'FormScript-Language-Specification.md');
+const suite = readSuite(specPath);
+const suiteRows =
+  suite.mustParse.length +
+  suite.mustReject.length +
+  suite.mustCompile.length +
+  suite.evaluation.length +
+  (suite.flagship === null ? 0 : 1) +
+  suite.multiDocument.length +
+  suite.unreadable.length;
+const oracle = readOracleCounts(ROOT);
+const lint = lintSpec(parseSpec(readFileSync(specPath, 'utf8'), specPath));
+const manifest = JSON.parse(
+  readFileSync(join(ROOT, 'fixtures', 'manifest.json'), 'utf8'),
+) as { specRevision?: number };
+const revision = manifest.specRevision ?? 0;
+
+const published = [
+  'README.md',
+  join('docs', 'marketing', 'README.md'),
+  join('docs', 'marketing', 'RUNTIME.md'),
+  join('docs', 'marketing', 'POSITIONING.md'),
+];
+
+/** A number a document publishes, and what it has to be. */
+interface Claim {
+  /** The pattern that finds the number in the document. */
+  readonly pattern: RegExp;
+  /** What the number must be. */
+  readonly expected: number;
+  /** What the number counts, in words a reader would use. */
+  readonly what: string;
+}
+
+const claims: readonly { readonly path: string; readonly claims: readonly Claim[] }[] = [
+  {
+    path: join('docs', 'marketing', 'README.md'),
+    claims: [
+      { pattern: /\b(\d+)\s+rows across all \w+ sections\b/g, expected: suiteRows, what: 'rows of the suite' },
+    ],
+  },
+  {
+    path: join('docs', 'marketing', 'RUNTIME.md'),
+    claims: [
+      { pattern: /\bthe (\d+)\s+rows of §18\b/g, expected: suiteRows, what: 'rows of the suite' },
+      { pattern: /\b(\d+)\s+documents of the oracle\b/g, expected: oracle.documents, what: 'documents of the oracle' },
+      { pattern: /\ball (\d+)\s+documents\b/g, expected: oracle.documents, what: 'documents of the oracle' },
+      {
+        pattern: /\b(\d+)\s+converted from the corpus\b/g,
+        expected: oracle.converted,
+        what: 'documents converted from the corpus',
+      },
+      {
+        pattern: /\b(\d+)\s+written for the oracle\b/g,
+        expected: oracle.written,
+        what: 'documents written for the oracle',
+      },
+      {
+        pattern: /pinned revision\*\*\s+—\s+r(\d+)\s+—/g,
+        expected: revision,
+        what: 'the revision the fixtures are pinned to',
+      },
+    ],
+  },
+  {
+    path: join('docs', 'marketing', 'POSITIONING.md'),
+    claims: [
+      { pattern: /\b(\d+)\s+executed rows\b/g, expected: suiteRows, what: 'rows of the suite' },
+    ],
+  },
+];
+
+for (const document of claims) {
+  const source = readFileSync(join(ROOT, document.path), 'utf8');
+  for (const claim of document.claims) {
+    const found = [...source.matchAll(claim.pattern)];
+    expect_(found.length > 0, `${document.path}: it does not say how many ${claim.what} there are`);
+    for (const match of found) {
+      expect_(
+        Number(match[1]) === claim.expected,
+        `${document.path}: it says ${match[1]} ${claim.what}, and there are ${claim.expected}`,
+      );
+    }
+  }
+}
+
+for (const path of published) {
+  const source = readFileSync(join(ROOT, path), 'utf8');
+  for (const match of source.matchAll(/\b(\d+)\s+errors, (\d+)\s+warnings, (\d+)\s+notes\b/g)) {
+    expect_(
+      Number(match[1]) === lint.errorCount &&
+        Number(match[2]) === lint.warningCount &&
+        Number(match[3]) === lint.infoCount,
+      `${path}: it says ${match[1]} errors, ${match[2]} warnings and ${match[3]} notes, and the linter says ${lint.errorCount}, ${lint.warningCount} and ${lint.infoCount}`,
+    );
+  }
+}
+
+// The per-section counts, which the runtime document states one row at a time.
+const sectionRows: Record<string, number> = {
+  '18.1': suite.mustParse.length,
+  '18.2': suite.mustReject.length,
+  '18.3': suite.evaluation.length,
+  '18.4': suite.mustCompile.length,
+  '18.5': suite.flagship === null ? 0 : 1,
+  '18.7': suite.multiDocument.length,
+};
+for (const path of published) {
+  const source = readFileSync(join(ROOT, path), 'utf8');
+  for (const match of source.matchAll(/§18\.(\d)[^|]*\|\s*(\d+) of \d+\s*\|/g)) {
+    const section = `18.${match[1]}`;
+    expect_(
+      Number(match[2]) === sectionRows[section],
+      `${path}: it says §${section} has ${match[2]} rows, and the specification has ${sectionRows[section]}`,
+    );
+  }
+}
+
+// The number of sections the suite has, which the documents state in words.
+const sections = ['18.1', '18.2', '18.3', '18.4', '18.5', '18.7'];
+const sectionWords: Record<number, string> = {
+  1: 'one',
+  2: 'two',
+  3: 'three',
+  4: 'four',
+  5: 'five',
+  6: 'six',
+  7: 'seven',
+};
+for (const path of published) {
+  const source = readFileSync(join(ROOT, path), 'utf8');
+  for (const match of source.matchAll(/all (\w+) sections of §18/g)) {
+    expect_(
+      match[1] === sectionWords[sections.length],
+      `${path}: it says ${match[1]} sections of §18, and the suite has ${sections.length}`,
+    );
+  }
+}
+
 if (problems.length > 0) {
   for (const problem of problems) console.error(`FAIL ${problem}`);
   console.error(`docs: ${problems.length} of ${checks} checks failed`);
   process.exit(1);
 }
-
 console.log(
   `docs: ${checks} checks passed — ${packages().length} packages, and the documents that describe them`,
 );

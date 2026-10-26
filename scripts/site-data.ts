@@ -479,6 +479,37 @@ export function countZeroLossForms(root: string, corpus: 'fhir' | 'xforms'): num
 }
 
 /**
+ * The oracle's composition: how many documents it holds, and how many of them
+ * were converted from the corpus rather than written for the oracle.
+ *
+ * A document is converted when it is read out of the corpus; it is written when
+ * it was written for the oracle itself. The two are counted from the fixture, so
+ * a page cannot say the oracle holds twelve documents when it holds thirteen.
+ */
+export function readOracleCounts(root: string): {
+  readonly documents: number;
+  readonly converted: number;
+  readonly written: number;
+  readonly runs: number;
+} {
+  const path = join(root, 'fixtures', 'spec-oracle.json');
+  const empty = { documents: 0, converted: 0, written: 0, runs: 0 };
+  if (!existsSync(path)) return empty;
+  const fixture = JSON.parse(readFileSync(path, 'utf8')) as {
+    documents?: readonly { readonly path?: string; readonly runs?: readonly unknown[] }[];
+  };
+  const documents = fixture.documents ?? [];
+  return {
+    documents: documents.length,
+    converted: documents.filter((document) =>
+      (document.path ?? '').startsWith('corpus/forms/'),
+    ).length,
+    written: documents.filter((document) => (document.path ?? '').startsWith('examples/')).length,
+    runs: documents.reduce((total, document) => total + (document.runs?.length ?? 0), 0),
+  };
+}
+
+/**
  * The forms a corpus converted, whether they lost something or not.
  *
  * This is the denominator the zero-loss count is measured against, so that the two
