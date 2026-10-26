@@ -18,12 +18,12 @@ COPY tsconfig.json tsconfig.base.json tsconfig.site.json tsconfig.scripts.json v
 COPY scripts/ ./scripts/
 COPY site/ ./site/
 COPY corpus/ ./corpus/
-# The pin the site publishes is read out of the manifest, and the §18.7 rows
-# name directories of documents that live beside it. Both have to be in the
-# image: without the directories the suite cannot read the documents it names,
-# and the build fails.
-COPY fixtures/manifest.json ./fixtures/manifest.json
-COPY fixtures/includes/ ./fixtures/includes/
+# The site build reads the fixtures: the manifest carries the pin it publishes,
+# the oracle fixture carries the composition it publishes, and the §18.7 rows
+# name directories of documents that live beside them. The whole directory is
+# copied, because a fixture the build reads and the image does not carry is a
+# build that fails — or, worse, one that publishes zeroes.
+COPY fixtures/ ./fixtures/
 COPY conformance.json ./
 COPY FormScript-Language-Specification.md ./
 

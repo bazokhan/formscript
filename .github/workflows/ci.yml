@@ -124,13 +124,30 @@ jobs:
           for attempt in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:8080/ > /dev/null; then
               echo "the image serves the site"
-              exit 0
+              break
             fi
             sleep 2
           done
-          echo "::error::the image did not serve the site"
-          docker logs formscript-site
-          exit 1
+          if ! curl -fsS http://127.0.0.1:8080/ > /dev/null; then
+            echo "::error::the image did not serve the site"
+            docker logs formscript-site
+            exit 1
+          fi
+      - name: The image serves the numbers the repository holds
+        run: |
+          # The build inside the image runs from a context that carries its own
+          # set of files, and a fixture it does not carry does not fail the
+          # build — it publishes zeroes. So the served page is read.
+          served=$(curl -fsS http://127.0.0.1:8080/reference/runtimes/ | tr -s '[:space:]' ' ')
+          echo "$served" | grep -qE 'The oracle</strong></td> <td>[1-9][0-9]* documents' || {
+            echo "::error::the image serves no documents of the oracle"
+            exit 1
+          }
+          echo "$served" | grep -qE 'The §18 suite</strong></td> <td>[1-9][0-9]* rows' || {
+            echo "::error::the image serves no rows of the suite"
+            exit 1
+          }
+          echo "the image serves the numbers the repository holds"
 
   corpus:
     name: The corpus report is generated from the documents
