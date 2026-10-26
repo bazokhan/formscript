@@ -107,6 +107,31 @@ jobs:
       - name: Sweep every page for accessibility violations
         run: npm run a11y
 
+  image:
+    name: The image the deployment builds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The site job above builds the site on the host. The deployment builds it
+      # inside the image, from a different context, and the two are not the same
+      # thing: a file the build reads and the image does not carry fails the
+      # deployment and nothing else. So the image itself is built here.
+      - name: Build the image
+        run: docker build -t formscript-site:ci .
+      - name: The image serves the site
+        run: |
+          docker run -d --name formscript-site -p 8080:80 formscript-site:ci
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8080/ > /dev/null; then
+              echo "the image serves the site"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::error::the image did not serve the site"
+          docker logs formscript-site
+          exit 1
+
   corpus:
     name: The corpus report is generated from the documents
     runs-on: ubuntu-latest
