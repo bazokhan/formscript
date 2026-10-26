@@ -72,7 +72,12 @@ export function expressionsOf(statement: Statement): Expression[] {
       for (const equation of statement.equations) walk(equation.value);
       break;
     case 'include':
+      for (const argument of statement.arguments ?? []) walk(argument.value);
+      break;
     case 'import':
+      break;
+    case 'param':
+      if (statement.value) walk(statement.value);
       break;
     default:
       break;

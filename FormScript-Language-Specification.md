@@ -46,6 +46,21 @@ normative text.
 
 ## Revision history
 
+### r22 — 2026-10-26
+
+A module could be reused in several forms, but not with different values in
+each: an applicant's address and an employer's address were either the same
+shape or two copies of the same file.
+
+| # | Change | Reason |
+|---|---|---|
+| 1 | §4: new §4.16 and Spec-4.54 – Spec-4.62 added at the end of §4 | composition reuses a module by path, and the path was the only thing that could vary between two uses of one module. A module that needs different labels, different requiredness or different defaults in two places had to be copied into two files, which is the duplication composition exists to remove |
+| 2 | §14.2: new `E-SYN-09` | a parameter belongs to the module as a whole, and a declaration written inside a block reads as though it belonged to that block — a difference that is not visible in the document |
+| 3 | §14.3: new `E-REF-05` to `E-REF-09` | an unknown parameter, a parameter with no value, a parameter name already used, a value that is not a literal and a document that was never composed are five different mistakes, and a runtime that reported one of them as another would send the reader to the wrong place |
+| 4 | §2.3: item 18 added to the static-error commitment | the list is normative and exhaustive for what must be caught before any evaluation, and a parameter that has no value cannot be evaluated at all |
+| 5 | §18.7: seven rows added — `parameterized`, `parameterized-supplied`, `parameterized-twice`, `parameter-unknown`, `parameter-no-value`, `parameter-not-literal`, `parameter-name-clash` | the behaviour of §4.16 cannot be tested by a row that holds a single document: a parameter only means something where a module is included with a value |
+| 6 | §3.5, §4.14 and §20: `param` and `with` added to the soft keywords | the two words are needed to write a parameter and to supply a value, and a soft keyword is the only kind of reserved word that does not cost an author the word forever |
+
 ### r21 — 2026-10-26
 
 The merge point of an `include` was only defined for the top level of the form
@@ -462,6 +477,10 @@ evaluation, all errors in the following list:
 16. An unknown or unsupported `profile` (§5.6, `E-PROF-01`)
 17. Include targets that cannot be read, include cycles, and block forms that
     may not be merged (§4.15, `E-REF-03`, `E-REF-04`, `E-BLOCK-01`)
+18. Parameter declarations that are not at the top level of the form body,
+    unknown parameters, parameters with no value, parameter names already
+    used in their document, and values that are not literals (§4.16,
+    `E-SYN-09`, `E-REF-05`, `E-REF-06`, `E-REF-07`, `E-REF-08`)
 
 This list is normative and exhaustive for the "must be caught at compile time"
 claim. A runtime that defers any of these to evaluation time is non-conforming.
@@ -590,9 +609,10 @@ absent   action    array     boolean   choice    date      datetime
 default  duration  empty     enum      field     file      form
 geo      group     hold      import    include   integer   key
 known    location  matches   namespace number    object    options
-output   overridable page    profile   relation  repeat    required
-reset    section   signature source    state     strict    string
-text     type      unknown   validate  value     when
+output   overridable page    param     profile   relation  repeat
+required reset     section   signature source    state     strict
+string   text      type      unknown   validate  value     when
+with
 ```
 
 (The list above is descriptive; the normative list is §20.)
@@ -695,6 +715,10 @@ form_meta       ::= "version" "=" string_literal
 directive       ::= include_def | import_def
 include_def     ::= "include" string_literal
                   | "include" string_literal "as" identifier
+                  | "include" string_literal include_args
+                  | "include" string_literal "as" identifier include_args
+include_args    ::= "with" "{" { parameter_value [ separator ] } "}"
+parameter_value ::= identifier "=" expression
 import_def      ::= "import" string_literal "as" identifier
 namespace_def   ::= "namespace" string_literal block
 ```
@@ -735,9 +759,12 @@ statement       ::= attribute
                   | source_def
                   | relation_def
                   | directive
+                  | param_decl
 
 attribute       ::= attribute_name "=" expression
 attribute_name  ::= identifier
+
+param_decl      ::= "param" identifier [ "=" expression ]
 
 typed_attribute ::= "type" "=" type_ref
                   | "options" "=" options_def
@@ -1228,6 +1255,8 @@ Soft keywords are resolved by position. This table is normative.
 | `source` | followed by an identifier → `source` block | otherwise an identifier |
 | `namespace` | followed by a string literal → `namespace` block | otherwise an identifier |
 | `include` | followed by a string literal → include directive | otherwise an identifier |
+| `with` | after an `include`, followed by `{` → the arguments of the include | otherwise an identifier |
+| `param` | followed by an identifier → a parameter declaration | otherwise an identifier |
 | `import` | followed by a string literal → import directive | otherwise an identifier |
 | `default` | in a `match` arm, followed by `->` → default arm; otherwise followed by `=` → the attribute | otherwise an identifier |
 | `required` | inside a `validate` block → the `required` constraint | otherwise an identifier |
@@ -1377,6 +1406,124 @@ inside one keeps the path of the scope around it.
 > version. What a runtime does with a version it cannot implement is decided
 > by Spec-16.2, and a module that is included is part of the form that
 > includes it: the form's version is the version of the whole.
+
+### 4.16 Parameterised modules
+
+A module used in more than one place often needs different values in each
+place: an applicant's address and an employer's address are the same shape
+with the same rules, but they are not the same form. A **parameter** is a name
+a module declares and the form that includes it may give a value.
+
+```forms
+// address.forms
+form address version = "1.0" {
+  param street_label = "Street"
+  param street_required = true
+
+  field street {
+    type     = string
+    label    = street_label
+    required = street_required
+  }
+}
+```
+
+```forms
+// loan.forms
+include "./address.forms" as applicant with {
+  street_label = "Address of applicant"
+}
+include "./address.forms" as employer with {
+  street_label = "Address of employer"
+  street_required = false
+}
+```
+
+**Spec-4.54 (declaring a parameter).** A `param` declaration names a
+parameter of the document that declares it, and MAY give it a value. It MUST
+be written at the top level of the form body: a parameter belongs to the
+module as a whole, and a declaration written inside a block would read as
+though it belonged to that block. A `param` declaration anywhere else is
+`E-SYN-09`. Two `param` declarations with the same name in one document are
+`E-REF-02`.
+
+**Spec-4.55 (the value of a parameter).** The value of a parameter is the
+value the including form supplies for it (Spec-4.56) or, when the including
+form supplies none, the value in its `param` declaration. A `param`
+declaration MAY omit its value, and a parameter whose declaration omits it
+MUST be given one by the including form; a parameter with neither a supplied
+value nor a declared one is `E-REF-06`.
+
+**Spec-4.56 (supplying a value).** `include "path" [as alias] with { name =
+value ... }` supplies values to the parameters of the included document. A
+name the included document does not declare as a parameter is `E-REF-05`. A
+value supplied for a parameter replaces that parameter's declared value; a
+parameter the including form does not mention keeps its declared value.
+
+**Spec-4.57 (what a value may be).** Every value of a parameter MUST be a
+literal (Spec-4.5). A supplied value MAY name a parameter of the document
+that writes the `include`, because a document's parameters are resolved before
+the includes it writes are expanded (Spec-4.58), and the value is therefore a
+literal by the time the included document reads it. A value that is neither a
+literal nor the name of such a parameter is `E-REF-08`.
+
+**Spec-4.58 (the order of composition).** A document's parameters are
+resolved before the `include` statements it writes are expanded. A value
+supplied to an included document is therefore a literal by the time that
+document is merged, whether it was written as a literal or as the name of a
+parameter of the including document.
+
+**Spec-4.59 (substitution).** When a document is merged into the form that
+includes it, every reference in it to one of its parameters is replaced by
+that parameter's value, and the `param` declarations are removed. The merged
+form contains no parameter.
+
+**Spec-4.60 (the scope of a parameter).** A parameter is in scope in the whole
+document that declares it. A reference to the name of a parameter is a
+reference to the parameter, in whatever scope the reference is written.
+
+**Spec-4.61 (the name of a parameter).** The name of a parameter MUST NOT be
+used by any other declaration or binding in the document that declares it: not
+by an entity, and not by the binding of a comprehension. A name that breaks
+this rule is `E-REF-07`.
+
+**Spec-4.62 (composition leaves no trace).** The merged form is an ordinary
+form: it contains no parameter, and a runtime of the merged form is a runtime
+of an ordinary form. A runtime MUST NOT report a parameter, and MUST NOT treat
+the merged form differently from any other form.
+
+> **Rationale.** The point of a parameter is that one module serves several
+> uses, and the second use differs from the first in its values rather than in
+> its shape. Without it, the only way to have an employer's address differ
+> from an applicant's is to copy the module and edit the copy — which is the
+> duplication that composition exists to remove.
+>
+> The values are substituted when the module is merged, rather than carried
+> into the merged form as values the runtime knows about. That choice buys
+> the property that matters most: **a composed form is an ordinary form.** The
+> merged document contains no trace of the composition, so it is the tree an
+> author would have written by hand, and the runtime of the merged form is
+> unchanged — the same fields, the same validity states, the same error codes,
+> the same output document, the same render intents. A parameter that were a
+> runtime value instead would put a new declaration kind into the scope model,
+> the type checker and the evaluator of every runtime, for a benefit that the
+> composition step already provides: a module on its own is analysed with its
+> declared values.
+>
+> The values are literals because a value is written in the including form's
+> scope and lands in the module's scope. A literal has no scope, so it cannot
+> be captured by a name the module happens to use, and two implementations
+> cannot disagree about what it means. A value that were an expression could
+> be captured, and the disagreement would be silent: the merged form would
+> parse, analyse and run, and would simply mean something else in each
+> runtime.
+>
+> The name of a parameter is excluded from every other name in the document
+> because the substitution is by name. The alternative is a substitution that
+> knows about scopes, which would make the composition step depend on the
+> scope model of the analyser — and the scope model is what the merged form is
+> going to be analysed with, so the composition would have to agree with it
+> twice.
 
 ---
 
@@ -3779,6 +3926,7 @@ Every diagnostic a conforming implementation emits MUST use one of these codes.
 | `E-SYN-06` | reserved prefix `__` in identifier | |
 | `E-SYN-07` | unknown block kind | |
 | `E-SYN-08` | duplicate text key | §4.11 |
+| `E-SYN-09` | parameter declaration not at the top level of the form body | §4.16 |
 
 ### 14.3 Semantic
 
@@ -3788,6 +3936,11 @@ Every diagnostic a conforming implementation emits MUST use one of these codes.
 | `E-REF-02` | duplicate declaration in scope | |
 | `E-REF-03` | include target not found | §4.15 |
 | `E-REF-04` | include cycle | §4.15 — reports the cycle's path |
+| `E-REF-05` | unknown parameter | §4.16 — the included document declares no such parameter |
+| `E-REF-06` | parameter has no value | §4.16 — no value was supplied and none was declared |
+| `E-REF-07` | parameter name already used in the document | §4.16 |
+| `E-REF-08` | parameter value is not a literal | §4.16 |
+| `E-REF-09` | document declares parameters and has not been composed | §4.16 |
 | `E-PROP-01` | unknown property | includes near-miss list |
 | `E-PROP-02` | property not valid for this entity | |
 | `E-PROP-07` | required property missing | `type`, `version` |
@@ -4815,6 +4968,13 @@ the one named `main.forms`.
 | `missing` | rejected with `E-REF-03` |
 | `cycle` | rejected with `E-REF-04` |
 | `not-mergeable` | rejected with `E-BLOCK-01` |
+| `parameterized` | output document is `{"street":"Main Street"}` |
+| `parameterized-supplied` | output document is `{"street":"High Street"}` |
+| `parameterized-twice` | output document is `{"applicant.street":"Applicant Street","employer.street":"Employer Street"}` |
+| `parameter-unknown` | rejected with `E-REF-05` |
+| `parameter-no-value` | rejected with `E-REF-06` |
+| `parameter-not-literal` | rejected with `E-REF-08` |
+| `parameter-name-clash` | rejected with `E-REF-07` |
 
 The expectations of this table have three forms:
 
@@ -4889,9 +5049,10 @@ absent   action    array     boolean   choice    date      datetime
 default  duration  empty     enum      field     file      form
 geo      group     hold      import    include   integer   key
 known    location  matches   namespace number    object    options
-output   overridable page    profile   relation  repeat    required
-reset    section   signature source    state     strict    string
-text     type      unknown   validate  value     when
+output   overridable page    param     profile   relation  repeat
+required reset     section   signature source    state     strict
+string   text      type      unknown   validate  value     when
+with
 ```
 
 **Spec-20.1** The hard keyword `not` is the word form of the `!`
@@ -4956,4 +5117,4 @@ analysis over unbounded collections (§6.6), and the keyword-resolution table
 
 ---
 
-*End of specification. FormScript 1.0.0, revision r21.*
+*End of specification. FormScript 1.0.0, revision r22.*

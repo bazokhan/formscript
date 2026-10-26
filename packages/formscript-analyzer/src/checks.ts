@@ -329,6 +329,14 @@ export class Analyzer {
         this.checkRelation(statement, scope, path);
         break;
 
+      case 'param':
+        this.report(
+          'E-REF-09',
+          statement.span,
+          'this document declares parameters and has not been composed',
+        );
+        break;
+
       case 'include':
       case 'import':
         break;

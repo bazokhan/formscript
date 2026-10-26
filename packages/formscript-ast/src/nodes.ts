@@ -495,6 +495,23 @@ export interface IncludeStatement extends Node {
   readonly kind: 'include';
   readonly path: string;
   readonly alias?: string;
+  /** The values supplied to the module's parameters (Spec-4.56). */
+  readonly arguments?: readonly ArgumentEntry[];
+}
+
+/** One value supplied to a module's parameter (Spec-4.56). */
+export interface ArgumentEntry {
+  readonly name: string;
+  readonly value: Expression;
+  readonly span: SourceSpan;
+}
+
+/** A parameter of the document that declares it (Spec-4.54). */
+export interface ParamStatement extends Node {
+  readonly kind: 'param';
+  readonly name: string;
+  /** The declared value; absent when the including form must supply one. */
+  readonly value?: Expression;
 }
 
 export interface ImportStatement extends Node {
@@ -516,7 +533,8 @@ export type Statement =
   | SourceStatement
   | RelationStatement
   | IncludeStatement
-  | ImportStatement;
+  | ImportStatement
+  | ParamStatement;
 
 /* ------------------------------------------------------------------ *
  * Document (§4.1)

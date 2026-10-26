@@ -2,6 +2,7 @@ import type {
   Block,
   BlockStatement,
   Document,
+  Expression,
   IncludeStatement,
   SourceSpan,
   Statement,
@@ -9,6 +10,14 @@ import type {
 import { diagnostic, type Diagnostic } from '@formscript/errors';
 import { tokenize } from '@formscript/lexer';
 import { parse } from '@formscript/parser';
+
+import {
+  collectNames,
+  collectParameters,
+  isParameterValue,
+  substituteParameters,
+  substituteStatement,
+} from './parameters.js';
 
 /** The entity blocks an included document may contribute (Spec-4.51). */
 const ENTITY_KINDS = new Set(['field', 'group', 'repeat', 'section', 'choice', 'page']);
@@ -116,19 +125,92 @@ export function resolveIncludes(document: Document, options: ResolveOptions): Re
     stack: [options.path],
   };
   return {
-    document: expandDocument(document, options.path, context),
+    document: expandDocument(document, options.path, context, new Map()),
     diagnostics: context.diagnostics,
     files: context.files,
     edges: context.edges,
   };
 }
 
-function expandDocument(document: Document, path: string, context: Context): Document {
+/**
+ * Resolves the document's parameters, then expands the includes it writes.
+ *
+ * The parameters are resolved first (Spec-4.58), so a value supplied to an
+ * included document is a literal by the time that document reads it.
+ */
+function expandDocument(
+  document: Document,
+  path: string,
+  context: Context,
+  supplied: ReadonlyMap<string, Expression>,
+): Document {
+  const { parameters, duplicates } = collectParameters(document.form);
+
+  for (const duplicate of duplicates) {
+    context.diagnostics.push(
+      diagnostic('E-REF-02', {
+        message: `'${duplicate.name}' is declared more than once in the same scope`,
+        location: location(duplicate.span, path),
+        path: duplicate.name,
+      }),
+    );
+  }
+
+  const names = collectNames(document);
+  const values = new Map<string, Expression>();
+
+  for (const parameter of parameters.values()) {
+    const suppliedValue = supplied.get(parameter.name);
+
+    if (suppliedValue === undefined) {
+      if (parameter.value === undefined) {
+        context.diagnostics.push(
+          diagnostic('E-REF-06', {
+            message: `the parameter '${parameter.name}' has no value`,
+            location: location(parameter.span, path),
+            path: parameter.name,
+          }),
+        );
+        continue;
+      }
+      if (!isParameterValue(parameter.value)) {
+        context.diagnostics.push(
+          diagnostic('E-REF-08', {
+            message: `the value of the parameter '${parameter.name}' is not a literal`,
+            location: location(parameter.span, path),
+            path: parameter.name,
+          }),
+        );
+        continue;
+      }
+    }
+
+    if (names.has(parameter.name)) {
+      context.diagnostics.push(
+        diagnostic('E-REF-07', {
+          message: `'${parameter.name}' is the name of a parameter and of another declaration`,
+          location: location(parameter.span, path),
+          path: parameter.name,
+        }),
+      );
+      continue;
+    }
+
+    values.set(parameter.name, suppliedValue ?? parameter.value!);
+  }
+
   const leading = document.directives
     .filter((directive) => directive.kind === 'include')
+    .map((directive) => substituteStatement(directive, values))
+    .filter((directive): directive is IncludeStatement => directive !== null)
     .flatMap((directive) => expandInclude(directive, path, context, []));
 
-  const body = expandBlock(document.form.body, path, context, []);
+  const body = expandBlock(
+    { ...document.form.body, statements: substituteParameters(document.form.body.statements, values) },
+    path,
+    context,
+    [],
+  );
 
   return {
     ...document,
@@ -268,6 +350,33 @@ function expandInclude(
     return [];
   }
 
+  const { parameters } = collectParameters(parsed.document.form);
+  const supplied = new Map<string, Expression>();
+
+  for (const argument of directive.arguments ?? []) {
+    if (!parameters.has(argument.name)) {
+      context.diagnostics.push(
+        diagnostic('E-REF-05', {
+          message: `the module declares no parameter named '${argument.name}'`,
+          location: location(argument.span, from),
+          path: argument.name,
+        }),
+      );
+      continue;
+    }
+    if (!isParameterValue(argument.value)) {
+      context.diagnostics.push(
+        diagnostic('E-REF-08', {
+          message: `the value of the parameter '${argument.name}' is not a literal`,
+          location: location(argument.span, from),
+          path: argument.name,
+        }),
+      );
+      continue;
+    }
+    supplied.set(argument.name, argument.value);
+  }
+
   context.files.push(target);
   context.edges.push({
     from,
@@ -276,7 +385,7 @@ function expandInclude(
     ...(directive.alias !== undefined ? { alias: directive.alias } : {}),
   });
   context.stack.push(target);
-  const included = expandDocument(stampFile(parsed.document, target), target, context);
+  const included = expandDocument(stampFile(parsed.document, target), target, context, supplied);
   context.stack.pop();
 
   const ordered: Statement[] = [];
