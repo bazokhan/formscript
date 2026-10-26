@@ -151,7 +151,7 @@ describe('the specification oracle', () => {
   });
 
   for (const document of oracle.documents) {
-    it(`${document.id} is the corpus form it names`, () => {
+    it(`${document.id} is the form it names`, () => {
       const onDisk = readFileSync(join(ROOT, document.path), 'utf8');
       expect(sha256(onDisk)).toBe(document.sha256);
       expect(sha256(document.source)).toBe(document.sha256);

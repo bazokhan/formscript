@@ -46,6 +46,21 @@ normative text.
 
 ## Revision history
 
+### r25 — 2026-10-26
+
+A field's choice set constrained nothing. Spec-4.24 said that `options`
+constrains a field's value to one of the option keys, and no runtime enforced
+it: a field that declared `options = ["a" = "A"]` accepted the value `z`, the
+form was valid, and the output document carried `z`.
+
+| # | Change | Reason |
+|---|---|---|
+| 1 | §10: new §10.7 and Spec-10.30 – Spec-10.31 | Spec-4.24 said that `options` constrains the value and never said what a value outside the set is — not a code, not a validity, not an output rule. Two runtimes could enforce it and report it differently, or not enforce it at all, and both of the implementations did not enforce it |
+| 2 | §10: new §10.8 and Spec-10.32 | nothing said what a constraint over a field that holds nothing does. Both implementations judged a value-based constraint against nothing, and the words did not say whether that was a pass or a silence |
+| 3 | §4.7: Spec-4.24 and Spec-4.27 now point at §10.7 | the rule and its consequence were in two places and neither pointed at the other |
+| 4 | §14.6: the `E-STATE-01` row now cites Spec-7.4 | the row cited §7.1, which is where `field` is defined; the rule it describes is the statement about a derived field |
+| 5 | §14.6: a table of the constraint kinds and the codes they report | the messages carried the mapping and the catalogue did not, so a runtime that reported the same failure under another code agreed with the other runtime on everything else and still disagreed on the code |
+
 ### r24 — 2026-10-26
 
 A field whose content is `unparsed` holds raw input the type refused. Three
@@ -1100,7 +1115,8 @@ option_entry    ::= string_literal "=" string_literal
 ```
 
 **Spec-4.24** `options` constrains a field's value to one of the option
-*keys*. The declared `type` of the field MUST be `string` or `enum`.
+*keys*. The declared `type` of the field MUST be `string` or `enum`. A value
+outside the option keys violates the choice set (Spec-10.30).
 
 **Spec-4.25** An option written `key = "label"` has a static label. An option
 written `key -> expression` has a computed label. The two forms MAY be mixed
@@ -1118,7 +1134,7 @@ a source of any other declared type is `E-TYPE-02`.
 **Spec-4.27** A field that declares `optionsFrom` MUST declare `type` as
 `string` or `enum`. A field MUST NOT declare both `options` and `optionsFrom`;
 doing so is `E-CONFLICT-06`. A field that declares neither has an empty choice
-set and accepts any value of its declared type.
+set and accepts any value of its declared type (Spec-10.31).
 
 **Spec-4.28** When the field's declared `type` is `enum`, every `value` the
 source yields MUST be one of the enum's declared option keys; a value that is
@@ -3662,6 +3678,60 @@ visit each node at most once per field; a cycle in the graph is already
 > `pattern` that no value in the length range can match) is exactly the bug
 > that produces a form nobody can submit.
 
+### 10.7 The choice set as a constraint
+
+**Spec-10.30 (the choice set constrains the value).** A field whose choice set
+is not empty — the option keys of its `options` (Spec-4.24), or the values its
+`source` yielded (Spec-4.26) — accepts only values among those keys. A value
+that is not among them **violates the choice set**: the field is `invalid`
+(Spec-5.11), the violation is reported under `E-VAL-02`, and the value keeps
+its content and is projected into the output document (Spec-4.35). The choice
+set does not change the field's type: a value among the keys that does not fit
+the declared type is a type finding (Spec-5.6), and a value that fits the type
+but is not among the keys violates the choice set.
+
+**Spec-10.31 (an empty choice set).** A field whose choice set is empty accepts
+any value of its declared type. The choice set is empty when the field declares
+neither `options` nor `optionsFrom` (Spec-4.27), when its `source` has not
+resolved (Spec-11.7), when its `source` failed (Spec-11.11), and when its
+`source` yielded no values (Spec-4.28). A field whose source has not resolved
+renders in a pending state (Spec-11.7); that is a state of the presentation
+plane (Spec-12.9) and does not make the field invalid.
+
+> **Rationale.** A choice set is a fact about the form, and a value outside it
+> is a fact about the answer. Reporting it as a type finding would say the
+> value is not a string, which it is; reporting it as nothing would let a form
+> carry an answer its own document forbids. The violation is an error, like
+> every other constraint that fails, and the value stays in the output so that
+> the person who made it can see what was wrong. The empty set is the other
+> half of the rule and not an exception to it: a field with no options declares
+> no choice, and a field whose source has not answered declares none yet.
+
+### 10.8 A constraint over a field that holds nothing
+
+**Spec-10.32 (the vacuity rule).** A constraint that judges the field's own
+value — `min`, `max`, `minLength`, `maxLength`, `pattern`, `email`, `phone`,
+`url`, `unique`, `in`, `notIn`, `multipleOf`, and the choice set of
+Spec-10.30 — is **vacuous** when the field's content is `empty`: it is not
+evaluated, and it neither passes nor fails. `required` and `accepted` judge
+whether the field was answered and are evaluated whatever the field holds. A
+`custom` constraint is evaluated whatever the field holds, and an absent
+result is valid (Spec-10.6).
+
+**Spec-10.33 (a cross-field constraint over an absent value).** `equal`,
+`notEqual` and `cross` compare the field's value with the value of another
+field. When either value is absent — the field holds nothing (Spec-5.8), or
+the other field is inapplicable (§8.2) — the comparison is absent (Spec-5.23)
+and the constraint cannot be judged: it is **deferred** (Spec-5.12), it is
+reported under `E-VAL-05`, and the field is `pending` (Spec-5.2.1) rather than
+`invalid`.
+
+> **Rationale.** A `notEqual` over two unanswered fields is not a difference
+> between two values; it is the absence of both. A form that cannot be
+> submitted before anybody has typed anything is a form nobody can submit, and
+> a field that is merely unanswered is not a wrong answer. Deferring says what
+> is true: the comparison cannot be made yet, and the field waits.
+
 ---
 
 ## 11. Remote data and actions
@@ -4044,7 +4114,7 @@ Every diagnostic a conforming implementation emits MUST use one of these codes.
 | `E-EVAL-06` | numeric result outside the profile's range | Spec-5.28, Spec-5.30 — the error value |
 | `E-EVAL-07` | transaction aborted: an error value reached a non-field node | §6.3 — e.g. a `when` expression |
 | `E-EVAL-05` | wrong value for field type | raw input retained as `unparsed` content (§5.6); the field is invalid by type finding, and the finding is reported against the field |
-| `E-STATE-01` | write to derived field | §7.1 |
+| `E-STATE-01` | write to derived field | Spec-7.4 |
 | `E-IO-01` | source fetch failed | |
 | `E-IO-02` | action failed | includes status |
 | `E-IO-03` | action timed out | |
@@ -4053,7 +4123,22 @@ Every diagnostic a conforming implementation emits MUST use one of these codes.
 | `E-VAL-02` | constraint violated | |
 | `E-VAL-03` | cross-field constraint violated | |
 | `E-VAL-04` | `accepted` constraint not satisfied | Spec-10.9 — the field is not affirmatively `true` |
-| `E-VAL-05` | constraint deferred: its guard is undetermined | Spec-5.12 — reported, not counted as a failure |
+| `E-VAL-05` | constraint deferred: it could not be judged | Spec-5.12 — reported, not counted as a failure |
+
+**The code a constraint kind reports.** A runtime MUST report a failing
+constraint under the code its kind carries:
+
+| Kind | Code |
+|---|---|
+| `required` | `E-VAL-01` |
+| `accepted` | `E-VAL-04` |
+| `equal`, `notEqual`, `cross` | `E-VAL-03` |
+| `min`, `max`, `minLength`, `maxLength`, `pattern`, `email`, `phone`, `url`, `unique`, `in`, `notIn`, `multipleOf`, `custom` | `E-VAL-02` |
+| the choice set of Spec-10.30 | `E-VAL-02` |
+
+A constraint that is deferred is reported under `E-VAL-05` whatever its kind
+(Spec-5.12, Spec-10.33), and a field whose content does not fit its declared
+type is reported under `E-EVAL-05` (Spec-5.6).
 
 ### 14.7 Warnings
 

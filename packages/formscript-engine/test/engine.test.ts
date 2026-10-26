@@ -1294,3 +1294,31 @@ describe('Spec-9.12 — the applicability of the entities a repeat holds', () =>
     expect(engine.output).toEqual({ rows: [{ name: 'x', extra: null }, { name: null }] });
   });
 });
+
+describe('§10.7 — the choice set as a constraint', () => {
+  it('accepts only the values among the option keys (Spec-10.30)', () => {
+    const engine = engineOf(`
+      form demo version = "1.0" {
+        field country { type = string, options = ["nl" = "Netherlands", "usa" = "United States"] }
+        output { country: string }
+      }
+    `);
+    const result = engine.applyInput([{ path: ['country'], value: 'de' }]);
+    expect(
+      result.violations.map((violation) => `${violation.path.join('.')}: ${violation.code}`),
+    ).toEqual(['country: E-VAL-02']);
+    expect(result.validity.invalidFields.map((path) => path.join('.'))).toEqual(['country']);
+  });
+
+  it('accepts a value among the option keys (Spec-10.30)', () => {
+    const engine = engineOf(`
+      form demo version = "1.0" {
+        field country { type = string, options = ["nl" = "Netherlands", "usa" = "United States"] }
+        output { country: string }
+      }
+    `);
+    const result = engine.applyInput([{ path: ['country'], value: 'nl' }]);
+    expect(result.violations).toEqual([]);
+    expect(result.validity.valid).toBe(true);
+  });
+});

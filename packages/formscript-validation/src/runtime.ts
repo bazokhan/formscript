@@ -68,6 +68,8 @@ export interface FieldValidationInput {
   readonly constraints: readonly ConstraintSpec[];
   /** The field's own declaration, so a finding points at it. */
   readonly span?: SourceSpan;
+  /** The keys the field's choice set permits (Spec-10.30); empty when it has none. */
+  readonly choiceSet?: readonly string[];
 }
 
 export interface FieldValidationResult {
@@ -162,6 +164,19 @@ function typeFinding(input: FieldValidationInput): Violation {
   };
 }
 
+/** The choice set of Spec-10.30: the value is not among the field's options. */
+function choiceSetFinding(input: FieldValidationInput): Violation {
+  return {
+    code: 'E-VAL-02',
+    severity: 'error',
+    message: 'the value is not one of the options',
+    messageKey: 'validation.choice',
+    kind: 'membership',
+    path: input.path,
+    span: input.span ?? EMPTY_SPAN,
+  };
+}
+
 /** Judges one field's constraints; every binding failure is reported (Spec-10.5). */
 export function evaluateField(
   input: FieldValidationInput,
@@ -195,6 +210,19 @@ export function evaluateField(
   const violations: Violation[] = [];
   const deferred: Violation[] = [];
   let error = false;
+
+  // Spec-10.30: the choice set constrains the value. Spec-10.32: it is
+  // vacuous over a field that holds nothing.
+  if (input.choiceSet !== undefined && input.choiceSet.length > 0 && !isVacuous(input)) {
+    const permitted =
+      typeof input.value === 'string' && input.choiceSet.includes(input.value);
+    if (permitted) {
+      outcomes.push(PASSED);
+    } else {
+      outcomes.push(FAILED);
+      violations.push(choiceSetFinding(input));
+    }
+  }
 
   for (const spec of input.constraints) {
     const guard = guardOf(spec.constraint);
@@ -552,6 +580,8 @@ function checkEquality(
 ): CheckOutcome {
   const other = environment.read(path);
   if (isError(other)) return { kind: 'error' };
+  // Spec-10.33: a comparison with an absent value is absent, and cannot be judged.
+  if (isAbsent(input.value) || isAbsent(other)) return { kind: 'deferred' };
 
   const equal = strictEquals(input.value, other);
   const failed = name === 'equal' ? !equal : equal;
@@ -574,6 +604,8 @@ function checkCross(
 ): CheckOutcome {
   const other = environment.read(path);
   if (isError(other)) return { kind: 'error' };
+  // Spec-10.33: a comparison with an absent value is absent, and cannot be judged.
+  if (isAbsent(input.value) || isAbsent(other)) return { kind: 'deferred' };
 
   if (strictEquals(input.value, other)) return { kind: 'pass' };
   return {
