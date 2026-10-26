@@ -64,6 +64,28 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Build the workspace
         run: npm run build
+      - name: Wait for the second runtime's repository to hold the same fixtures
+        # The two repositories are pushed in one breath, and the order is not
+        # the order of the workflow: the second runtime's repository is pushed
+        # after this one, so a job that starts at once can find it one push
+        # behind. The check below is right either way - the obligation is only
+        # discharged when both hold the same pinned fixtures - but a job that
+        # arrives early should wait for the push it is waiting for.
+        run: |
+          expected=$(sha256sum fixtures/manifest.json | cut -d' ' -f1)
+          for attempt in $(seq 1 20); do
+            actual=$(sha256sum formscript-kotlin/fixtures/manifest.json | cut -d' ' -f1)
+            if [ "$actual" = "$expected" ]; then
+              echo "the two repositories hold the same fixtures"
+              exit 0
+            fi
+            echo "attempt $attempt: the second runtime's repository is at a different revision; fetching"
+            git -C formscript-kotlin fetch origin main
+            git -C formscript-kotlin checkout --detach FETCH_HEAD
+            sleep 15
+          done
+          echo "::error::the second runtime's repository does not hold the same pinned fixtures"
+          exit 1
       - name: Both runtimes, against the same pinned fixtures
         run: npm run conformance:cross
         env:
