@@ -377,6 +377,10 @@ export class Engine {
     // is what makes a typo visible (Spec-6.23).
     allDiagnostics.push(...this.unresolvedPathDiagnostics());
 
+    // A source that failed carries its failure (Spec-11.11); a source that
+    // yielded no values carries nothing.
+    allDiagnostics.push(...this.sourceFailures());
+
     // Step 6: validity.
     const choiceFailure = this.checkChoiceSets();
     if (choiceFailure) {
@@ -907,6 +911,37 @@ export class Engine {
       }
     }
     return null;
+  }
+
+  /**
+   * The failures of the sources a field depends on (Spec-11.11).
+   *
+   * A source that failed carries its failure; a source that yielded no values
+   * carries nothing. The failure is a notice and not a failure of the
+   * transaction: the fields that depend on the source are left without a choice
+   * set, and the form still works (Spec-11.7). One failure is reported once,
+   * however many fields depend on the source.
+   */
+  private sourceFailures(): Diagnostic[] {
+    const failures: Diagnostic[] = [];
+    const reported = new Set<string>();
+    for (const entity of this.model.entities) {
+      if (entity.kind !== 'field' && entity.kind !== 'choice') continue;
+      const source = entity.optionsFrom;
+      if (!source) continue;
+      const status = this.options.sourceStatus?.(source) ?? 'idle';
+      if (status !== 'error') continue;
+      if (reported.has(source)) continue;
+      reported.add(source);
+      failures.push(
+        diagnostic('E-IO-01', {
+          message: `the source '${source}' could not be fetched`,
+          severity: 'warning',
+          path: entity.key,
+        }),
+      );
+    }
+    return failures;
   }
 
   private judgeValidity(): FormValidationResult {

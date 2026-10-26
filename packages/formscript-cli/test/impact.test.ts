@@ -189,6 +189,18 @@ const parameterAdded = tree('parameter-added', {
   'application.forms': APPLICATION_INHERITING,
 });
 
+const twoLevels = tree('two-levels', {
+  'modules/address.forms': MODULE,
+  'modules/person.forms': `form person version = "1.0" {
+  include "./address.forms"
+}
+`,
+  'loan.forms': `form loan version = "1.0" {
+  include "./modules/person.forms"
+}
+`,
+});
+
 describe('the impact report', () => {
   it('lists the modules of a tree and who depends on them', () => {
     const result = run('impact', before);
@@ -308,5 +320,23 @@ describe('the impact report', () => {
     expect(result.code).toBe(0);
     expect(result.out).toContain('added');
     expect(result.out).toContain('0 breaking changes');
+  });
+
+  it('tells a document that includes a module from one that reaches it through another', () => {
+    const result = run('impact', twoLevels);
+    expect(result.code).toBe(0);
+    expect(result.out).toContain('includes  modules/person.forms');
+    expect(result.out).toContain('reaches   loan.forms');
+  });
+
+  it('names the two relations in the report as JSON', () => {
+    const result = run('impact', twoLevels, '--json');
+    const report = JSON.parse(result.out) as {
+      modules: { path: string; consumers: string[]; reachers: string[]; dependents: number }[];
+    };
+    const address = report.modules.find((module) => module.path === 'modules/address.forms');
+    expect(address?.consumers).toEqual(['modules/person.forms']);
+    expect(address?.reachers).toEqual(['loan.forms']);
+    expect(address?.dependents).toBe(2);
   });
 });

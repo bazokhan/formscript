@@ -816,6 +816,41 @@ describe('§4.26 — the choice set of a field bound to a source', () => {
     expect(result.violations).toEqual([]);
   });
 
+  it('carries the failure of a source that failed (Spec-11.11)', () => {
+    const engine = new Engine(documentOf(OPTIONS_FROM), {
+      now: () => new Date(0),
+      sourceStatus: (name) => (name === 'countries' ? 'error' : undefined),
+    });
+    const result = engine.applyInput([{ path: ['name'], value: 'Ada' }]);
+    expect(result.diagnostics.map((entry) => entry.code)).toEqual(['E-IO-01']);
+    expect(result.committed).toBe(true);
+  });
+
+  it('carries no failure for a source that yielded no values (Spec-11.11)', () => {
+    const engine = new Engine(documentOf(OPTIONS_FROM), {
+      now: () => new Date(0),
+      sourceStatus: (name) => (name === 'countries' ? 'ready' : undefined),
+      sourceValue: (name) => (name === 'countries' ? [] : undefined),
+    });
+    const result = engine.applyInput([{ path: ['name'], value: 'Ada' }]);
+    expect(result.diagnostics.map((entry) => entry.code)).toEqual([]);
+    expect(result.committed).toBe(true);
+  });
+
+  it('leaves the field of a failed source without a choice set (Spec-11.11, Spec-10.31)', () => {
+    const engine = new Engine(documentOf(OPTIONS_FROM), {
+      now: () => new Date(0),
+      sourceStatus: (name) => (name === 'countries' ? 'error' : undefined),
+    });
+    expect(engine.choiceSetOf(['country'])).toEqual({
+      options: [],
+      source: 'countries',
+      pending: false,
+    });
+    const result = engine.applyInput([{ path: ['country'], value: 'ZZ' }]);
+    expect(result.violations).toEqual([]);
+  });
+
   it('reads the declared options of a field (Spec-4.26)', () => {
     const engine = engineOf(`
       form demo version = "1.0" {

@@ -88,10 +88,12 @@ export interface ImpactModule {
   readonly path: string;
   /** The declarations the module makes itself. */
   readonly declarations: number;
-  /** The documents that include the module. */
+  /** The documents that reach the module, directly or through another module. */
   readonly dependents: number;
-  /** The documents that include the module. */
+  /** The documents that write the include of the module. */
   readonly consumers: readonly string[];
+  /** The documents that reach the module through another module. */
+  readonly reachers: readonly string[];
 }
 
 export interface ImpactReport {
@@ -438,27 +440,45 @@ function changesBetween(
   return changes;
 }
 
-/** The modules of a tree, and the documents that depend on them. */
+/**
+ * The modules of a tree, and the documents that depend on them.
+ *
+ * A document that writes the include of a module includes it; a document that
+ * reaches the module through another module reaches it. The two are told
+ * apart, because a change to the module reaches both and the reader of the
+ * report needs to know which is which.
+ */
 export function modulesOf(tree: Tree): ImpactModule[] {
   const consumers = new Map<string, Set<string>>();
+  const reachers = new Map<string, Set<string>>();
 
   for (const document of tree.documents.values()) {
     for (const edge of document.edges) {
-      const known = consumers.get(edge.to) ?? new Set<string>();
-      known.add(document.relative);
-      consumers.set(edge.to, known);
+      if (edge.from === document.relative) {
+        const known = consumers.get(edge.to) ?? new Set<string>();
+        known.add(document.relative);
+        consumers.set(edge.to, known);
+        continue;
+      }
+      // The include belongs to another document, so this one reaches the
+      // module through it.
+      const through = reachers.get(edge.to) ?? new Set<string>();
+      through.add(document.relative);
+      reachers.set(edge.to, through);
     }
   }
 
   const modules: ImpactModule[] = [];
   for (const document of tree.documents.values()) {
-    const dependents = consumers.get(document.relative);
-    if (!dependents) continue;
+    const direct = consumers.get(document.relative) ?? new Set<string>();
+    const indirect = reachers.get(document.relative) ?? new Set<string>();
+    if (direct.size === 0 && indirect.size === 0) continue;
     modules.push({
       path: document.relative,
       declarations: document.own.size,
-      dependents: dependents.size,
-      consumers: [...dependents].sort(),
+      dependents: direct.size + indirect.size,
+      consumers: [...direct].sort(),
+      reachers: [...indirect].sort(),
     });
   }
   return modules.sort((left, right) => left.path.localeCompare(right.path));
@@ -617,7 +637,8 @@ export function impact(
       io.out(
         `  ${module.path}  ${module.declarations} declarations, ${module.dependents} dependents\n`,
       );
-      for (const consumer of module.consumers) io.out(`    ${consumer}\n`);
+      for (const consumer of module.consumers) io.out(`    includes  ${consumer}\n`);
+      for (const reacher of module.reachers) io.out(`    reaches   ${reacher}\n`);
     }
     return 0;
   }

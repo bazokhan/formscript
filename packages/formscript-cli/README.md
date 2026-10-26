@@ -69,6 +69,19 @@ npm run formscript -- impact forms/
 npm run formscript -- impact main/ feature/
 ```
 
+The listing tells a document that **includes** a module from one that **reaches**
+it through another module. A change to the module reaches both, and the two are
+not the same relation:
+
+```text
+formscript impact — 3 documents, 2 modules
+  modules/address.forms  2 declarations, 2 dependents
+    includes  modules/person.forms
+    reaches   loan.forms
+  modules/person.forms  0 declarations, 1 dependents
+    includes  loan.forms
+```
+
 A change breaks a consumer when the consumer reads a declaration the change
 removed, or one whose type changed. The report names the consumer and the
 path it reads the declaration by, so the failure is a sentence rather than a

@@ -46,6 +46,14 @@ normative text.
 
 ## Revision history
 
+### r27 — 2026-10-27
+
+A failed source and a source that yielded nothing were the same state.
+
+| # | Change | Reason |
+|---|---|---|
+| 1 | §14.6: the `E-IO-01` row now cites Spec-11.11 and says that the fields that depend on the source are left without a choice set | Spec-11.11 says that a source that fails to resolve leaves the fields that depend on it without a choice set and that the failure is reported as `E-IO-01`, and that a field whose source failed is not in the state of a field whose source yielded no values. Neither runtime reported the failure: the choice set of a field whose source failed was empty and not pending, which is exactly what a source that yielded nothing leaves behind, so the two states the statement tells apart were the same state. The catalogue named the code and said nothing about where it comes from, so the row now cites the rule it implements |
+
 ### r26 — 2026-10-27
 
 A date on the wire contradicted itself, a warning stopped a form, and the
@@ -4135,7 +4143,7 @@ Every diagnostic a conforming implementation emits MUST use one of these codes.
 | `E-EVAL-07` | transaction aborted: an error value reached a non-field node | §6.3 — e.g. a `when` expression |
 | `E-EVAL-05` | wrong value for field type | raw input retained as `unparsed` content (§5.6); the field is invalid by type finding, and the finding is reported against the field |
 | `E-STATE-01` | write to derived field | Spec-7.4 |
-| `E-IO-01` | source fetch failed | |
+| `E-IO-01` | source fetch failed | Spec-11.11 — the fields that depend on the source are left without a choice set |
 | `E-IO-02` | action failed | includes status |
 | `E-IO-03` | action timed out | |
 | `E-IO-04` | offline queue full | |
@@ -5264,4 +5272,4 @@ analysis over unbounded collections (§6.6), and the keyword-resolution table
 
 ---
 
-*End of specification. FormScript 1.0.0, revision r26.*
+*End of specification. FormScript 1.0.0, revision r27.*

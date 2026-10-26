@@ -1,0 +1,24 @@
+// title: A choice set that comes from a source
+// source: written for the specification oracle
+//
+// The choice set of a field that declares `optionsFrom` is what the source
+// yielded, and the source is resolved by the host, not by the document. Three
+// states are specified: it has resolved, it has not resolved yet, and it
+// failed. The first constrains the value, and the other two leave the choice
+// set empty.
+
+form sources version = "1.0", title = "A choice set that comes from a source" {
+  source countries {
+    url   = "https://example.org/countries"
+    cache = "1h"
+    type  = array of object { value: string, label: string }
+  }
+
+  field country {
+    type = string
+    label = "Country"
+    optionsFrom = countries
+  }
+
+  output { country: string }
+}
