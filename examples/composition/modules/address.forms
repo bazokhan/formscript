@@ -1,0 +1,32 @@
+// Where the applicant lives: a shared module, merged inside a page.
+//
+// The same module serves the loan application and the contact form, so the
+// postcode rule is written once and both forms get it.
+
+form address version = "1.0" {
+
+  text {
+    "address.section":  "Where do you live?"
+    "address.country":  "Country"
+    "address.postcode": "Postcode"
+  }
+
+  section address {
+    label = t("address.section")
+    field country {
+      type    = string
+      label   = t("address.country")
+      options = [ "GB" = "United Kingdom", "IE" = "Ireland", "FR" = "France" ]
+      validate { required }
+    }
+    field postcode {
+      type    = string(2..10)
+      label   = t("address.postcode")
+      when    = country in ["GB", "IE"]
+      validate {
+        required when country in ["GB", "IE"]
+        pattern  = "^[A-Z0-9][A-Z0-9 ]{1,8}[A-Z0-9]$"
+      }
+    }
+  }
+}

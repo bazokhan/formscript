@@ -12,6 +12,7 @@
     "lib": ["ES2023", "DOM"],
     "baseUrl": ".",
     "paths": {
+      "@formscript/loader/node": ["./packages/formscript-loader/src/node.ts"],
       "@formscript/*": ["./packages/formscript-*/src/index.ts"]
     }
   },

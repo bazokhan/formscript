@@ -1,0 +1,41 @@
+// The identity of the applicant: a shared module, merged inside a page.
+//
+// The module carries the text its own labels need, so a form that includes it
+// gets the labels with it and does not have to repeat them.
+
+form identity version = "1.0" {
+
+  text {
+    "applicant.section":      "About you"
+    "applicant.first_name":   "First name"
+    "applicant.last_name":    "Last name"
+    "applicant.dob":          "Date of birth"
+    "applicant.dob_hint":     "Format: YYYY-MM-DD"
+    "applicant.dob_required": "We need your date of birth to check eligibility"
+  }
+
+  section identity {
+    label = t("applicant.section")
+    field first_name {
+      type = string
+      label = t("applicant.first_name")
+      validate { required; minLength = 1 }
+    }
+    field last_name {
+      type = string
+      label = t("applicant.last_name")
+      validate { required; minLength = 1 }
+    }
+    field birthdate {
+      type = date("YYYY-MM-DD")
+      label = t("applicant.dob")
+      hint  = t("applicant.dob_hint")
+      validate {
+        required
+        custom = age(self) is between 18 and 75
+                  ? true
+                  : t("applicant.dob_required")
+      }
+    }
+  }
+}

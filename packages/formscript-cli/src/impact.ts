@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 
 import { documentReadPaths } from '@formscript/analyzer';
-import type { BlockStatement, Document, Statement, TypeRef } from '@formscript/ast';
+import type { BlockStatement, Bound, Document, Statement, TypeRef } from '@formscript/ast';
 import { resolveIncludes } from '@formscript/loader';
 import { nodeResolver } from '@formscript/loader/node';
 import { tokenize } from '@formscript/lexer';
@@ -31,8 +31,8 @@ interface TreeDocument {
   readonly relative: string;
   /** Whether the document parsed and every include of it resolved. */
   readonly sound: boolean;
-  /** The declarations the document makes itself: `street` → `string`. */
-  readonly own: ReadonlyMap<string, string>;
+  /** The declarations the document makes itself: `street` → its contract. */
+  readonly own: ReadonlyMap<string, Contract>;
   /** The paths the document reads, merged document and all. */
   readonly read: readonly string[];
   /** The includes the document writes. */
@@ -52,6 +52,8 @@ export interface ImpactChange {
   readonly name: string;
   readonly before: string | null;
   readonly after: string | null;
+  /** Whether the change is in the rules rather than in the type. */
+  readonly rules?: boolean;
 }
 
 export interface ImpactUse {
@@ -92,36 +94,102 @@ export interface ImpactReport {
   readonly documents: number;
 }
 
+/** The bound a type carries, as the specification writes it. */
+function boundText(bound: Bound | undefined): string {
+  if (!bound) return '';
+  if (bound.min !== undefined && bound.max !== undefined) return `(${bound.min}..${bound.max})`;
+  if (bound.min !== undefined) return `(>=${bound.min})`;
+  if (bound.max !== undefined) return `(<=${bound.max})`;
+  return '';
+}
+
 /** The type of a declared entity, as the specification writes it. */
 function typeText(type: TypeRef): string {
   switch (type.kind) {
     case 'any':
       return 'any';
     case 'scalar':
-      return type.name;
+      return `${type.name}${boundText(type.bound)}`;
     case 'date-like':
-      return type.name;
+      return type.format === undefined ? type.name : `${type.name}("${type.format}")`;
     case 'enum':
       return `enum(${type.options.map((option) => option.key).join(', ')})`;
     case 'file':
-      return `file("${type.mime}")`;
+      return `file("${type.mime}"${type.maxSize === undefined ? '' : `, ${type.maxSize}`})`;
     case 'geo':
-      return 'geo';
+      return `geo${boundText(type.bound)}`;
     case 'object':
       return `object(${type.members
         .map((member) => `${member.name}: ${typeText(member.type)}`)
         .join(', ')})`;
     case 'array':
-      return `array of ${typeText(type.element)}`;
+      return `array of ${typeText(type.element)}${boundText(type.bound)}`;
   }
 }
 
-/** The type a block declares, or `any` when it declares no data. */
-function declaredType(statement: BlockStatement): string {
-  if (statement.blockKind === 'group') return 'object';
-  if (statement.blockKind === 'repeat') return 'array';
+/** The attributes that make up a declaration's contract. */
+const CONTRACT_ATTRIBUTES = new Set(['default', 'value', 'when']);
+
+/**
+ * A value with every span removed.
+ *
+ * Two declarations have the same contract when their contracts are the same
+ * once the spans are gone: the spans say where a thing was written, which
+ * is not part of what it says.
+ */
+function withoutSpans(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(withoutSpans);
+  if (value !== null && typeof value === 'object') {
+    const entries = Object.entries(value as Record<string, unknown>)
+      .filter(([key]) => key !== 'span')
+      .map(([key, item]) => [key, withoutSpans(item)]);
+    return Object.fromEntries(entries);
+  }
+  return value;
+}
+
+/**
+ * The contract a declaration offers.
+ *
+ * The type is what a consumer's data has to be; the rules are what it has to
+ * satisfy; the options are what it may be. A change to any of them can
+ * break a consumer. A change to the label cannot, so the label is not part
+ * of the contract.
+ */
+interface Contract {
+  /** The type the declaration gives the field. */
+  readonly type: string;
+  /** The type and the rules, as the shape of the statements that declare them. */
+  readonly shape: string;
+}
+
+/** The contract of a block. */
+function contractOf(statement: BlockStatement): Contract {
+  const parts: unknown[] = [];
+
+  for (const inner of statement.body.statements) {
+    if (inner.kind === 'type-attribute' || inner.kind === 'options-attribute') {
+      parts.push(inner);
+      continue;
+    }
+    if (inner.kind === 'attribute' && CONTRACT_ATTRIBUTES.has(inner.name)) {
+      parts.push(inner);
+      continue;
+    }
+    if (inner.kind === 'validate') parts.push(inner);
+  }
+
   const attribute = statement.body.statements.find((inner) => inner.kind === 'type-attribute');
-  return attribute && attribute.kind === 'type-attribute' ? typeText(attribute.type) : 'any';
+  const type =
+    statement.blockKind === 'group'
+      ? 'object'
+      : statement.blockKind === 'repeat'
+        ? 'array'
+        : attribute && attribute.kind === 'type-attribute'
+          ? typeText(attribute.type)
+          : 'any';
+
+  return { type, shape: JSON.stringify(withoutSpans(parts)) };
 }
 
 /**
@@ -130,8 +198,8 @@ function declaredType(statement: BlockStatement): string {
  * A `section` and a `page` contribute no data (Spec-7.14), so the fields
  * inside one keep the path of the scope around them.
  */
-function ownSurface(document: Document): Map<string, string> {
-  const surface = new Map<string, string>();
+function ownSurface(document: Document): Map<string, Contract> {
+  const surface = new Map<string, Contract>();
 
   const visit = (statements: readonly Statement[], prefix: readonly string[]): void => {
     for (const statement of statements) {
@@ -142,7 +210,7 @@ function ownSurface(document: Document): Map<string, string> {
       }
       if (!DATA_KINDS.has(statement.blockKind)) continue;
       const path = [...prefix, statement.name];
-      surface.set(path.join('.'), declaredType(statement));
+      surface.set(path.join('.'), contractOf(statement));
       visit(statement.body.statements, path);
     }
   };
@@ -192,7 +260,13 @@ export function loadTree(path: string): Tree {
     const parsed = lexed.diagnostics.length > 0 ? null : parse(lexed.tokens, { file });
 
     if (parsed === null || parsed.diagnostics.length > 0 || parsed.document === null) {
-      documents.set(name, { relative: name, sound: false, own: new Map(), read: [], edges: [] });
+      documents.set(name, {
+        relative: name,
+        sound: false,
+        own: new Map(),
+        read: [],
+        edges: [],
+      });
       continue;
     }
 
@@ -241,7 +315,7 @@ interface Reached {
 function reachable(
   tree: Tree,
   document: TreeDocument,
-  surfaces: ReadonlyMap<string, ReadonlyMap<string, string>>,
+  surfaces: ReadonlyMap<string, ReadonlyMap<string, Contract>>,
 ): Reached[] {
   const reached: Reached[] = [];
 
@@ -274,22 +348,30 @@ function reachable(
 /** The changes between two surfaces of the same module. */
 function changesBetween(
   module: string,
-  before: ReadonlyMap<string, string>,
-  after: ReadonlyMap<string, string>,
+  before: ReadonlyMap<string, Contract>,
+  after: ReadonlyMap<string, Contract>,
 ): ImpactChange[] {
   const changes: ImpactChange[] = [];
-  for (const [name, type] of before) {
+  for (const [name, contract] of before) {
     const now = after.get(name);
     if (now === undefined) {
-      changes.push({ module, kind: 'removed', name, before: type, after: null });
+      changes.push({ module, kind: 'removed', name, before: contract.type, after: null });
       continue;
     }
-    if (now !== type) {
-      changes.push({ module, kind: 'changed', name, before: type, after: now });
-    }
+    if (now.shape === contract.shape) continue;
+    changes.push({
+      module,
+      kind: 'changed',
+      name,
+      before: contract.type,
+      after: now.type,
+      rules: now.type === contract.type,
+    });
   }
-  for (const [name, type] of after) {
-    if (!before.has(name)) changes.push({ module, kind: 'added', name, before: null, after: type });
+  for (const [name, contract] of after) {
+    if (!before.has(name)) {
+      changes.push({ module, kind: 'added', name, before: null, after: contract.type });
+    }
   }
   return changes;
 }
@@ -349,19 +431,19 @@ export function compareTrees(before: Tree, after: Tree): ImpactReport {
     if (beforeDocument && !beforeDocument.sound) continue;
     if (afterDocument && !afterDocument.sound) continue;
 
-    const beforeSurface = beforeDocument?.own ?? new Map<string, string>();
-    const afterSurface = afterDocument?.own ?? new Map<string, string>();
+    const beforeSurface = beforeDocument?.own ?? new Map<string, Contract>();
+    const afterSurface = afterDocument?.own ?? new Map<string, Contract>();
     changes.push(...changesBetween(path, beforeSurface, afterSurface));
   }
 
   // The surface every module declares, from both trees, so that a declaration
   // a change removed is still reachable.
-  const surfaces = new Map<string, Map<string, string>>();
+  const surfaces = new Map<string, Map<string, Contract>>();
   for (const tree of [before, after]) {
     for (const document of tree.documents.values()) {
       if (!document.sound) continue;
-      const known = surfaces.get(document.relative) ?? new Map<string, string>();
-      for (const [name, type] of document.own) known.set(name, type);
+      const known = surfaces.get(document.relative) ?? new Map<string, Contract>();
+      for (const [name, contract] of document.own) known.set(name, contract);
       surfaces.set(document.relative, known);
     }
   }
@@ -459,7 +541,8 @@ export function impact(
   for (const change of report.changes) {
     const from = change.before ?? '';
     const to = change.after ?? '';
-    io.out(`  ${change.kind.padEnd(7)} ${change.module}  ${change.name}  ${from} → ${to}\n`);
+    const detail = change.rules ? 'the rules changed' : `${from} → ${to}`;
+    io.out(`  ${change.kind.padEnd(7)} ${change.module}  ${change.name}  ${detail}\n`);
     const entry = report.breaking.find((candidate) => candidate.change === change);
     for (const use of entry?.uses ?? []) io.out(`            ${use.consumer} reads ${use.reference}\n`);
   }
