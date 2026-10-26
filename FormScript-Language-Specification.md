@@ -46,6 +46,17 @@ normative text.
 
 ## Revision history
 
+### r23 — 2026-10-26
+
+A parameter's value was a property of the document that declared it. Two
+`include`s of one module could not take two values, because the document
+declares one.
+
+| # | Change | Reason |
+|---|---|---|
+| 1 | §4.16: Spec-4.55 and Spec-4.56 now say that the value is the value supplied at the `include` that names the document | a parameter's value belongs to the `include`, not to the document: one module included twice is two uses, and each use may have its own value. Both implementations already read it that way, and the words now say it |
+| 2 | §4.16: the rationale says that a module which needs a value that depends on the form reads the form's fields instead (Spec-6.20) | the rule that a value is a literal reads, on its own, like a dead end. It is not: the thing to reach for is the form's own fields, and the reader is told so in the place where the rule is |
+
 ### r22 — 2026-10-26
 
 A module could be reused in several forms, but not with different values in
@@ -1448,17 +1459,20 @@ though it belonged to that block. A `param` declaration anywhere else is
 `E-REF-02`.
 
 **Spec-4.55 (the value of a parameter).** The value of a parameter is the
-value the including form supplies for it (Spec-4.56) or, when the including
-form supplies none, the value in its `param` declaration. A `param`
+value supplied at the `include` that names the document declaring it
+(Spec-4.56) or, when that `include` supplies none, the value in its `param`
+declaration. A parameter's value is therefore a property of the `include` and
+not of the document: one document included twice takes two values. A `param`
 declaration MAY omit its value, and a parameter whose declaration omits it
-MUST be given one by the including form; a parameter with neither a supplied
-value nor a declared one is `E-REF-06`.
+MUST be given one by every `include` that names the document; a parameter with
+neither a supplied value nor a declared one is `E-REF-06`.
 
 **Spec-4.56 (supplying a value).** `include "path" [as alias] with { name =
 value ... }` supplies values to the parameters of the included document. A
 name the included document does not declare as a parameter is `E-REF-05`. A
-value supplied for a parameter replaces that parameter's declared value; a
-parameter the including form does not mention keeps its declared value.
+value supplied for a parameter replaces that parameter's declared value at
+that `include`; a parameter the `include` does not mention keeps its declared
+value.
 
 **Spec-4.57 (what a value may be).** Every value of a parameter MUST be a
 literal (Spec-4.5). A supplied value MAY name a parameter of the document
@@ -1524,6 +1538,13 @@ the merged form differently from any other form.
 > scope model of the analyser — and the scope model is what the merged form is
 > going to be analysed with, so the composition would have to agree with it
 > twice.
+>
+> A module that needs a value which depends on the form does not need a
+> parameter for it. A module may read the fields of the form that includes it,
+> because reference resolution walks outward from the current scope
+> (Spec-6.20). A parameter is for the values that differ between the uses of
+> one module and that are the same in every one of them otherwise: a label, a
+> requiredness, a default.
 
 ---
 
@@ -5117,4 +5138,4 @@ analysis over unbounded collections (§6.6), and the keyword-resolution table
 
 ---
 
-*End of specification. FormScript 1.0.0, revision r22.*
+*End of specification. FormScript 1.0.0, revision r23.*

@@ -23,6 +23,8 @@ interface RelativeEdge {
   readonly prefix: readonly string[];
   /** The alias, when the include had one. */
   readonly alias?: string;
+  /** The names the include supplies to the module's parameters (Spec-4.56). */
+  readonly arguments?: readonly string[];
 }
 
 /** One document of a tree. */
@@ -33,6 +35,8 @@ interface TreeDocument {
   readonly sound: boolean;
   /** The declarations the document makes itself: `street` → its contract. */
   readonly own: ReadonlyMap<string, Contract>;
+  /** The parameters the document declares: `street_default` → its value. */
+  readonly parameters: ReadonlyMap<string, string | null>;
   /** The paths the document reads, merged document and all. */
   readonly read: readonly string[];
   /** The includes the document writes. */
@@ -54,6 +58,8 @@ export interface ImpactChange {
   readonly after: string | null;
   /** Whether the change is in the rules rather than in the type. */
   readonly rules?: boolean;
+  /** Whether the change is in a parameter rather than in a declaration. */
+  readonly parameter?: boolean;
 }
 
 export interface ImpactUse {
@@ -61,12 +67,15 @@ export interface ImpactUse {
   readonly consumer: string;
   /** The path the consumer reads it by. */
   readonly reference: string;
+  /** How the consumer depends on the declaration. */
+  readonly kind?: 'reads' | 'supplies' | 'inherits';
 }
 
 /** A read of a declaration, with the module that declares it. */
 interface Use extends ImpactUse {
   readonly module: string;
   readonly name: string;
+  readonly kind: 'reads' | 'supplies' | 'inherits';
 }
 
 export interface ImpactBreak {
@@ -137,15 +146,35 @@ const CONTRACT_ATTRIBUTES = new Set(['default', 'value', 'when']);
  * once the spans are gone: the spans say where a thing was written, which
  * is not part of what it says.
  */
-function withoutSpans(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(withoutSpans);
+function withoutSpans(value: unknown, parameters?: ReadonlySet<string>): unknown {
+  if (Array.isArray(value)) return value.map((item) => withoutSpans(item, parameters));
   if (value !== null && typeof value === 'object') {
-    const entries = Object.entries(value as Record<string, unknown>)
+    const record = value as Record<string, unknown>;
+    if (record['kind'] === 'identifier' && parameters?.has(String(record['name']))) {
+      return { kind: 'parameter' };
+    }
+    const entries = Object.entries(record)
       .filter(([key]) => key !== 'span')
-      .map(([key, item]) => [key, withoutSpans(item)]);
+      .map(([key, item]) => [key, withoutSpans(item, parameters)]);
     return Object.fromEntries(entries);
   }
   return value;
+}
+
+/**
+ * The parameters a document declares, and the value each declares.
+ *
+ * A parameter is part of the contract of the module that declares it: a
+ * consumer that does not supply it takes the value declared here.
+ */
+function ownParameters(document: Document): Map<string, string | null> {
+  const parameters = new Map<string, string | null>();
+  for (const statement of document.form.body.statements) {
+    if (statement.kind !== 'param') continue;
+    if (parameters.has(statement.name)) continue;
+    parameters.set(statement.name, statement.value?.kind === 'literal' ? statement.value.raw : null);
+  }
+  return parameters;
 }
 
 /**
@@ -164,7 +193,7 @@ interface Contract {
 }
 
 /** The contract of a block. */
-function contractOf(statement: BlockStatement): Contract {
+function contractOf(statement: BlockStatement, parameters: ReadonlySet<string>): Contract {
   const parts: unknown[] = [];
 
   for (const inner of statement.body.statements) {
@@ -189,17 +218,26 @@ function contractOf(statement: BlockStatement): Contract {
           ? typeText(attribute.type)
           : 'any';
 
-  return { type, shape: JSON.stringify(withoutSpans(parts)) };
+  return { type, shape: JSON.stringify(withoutSpans(parts, parameters)) };
 }
 
 /**
- * The declarations a document makes itself.
+ * The declarations a document makes itself, and the parameters it declares.
  *
  * A `section` and a `page` contribute no data (Spec-7.14), so the fields
  * inside one keep the path of the scope around them.
+ *
+ * A reference to a parameter is a marker rather than a name: a rename of the
+ * parameter is a change of the parameter, not of every declaration that
+ * reads it.
  */
-function ownSurface(document: Document): Map<string, Contract> {
+function ownSurface(document: Document): {
+  readonly surface: Map<string, Contract>;
+  readonly parameters: Map<string, string | null>;
+} {
   const surface = new Map<string, Contract>();
+  const parameters = ownParameters(document);
+  const names = new Set(parameters.keys());
 
   const visit = (statements: readonly Statement[], prefix: readonly string[]): void => {
     for (const statement of statements) {
@@ -210,13 +248,13 @@ function ownSurface(document: Document): Map<string, Contract> {
       }
       if (!DATA_KINDS.has(statement.blockKind)) continue;
       const path = [...prefix, statement.name];
-      surface.set(path.join('.'), contractOf(statement));
+      surface.set(path.join('.'), contractOf(statement, names));
       visit(statement.body.statements, path);
     }
   };
 
   visit(document.form.body.statements, []);
-  return surface;
+  return { surface, parameters };
 }
 
 /** Every `.forms` file under a path, sorted. */
@@ -264,6 +302,7 @@ export function loadTree(path: string): Tree {
         relative: name,
         sound: false,
         own: new Map(),
+        parameters: new Map(),
         read: [],
         edges: [],
       });
@@ -276,12 +315,15 @@ export function loadTree(path: string): Tree {
       to: treePath(root, edge.to),
       prefix: edge.prefix,
       ...(edge.alias !== undefined ? { alias: edge.alias } : {}),
+      ...(edge.arguments !== undefined ? { arguments: edge.arguments } : {}),
     }));
 
+    const surface = ownSurface(parsed.document);
     documents.set(name, {
       relative: name,
       sound: resolved.diagnostics.length === 0,
-      own: ownSurface(parsed.document),
+      own: surface.surface,
+      parameters: surface.parameters,
       read: documentReadPaths(resolved.document),
       edges,
     });
@@ -350,6 +392,8 @@ function changesBetween(
   module: string,
   before: ReadonlyMap<string, Contract>,
   after: ReadonlyMap<string, Contract>,
+  beforeParameters: ReadonlyMap<string, string | null> = new Map(),
+  afterParameters: ReadonlyMap<string, string | null> = new Map(),
 ): ImpactChange[] {
   const changes: ImpactChange[] = [];
   for (const [name, contract] of before) {
@@ -373,6 +417,24 @@ function changesBetween(
       changes.push({ module, kind: 'added', name, before: null, after: contract.type });
     }
   }
+
+  // The parameters of the module are part of its contract: a consumer that
+  // supplies none of them takes the value declared here.
+  for (const [name, value] of beforeParameters) {
+    const now = afterParameters.get(name);
+    if (now === undefined) {
+      changes.push({ module, kind: 'removed', name, before: value, after: null, parameter: true });
+      continue;
+    }
+    if (now === value) continue;
+    changes.push({ module, kind: 'changed', name, before: value, after: now, parameter: true });
+  }
+  for (const [name, value] of afterParameters) {
+    if (!beforeParameters.has(name)) {
+      changes.push({ module, kind: 'added', name, before: null, after: value, parameter: true });
+    }
+  }
+
   return changes;
 }
 
@@ -433,7 +495,11 @@ export function compareTrees(before: Tree, after: Tree): ImpactReport {
 
     const beforeSurface = beforeDocument?.own ?? new Map<string, Contract>();
     const afterSurface = afterDocument?.own ?? new Map<string, Contract>();
-    changes.push(...changesBetween(path, beforeSurface, afterSurface));
+    const beforeParameters = beforeDocument?.parameters ?? new Map<string, string | null>();
+    const afterParameters = afterDocument?.parameters ?? new Map<string, string | null>();
+    changes.push(
+      ...changesBetween(path, beforeSurface, afterSurface, beforeParameters, afterParameters),
+    );
   }
 
   // The surface every module declares, from both trees, so that a declaration
@@ -463,9 +529,27 @@ export function compareTrees(before: Tree, after: Tree): ImpactReport {
             reference,
             module: reached.module,
             name: reached.name,
+            kind: 'reads',
           });
         }
       }
+
+      // The parameters of a module the document includes: it supplies some of
+      // them, and takes the declared value of the others.
+      for (const edge of document.edges) {
+        const module = tree.documents.get(edge.to);
+        if (!module) continue;
+        for (const name of module.parameters.keys()) {
+          found.push({
+            consumer: document.relative,
+            reference: name,
+            module: edge.to,
+            name,
+            kind: edge.arguments?.includes(name) === true ? 'supplies' : 'inherits',
+          });
+        }
+      }
+
       uses.set(document.relative, found);
     }
   };
@@ -480,10 +564,13 @@ export function compareTrees(before: Tree, after: Tree): ImpactReport {
     for (const list of uses.values()) {
       for (const use of list) {
         if (use.module !== change.module || use.name !== change.name) continue;
-        const key = `${use.consumer} ${use.reference}`;
+        // A consumer that supplies the value brings its own, so a change to
+        // the declared value does not reach it.
+        if (use.kind === 'supplies' && change.kind === 'changed') continue;
+        const key = `${use.consumer}\u0000${use.reference}`;
         if (seen.has(key)) continue;
         seen.add(key);
-        found.push({ consumer: use.consumer, reference: use.reference });
+        found.push({ consumer: use.consumer, reference: use.reference, kind: use.kind });
       }
     }
     if (found.length > 0) breaking.push({ change, uses: found.sort(byConsumer) });
@@ -496,6 +583,13 @@ function byConsumer(left: ImpactUse, right: ImpactUse): number {
   return left.consumer === right.consumer
     ? left.reference.localeCompare(right.reference)
     : left.consumer.localeCompare(right.consumer);
+}
+
+/** How a consumer depends on a declaration, in words. */
+function usePhrase(use: ImpactUse): string {
+  if (use.kind === 'supplies') return `supplies ${use.reference}`;
+  if (use.kind === 'inherits') return `takes the declared value of ${use.reference}`;
+  return `reads ${use.reference}`;
 }
 
 /** Runs the impact report and writes it. */
@@ -544,7 +638,7 @@ export function impact(
     const detail = change.rules ? 'the rules changed' : `${from} → ${to}`;
     io.out(`  ${change.kind.padEnd(7)} ${change.module}  ${change.name}  ${detail}\n`);
     const entry = report.breaking.find((candidate) => candidate.change === change);
-    for (const use of entry?.uses ?? []) io.out(`            ${use.consumer} reads ${use.reference}\n`);
+    for (const use of entry?.uses ?? []) io.out(`            ${use.consumer} ${usePhrase(use)}\n`);
   }
 
   const breaking = report.breaking.length;

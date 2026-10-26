@@ -61,6 +61,8 @@ export interface IncludeEdge {
   readonly prefix: readonly string[];
   /** The alias, when the include had one. */
   readonly alias?: string;
+  /** The names the include supplies to the module's parameters (Spec-4.56). */
+  readonly arguments?: readonly string[];
 }
 
 interface Context {
@@ -383,6 +385,9 @@ function expandInclude(
     to: target,
     prefix: [...prefix],
     ...(directive.alias !== undefined ? { alias: directive.alias } : {}),
+    ...(directive.arguments && directive.arguments.length > 0
+      ? { arguments: directive.arguments.map((argument) => argument.name) }
+      : {}),
   });
   context.stack.push(target);
   const included = expandDocument(stampFile(parsed.document, target), target, context, supplied);
