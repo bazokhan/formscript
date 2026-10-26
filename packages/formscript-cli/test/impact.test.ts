@@ -118,6 +118,77 @@ const LABEL_AFTER = tree('label-after', {
   'application.forms': APPLICATION,
 });
 
+const MODULE_WITH_PARAMETER = `form address version = "1.0" {
+  param street_default = "Main Street"
+
+  field street { type = string, default = street_default }
+}
+`;
+
+const MODULE_WITHOUT_PARAMETER = `form address version = "1.0" {
+  field street { type = string }
+}
+`;
+
+const LOAN_SUPPLYING = `form loan version = "1.0" {
+  include "./modules/address.forms" as addr with { street_default = "High Street" }
+  output { addr.street: string }
+}
+`;
+
+const LOAN_PLAIN = `form loan version = "1.0" {
+  include "./modules/address.forms" as addr
+  output { addr.street: string }
+}
+`;
+
+const APPLICATION_INHERITING = `form application version = "1.0" {
+  include "./modules/address.forms"
+  output { street: string }
+}
+`;
+
+const parameterBefore = tree('parameter-before', {
+  'modules/address.forms': MODULE_WITH_PARAMETER,
+  'loan.forms': LOAN_SUPPLYING,
+  'application.forms': APPLICATION_INHERITING,
+});
+
+const parameterValueChanged = tree('parameter-value-changed', {
+  'modules/address.forms': MODULE_WITH_PARAMETER.replace('"Main Street"', '"Broadway"'),
+  'loan.forms': LOAN_SUPPLYING,
+  'application.forms': APPLICATION_INHERITING,
+});
+
+const parameterRemoved = tree('parameter-removed', {
+  'modules/address.forms': MODULE_WITHOUT_PARAMETER,
+  'loan.forms': LOAN_SUPPLYING,
+  'application.forms': APPLICATION_INHERITING,
+});
+
+const parameterRenamed = tree('parameter-renamed', {
+  'modules/address.forms': MODULE_WITH_PARAMETER.split('street_default').join('street_fallback'),
+  'loan.forms': LOAN_SUPPLYING,
+  'application.forms': APPLICATION_INHERITING,
+});
+
+const parameterlessBefore = tree('parameterless-before', {
+  'modules/address.forms': MODULE_WITHOUT_PARAMETER,
+  'loan.forms': LOAN_PLAIN,
+  'application.forms': APPLICATION_INHERITING,
+});
+
+const parameterAdded = tree('parameter-added', {
+  'modules/address.forms': `form address version = "1.0" {
+  param street_label = "Street"
+
+  field street { type = string }
+}
+`,
+  'loan.forms': LOAN_PLAIN,
+  'application.forms': APPLICATION_INHERITING,
+});
+
 describe('the impact report', () => {
   it('lists the modules of a tree and who depends on them', () => {
     const result = run('impact', before);
@@ -204,5 +275,38 @@ describe('the impact report', () => {
     const result = run('impact');
     expect(result.code).toBe(2);
     expect(result.err).toContain('impact needs a tree');
+  });
+
+  it('fails when the value a parameter declares changes, and names the consumer that takes it', () => {
+    const result = run('impact', parameterBefore, parameterValueChanged);
+    expect(result.code).toBe(1);
+    expect(result.out).toContain('street_default');
+    expect(result.out).toContain('"Main Street" → "Broadway"');
+    expect(result.out).toContain('application.forms takes the declared value of street_default');
+    expect(result.out).not.toContain('loan.forms supplies street_default');
+  });
+
+  it('fails when a parameter is removed, and names the consumer that supplies it', () => {
+    const result = run('impact', parameterBefore, parameterRemoved);
+    expect(result.code).toBe(1);
+    expect(result.out).toContain('removed');
+    expect(result.out).toContain('loan.forms supplies street_default');
+    expect(result.out).toContain('application.forms takes the declared value of street_default');
+  });
+
+  it('does not report the declarations that read a parameter when the parameter is renamed', () => {
+    const result = run('impact', parameterBefore, parameterRenamed, '--json');
+    const report = JSON.parse(result.out) as { changes: { name: string; kind: string }[] };
+    expect(report.changes.map((change) => change.name).sort()).toEqual([
+      'street_default',
+      'street_fallback',
+    ]);
+  });
+
+  it('does not fail when a parameter is only added', () => {
+    const result = run('impact', parameterlessBefore, parameterAdded);
+    expect(result.code).toBe(0);
+    expect(result.out).toContain('added');
+    expect(result.out).toContain('0 breaking changes');
   });
 });

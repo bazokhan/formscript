@@ -1,7 +1,7 @@
 # FormScript — Implementation Progress
 
 
-**Published specification: 1.0.0** (revision r22). The specification's own
+**Published specification: 1.0.0** (revision r23). The specification's own
 revision history records every change to its normative text; the rows below are
 the build log of the work that made it.
 

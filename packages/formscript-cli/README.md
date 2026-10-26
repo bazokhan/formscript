@@ -86,6 +86,25 @@ formscript impact — 3 documents, 1 modules, 1 changes
 The two trees are matched by the path of each document relative to its own
 root, so the same tree in two checkouts compares cleanly.
 
+A **parameter** of a module is part of that module's contract, and the report
+follows it. A document that supplies a value for a parameter depends on the
+module declaring it; a document that supplies none takes the value the module
+declares. So a change to a declared value reaches the documents that take it
+and not the ones that supply their own, and a parameter that is removed or
+renamed breaks the documents that supply it:
+
+```text
+formscript impact — 3 documents, 1 modules, 1 changes
+  changed modules/address.forms  street_default  "Main Street" → "Broadway"
+            application.forms takes the declared value of street_default
+
+1 breaking change
+```
+
+A declaration that reads a parameter is not reported when the parameter is
+renamed: the rename is a change of the parameter, and the declaration still
+reads a parameter.
+
 ## The conformance level
 
 `level` prints the implementation's declared level and checks it. The
