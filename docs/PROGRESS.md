@@ -2404,3 +2404,94 @@ ordinary case, because the first comparison already matches.
 - The impact report names the documents that include a module directly, and
   does not say "this document takes the value of that parameter" across two
   levels. The second runtime has no equivalent of the report at all.
+
+---
+
+## Cycle 24 — The oracle covers the features the corpus exercises and it did not
+
+**Status:** complete.
+
+### What was done
+
+**The oracle had no document for a constraint that reads another field, and
+none for a group that is not a repeat's parent.** The corpus has 232 documents
+and a hundred and thirty-odd of them carry a cross-field constraint or a group
+of their own. The oracle carried seven documents, and none of them had either.
+The instrument that catches a shared misreading was not looking at two of the
+features the corpus exercises most.
+
+The oracle now carries nine documents and twenty-five runs:
+
+| Document | What it exercises |
+|---|---|
+| `enketo-constraint-dependency` | a `custom` constraint that reads another field, and the field it reads changing under it |
+| `enketo-pages-nolabel` | two `group`s that are not a repeat's parent, so each contributes a data level of its own |
+| `enketo-setvalue-triggered-by-calc` | a write to a derived field, which the runtime rejects (Spec-7.4) |
+
+**The oracle now states the diagnostics too.** A run names the codes the
+transaction reports, and not only the codes the fields carry. The case that
+made it necessary is the write to a derived field: nothing about the field
+changes, so the four surfaces of the field values, the validity states and the
+output document are all the same whether the write was accepted or rejected —
+and the rejection is the whole of the difference. It is reported under
+`E-STATE-01`, and the run says so.
+
+**The cross-field constraint is judged again when the field it reads changes.**
+The `validate` expression is a derived node in the graph of §9.2, and the
+graph carries the edge from the value it reads to the constraint that reads
+it, so one topological pass judges the constraint after the value it reads has
+settled. A run where the other field breaks the rule and this one holds an
+answer gives `E-VAL-02` against the field, and the field's own value is still
+projected: only `unparsed` or `failed` content withholds an output document.
+
+**One case is left out on purpose.** A `custom` constraint over a field that
+holds nothing is not stated in the specification: §10 says a constraint whose
+`when` is false does not run, and says nothing about a constraint over an
+empty field. The two implementations agree that a value-based constraint over
+an empty field has nothing to compare and is not judged, and that a `custom`
+constraint is judged whatever the field holds — but the words do not say it,
+and a run that pins one side of a silence is not a run the specification
+gives. The case is named in the obligations below, and it belongs to the
+revision that says it.
+
+### Verification performed
+
+| Check | Command | Result |
+|---|---|---|
+| The unit tests | `npx vitest run` | 1175 passed / 32 files |
+| The specification | `npm run verify:spec` | 0 errors, 0 warnings, 17 notes |
+| The first implementation | `npm run conformance` | 127 passed, 0 failed |
+| The second implementation | `cd formscript-kotlin && ./gradlew test --rerun-tasks` | 152 tests, 0 failures |
+| Both, together | `npm run conformance:cross` | both satisfy the same pinned revision, r24 |
+| The declared level | `npm run formscript -- level` | the declared level is supported |
+| The site | `npm run build:site` | 69 pages, 1276 coverage checks |
+| Accessibility | `npm run a11y` | 0 violations on 70 pages |
+
+### Open obligations carried into Cycle 25
+
+- The specification says nothing about a constraint over a field that holds
+  nothing. A value-based constraint has nothing to compare and is not judged;
+  a `custom` constraint may read another field, and is judged whatever the
+  field holds. Both implementations agree, and the words do not say it. The
+  rule belongs in §10, and the oracle's case for it belongs with it.
+- The catalogue's `E-STATE-01` row cites §7.1, and the rule it describes is
+  Spec-7.4.
+- The catalogue does not say which code a kind of constraint reports. The
+  messages carry it — `E-VAL-01` for `required`, `E-VAL-04` for
+  `accepted`, `E-VAL-03` for the cross-field kinds, `E-VAL-02` for the
+  rest — and both implementations read the messages that way, but a runtime
+  that read them differently would report the same failure under another code.
+- The oracle has no document with a `choice` bound to a `source`. The
+  corpus has a hundred and four, and the case is the choice set of a field
+  whose source has not resolved: the set is empty (Spec-11.7), and the field
+  is judged against an empty set.
+- The specification's rule for a `date` on the wire is two sentences that pull
+  in different directions for a value the runtime computed: "a `date` is
+  serialised as `YYYY-MM-DD`" and "a `datetime` that the runtime computed — a
+  moment, such as the result of `now()` or `today()` — is serialised in UTC
+  with exactly three fractional digits". Both runtimes serialise a computed
+  `today()` as the instant, and both serialise an entered date as its text,
+  and the words should say which is which without a reader having to decide.
+- The impact report names the documents that include a module directly, and
+  does not say "this document takes the value of that parameter" across two
+  levels. The second runtime has no equivalent of the report at all.
