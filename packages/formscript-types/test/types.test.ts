@@ -123,6 +123,16 @@ describe('validity derivation (Spec-5.2)', () => {
     const inapplicable = { ...state, applicability: 'inapplicable' } as const;
     expect(deriveValidity(inapplicable, [{ passed: false, deferred: false }])).toBe('not_applicable');
   });
+
+  it('is invalid when the content is unparsed (Spec-5.6, Spec-5.11)', () => {
+    const unparsed = { ...state, content: 'unparsed' } as const;
+    expect(deriveValidity(unparsed, [{ passed: true, deferred: false }])).toBe('invalid');
+  });
+
+  it('is invalid when the content is failed (Spec-5.9, Spec-5.11)', () => {
+    const failed = { ...state, content: 'failed' } as const;
+    expect(deriveValidity(failed, [{ passed: true, deferred: false }])).toBe('invalid');
+  });
 });
 
 describe('coercion (Spec-5.16)', () => {

@@ -929,6 +929,7 @@ export class Engine {
             },
             value: this.readValue(entity, index),
             constraints: entity.constraints,
+            span: entity.span,
           },
           this.validationEnvironment(entity, index),
         );
@@ -1480,10 +1481,9 @@ function deserializeValue(value: unknown, type: TypeDescriptor | null): unknown 
       return UNKNOWN;
     }
   }
-  if ((type.name === 'date' || type.name === 'datetime') && typeof value === 'string') {
-    const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? UNKNOWN : date;
-  }
+  // A date or a datetime keeps the text it was entered as (Spec-4.46): the data
+  // plane holds the text, and a restore must give back the state it describes
+  // (Spec-8.28), so the text is not turned into an instant here.
   return value;
 }
 

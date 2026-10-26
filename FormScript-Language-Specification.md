@@ -46,6 +46,23 @@ normative text.
 
 ## Revision history
 
+### r24 — 2026-10-26
+
+A field whose content is `unparsed` holds raw input the type refused. Three
+statements said what that means — the content is retained, the field reads as
+`null`, the field is invalid by type finding — and the derivation of validity
+could not produce `invalid` from it. A runtime could therefore judge a form
+that held a typing error valid, submittable, and report no code for it.
+
+| # | Change | Reason |
+|---|---|---|
+| 1 | §5.2.1: the `invalid` row of the validity table now names the content axis | the table listed the constraint axis only, so a field holding a type-refused answer had no way to be invalid |
+| 2 | Spec-5.11: the derivation now yields `invalid` when the content is `unparsed` or `failed` | the derivation was where the hole was: three statements wanted `invalid` and no combination of applicability and constraint outcomes could produce it |
+| 3 | Spec-5.6: the type finding is reported against the field, and the field is invalid | the statement named the code but not what a runtime must do with it, so two runtimes could report the finding differently, or not at all |
+| 4 | Spec-4.35: the sentence on `unparsed` and `failed` now cites the invalidity | the output rule already refused to produce a document for these contents; the words now say why the form is not submittable |
+| 5 | Spec-10.13: the rule now reads "every active field is valid", with a `pending` field carved out | "every active, **required** field" let a field that was not required but held the wrong type pass, which contradicted Spec-4.35, and the carve-out keeps Spec-10.14's two rules intact |
+| 6 | §14.6: the `E-EVAL-05` row now says the finding is reported against the field | the row said the field is invalid by type finding but not where the finding is reported, so a host could not show it beside the field it belongs to |
+
 ### r23 — 2026-10-26
 
 A parameter's value was a property of the document that declared it. Two
@@ -1195,7 +1212,8 @@ absences. An *applicable* field whose content is `empty` is emitted as an
 explicit JSON `null` ("asked, not answered"). An *inapplicable* field is
 **omitted**: its key is absent ("not asked"). A consumer can therefore tell the
 two apart without any side channel. A field whose content is `unparsed` or
-`failed` blocks submission (§10.4) and never reaches an output document.
+`failed` is invalid (Spec-5.11), blocks submission (§10.4) and never reaches
+an output document.
 
 **Spec-4.36 (numbers on the wire).** A `number` or an `integer` value MUST be
 serialised as a JSON string carrying the canonical decimal form (Spec-5.32),
@@ -1620,7 +1638,8 @@ toggle that has never been assigned has content `empty` and reads `null`
 keep the raw input so the user does not lose typing on a validation failure.
 An `unparsed` field reads as `null` (unknown) to other expressions (Spec-5.8)
 and is itself a type finding (`E-EVAL-05`), so a typing error in one field never
-poisons its dependants with the error value.
+poisons its dependants with the error value. The finding is reported against
+the field, and the field is invalid (Spec-5.11).
 
 **Spec-5.7 (Touched).** `Touched` becomes `true` on the first assignment by a
 person or by an action's input mapping. Defaults, `value` expressions, and
@@ -1663,7 +1682,7 @@ the field's constraints. Its domain is exactly four values:
 | Validity | Meaning |
 |---|---|
 | `valid` | Every binding constraint passes |
-| `invalid` | At least one binding constraint fails |
+| `invalid` | At least one binding constraint fails, or the field's content is `unparsed` or `failed` (Spec-5.6) |
 | `not_applicable` | The field is inapplicable; no constraint was evaluated (§8.3) |
 | `pending` | The field is applicable, no binding constraint fails, and at least one constraint is **deferred** |
 
@@ -1678,7 +1697,8 @@ not evaluated, and it is not reported as either passing or failing.
 ```text
 validity(F) =
   not_applicable  if F is inapplicable (§8.2)
-  invalid         if any binding constraint of F fails
+  invalid         if F's content is `unparsed` or `failed` (§5.6), or if any
+                  binding constraint of F fails
   pending         if F is applicable, no binding constraint fails, and at
                   least one of F's constraints is deferred
   valid           otherwise
@@ -3485,8 +3505,9 @@ between two field updates.
 
 ### 10.4 Form-level validity
 
-**Spec-10.13** A form is submittable iff every active, required field is valid
-and every active constraint passes.
+**Spec-10.13** A form is submittable iff every active field is valid and every
+active constraint passes, save that a `pending` field does not block submission
+unless the form is `strict` (Spec-10.14).
 
 **Spec-10.14 (strict forms).** A form that declares `strict = true` is
 submittable only if every active field is `valid`. A `pending` field (Spec-5.13)
@@ -4022,7 +4043,7 @@ Every diagnostic a conforming implementation emits MUST use one of these codes.
 | `E-EVAL-04` | index out of bounds | yields `null` |
 | `E-EVAL-06` | numeric result outside the profile's range | Spec-5.28, Spec-5.30 — the error value |
 | `E-EVAL-07` | transaction aborted: an error value reached a non-field node | §6.3 — e.g. a `when` expression |
-| `E-EVAL-05` | wrong value for field type | raw input retained as `unparsed` content (§5.6); the field is invalid by type finding |
+| `E-EVAL-05` | wrong value for field type | raw input retained as `unparsed` content (§5.6); the field is invalid by type finding, and the finding is reported against the field |
 | `E-STATE-01` | write to derived field | §7.1 |
 | `E-IO-01` | source fetch failed | |
 | `E-IO-02` | action failed | includes status |
@@ -5138,4 +5159,4 @@ analysis over unbounded collections (§6.6), and the keyword-resolution table
 
 ---
 
-*End of specification. FormScript 1.0.0, revision r23.*
+*End of specification. FormScript 1.0.0, revision r24.*

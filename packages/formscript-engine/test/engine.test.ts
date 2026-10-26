@@ -583,6 +583,52 @@ describe('§10.4 — form validity through the engine', () => {
     const result = engine.submit();
     expect(result.deferred.map((entry) => entry.code)).toContain('E-VAL-05');
   });
+
+  it('judges a field whose content is unparsed invalid (Spec-5.6, Spec-5.11)', () => {
+    const engine = engineOf(SIMPLE);
+    engine.applyInput([{ path: ['age'], value: 'abc', raw: 'abc' }]);
+    expect(engine.validity.valid).toBe(false);
+    expect(engine.validity.invalidFields).toEqual([['age']]);
+    expect(engine.validity.firstFailing).toEqual(['age']);
+  });
+
+  it('keeps a form with an unparsed field from being submittable (Spec-4.35, Spec-10.13)', () => {
+    const engine = engineOf(SIMPLE);
+    engine.applyInput([{ path: ['age'], value: 'abc', raw: 'abc' }]);
+    expect(engine.validity.submittable).toBe(false);
+    expect(engine.output).toBeNull();
+  });
+
+  it('reports the type finding against the field (Spec-5.6, Spec-10.5)', () => {
+    const engine = engineOf(SIMPLE);
+    const result = engine.applyInput([{ path: ['age'], value: 'abc', raw: 'abc' }]);
+    expect(result.violations.map((entry) => `${entry.path.join('.')}: ${entry.code}`)).toEqual([
+      'age: E-EVAL-05',
+    ]);
+  });
+
+  it('judges a field whose content is failed invalid (Spec-5.9, Spec-5.11)', () => {
+    const source = `
+      form demo version = "1.0" {
+        field a { type = integer }
+        field b { type = integer, value = a / 0 }
+      }
+    `;
+    const engine = engineOf(source);
+    engine.applyInput([{ path: ['a'], value: '1' }]);
+    expect(engine.validity.invalidFields).toEqual([['b']]);
+  });
+
+  it('does not judge a constraint on an unparsed field (Spec-5.6)', () => {
+    const source = `
+      form demo version = "1.0" {
+        field age { type = integer, validate { required } }
+      }
+    `;
+    const engine = engineOf(source);
+    const result = engine.applyInput([{ path: ['age'], value: 'abc', raw: 'abc' }]);
+    expect(result.violations.map((entry) => entry.code)).toEqual(['E-EVAL-05']);
+  });
 });
 
 describe('§8.5 — a state declaration', () => {
@@ -878,6 +924,22 @@ describe('§8.10 — snapshots', () => {
     const result = engine.restore(snapshot);
     expect(result.committed).toBe(false);
     expect(result.diagnostics.map((entry) => entry.code)).toContain('E-VER-01');
+  });
+
+  it('restores a date as the text it was entered as (Spec-4.46, Spec-8.28)', () => {
+    const source = `
+      form demo version = "1.0" {
+        field d { type = date }
+        output { d: date }
+      }
+    `;
+    const engine = engineOf(source);
+    const result = engine.applyInput([{ path: ['d'], value: '2024-01-01' }]);
+    expect(result.output).toEqual({ d: '2024-01-01' });
+
+    const other = engineOf(source);
+    other.restore(engine.exportSnapshot());
+    expect(other.output).toEqual({ d: '2024-01-01' });
   });
 
   it('records the held member of every relation (Spec-8.16)', () => {

@@ -403,6 +403,51 @@ describe('Spec-10.4 — showing violations', () => {
   });
 });
 
+describe('Spec-5.6 — the type finding', () => {
+  it('judges a field whose content is unparsed invalid (Spec-5.11)', () => {
+    const fixture = fieldFixture('type = integer');
+    const result = judge(fixture, undefined, { values: {} }, {
+      state: { content: 'unparsed', touched: true, applicability: 'applicable' },
+    });
+    expect(result.validity).toBe('invalid');
+  });
+
+  it('judges a field whose content is failed invalid (Spec-5.9, Spec-5.11)', () => {
+    const fixture = fieldFixture('type = integer');
+    const result = judge(fixture, undefined, { values: {} }, {
+      state: { content: 'failed', touched: false, applicability: 'applicable' },
+    });
+    expect(result.validity).toBe('invalid');
+  });
+
+  it('reports the finding against the field under E-EVAL-05 (Spec-5.6)', () => {
+    const fixture = fieldFixture('type = integer');
+    const result = judge(fixture, undefined, { values: {} }, {
+      state: { content: 'unparsed', touched: true, applicability: 'applicable' },
+    });
+    expect(result.violations).toHaveLength(1);
+    expect(result.violations[0]?.code).toBe('E-EVAL-05');
+    expect(result.violations[0]?.path).toEqual(['f']);
+  });
+
+  it('judges no constraint on a field that holds no answer (Spec-5.6)', () => {
+    const fixture = fieldFixture('type = integer, validate { required min = 18 }');
+    const result = judge(fixture, undefined, { values: {} }, {
+      state: { content: 'unparsed', touched: true, applicability: 'applicable' },
+    });
+    expect(result.violations.map((entry) => entry.code)).toEqual(['E-EVAL-05']);
+  });
+
+  it('leaves an inapplicable field alone (Spec-8.3)', () => {
+    const fixture = fieldFixture('type = integer');
+    const result = judge(fixture, undefined, { values: {} }, {
+      state: { content: 'unparsed', touched: true, applicability: 'inapplicable' },
+    });
+    expect(result.validity).toBe('not_applicable');
+    expect(result.violations).toEqual([]);
+  });
+});
+
 describe('§10.5 — error severity', () => {
   it('defaults a constraint to the `error` severity (Spec-10.18)', () => {
     const fixture = fieldFixture('type = integer, validate { min = 18 }');
