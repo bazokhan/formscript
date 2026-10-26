@@ -30,6 +30,7 @@ import { join } from 'node:path';
 
 import { analyze } from '@formscript/analyzer';
 import { buildFormModel, Engine } from '@formscript/engine';
+import type { OptionModel } from '@formscript/engine';
 import { tokenize } from '@formscript/lexer';
 import { parse } from '@formscript/parser';
 import { readSuite } from '@formscript/conformance';
@@ -134,8 +135,20 @@ function specRevision(spec: string): number {
  * A number is assigned as a *string*, because a value the engine cannot coerce
  * leaves the field unparsed, and an unparsed field withholds the whole output
  * document (Spec-9.13).
+ *
+ * A field with a choice set is answered with one of its option keys. The
+ * choice set constrains the value (Spec-10.30), so a fill the form forbids
+ * would be an answer no person could have given, and the fixture would say
+ * about the generator rather than about the form.
  */
-function sampleValue(type: TypeDescriptor | null): string | boolean | null {
+function sampleValue(
+  type: TypeDescriptor | null,
+  options: readonly OptionModel[],
+): string | boolean | null {
+  const permitted = options
+    .map((option) => option.key)
+    .filter((key) => type === null || type.name !== 'enum' || (type.options ?? []).includes(key));
+  if (permitted.length > 0) return permitted[0] as string;
   if (type === null) return 'example';
   switch (type.name) {
     case 'number':
@@ -217,7 +230,7 @@ function corpusRuns(
   const assignments: CorpusAssignment[] = [];
   for (const entity of model.entities) {
     if (entity.kind !== 'field' && entity.kind !== 'choice') continue;
-    const value = sampleValue(entity.type);
+    const value = sampleValue(entity.type, entity.options);
     if (value === null) continue;
     const repeat = entity.repeatPath;
     const instances = repeat === null ? 1 : 2;

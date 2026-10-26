@@ -1,0 +1,29 @@
+// title: Choice set, cross-field and vacuity
+// source: written for the specification oracle
+//
+// The three rules of §10.7 and §10.8, in one form: a field with a choice set,
+// a field that compares itself with another, and a field with a bound.
+
+form constraints version = "1.0", title = "Choice set, cross-field and vacuity" {
+  field country {
+    type = string
+    options = ["nl" = "Netherlands", "usa" = "United States"]
+  }
+  field confirm_country {
+    type = string
+    validate {
+      equal = country
+    }
+  }
+  field age {
+    type = integer
+    validate {
+      min = 18
+    }
+  }
+  output {
+    country: string
+    confirm_country: string
+    age: integer
+  }
+}

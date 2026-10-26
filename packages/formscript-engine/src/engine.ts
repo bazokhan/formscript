@@ -915,6 +915,8 @@ export class Engine {
     for (const entity of this.model.entities) {
       if (entity.kind !== 'field' && entity.kind !== 'choice') continue;
       const count = this.instanceCount(entity);
+      // Spec-10.30: the keys the field's choice set permits.
+      const choiceSet = this.choiceSetFor(entity).options.map((option) => option.key);
       for (let index = 0; index < count; index += 1) {
         const runtime = this.state.get(entity.key, index);
         const path = instanceAddress(entity, index);
@@ -930,6 +932,7 @@ export class Engine {
             value: this.readValue(entity, index),
             constraints: entity.constraints,
             span: entity.span,
+            choiceSet,
           },
           this.validationEnvironment(entity, index),
         );

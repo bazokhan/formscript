@@ -644,3 +644,72 @@ describe('the pattern length analysis', () => {
     expect(analyzePattern('abc')).toMatchObject({ minLength: 3, maxLength: 3, anchored: false });
   });
 });
+
+describe('§10.7 — the choice set as a constraint', () => {
+  it('fails a value that is not among the option keys (Spec-10.30)', () => {
+    const fixture = fieldFixture('type = string');
+    const result = judge(fixture, 'z', { values: {} }, { choiceSet: ['nl', 'usa'] });
+    expect(result.validity).toBe('invalid');
+    expect(result.violations.map((violation) => violation.code)).toEqual(['E-VAL-02']);
+    expect(result.violations[0]?.kind).toBe('membership');
+  });
+
+  it('passes a value that is among the option keys (Spec-10.30)', () => {
+    const fixture = fieldFixture('type = string');
+    const result = judge(fixture, 'nl', { values: {} }, { choiceSet: ['nl', 'usa'] });
+    expect(result.validity).toBe('valid');
+    expect(result.violations).toEqual([]);
+  });
+
+  it('accepts any value when the choice set is empty (Spec-10.31)', () => {
+    const fixture = fieldFixture('type = string');
+    const result = judge(fixture, 'z', { values: {} }, { choiceSet: [] });
+    expect(result.validity).toBe('valid');
+    expect(result.violations).toEqual([]);
+  });
+});
+
+describe('§10.8 — a constraint over a field that holds nothing', () => {
+  it('does not judge a bound over a field that holds nothing (Spec-10.32)', () => {
+    const fixture = fieldFixture(`type = integer, validate { min = 18 }`);
+    const result = judge(fixture, undefined);
+    expect(result.validity).toBe('valid');
+    expect(result.violations).toEqual([]);
+  });
+
+  it('judges `required` over a field that holds nothing (Spec-10.32)', () => {
+    const fixture = fieldFixture(`type = string, validate { required }`);
+    const result = judge(fixture, undefined);
+    expect(result.validity).toBe('invalid');
+    expect(result.violations.map((violation) => violation.code)).toEqual(['E-VAL-01']);
+  });
+
+  it('judges a `custom` constraint over a field that holds nothing (Spec-10.32)', () => {
+    const fixture = fieldFixture(`type = string, validate { custom = other == "yes" }`);
+    const result = judge(fixture, undefined, { values: { other: 'yes' } });
+    expect(result.validity).toBe('valid');
+    expect(result.violations).toEqual([]);
+  });
+
+  it('defers a cross-field constraint over an absent value (Spec-10.33)', () => {
+    const fixture = fieldFixture(`type = string, validate { equal = other }`);
+    const result = judge(fixture, undefined, { values: { other: 'yes' } });
+    expect(result.validity).toBe('pending');
+    expect(result.violations).toEqual([]);
+    expect(result.deferred.map((violation) => violation.code)).toEqual(['E-VAL-05']);
+  });
+
+  it('defers a cross-field constraint when the other field is unanswered (Spec-10.33)', () => {
+    const fixture = fieldFixture(`type = string, validate { notEqual = other }`);
+    const result = judge(fixture, 'yes', { values: {} });
+    expect(result.validity).toBe('pending');
+    expect(result.deferred.map((violation) => violation.code)).toEqual(['E-VAL-05']);
+  });
+
+  it('judges a cross-field constraint when both values are present (Spec-10.33)', () => {
+    const fixture = fieldFixture(`type = string, validate { equal = other }`);
+    const result = judge(fixture, 'yes', { values: { other: 'yes' } });
+    expect(result.validity).toBe('valid');
+    expect(result.deferred).toEqual([]);
+  });
+});
