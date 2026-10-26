@@ -43,6 +43,8 @@ export function deriveValidity(
   outcomes: readonly ConstraintOutcome[],
 ): Validity {
   if (state.applicability === 'inapplicable') return 'not_applicable';
+  // Spec-5.6: a field that holds no answer is invalid by type finding.
+  if (state.content === 'unparsed' || state.content === 'failed') return 'invalid';
   if (outcomes.some((outcome) => !outcome.passed)) return 'invalid';
   if (outcomes.some((outcome) => outcome.deferred)) return 'pending';
   return 'valid';

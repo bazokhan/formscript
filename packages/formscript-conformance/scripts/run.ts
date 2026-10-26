@@ -36,7 +36,7 @@ const result = engine.applyInput(assignments);
 console.log('committed:', result.committed);
 for (const entry of result.diagnostics) console.log(`  ${entry.code}  ${entry.message}`);
 for (const violation of result.violations) {
-  console.log(`  violation  ${violation.path.join('.')}  ${violation.message}`);
+  console.log(`  violation  ${violation.path.join('.')}  ${violation.code}  ${violation.message}`);
 }
 for (const entity of engine.model.entities) {
   const state = engine.stateOf(entity.path);

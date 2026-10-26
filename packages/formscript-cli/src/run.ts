@@ -57,7 +57,7 @@ export function runFile(path: string, assignments: readonly string[], options: R
     io.out(`${diagnostic.code}  ${diagnostic.path ?? '-'}  ${diagnostic.message}\n`);
   }
   for (const violation of result.violations) {
-    io.out(`violation  ${violation.path.join('.')}  ${violation.message}\n`);
+    io.out(`violation  ${violation.path.join('.')}  ${violation.code}  ${violation.message}\n`);
   }
 
   if (options.state) {

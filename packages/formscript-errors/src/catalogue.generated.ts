@@ -92,7 +92,7 @@ export const ERROR_CATALOGUE = {
   'E-EVAL-04': { code: 'E-EVAL-04', message: "index out of bounds", category: 'runtime', notes: "yields `null`" },
   'E-EVAL-06': { code: 'E-EVAL-06', message: "numeric result outside the profile's range", category: 'runtime', notes: "Spec-5.28, Spec-5.30 — the error value" },
   'E-EVAL-07': { code: 'E-EVAL-07', message: "transaction aborted: an error value reached a non-field node", category: 'runtime', notes: "§6.3 — e.g. a `when` expression" },
-  'E-EVAL-05': { code: 'E-EVAL-05', message: "wrong value for field type", category: 'runtime', notes: "raw input retained as `unparsed` content (§5.6); the field is invalid by type finding" },
+  'E-EVAL-05': { code: 'E-EVAL-05', message: "wrong value for field type", category: 'runtime', notes: "raw input retained as `unparsed` content (§5.6); the field is invalid by type finding, and the finding is reported against the field" },
   'E-STATE-01': { code: 'E-STATE-01', message: "write to derived field", category: 'runtime', notes: "§7.1" },
   'E-IO-01': { code: 'E-IO-01', message: "source fetch failed", category: 'runtime', notes: "" },
   'E-IO-02': { code: 'E-IO-02', message: "action failed", category: 'runtime', notes: "includes status" },

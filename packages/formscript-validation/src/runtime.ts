@@ -2,6 +2,7 @@ import type { Constraint, Expression, SourceSpan } from '@formscript/ast';
 import { Decimal } from '@formscript/decimal';
 import { catalogueMessage } from '@formscript/errors';
 import { isError, matchesPattern, strictEquals } from '@formscript/evaluator';
+import { EMPTY_SPAN } from '@formscript/ast';
 import {
   ANY,
   DEFERRED,
@@ -20,16 +21,23 @@ import {
 import { FORMAT_PATTERNS, hasE164DigitCount } from './formats.js';
 import type { ConstraintSpec } from './model.js';
 
-export type ViolationCode = 'E-VAL-01' | 'E-VAL-02' | 'E-VAL-03' | 'E-VAL-04' | 'E-VAL-05';
+export type ViolationCode =
+  | 'E-VAL-01'
+  | 'E-VAL-02'
+  | 'E-VAL-03'
+  | 'E-VAL-04'
+  | 'E-VAL-05'
+  /** The type finding of Spec-5.6: the value does not fit the declared type. */
+  | 'E-EVAL-05';
 
-/** A message that failed a constraint (Spec-10.5). */
+/** A message that failed a constraint (Spec-10.5), or a type finding (Spec-5.6). */
 export interface Violation {
   readonly code: ViolationCode;
   readonly severity: 'error' | 'warning';
   readonly message: string;
   /** A catalogue key, so the message can be localised (Spec-10.10, Spec-12.7). */
   readonly messageKey: string;
-  readonly kind: Constraint['kind'];
+  readonly kind: Constraint['kind'] | 'type';
   readonly path: readonly string[];
   readonly span: SourceSpan;
 }
@@ -58,6 +66,8 @@ export interface FieldValidationInput {
   /** The value the field holds, as an expression sees it. */
   readonly value: unknown;
   readonly constraints: readonly ConstraintSpec[];
+  /** The field's own declaration, so a finding points at it. */
+  readonly span?: SourceSpan;
 }
 
 export interface FieldValidationResult {
@@ -139,6 +149,19 @@ function violation(
   };
 }
 
+/** The type finding of Spec-5.6: the value does not fit the field's declared type. */
+function typeFinding(input: FieldValidationInput): Violation {
+  return {
+    code: 'E-EVAL-05',
+    severity: 'error',
+    message: 'the value does not fit the declared type',
+    messageKey: 'validation.type',
+    kind: 'type',
+    path: input.path,
+    span: input.span ?? EMPTY_SPAN,
+  };
+}
+
 /** Judges one field's constraints; every binding failure is reported (Spec-10.5). */
 export function evaluateField(
   input: FieldValidationInput,
@@ -150,6 +173,19 @@ export function evaluateField(
       violations: [],
       deferred: [],
       mayShow: false,
+      error: false,
+    };
+  }
+
+  // Spec-5.6: a field whose content is `unparsed` or `failed` holds no answer.
+  // There is nothing for a constraint to test, and the field is invalid by type
+  // finding — the finding is what is reported against it.
+  if (input.state.content === 'unparsed' || input.state.content === 'failed') {
+    return {
+      validity: 'invalid',
+      violations: [typeFinding(input)],
+      deferred: [],
+      mayShow: mayShowViolation(input.state),
       error: false,
     };
   }
