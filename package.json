@@ -30,6 +30,7 @@
     "demo:server": "tsx scripts/server-demo.ts",
     "verify:all": "npm run verify:spec && npm run contrast && npm run typecheck && npm run tutorial && npm run docs && npm run lint && npm run test",
     "conformance": "tsx packages/formscript-conformance/src/cli.ts",
+    "conformance:cross": "tsx scripts/cross-runtime.ts",
     "property": "vitest run packages/formscript-property",
     "generate:catalogue": "tsx packages/formscript-errors/scripts/generate-catalogue.ts",
     "corpus:fetch": "tsx scripts/corpus/fetch-fhir.ts",
