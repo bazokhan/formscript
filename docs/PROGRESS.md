@@ -2629,3 +2629,138 @@ The specification is at **r25**, with 347 statements.
   `severity` of a constraint — a `warn` prefix, §10.5 — is not in the
   catalogue, and a runtime that read the severity from somewhere else would
   report the same failure with a different severity.
+
+## Cycle 26 — A computed date is a moment, and a warning does not stop a form
+
+**Three holes, found by holding the words against the runtimes.**
+
+**Spec-4.46 contradicted itself.** The rule for a date on the wire said two
+things that pull in different directions:
+
+```text
+before   Spec-4.46: A `date` or a `datetime` value MUST be serialised as a
+         string in RFC 3339 form. A `date` is serialised as `YYYY-MM-DD`. A
+         `datetime` that the runtime computed — a moment, such as the result
+         of `now()` or `today()` — MUST be serialised in UTC with exactly
+         three fractional digits, `YYYY-MM-DDTHH:MM:SS.sssZ`.
+```
+
+`today()` is both a date and a moment, so the two sentences disagreed about
+it. Both runtimes serialised it as the instant, and Spec-6.35 and Spec-6.56
+already said that `today()` returns the UTC *date* of the transaction
+timestamp and that only a computed date is a `date` rather than its own source
+text. The sentence that was the odd one out was the sentence and not the
+code. Spec-4.46 now says which is which: a `date` or a `datetime` that was
+entered as text is serialised as that text, and one the runtime computed is a
+moment and is serialised as the instant. No statement number moves.
+
+**The oracle could not pin a computed value.** It ran at whatever moment it
+happened to run at, so `today()` was a different value every time the suite
+ran, and two runtimes running a second apart would have disagreed about it. The
+fixture now names the instant every run is evaluated at —
+`2026-03-04T05:06:07.890Z` — and both runtimes read it, so a value the
+runtime computed is a fact the oracle can state rather than a race it has to
+avoid.
+
+**A warning stopped the form.** §10.5 said that a constraint of severity
+`warning` does not block submit. §5.2.1, Spec-5.11, Spec-10.13 and
+Spec-10.18 made every failing constraint invalid whatever its severity, and
+both runtimes implemented that. So `warn max = 250_000` on the annual income
+of the loan example made the field invalid:
+
+```text
+before   field annual_income { ... validate { required when ...; min = 6000; warn max = 250_000 } }
+         assigned 300000
+         the field was invalid, and it was among the form's invalid fields
+after    the field is valid, and carries one violation: E-VAL-02, severity `warning`
+         the same bound without the `warn` prefix still invalidates the field
+```
+
+A warning is guidance. Guidance does not stop a form from being submitted,
+and §10.5 said so in the first place.
+
+### What was done
+
+**The words now agree with themselves.** The table of the four validity states
+in §5.2.1, the derivation in Spec-5.11, Spec-10.13 and Spec-10.18 all say
+that only a constraint of severity `error` invalidates a field or blocks
+submission. A constraint outcome carries the severity of the constraint that
+produced it, in both runtimes. A deferral stays severity-agnostic: a deferred
+constraint makes the field `pending` whatever its severity.
+
+**The oracle carries the two new rules, and a clock.** Two documents were
+added. `examples/dates.forms` holds a computed date, a computed datetime and
+an entered date in one output document, so the two wire forms sit side by side
+and the specification says which is which. `examples/warnings.forms` holds a
+field with a warning that fails: the violation is reported under `E-VAL-02`
+with the severity `warning`, the field is `valid` and the form is submittable.
+The expected values were written from the specification before the runtime was
+run, and both runtimes agree with every one of them. The oracle is at twelve
+documents and thirty-five runs.
+
+**The closing line names the revision, and something checks it.** The closing
+line of the specification said r24 while the text was at r26. The r19 revision
+found the same drift — the line had said r7 while the text was at r18 — fixed
+it by hand, and said that it was the one line in the file that could drift
+unnoticed, because nothing checked it. Two revisions later it had drifted
+again. It says r26 now, and the specification linter compares the closing line
+with the revision history and fails when the two disagree.
+
+**A violation's severity is compared now, not only its code.** Spec-10.18
+says a constraint declared with the `warn` prefix carries the severity
+`warning` and every other constraint carries `error`, and both runtimes
+agreed with that — but the oracle compared a violation's path and code, and
+so did the corpus, so a runtime that labelled every violation `warning` would
+have passed both. The oracle's code surface now carries the severity, and so
+does the corpus's. The oracle's eleven codes were written by hand out of the
+specification before the runtime was run: the only `warn` constraint in the
+oracle is the one in the warnings document, so every code there is a warning
+and every code anywhere else is an error.
+
+**The second runtime's README had drifted.** Its pin table said revision 19
+while the pin said 24. It states the pin now, and a test checks that it does,
+so the table cannot drift again. The README also named a stale commit in its
+refresh snippet, and left the §18.7 rows out of the table of the rows that
+runtime runs.
+
+**The published counts were behind the work.** The oracle was called seven
+documents on the site and in the marketing pages when it held twelve, the
+pinned revision was called r24 when it was r26, and the build log's own
+header said r24.
+
+### Verification performed
+
+| Check | Command | Result |
+|---|---|---|
+| The unit tests | `npx vitest run` | 1214 passed / 32 files |
+| The specification | `npm run verify:spec` | 0 errors, 0 warnings, 14 notes |
+| The first implementation | `npm run conformance` | 127 passed, 0 failed |
+| The second implementation | `cd formscript-kotlin && ./gradlew test --rerun-tasks` | 158 tests, 0 failures |
+| Both, together | `npm run conformance:cross` | both satisfy the same pinned revision, r26 |
+| The declared level | `npm run formscript -- level` | the declared level is supported |
+| The corpus | `npm run corpus:fixtures` | r26, 232 corpus documents |
+| The oracle | `npx vitest run packages/formscript-engine/test/oracle.test.ts` | 49 passed — 12 documents, 35 runs |
+| The site | `npm run build:site` | 69 pages, 1281 coverage checks |
+| Accessibility | `npm run a11y` | 0 violations on 70 pages |
+
+The specification is at **r26**, with 347 statements, and no statement number
+moved.
+
+### Open obligations carried into Cycle 27
+
+- The impact report names the documents that include a module directly, and
+  does not say "this document takes the value of that parameter" across two
+  levels. The second runtime has no equivalent of the report at all: it has no
+  CLI. Both are tool-parity work, and neither is done.
+- No document of the corpus declares a `source`, so no run of the oracle or
+  the corpus exercises a choice set that was resolved at runtime rather than
+  declared. The rule is now the same rule in §10.7, and no run proves it.
+- The corpus's 424 violations are all of severity `error`: no converted form
+  of the corpus declares a `warn` constraint, because a questionnaire
+  converted from XForms cannot carry one. The corpus's severity comparison
+  therefore catches a runtime that mislabels every violation and nothing more.
+  The warning path is covered by the oracle alone.
+- The oracle is twelve documents out of 232. Until it covers the corpus, the
+  cross-runtime evidence is mostly differential: the corpus fixtures carry the
+  first implementation's own answers, so they catch a divergence and not a
+  shared misreading.
