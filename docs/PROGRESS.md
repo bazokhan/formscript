@@ -2355,6 +2355,16 @@ document is the same on both sides of a save.
 the path and the message of a violation and not its code, and the code is the
 part two runtimes have to agree on (Spec-15.6). It is printed now.
 
+**The cross job in CI was racing the second repository's push.** The two
+repositories are pushed in one breath, and the order is not the order of the
+workflow: the second runtime's repository is pushed after this one, so a cross
+job that starts at once can find it one push behind. The check was right either
+way — the obligation is only discharged when both hold the same pinned fixtures
+— and it reported a true negative: the two repositories really did hold r24 and
+r23 at that moment. The job now waits for the push it is waiting for, fetching
+the second repository again on each attempt, and the wait costs nothing in the
+ordinary case, because the first comparison already matches.
+
 ### Verification performed
 
 | Check | Command | Result |
@@ -2367,6 +2377,7 @@ part two runtimes have to agree on (Spec-15.6). It is printed now.
 | The declared level | `npm run formscript -- level` | the declared level is supported |
 | The site | `npm run build:site` | 69 pages, 1276 coverage checks |
 | Accessibility | `npm run a11y` | 0 violations on 70 pages |
+| Both workflows | `gh run list` | the TypeScript workflow green on four jobs, the Kotlin workflow green |
 
 ### Open obligations carried into Cycle 24
 
