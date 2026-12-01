@@ -1,6 +1,10 @@
 // title: autocomplete-cascade with lang
 // source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/autocomplete-cascade.xml
 // converted-from: XForms
+// licence: Apache-2.0
+// copyright: Enketo project contributors (no holder named in LICENSE)
+// licence-evidence: https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_autocomplete_cascade version = "1.0", title = "autocomplete-cascade with lang" {
   text {

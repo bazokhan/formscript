@@ -1,6 +1,10 @@
 // title: survey_no_name
 // source: https://raw.githubusercontent.com/XLSForm/pyxform/5f5f683069b65296f0535c2d645cec69a1b1b185/tests/test_expected_output/survey_no_name.xml
 // converted-from: XForms
+// licence: BSD-2-Clause
+// copyright: Copyright (c) 2015, XLSForm
+// licence-evidence: https://github.com/XLSForm/pyxform/blob/5f5f683069b65296f0535c2d645cec69a1b1b185/LICENSE
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form pyxform_survey_no_name version = "1.0", title = "survey_no_name" {
   text {

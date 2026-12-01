@@ -1,6 +1,10 @@
 // title: Health Check Assessment 4 Year Questionnaire
 // source: http://hl7.org.au/fhir/ch/v1/Questionnaire/hca-4yr-q-en-s1
 // converted-from: FHIR Questionnaire (active)
+// licence: MIT
+// copyright: Copyright (c) 2017 hl7au
+// licence-evidence: https://github.com/hl7au/au-fhir-childhealth/blob/2b509645b5401d77d6a263e176db473fa603d39c/LICENSE
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form hca_4yr_q_en_s1 version = "1.0", title = "Health Check Assessment 4 Year Questionnaire" {
   text {

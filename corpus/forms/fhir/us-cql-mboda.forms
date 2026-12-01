@@ -1,6 +1,10 @@
 // title: Example Medical Benefit Outpatient Drug Authorization Questionnaire
 // source: http://hl7.org/fhir/us/cql/Questionnaire/MBODAQuestionnaire
 // converted-from: FHIR Questionnaire (active)
+// licence: CC0-1.0
+// copyright: HL7 International
+// licence-evidence: https://github.com/HL7/us-cql-ig/blob/1052d89de4ed53a4b2908c6d84b5c2461392192f/input/pagecontent/license.md
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form MBODAQuestionnaire version = "1.0", title = "Example Medical Benefit Outpatient Drug Authorization Questionnaire" {
   text {

@@ -1,6 +1,10 @@
 // title: Progress Notes and Next Visit Details Questionnaire
 // source: https://hl7.org/fhir/R4/questionnaire-examples.html
 // converted-from: FHIR Questionnaire (active)
+// licence: MIT
+// copyright: Copyright (c) 2017 hl7au
+// licence-evidence: https://github.com/hl7au/au-fhir-childhealth/blob/4018feb491022e360406c4c0df9b18ea5d836c04/LICENSE
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form antenatal_visit_nextvst_progresnts_q_en_s1 version = "1.0", title = "Progress Notes and Next Visit Details Questionnaire" {
   text {

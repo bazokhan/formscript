@@ -1,6 +1,10 @@
 // title: ANC.B5 Quick check Shareable Example
 // source: http://hl7.org/fhir/uv/crmi/Questionnaire/shareable-example
 // converted-from: FHIR Questionnaire (active)
+// licence: CC0-1.0
+// copyright: HL7 International
+// licence-evidence: https://github.com/HL7/crmi-ig/blob/dc2a9ca47cca0880f8b8d4ed0aa91df993b28f66/sushi-config.yaml (license: CC0-1.0)
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form shareable_example version = "1.0", title = "ANC.B5 Quick check Shareable Example" {
   text {

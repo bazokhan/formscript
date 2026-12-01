@@ -1,0 +1,10 @@
+FormScript
+Copyright (C) 2026 Mohamed Elbaz
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, version 3 of the License. See the file LICENSE.
+
+Third-party forms under corpus/forms/ are derivatives of forms published by
+others and keep their own licences. See THIRD_PARTY_NOTICES.md and
+LICENSING.md.

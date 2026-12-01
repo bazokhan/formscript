@@ -15,10 +15,16 @@ language stops being able to say what a form says.
 | `reports/corpus-report.md` | the human-readable report, regenerated from the documents themselves |
 | `cache/` | the upstream files, fetched fresh. **Not committed.** |
 
-The upstream questionnaires are published by HL7 and by the organisations
-that build implementation guides around it, and they are not redistributed
+The upstream files (the original questionnaires and XForms) are not stored
 here. `npm run corpus:fetch` reads them from the pinned URLs and checks the
-bytes it receives against the hash in the manifest.
+bytes it receives against the hash in the manifest. What is stored is the
+FormScript conversion of each one. A conversion is a derivative of its
+upstream form, so it keeps the upstream licence: the header of every converted
+form names the licence, the copyright holder and where the licence was read,
+and says the form was modified. The full texts are in
+[`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md), the reasoning in
+[`../LICENSING.md`](../LICENSING.md), and the forms that were left out, with
+the reason for each, in `manifest/excluded-sources.json`.
 
 ## The tiers
 
@@ -44,7 +50,7 @@ rejected with a code*. It comes later.
 
 ## The rules
 
-1. **The upstream files are never committed.** Only the manifest travels.
+1. **The upstream files are never committed.** Only the manifest and the converted forms travel, and a source whose licence cannot be verified at its origin is not converted.
 2. **Every loss is recorded.** A conversion that silently drops a constraint
    is worse than no conversion at all.
 3. **The report is generated from the documents, not from the converter's

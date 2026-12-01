@@ -1,6 +1,7 @@
 {
   "name": "@formscript/cost",
   "version": "0.1.0",
+  "license": "AGPL-3.0-only",
   "private": true,
   "type": "module",
   "description": "FormScript static cost model and budgets (specification §6.6).",

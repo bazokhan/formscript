@@ -1,6 +1,10 @@
 // title: Example Questionnaire
 // source: http://hl7.org/fhir/test/multi-lang/Questionnaire/example
 // converted-from: FHIR Questionnaire (draft)
+// licence: CC0-1.0
+// copyright: HL7 (Copyright (c) 2017, HL7)
+// licence-evidence: https://github.com/FHIR/multi-lang-test-ig/blob/f569e4aa217fa96637ed6411f4d356a2b97fef05/LICENSE
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form example version = "1.0", title = "Example Questionnaire" {
   text {

@@ -1,6 +1,10 @@
 // title: Patient Health Questionnaire (PHQ-9)
 // source: http://somewhere.org/fhir/uv/mycontentig/Questionnaire/phq-9-questionnaire
 // converted-from: FHIR Questionnaire (draft)
+// licence: Apache-2.0
+// copyright: cqframework contributors (no holder named in LICENSE)
+// licence-evidence: https://github.com/cqframework/sample-content-ig/blob/cbb387908d93ae09d7546431db356148f56e5992/LICENSE
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form phq_9_questionnaire version = "1.0", title = "Patient Health Questionnaire (PHQ-9)" {
   text {

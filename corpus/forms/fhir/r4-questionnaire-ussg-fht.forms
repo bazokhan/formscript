@@ -1,6 +1,10 @@
 // title: US Surgeon General - Family Health Portrait
 // source: http://hl7.org/fhir/us/sdc/Questionnaire/54127-6
 // converted-from: FHIR Questionnaire (active)
+// licence: CC0-1.0
+// copyright: HL7 International
+// licence-evidence: https://hl7.org/fhir/R4/license.html
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form f_54127_6 version = "1.0", title = "US Surgeon General - Family Health Portrait" {
   text {

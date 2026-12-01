@@ -1,6 +1,10 @@
 // title: CccB.Registration.E
 // source: https://smart.who.int/ccc//Questionnaire/Cccb.registration.e
 // converted-from: FHIR Questionnaire (active)
+// licence: CC0-1.0
+// copyright: World Health Organization
+// licence-evidence: https://github.com/WorldHealthOrganization/smart-ccc/blob/d5b803a21e1822b1f50c7e127dfeab8a370be522/input/pagecontent/license.md
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form Cccb_registration_e version = "1.0", title = "CccB.Registration.E" {
   text {

@@ -1,6 +1,10 @@
 // title: Cardiology Form
 // source: http://hl7.org/fhir/uv/sdc/Questionnaire/CardiologyForm
 // converted-from: FHIR Questionnaire (active)
+// licence: CC0-1.0
+// copyright: HL7 International
+// licence-evidence: https://github.com/HL7/sdc/blob/9812d03f3f21def0e2115d368030be53d7186c67/sushi-config.yaml (license: CC0-1.0)
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form CardiologyForm version = "1.0", title = "Cardiology Form" {
   text {

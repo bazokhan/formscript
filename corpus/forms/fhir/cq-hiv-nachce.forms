@@ -1,6 +1,10 @@
 // title: NACHC.E2 Chlamydia test
 // source: http://fhir.org/guides/nachc/hiv-cds/Questionnaire/NACHCE2
 // converted-from: FHIR Questionnaire (active)
+// licence: Apache-2.0
+// copyright: cqframework contributors (no holder named in LICENSE)
+// licence-evidence: https://github.com/cqframework/hiv-cds/blob/ba735d57db1ea7359ae75e03e173a300d073b625/LICENSE
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form NACHCE2 version = "1.0", title = "NACHC.E2 Chlamydia test" {
   text {

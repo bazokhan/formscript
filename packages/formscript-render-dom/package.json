@@ -1,6 +1,7 @@
 {
   "name": "@formscript/render-dom",
   "version": "0.1.0",
+  "license": "AGPL-3.0-only",
   "private": true,
   "type": "module",
   "description": "The DOM binding of FormScript render intents (specification §15.2, §15.3).",

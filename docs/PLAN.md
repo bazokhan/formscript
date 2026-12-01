@@ -200,7 +200,7 @@ package imports upward, and no cycles are permitted.
   analyse and evaluate correctly inside that bundle.
 * The deployment is a static image: `Dockerfile` builds the site, nginx serves
   it, and `deploy/nginx.conf` gives clean URLs, gzip and security headers.
-* The site is deployed on Coolify — project *Websites*, server `contabo_vps` —
+* The site is deployed on Coolify — project *Websites*, the deployment server —
   and the canonical host `formscript.trugraph.io` is wired to the same
   container's Traefik router, so the certificate is issued by the proxy's own
   ACME resolver as soon as the domain resolves.

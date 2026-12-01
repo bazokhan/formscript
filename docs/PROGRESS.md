@@ -497,7 +497,7 @@ two lexical declarations in a lexer switch case, and a `this`-aliasing in
 gate runs in `verify:all`.
 
 **The site is deployed.** Coolify holds the application *FormScript
-Documentation* in the project *Websites* on the server `contabo_vps`, built from
+Documentation* in the project *Websites* on the server the deployment server, built from
 this repository's `master` branch by the GitHub App installation, behind the
 server's Traefik proxy. The proxy already holds the router for
 `formscript.trugraph.io` with the Let's Encrypt resolver attached, so the
@@ -544,7 +544,7 @@ The playground's output on the deployed site is byte for byte the output of
 - ~~`formscript.trugraph.io` does not resolve yet.~~ **Resolved.** The zone is
   served by Namecheap; the API key in `acme.sh` on the DNS host is rejected
   (`1011102`), so the record was added in the Namecheap dashboard instead — an
-  `A` record for `formscript` pointing at `213.199.54.106`. The authoritative
+  `A` record for `formscript` pointing at `<server IP>`. The authoritative
   nameserver and the public resolvers answer it, the proxy issued the
   certificate, and every page of the site is served over TLS at the canonical
   host.

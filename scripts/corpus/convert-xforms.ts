@@ -12,6 +12,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { withProvenance, type Provenance } from './provenance.js';
 import { toIdentifier } from './rules.js';
 import { parseXml } from './xml.js';
 import { readXForms, XFormsError } from './xforms.js';
@@ -34,7 +35,7 @@ function main(): void {
     throw new Error('the XForms manifest is missing; run `npm run corpus:xfetch` first');
   }
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as {
-    sources: readonly { id: string; url: string }[];
+    sources: readonly (Provenance & { id: string; url: string })[];
   };
 
   mkdirSync(FORMS_DIR, { recursive: true });
@@ -75,7 +76,7 @@ function main(): void {
     converter.loadInstanceTexts(root);
     const converted = converter.convert();
 
-    writeFileSync(join(FORMS_DIR, `${source.id}.forms`), converted.output, 'utf8');
+    writeFileSync(join(FORMS_DIR, `${source.id}.forms`), withProvenance(converted.output, source), 'utf8');
 
     documents.push({
       id: source.id,

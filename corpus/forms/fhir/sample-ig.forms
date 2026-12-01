@@ -1,6 +1,10 @@
 // title: Cancer Quality Forum Questionnaire 2012
 // source: http://somewhere.org/fhir/uv/myig/Questionnaire/example
 // converted-from: FHIR Questionnaire (draft)
+// licence: CC0-1.0
+// copyright: HL7 (Copyright (c) 2017, HL7)
+// licence-evidence: https://github.com/FHIR/sample-ig/blob/772ae0c3d949f520ecc19001a8e5799cc343837b/LICENSE
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form example version = "1.0", title = "Cancer Quality Forum Questionnaire 2012" {
   text {

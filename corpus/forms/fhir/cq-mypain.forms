@@ -1,6 +1,10 @@
 // title: MyPain Questionnaire
 // source: https://hl7.org/fhir/R4/questionnaire-examples.html
 // converted-from: FHIR Questionnaire (active)
+// licence: Apache-2.0
+// copyright: cqframework contributors (no holder named in LICENSE)
+// licence-evidence: https://github.com/cqframework/cds4cpm/blob/5922ec259662a5007e9f9c38472ead38ec514980/LICENSE
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form mypain_questionnaire version = "1.0", title = "MyPain Questionnaire" {
   text {

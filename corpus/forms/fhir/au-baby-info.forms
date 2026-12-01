@@ -1,6 +1,10 @@
 // title: Baby's Information Questionnaire
 // source: https://hl7.org/fhir/R4/questionnaire-examples.html
 // converted-from: FHIR Questionnaire (active)
+// licence: MIT
+// copyright: Copyright (c) 2017 hl7au
+// licence-evidence: https://github.com/hl7au/au-fhir-childhealth/blob/64f70e9aa46ac6dde011d1c8bfb62d0f873e23d9/LICENSE
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form antenatal_visit_baby_info_q_en_s1 version = "1.0", title = "Baby's Information Questionnaire" {
   text {

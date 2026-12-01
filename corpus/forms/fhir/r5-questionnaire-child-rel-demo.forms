@@ -1,6 +1,10 @@
 // title: Demo form on R5 spec QR page
 // source: http://example.org/Questionnaire/child-rel-demo
 // converted-from: FHIR Questionnaire (draft)
+// licence: CC0-1.0
+// copyright: HL7 International
+// licence-evidence: https://hl7.org/fhir/R4/license.html
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form child_rel_demo version = "1.0", title = "Demo form on R5 spec QR page" {
   text {
