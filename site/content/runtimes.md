@@ -42,7 +42,7 @@ contains. A test fails if the declared level is not supported.
 ## The Kotlin runtime
 
 A second implementation of the same specification, in another language, in the
-repository `bazokhan/formscript-kotlin`. It was written against the
+repository [`bazokhan/formscript-kotlin`](https://github.com/bazokhan/formscript-kotlin). It was written against the
 specification, not against the TypeScript code.
 
 It is held to a **pinned revision** of the specification. The pin is three

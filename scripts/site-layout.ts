@@ -147,6 +147,7 @@ function navLinksHtml(current: string): string {
     link('/docs/', 'Docs'),
     link('/playground/', 'Playground'),
     link('/compare/', 'Compare'),
+    '<a href="https://github.com/bazokhan/formscript" class="nav-source" rel="noopener">GitHub</a>',
   ].join('\n');
 }
 
@@ -206,6 +207,13 @@ export function footerHtml(): string {
     <a href="/reference/renderers/">Renderers</a>
     <a href="/reference/integrations/">Integrations</a>
     <a href="/reference/corpus/">The corpus</a>
+  </div>
+  <div>
+    <p class="footer-label">Source</p>
+    <a href="https://github.com/bazokhan/formscript" rel="noopener">formscript on GitHub</a>
+    <a href="https://github.com/bazokhan/formscript-kotlin" rel="noopener">formscript-kotlin on GitHub</a>
+    <a href="https://github.com/bazokhan/formscript/blob/master/LICENSE" rel="noopener">AGPL-3.0 licence</a>
+    <a href="https://github.com/bazokhan/formscript/blob/master/LICENSING.md" rel="noopener">Licensing and corpus attribution</a>
   </div>
   <div>
     <p class="footer-label">Problems</p>

@@ -46,6 +46,8 @@ value; it does not say what that value is.
 
 ## Running it locally
 
+The source is public at [github.com/bazokhan/formscript](https://github.com/bazokhan/formscript) under the AGPL-3.0 licence. The second runtime, in Kotlin, is at [github.com/bazokhan/formscript-kotlin](https://github.com/bazokhan/formscript-kotlin).
+
 ```bash
 git clone https://github.com/bazokhan/formscript.git
 cd formscript
