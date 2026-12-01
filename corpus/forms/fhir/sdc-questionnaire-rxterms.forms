@@ -1,6 +1,10 @@
 // title: RxTerms Lookup
 // source: https://hl7.org/fhir/R4/questionnaire-examples.html
 // converted-from: FHIR Questionnaire (draft)
+// licence: CC0-1.0
+// copyright: HL7 International
+// licence-evidence: https://github.com/HL7/sdc/blob/11f050cb801b6602ab9acb8c5bce72e56a256849/sushi-config.yaml (license: CC0-1.0)
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form rxterms version = "1.0", title = "RxTerms Lookup" {
   text {

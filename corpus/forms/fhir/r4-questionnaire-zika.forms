@@ -1,6 +1,10 @@
 // title: Example Zika Virus Exposure Assessment
 // source: http://example.org/Questionnaire/zika-virus-exposure-assessment
 // converted-from: FHIR Questionnaire (draft)
+// licence: CC0-1.0
+// copyright: HL7 International
+// licence-evidence: https://hl7.org/fhir/R4/license.html
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form zika_virus_exposure_assessment version = "1.0", title = "Example Zika Virus Exposure Assessment" {
   text {

@@ -1,6 +1,10 @@
 // title: Home Oxygen Therapy Questionnaire
 // source: http://example.org/cdex-questionnaire-example1
 // converted-from: FHIR Questionnaire (active)
+// licence: CC0-1.0
+// copyright: HL7 International
+// licence-evidence: https://github.com/HL7/davinci-ecdx/blob/b65d4c95093bdec865d85b53b6c7b4232240e093/ImplementationGuide-hl7.fhir.us.davinci-cdex.json (license: CC0-1.0)
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form cdex_questionnaire_example1 version = "1.0", title = "Home Oxygen Therapy Questionnaire" {
   text {

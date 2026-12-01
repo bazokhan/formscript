@@ -4,14 +4,14 @@ Real questionnaires, published by real organisations, converted to FormScript by
 
 ## The headline
 
-- **34 of 69** real-world questionnaires converted with **zero loss** — every question, every rule and every calculated value carried over.
-- **73 sources** from **24 publishers**, covering **31 domains**: **71 questionnaires** and **2 answer sets**.
-- **69 forms** converted from **4563 source questions** into **3079 FormScript fields**.
-- **69 of 69** parse and analyse with **no error**.
-- **69 of 69** evaluate: the engine builds a transaction and produces an output document from each one.
-- **5** carry an advisory from the language itself (see below).
-- **2 questionnaires** rejected outright, with a code — so **69 + 2 + 2 = 73**.
-- **4624 gaps** were recorded, of which **274 lossy** — something the source said that FormScript cannot say.
+- **32 of 56** real-world questionnaires converted with **zero loss** — every question, every rule and every calculated value carried over.
+- **59 sources** from **18 publishers**, covering **20 domains**: **58 questionnaires** and **1 answer sets**.
+- **56 forms** converted from **1844 source questions** into **1418 FormScript fields**.
+- **56 of 56** parse and analyse with **no error**.
+- **56 of 56** evaluate: the engine builds a transaction and produces an output document from each one.
+- **4** carry an advisory from the language itself (see below).
+- **2 questionnaires** rejected outright, with a code — so **56 + 2 + 1 = 59**.
+- **2084 gaps** were recorded, of which **125 lossy** — something the source said that FormScript cannot say.
 
 The lossy gaps are the interesting half. They are where the language stops.
 
@@ -35,27 +35,17 @@ The rejects come first, because they are the measurement.
 | WHO child care and development | 7 |
 | WHO antenatal care | 3 |
 | substance use screening | 3 |
-| clinical decision support | 3 |
 | medication therapy | 3 |
 | vital signs | 2 |
+| clinical decision support | 2 |
 | clinical reasoning | 2 |
-| research adverse event | 2 |
 | patient reported outcome | 2 |
-| clinical registry | 2 |
 | social determinants of health | 1 |
-| research consent | 1 |
-| research protocol | 1 |
-| research initiation | 1 |
-| research continuing review | 1 |
-| research determination | 1 |
-| research recruitment | 1 |
 | newborn delivery | 1 |
 | mental health screening | 1 |
 | HIV care | 1 |
-| general health assessment | 1 |
 | patient intake | 1 |
 | sick note | 1 |
-| advance care planning | 1 |
 | specification example | 1 |
 | internationalisation | 1 |
 | insurance coverage | 1 |
@@ -194,37 +184,36 @@ dropped — or informational, which records something that does not change what 
 
 | code | what it means | times | lossy | documents |
 |---|---|---|---|---|
-| `GAP-CHOICE-SYSTEM` | An option was qualified by a coding system in FHIR. FormScript's option keys are bare strings, so the system was dropped and the code alone is the key. | 2366 | 0 | 29 |
-| `GAP-EXTENSION` | The item carried an extension with no FormScript equivalent. | 942 | 0 | 30 |
-| `GAP-ENABLEWHEN-CODING` | A condition compared against a coded answer. The code was kept; the coding system was dropped. | 286 | 0 | 17 |
-| `GAP-PREFIX` | The item carried a prefix, which was folded into its label. | 188 | 0 | 8 |
-| `GAP-CALCULATED` | The item carried a calculated expression in FHIRPath. It was translated into a FormScript expression where the two languages agree, and dropped where they do not. | 156 | 140 | 21 |
-| `GAP-ARRAY-BOUND` | FHIR does not bound how many answers a question may take. FormScript's cost model needs a bound on any iterated collection, so the array was declared with one. | 127 | 0 | 24 |
-| `GAP-REPEATS-LEAF` | A question that takes several answers became an array field. The answer set survives; the way a person picks several answers is the renderer's business. | 127 | 0 | 24 |
-| `GAP-VALUESET` | A question drew its options from a value set. A value set the questionnaire contains was expanded into the field's options; one that has to be fetched from a terminology server was left open. | 108 | 102 | 18 |
-| `GAP-CHOICE-EMPTY` | A choice question had no options, so it became an open string field. | 103 | 0 | 21 |
-| `GAP-ENABLEWHEN-ARRAY` | The condition asks whether any of the answers of a multi-answer question equals a value. It was written as a membership test, because FHIR's '=' means 'at least one answer equals'. | 38 | 0 | 6 |
-| `GAP-TYPE-ATTACHMENT` | An attachment question became a file. FormScript's file carries a mime type and a size, not a title or a creation date. | 34 | 0 | 9 |
-| `GAP-TYPE-QUANTITY` | A quantity question kept its magnitude and lost its unit. FormScript has no quantity type. | 34 | 0 | 8 |
-| `GAP-TYPE-OPEN-CHOICE` | An open choice may be answered freely, so the field stays a string and the options it offered travel in its hint. | 32 | 0 | 4 |
-| `GAP-NESTED-REPEATING` | A question that repeats and has child questions became a repeating group, and the question's own answer was dropped. FormScript cannot hold a repeating question with children. | 16 | 16 | 6 |
+| `GAP-CHOICE-SYSTEM` | An option was qualified by a coding system in FHIR. FormScript's option keys are bare strings, so the system was dropped and the code alone is the key. | 880 | 0 | 17 |
+| `GAP-EXTENSION` | The item carried an extension with no FormScript equivalent. | 472 | 0 | 19 |
+| `GAP-PREFIX` | The item carried a prefix, which was folded into its label. | 155 | 0 | 7 |
+| `GAP-ARRAY-BOUND` | FHIR does not bound how many answers a question may take. FormScript's cost model needs a bound on any iterated collection, so the array was declared with one. | 95 | 0 | 15 |
+| `GAP-REPEATS-LEAF` | A question that takes several answers became an array field. The answer set survives; the way a person picks several answers is the renderer's business. | 95 | 0 | 15 |
+| `GAP-VALUESET` | A question drew its options from a value set. A value set the questionnaire contains was expanded into the field's options; one that has to be fetched from a terminology server was left open. | 95 | 89 | 16 |
+| `GAP-CHOICE-EMPTY` | A choice question had no options, so it became an open string field. | 94 | 0 | 14 |
+| `GAP-TYPE-QUANTITY` | A quantity question kept its magnitude and lost its unit. FormScript has no quantity type. | 32 | 0 | 7 |
+| `GAP-TYPE-OPEN-CHOICE` | An open choice may be answered freely, so the field stays a string and the options it offered travel in its hint. | 29 | 0 | 1 |
+| `GAP-CALCULATED` | The item carried a calculated expression in FHIRPath. It was translated into a FormScript expression where the two languages agree, and dropped where they do not. | 27 | 15 | 11 |
+| `GAP-ENABLEWHEN-ARRAY` | The condition asks whether any of the answers of a multi-answer question equals a value. It was written as a membership test, because FHIR's '=' means 'at least one answer equals'. | 24 | 0 | 2 |
+| `GAP-ENABLEWHEN-CODING` | A condition compared against a coded answer. The code was kept; the coding system was dropped. | 21 | 0 | 7 |
 | `GAP-MIMETYPE` | An item declared a mime type. FormScript carries that on the file type, which this item does not use. | 15 | 0 | 1 |
 | `GAP-CHOICE-DUPLICATE` | Two options shared a key. The later one was qualified with its coding system, or renamed when the system did not tell them apart. | 12 | 0 | 2 |
-| `GAP-ANSWER-EXPRESSION` | The item carried an answer expression in FHIRPath. It was translated into a FormScript expression where the two languages agree, and dropped where they do not. | 11 | 2 | 8 |
+| `GAP-NESTED-REPEATING` | A question that repeats and has child questions became a repeating group, and the question's own answer was dropped. FormScript cannot hold a repeating question with children. | 9 | 9 | 2 |
 | `GAP-CONSTRAINT-REGEX-DIALECT` | A FHIRPath regular-expression constraint became a pattern constraint. The source expression is ECMA-flavoured; the pattern is read as RE2. | 6 | 0 | 1 |
 | `GAP-ITEMCONTROL-UNKNOWN` | The item is marked with a control code that is not a question — but it carries answers, so it was converted as an ordinary question. | 6 | 0 | 1 |
-| `GAP-ENABLEWHEN-IN-REPEAT` | A condition referred to a question inside a repeating group. FormScript has no way to name one, so the condition was dropped. | 5 | 5 | 2 |
-| `GAP-TYPE-REFERENCE` | A reference question has no FormScript equivalent. | 4 | 4 | 3 |
 | `GAP-CONSTRAINT-REGEX` | A FHIRPath constraint used a regular expression that RE2 — the dialect FormScript's pattern constraint uses — cannot express. | 3 | 3 | 1 |
+| `GAP-ENABLEWHEN-IN-REPEAT` | A condition referred to a question inside a repeating group. FormScript has no way to name one, so the condition was dropped. | 3 | 3 | 1 |
+| `GAP-TYPE-ATTACHMENT` | An attachment question became a file. FormScript's file carries a mime type and a size, not a title or a creation date. | 3 | 0 | 3 |
+| `GAP-TYPE-REFERENCE` | A reference question has no FormScript equivalent. | 3 | 3 | 2 |
+| `GAP-ANSWER-EXPRESSION` | The item carried an answer expression in FHIRPath. It was translated into a FormScript expression where the two languages agree, and dropped where they do not. | 1 | 1 | 1 |
 | `GAP-ENTRYFORMAT` | The item declared an entry format. FormScript has no equivalent property. | 1 | 0 | 1 |
 | `GAP-MAXSIZE` | The item declared a maximum size, which FormScript carries on the file type. | 1 | 0 | 1 |
-| `GAP-RENDERING` | The item asked for a rendering FormScript has no hint for. | 1 | 0 | 1 |
 | `GAP-TYPE-CODING` | An item used a type that is not a FHIR Questionnaire item type, so it became a string. | 1 | 1 | 1 |
 | `GAP-TYPE-TIME` | A time question became a string. FormScript has no time type. | 1 | 1 | 1 |
 
 ### Advisories from the language itself
 
-5 of the forms carry `W-VAL-01`, which Spec-10.11 requires: a `required` constraint on a `boolean` field is reported at compile time with a message that suggests `accepted`. The converter keeps `required`, because that is what the source asked for: FHIR's `required` on a boolean means *the question must be answered*, not *the answer must be yes*. The advisory is the language steering, and the corpus keeps it visible.
+4 of the forms carry `W-VAL-01`, which Spec-10.11 requires: a `required` constraint on a `boolean` field is reported at compile time with a message that suggests `accepted`. The converter keeps `required`, because that is what the source asked for: FHIR's `required` on a boolean means *the question must be answered*, not *the answer must be yes*. The advisory is the language steering, and the corpus keeps it visible.
 
 - `WHO-smart-ccc-registration-e` — 1 advisory warning
 - `WHO-smart-ccc-measurements` — 1 advisory warning
@@ -303,8 +292,6 @@ The SDC implementation guide publishes the answers a real clinician gave in the 
 - **43** of them carried into the converted form
 - **0** could not be carried, and the reason is recorded
 - **42** output values matched the answers exactly, **0** did not
-
-The corpus holds **2** answer sets. This one is replayed because the questionnaire it answers is in the corpus; the other belongs to a form that is not, so there is nothing to push it through.
 
 ## Questions the corpus has raised for the specification
 

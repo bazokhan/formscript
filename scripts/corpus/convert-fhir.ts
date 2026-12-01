@@ -13,6 +13,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { withProvenance, type Provenance } from './provenance.js';
 import { isRe2Compatible, toIdentifier } from './rules.js';
 import { translateFhirPath, type FhirPathScope } from './fhirpath.js';
 
@@ -1530,7 +1531,7 @@ function main(): void {
     throw new Error('the corpus manifest is missing; run `npm run corpus:fetch` first');
   }
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as {
-    sources: readonly { id: string; kind: string }[];
+    sources: readonly (Provenance & { id: string; kind: string })[];
   };
 
   mkdirSync(FORMS_DIR, { recursive: true });
@@ -1565,7 +1566,7 @@ function main(): void {
       const converted = converter.convert();
       const id = questionnaires.length === 1 ? source.id : `${source.id}--${slug(questionnaire.id ?? String(index))}`;
 
-      writeFileSync(join(FORMS_DIR, `${id}.forms`), converted.output, 'utf8');
+      writeFileSync(join(FORMS_DIR, `${id}.forms`), withProvenance(converted.output, source), 'utf8');
 
       documents.push({
         id,

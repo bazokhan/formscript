@@ -1,6 +1,10 @@
 // title: My Information Questionnaire
 // source: https://hl7.org/fhir/R4/questionnaire-examples.html
 // converted-from: FHIR Questionnaire (active)
+// licence: MIT
+// copyright: Copyright (c) 2017 hl7au
+// licence-evidence: https://github.com/hl7au/au-fhir-childhealth/blob/df64d4860c785aa57f47f5f884c789bc2d8719ce/LICENSE
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form antenatal_visit_my_info_q_en_s1 version = "1.0", title = "My Information Questionnaire" {
   text {

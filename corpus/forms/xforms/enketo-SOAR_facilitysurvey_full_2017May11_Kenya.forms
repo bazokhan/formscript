@@ -1,6 +1,10 @@
 // title: Project SOAR: Facility Survey v4.2
 // source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/SOAR_facilitysurvey_full_2017May11_Kenya.xml
 // converted-from: XForms
+// licence: Apache-2.0
+// copyright: Enketo project contributors (no holder named in LICENSE)
+// licence-evidence: https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_SOAR_facilitysurvey_full_2017May11_Kenya version = "1.0", title = "Project SOAR: Facility Survey v4.2" {
   text {

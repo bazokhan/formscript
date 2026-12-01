@@ -1,6 +1,10 @@
 // title: ANC.A. Registration
 // source: http://smart.who.int/anc/Questionnaire/ANCA
 // converted-from: FHIR Questionnaire (active)
+// licence: CC0-1.0
+// copyright: World Health Organization
+// licence-evidence: https://github.com/WorldHealthOrganization/smart-anc/blob/9a4d92982113c7af28bb604ce96e5d8cbf9d6432/input/pagecontent/license.md
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form ANCA version = "1.0", title = "ANC.A. Registration" {
   text {

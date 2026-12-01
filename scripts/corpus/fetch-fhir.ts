@@ -29,6 +29,8 @@ interface ManifestEntry {
   readonly kind: string;
   readonly release: string;
   readonly licence: string;
+  readonly copyright: string;
+  readonly licenceEvidence: string;
   readonly domain?: string;
   readonly sha256: string;
   readonly bytes: number;
@@ -91,6 +93,8 @@ async function main(): Promise<void> {
       kind: source.kind,
       release: source.release,
       licence: source.licence,
+      copyright: source.copyright,
+      licenceEvidence: source.licenceEvidence,
       domain: source.domain,
       sha256: sha256(bytes),
       bytes: bytes.byteLength,

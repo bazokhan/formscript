@@ -57,7 +57,7 @@ and serve it with nginx, and the canonical URL is
 `https://formscript.trugraph.io`.
 
 **It is deployed.** The site runs on Coolify, in the project *Websites*, on the
-server `<server-name>`, behind the Traefik proxy that terminates TLS. The
+the deployment server, behind the Traefik proxy that terminates TLS. The
 canonical host is wired to the same container and its certificate is issued by
 the proxy's own ACME resolver; the host name resolves once the DNS record
 exists.
@@ -210,3 +210,13 @@ weight. The git history keeps them — `git log -- legacy/` if you need them.
 ## Licence
 
 Unpublished; all rights reserved.
+
+## Licence
+
+FormScript is free software under the **GNU Affero General Public License v3.0** ([`LICENSE`](./LICENSE)), Copyright (C) 2026 Mohamed Elbaz ([`NOTICE`](./NOTICE)).
+
+The corpus under [`corpus/forms/`](./corpus/forms) contains forms converted from other people's forms. Those keep their own licences: see [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) and [`LICENSING.md`](./LICENSING.md).
+
+## Contributing
+
+See [`CONTRIBUTING.md`](./CONTRIBUTING.md).

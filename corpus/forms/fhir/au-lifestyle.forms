@@ -1,6 +1,10 @@
 // title: My Alcohol, Tobacco and Other Drug screening Questionnaire
 // source: https://hl7.org/fhir/R4/questionnaire-examples.html
 // converted-from: FHIR Questionnaire (active)
+// licence: MIT
+// copyright: Copyright (c) 2017 hl7au
+// licence-evidence: https://github.com/hl7au/au-fhir-childhealth/blob/289ec687b19f19b219146db17e774011eb5248be/LICENSE
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form antenatal_visit_alc_tob_drug_screening_qa_en_s1 version = "1.0", title = "My Alcohol, Tobacco and Other Drug screening Questionnaire" {
   text {

@@ -1,6 +1,10 @@
 // title: Cancer Quality Forum Questionnaire 2012
 // source: http://hl7.org/fhir/Questionnaire/3141
 // converted-from: FHIR Questionnaire (draft)
+// licence: CC0-1.0
+// copyright: HL7 International
+// licence-evidence: https://hl7.org/fhir/R4/license.html
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form f_3141 version = "1.0", title = "Cancer Quality Forum Questionnaire 2012" {
   text {

@@ -35,8 +35,12 @@ export interface XFormsSource {
   readonly url: string;
   /** Where the artefact is published. */
   readonly release: string;
-  /** Licence of the upstream artefact. */
+  /** SPDX identifier of the licence the upstream artefact is published under. */
   readonly licence: string;
+  /** Who holds the copyright, as the upstream licence states it. */
+  readonly copyright: string;
+  /** Where the licence was read, pinned to the same commit as `url`. */
+  readonly licenceEvidence: string;
   /** What the form is for, in the words of its domain. */
   readonly domain?: string;
 }
@@ -48,6 +52,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/SOAR_facilitysurvey_full_2017May11_Kenya.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -56,6 +62,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/XSS-test.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -64,6 +72,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/all-widgets.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -72,6 +82,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/audio-recording.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -80,6 +92,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/autocomplete-cascade.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -88,6 +102,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/background-audio-recording.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -96,6 +112,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/calc-control.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -104,6 +122,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/calc-in-group-with-relevant.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -112,6 +132,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/calcs-cascade.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -120,6 +142,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/calcs.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -128,6 +152,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/calcs_in_repeats.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -136,6 +162,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/calcs_in_repeats_2.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -144,6 +172,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/cascading_mixture_itext_noitext.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -152,6 +182,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/collections.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -160,6 +192,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/comment.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -168,6 +202,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/constraint-dependency.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -176,6 +212,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/count-repeated-nodes.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -184,6 +222,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/dynamic-required.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -192,6 +232,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/exclude-non-relevant-basic.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -200,6 +242,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/exclude-non-relevant-cascade-across-repeats.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -208,6 +252,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/exclude-non-relevant-repeat-calculate-single.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -216,6 +262,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/exclude-non-relevant-repeat-count.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -224,6 +272,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/exclude-non-relevant-repeat-irrelevant-date.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -232,6 +282,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/external-data-v2.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -240,6 +292,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/focus.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -248,6 +302,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/group-relevant-indexed-repeat.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -256,6 +312,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/group_branch.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -264,6 +322,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/groups-pages.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -272,6 +332,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/images-used-as-labels.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -280,6 +342,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/issue208.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -288,6 +352,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/itemset-relevant-2.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -296,6 +362,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/itemset-relevant.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -304,6 +372,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/itemset-repeat-relevant-current-new.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -312,6 +382,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/itemset-repeat-relevant-current-old.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -320,6 +392,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/jr-choice-name-autocomplete.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -328,6 +402,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/jr-choice-name-external.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -336,6 +412,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/jr-choice-name-repeats.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -344,6 +422,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/jr-choice-name.issue-490.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -352,6 +432,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/jr-choice-name.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -360,6 +442,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/malicious-svg.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -368,6 +452,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/merge-empty-instance.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -376,6 +462,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/meta-namespace.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -384,6 +472,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/missing-external-instance.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -392,6 +482,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/multiple_repeats_relevant.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -400,6 +492,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/nested-branches.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -408,6 +502,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/nested-repeat-count.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -416,6 +512,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/nested-repeat-v5.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -424,6 +522,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/nested-repeats-itemset.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -432,6 +532,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/nested-repeats-nasty.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -440,6 +542,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/nested_repeats.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -448,6 +552,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/nested_repeats_triple.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -456,6 +562,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/new_cascading_selections.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -464,6 +572,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/new_cascading_selections_inside_repeats.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -472,6 +582,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/nodename.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -480,6 +592,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/number-input-widgets.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -488,6 +602,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/numbers-missing-after-language-switch.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -496,6 +612,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/output-dynamic-itemset-no-repeat.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -504,6 +622,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/output-dynamic-itemset.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -512,6 +632,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/output-irrelevant.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -520,6 +642,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/outputs_in_repeats.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -528,6 +652,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/pages-comment.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -536,6 +662,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/pages-nolabel.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -544,6 +672,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/pages.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -552,6 +682,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/preload-input.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -560,6 +692,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/preload.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -568,6 +702,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/radio.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -576,6 +712,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/radio2.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -584,6 +722,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/random.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -592,6 +732,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/randomize-outside-repeat.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -600,6 +742,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/randomize.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -608,6 +752,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/range.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -616,6 +762,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/rank.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -624,6 +772,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/readonly-invalid.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -632,6 +782,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/readonly.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -640,6 +792,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/recalculations.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -648,6 +802,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/relative.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -656,6 +812,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/relevant-calcs.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -664,6 +822,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/relevant-default.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -672,6 +832,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-autocomplete.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -680,6 +842,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-calc.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -688,6 +852,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-child-relevant.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -696,6 +862,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-count-calc-only.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -704,6 +872,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-count-calculate-irrelevant.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -712,6 +882,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-count-nested-2.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -720,6 +892,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-count-nested-3.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -728,6 +902,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-count-relative-nested.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -736,6 +912,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-count-relative.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -744,6 +922,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-count-relevant-on-calculate.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -752,6 +932,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-count-relevant.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -760,6 +942,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-count-widget-global-init.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -768,6 +952,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-count.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -776,6 +962,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-default.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -784,6 +972,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-dot.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -792,6 +982,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-irrelevant-date.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -800,6 +992,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-multiple-shared-datalist-itemsets.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -808,6 +1002,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-only-pages.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -816,6 +1012,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-position.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -824,6 +1022,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-radio-itemset.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -832,6 +1032,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-radio.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -840,6 +1042,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-relevant-calculate-single.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -848,6 +1052,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-relevant-calculate.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -856,6 +1062,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-relevant-on-calculate.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -864,6 +1072,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-relevant-select.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -872,6 +1082,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-relevant-select1.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -880,6 +1092,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-required.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -888,6 +1102,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/required.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -896,6 +1112,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/secondary-lang-form-nolang.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -904,6 +1122,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/secondary-lang.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -912,6 +1132,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/select-dynamic-readonly.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -920,6 +1142,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/select-from-selected.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -928,6 +1152,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/setgeopoint-multiple-under-one.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -936,6 +1162,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/setgeopoint.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -944,6 +1172,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/setvalue-multiple-under-one.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -952,6 +1182,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/setvalue-order.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -960,6 +1192,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/setvalue-repeat-order.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -968,6 +1202,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/setvalue-repeat-tricky-trigger-target.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -976,6 +1212,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/setvalue-repeat-value-changed.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -984,6 +1222,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/setvalue-repeat.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -992,6 +1232,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/setvalue-setgeopoint-geopoint.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -1000,6 +1242,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/setvalue-template.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -1008,6 +1252,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/setvalue-triggered-by-calc.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -1016,6 +1262,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/setvalue.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -1024,6 +1272,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/svg-xss-test.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -1032,6 +1282,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/thedata.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -1040,6 +1292,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/va-who-minimal.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -1048,6 +1302,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/va_who_v1_5_3.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -1056,6 +1312,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/widgets_on_pages.xml",
     release: "enketo/enketo",
     licence: "Apache-2.0",
+    copyright: "Enketo project contributors (no holder named in LICENSE)",
+    licenceEvidence: "https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE",
     domain: "survey and clinical data capture",
   },
   {
@@ -1063,7 +1321,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "form0",
     url: "https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/form0.xml",
     release: "dimagi/Vellum",
-    licence: "BSD (Dimagi Inc.)",
+    licence: "BSD-3-Clause",
+    copyright: "Copyright (c) 2009-2014, Dimagi Inc., and individual contributors",
+    licenceEvidence: "https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt",
     domain: "household health survey",
   },
   {
@@ -1071,7 +1331,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "form1",
     url: "https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/form1.xml",
     release: "dimagi/Vellum",
-    licence: "BSD (Dimagi Inc.)",
+    licence: "BSD-3-Clause",
+    copyright: "Copyright (c) 2009-2014, Dimagi Inc., and individual contributors",
+    licenceEvidence: "https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt",
     domain: "household health survey",
   },
   {
@@ -1079,7 +1341,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "form3",
     url: "https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/form3.xml",
     release: "dimagi/Vellum",
-    licence: "BSD (Dimagi Inc.)",
+    licence: "BSD-3-Clause",
+    copyright: "Copyright (c) 2009-2014, Dimagi Inc., and individual contributors",
+    licenceEvidence: "https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt",
     domain: "household health survey",
   },
   {
@@ -1087,7 +1351,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "form4",
     url: "https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/form4.xml",
     release: "dimagi/Vellum",
-    licence: "BSD (Dimagi Inc.)",
+    licence: "BSD-3-Clause",
+    copyright: "Copyright (c) 2009-2014, Dimagi Inc., and individual contributors",
+    licenceEvidence: "https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt",
     domain: "household health survey",
   },
   {
@@ -1095,7 +1361,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "form5",
     url: "https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/form5.xml",
     release: "dimagi/Vellum",
-    licence: "BSD (Dimagi Inc.)",
+    licence: "BSD-3-Clause",
+    copyright: "Copyright (c) 2009-2014, Dimagi Inc., and individual contributors",
+    licenceEvidence: "https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt",
     domain: "household health survey",
   },
   {
@@ -1103,7 +1371,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "form6",
     url: "https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/form6.xml",
     release: "dimagi/Vellum",
-    licence: "BSD (Dimagi Inc.)",
+    licence: "BSD-3-Clause",
+    copyright: "Copyright (c) 2009-2014, Dimagi Inc., and individual contributors",
+    licenceEvidence: "https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt",
     domain: "household health survey",
   },
   {
@@ -1111,7 +1381,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "form7",
     url: "https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/form7.xml",
     release: "dimagi/Vellum",
-    licence: "BSD (Dimagi Inc.)",
+    licence: "BSD-3-Clause",
+    copyright: "Copyright (c) 2009-2014, Dimagi Inc., and individual contributors",
+    licenceEvidence: "https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt",
     domain: "household health survey",
   },
   {
@@ -1119,7 +1391,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "form8",
     url: "https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/form8.xml",
     release: "dimagi/Vellum",
-    licence: "BSD (Dimagi Inc.)",
+    licence: "BSD-3-Clause",
+    copyright: "Copyright (c) 2009-2014, Dimagi Inc., and individual contributors",
+    licenceEvidence: "https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt",
     domain: "household health survey",
   },
   {
@@ -1127,7 +1401,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "form_with_3_languages",
     url: "https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/form_with_3_languages.xml",
     release: "dimagi/Vellum",
-    licence: "BSD (Dimagi Inc.)",
+    licence: "BSD-3-Clause",
+    copyright: "Copyright (c) 2009-2014, Dimagi Inc., and individual contributors",
+    licenceEvidence: "https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt",
     domain: "household health survey",
   },
   {
@@ -1135,7 +1411,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "form_with_crufty_itext1",
     url: "https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/form_with_crufty_itext1.xml",
     release: "dimagi/Vellum",
-    licence: "BSD (Dimagi Inc.)",
+    licence: "BSD-3-Clause",
+    copyright: "Copyright (c) 2009-2014, Dimagi Inc., and individual contributors",
+    licenceEvidence: "https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt",
     domain: "household health survey",
   },
   {
@@ -1143,7 +1421,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "form_with_many_diff_qtypes",
     url: "https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/form_with_many_diff_qtypes.xml",
     release: "dimagi/Vellum",
-    licence: "BSD (Dimagi Inc.)",
+    licence: "BSD-3-Clause",
+    copyright: "Copyright (c) 2009-2014, Dimagi Inc., and individual contributors",
+    licenceEvidence: "https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt",
     domain: "household health survey",
   },
   {
@@ -1151,7 +1431,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "form_with_no_body",
     url: "https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/form_with_no_body.xml",
     release: "dimagi/Vellum",
-    licence: "BSD (Dimagi Inc.)",
+    licence: "BSD-3-Clause",
+    copyright: "Copyright (c) 2009-2014, Dimagi Inc., and individual contributors",
+    licenceEvidence: "https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt",
     domain: "household health survey",
   },
   {
@@ -1159,7 +1441,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "form_with_no_children_data",
     url: "https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/form_with_no_children_data.xml",
     release: "dimagi/Vellum",
-    licence: "BSD (Dimagi Inc.)",
+    licence: "BSD-3-Clause",
+    copyright: "Copyright (c) 2009-2014, Dimagi Inc., and individual contributors",
+    licenceEvidence: "https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt",
     domain: "household health survey",
   },
   {
@@ -1167,7 +1451,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "form_with_no_data_attrs",
     url: "https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/form_with_no_data_attrs.xml",
     release: "dimagi/Vellum",
-    licence: "BSD (Dimagi Inc.)",
+    licence: "BSD-3-Clause",
+    copyright: "Copyright (c) 2009-2014, Dimagi Inc., and individual contributors",
+    licenceEvidence: "https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt",
     domain: "household health survey",
   },
   {
@@ -1175,7 +1461,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "form_with_no_instance_block",
     url: "https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/form_with_no_instance_block.xml",
     release: "dimagi/Vellum",
-    licence: "BSD (Dimagi Inc.)",
+    licence: "BSD-3-Clause",
+    copyright: "Copyright (c) 2009-2014, Dimagi Inc., and individual contributors",
+    licenceEvidence: "https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt",
     domain: "household health survey",
   },
   {
@@ -1183,7 +1471,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "form_with_secret",
     url: "https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/form_with_secret.xml",
     release: "dimagi/Vellum",
-    licence: "BSD (Dimagi Inc.)",
+    licence: "BSD-3-Clause",
+    copyright: "Copyright (c) 2009-2014, Dimagi Inc., and individual contributors",
+    licenceEvidence: "https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt",
     domain: "household health survey",
   },
   {
@@ -1191,7 +1481,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "fromcchq/Close a pregnancy",
     url: "https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/fromcchq/Close%20a%20pregnancy.xml",
     release: "dimagi/Vellum",
-    licence: "BSD (Dimagi Inc.)",
+    licence: "BSD-3-Clause",
+    copyright: "Copyright (c) 2009-2014, Dimagi Inc., and individual contributors",
+    licenceEvidence: "https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt",
     domain: "household health survey",
   },
   {
@@ -1199,7 +1491,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "fromcchq/Follow-up a Household Referral",
     url: "https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/fromcchq/Follow-up%20a%20Household%20Referral.xml",
     release: "dimagi/Vellum",
-    licence: "BSD (Dimagi Inc.)",
+    licence: "BSD-3-Clause",
+    copyright: "Copyright (c) 2009-2014, Dimagi Inc., and individual contributors",
+    licenceEvidence: "https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt",
     domain: "household health survey",
   },
   {
@@ -1207,7 +1501,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "fromcchq/Follow-up a pregnancy referral",
     url: "https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/fromcchq/Follow-up%20a%20pregnancy%20referral.xml",
     release: "dimagi/Vellum",
-    licence: "BSD (Dimagi Inc.)",
+    licence: "BSD-3-Clause",
+    copyright: "Copyright (c) 2009-2014, Dimagi Inc., and individual contributors",
+    licenceEvidence: "https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt",
     domain: "household health survey",
   },
   {
@@ -1215,7 +1511,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "fromcchq/Follow-up a pregnancy",
     url: "https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/fromcchq/Follow-up%20a%20pregnancy.xml",
     release: "dimagi/Vellum",
-    licence: "BSD (Dimagi Inc.)",
+    licence: "BSD-3-Clause",
+    copyright: "Copyright (c) 2009-2014, Dimagi Inc., and individual contributors",
+    licenceEvidence: "https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt",
     domain: "household health survey",
   },
   {
@@ -1223,7 +1521,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "fromcchq/Follow-up at household",
     url: "https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/fromcchq/Follow-up%20at%20household.xml",
     release: "dimagi/Vellum",
-    licence: "BSD (Dimagi Inc.)",
+    licence: "BSD-3-Clause",
+    copyright: "Copyright (c) 2009-2014, Dimagi Inc., and individual contributors",
+    licenceEvidence: "https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt",
     domain: "household health survey",
   },
   {
@@ -1231,7 +1531,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "fromcchq/Gravidez",
     url: "https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/fromcchq/Gravidez.xml",
     release: "dimagi/Vellum",
-    licence: "BSD (Dimagi Inc.)",
+    licence: "BSD-3-Clause",
+    copyright: "Copyright (c) 2009-2014, Dimagi Inc., and individual contributors",
+    licenceEvidence: "https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt",
     domain: "household health survey",
   },
   {
@@ -1239,7 +1541,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "fromcchq/NutritionAndHealth",
     url: "https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/fromcchq/NutritionAndHealth.xml",
     release: "dimagi/Vellum",
-    licence: "BSD (Dimagi Inc.)",
+    licence: "BSD-3-Clause",
+    copyright: "Copyright (c) 2009-2014, Dimagi Inc., and individual contributors",
+    licenceEvidence: "https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt",
     domain: "household health survey",
   },
   {
@@ -1247,7 +1551,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "fromcchq/Pos Parto",
     url: "https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/fromcchq/Pos%20Parto.xml",
     release: "dimagi/Vellum",
-    licence: "BSD (Dimagi Inc.)",
+    licence: "BSD-3-Clause",
+    copyright: "Copyright (c) 2009-2014, Dimagi Inc., and individual contributors",
+    licenceEvidence: "https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt",
     domain: "household health survey",
   },
   {
@@ -1255,7 +1561,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "fromcchq/Register a household",
     url: "https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/fromcchq/Register%20a%20household.xml",
     release: "dimagi/Vellum",
-    licence: "BSD (Dimagi Inc.)",
+    licence: "BSD-3-Clause",
+    copyright: "Copyright (c) 2009-2014, Dimagi Inc., and individual contributors",
+    licenceEvidence: "https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt",
     domain: "household health survey",
   },
   {
@@ -1263,7 +1571,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "fromcchq/Register a pregnancy",
     url: "https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/fromcchq/Register%20a%20pregnancy.xml",
     release: "dimagi/Vellum",
-    licence: "BSD (Dimagi Inc.)",
+    licence: "BSD-3-Clause",
+    copyright: "Copyright (c) 2009-2014, Dimagi Inc., and individual contributors",
+    licenceEvidence: "https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt",
     domain: "household health survey",
   },
   {
@@ -1271,7 +1581,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "fromcchq/Registo",
     url: "https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/fromcchq/Registo.xml",
     release: "dimagi/Vellum",
-    licence: "BSD (Dimagi Inc.)",
+    licence: "BSD-3-Clause",
+    copyright: "Copyright (c) 2009-2014, Dimagi Inc., and individual contributors",
+    licenceEvidence: "https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt",
     domain: "household health survey",
   },
   {
@@ -1279,7 +1591,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "fromcchq/ff",
     url: "https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/fromcchq/ff.xml",
     release: "dimagi/Vellum",
-    licence: "BSD (Dimagi Inc.)",
+    licence: "BSD-3-Clause",
+    copyright: "Copyright (c) 2009-2014, Dimagi Inc., and individual contributors",
+    licenceEvidence: "https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt",
     domain: "household health survey",
   },
   {
@@ -1287,7 +1601,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "nested_form_with_complex_qs",
     url: "https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/nested_form_with_complex_qs.xml",
     release: "dimagi/Vellum",
-    licence: "BSD (Dimagi Inc.)",
+    licence: "BSD-3-Clause",
+    copyright: "Copyright (c) 2009-2014, Dimagi Inc., and individual contributors",
+    licenceEvidence: "https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt",
     domain: "household health survey",
   },
   {
@@ -1295,7 +1611,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "attribute_columns_test",
     url: "https://raw.githubusercontent.com/XLSForm/pyxform/5f5f683069b65296f0535c2d645cec69a1b1b185/tests/test_expected_output/attribute_columns_test.xml",
     release: "XLSForm/pyxform",
-    licence: "BSD (XLSForm)",
+    licence: "BSD-2-Clause",
+    copyright: "Copyright (c) 2015, XLSForm",
+    licenceEvidence: "https://github.com/XLSForm/pyxform/blob/5f5f683069b65296f0535c2d645cec69a1b1b185/LICENSE",
     domain: "survey form generation",
   },
   {
@@ -1303,7 +1621,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "flat_xlsform_test",
     url: "https://raw.githubusercontent.com/XLSForm/pyxform/5f5f683069b65296f0535c2d645cec69a1b1b185/tests/test_expected_output/flat_xlsform_test.xml",
     release: "XLSForm/pyxform",
-    licence: "BSD (XLSForm)",
+    licence: "BSD-2-Clause",
+    copyright: "Copyright (c) 2015, XLSForm",
+    licenceEvidence: "https://github.com/XLSForm/pyxform/blob/5f5f683069b65296f0535c2d645cec69a1b1b185/LICENSE",
     domain: "survey form generation",
   },
   {
@@ -1311,7 +1631,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "or_other",
     url: "https://raw.githubusercontent.com/XLSForm/pyxform/5f5f683069b65296f0535c2d645cec69a1b1b185/tests/test_expected_output/or_other.xml",
     release: "XLSForm/pyxform",
-    licence: "BSD (XLSForm)",
+    licence: "BSD-2-Clause",
+    copyright: "Copyright (c) 2015, XLSForm",
+    licenceEvidence: "https://github.com/XLSForm/pyxform/blob/5f5f683069b65296f0535c2d645cec69a1b1b185/LICENSE",
     domain: "survey form generation",
   },
   {
@@ -1319,7 +1641,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "pull_data",
     url: "https://raw.githubusercontent.com/XLSForm/pyxform/5f5f683069b65296f0535c2d645cec69a1b1b185/tests/test_expected_output/pull_data.xml",
     release: "XLSForm/pyxform",
-    licence: "BSD (XLSForm)",
+    licence: "BSD-2-Clause",
+    copyright: "Copyright (c) 2015, XLSForm",
+    licenceEvidence: "https://github.com/XLSForm/pyxform/blob/5f5f683069b65296f0535c2d645cec69a1b1b185/LICENSE",
     domain: "survey form generation",
   },
   {
@@ -1327,7 +1651,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "repeat_date_test",
     url: "https://raw.githubusercontent.com/XLSForm/pyxform/5f5f683069b65296f0535c2d645cec69a1b1b185/tests/test_expected_output/repeat_date_test.xml",
     release: "XLSForm/pyxform",
-    licence: "BSD (XLSForm)",
+    licence: "BSD-2-Clause",
+    copyright: "Copyright (c) 2015, XLSForm",
+    licenceEvidence: "https://github.com/XLSForm/pyxform/blob/5f5f683069b65296f0535c2d645cec69a1b1b185/LICENSE",
     domain: "survey form generation",
   },
   {
@@ -1335,7 +1661,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "survey_no_name",
     url: "https://raw.githubusercontent.com/XLSForm/pyxform/5f5f683069b65296f0535c2d645cec69a1b1b185/tests/test_expected_output/survey_no_name.xml",
     release: "XLSForm/pyxform",
-    licence: "BSD (XLSForm)",
+    licence: "BSD-2-Clause",
+    copyright: "Copyright (c) 2015, XLSForm",
+    licenceEvidence: "https://github.com/XLSForm/pyxform/blob/5f5f683069b65296f0535c2d645cec69a1b1b185/LICENSE",
     domain: "survey form generation",
   },
   {
@@ -1343,7 +1671,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "widgets",
     url: "https://raw.githubusercontent.com/XLSForm/pyxform/5f5f683069b65296f0535c2d645cec69a1b1b185/tests/test_expected_output/widgets.xml",
     release: "XLSForm/pyxform",
-    licence: "BSD (XLSForm)",
+    licence: "BSD-2-Clause",
+    copyright: "Copyright (c) 2015, XLSForm",
+    licenceEvidence: "https://github.com/XLSForm/pyxform/blob/5f5f683069b65296f0535c2d645cec69a1b1b185/LICENSE",
     domain: "survey form generation",
   },
   {
@@ -1351,7 +1681,9 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     name: "xlsform_spec_test",
     url: "https://raw.githubusercontent.com/XLSForm/pyxform/5f5f683069b65296f0535c2d645cec69a1b1b185/tests/test_expected_output/xlsform_spec_test.xml",
     release: "XLSForm/pyxform",
-    licence: "BSD (XLSForm)",
+    licence: "BSD-2-Clause",
+    copyright: "Copyright (c) 2015, XLSForm",
+    licenceEvidence: "https://github.com/XLSForm/pyxform/blob/5f5f683069b65296f0535c2d645cec69a1b1b185/LICENSE",
     domain: "survey form generation",
   },
   {
@@ -1360,6 +1692,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/openmrs/openmrs-module-xforms/caff0fcd5c780e8e02f6a5337de5b814ff7224f3/api/src/test/resources/test_xform_with_complex_obs.xml",
     release: "openmrs/openmrs-module-xforms",
     licence: "MPL-2.0",
+    copyright: "OpenMRS contributors (see LICENSE)",
+    licenceEvidence: "https://github.com/openmrs/openmrs-module-xforms/blob/caff0fcd5c780e8e02f6a5337de5b814ff7224f3/LICENSE",
     domain: "clinical data capture",
   },
   {
@@ -1368,6 +1702,8 @@ export const XFORMS_SOURCES: readonly XFormsSource[] = [
     url: "https://raw.githubusercontent.com/openmrs/openmrs-module-xforms/caff0fcd5c780e8e02f6a5337de5b814ff7224f3/api/src/test/resources/test_xform_with_existing_relationship.xml",
     release: "openmrs/openmrs-module-xforms",
     licence: "MPL-2.0",
+    copyright: "OpenMRS contributors (see LICENSE)",
+    licenceEvidence: "https://github.com/openmrs/openmrs-module-xforms/blob/caff0fcd5c780e8e02f6a5337de5b814ff7224f3/LICENSE",
     domain: "clinical data capture",
   },
 ];

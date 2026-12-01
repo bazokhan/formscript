@@ -1,6 +1,10 @@
 // title: Hunger Vital Sign Example
 // source: http://hl7.org/fhir/us/core/Questionnaire/hunger-vital-sign-example
 // converted-from: FHIR Questionnaire (active)
+// licence: CC0-1.0
+// copyright: HL7 International
+// licence-evidence: https://github.com/HL7/US-Core/blob/531892068f82140d13a2c7d80d365f5a5c2d197f/sushi-config.yaml (license: CC0-1.0)
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form hunger_vital_sign_example version = "1.0", title = "Hunger Vital Sign Example" {
   text {

@@ -1,6 +1,10 @@
 // title: Newborn Delivery Questionnaire
 // source: https://hl7.org/fhir/R4/questionnaire-examples.html
 // converted-from: FHIR Questionnaire (active)
+// licence: MIT
+// copyright: Copyright (c) 2017 hl7au
+// licence-evidence: https://github.com/hl7au/au-fhir-childhealth/blob/4a044b5228d00110e468ce312568710df3ce074f/LICENSE
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form nb_delivery_q_en_s1 version = "1.0", title = "Newborn Delivery Questionnaire" {
   text {

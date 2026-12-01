@@ -1,6 +1,7 @@
 {
   "name": "@formscript/analyzer",
   "version": "0.1.0",
+  "license": "AGPL-3.0-only",
   "private": true,
   "type": "module",
   "description": "FormScript static analyzer (specification §2.3, §9.4).",

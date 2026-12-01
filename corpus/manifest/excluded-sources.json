@@ -1,0 +1,64 @@
+{
+  "description": "Upstream forms that were checked and are NOT redistributed here, with the reason. A form is left out only when its licence could not be verified at the pinned commit, or the licence reserves rights. Each can come back when its licence is confirmed with the publisher.",
+  "sources": [
+    {
+      "id": "sirb-*",
+      "count": 8,
+      "upstream": "HL7/fhir-sirb (6 pinned commits, input/resources/questionnaire/sirb-*.json)",
+      "status": "licence not verified at origin",
+      "reason": "No LICENSE file in the repository at any pinned commit, and the ImplementationGuide resource (input/hl7.fhir.us.sirb.json) has no license field. The published HL7 pages could not be read to confirm the HL7 default (CC0)."
+    },
+    {
+      "id": "cds-hypoxemia",
+      "count": 1,
+      "upstream": "HL7-DaVinci/CDS-Library @ 99bd19ba (Examples/Hypoxemia/R4/resources/Questionnaire-R4-Hypoxemia.json)",
+      "status": "licence not verified at origin",
+      "reason": "No LICENSE file and no licence statement in the repository README or the resource at the pinned commit."
+    },
+    {
+      "id": "numde-gecco, numde-generic",
+      "count": 2,
+      "upstream": "NUMde/compass-implementation-guide @ 389589f8, d7543b97",
+      "status": "licence not verified at origin",
+      "reason": "No LICENSE file; sushi-config.yaml names a copyright year but no licence. numde-generic names IBM as publisher."
+    },
+    {
+      "id": "aehrc-mbs715",
+      "count": 1,
+      "upstream": "aehrc/item-715-data @ 5f81b5e8",
+      "status": "licence not verified at origin",
+      "reason": "No LICENSE file; sushi-config.yaml gives publisher CSIRO and a copyright year, no licence."
+    },
+    {
+      "id": "iknl-acp",
+      "count": 1,
+      "upstream": "IKNL/PZP-FHIR-R4 @ 6a4b52af",
+      "status": "rights reserved",
+      "reason": "The Questionnaire's own copyright element says the form is subject to copyright, user rights and a disclaimer set by IKNL for its information standards. No open licence found."
+    },
+    {
+      "id": "hl7norway-best-practice",
+      "count": 1,
+      "upstream": "HL7Norway/best-practice @ ff7e35aa (examples/questionnaire-response.JSON)",
+      "status": "licence not verified at origin; not a form",
+      "reason": "The file is a QuestionnaireResponse (answers), not a Questionnaire, and the repository has no LICENSE."
+    }
+  ],
+  "notBundledForOtherReasons": [
+    {
+      "id": "openmrs-form-entry-xml, openmrs-form-entry-relationship",
+      "licence": "MPL-2.0",
+      "reason": "Rejected by the converter as not XForms. No converted file exists, so no MPL-2.0 content is in this repository. The pinned URLs stay in the manifest."
+    },
+    {
+      "id": "vellum-form_with_no_instance_block",
+      "licence": "BSD-3-Clause",
+      "reason": "Rejected by the converter as not an XForm; no converted file."
+    },
+    {
+      "id": "codetanzania-emis, crowd-frame-survey",
+      "licence": "MIT",
+      "reason": "Rejected by the converter as not Questionnaires; no converted file."
+    }
+  ]
+}

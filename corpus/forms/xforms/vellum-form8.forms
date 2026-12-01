@@ -1,6 +1,10 @@
 // title: New Form
 // source: https://raw.githubusercontent.com/dimagi/Vellum/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/tests/forms/xforms/form8.xml
 // converted-from: XForms
+// licence: BSD-3-Clause
+// copyright: Copyright (c) 2009-2014, Dimagi Inc., and individual contributors
+// licence-evidence: https://github.com/dimagi/Vellum/blob/94d5dc755c2414fa470dfa4dfaeda0793256bb7e/LICENSE.txt
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form vellum_form8 version = "1.0", title = "New Form" {
   text {

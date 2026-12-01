@@ -1,6 +1,10 @@
 // title: Sick Note Questionnaire
 // source: https://medplum.com/Questionnaire/sick-note-questionnaire
 // converted-from: FHIR Questionnaire (active)
+// licence: Apache-2.0
+// copyright: Orangebot, Inc. and Medplum contributors
+// licence-evidence: https://github.com/medplum/medplum/blob/973adfe4de876233544d74fa60c2f1f1c08811d7/LICENSE.txt
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form questionnaire version = "1.0", title = "Sick Note Questionnaire" {
   text {

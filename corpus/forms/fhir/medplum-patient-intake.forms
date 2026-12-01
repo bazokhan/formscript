@@ -1,6 +1,10 @@
 // title: Patient Intake Questionnaire
 // source: https://medplum.com/Questionnaire/patient-intake-questionnaire-example
 // converted-from: FHIR Questionnaire (active)
+// licence: Apache-2.0
+// copyright: Orangebot, Inc. and Medplum contributors
+// licence-evidence: https://github.com/medplum/medplum/blob/d1ea67371d376d46c832e9573a3297500ef50759/LICENSE.txt
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form questionnaire version = "1.0", title = "Patient Intake Questionnaire" {
   text {

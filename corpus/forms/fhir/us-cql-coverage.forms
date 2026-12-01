@@ -1,6 +1,10 @@
 // title: Example Patient and Coverage Questionnaire
 // source: http://hl7.org/fhir/us/cql/Questionnaire/ExamplePatientAndCoverageQuestionnaire
 // converted-from: FHIR Questionnaire (active)
+// licence: CC0-1.0
+// copyright: HL7 International
+// licence-evidence: https://github.com/HL7/us-cql-ig/blob/ef8ce5f58a53d284c96f813ac4a2dccd6771ba0a/input/pagecontent/license.md
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form ExamplePatientAndCoverageQuestionnaire version = "1.0", title = "Example Patient and Coverage Questionnaire" {
   text {

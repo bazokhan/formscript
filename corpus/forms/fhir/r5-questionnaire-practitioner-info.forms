@@ -1,6 +1,10 @@
 // title: Untitled questionnaire
 // source: https://hl7.org/fhir/R4/questionnaire-examples.html
 // converted-from: FHIR Questionnaire (draft)
+// licence: CC0-1.0
+// copyright: HL7 International
+// licence-evidence: https://hl7.org/fhir/R4/license.html
+// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form example_practitioner_info version = "1.0", title = "Untitled questionnaire" {
   text {

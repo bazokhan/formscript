@@ -2,6 +2,8 @@
   "name": "@formscript/workspace",
   "private": true,
   "version": "0.0.0",
+  "license": "AGPL-3.0-only",
+  "author": "Mohamed Elbaz",
   "type": "module",
   "description": "FormScript reference implementation — a packages monorepo built from the FormScript Language Specification.",
   "workspaces": [
