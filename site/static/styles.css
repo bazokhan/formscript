@@ -1750,3 +1750,19 @@ blockquote {
   }
   .compare-table td:first-child::before { color: var(--brand); }
 }
+
+/* ---------- folded sections (FORM-30) ---------- */
+.fold { border-top: 1px solid var(--border, rgba(127,127,127,.25)); margin: 0; }
+.fold:last-of-type { border-bottom: 1px solid var(--border, rgba(127,127,127,.25)); }
+.fold > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 0.6rem; padding: 0.25rem 0; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: ""; flex: none; width: 0.55rem; height: 0.55rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform 0.15s; opacity: 0.6; }
+.fold[open] > summary::before { transform: rotate(45deg); }
+.fold > summary h2 { margin: 0.6rem 0; flex: 1; }
+.fold > summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.fold-body { padding-bottom: 1.2rem; }
+.fold-controls { display: flex; gap: 0.6rem; justify-content: flex-end; margin: 1.5rem 0 0.5rem; font-size: 0.85rem; }
+.fold-all { background: none; border: 1px solid var(--border, rgba(127,127,127,.35)); border-radius: 6px; padding: 0.25rem 0.7rem; color: inherit; cursor: pointer; font: inherit; }
+.fold-all:hover { border-color: var(--brand); color: var(--brand); }
+@media print { .fold-controls { display: none; } }
+.fold > summary h2 { border-bottom: 0; padding-bottom: 0; font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.6rem); }

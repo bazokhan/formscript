@@ -308,6 +308,37 @@ ${link(page.next, 'next', 'Next')}
 </nav>`;
 }
 
+
+const DISCLOSURE_MIN_WORDS = 800;
+const ALWAYS_OPEN = new Set(['/guide/getting-started/', '/guide/tutorial/', '/guide/examples/', '/playground/']);
+
+/**
+ * Long pages put their first sections in view and fold the rest.
+ *
+ * Every section stays in the page: each `<h2>` and what follows it up to the next `<h2>`
+ * becomes a native `<details>` block, so find-in-page, print and screen readers reach it
+ * all. Reference pages open only the first section; guide pages open the first two.
+ */
+export function discloseSections(html: string, slug: string): string {
+  if (ALWAYS_OPEN.has(slug)) return html;
+  const words = html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+  if (words < DISCLOSURE_MIN_WORDS) return html;
+  const parts = html.split(/(?=<h2 id=")/);
+  if (parts.length < 3) return html;
+  const openCount = slug.startsWith('/reference/') ? 1 : 2;
+  const head = parts[0] ?? '';
+  const sections = parts.slice(1).map((part, index) => {
+    const heading = /^<h2 id="([^"]+)"[\s\S]*?<\/h2>/.exec(part);
+    if (heading === null) return part;
+    const rest = part.slice(heading[0].length);
+    const open = index < openCount ? ' open' : '';
+    return `<details class="fold" id="fold-${heading[1] ?? ''}"${open}><summary>${heading[0]}</summary><div class="fold-body">${rest}</div></details>\n`;
+  });
+  const controls =
+    '<p class="fold-controls"><button type="button" class="fold-all" data-fold="open">Expand all sections</button> <button type="button" class="fold-all" data-fold="close">Collapse all sections</button></p>\n';
+  return head + controls + sections.join('');
+}
+
 export function layout(page: Page, canonicalOrigin: string): string {
   const canonical = `${canonicalOrigin}${page.slug}`;
   const description =
@@ -342,7 +373,7 @@ export function layout(page: Page, canonicalOrigin: string): string {
     ? `<div class="docs-layout">
 ${sidebar}
 <div class="docs-main">
-${page.html}
+${discloseSections(page.html, page.slug)}
 ${courseNavHtml(page)}
 </div>
 ${toc}

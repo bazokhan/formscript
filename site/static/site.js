@@ -259,3 +259,44 @@ if (playground && !document.querySelector('script[src="/assets/playground-boot.j
     }
   });
 }
+
+/* ---------- folded sections on long pages ---------- */
+
+function openFoldFor(target) {
+  for (let node = target; node; node = node.parentElement) {
+    if (node.tagName === 'DETAILS' && node.classList.contains('fold')) node.open = true;
+  }
+}
+
+function openFoldForHash() {
+  const id = decodeURIComponent(window.location.hash.slice(1));
+  if (!id) return;
+  const target = document.getElementById(id);
+  if (target) {
+    openFoldFor(target);
+    target.scrollIntoView();
+  }
+}
+
+if (document.querySelector('details.fold')) {
+  openFoldForHash();
+  window.addEventListener('hashchange', openFoldForHash);
+  document.querySelectorAll('.fold-all').forEach((button) => {
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('data-fold') === 'open';
+      document.querySelectorAll('details.fold').forEach((item) => {
+        item.open = open;
+      });
+    });
+  });
+  const restore = [];
+  window.addEventListener('beforeprint', () => {
+    document.querySelectorAll('details.fold:not([open])').forEach((item) => {
+      item.open = true;
+      restore.push(item);
+    });
+  });
+  window.addEventListener('afterprint', () => {
+    while (restore.length > 0) restore.pop().open = false;
+  });
+}
