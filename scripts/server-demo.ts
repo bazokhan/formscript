@@ -37,7 +37,7 @@ const STYLE = `
   .fs-error { color: #c02626; font-weight: 600; margin: 0.25rem 0 0; }
   .fs-summary { border: 2px solid #c02626; border-radius: 10px; padding: 0.8rem 1rem; margin: 0 0 1.2rem; }
   .fs-summary-title { margin: 0 0 0.4rem; font-size: 1.05rem; }
-  .fs-submit { font: inherit; font-weight: 650; padding: 0.55rem 1.1rem; border-radius: 7px; border: 0; background: #4338ca; color: #fff; cursor: pointer; }
+  .fs-submit { font: inherit; font-weight: 650; padding: 0.55rem 1.1rem; border-radius: 7px; border: 0; background: #1f5d45; color: #fff; cursor: pointer; }
   pre { background: #111827; color: #d7e0ec; padding: 0.9rem; border-radius: 10px; overflow: auto; }
   @media (prefers-color-scheme: dark) {
     body { background: #0a0e18; color: #e9eef7; }

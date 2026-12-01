@@ -1,3 +1,5 @@
+import { FACE_SPRITE, face, faceForSlug } from './site-faces.js';
+
 export type PageGroup = 'product' | 'guide' | 'reference' | 'packages' | 'tutorial';
 
 /** A link to another page of a course. */
@@ -340,6 +342,14 @@ export function discloseSections(html: string, slug: string): string {
   return head + controls + sections.join('');
 }
 
+const GROUP_LABEL: Readonly<Record<PageGroup, string>> = {
+  product: 'FormScript',
+  guide: 'Guide',
+  reference: 'Reference',
+  packages: 'Packages',
+  tutorial: 'Tutorial',
+};
+
 export function layout(page: Page, canonicalOrigin: string): string {
   const canonical = `${canonicalOrigin}${page.slug}`;
   const description =
@@ -374,6 +384,7 @@ export function layout(page: Page, canonicalOrigin: string): string {
     ? `<div class="docs-layout">
 ${sidebar}
 <div class="docs-main">
+<p class="page-eyebrow">${face(faceForSlug(page.slug), 'face page-face')}<span>${GROUP_LABEL[page.group]}</span></p>
 ${discloseSections(page.html, page.slug)}
 ${courseNavHtml(page)}
 </div>
@@ -410,13 +421,14 @@ ${page.html}
 ${themeBootstrapHtml()}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,650;1,7..72,500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/styles.css">
 ${jsonLd(canonicalOrigin)}
 ${analyticsHtml()}
 <script type="module" src="/assets/site.js"></script>
 </head>
 <body class="${shellClass}">
+${FACE_SPRITE}
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
 <a class="brand" href="/"><span class="mark">FS</span> FormScript</a>

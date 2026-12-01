@@ -34,6 +34,7 @@ import {
   type Example,
 } from './site-data.js';
 import { renderRows, renderTable } from './site-render.js';
+import { face, faceForCampaign } from './site-faces.js';
 import {
   layout,
   type Page,
@@ -498,7 +499,7 @@ function campaignFor(slug: string): Campaign {
     title: slug,
     kicker: 'FormScript',
     text: '',
-    accent: '#4f46e5',
+    accent: '#1f5d45',
     claims: [],
   };
 }
@@ -682,17 +683,10 @@ function renderServerForm(): string {
 }
 
 function productHome(): Page {
-  const heroSource = highlightForms(
-    readFileSync(join(SITE, 'examples', 'loan-application.forms'), 'utf8')
-      .split(/\r?\n/)
-      .filter((line) => !line.trimStart().startsWith('//'))
-      .slice(0, 24)
-      .join('\n'),
-  );
-
   const painCards = CAMPAIGNS.slice(0, 6)
     .map(
       (campaign) => `<a class="pain-card" href="${campaign.href}" style="--pain: ${campaign.accent}">
+${face(faceForCampaign(campaign.slug), 'face pain-face')}
 <span class="pain-kicker">${escapeHtml(campaign.kicker)}</span>
 <span class="pain-title">${escapeHtml(campaign.title)}</span>
 <p class="pain-text">${escapeHtml(campaign.text)}</p>
@@ -701,40 +695,37 @@ function productHome(): Page {
     )
     .join('\n');
 
-  const html = `<section class="band band-hero">
+  const chapter = (id: string, num: string, label: string, body: string): string => `<section class="chapter" id="${id}">
+<div class="wrap chapter-grid">
+<div class="chapter-label"><span class="chapter-num">${num}</span><span class="chapter-name">${label}</span></div>
+<div class="chapter-body">
+${body}
+</div>
+</div>
+</section>`;
+
+  const html = `<section class="band band-hero hero-chapters">
 <div class="wrap">
-<div class="hero-grid">
 <div class="hero-copy">
 <p class="hero-kicker">Specification 1.0 · for regulated forms</p>
-<h1>The rules belong to the form, not to the screen.</h1>
-<p class="lede">A regulated form has one data model and several presentations: web, phone, API, PDF, email.
-In practice they drift. FormScript puts the rule in one document, so every conforming runtime returns
-the same values, the same validity, the same error codes and the same output.</p>
+<h1>Write the rule once.</h1>
+<p class="lede">Every screen and every server gives the same answer.</p>
 <div class="cta">
   <a class="button" href="/playground/">Open the playground</a>
   <a class="button ghost" href="/docs/">Read the docs</a>
 </div>
-</div>
-<div class="hero-panel">
-<div class="hero-panel-head">
-<span class="hero-dots"><span></span><span></span><span></span></span>
-<p class="hero-panel-title">loan_application.forms</p>
-</div>
-<div class="code-block">
-<pre tabindex="0"><code class="hljs language-forms">${heroSource}</code></pre>
-</div>
-<div class="hero-panel-foot">
-<span><b>One file</b></span>
-<span><b>Reviewed</b> like code</span>
-<span><b>Runs</b> on every platform</span>
-</div>
-</div>
+<p class="hero-line"><span><b>One file</b></span> <span><b>Reviewed</b> like code</span> <span><b>Runs</b> on every platform</span></p>
 </div>
 </div>
 </section>
 
-<section class="band band-facts band-facts-top">
-<div class="wrap">
+${chapter(
+    'idea',
+    '01',
+    'The idea',
+    `<p class="idea-lede">A regulated form has one data model and several presentations: web, phone, API, PDF, email.
+In practice they drift. FormScript puts the rule in one document, so every conforming runtime returns
+the same values, the same validity, the same error codes and the same output.</p>
 <div class="facts-row">
   <div><strong>One rule</strong><span>not four copies of it</span></div>
   <div><strong>Same answer</strong><span>on web, mobile and API</span></div>
@@ -743,13 +734,14 @@ the same values, the same validity, the same error codes and the same output.</p
   <div><strong>Accessible</strong><span>checked by construction</span></div>
 </div>
 <p class="facts-sentence">Every claim on this page is checked by a command you can run — see the
-<a href="/reference/corpus/">corpus</a> and the <a href="/reference/conformance/">conformance report</a>.</p>
-</div>
-</section>
+<a href="/reference/corpus/">corpus</a> and the <a href="/reference/conformance/">conformance report</a>.</p>`,
+  )}
 
-<section class="band band-proof" id="proof">
-<div class="wrap wrap-wide">
-<h2>One document. Watch the guarantor leave.</h2>
+<section class="chapter chapter-proof" id="proof">
+<div class="wrap chapter-grid">
+<div class="chapter-label"><span class="chapter-num">02</span><span class="chapter-name">See it</span></div>
+<div class="chapter-body">
+<h2>Change one number. Watch the form react.</h2>
 <p class="band-lead">Change the income. The live form, the output JSON, and a second evaluation of the same engine move together.</p>
 <div class="proof-grid" id="home-proof">
   <div class="pane pane-dark"><h3>Document</h3><div class="body"><pre class="proof-source" id="proof-source" tabindex="0"></pre></div></div>
@@ -758,39 +750,36 @@ the same values, the same validity, the same error codes and the same output.</p
 </div>
 <p class="band-foot">Second execution: the same TypeScript engine. The independent runtime is the Kotlin one — level 4 is claimed.</p>
 </div>
+</div>
 </section>
 
-<section class="band band-split">
-<div class="wrap">
-<h2>What FormScript gives the team</h2>
-<p class="band-lede">Three things stop being duplicated the moment the rule lives in the document.</p>
-<div class="feature-grid">
+${chapter(
+    'gives',
+    '03',
+    'What you get',
+    `<div class="feature-grid">
 <article class="feature-card">
-<span class="feature-icon" aria-hidden="true">§</span>
-<h3>The rule is the document</h3>
+${face('tiqni', 'face feature-face')}
+<h3>The rule is a file</h3>
 <p>Validation, applicability, derived values, locale and accessibility live in one file that diffs in review and can be read by legal.</p>
 <span class="feature-meta">Spec-7 → Spec-13</span>
 </article>
 <article class="feature-card">
-<span class="feature-icon" aria-hidden="true">⇄</span>
-<h3>Two runtimes, one answer</h3>
+${face('mawthuq', 'face feature-face')}
+<h3>Same answer, everywhere</h3>
 <p>The browser and the server evaluate the same document. Same values, same validity, same error codes — so a disagreement is a bug, not a design.</p>
 <span class="feature-meta">Spec-15.1</span>
 </article>
 <article class="feature-card">
-<span class="feature-icon" aria-hidden="true">⚑</span>
-<h3>Errors that mean something</h3>
+${face('daqiq', 'face feature-face')}
+<h3>Errors you can act on</h3>
 <p>Stable diagnostic codes, a fixed catalogue, typed values with honest absence, and decimal arithmetic that does not drift by a cent.</p>
 <span class="feature-meta">Spec-10 · Spec-14</span>
 </article>
 </div>
-</div>
-</section>
-
-<section class="band band-split band-steps">
-<div class="wrap">
+<p class="band-lede">Three things stop being duplicated the moment the rule lives in the document.</p>
 <details class="home-fold">
-<summary><h2>How it fits in</h2></summary>
+<summary>${face('sahl', 'face fold-face')}<h2>How it fits in</h2></summary>
 <p class="band-lede">Three steps from a blank repository to a form two runtimes agree on.</p>
 <div class="steps">
 <article class="step">
@@ -806,27 +795,27 @@ the same values, the same validity, the same error codes and the same output.</p
 <p>The conformance suite runs the document against every normative statement and reports the level it reaches.</p>
 </article>
 </div>
-</details>
-</div>
-</section>
+</details>`,
+  )}
 
-<section class="band band-pains" id="problems">
-<div class="wrap">
-<h2>Start from a problem you already have</h2>
+${chapter(
+    'problems',
+    '04',
+    'Your problem',
+    `<h2>Start with your problem</h2>
 <p class="band-lead">Every page below starts with a failure you already know, then shows the promise and the boundary.</p>
 <div class="pain-grid">
 ${painCards}
 </div>
 <div class="cta">
   <a class="button ghost" href="/why/">All eleven problems</a>
-</div>
-</div>
-</section>
+</div>`,
+  )}
 
 <section class="band">
 <div class="wrap">
 <div class="cta-band">
-<h2>Run the real engine in your browser</h2>
+<h2>Try it in your browser</h2>
 <p>The playground is the same lexer, parser, analyser and engine the conformance suite runs — with a live form beside it.</p>
 <div class="cta">
   <a class="button" href="/playground/">Open the playground</a>
@@ -939,6 +928,7 @@ function readProductPages(): Page[] {
 <div class="wrap">
 <div class="hero-grid">
 <div class="hero-copy">
+${face(faceForCampaign(name), 'face mk-face')}
 <p class="mk-kicker">${escapeHtml(front.kicker ?? campaign.kicker)}</p>
 <h1>${escapeHtml(title)}</h1>
 <p class="mk-lede">${renderInline(lede)}</p>
@@ -995,6 +985,7 @@ ${next}
 function painsIndex(): Page {
   const cards = CAMPAIGNS.map(
     (campaign) => `<a class="pain-card" href="${campaign.href}" style="--pain: ${campaign.accent}">
+${face(faceForCampaign(campaign.slug), 'face pain-face')}
 <span class="pain-kicker">${escapeHtml(campaign.kicker)}</span>
 <span class="pain-title">${escapeHtml(campaign.title)}</span>
 <p class="pain-text">${escapeHtml(campaign.text)}</p>

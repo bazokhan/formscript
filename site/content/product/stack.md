@@ -3,7 +3,7 @@ title: Stop maintaining the form stack — one FormScript document
 description: One document instead of a client schema, a server schema, show/hide code, calculated hooks and a private label file. Your UI stack stays exactly as it is.
 ---
 
-# Stop maintaining the form stack
+# Fewer moving parts
 
 What a team can stop *duplicating* once both sides run a conforming runtime:
 
