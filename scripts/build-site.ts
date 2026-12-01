@@ -218,7 +218,7 @@ function renderInline(markdown: string): string {
 function wrapTables(html: string): string {
   return html.replace(
     /<table(\s[^>]*)?>([\s\S]*?)<\/table>/g,
-    '<div class="table-scroll"><table$1>$2</table></div>',
+    '<div class="table-scroll" tabindex="0"><table$1>$2</table></div>',
   );
 }
 
