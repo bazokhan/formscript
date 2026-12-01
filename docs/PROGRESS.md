@@ -468,7 +468,7 @@ and a `group` — the first adds no data level, the second does.
 
 - The site is **not yet deployed**. `Dockerfile` and `deploy/nginx.conf` are
   ready and the canonical URL is `https://formscript.trugraph.io`, but the
-  Coolify instance needs an API token or SSH access to create the service.
+  hosting platform needs an API token or SSH access to create the service.
 - The examples gallery is static. Each example links into the playground, but
   the gallery itself does not execute.
 - The §18.2 runner's strictness, and the engine's `action` and `source`
@@ -496,7 +496,7 @@ two lexical declarations in a lexer switch case, and a `this`-aliasing in
 `Decimal.pow` that is now a named static helper. All fifteen are fixed and the
 gate runs in `verify:all`.
 
-**The site is deployed.** Coolify holds the application *FormScript
+**The site is deployed.** The hosting platform holds the application *FormScript
 Documentation* in the project *Websites* on the server the deployment server, built from
 this repository's `master` branch by the GitHub App installation, behind the
 server's Traefik proxy. The proxy already holds the router for
@@ -531,7 +531,7 @@ and every example must appear on the examples page. It runs as part of
 | Conformance suite | `npm run conformance` | 101 passed, 0 failed |
 | Container image | `docker build .` | builds; 28 pages; bundle gate passes inside the image |
 | The image, locally | a browser | playground executes the demo form; `money` yields `subtotal 59.97` |
-| Deployment | Coolify | application `running:healthy`; container healthy |
+| Deployment | hosting platform | application `running:healthy`; container healthy |
 | The deployed site | every URL in `sitemap.xml` | 28 / 28 returned 200 |
 | The deployed playground | a browser | `No diagnostics. The document is clean.` and `{"name":"Ada","age":"36","greeting":"Hello, Ada"}` |
 | TLS | the proxy | Let's Encrypt certificate; HTTP → HTTPS 302 |
@@ -542,8 +542,8 @@ The playground's output on the deployed site is byte for byte the output of
 ### Open obligations carried into Cycle 6
 
 - ~~`formscript.trugraph.io` does not resolve yet.~~ **Resolved.** The zone is
-  served by Namecheap; the API key in `acme.sh` on the DNS host is rejected
-  (`1011102`), so the record was added in the Namecheap dashboard instead — an
+  served by a registrar whose API refused the automated change, so the record
+  was added in its dashboard instead — an
   `A` record for `formscript` pointing at `<server IP>`. The authoritative
   nameserver and the public resolvers answer it, the proxy issued the
   certificate, and every page of the site is served over TLS at the canonical
@@ -2883,7 +2883,7 @@ moved.
 
 **The site had been serving a build from eight cycles ago, and nothing had said so.**
 
-The deployment of `bazokhan/formscript` to Coolify failed on every push from
+The deployment of `bazokhan/formscript` to the hosting platform failed on every push from
 2026-10-25 23:25 UTC to 2026-10-26 08:24 UTC: twenty-three deployments in a
 row, all of them red. The container was healthy, the router held the host, the
 certificate was valid, and every URL returned 200 — and none of it was the
@@ -2954,7 +2954,7 @@ from now on:
 | The image, built here | `docker build -t formscript-site:local .` | builds; the site inside it passes every check |
 | The image, served | a container on port 8099 | 200; the pin reads r27, spec `4a145f7a…`, manifest `4f37aefc…` |
 | CI | run 40302753009 | 5 jobs, all successful — including the new image job |
-| The deployment | Coolify, deployment 872 for `806706a` | `finished` — the first success since deployment 827 (`d099364`) |
+| The deployment | Hosting platform, deployment for `806706a` | `finished` — the first success since the failures above |
 | The deployed site | every URL in the sitemap | 69 / 69 returned 200 |
 | The deployed pin | `https://formscript.trugraph.io/reference/runtimes/` | r27, spec `4a145f7a…`, manifest `4f37aefc…` |
 | The published counts | `npm run docs` | 120 checks passed, and the numbers it compares are the tools' own |

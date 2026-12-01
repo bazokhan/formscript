@@ -212,7 +212,7 @@ it checks; the second catches the pair nobody named.
 
 The image is `Dockerfile` (node builds the site, nginx serves it) and
 `deploy/nginx.conf` (clean URLs, gzip, security headers). The site runs on
-Coolify — project *Websites*, the deployment server — and the canonical host
+A self-hosted platform — the deployment server — and the canonical host
 `formscript.trugraph.io` is served by the same container through the server's
 Traefik proxy, which terminates TLS.
 

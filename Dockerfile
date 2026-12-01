@@ -30,6 +30,10 @@ COPY FormScript-Language-Specification.md ./
 # The packages resolve each other through their built entry points, so the
 # workspace has to be compiled before the site tooling imports it.
 RUN npm run build
+# Optional: set both to include an analytics script in the built site (off by default).
+ARG FORMSCRIPT_ANALYTICS_SCRIPT_URL
+ARG FORMSCRIPT_ANALYTICS_WEBSITE_ID
+ENV FORMSCRIPT_ANALYTICS_SCRIPT_URL=$FORMSCRIPT_ANALYTICS_SCRIPT_URL FORMSCRIPT_ANALYTICS_WEBSITE_ID=$FORMSCRIPT_ANALYTICS_WEBSITE_ID
 RUN npm run build:site
 
 FROM nginx:1.27-alpine AS runtime
