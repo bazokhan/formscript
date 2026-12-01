@@ -233,6 +233,20 @@ export function searchDialogHtml(): string {
  * operating system decides. Running it inline keeps the page from flashing
  * the wrong theme while the stylesheet loads.
  */
+/**
+ * The analytics script, when the person building the site asks for one.
+ *
+ * It is off unless both FORMSCRIPT_ANALYTICS_SCRIPT_URL (an https URL) and
+ * FORMSCRIPT_ANALYTICS_WEBSITE_ID are set when the site is built, so a copy of
+ * this repository never reports to anyone else's analytics.
+ */
+export function analyticsHtml(env: Readonly<Record<string, string | undefined>> = process.env): string {
+  const src = env.FORMSCRIPT_ANALYTICS_SCRIPT_URL ?? '';
+  const id = env.FORMSCRIPT_ANALYTICS_WEBSITE_ID ?? '';
+  if (!/^https:\/\/[^\s"'<>]+$/.test(src) || !/^[A-Za-z0-9-]{1,64}$/.test(id)) return '';
+  return `<script defer src="${src}" data-website-id="${id}"></script>`;
+}
+
 function themeBootstrapHtml(): string {
   return `<script>
 (function () {
@@ -359,7 +373,7 @@ ${themeBootstrapHtml()}
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,650;1,7..72,500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/styles.css">
 ${jsonLd(canonicalOrigin)}
-<script defer src="https://analytics.example.com/script.js" data-website-id="<analytics-website-id>"></script>
+${analyticsHtml()}
 <script type="module" src="/assets/site.js"></script>
 </head>
 <body class="${shellClass}">
