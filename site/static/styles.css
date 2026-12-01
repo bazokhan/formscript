@@ -1766,3 +1766,13 @@ blockquote {
 .fold-all:hover { border-color: var(--brand); color: var(--brand); }
 @media print { .fold-controls { display: none; } }
 .fold > summary h2 { border-bottom: 0; padding-bottom: 0; font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.6rem); }
+/* ---------- home hierarchy (FORM-31) ---------- */
+.band-facts-top { padding-block: 1.25rem; border-block: 1px solid var(--border, rgba(127,127,127,.2)); }
+.band-facts-top .facts-sentence { margin-top: 0.75rem; }
+.home-fold > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 0.6rem; }
+.home-fold > summary::-webkit-details-marker { display: none; }
+.home-fold > summary::before { content: ""; flex: none; width: 0.55rem; height: 0.55rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform 0.15s; opacity: 0.6; }
+.home-fold[open] > summary::before { transform: rotate(45deg); }
+.home-fold > summary h2 { margin: 0; }
+.home-fold > summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.home-fold[open] > summary { margin-bottom: 1rem; }

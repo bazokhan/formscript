@@ -733,6 +733,20 @@ the same values, the same validity, the same error codes and the same output.</p
 </div>
 </section>
 
+<section class="band band-facts band-facts-top">
+<div class="wrap">
+<div class="facts-row">
+  <div><strong>One rule</strong><span>not four copies of it</span></div>
+  <div><strong>Same answer</strong><span>on web, mobile and API</span></div>
+  <div><strong>Auditable</strong><span>the rule is readable text</span></div>
+  <div><strong>Exact money</strong><span>decimal, never floating point</span></div>
+  <div><strong>Accessible</strong><span>checked by construction</span></div>
+</div>
+<p class="facts-sentence">Every claim on this page is checked by a command you can run — see the
+<a href="/reference/corpus/">corpus</a> and the <a href="/reference/conformance/">conformance report</a>.</p>
+</div>
+</section>
+
 <section class="band band-proof" id="proof">
 <div class="wrap wrap-wide">
 <h2>One document. Watch the guarantor leave.</h2>
@@ -773,9 +787,10 @@ the same values, the same validity, the same error codes and the same output.</p
 </div>
 </section>
 
-<section class="band band-split">
+<section class="band band-split band-steps">
 <div class="wrap">
-<h2>How it fits in</h2>
+<details class="home-fold">
+<summary><h2>How it fits in</h2></summary>
 <p class="band-lede">Three steps from a blank repository to a form two runtimes agree on.</p>
 <div class="steps">
 <article class="step">
@@ -791,20 +806,7 @@ the same values, the same validity, the same error codes and the same output.</p
 <p>The conformance suite runs the document against every normative statement and reports the level it reaches.</p>
 </article>
 </div>
-</div>
-</section>
-
-<section class="band band-facts">
-<div class="wrap">
-<div class="facts-row">
-  <div><strong>One rule</strong><span>not four copies of it</span></div>
-  <div><strong>Same answer</strong><span>on web, mobile and API</span></div>
-  <div><strong>Auditable</strong><span>the rule is readable text</span></div>
-  <div><strong>Exact money</strong><span>decimal, never floating point</span></div>
-  <div><strong>Accessible</strong><span>checked by construction</span></div>
-</div>
-<p class="facts-sentence">Every claim on this page is checked by a command you can run — see the
-<a href="/reference/corpus/">corpus</a> and the <a href="/reference/conformance/">conformance report</a>.</p>
+</details>
 </div>
 </section>
 
