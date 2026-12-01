@@ -1776,3 +1776,26 @@ blockquote {
 .home-fold > summary h2 { margin: 0; }
 .home-fold > summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .home-fold[open] > summary { margin-bottom: 1rem; }
+
+/* ---------- visual refresh (FORM-32): space, rhythm and softer edges; colours unchanged ---------- */
+.docs-main p, .docs-main li { line-height: 1.72; }
+.docs-main > h1 { margin-bottom: 1rem; }
+.docs-main > h1 + p { font-size: 1.12rem; color: var(--text-soft); max-width: 62ch; }
+.docs-main h3 { margin-top: 2rem; }
+.docs-main p, .docs-main ul, .docs-main ol { margin-block: 0 1.1rem; }
+.docs-main table { border-radius: 10px; overflow: hidden; }
+.docs-main pre { border-radius: 10px; }
+.docs-main blockquote { border-radius: 0 10px 10px 0; padding: 0.9rem 1.2rem; }
+.band { padding: 5.4rem 0; }
+.band-facts-top { padding-block: 1.5rem; }
+.feature-card, .step, .pain-card { border-radius: 14px; box-shadow: var(--shadow-sm); transition: box-shadow 0.15s, transform 0.15s; }
+.pain-card:hover, .feature-card:hover { box-shadow: 0 6px 20px rgb(16 24 40 / 10%); transform: translateY(-2px); }
+.docs-toc { font-size: 0.86rem; }
+.docs-toc li { margin-block: 0.15rem; }
+.fold { border-top-color: var(--border); }
+.fold-body > :first-child { margin-top: 0; }
+.fold > summary:hover h2 { color: var(--brand); }
+@media (prefers-reduced-motion: reduce) {
+  .feature-card, .step, .pain-card { transition: none; }
+  .pain-card:hover, .feature-card:hover { transform: none; }
+}

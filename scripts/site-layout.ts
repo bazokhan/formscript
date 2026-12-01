@@ -450,7 +450,7 @@ export function tocFromHtml(html: string): string {
       const level = match[1] ?? '2';
       const id = match[2] ?? '';
       const text = (match[3] ?? '').replace(/<[^>]+>/g, '').trim();
-      return `<li class="toc-h${level}"><a href="#${id}">${escapeHtml(text)}</a></li>`;
+      return `<li class="toc-h${level}"><a href="#${id}">${text}</a></li>`;
     })
     .join('\n');
   return `<p class="toc-title">On this page</p><ul>${items}</ul>`;
