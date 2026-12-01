@@ -331,8 +331,9 @@ export function discloseSections(html: string, slug: string): string {
     const heading = /^<h2 id="([^"]+)"[\s\S]*?<\/h2>/.exec(part);
     if (heading === null) return part;
     const rest = part.slice(heading[0].length);
+    const plainHeading = heading[0].replace(/<a class="anchor"[^>]*>([\s\S]*?)<\/a>/, '$1');
     const open = index < openCount ? ' open' : '';
-    return `<details class="fold" id="fold-${heading[1] ?? ''}"${open}><summary>${heading[0]}</summary><div class="fold-body">${rest}</div></details>\n`;
+    return `<details class="fold" id="fold-${heading[1] ?? ''}"${open}><summary>${plainHeading}</summary><div class="fold-body">${rest}</div></details>\n`;
   });
   const controls =
     '<p class="fold-controls"><button type="button" class="fold-all" data-fold="open">Expand all sections</button> <button type="button" class="fold-all" data-fold="close">Collapse all sections</button></p>\n';
