@@ -44,6 +44,7 @@
     "corpus:xfetch": "tsx scripts/corpus/fetch-xforms.ts",
     "corpus:xconvert": "tsx scripts/corpus/convert-xforms.ts",
     "corpus:xreport": "tsx scripts/corpus/report-xforms.ts",
+    "corpus:scenarios": "tsx scripts/corpus/publish-scenarios.ts",
     "corpus:fixtures": "tsx scripts/corpus/publish-fixtures.ts",
     "measure:composition": "tsx scripts/measure-composition.ts",
     "corpus:x": "npm run corpus:xfetch && npm run corpus:xconvert && npm run corpus:xreport",

@@ -1,0 +1,71 @@
+// title: Warnings next to errors, across the kinds of constraint
+// source: written for the cross-runtime scenarios
+//
+// A constraint with the `warn` prefix is reported and does not invalidate the
+// field or block submission (Spec-10.13, Spec-10.18). This form puts warnings
+// next to errors, on several kinds of constraint, inside a repeat, and behind a
+// `when`, so the two runtimes are compared on the path the corpus never takes.
+
+form warn_matrix version = "1.0", title = "Warnings next to errors" {
+  field income {
+    type = number
+    validate {
+      min = 0
+      warn max = 250_000
+    }
+  }
+  field handle {
+    type = string
+    validate {
+      warn minLength = 5
+      maxLength = 10
+    }
+  }
+  field mail {
+    type = string
+    validate {
+      warn email
+    }
+  }
+  field score {
+    type = integer
+    validate {
+      warn in = [1, 2, 3]
+    }
+  }
+  field note {
+    type = string
+    validate {
+      warn required
+    }
+  }
+  field strict_flag {
+    type = boolean
+  }
+  field guarded {
+    type = number
+    validate {
+      warn max = 10 when strict_flag == true
+    }
+  }
+  group items {
+    repeat line {
+      field amount {
+        type = number
+        validate {
+          warn max = 100
+        }
+      }
+    }
+  }
+  output {
+    income: number
+    handle: string
+    mail: string
+    score: integer
+    note: string
+    strict_flag: boolean
+    guarded: number
+    items.line: array
+  }
+}

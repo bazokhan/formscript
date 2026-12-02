@@ -1,0 +1,49 @@
+// title: Choice sets that come from sources, in several states
+// source: written for the cross-runtime scenarios
+//
+// The choice set of a field that declares `optionsFrom` is what its source
+// yielded, and the host resolves the source (Spec-4.26, Spec-10.30). Two
+// sources, one field inside a repeat, and a field that depends on another.
+
+form source_matrix version = "1.0", title = "Choice sets from sources" {
+  source countries {
+    url   = "https://example.org/countries"
+    cache = "1h"
+    type  = array of object { value: string, label: string }
+  }
+  source cities {
+    url   = "https://example.org/cities"
+    cache = "1h"
+    type  = array of object { value: string, label: string }
+  }
+
+  field country {
+    type = string
+    optionsFrom = countries
+  }
+  field city {
+    type = string
+    optionsFrom = cities
+    validate {
+      required
+    }
+  }
+  group trips {
+    repeat trip {
+      field destination {
+        type = string
+        optionsFrom = countries
+      }
+    }
+  }
+  field summary {
+    type = string
+    value = country ?? "none"
+  }
+  output {
+    country: string
+    city: string
+    summary: string
+    trips.trip: array
+  }
+}
