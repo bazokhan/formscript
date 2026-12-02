@@ -22,17 +22,17 @@ export const FACE_SPRITE = `<svg xmlns="http://www.w3.org/2000/svg" width="0" he
  <rect x="50" y="80" width="20" height="16" rx="6" fill="#d9a673"/>
  <ellipse cx="60" cy="58" rx="32" ry="34" fill="#e8b98a"/>
  <ellipse cx="28.500" cy="62" rx="4.500" ry="7" fill="#e8b98a"/><ellipse cx="91.500" cy="62" rx="4.500" ry="7" fill="#e8b98a"/>
- <path d="M26 48C26 18 94 18 94 48z" fill="#1f5d45"/>
- <path d="M24 48h72a2 2 0 0 1 0 5H30c-8 0-14-3-6-5z" fill="#174a37"/>
- <path d="M96 49c10 0 17 2 17 5s-8 4-17 3z" fill="#174a37"/>
+ <path d="M26 48C26 18 94 18 94 48z" fill="#2f6f78"/>
+ <path d="M24 48h72a2 2 0 0 1 0 5H30c-8 0-14-3-6-5z" fill="#235a62"/>
+ <path d="M96 49c10 0 17 2 17 5s-8 4-17 3z" fill="#235a62"/>
  <circle cx="60" cy="31" r="3" fill="#e0a030"/>
  <circle cx="47" cy="64" r="3.600" fill="#1f2a24"/><circle cx="73" cy="64" r="3.600" fill="#1f2a24"/>
  <path d="M44 76c4 9 28 9 32 0z" fill="#1f2a24"/><path d="M50 79c6 4 14 4 20 0c-4-2-16-2-20 0z" fill="#e58a7b"/>
  <circle cx="39" cy="73" r="5" fill="#e58a7b" opacity=".45"/><circle cx="81" cy="73" r="5" fill="#e58a7b" opacity=".45"/>
 </symbol>
 <symbol id="tiqni" viewBox="0 0 120 120">
- <path d="M14 120C14 98 34 91 60 91s46 7 46 29z" fill="#2f6b4f"/>
- <path d="M44 100h12v-3H44zM44 106h20v-3H44z" fill="#cfe5d8"/>
+ <path d="M14 120C14 98 34 91 60 91s46 7 46 29z" fill="#3a4756"/>
+ <path d="M44 100h12v-3H44zM44 106h20v-3H44z" fill="#c9d3de"/>
  <rect x="50" y="80" width="20" height="16" rx="6" fill="#b17a55"/>
  <ellipse cx="60" cy="58" rx="32" ry="34" fill="#c58b64"/>
  <ellipse cx="28.500" cy="62" rx="4.500" ry="7" fill="#c58b64"/><ellipse cx="91.500" cy="62" rx="4.500" ry="7" fill="#c58b64"/>
@@ -50,15 +50,15 @@ export const FACE_SPRITE = `<svg xmlns="http://www.w3.org/2000/svg" width="0" he
  <ellipse cx="60" cy="58" rx="32" ry="34" fill="#f0c9a0"/>
  <ellipse cx="28.500" cy="62" rx="4.500" ry="7" fill="#f0c9a0"/><ellipse cx="91.500" cy="62" rx="4.500" ry="7" fill="#f0c9a0"/>
  <path d="M28 40C34 20 86 20 92 40z" fill="#6b4a2f"/>
- <path d="M24 42h72c4 0 4 9 0 9H24c-4 0-4-9 0-9z" fill="#2d7d5a" fill-opacity=".92"/>
+ <path d="M24 42h72c4 0 4 9 0 9H24c-4 0-4-9 0-9z" fill="#2f7f86" fill-opacity=".92"/>
  <path d="M20 40l-6 24" stroke="#e0a030" stroke-width="4" stroke-linecap="round"/><path d="M14 64l1-5 3 1z" fill="#1f2a24"/>
  <circle cx="47" cy="63" r="3.400" fill="#1f2a24"/><circle cx="73" cy="63" r="3.400" fill="#1f2a24"/>
  <path d="M50 77c6 4 14 3 20-2" fill="none" stroke="#1f2a24" stroke-width="3.200" stroke-linecap="round"/>
- <text x="60" y="113" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="11" fill="#2d7d5a">0.30</text>
+ <text x="60" y="113" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="11" fill="#2f7f86">0.30</text>
 </symbol>
 <symbol id="mawthuq" viewBox="0 0 120 120">
  <path d="M14 120C14 98 34 91 60 91s46 7 46 29z" fill="#3d4a52"/>
- <circle cx="84" cy="104" r="8" fill="#2d7d5a"/><path d="M80 104l3 3 6-6" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="84" cy="104" r="8" fill="#2f7f86"/><path d="M80 104l3 3 6-6" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>
  <rect x="50" y="80" width="20" height="16" rx="6" fill="#7a4c30"/>
  <ellipse cx="60" cy="58" rx="32" ry="34" fill="#8d5a3b"/>
  <ellipse cx="28.500" cy="62" rx="4.500" ry="7" fill="#8d5a3b"/><ellipse cx="91.500" cy="62" rx="4.500" ry="7" fill="#8d5a3b"/>
@@ -70,7 +70,7 @@ export const FACE_SPRITE = `<svg xmlns="http://www.w3.org/2000/svg" width="0" he
  <path d="M53 82c5 2 9 2 14 0" fill="none" stroke="#1f2a24" stroke-width="3" stroke-linecap="round"/>
 </symbol>
 <symbol id="mutah" viewBox="0 0 120 120">
- <circle cx="60" cy="60" r="57" fill="none" stroke="#1f5d45" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+ <circle cx="60" cy="60" r="57" fill="none" stroke="#2f6f78" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
  <path d="M18 112c2-14 18-21 42-21s40 7 42 21c-8 6-24 8-42 8s-34-2-42-8z" fill="#2b8a8a"/>
  <rect x="50" y="80" width="20" height="16" rx="6" fill="#c48a64"/>
  <ellipse cx="60" cy="58" rx="30" ry="33" fill="#d9a07a"/>
