@@ -7,91 +7,38 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_pages version = "1.0", title = "pages" {
-  text {
-    "b": "Noot"
-    "c": "Groep"
-    "c.d": "Tekst abc"
-    "c.e": "Int abc"
-    "f.g": "Int def"
-    "f.h": "Tekst def"
-    "i": "Groep fl label"
-    "i.j": "int dgg"
-    "i.k": "Tekst dgg"
-    "l.l_2.n": "Tekst ddd"
-    "l.l_2.o": "Tekst ddd"
-    "p": "Herhaal fl label"
-    "r": "Herhaal fl label"
-    "r.r_2.s": "Herhaal Groep label"
-    "z": "Laatste"
-  }
-  field b {
-    type = string
-    label = t("b")
+  field b: string "Noot" {
     readonly = true
   }
-  group c {
-    label = t("c")
-    field d {
-      type = string
-      label = t("c.d")
-    }
-    field e {
-      type = integer
-      label = t("c.e")
-    }
+  group c "Groep" {
+    field d: string "Tekst abc"
+    field e: integer "Int abc"
   }
   group f {
-    field g {
-      type = integer
-      label = t("f.g")
-    }
-    field h {
-      type = string
-      label = t("f.h")
-    }
+    field g: integer "Int def"
+    field h: string "Tekst def"
   }
-  group i {
-    label = t("i")
-    field j {
-      type = integer
-      label = t("i.j")
-    }
-    field k {
-      type = string
-      label = t("i.k")
-    }
+  group i "Groep fl label" {
+    field j: integer "int dgg"
+    field k: string "Tekst dgg"
   }
   group l {
     repeat l_2 {
-      field n {
-        type = string
-        label = t("l.l_2.n")
-      }
-      field o {
-        type = string
-        label = t("l.l_2.o")
-      }
+      field n: string "Tekst ddd"
+      field o: string "Tekst ddd"
     }
   }
-  group p {
-    label = t("p")
+  group p "Herhaal fl label" {
     repeat p_2 {
     }
   }
-  group r {
-    label = t("r")
+  group r "Herhaal fl label" {
     repeat r_2 {
-      group s {
-        label = t("r.r_2.s")
-      }
+      group s "Herhaal Groep label"
     }
   }
-  field z {
-    type = string
-    label = t("z")
-  }
-  field a {
-    type = string
+  field z: string "Laatste"
+  field a: string {
     value = toString(1 + 1)
   }
   output {

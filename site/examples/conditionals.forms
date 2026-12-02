@@ -12,39 +12,33 @@ form checkout version = "1.0" {
     "c.gift": "Gift message"
   }
 
-  field delivery {
-    type = enum("standard" = "Standard", "express" = "Express", "collect" = "Collect in store")
+  field delivery: enum("standard" = "Standard", "express" = "Express", "collect" = "Collect in store") {
     label = t("c.delivery")
     default = "standard"
   }
 
-  field address_line {
-    type = string
+  field address_line: string {
     label = t("c.address")
     when = delivery != "collect"
   }
 
-  field postcode {
-    type = string
+  field postcode: string {
     label = t("c.postcode")
     when = delivery != "collect"
     validate { pattern = "^[A-Z]{2}[0-9] [0-9][A-Z]{2}$" }
   }
 
-  field collection_point {
-    type = string
+  field collection_point: string {
     label = t("c.point")
     when = delivery == "collect"
   }
 
-  field express_note {
-    type = string
+  field express_note: string {
     label = t("c.note")
     when = delivery == "express"
   }
 
-  field gift_message {
-    type = string
+  field gift_message: string {
     label = t("c.gift")
     when = delivery != "collect" and delivery != "express"
   }

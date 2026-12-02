@@ -26,8 +26,7 @@ form employment version = "1.0" {
     validate { required }
   }
 
-  field employer {
-    type  = string
+  field employer: string {
     label = t("income.employer")
     when  = employment in ["employed", "self"]
     validate {
@@ -36,8 +35,7 @@ form employment version = "1.0" {
     }
   }
 
-  field annual_income {
-    type  = number(0..10_000_000)
+  field annual_income: number(0..10_000_000) {
     unit  = "GBP"
     label = t("income.annual")
     when  = employment in ["employed", "self"]
@@ -48,8 +46,7 @@ form employment version = "1.0" {
     }
   }
 
-  field payslip {
-    type    = file("pdf,jpeg,png", 5MB)
+  field payslip: file("pdf,jpeg,png", 5MB) {
     label   = t("income.payslip")
     hint    = t("income.payslip_hint")
     when    = employment in ["employed", "self"]
@@ -60,14 +57,12 @@ form employment version = "1.0" {
     label = t("income.extra")
     when  = employment == "employed"
 
-    field job_title {
-      type  = string
+    field job_title: string {
       label = t("income.job_title")
       validate { required; maxLength = 80 }
     }
 
-    field years_in_role {
-      type  = number(0..60)
+    field years_in_role: number(0..60) {
       label = t("income.years")
       validate {
         required

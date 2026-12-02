@@ -7,17 +7,8 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_constraint_dependency version = "1.0", title = "constraint depends on other value" {
-  text {
-    "b": "enter text"
-    "c": "enter text"
-  }
-  field b {
-    type = string
-    label = t("b")
-  }
-  field c {
-    type = string
-    label = t("c")
+  field b: string "enter text"
+  field c: string "enter text" {
     validate {
       custom = b != "a"
     }

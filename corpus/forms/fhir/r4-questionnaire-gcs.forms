@@ -7,15 +7,9 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form gcs version = "1.0", title = "Glasgow Coma Score" {
-  choice f_1_1 {
-    type = enum("LA6557-8" = "No verbal response (>2yrs); no vocal response (<=2yrs)", "LA6558-6" = "Incomprehensible sounds", "LA6559-4" = "Inappropriate words", "LA6560-2" = "Confused", "LA6561-0" = "Oriented")
-  }
-  choice f_1_2 {
-    type = enum("LA6562-8" = "No motor response", "LA6563-6" = "Extension to pain", "LA6564-4" = "Flexion to pain", "LA6565-1" = "Withdrawl from pain", "LA6566-9" = "Localizing pain", "LA6567-7" = "Obeys commands")
-  }
-  choice f_1_3 {
-    type = enum("LA6553-7" = "No eye opening", "LA6554-5" = "Eye opening to pain", "LA6555-2" = "Eye opening to verbal command", "LA6556-0" = "Eyes open spontaneously")
-  }
+  choice f_1_1: enum("LA6557-8" = "No verbal response (>2yrs); no vocal response (<=2yrs)", "LA6558-6" = "Incomprehensible sounds", "LA6559-4" = "Inappropriate words", "LA6560-2" = "Confused", "LA6561-0" = "Oriented")
+  choice f_1_2: enum("LA6562-8" = "No motor response", "LA6563-6" = "Extension to pain", "LA6564-4" = "Flexion to pain", "LA6565-1" = "Withdrawl from pain", "LA6566-9" = "Localizing pain", "LA6567-7" = "Obeys commands")
+  choice f_1_3: enum("LA6553-7" = "No eye opening", "LA6554-5" = "Eye opening to pain", "LA6555-2" = "Eye opening to verbal command", "LA6556-0" = "Eyes open spontaneously")
   output {
     f_1_1: enum("LA6557-8" = "No verbal response (>2yrs); no vocal response (<=2yrs)", "LA6558-6" = "Incomprehensible sounds", "LA6559-4" = "Inappropriate words", "LA6560-2" = "Confused", "LA6561-0" = "Oriented")
     f_1_2: enum("LA6562-8" = "No motor response", "LA6563-6" = "Extension to pain", "LA6564-4" = "Flexion to pain", "LA6565-1" = "Withdrawl from pain", "LA6566-9" = "Localizing pain", "LA6567-7" = "Obeys commands")

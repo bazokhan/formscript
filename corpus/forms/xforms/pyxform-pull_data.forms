@@ -7,17 +7,10 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form pyxform_pull_data version = "1.0", title = "pull_data" {
-  text {
-    "note_fruite": "The fruit pulled from csv"
-  }
-  field note_fruite {
-    type = string
-    label = t("note_fruite")
+  field note_fruite: string "The fruit pulled from csv" {
     readonly = true
   }
-  field fruit {
-    type = string
-  }
+  field fruit: string
   output {
     note_fruite: string
     fruit: string

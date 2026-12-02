@@ -7,23 +7,13 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_setvalue_repeat version = "1.0", title = "Setvalue in repeats" {
-  text {
-    "grp.yn": "Was blood pressure measured?"
-    "grp.rep.rep_2.pos": "Position:"
-  }
   group grp {
-    choice yn {
-      type = enum("1" = "Yes", "2" = "No")
-      label = t("grp.yn")
-    }
+    choice yn: enum("1" = "Yes", "2" = "No") "Was blood pressure measured?"
     group rep {
       when = orDefault(toNumber(yn), 0) == 1
       repeat rep_2 {
         when = orDefault(toNumber(yn), 0) == 1
-        field pos {
-          type = string
-          label = t("grp.rep.rep_2.pos")
-        }
+        field pos: string "Position:"
       }
     }
   }

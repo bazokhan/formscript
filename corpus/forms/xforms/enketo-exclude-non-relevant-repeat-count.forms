@@ -7,44 +7,26 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_exclude_non_relevant_repeat_count version = "1.0", title = "exclude-non-relevant-repeat-count" {
-  text {
-    "count_": "How many repeats?"
-    "rep": "Repeat with count"
-    "rep.rep_2.num": "Enter number"
-    "rep.rep_2.is_num_relevant": "Is number relevant?"
-    "is_repeat_relevant": "Is repeat relevant?"
-  }
-  field count_ {
-    type = integer
-    label = t("count_")
+  field count_: integer "How many repeats?" {
     default = 2
   }
-  group rep {
-    label = t("rep")
+  group rep "Repeat with count" {
     when = is_repeat_relevant == "yes"
     repeat rep_2 {
       when = is_repeat_relevant == "yes"
-      field num {
-        type = integer
-        label = t("rep.rep_2.num")
+      field num: integer "Enter number" {
         when = is_num_relevant == "yes"
         default = 5
       }
-      choice is_num_relevant {
-        type = enum("yes" = "Yes", "no" = "No")
-        label = t("rep.rep_2.is_num_relevant")
+      choice is_num_relevant: enum("yes" = "Yes", "no" = "No") "Is number relevant?" {
         default = "yes"
       }
     }
   }
-  choice is_repeat_relevant {
-    type = enum("yes" = "Yes", "no" = "No")
-    label = t("is_repeat_relevant")
+  choice is_repeat_relevant: enum("yes" = "Yes", "no" = "No") "Is repeat relevant?" {
     default = "yes"
   }
-  field rep_count {
-    type = string
-    readonly = true
+  field rep_count: string readonly {
     value = toString(count_)
   }
   output {

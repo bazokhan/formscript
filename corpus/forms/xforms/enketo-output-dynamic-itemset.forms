@@ -7,32 +7,17 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_output_dynamic_itemset version = "1.0", title = "Choices From Repeat Items" {
-  text {
-    "repeat1.repeat1_2.specimen_id": "Enter a specimen ID"
-    "specimen_select": "Select a specimen from the list above"
-  }
   group repeat1 {
     repeat repeat1_2 {
-      field specimen_id {
-        type = string
-        label = t("repeat1.repeat1_2.specimen_id")
-      }
+      field specimen_id: string "Enter a specimen ID"
     }
   }
-  field specimen_select {
-    type = string
-    label = t("specimen_select")
-  }
-  field specimen_count {
-    type = string
+  field specimen_select: string "Select a specimen from the list above"
+  field specimen_count: string {
     value = toString(count(repeat1.repeat1_2.specimen_id))
   }
-  field specimen_1 {
-    type = string
-  }
-  field specimen_2 {
-    type = string
-  }
+  field specimen_1: string
+  field specimen_2: string
   output {
     repeat1.repeat1_2: array
     specimen_select: string

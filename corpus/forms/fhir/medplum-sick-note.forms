@@ -7,26 +7,14 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form questionnaire version = "1.0", title = "Sick Note Questionnaire" {
-  text {
-    "sick_note_needed": "Do you need a sick note?"
-    "days_of_sick_note": "How many days should the Patient be excused"
-    "other_information": "Other information"
-  }
-  field sick_note_needed {
-    type = boolean
-    label = t("sick_note_needed")
-  }
-  field days_of_sick_note {
-    type = integer
-    label = t("days_of_sick_note")
+  field sick_note_needed: boolean "Do you need a sick note?"
+  field days_of_sick_note: integer "How many days should the Patient be excused" {
     when = sick_note_needed == true
     validate {
       required
     }
   }
-  field other_information {
-    type = string
-    label = t("other_information")
+  field other_information: string "Other information" {
     when = sick_note_needed == true
   }
   output {

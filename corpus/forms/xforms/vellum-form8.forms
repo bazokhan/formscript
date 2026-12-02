@@ -7,13 +7,7 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form vellum_form8 version = "1.0", title = "New Form" {
-  text {
-    "question1": "question1 label"
-  }
-  field question1 {
-    type = string
-    label = t("question1")
-  }
+  field question1: string "question1 label"
   output {
     question1: string
   }

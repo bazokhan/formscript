@@ -7,27 +7,18 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_repeat_position version = "1.0", title = "RepeatGroupTest" {
-  text {
-    "P.P_2.pos_note": "position(..) ="
-    "P.cnt": "number of repeats:"
-  }
   group P {
     repeat P_2 {
-      field pos_note {
-        type = string
-        label = t("P.P_2.pos_note")
+      field pos_note: string "position(..) =" {
         readonly = true
       }
     }
-    field cnt {
-      type = string
-      label = t("P.cnt")
+    field cnt: string "number of repeats:" {
       readonly = true
       value = toString(count(P))
     }
   }
-  field pos {
-    type = string
+  field pos: string {
     value = toString(position())
   }
   output {

@@ -7,19 +7,12 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_calcs_in_repeats_2 version = "1.0", title = "data" {
-  text {
-    "rep.rep_2.note": "just a note"
-  }
   group rep {
     repeat rep_2 {
-      field note {
-        type = string
-        label = t("rep.rep_2.note")
-      }
+      field note: string "just a note"
     }
   }
-  field calc {
-    type = string
+  field calc: string {
     when = 2 > 1
     value = toString(1 + 2)
   }

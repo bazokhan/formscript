@@ -6,20 +6,17 @@ form demo version = "1.0" {
   }
 
   section details {
-    field name {
-      type = string
+    field name: string {
       label = t("name.label")
       required = true
     }
-    field age {
-      type = integer
+    field age: integer {
       label = t("age.label")
       validate { min = 0; max = 130 }
     }
   }
 
-  field greeting {
-    type = string
+  field greeting: string {
     label = t("greeting.label")
     value = "Hello, " + name
   }

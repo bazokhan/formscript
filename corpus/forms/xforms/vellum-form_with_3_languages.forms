@@ -7,21 +7,9 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form vellum_form_with_3_languages version = "1.0", title = "New Form" {
-  text {
-    "question1": "question1 label"
-    "group1": "group label"
-    "group1.question2": "question2 label"
-  }
-  field question1 {
-    type = string
-    label = t("question1")
-  }
-  group group1 {
-    label = t("group1")
-    field question2 {
-      type = string
-      label = t("group1.question2")
-    }
+  field question1: string "question1 label"
+  group group1 "group label" {
+    field question2: string "question2 label"
   }
   output {
     question1: string

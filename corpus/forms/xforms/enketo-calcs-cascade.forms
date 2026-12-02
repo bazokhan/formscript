@@ -7,24 +7,12 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_calcs_cascade version = "1.0", title = "calcs-cascade" {
-  text {
-    "first_": "Enter the first number"
-    "second": "Should be the first number + 2"
-    "third": "Should be the second number + 3"
-  }
-  field first_ {
-    type = integer
-    label = t("first_")
-  }
-  field second {
-    type = integer
-    label = t("second")
+  field first_: integer "Enter the first number"
+  field second: integer "Should be the first number + 2" {
     readonly = true
     value = first_ + 2
   }
-  field third {
-    type = integer
-    label = t("third")
+  field third: integer "Should be the second number + 3" {
     readonly = true
     value = second + 3
   }

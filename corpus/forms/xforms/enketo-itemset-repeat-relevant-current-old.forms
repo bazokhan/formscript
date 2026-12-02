@@ -7,27 +7,14 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_itemset_repeat_relevant_current_old version = "1.0", title = "repeat-relative-current" {
-  text {
-    "rep.rep_2.crop": "Select"
-    "rep.rep_2.sel_a": "Verify"
-    "rep.rep_2.group.sel_b": "Verify"
-  }
   group rep {
     repeat rep_2 {
-      choice crop {
-        type = enum("banana" = "banana", "beans" = "beans", "cacao" = "cacao", "coffee" = "coffee")
-        label = t("rep.rep_2.crop")
-      }
-      field sel_a {
-        type = string
-        label = t("rep.rep_2.sel_a")
+      choice crop: enum(banana, beans, cacao, coffee) "Select"
+      field sel_a: string "Verify" {
         when = crop != ""
       }
       group group {
-        field sel_b {
-          type = string
-          label = t("rep.rep_2.group.sel_b")
-        }
+        field sel_b: string "Verify"
       }
     }
   }

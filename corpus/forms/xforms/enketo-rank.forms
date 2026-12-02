@@ -7,12 +7,7 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_rank version = "1.0", title = "rank" {
-  text {
-    "s1": "Enter first letter to get options in next q that start with that letter"
-  }
-  field s1 {
-    type = string
-    label = t("s1")
+  field s1: string "Enter first letter to get options in next q that start with that letter" {
     required = true
   }
   output {

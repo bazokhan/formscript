@@ -7,84 +7,52 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form phq_9_questionnaire version = "1.0", title = "Patient Health Questionnaire (PHQ-9)" {
-  text {
-    "LittleInterest": "Little interest or pleasure in doing things"
-    "FeelingDown": "Feeling down, depressed, or hopeless"
-    "TroubleSleeping": "Trouble falling or staying asleep"
-    "FeelingTired": "Feeling tired or having little energy"
-    "BadAppetite": "Poor appetite or overeating"
-    "FeelingBadAboutSelf": "Feeling bad about yourself - or that you are a failure or have let yourself or your family down"
-    "TroubleConcentrating": "Trouble concentrating on things, such as reading the newspaper or watching television"
-    "MovingSpeaking": "Moving or speaking so slowly that other people could have noticed. Or the opposite - being so fidgety or restless that you have been moving around a lot more than usual"
-    "TotalScore": "Total score"
-    "Difficulty": "If you checked off any problems, how difficult have these problems made it for you to do your work, take care of things at home, or get along with other people"
-  }
-  field LittleInterest {
-    type = string
-    label = t("LittleInterest")
+  field LittleInterest: string "Little interest or pleasure in doing things" {
     validate {
       required
     }
   }
-  field FeelingDown {
-    type = string
-    label = t("FeelingDown")
+  field FeelingDown: string "Feeling down, depressed, or hopeless" {
     validate {
       required
     }
   }
-  field TroubleSleeping {
-    type = string
-    label = t("TroubleSleeping")
+  field TroubleSleeping: string "Trouble falling or staying asleep" {
     validate {
       required
     }
   }
-  field FeelingTired {
-    type = string
-    label = t("FeelingTired")
+  field FeelingTired: string "Feeling tired or having little energy" {
     validate {
       required
     }
   }
-  field BadAppetite {
-    type = string
-    label = t("BadAppetite")
+  field BadAppetite: string "Poor appetite or overeating" {
     validate {
       required
     }
   }
-  field FeelingBadAboutSelf {
-    type = string
-    label = t("FeelingBadAboutSelf")
+  field FeelingBadAboutSelf: string "Feeling bad about yourself - or that you are a failure or have let yourself or your family down" {
     validate {
       required
     }
   }
-  field TroubleConcentrating {
-    type = string
-    label = t("TroubleConcentrating")
+  field TroubleConcentrating: string "Trouble concentrating on things, such as reading the newspaper or watching television" {
     validate {
       required
     }
   }
-  field MovingSpeaking {
-    type = string
-    label = t("MovingSpeaking")
+  field MovingSpeaking: string "Moving or speaking so slowly that other people could have noticed. Or the opposite - being so fidgety or restless that you have been moving around a lot more than usual" {
     validate {
       required
     }
   }
-  field TotalScore {
-    type = integer
-    label = t("TotalScore")
+  field TotalScore: integer "Total score" {
     validate {
       required
     }
   }
-  field Difficulty {
-    type = string
-    label = t("Difficulty")
+  field Difficulty: string "If you checked off any problems, how difficult have these problems made it for you to do your work, take care of things at home, or get along with other people" {
     validate {
       required
     }

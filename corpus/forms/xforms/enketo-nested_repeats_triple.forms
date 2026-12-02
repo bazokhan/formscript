@@ -7,25 +7,13 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_nested_repeats_triple version = "1.0", title = "Triple nested repeats" {
-  text {
-    "outer": "Outer"
-    "outer.outer_2.inner": "Inner"
-    "outer.outer_2.inner.inner_2.third": "Third"
-    "outer.outer_2.inner.inner_2.third.third_2.value": "Question"
-  }
-  group outer {
-    label = t("outer")
+  group outer "Outer" {
     repeat outer_2 {
-      group inner {
-        label = t("outer.outer_2.inner")
+      group inner "Inner" {
         repeat inner_2 {
-          group third {
-            label = t("outer.outer_2.inner.inner_2.third")
+          group third "Third" {
             repeat third_2 {
-              field value {
-                type = string
-                label = t("outer.outer_2.inner.inner_2.third.third_2.value")
-              }
+              field value: string "Question"
             }
           }
         }

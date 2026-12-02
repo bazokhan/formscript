@@ -7,91 +7,34 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form antenatal_visit_alc_tob_drug_screening_qa_en_s1 version = "1.0", title = "My Alcohol, Tobacco and Other Drug screening Questionnaire" {
-  text {
-    "f_1": "Medication Changes"
-    "f_1.f_1_1.f_1_1_1": "Comments"
-    "f_2": "Brief Smoking intervention"
-    "f_2.f_2_1.f_2_1_1": "Cigarettes per day"
-    "f_2.f_2_1.f_2_1_2": "Smoking - Quit date"
-    "f_3": "Brief Alcohol intervention"
-    "f_3.f_3_1.f_3_1_1": "Average standard drinks per day"
-    "f_3.f_3_1.f_3_1_2": "Alcohol - Quit date"
-    "f_4": "Other Brief intervention"
-    "f_4.f_4_1.f_4_1_1": "Intervention type"
-    "f_4.f_4_1.f_4_1_2": "Additional comments"
-    "f_5": "Illicit drugs"
-    "f_5.f_5_1.f_5_1_1": "Drug type"
-    "f_5.f_5_1.f_5_1_2": "Number of weeks"
-    "f_5.f_5_1.f_5_1_3": "Illicit drugs - Quit date"
-  }
-  group f_1 {
-    label = t("f_1")
-    field f_1_1 {
-      type = string
-      field f_1_1_1 {
-        type = string
-        label = t("f_1.f_1_1.f_1_1_1")
-      }
+  group f_1 "Medication Changes" {
+    field f_1_1: string {
+      field f_1_1_1: string "Comments"
     }
   }
-  group f_2 {
-    label = t("f_2")
-    field f_2_1 {
-      type = string
-      field f_2_1_1 {
-        type = string
-        label = t("f_2.f_2_1.f_2_1_1")
-      }
-      field f_2_1_2 {
-        type = datetime
-        label = t("f_2.f_2_1.f_2_1_2")
-      }
+  group f_2 "Brief Smoking intervention" {
+    field f_2_1: string {
+      field f_2_1_1: string "Cigarettes per day"
+      field f_2_1_2: datetime "Smoking - Quit date"
     }
   }
-  group f_3 {
-    label = t("f_3")
-    field f_3_1 {
-      type = string
-      field f_3_1_1 {
-        type = string
-        label = t("f_3.f_3_1.f_3_1_1")
-      }
-      field f_3_1_2 {
-        type = datetime
-        label = t("f_3.f_3_1.f_3_1_2")
-      }
+  group f_3 "Brief Alcohol intervention" {
+    field f_3_1: string {
+      field f_3_1_1: string "Average standard drinks per day"
+      field f_3_1_2: datetime "Alcohol - Quit date"
     }
   }
-  group f_4 {
-    label = t("f_4")
-    field f_4_1 {
-      type = string
-      field f_4_1_1 {
-        type = string
-        label = t("f_4.f_4_1.f_4_1_1")
-      }
-      field f_4_1_2 {
-        type = string
-        label = t("f_4.f_4_1.f_4_1_2")
-      }
+  group f_4 "Other Brief intervention" {
+    field f_4_1: string {
+      field f_4_1_1: string "Intervention type"
+      field f_4_1_2: string "Additional comments"
     }
   }
-  group f_5 {
-    label = t("f_5")
-    field f_5_1 {
-      type = string
-      field f_5_1_1 {
-        type = string
-        label = t("f_5.f_5_1.f_5_1_1")
-      }
-      field f_5_1_2 {
-        type = string
-        label = t("f_5.f_5_1.f_5_1_2")
-      }
-      field f_5_1_3 {
-        type = datetime
-        label = t("f_5.f_5_1.f_5_1_3")
-      }
+  group f_5 "Illicit drugs" {
+    field f_5_1: string {
+      field f_5_1_1: string "Drug type"
+      field f_5_1_2: string "Number of weeks"
+      field f_5_1_3: datetime "Illicit drugs - Quit date"
     }
   }
   output {

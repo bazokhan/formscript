@@ -7,30 +7,14 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_pages_comment version = "1.0", title = "Pages Comment" {
-  text {
-    "item1": "Item1"
-    "item2": "Item2"
-    "item1_comment": "Comment:"
-    "item2_comment": "Comment:"
-  }
-  field item1 {
-    type = string
-    label = t("item1")
+  field item1: string "Item1" {
     default = "default1"
   }
-  field item2 {
-    type = string
-    label = t("item2")
+  field item2: string "Item2" {
     default = "default2"
   }
-  field item1_comment {
-    type = string
-    label = t("item1_comment")
-  }
-  field item2_comment {
-    type = string
-    label = t("item2_comment")
-  }
+  field item1_comment: string "Comment:"
+  field item2_comment: string "Comment:"
   output {
     item1: string
     item2: string

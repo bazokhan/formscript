@@ -16,18 +16,15 @@ form identity version = "1.0" {
 
   section identity {
     label = t("applicant.section")
-    field first_name {
-      type = string
+    field first_name: string {
       label = t("applicant.first_name")
       validate { required; minLength = 1 }
     }
-    field last_name {
-      type = string
+    field last_name: string {
       label = t("applicant.last_name")
       validate { required; minLength = 1 }
     }
-    field birthdate {
-      type = date("YYYY-MM-DD")
+    field birthdate: date("YYYY-MM-DD") {
       label = t("applicant.dob")
       hint  = t("applicant.dob_hint")
       validate {

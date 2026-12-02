@@ -5,8 +5,7 @@
 // does not make the field invalid or the form unsubmittable.
 
 form warnings version = "1.0", title = "A warning does not block the form" {
-  field income {
-    type = number
+  field income: number {
     validate { warn max = 250_000 }
   }
   output { income: number }

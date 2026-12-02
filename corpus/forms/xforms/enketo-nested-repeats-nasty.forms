@@ -7,22 +7,14 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_nested_repeats_nasty version = "1.0", title = "Test2" {
-  text {
-    "PROGRAMME.PROJECT.Partner.Partner_2.INFORMATION": "PARTNER PROJECT INFORMATION:"
-    "PROGRAMME.PROJECT.Partner.Partner_2.INFORMATION.Camp.Camp_2.P_Camps": "Camp/Site/Village(s):"
-  }
   group PROGRAMME {
     group PROJECT {
       group Partner {
         repeat Partner_2 {
-          group INFORMATION {
-            label = t("PROGRAMME.PROJECT.Partner.Partner_2.INFORMATION")
+          group INFORMATION "PARTNER PROJECT INFORMATION:" {
             group Camp {
               repeat Camp_2 {
-                field P_Camps {
-                  type = string
-                  label = t("PROGRAMME.PROJECT.Partner.Partner_2.INFORMATION.Camp.Camp_2.P_Camps")
-                }
+                field P_Camps: string "Camp/Site/Village(s):"
               }
             }
           }

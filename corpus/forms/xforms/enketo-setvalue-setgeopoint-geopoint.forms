@@ -7,82 +7,24 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_setvalue_setgeopoint_geopoint version = "1.0", title = "Duplicate Geopoint" {
-  text {
-    "rpt.rpt_2.foo": "Foo"
-    "rpt.rpt_2.bar": "Bar"
-    "geopoint1": "Geopoint 1"
-    "geopoint2": "Geopoint 2"
-    "geopoint3": "Geopoint 3"
-    "geopoint3_2": "Geopoint 3"
-    "geotrace1": "Geotrace 1"
-    "geotrace2": "Geotrace 2"
-    "geotrace3": "Geotrace 3"
-    "geotrace3_2": "Geotrace 3"
-    "geoshape1": "Geoshape 1"
-    "geoshape2": "Geoshape 2"
-    "geoshape3": "Geoshape 3"
-    "geoshape3_2": "Geoshape 3"
-  }
   group rpt {
     repeat rpt_2 {
-      field foo {
-        type = string
-        label = t("rpt.rpt_2.foo")
-      }
-      field bar {
-        type = string
-        label = t("rpt.rpt_2.bar")
-      }
+      field foo: string "Foo"
+      field bar: string "Bar"
     }
   }
-  field geopoint1 {
-    type = geo
-    label = t("geopoint1")
-  }
-  field geopoint2 {
-    type = geo
-    label = t("geopoint2")
-  }
-  field geopoint3 {
-    type = geo
-    label = t("geopoint3")
-  }
-  field geopoint3_2 {
-    type = geo
-    label = t("geopoint3_2")
-  }
-  field geotrace1 {
-    type = string
-    label = t("geotrace1")
-  }
-  field geotrace2 {
-    type = string
-    label = t("geotrace2")
-  }
-  field geotrace3 {
-    type = string
-    label = t("geotrace3")
-  }
-  field geotrace3_2 {
-    type = string
-    label = t("geotrace3_2")
-  }
-  field geoshape1 {
-    type = string
-    label = t("geoshape1")
-  }
-  field geoshape2 {
-    type = string
-    label = t("geoshape2")
-  }
-  field geoshape3 {
-    type = string
-    label = t("geoshape3")
-  }
-  field geoshape3_2 {
-    type = string
-    label = t("geoshape3_2")
-  }
+  field geopoint1: geo "Geopoint 1"
+  field geopoint2: geo "Geopoint 2"
+  field geopoint3: geo "Geopoint 3"
+  field geopoint3_2: geo "Geopoint 3"
+  field geotrace1: string "Geotrace 1"
+  field geotrace2: string "Geotrace 2"
+  field geotrace3: string "Geotrace 3"
+  field geotrace3_2: string "Geotrace 3"
+  field geoshape1: string "Geoshape 1"
+  field geoshape2: string "Geoshape 2"
+  field geoshape3: string "Geoshape 3"
+  field geoshape3_2: string "Geoshape 3"
   output {
     rpt.rpt_2: array
     geopoint1: geo

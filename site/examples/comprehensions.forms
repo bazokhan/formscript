@@ -24,38 +24,32 @@ form portfolio version = "1.0" {
     field value { type = number, label = t("p.value"), value = quantity * price }
   }
 
-  field total {
-    type = number
+  field total: number {
     label = t("p.total")
     value = sum(item in holdings, item.value)
   }
 
-  field largest {
-    type = number
+  field largest: number {
     label = t("p.largest")
     value = maxOf(holdings)
   }
 
-  field holding_count {
-    type = integer
+  field holding_count: integer {
     label = t("p.howmany")
     value = count(holdings)
   }
 
-  field any_overweight {
-    type = boolean
+  field any_overweight: boolean {
     label = t("p.overweight")
     value = any(item in holdings, item.value > 10000)
   }
 
-  field all_positive {
-    type = boolean
+  field all_positive: boolean {
     label = t("p.positive")
     value = all(item in holdings, item.quantity > 0)
   }
 
-  field tickers {
-    type = array of string
+  field tickers: array of string {
     label = t("p.tickers")
     value = map(item in holdings, item.ticker)
   }

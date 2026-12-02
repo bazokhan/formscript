@@ -8,15 +8,10 @@
 
 form enketo_output_dynamic_itemset_no_repeat version = "1.0", title = "Dynamic Choice Label" {
   text {
-    "name": "Name"
     "select_name": "Select Variant"
   }
-  field name {
-    type = string
-    label = t("name")
-  }
-  field select_name {
-    type = string
+  field name: string "Name"
+  field select_name: string {
     options = ["mr" = "Mr.", "mrs" = "Mrs."]
     label = t("select_name")
   }

@@ -7,270 +7,139 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form vellum_cchq_Close_a_pregnancy version = "1.0", title = "safe pregnancy close" {
-  text {
-    "what_happened": "Nini kilichotokea?"
-    "other_what_happened": "Mengineyo"
-    "mother_survived": "Je, mama alijifungua salama?"
-    "infants_delivered": "Je, amejifungua mtoto (watoto) wangapi?"
-    "infants_survived": "Ni mtoto (watoto) wangapi walinusurika siku mbili za kwanza?"
-    "infants_registered": "Mtoto (watoto) wameandikishwa kliniki?"
-    "birth_type": "Je, alijifungua kwa njia gani?"
-    "other_birth_type": "Njia nyingine"
-    "birth_location": "Alijifungulia wapi?"
-    "other_location": "Mahali pengine"
-    "birth_attendant": "Nani alimzalisha?"
-    "other_attendant": "Mtu mwingine"
-    "why_home_delivery": "Je, kwa nini alijifungulia nyumbani?"
-    "home_other": "Nyinginezo"
-    "why_transport": "Tafadhali fafanua."
-    "why_transport_other": "Nyinginezo"
-    "preference_explain": "Tafadhali fafanua."
-    "termination_time": "Je, ujauzito ulioharibika, ulikuwa wa miezi mingapi?"
-    "termination_type": "Je, mimba ilitoka yenyewe au ilitolewa na mtaalam wa afya?"
-    "termination_location": "Wakati mimba inaharibika, alikuwa wapi?"
-    "other_termination_location": "Mahali pengine"
-    "termination_attendant": "Nani alimsaidia baada ya mimba kuharibika?"
-    "other_termination_attendant": "Mtu mwingine"
-    "heavy_bleeding": "Je, umetokwa na damu nyingi zaidi ya wiki mbili?"
-    "fits": "Je, ulikuwa na kifafa cha uzazi?"
-    "fever": "Je, una homa?"
-    "abdominal_pain_discharge": "Je, una maumivu makali ya tumbo au unatokwa na uchafu ukeni?"
-    "pain_bleeding_urination": "Je, unapata maumivu makali wakati wa kujisaidia na kutokwa damu?"
-    "leg_swelling": "Je, miguu yako imevimba?"
-    "breast_problems": "Je, kuna uvimbe kwenye matiti au chuchu zimechanika?"
-    "uncontrolled_urination": "Je, unashindwa kuzuia mkojo wako kutoka?"
-    "vaginal_stool_leaking": "Je, kuna mkojo au kinyesi kinatokea ukeni?"
-    "anemia": "Je, unajisikia kuchoka sana, midomo myeupe, au kucha zako zimekuwa za rangi ya bluu (upungufu wa damu)?"
-    "other_illness": "Je, umepata matatizo mengine makubwa?"
-    "which_illness": "Matatizo gani?"
-    "seek_care": "Je, mama alitafuta ushauri zahanati?"
-    "why_not": "Kwa nini hakutafuta ushauri?"
-    "other_why_not": "Shida nyingineyo"
-    "treatment": "Je, alipata matibabu?"
-    "treatment_type": "Matibabu gani?"
-    "treatment_why_not": "Je, ni kwa nini hakupata matibabu?"
-    "treatment_why_not_other": "Nyingineyo"
-    "family_planning": "Je, ni aina ipi ya uzazi wa mpango mama amechagua?"
-  }
-  field what_happened {
-    type = enum("birth" = "birth", "preg_terminated" = "preg_terminated", "moved" = "moved", "not_pregnant" = "not_pregnant", "other" = "other")
-    label = t("what_happened")
+  field what_happened: enum(birth, preg_terminated, moved, not_pregnant, other) "Nini kilichotokea?" {
     required = true
   }
-  field other_what_happened {
-    type = string
-    label = t("other_what_happened")
+  field other_what_happened: string "Mengineyo" {
     when = what_happened == "other"
   }
-  choice mother_survived {
-    type = enum("yes" = "yes", "no" = "no")
-    label = t("mother_survived")
+  choice mother_survived: enum(yes, no) "Je, mama alijifungua salama?" {
     when = what_happened == "birth"
   }
-  field infants_delivered {
-    type = integer
-    label = t("infants_delivered")
+  field infants_delivered: integer "Je, amejifungua mtoto (watoto) wangapi?" {
     when = what_happened == "birth"
     validate {
       custom = self <= 8
     }
   }
-  field infants_survived {
-    type = integer
-    label = t("infants_survived")
+  field infants_survived: integer "Ni mtoto (watoto) wangapi walinusurika siku mbili za kwanza?" {
     when = what_happened == "birth" and infants_delivered > 0
     validate {
       custom = self <= infants_delivered
     }
   }
-  choice infants_registered {
-    type = enum("yes" = "yes", "no" = "no")
-    label = t("infants_registered")
+  choice infants_registered: enum(yes, no) "Mtoto (watoto) wameandikishwa kliniki?" {
     when = infants_delivered > 0 and infants_survived > 0
   }
-  choice birth_type {
-    type = enum("vaginal" = "vaginal", "csection" = "csection", "forceps_or_vacuum" = "forceps_or_vacuum", "other" = "other", "dont_know" = "dont_know")
-    label = t("birth_type")
+  choice birth_type: enum(vaginal, csection, forceps_or_vacuum, other, dont_know) "Je, alijifungua kwa njia gani?" {
     when = what_happened == "birth"
   }
-  field other_birth_type {
-    type = string
-    label = t("other_birth_type")
+  field other_birth_type: string "Njia nyingine" {
     when = birth_type == "other"
   }
-  choice birth_location {
-    type = enum("hospital" = "hospital", "clinic" = "clinic", "en_route" = "en_route", "home" = "home", "other" = "other", "dont_know" = "dont_know")
-    label = t("birth_location")
+  choice birth_location: enum(hospital, clinic, en_route, home, other, dont_know) "Alijifungulia wapi?" {
     when = what_happened == "birth"
   }
-  field other_location {
-    type = string
-    label = t("other_location")
+  field other_location: string "Mahali pengine" {
     when = birth_location == "other"
   }
-  choice birth_attendant {
-    type = enum("clinical_officer" = "clinical_officer", "nurse" = "nurse", "chw" = "chw", "tba" = "tba", "family" = "family", "no_one" = "no_one", "other" = "other", "dont_know" = "dont_know")
-    label = t("birth_attendant")
+  choice birth_attendant: enum(clinical_officer, nurse, chw, tba, family, no_one, other, dont_know) "Nani alimzalisha?" {
     when = what_happened == "birth"
   }
-  field other_attendant {
-    type = string
-    label = t("other_attendant")
+  field other_attendant: string "Mtu mwingine" {
     when = birth_attendant == "other"
   }
-  choice why_home_delivery {
-    type = enum("transport" = "transport", "preference" = "preference", "other" = "other")
-    label = t("why_home_delivery")
+  choice why_home_delivery: enum(transport, preference, other) "Je, kwa nini alijifungulia nyumbani?" {
     when = what_happened == "birth" and birth_location == "home"
   }
-  field home_other {
-    type = string
-    label = t("home_other")
+  field home_other: string "Nyinginezo" {
     when = why_home_delivery == "other"
   }
-  choice why_transport {
-    type = enum("distance" = "distance", "cost" = "cost", "access" = "access", "other" = "other")
-    label = t("why_transport")
+  choice why_transport: enum(distance, cost, access, other) "Tafadhali fafanua." {
     when = why_home_delivery == "transport"
   }
-  field why_transport_other {
-    type = string
-    label = t("why_transport_other")
+  field why_transport_other: string "Nyinginezo" {
     when = why_transport == "other"
   }
-  field preference_explain {
-    type = string
-    label = t("preference_explain")
+  field preference_explain: string "Tafadhali fafanua." {
     when = why_home_delivery == "preference"
   }
-  field termination_time {
-    type = integer
-    label = t("termination_time")
+  field termination_time: integer "Je, ujauzito ulioharibika, ulikuwa wa miezi mingapi?" {
     when = what_happened == "preg_terminated"
   }
-  choice termination_type {
-    type = enum("spontaneous" = "spontaneous", "induced" = "induced")
-    label = t("termination_type")
+  choice termination_type: enum(spontaneous, induced) "Je, mimba ilitoka yenyewe au ilitolewa na mtaalam wa afya?" {
     when = what_happened == "preg_terminated"
   }
-  choice termination_location {
-    type = enum("hospital" = "hospital", "clinic" = "clinic", "en_route" = "en_route", "home" = "home", "other" = "other", "dont_know" = "dont_know")
-    label = t("termination_location")
+  choice termination_location: enum(hospital, clinic, en_route, home, other, dont_know) "Wakati mimba inaharibika, alikuwa wapi?" {
     when = what_happened == "preg_terminated"
   }
-  field other_termination_location {
-    type = string
-    label = t("other_termination_location")
+  field other_termination_location: string "Mahali pengine" {
     when = termination_location == "other"
   }
-  choice termination_attendant {
-    type = enum("clinical_officer" = "clinical_officer", "nurse" = "nurse", "chw" = "chw", "tba" = "tba", "family" = "family", "no_one" = "no_one", "other" = "other", "dont_know" = "dont_know")
-    label = t("termination_attendant")
+  choice termination_attendant: enum(clinical_officer, nurse, chw, tba, family, no_one, other, dont_know) "Nani alimsaidia baada ya mimba kuharibika?" {
     when = what_happened == "preg_terminated" and termination_type == "induced"
   }
-  field other_termination_attendant {
-    type = string
-    label = t("other_termination_attendant")
+  field other_termination_attendant: string "Mtu mwingine" {
     when = what_happened == "preg_terminated" and termination_attendant == "other"
   }
-  choice heavy_bleeding {
-    type = enum("yes" = "yes", "no" = "no")
-    label = t("heavy_bleeding")
+  choice heavy_bleeding: enum(yes, no) "Je, umetokwa na damu nyingi zaidi ya wiki mbili?" {
     when = mother_survived == "yes"
   }
-  choice fits {
-    type = enum("yes" = "yes", "no" = "no")
-    label = t("fits")
+  choice fits: enum(yes, no) "Je, ulikuwa na kifafa cha uzazi?" {
     when = mother_survived == "yes"
   }
-  choice fever {
-    type = enum("yes" = "yes", "no" = "no")
-    label = t("fever")
+  choice fever: enum(yes, no) "Je, una homa?" {
     when = mother_survived == "yes"
   }
-  choice abdominal_pain_discharge {
-    type = enum("yes" = "yes", "no" = "no")
-    label = t("abdominal_pain_discharge")
+  choice abdominal_pain_discharge: enum(yes, no) "Je, una maumivu makali ya tumbo au unatokwa na uchafu ukeni?" {
     when = mother_survived == "yes"
   }
-  choice pain_bleeding_urination {
-    type = enum("yes" = "yes", "no" = "no")
-    label = t("pain_bleeding_urination")
+  choice pain_bleeding_urination: enum(yes, no) "Je, unapata maumivu makali wakati wa kujisaidia na kutokwa damu?" {
     when = mother_survived == "yes"
   }
-  choice leg_swelling {
-    type = enum("yes" = "yes", "no" = "no")
-    label = t("leg_swelling")
+  choice leg_swelling: enum(yes, no) "Je, miguu yako imevimba?" {
     when = mother_survived == "yes"
   }
-  choice breast_problems {
-    type = enum("yes" = "yes", "no" = "no")
-    label = t("breast_problems")
+  choice breast_problems: enum(yes, no) "Je, kuna uvimbe kwenye matiti au chuchu zimechanika?" {
     when = mother_survived == "yes"
   }
-  choice uncontrolled_urination {
-    type = enum("yes" = "yes", "no" = "no")
-    label = t("uncontrolled_urination")
+  choice uncontrolled_urination: enum(yes, no) "Je, unashindwa kuzuia mkojo wako kutoka?" {
     when = mother_survived == "yes"
   }
-  choice vaginal_stool_leaking {
-    type = enum("yes" = "yes", "no" = "no")
-    label = t("vaginal_stool_leaking")
+  choice vaginal_stool_leaking: enum(yes, no) "Je, kuna mkojo au kinyesi kinatokea ukeni?" {
     when = mother_survived == "yes"
   }
-  choice anemia {
-    type = enum("yes" = "yes", "no" = "no")
-    label = t("anemia")
+  choice anemia: enum(yes, no) "Je, unajisikia kuchoka sana, midomo myeupe, au kucha zako zimekuwa za rangi ya bluu (upungufu wa damu)?" {
     when = mother_survived == "yes"
   }
-  choice other_illness {
-    type = enum("yes" = "yes", "no" = "no")
-    label = t("other_illness")
+  choice other_illness: enum(yes, no) "Je, umepata matatizo mengine makubwa?" {
     when = mother_survived == "yes"
   }
-  field which_illness {
-    type = string
-    label = t("which_illness")
+  field which_illness: string "Matatizo gani?" {
     when = other_illness == "yes"
   }
-  choice seek_care {
-    type = enum("yes" = "yes", "no" = "no")
-    label = t("seek_care")
+  choice seek_care: enum(yes, no) "Je, mama alitafuta ushauri zahanati?" {
     when = mother_survived == "no" or heavy_bleeding == "yes" or fits == "yes" or fever == "yes" or abdominal_pain_discharge == "yes" or pain_bleeding_urination == "yes" or leg_swelling == "yes" or breast_problems == "yes" or uncontrolled_urination == "yes" or vaginal_stool_leaking == "yes" or anemia == "yes" or other_illness == "yes"
   }
-  choice why_not {
-    type = enum("felt_better" = "felt_better", "skeptical_clinic" = "skeptical_clinic", "busy" = "busy", "transport" = "transport", "other" = "other")
-    label = t("why_not")
+  choice why_not: enum(felt_better, skeptical_clinic, busy, transport, other) "Kwa nini hakutafuta ushauri?" {
     when = seek_care == "no"
   }
-  field other_why_not {
-    type = string
-    label = t("other_why_not")
+  field other_why_not: string "Shida nyingineyo" {
     when = why_not == "other"
   }
-  choice treatment {
-    type = enum("yes" = "yes", "no" = "no")
-    label = t("treatment")
+  choice treatment: enum(yes, no) "Je, alipata matibabu?" {
     when = seek_care == "yes"
   }
-  field treatment_type {
-    type = string
-    label = t("treatment_type")
+  field treatment_type: string "Matibabu gani?" {
     when = treatment == "yes"
   }
-  choice treatment_why_not {
-    type = enum("no_medicine" = "no_medicine", "too_many_patients" = "too_many_patients", "no_doctor" = "no_doctor", "no_health_workers" = "no_health_workers", "too_late" = "too_late", "other" = "other")
-    label = t("treatment_why_not")
+  choice treatment_why_not: enum(no_medicine, too_many_patients, no_doctor, no_health_workers, too_late, other) "Je, ni kwa nini hakupata matibabu?" {
     when = treatment == "no"
   }
-  field treatment_why_not_other {
-    type = string
-    label = t("treatment_why_not_other")
+  field treatment_why_not_other: string "Nyingineyo" {
     when = treatment_why_not == "other"
   }
-  field family_planning {
-    type = array(0..100) of enum("condoms" = "condoms", "vasectomy" = "vasectomy", "tubal_ligation" = "tubal_ligation", "IUD" = "IUD", "dp_injections" = "dp_injections", "oral_contraception" = "oral_contraception", "norplant" = "norplant")
-    label = t("family_planning")
+  field family_planning: array(0..100) of enum("condoms" = "condoms", "vasectomy" = "vasectomy", "tubal_ligation" = "tubal_ligation", "IUD" = "IUD", "dp_injections" = "dp_injections", "oral_contraception" = "oral_contraception", "norplant" = "norplant") "Je, ni aina ipi ya uzazi wa mpango mama amechagua?" {
     when = mother_survived == "yes"
   }
   output {

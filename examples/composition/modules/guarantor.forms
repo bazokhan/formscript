@@ -15,13 +15,11 @@ form guarantor version = "1.0" {
   group guarantor {
     label = t("loan.guarantor")
     when  = guarantor_required
-    field guarantor_name {
-      type  = string
+    field guarantor_name: string {
       label = t("loan.guarantor_name")
       validate { required when guarantor_required }
     }
-    field guarantor_consent {
-      type  = boolean
+    field guarantor_consent: boolean {
       label = t("loan.guarantor_consent")
       validate { accepted when guarantor_required }
     }

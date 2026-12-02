@@ -19,14 +19,12 @@ form contact version = "1.0", title = "Contact preferences" {
 
     section address {
       label = t("address.section")
-      field country {
-        type    = string
+      field country: string {
         label   = t("address.country")
         options = [ "GB" = "United Kingdom", "IE" = "Ireland", "FR" = "France" ]
         validate { required }
       }
-      field postcode {
-        type    = string(2..10)
+      field postcode: string(2..10) {
         label   = t("address.postcode")
         when    = country in ["GB", "IE"]
         validate {
@@ -36,8 +34,7 @@ form contact version = "1.0", title = "Contact preferences" {
       }
     }
 
-    field email {
-      type  = string
+    field email: string {
       label = t("contact.email")
       validate { required; pattern = "^[^@]+@[^@]+$" }
     }
