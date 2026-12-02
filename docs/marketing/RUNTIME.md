@@ -17,7 +17,7 @@ The second runtime is written. It lives in `bazokhan/formscript-kotlin`, in anot
 | §18.3 the evaluation rows | 32 of 32 |
 | §18.4 the must-compile rows | 5 of 5 |
 | The corpus | all 232 converted forms parse, reach the same verdict, and produce the same output document in the empty run and in the filled run — and agree on every field's validity state and every error code |
-| The oracle | all 20 documents — 9 converted from the corpus, 4 written for the oracle and 7 more authored for the oracle (absence, arithmetic, applicability, strings, calendar, repeats, repeat-relevance) — whose expected values were written by hand out of the specification |
+| The oracle | all 21 documents — 9 converted from the corpus, 4 written for the oracle and 8 more authored for the oracle (absence, arithmetic, applicability, strings, calendar, repeats, repeat-relevance, constraint-order) — whose expected values were written by hand out of the specification |
 
 It is held to a **pinned revision** — r27 — by three hashes and a commit. Change one number and the suite fails.
 
@@ -29,7 +29,7 @@ Spec-15.6 names four things that two conforming runtimes must produce identicall
 
 The declaration is **per implementation**, and this one declares what it can show: `conformance.json` declares `platforms: ["node", "jvm"]`, and the check marks level 4 met only when the evidence is there — more than one platform declared, every document of the corpus carrying all four of the things Spec-15.6 names, and the fixtures being the ones of the declared revision. A declaration that runs ahead of its evidence fails the check.
 
-Most of the cross-runtime evidence is still **differential**. The corpus is 232 real forms whose expected outputs are this implementation's own answers, so it catches a divergence but not a shared misreading. The independent instruments are the 127 rows of §18 — read from the specification text at run time — and the 20 documents of the oracle.
+Most of the cross-runtime evidence is still **differential**. The corpus is 232 real forms whose expected outputs are this implementation's own answers, so it catches a divergence but not a shared misreading. The independent instruments are the 127 rows of §18 — read from the specification text at run time — and the 21 documents of the oracle.
 
 So the honest claim today is: *two independent implementations exist, they agree on everything Spec-15.6 names, and the instruments that could catch a shared misreading cover the specification's own suite and a handful of documents.*
 

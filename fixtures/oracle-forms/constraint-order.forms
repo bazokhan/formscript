@@ -1,0 +1,42 @@
+// title: Which failure comes first, and which constraints run
+// source: written for the specification oracle
+//
+// The expected answers come from Spec-10.5 (every failing constraint is
+// reported), Spec-10.16 (the first failing field is the first in document
+// order, not the first one answered), §10.2 (a constraint whose
+// `when` is false does not run), Spec-10.6 and Spec-10.32 (`custom` returns a
+// string for an error, and an absent result is valid), Spec-10.33 (a
+// cross-field constraint over an absent value is deferred, and the field is
+// pending, not invalid) and Spec-10.13 (a pending field does not block).
+
+form constraint_order version = "1.0", title = "Constraint order" {
+  field strict_range { type = boolean }
+  field early {
+    type = string
+    validate {
+      equal = late
+    }
+  }
+  field late { type = string }
+  field level {
+    type = integer
+    validate {
+      min = 10
+      max = 20 when strict_range
+    }
+  }
+  field note {
+    type = string
+    validate {
+      custom = len(self) > 3 ? true : "too short"
+    }
+  }
+
+  output {
+    strict_range: boolean
+    early: string
+    late: string
+    level: integer
+    note: string
+  }
+}
