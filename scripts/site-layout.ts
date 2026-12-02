@@ -160,7 +160,7 @@ ${navLinksHtml(current)}
   <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
   <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/></svg>
 </button>
-<button type="button" class="search-trigger" id="search-open" aria-label="Search the site" aria-haspopup="dialog" aria-controls="search-dialog">
+<button type="button" class="search-trigger" id="search-open" aria-haspopup="dialog" aria-controls="search-dialog">
   <svg class="icon-search" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.6"/><path d="M15.8 15.8 20.6 20.6"/></svg>
   <span>Search</span>
   <kbd>Ctrl K</kbd>
