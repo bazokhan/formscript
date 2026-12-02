@@ -2,7 +2,6 @@
   "name": "@formscript/lexer",
   "version": "0.1.0",
   "license": "AGPL-3.0-only",
-  "private": true,
   "type": "module",
   "description": "FormScript lexer (specification §3): source text to tokens.",
   "main": "./dist/index.js",

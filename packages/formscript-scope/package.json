@@ -2,7 +2,6 @@
   "name": "@formscript/scope",
   "version": "0.1.0",
   "license": "AGPL-3.0-only",
-  "private": true,
   "type": "module",
   "description": "FormScript symbol table and lexical scoping (specification §3.4, §6.3).",
   "main": "./dist/index.js",

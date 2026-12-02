@@ -2,7 +2,6 @@
   "name": "@formscript/conformance",
   "version": "0.1.0",
   "license": "AGPL-3.0-only",
-  "private": true,
   "type": "module",
   "description": "FormScript conformance suite and runner (specification §18).",
   "main": "./dist/index.js",

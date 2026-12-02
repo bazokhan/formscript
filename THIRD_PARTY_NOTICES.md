@@ -2,7 +2,7 @@
 
 FormScript itself is licensed under the GNU Affero General Public License v3.0 (see `LICENSE`).
 
-The directory `corpus/forms/` holds 203 forms that FormScript converted from forms published by other people. Each converted form is a derivative of its upstream form. It stays under the licence of that upstream form, not under the AGPL. Each file starts with a header that names its upstream URL (pinned to a commit), its licence, its copyright holder, where the licence was read, and that it was modified. The converter writes that header, so a regenerated form keeps it.
+The directory `corpus/forms/` holds 219 forms that FormScript converted from forms published by other people. Each converted form is a derivative of its upstream form. It stays under the licence of that upstream form, not under the AGPL. Each file starts with a header that names its upstream URL (pinned to a commit), its licence, its copyright holder, where the licence was read, and that it was modified. The converter writes that header, so a regenerated form keeps it.
 
 The pinned URL, SHA-256, licence, copyright holder and licence evidence for every upstream form are in `corpus/manifest/fhir-sources.json` and `corpus/manifest/xforms-sources.json`. The upstream files themselves are not in this repository; `npm run corpus:fetch` and `npm run corpus:xfetch` read them from the pinned URLs.
 

@@ -2,7 +2,6 @@
   "name": "@formscript/loader",
   "version": "0.1.0",
   "license": "AGPL-3.0-only",
-  "private": true,
   "type": "module",
   "description": "Include resolution for FormScript documents (specification §4.15).",
   "main": "./dist/index.js",
