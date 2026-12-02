@@ -15,56 +15,47 @@ form invoice version = "1.0" {
     "i.monthly": "Monthly instalment over 12 months"
   }
 
-  field unit_price {
-    type = number
+  field unit_price: number {
     label = t("i.unit")
     default = 19.99
   }
 
-  field quantity {
-    type = integer
+  field quantity: integer {
     label = t("i.quantity")
     default = 3
   }
 
-  field subtotal {
-    type = number
+  field subtotal: number {
     label = t("i.subtotal")
     value = unit_price * quantity
   }
 
-  field discount_rate {
-    type = number
+  field discount_rate: number {
     label = t("i.rate")
     default = 0.075
   }
 
-  field discount {
-    type = number
+  field discount: number {
     label = t("i.discount")
     value = round(subtotal * discount_rate, 2)
   }
 
-  field total {
-    type = number
+  field total: number {
     label = t("i.total")
     value = subtotal - discount
   }
 
-  field vat {
-    type = number
+  field vat: number {
     label = t("i.vat")
     value = round(total * 0.2, 2)
   }
 
-  field grand_total {
-    type = number
+  field grand_total: number {
     label = t("i.grand")
     value = total + vat
   }
 
-  field monthly {
-    type = number
+  field monthly: number {
     label = t("i.monthly")
     value = round(grand_total / 12, 2)
   }

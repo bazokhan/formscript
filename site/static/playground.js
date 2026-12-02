@@ -5,58 +5,26 @@ import { Engine } from '@formscript/engine';
 import { renderForm } from '@formscript/render-dom';
 
 const DEFAULT_SOURCE = `form loan_application version = "1.0" {
-  text {
-    "applicant.first": "First name"
-    "applicant.income": "Annual income"
-    "applicant.amount": "Loan amount"
-    "applicant.term": "Term in months"
-    "applicant.monthly": "Monthly payment"
-    "applicant.guarantor": "Guarantor name"
-  }
-
   group applicant {
-    field first_name {
-      type = string
-      label = t("applicant.first")
-      required = true
-    }
-    field annual_income {
-      type = number
-      label = t("applicant.income")
+    field first_name: string required "First name"
+    field annual_income: number "Annual income" {
       validate { min = 0 }
     }
-    field loan_amount {
-      type = number
-      label = t("applicant.amount")
+    field loan_amount: number "Loan amount" {
       validate { min = 0 }
     }
-    field term {
-      type = integer
-      label = t("applicant.term")
+    field term: integer "Term in months" {
       default = 60
     }
-    field monthly {
-      type = number
-      label = t("applicant.monthly")
+    field monthly: number "Monthly payment" {
       value = pmt(0.05 / 12, term, loan_amount)
     }
   }
 
   group guarantor {
-    field guarantor_name {
-      type = string
-      label = t("applicant.guarantor")
+    field guarantor_name: string "Guarantor name" {
       when = applicant.annual_income > 10000
     }
-  }
-
-  output {
-    applicant.first_name: string
-    applicant.annual_income: number
-    applicant.loan_amount: number
-    applicant.term: integer
-    applicant.monthly: number
-    guarantor.guarantor_name: string
   }
 }
 `;
