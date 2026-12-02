@@ -844,6 +844,8 @@ typed_attribute ::= "type" "=" type_ref
                   | "options" "=" options_def
 
 block_def       ::= block_kind block_name [ type_suffix ] { header_item } block
+                 |  block_kind block_name ( type_suffix | header_item ) { header_item }
+                                        (* header-only form: empty body, §4.17 *)
 block_name      ::= identifier | string_literal
 block_kind      ::= "field" | "group" | "repeat" | "section"
                   | "choice" | "state" | "page"
@@ -1659,12 +1661,16 @@ whose header declares a type and whose body also declares `type` is
 
 **Spec-4.64 (boolean flags).** A bare identifier in the header declares that
 property with the value `true`, exactly as the body attribute `name = true`
-would. The identifier MUST name a property that §8.1 lists for that entity
-and whose type is boolean (`required`, `hidden`, `readonly`, `overridable`,
-`inline`). An identifier that names no such property
-is `E-PROP-01` (unknown, or known but not boolean) or `E-PROP-02` (known and
-boolean, but not valid for this entity). A flag and a body attribute of the
-same name in one block are `E-CONFLICT-08`.
+would. Only the boolean properties of §8.1 are flag words: `required`,
+`hidden`, `readonly`, `overridable`, `inline`. The header ends at the first
+token that is neither a flag word nor a string literal; that token begins
+the next statement as usual (so `field x: string field y: integer` is two
+fields). A flag word that is not valid for the entity is `E-PROP-02` after
+expansion, exactly as the body attribute would be. Because the header ends
+at a non-flag token, a header-only block that is followed by a statement
+beginning with a flag word needs a separator: `field x: string; hidden =
+true`. A flag and a body attribute of the same name in one block are
+`E-CONFLICT-08`.
 
 **Spec-4.65 (inline label).** A string literal in the header declares the
 entity's visible label. It expands to two things: a `text` entry whose key is
@@ -5132,8 +5138,8 @@ form a version = "1.1" { field x: string "Name" field y: integer "Age" }
 | `form a version = "1.1" { field x: string { type = string } }` (header type and body `type`) | `E-CONFLICT-07` |
 | `form a version = "1.1" { group g: string }` (header type on a group) | `E-SYN-10` |
 | `form a version = "1.1" { field x: string "A" "B" }` (two inline labels) | `E-SYN-11` |
-| `form a version = "1.1" { field x: string nosuchflag }` | `E-PROP-01` |
-| `form a version = "1.1" { field x: string span }` (`span` is not boolean) | `E-PROP-01` |
+| `form a version = "1.1" { field x: string nosuchflag }` (not a flag word; cannot start a statement) | `E-SYN-01` |
+| `form a version = "1.1" { field x: string span }` (`span` is not a flag word) | `E-SYN-01` |
 | `form a version = "1.1" { field x: string required { required = true } }` | `E-CONFLICT-08` |
 | `form a version = "1.1" { field x: string "A" { label = "B" } }` | `E-CONFLICT-08` |
 | `form a version = "1.1" { field x: string "X" text { "x": "Y" } }` (inline label key collides with a text entry) | `E-SYN-08` |
@@ -5257,9 +5263,11 @@ form e version = "1.0" {
 }
 ```
 
-Shorthand forms (§4.17). Each of these MUST parse and compile, and each MUST
-expand to the same abstract syntax as the long-form document given with it
-(Spec-4.68).
+Shorthand forms (§4.17). Each of these MUST parse and compile, and each
+shorthand document and the long-form document given with it MUST produce the
+same form model: the shorthand's parser expansion (Spec-4.68) supplies what
+the long form writes out, and the derived output projection (Spec-4.67)
+matches the long form's explicit `output` block.
 
 ```forms
 form shorthand_a version = "1.1" {
