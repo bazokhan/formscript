@@ -1,6 +1,6 @@
 import type { Block, Document, Expression, SourceSpan } from '@formscript/ast';
 import { buildScopes, isDataBearing, type Declaration, type Scope } from '@formscript/scope';
-import { typeRefToDescriptor, type TypeDescriptor } from '@formscript/types';
+import { ANY, typeRefToDescriptor, type TypeDescriptor } from '@formscript/types';
 import {
   collectConstraints,
   validateOnOf,
@@ -258,8 +258,10 @@ export function buildFormModel(document: Document): FormModel {
 
   const output: OutputEntryModel[] = [];
   const effects: EffectModel[] = [];
+  let sawOutputBlock = false;
   for (const statement of document.form.body.statements) {
     if (statement.kind === 'output') {
+      sawOutputBlock = true;
       for (const entry of statement.entries) {
         output.push({ path: entry.path, type: typeRefToDescriptor(entry.type) });
       }
@@ -274,6 +276,17 @@ export function buildFormModel(document: Document): FormModel {
       ) {
         effects.push({ kind: statement.name, expression: statement.value });
       }
+    }
+  }
+
+  // Spec-4.67: a form with no `output` block submits everything — every
+  // declared field, choice, and repeat, in declaration order, at its own
+  // data path and with its declared type (a repeat's entry is `array`).
+  if (!sawOutputBlock) {
+    const ordered = [...entities].sort((a, b) => a.order - b.order);
+    for (const entity of ordered) {
+      if (entity.kind !== 'field' && entity.kind !== 'choice' && entity.kind !== 'repeat') continue;
+      output.push({ path: entity.path, type: entity.type ?? { name: 'array', element: ANY } });
     }
   }
 
