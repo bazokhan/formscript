@@ -7,21 +7,9 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_setgeopoint version = "1.0", title = "setgeopoint" {
-  text {
-    "visible_first_load": "odk-instance-first-load"
-    "changes": "xforms-value-changed"
-  }
-  field visible_first_load {
-    type = string
-    label = t("visible_first_load")
-  }
-  choice changes {
-    type = enum("10" = "10", "11" = "11")
-    label = t("changes")
-  }
-  field location_changed {
-    type = string
-  }
+  field visible_first_load: string "odk-instance-first-load"
+  choice changes: enum("10" = "10", "11" = "11") "xforms-value-changed"
+  field location_changed: string
   output {
     visible_first_load: string
     changes: enum("10" = "10", "11" = "11")

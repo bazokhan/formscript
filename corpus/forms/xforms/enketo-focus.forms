@@ -7,107 +7,46 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_focus version = "1.0", title = "Focus" {
-  text {
-    "field_page": "Field page"
-    "relevant_page": "Relevant page"
-    "select_page": "Select page"
-    "group_page": "Group page"
-    "group_page.group_readonly_empty_field": "Readonly (empty = hidden) field"
-    "group_page.group_readonly_calc_field": "Readonly (calculated) field"
-    "group_page.group_field": "Group field"
-    "group_page.group_field2": "Group field 2"
-    "repeats_page": "Repeats (grouped in field-list) page"
-    "repeats_page.repeats_page_2.repeats_readonly_empty_field": "Readonly (empty = hidden) field"
-    "repeats_page.repeats_page_2.repeats_readonly_calc_field": "Readonly (calculated) field"
-    "repeats_page.repeats_page_2.repeats_field": "Repeats field"
-    "repeats_page.repeats_page_2.repeats_field2": "Repeats field 2"
-    "repeat_page": "Repeat (self field-list) page"
-    "repeat_page.repeat_page_2.repeat_readonly_empty_field": "Readonly (empty = hidden) field"
-    "repeat_page.repeat_page_2.repeat_readonly_calc_field": "Readonly (calculated) field"
-    "repeat_page.repeat_page_2.repeat_field": "Repeat field"
-    "repeat_page.repeat_page_2.repeat_field2": "Repeat field 2"
-  }
-  field field_page {
-    type = string
-    label = t("field_page")
-  }
-  field relevant_page {
-    type = string
-    label = t("relevant_page")
+  field field_page: string "Field page"
+  field relevant_page: string "Relevant page" {
     when = field_page == "1"
   }
-  field select_page {
-    type = array(0..100) of enum("1" = "One")
-    label = t("select_page")
-  }
-  group group_page {
-    label = t("group_page")
-    field group_readonly_empty_field {
-      type = string
-      label = t("group_page.group_readonly_empty_field")
+  field select_page: array(0..100) of enum("1" = "One") "Select page"
+  group group_page "Group page" {
+    field group_readonly_empty_field: string "Readonly (empty = hidden) field" {
       readonly = true
     }
-    field group_readonly_calc_field {
-      type = string
-      label = t("group_page.group_readonly_calc_field")
+    field group_readonly_calc_field: string "Readonly (calculated) field" {
       readonly = true
       value = "calculated"
     }
-    field group_field {
-      type = array(0..100) of enum("1" = "One")
-      label = t("group_page.group_field")
-    }
-    field group_field2 {
-      type = array(0..100) of enum("1" = "One")
-      label = t("group_page.group_field2")
-    }
+    field group_field: array(0..100) of enum("1" = "One") "Group field"
+    field group_field2: array(0..100) of enum("1" = "One") "Group field 2"
   }
-  group repeats_page {
-    label = t("repeats_page")
+  group repeats_page "Repeats (grouped in field-list) page" {
     repeat repeats_page_2 {
-      field repeats_readonly_empty_field {
-        type = string
-        label = t("repeats_page.repeats_page_2.repeats_readonly_empty_field")
+      field repeats_readonly_empty_field: string "Readonly (empty = hidden) field" {
         readonly = true
       }
-      field repeats_readonly_calc_field {
-        type = string
-        label = t("repeats_page.repeats_page_2.repeats_readonly_calc_field")
+      field repeats_readonly_calc_field: string "Readonly (calculated) field" {
         readonly = true
         value = "calculated"
       }
-      field repeats_field {
-        type = array(0..100) of enum("1" = "One")
-        label = t("repeats_page.repeats_page_2.repeats_field")
-      }
-      field repeats_field2 {
-        type = array(0..100) of enum("1" = "One")
-        label = t("repeats_page.repeats_page_2.repeats_field2")
-      }
+      field repeats_field: array(0..100) of enum("1" = "One") "Repeats field"
+      field repeats_field2: array(0..100) of enum("1" = "One") "Repeats field 2"
     }
   }
-  group repeat_page {
-    label = t("repeat_page")
+  group repeat_page "Repeat (self field-list) page" {
     repeat repeat_page_2 {
-      field repeat_readonly_empty_field {
-        type = string
-        label = t("repeat_page.repeat_page_2.repeat_readonly_empty_field")
+      field repeat_readonly_empty_field: string "Readonly (empty = hidden) field" {
         readonly = true
       }
-      field repeat_readonly_calc_field {
-        type = string
-        label = t("repeat_page.repeat_page_2.repeat_readonly_calc_field")
+      field repeat_readonly_calc_field: string "Readonly (calculated) field" {
         readonly = true
         value = "calculated"
       }
-      field repeat_field {
-        type = array(0..100) of enum("1" = "One")
-        label = t("repeat_page.repeat_page_2.repeat_field")
-      }
-      field repeat_field2 {
-        type = array(0..100) of enum("1" = "One")
-        label = t("repeat_page.repeat_page_2.repeat_field2")
-      }
+      field repeat_field: array(0..100) of enum("1" = "One") "Repeat field"
+      field repeat_field2: array(0..100) of enum("1" = "One") "Repeat field 2"
     }
   }
   output {

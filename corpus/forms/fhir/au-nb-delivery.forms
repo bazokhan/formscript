@@ -7,154 +7,50 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form nb_delivery_q_en_s1 version = "1.0", title = "Newborn Delivery Questionnaire" {
-  text {
-    "f_1": "Facility / Location"
-    "f_2": "Birth Date / Time"
-    "f_3": "Sex"
-    "f_4": "Estimated Gestation"
-    "f_5": "Type of Birth"
-    "f_6": "Labour Initiation"
-    "f_7": "Pregnancy Complications"
-    "f_8": "Abnormalities Noted"
-    "f_9": "Birth Complications"
-    "f_10": "APGAR"
-    "f_10.f_10_1": "1 minute"
-    "f_10.f_10_2": "5 minute"
-    "f_10.f_10_3": "10 minute"
-    "f_11": "Birth Weight"
-    "f_12": "Birth Length"
-    "f_13": "Head Circumference"
-    "f_14": "Vitamin K"
-    "f_14.f_14_1": "Vitamin K1"
-    "f_14.f_14_1.f_14_1_1": "Dose"
-    "f_14.f_14_1.f_14_1_2": "Date"
-    "f_14.f_14_1.f_14_1_3": "Given"
-    "f_14.f_14_1.f_14_1_4": "Route"
-    "f_15": "Examiner"
-    "f_15.f_15_1": "Designation"
-    "f_15.f_15_2": "Venue"
-    "f_15.f_15_3": "Date & Time"
-  }
-  field f_1 {
-    type = string
-    label = t("f_1")
-  }
-  field f_2 {
-    type = datetime
-    label = t("f_2")
-  }
-  field f_3 {
-    type = string
-    label = t("f_3")
-  }
-  field f_4 {
-    type = string
-    label = t("f_4")
-  }
-  field f_5 {
-    type = string
-    label = t("f_5")
-  }
-  field f_6 {
-    type = string
-    label = t("f_6")
-  }
-  field f_7 {
-    type = string
-    label = t("f_7")
-    field f_7_1 {
-      type = string
-    }
-    field f_7_2 {
-      type = string
+  field f_1: string "Facility / Location"
+  field f_2: datetime "Birth Date / Time"
+  field f_3: string "Sex"
+  field f_4: string "Estimated Gestation"
+  field f_5: string "Type of Birth"
+  field f_6: string "Labour Initiation"
+  field f_7: string "Pregnancy Complications" {
+    field f_7_1: string
+    field f_7_2: string {
       render = "textarea"
     }
   }
-  field f_8 {
-    type = string
-    label = t("f_8")
-    field f_8_1 {
-      type = string
-    }
-    field f_8_2 {
-      type = string
+  field f_8: string "Abnormalities Noted" {
+    field f_8_1: string
+    field f_8_2: string {
       render = "textarea"
     }
   }
-  field f_9 {
-    type = string
-    label = t("f_9")
-    field f_9_1 {
-      type = string
-    }
-    field f_9_2 {
-      type = string
+  field f_9: string "Birth Complications" {
+    field f_9_1: string
+    field f_9_2: string {
       render = "textarea"
     }
   }
-  group f_10 {
-    label = t("f_10")
-    field f_10_1 {
-      type = number
-      label = t("f_10.f_10_1")
-    }
-    field f_10_2 {
-      type = number
-      label = t("f_10.f_10_2")
-    }
-    field f_10_3 {
-      type = number
-      label = t("f_10.f_10_3")
+  group f_10 "APGAR" {
+    field f_10_1: number "1 minute"
+    field f_10_2: number "5 minute"
+    field f_10_3: number "10 minute"
+  }
+  field f_11: number "Birth Weight"
+  field f_12: number "Birth Length"
+  field f_13: number "Head Circumference"
+  group f_14 "Vitamin K" {
+    group f_14_1 "Vitamin K1" {
+      field f_14_1_1: string "Dose"
+      field f_14_1_2: datetime "Date"
+      field f_14_1_3: string "Given"
+      field f_14_1_4: string "Route"
     }
   }
-  field f_11 {
-    type = number
-    label = t("f_11")
-  }
-  field f_12 {
-    type = number
-    label = t("f_12")
-  }
-  field f_13 {
-    type = number
-    label = t("f_13")
-  }
-  group f_14 {
-    label = t("f_14")
-    group f_14_1 {
-      label = t("f_14.f_14_1")
-      field f_14_1_1 {
-        type = string
-        label = t("f_14.f_14_1.f_14_1_1")
-      }
-      field f_14_1_2 {
-        type = datetime
-        label = t("f_14.f_14_1.f_14_1_2")
-      }
-      field f_14_1_3 {
-        type = string
-        label = t("f_14.f_14_1.f_14_1_3")
-      }
-      field f_14_1_4 {
-        type = string
-        label = t("f_14.f_14_1.f_14_1_4")
-      }
-    }
-  }
-  group f_15 {
-    label = t("f_15")
-    field f_15_1 {
-      type = string
-      label = t("f_15.f_15_1")
-    }
-    field f_15_2 {
-      type = string
-      label = t("f_15.f_15_2")
-    }
-    field f_15_3 {
-      type = datetime
-      label = t("f_15.f_15_3")
-    }
+  group f_15 "Examiner" {
+    field f_15_1: string "Designation"
+    field f_15_2: string "Venue"
+    field f_15_3: datetime "Date & Time"
   }
   output {
     f_1: string

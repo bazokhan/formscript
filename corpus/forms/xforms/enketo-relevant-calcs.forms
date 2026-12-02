@@ -7,38 +7,22 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_relevant_calcs version = "1.0", title = "relevant-calcs" {
-  text {
-    "a": "Enter text to make next group relevant"
-    "grp": "Group"
-    "grp.one": "Calculated:"
-    "grp.three": "Calculated:"
-  }
-  field a {
-    type = string
-    label = t("a")
-  }
-  group grp {
-    label = t("grp")
+  field a: string "Enter text to make next group relevant"
+  group grp "Group" {
     when = len(a) > 0
-    field one {
-      type = string
-      label = t("grp.one")
+    field one: string "Calculated:" {
       readonly = true
       value = toString("o") + toString("ne")
     }
-    field three {
-      type = string
-      label = t("grp.three")
+    field three: string "Calculated:" {
       readonly = true
       value = (a != "ignore") ? (toString("th") + toString("ree")) : ("ignore")
     }
   }
-  field two {
-    type = string
+  field two: string {
     value = toString("tw") + toString("o")
   }
-  field four {
-    type = string
+  field four: string {
     value = (a != "ignore") ? (toString("fo") + toString("ur")) : ("ignore")
   }
   output {

@@ -7,14 +7,9 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_repeat_default version = "1.0", title = "Repeat with defaults" {
-  text {
-    "rep.rep_2.num": "Enter a number"
-  }
   group rep {
     repeat rep_2 {
-      field num {
-        type = integer
-        label = t("rep.rep_2.num")
+      field num: integer "Enter a number" {
         default = 5
       }
     }

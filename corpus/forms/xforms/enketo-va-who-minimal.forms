@@ -7,28 +7,17 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_va_who_minimal version = "1.0", title = "2016 WHO Verbal Autopsy Form 1.5.3" {
-  text {
-    "consented.illhistory.signs_symptoms_final_illness.did_have_fever": "Did (s)he have a fever?"
-    "consented.illhistory.signs_symptoms_final_illness.fever_duration_unit": "How long did the fever last?"
-    "consented.illhistory.signs_symptoms_final_illness.fever_duration_days": "Enter how long the fever lasted in days:"
-  }
   group consented {
     group illhistory {
       group signs_symptoms_final_illness {
-        field did_have_fever {
-          type = string
-          label = t("consented.illhistory.signs_symptoms_final_illness.did_have_fever")
+        field did_have_fever: string "Did (s)he have a fever?" {
           required = true
         }
-        field fever_duration_unit {
-          type = string
-          label = t("consented.illhistory.signs_symptoms_final_illness.fever_duration_unit")
+        field fever_duration_unit: string "How long did the fever last?" {
           when = did_have_fever == "yes"
           required = true
         }
-        field fever_duration_days {
-          type = integer
-          label = t("consented.illhistory.signs_symptoms_final_illness.fever_duration_days")
+        field fever_duration_days: integer "Enter how long the fever lasted in days:" {
           when = fever_duration_unit == "days"
           required = true
         }

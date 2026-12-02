@@ -7,18 +7,10 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_repeat_multiple_shared_datalist_itemsets version = "1.0", title = "repeat-multiple-shared-datalist-itemsets" {
-  text {
-    "rep": "Repeat with multiple shared itemsets which render shared `datalist` elements"
-  }
-  group rep {
-    label = t("rep")
+  group rep "Repeat with multiple shared itemsets which render shared `datalist` elements" {
     repeat rep_2 {
-      field item_0 {
-        type = string
-      }
-      field item_1 {
-        type = string
-      }
+      field item_0: string
+      field item_1: string
     }
   }
   output {

@@ -7,44 +7,23 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_jr_choice_name version = "1.0", title = "Test Issue 3281" {
-  text {
-    "input": "Input"
-    "translator": "Translator"
-    "debug": "jr:choice-name($ {translator},'$ {translator}') = ****"
-    "note": "The value above is stale if _Input_ is changed and you leave the textbox since it modifies the choice label for _Translator_ but not the value. The choice-name function gets updated if the choice value is modified, but should also update if the choice label changes."
-    "note_relative": "output when using relative paths = ****"
-  }
-  field input {
-    type = string
-    label = t("input")
+  field input: string "Input" {
     default = "Default Value"
   }
-  choice translator {
-    type = enum("district_hospital" = "[] District", "health_center" = "[] Health Center", "clinic" = "[] Area")
-    label = t("translator")
+  choice translator: enum("district_hospital" = "[] District", "health_center" = "[] Health Center", "clinic" = "[] Area") "Translator" {
     default = "clinic"
   }
-  field debug {
-    type = string
-    label = t("debug")
+  field debug: string "jr:choice-name($ {translator},'$ {translator}') = ****" {
     readonly = true
   }
-  field note {
-    type = string
-    label = t("note")
+  field note: string "The value above is stale if _Input_ is changed and you leave the textbox since it modifies the choice label for _Translator_ but not the value. The choice-name function gets updated if the choice value is modified, but should also update if the choice label changes." {
     readonly = true
   }
-  field note_relative {
-    type = string
-    label = t("note_relative")
+  field note_relative: string "output when using relative paths = ****" {
     readonly = true
   }
-  field output {
-    type = string
-  }
-  field output_relative {
-    type = string
-  }
+  field output: string
+  field output_relative: string
   output {
     input: string
     translator: enum("district_hospital" = "[] District", "health_center" = "[] Health Center", "clinic" = "[] Area")

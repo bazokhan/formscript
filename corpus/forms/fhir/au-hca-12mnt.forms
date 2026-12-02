@@ -7,379 +7,158 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form hca_12mnth_q_en_s1 version = "1.0", title = "Health Check Assessment 12 Months Questionnaire" {
-  text {
-    "f_1": "Venue"
-    "f_2": "Date / Time"
-    "f_3": "Child's Age"
-    "f_4": "Weight"
-    "f_4.f_4_1.f_4_1_1": "Value"
-    "f_4.f_4_1.f_4_1_2": "Outcome"
-    "f_4.f_4_1.f_4_1_3": "Comments"
-    "f_5": "Length"
-    "f_5.f_5_1.f_5_1_1": "Value"
-    "f_5.f_5_1.f_5_1_2": "Outcome"
-    "f_5.f_5_1.f_5_1_3": "Comments"
-    "f_6": "Head Circumference"
-    "f_6.f_6_1.f_6_1_1": "Value"
-    "f_6.f_6_1.f_6_1_2": "Outcome"
-    "f_6.f_6_1.f_6_1_3": "Comments"
-    "f_7": "Head Shape"
-    "f_7.f_7_1.f_7_1_1": "Outcome"
-    "f_7.f_7_1.f_7_1_2": "Comments"
-    "f_8": "Ears"
-    "f_8.f_8_1": "Show Details"
-    "f_8.f_8_1.f_8_1_1": "Left"
-    "f_8.f_8_1.f_8_1_2": "Right"
-    "f_8.f_8_1.f_8_1_3": "Comments"
-    "f_9": "Eyes"
-    "f_9.f_9_1": "Show Details"
-    "f_9.f_9_1.f_9_1_1": "Left"
-    "f_9.f_9_1.f_9_1_2": "Right"
-    "f_9.f_9_1.f_9_1_3": "Comments"
-    "f_10": "Development"
-    "f_10.f_10_1.f_10_1_1": "Outcome"
-    "f_10.f_10_1.f_10_1_2": "Comments"
-    "f_11": "Testes fully descended"
-    "f_11.f_11_1": "Show Details"
-    "f_11.f_11_1.f_11_1_1": "Left"
-    "f_11.f_11_1.f_11_1_2": "Right"
-    "f_11.f_11_1.f_11_1_3": "Comments"
-    "f_12": "Hips"
-    "f_12.f_12_1.f_12_1_1": "Outcome"
-    "f_12.f_12_1.f_12_1_2": "Comments"
-    "f_13": "Gait"
-    "f_13.f_13_1.f_13_1_1": "Outcome"
-    "f_13.f_13_1.f_13_1_2": "Comments"
-    "f_14": "Skin"
-    "f_14.f_14_1.f_14_1_1": "Outcome"
-    "f_14.f_14_1.f_14_1_2": "Comments"
-    "f_15": "Oral Health"
-    "f_15.f_15_1.f_15_1_1": "Outcome"
-    "f_15.f_15_1.f_15_1_2": "Comments"
-    "f_16": "Immunisation completed"
-    "f_18": "Hearing Check"
-    "f_18.f_18_1": "Show Details"
-    "f_18.f_18_1.f_18_1_1": "Tympanometry"
-    "f_18.f_18_1.f_18_1_2": "Comments"
-    "f_19": "Iron Testing"
-    "f_19.f_19_1": "Show Details"
-    "f_19.f_19_1.f_19_1_1": "Completed"
-    "f_19.f_19_1.f_19_1_2": "Type"
-    "f_19.f_19_1.f_19_1_3": "Type"
-    "f_19.f_19_1.f_19_1_4": "Result"
-    "f_19.f_19_1.f_19_1_5": "Result"
-    "f_19.f_19_1.f_19_1_6": "Comments"
-    "f_20": "Deworming"
-    "f_20.f_20_1": "Show Details"
-    "f_20.f_20_1.f_20_1_1": "Medication Given"
-    "f_20.f_20_1.f_20_1_2": "Comments"
-    "f_22": "Examiner"
-    "f_22.f_22_1": "Designation"
-    "f_22.f_22_2": "Venue"
-    "f_22.f_22_3": "Date & Time"
-  }
-  field f_1 {
-    type = string
-    label = t("f_1")
-  }
-  field f_2 {
-    type = datetime
-    label = t("f_2")
-  }
-  field f_3 {
-    type = string
-    label = t("f_3")
+  field f_1: string "Venue"
+  field f_2: datetime "Date / Time"
+  field f_3: string "Child's Age" {
     render = "textarea"
   }
-  group f_4 {
-    label = t("f_4")
-    field f_4_1 {
-      type = string
-      field f_4_1_1 {
-        type = string
-        label = t("f_4.f_4_1.f_4_1_1")
+  group f_4 "Weight" {
+    field f_4_1: string {
+      field f_4_1_1: string "Value" {
         render = "textarea"
       }
-      field f_4_1_2 {
-        type = string
-        label = t("f_4.f_4_1.f_4_1_2")
-      }
-      field f_4_1_3 {
-        type = string
-        label = t("f_4.f_4_1.f_4_1_3")
+      field f_4_1_2: string "Outcome"
+      field f_4_1_3: string "Comments" {
         render = "textarea"
       }
     }
   }
-  group f_5 {
-    label = t("f_5")
-    field f_5_1 {
-      type = string
-      field f_5_1_1 {
-        type = string
-        label = t("f_5.f_5_1.f_5_1_1")
+  group f_5 "Length" {
+    field f_5_1: string {
+      field f_5_1_1: string "Value" {
         render = "textarea"
       }
-      field f_5_1_2 {
-        type = string
-        label = t("f_5.f_5_1.f_5_1_2")
-      }
-      field f_5_1_3 {
-        type = string
-        label = t("f_5.f_5_1.f_5_1_3")
+      field f_5_1_2: string "Outcome"
+      field f_5_1_3: string "Comments" {
         render = "textarea"
       }
     }
   }
-  group f_6 {
-    label = t("f_6")
-    field f_6_1 {
-      type = string
-      field f_6_1_1 {
-        type = string
-        label = t("f_6.f_6_1.f_6_1_1")
-      }
-      field f_6_1_2 {
-        type = string
-        label = t("f_6.f_6_1.f_6_1_2")
-      }
-      field f_6_1_3 {
-        type = string
-        label = t("f_6.f_6_1.f_6_1_3")
+  group f_6 "Head Circumference" {
+    field f_6_1: string {
+      field f_6_1_1: string "Value"
+      field f_6_1_2: string "Outcome"
+      field f_6_1_3: string "Comments" {
         render = "textarea"
       }
     }
   }
-  group f_7 {
-    label = t("f_7")
-    field f_7_1 {
-      type = string
-      field f_7_1_1 {
-        type = string
-        label = t("f_7.f_7_1.f_7_1_1")
-      }
-      field f_7_1_2 {
-        type = string
-        label = t("f_7.f_7_1.f_7_1_2")
+  group f_7 "Head Shape" {
+    field f_7_1: string {
+      field f_7_1_1: string "Outcome"
+      field f_7_1_2: string "Comments" {
         render = "textarea"
       }
     }
   }
-  group f_8 {
-    label = t("f_8")
-    group f_8_1 {
-      label = t("f_8.f_8_1")
-      field f_8_1_1 {
-        type = string
-        label = t("f_8.f_8_1.f_8_1_1")
-      }
-      field f_8_1_2 {
-        type = string
-        label = t("f_8.f_8_1.f_8_1_2")
-      }
-      field f_8_1_3 {
-        type = string
-        label = t("f_8.f_8_1.f_8_1_3")
+  group f_8 "Ears" {
+    group f_8_1 "Show Details" {
+      field f_8_1_1: string "Left"
+      field f_8_1_2: string "Right"
+      field f_8_1_3: string "Comments" {
         render = "textarea"
       }
     }
   }
-  group f_9 {
-    label = t("f_9")
-    group f_9_1 {
-      label = t("f_9.f_9_1")
-      field f_9_1_1 {
-        type = string
-        label = t("f_9.f_9_1.f_9_1_1")
-      }
-      field f_9_1_2 {
-        type = string
-        label = t("f_9.f_9_1.f_9_1_2")
-      }
-      field f_9_1_3 {
-        type = string
-        label = t("f_9.f_9_1.f_9_1_3")
+  group f_9 "Eyes" {
+    group f_9_1 "Show Details" {
+      field f_9_1_1: string "Left"
+      field f_9_1_2: string "Right"
+      field f_9_1_3: string "Comments" {
         render = "textarea"
       }
     }
   }
-  group f_10 {
-    label = t("f_10")
-    field f_10_1 {
-      type = string
-      field f_10_1_1 {
-        type = string
-        label = t("f_10.f_10_1.f_10_1_1")
-      }
-      field f_10_1_2 {
-        type = string
-        label = t("f_10.f_10_1.f_10_1_2")
+  group f_10 "Development" {
+    field f_10_1: string {
+      field f_10_1_1: string "Outcome"
+      field f_10_1_2: string "Comments" {
         render = "textarea"
       }
     }
   }
-  group f_11 {
-    label = t("f_11")
-    group f_11_1 {
-      label = t("f_11.f_11_1")
-      field f_11_1_1 {
-        type = string
-        label = t("f_11.f_11_1.f_11_1_1")
-      }
-      field f_11_1_2 {
-        type = string
-        label = t("f_11.f_11_1.f_11_1_2")
-      }
-      field f_11_1_3 {
-        type = string
-        label = t("f_11.f_11_1.f_11_1_3")
+  group f_11 "Testes fully descended" {
+    group f_11_1 "Show Details" {
+      field f_11_1_1: string "Left"
+      field f_11_1_2: string "Right"
+      field f_11_1_3: string "Comments" {
         render = "textarea"
       }
     }
   }
-  group f_12 {
-    label = t("f_12")
-    field f_12_1 {
-      type = string
-      field f_12_1_1 {
-        type = string
-        label = t("f_12.f_12_1.f_12_1_1")
-      }
-      field f_12_1_2 {
-        type = string
-        label = t("f_12.f_12_1.f_12_1_2")
+  group f_12 "Hips" {
+    field f_12_1: string {
+      field f_12_1_1: string "Outcome"
+      field f_12_1_2: string "Comments" {
         render = "textarea"
       }
     }
   }
-  group f_13 {
-    label = t("f_13")
-    field f_13_1 {
-      type = string
-      field f_13_1_1 {
-        type = string
-        label = t("f_13.f_13_1.f_13_1_1")
-      }
-      field f_13_1_2 {
-        type = string
-        label = t("f_13.f_13_1.f_13_1_2")
+  group f_13 "Gait" {
+    field f_13_1: string {
+      field f_13_1_1: string "Outcome"
+      field f_13_1_2: string "Comments" {
         render = "textarea"
       }
     }
   }
-  group f_14 {
-    label = t("f_14")
-    field f_14_1 {
-      type = string
-      field f_14_1_1 {
-        type = string
-        label = t("f_14.f_14_1.f_14_1_1")
-      }
-      field f_14_1_2 {
-        type = string
-        label = t("f_14.f_14_1.f_14_1_2")
+  group f_14 "Skin" {
+    field f_14_1: string {
+      field f_14_1_1: string "Outcome"
+      field f_14_1_2: string "Comments" {
         render = "textarea"
       }
     }
   }
-  group f_15 {
-    label = t("f_15")
-    field f_15_1 {
-      type = string
-      field f_15_1_1 {
-        type = string
-        label = t("f_15.f_15_1.f_15_1_1")
-      }
-      field f_15_1_2 {
-        type = string
-        label = t("f_15.f_15_1.f_15_1_2")
+  group f_15 "Oral Health" {
+    field f_15_1: string {
+      field f_15_1_1: string "Outcome"
+      field f_15_1_2: string "Comments" {
         render = "textarea"
       }
     }
   }
-  field f_16 {
-    type = string
-    label = t("f_16")
-  }
-  group f_18 {
-    label = t("f_18")
-    group f_18_1 {
-      label = t("f_18.f_18_1")
-      field f_18_1_1 {
-        type = string
-        label = t("f_18.f_18_1.f_18_1_1")
-      }
-      field f_18_1_2 {
-        type = string
-        label = t("f_18.f_18_1.f_18_1_2")
+  field f_16: string "Immunisation completed"
+  group f_18 "Hearing Check" {
+    group f_18_1 "Show Details" {
+      field f_18_1_1: string "Tympanometry"
+      field f_18_1_2: string "Comments" {
         render = "textarea"
       }
     }
   }
-  group f_19 {
-    label = t("f_19")
-    group f_19_1 {
-      label = t("f_19.f_19_1")
-      field f_19_1_1 {
-        type = string
-        label = t("f_19.f_19_1.f_19_1_1")
-      }
-      field f_19_1_2 {
-        type = string
-        label = t("f_19.f_19_1.f_19_1_2")
+  group f_19 "Iron Testing" {
+    group f_19_1 "Show Details" {
+      field f_19_1_1: string "Completed"
+      field f_19_1_2: string "Type" {
         render = "textarea"
       }
-      field f_19_1_3 {
-        type = string
-        label = t("f_19.f_19_1.f_19_1_3")
+      field f_19_1_3: string "Type" {
         render = "textarea"
       }
-      field f_19_1_4 {
-        type = string
-        label = t("f_19.f_19_1.f_19_1_4")
+      field f_19_1_4: string "Result" {
         render = "textarea"
       }
-      field f_19_1_5 {
-        type = string
-        label = t("f_19.f_19_1.f_19_1_5")
+      field f_19_1_5: string "Result" {
         render = "textarea"
       }
-      field f_19_1_6 {
-        type = string
-        label = t("f_19.f_19_1.f_19_1_6")
+      field f_19_1_6: string "Comments" {
         render = "textarea"
       }
     }
   }
-  group f_20 {
-    label = t("f_20")
-    group f_20_1 {
-      label = t("f_20.f_20_1")
-      field f_20_1_1 {
-        type = string
-        label = t("f_20.f_20_1.f_20_1_1")
-      }
-      field f_20_1_2 {
-        type = string
-        label = t("f_20.f_20_1.f_20_1_2")
+  group f_20 "Deworming" {
+    group f_20_1 "Show Details" {
+      field f_20_1_1: string "Medication Given"
+      field f_20_1_2: string "Comments" {
         render = "textarea"
       }
     }
   }
-  group f_22 {
-    label = t("f_22")
-    field f_22_1 {
-      type = string
-      label = t("f_22.f_22_1")
-    }
-    field f_22_2 {
-      type = string
-      label = t("f_22.f_22_2")
-    }
-    field f_22_3 {
-      type = datetime
-      label = t("f_22.f_22_3")
-    }
+  group f_22 "Examiner" {
+    field f_22_1: string "Designation"
+    field f_22_2: string "Venue"
+    field f_22_3: datetime "Date & Time"
   }
   output {
     f_1: string

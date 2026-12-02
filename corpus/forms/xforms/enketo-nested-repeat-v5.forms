@@ -7,27 +7,15 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_nested_repeat_v5 version = "1.0", title = "Nested repeat with children that have relevants" {
-  text {
-    "region": "Section-Project location"
-    "region.region_2.livestock": "Section-Project Focus Areas_Livestock"
-    "region.region_2.livestock.livestock_2.type": "29. Livestock type"
-    "region.region_2.livestock.livestock_2.type_other": "Specify Other Livestock Type"
-  }
-  group region {
-    label = t("region")
+  group region "Section-Project location" {
     repeat region_2 {
-      group livestock {
-        label = t("region.region_2.livestock")
+      group livestock "Section-Project Focus Areas_Livestock" {
         repeat livestock_2 {
-          field type {
-            type = enum("d" = "Dairy_cattle", "other" = "Other")
-            label = t("region.region_2.livestock.livestock_2.type")
+          field type: enum("d" = "Dairy_cattle", "other" = "Other") "29. Livestock type" {
             when = 1 + 1
             required = true
           }
-          field type_other {
-            type = string
-            label = t("region.region_2.livestock.livestock_2.type_other")
+          field type_other: string "Specify Other Livestock Type" {
             when = type == "other"
           }
         }

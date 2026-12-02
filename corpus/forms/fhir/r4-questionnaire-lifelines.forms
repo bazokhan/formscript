@@ -7,50 +7,16 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form f201 version = "1.0", title = "Untitled questionnaire" {
-  text {
-    "f_1": "Do you have allergies?"
-    "f_2": "General questions"
-    "f_2.f_2_1": "What is your gender?"
-    "f_2.f_2_2": "What is your date of birth?"
-    "f_2.f_2_3": "What is your country of birth?"
-    "f_2.f_2_4": "What is your marital status?"
-    "f_3": "Intoxications"
-    "f_3.f_3_1": "Do you smoke?"
-    "f_3.f_3_2": "Do you drink alchohol?"
+  field f_1: boolean "Do you have allergies?"
+  group f_2 "General questions" {
+    field f_2_1: string "What is your gender?"
+    field f_2_2: date "What is your date of birth?"
+    field f_2_3: string "What is your country of birth?"
+    field f_2_4: string "What is your marital status?"
   }
-  field f_1 {
-    type = boolean
-    label = t("f_1")
-  }
-  group f_2 {
-    label = t("f_2")
-    field f_2_1 {
-      type = string
-      label = t("f_2.f_2_1")
-    }
-    field f_2_2 {
-      type = date
-      label = t("f_2.f_2_2")
-    }
-    field f_2_3 {
-      type = string
-      label = t("f_2.f_2_3")
-    }
-    field f_2_4 {
-      type = string
-      label = t("f_2.f_2_4")
-    }
-  }
-  group f_3 {
-    label = t("f_3")
-    field f_3_1 {
-      type = boolean
-      label = t("f_3.f_3_1")
-    }
-    field f_3_2 {
-      type = boolean
-      label = t("f_3.f_3_2")
-    }
+  group f_3 "Intoxications" {
+    field f_3_1: boolean "Do you smoke?"
+    field f_3_2: boolean "Do you drink alchohol?"
   }
   output {
     f_1: boolean

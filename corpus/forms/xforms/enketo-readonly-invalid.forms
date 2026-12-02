@@ -7,28 +7,17 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_readonly_invalid version = "1.0", title = "readonly-invalid" {
-  text {
-    "txt": "Type \"invalid\" to make question below invalid."
-    "n1": "The first note"
-    "n2": "The second note"
-  }
-  field txt {
-    type = string
-    label = t("txt")
+  field txt: string "Type \"invalid\" to make question below invalid." {
     default = "valid"
   }
-  field n1 {
-    type = string
-    label = t("n1")
+  field n1: string "The first note" {
     readonly = true
     value = txt
     validate {
       custom = self != "invalid"
     }
   }
-  field n2 {
-    type = string
-    label = t("n2")
+  field n2: string "The second note" {
     value = txt
     validate {
       custom = self != "invalid"

@@ -7,19 +7,10 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_exclude_non_relevant_repeat_irrelevant_date version = "1.0", title = "repeat" {
-  text {
-    "rep.rep_2.a": "Enter text to make next question relevant"
-    "rep.rep_2.b": "Enter number"
-  }
   group rep {
     repeat rep_2 {
-      field a {
-        type = string
-        label = t("rep.rep_2.a")
-      }
-      field b {
-        type = integer
-        label = t("rep.rep_2.b")
+      field a: string "Enter text to make next question relevant"
+      field b: integer "Enter number" {
         when = len(a) > 0
       }
     }

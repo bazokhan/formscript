@@ -7,12 +7,7 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_select_dynamic_readonly version = "1.0", title = "Filter Test" {
-  text {
-    "a": "Units"
-  }
-  field a {
-    type = string
-    label = t("a")
+  field a: string "Units" {
     readonly = true
     default = "0.018"
   }

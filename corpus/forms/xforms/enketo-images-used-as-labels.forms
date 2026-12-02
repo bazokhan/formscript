@@ -10,8 +10,7 @@ form enketo_images_used_as_labels version = "1.0", title = "Test form title" {
   text {
     "satis_global": "Dans quelle mesure êtes-vous satisfait(e) de l'activité?"
   }
-  field satis_global {
-    type = string
+  field satis_global: string {
     options = ["1" = "Plutôt insatisfait.e", "0" = "Très insatisfait.e"]
     label = t("satis_global")
   }

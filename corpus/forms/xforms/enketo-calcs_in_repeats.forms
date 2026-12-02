@@ -7,51 +7,30 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_calcs_in_repeats version = "1.0", title = "calcs_in_repeats" {
-  text {
-    "cond1": "enter 'yes' to make calc1 relevant"
-    "rep1.rep1_2.num1": "enter a number"
-    "rep1.rep1_2.grp.note": "just a note"
-    "note1": "value of num1 inside (first) repeat is:"
-  }
-  field cond1 {
-    type = string
-    label = t("cond1")
-  }
+  field cond1: string "enter 'yes' to make calc1 relevant"
   group rep1 {
     repeat rep1_2 {
-      field num1 {
-        type = integer
-        label = t("rep1.rep1_2.num1")
-      }
+      field num1: integer "enter a number"
       group grp {
         when = num1 > 5
-        field note {
-          type = string
-          label = t("rep1.rep1_2.grp.note")
-        }
+        field note: string "just a note"
       }
     }
   }
-  field note1 {
-    type = string
-    label = t("note1")
+  field note1: string "value of num1 inside (first) repeat is:" {
     readonly = true
   }
-  field uuid {
-    type = string
+  field uuid: string {
     value = "47eed988240249948e42aadfa6bcdb86"
   }
-  field calc1 {
-    type = string
+  field calc1: string {
     when = cond1 == "yes"
     value = toString(1 + 2)
   }
-  field calc2 {
-    type = string
+  field calc2: string {
     value = toString("1") + toString("2")
   }
-  field num1_2 {
-    type = string
+  field num1_2: string {
     value = toString(rep1.rep1_2.num1 * 20)
   }
   output {

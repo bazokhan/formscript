@@ -7,24 +7,14 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_repeat_count_relevant version = "1.0", title = "Repeat Count 0 with relevant" {
-  text {
-    "q1": "Number:"
-    "rep": "label (count: )"
-    "rep.rep_2.q2": "Name:"
-  }
-  field q1 {
-    type = integer
-    label = t("q1")
+  field q1: integer "Number:" {
     required = true
   }
-  group rep {
-    label = t("rep")
+  group rep "label (count: )" {
     when = q1 > 0
     repeat rep_2 {
       when = q1 > 0
-      field q2 {
-        type = string
-        label = t("rep.rep_2.q2")
+      field q2: string "Name:" {
         required = true
       }
     }

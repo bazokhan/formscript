@@ -7,26 +7,12 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_nested_repeats_itemset version = "1.0", title = "bug747" {
-  text {
-    "name_of_region": "Section-Project location"
-    "name_of_region.name_of_region_2.region": "24.Region"
-    "name_of_region.name_of_region_2.name_of_zone": "Section-Name"
-    "name_of_region.name_of_region_2.name_of_zone.name_of_zone_2.zone": "33.Zone name"
-  }
-  group name_of_region {
-    label = t("name_of_region")
+  group name_of_region "Section-Project location" {
     repeat name_of_region_2 {
-      choice region {
-        type = enum("tigray" = "Tigray", "afar" = "Afar")
-        label = t("name_of_region.name_of_region_2.region")
-      }
-      group name_of_zone {
-        label = t("name_of_region.name_of_region_2.name_of_zone")
+      choice region: enum("tigray" = "Tigray", "afar" = "Afar") "24.Region"
+      group name_of_zone "Section-Name" {
         repeat name_of_zone_2 {
-          field zone {
-            type = string
-            label = t("name_of_region.name_of_region_2.name_of_zone.name_of_zone_2.zone")
-          }
+          field zone: string "33.Zone name"
         }
       }
     }

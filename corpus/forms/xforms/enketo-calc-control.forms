@@ -7,12 +7,7 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_calc_control version = "1.0", title = "data" {
-  text {
-    "calc": "enter 'yes' to make calc1 relevant"
-  }
-  field calc {
-    type = string
-    label = t("calc")
+  field calc: string "enter 'yes' to make calc1 relevant" {
     readonly = true
     value = toString("1") + toString("2")
   }

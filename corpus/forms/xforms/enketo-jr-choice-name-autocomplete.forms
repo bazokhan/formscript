@@ -7,17 +7,9 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_jr_choice_name_autocomplete version = "1.0", title = "Label Test" {
-  field choice {
-    type = enum("1" = "The First Choice", "2" = "The Second Choice", "3" = "The Third Choice")
-    required = true
-  }
-  field my_note {
-    type = string
-    readonly = true
-  }
-  field choice_name {
-    type = string
-  }
+  field choice: enum("1" = "The First Choice", "2" = "The Second Choice", "3" = "The Third Choice") required
+  field my_note: string readonly
+  field choice_name: string
   output {
     choice: enum("1" = "The First Choice", "2" = "The Second Choice", "3" = "The Third Choice")
     my_note: string

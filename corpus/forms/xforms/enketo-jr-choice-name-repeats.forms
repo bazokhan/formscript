@@ -7,25 +7,13 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_jr_choice_name_repeats version = "1.0", title = "jr_choice_name in repeats groups" {
-  text {
-    "r1.r1_2.province_name": "Province"
-    "r1.r1_2.county_name": "Counties in"
-  }
   group r1 {
     repeat r1_2 {
-      choice province_name {
-        type = enum("Central" = "Central")
-        label = t("r1.r1_2.province_name")
-      }
-      field county_name {
-        type = string
-        label = t("r1.r1_2.county_name")
-      }
+      choice province_name: enum(Central) "Province"
+      field county_name: string "Counties in"
     }
   }
-  field province_label {
-    type = string
-  }
+  field province_label: string
   output {
     r1.r1_2: array
     province_label: string

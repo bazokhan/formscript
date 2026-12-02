@@ -7,19 +7,8 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_thedata version = "1.0", title = "thedata" {
-  text {
-    "nodeA": "mylabel"
-    "nodeB": "mylabel"
-    "repeatGroup.repeatGroup_2.nodeC": "mylabel"
-    "nodeF": "mylabel"
-  }
-  field nodeA {
-    type = datetime
-    label = t("nodeA")
-  }
-  field nodeB {
-    type = string
-    label = t("nodeB")
+  field nodeA: datetime "mylabel"
+  field nodeB: string "mylabel" {
     default = "b"
     validate {
       custom = self != "c"
@@ -27,16 +16,12 @@ form enketo_thedata version = "1.0", title = "thedata" {
   }
   group repeatGroup {
     repeat repeatGroup_2 {
-      field nodeC {
-        type = string
-        label = t("repeatGroup.repeatGroup_2.nodeC")
+      field nodeC: string "mylabel" {
         default = "c3"
       }
     }
   }
-  field nodeF {
-    type = string
-    label = t("nodeF")
+  field nodeF: string "mylabel" {
     required = true
   }
   output {

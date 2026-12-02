@@ -7,15 +7,12 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_jr_choice_name_external version = "1.0", title = "Choice name enketo" {
-  field question {
-    type = string
+  field question: string {
     options = ["a" = "A", "b" = "B", "c" = "C", "d" = "D"]
     default = "a"
     required = true
   }
-  field questionname {
-    type = string
-  }
+  field questionname: string
   output {
     question: string
     questionname: string

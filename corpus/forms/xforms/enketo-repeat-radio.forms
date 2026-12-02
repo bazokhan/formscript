@@ -7,15 +7,9 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_repeat_radio version = "1.0", title = "repeat with radio button question" {
-  text {
-    "rep.rep_2.num": "13. Known Surgical Intervention Prior to Index Surgery:"
-  }
   group rep {
     repeat rep_2 {
-      choice num {
-        type = enum("1" = "Yes", "0" = "No")
-        label = t("rep.rep_2.num")
-      }
+      choice num: enum("1" = "Yes", "0" = "No") "13. Known Surgical Intervention Prior to Index Surgery:"
     }
   }
   output {

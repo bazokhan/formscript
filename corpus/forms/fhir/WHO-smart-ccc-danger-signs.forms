@@ -8,35 +8,17 @@
 
 form Ccc_b7_lti_dangersigns version = "1.0", title = "Ccc.B7.LTI-DangerSigns" {
   text {
-    "Ccc_B7_DE02": "Convulsing Now"
     "Ccc_B7_DE02.Ccc_B7_DE02_help": "During a convulsion, the child’s arms and legs stiffen because the muscles are contracting. The child may lose consciousness or not be able to respond to spoken directions."
-    "Ccc_B7_B8_B9_DE01": "Continue to Assess Sick Child"
-    "stable_child.Ccc_B7_DE03": "Convulsion(s) in this Illness"
     "stable_child.Ccc_B7_DE03.Ccc_B7_DE03_help": "During a convulsion, the child’s arms and legs stiffen because the muscles are contracting. The child may lose consciousness or not be able to respond to spoken directions. Use words the caregiver understands. For example, the caregiver may call convulsions “fits” or “spasms.”"
-    "stable_child.Ccc_B7_DE08b": "Unconscious or Lethargic"
     "stable_child.Ccc_B7_DE08b.Ccc_B7_DE08b_help": "A <b>lethargic child is not awake and alert when she should be.</b> The child is drowsy and does not show interest in what is happening around her.</p>\n\n\t<p>Often the lethargic child does not look at his caregiver or watch your face when you talk, or will not respond if you clap or snap your fingers. The child may stare blankly and appear not to notice what is going on around him.</p>\n\n\t<p>An <b>unconscious child cannot be wakened.</b> He does not respond when he is touched, shaken, or spoken to. Ask the caregiver if the child seems unusually sleepy or if she cannot wake the child. Look to see if the child wakens when the caregiver talks or shakes the child or when you clap your hands."
-    "stable_child.Ccc_B7_DE08": "Unconscious"
     "stable_child.Ccc_B7_DE08.Ccc_B7_DE08_help": "An <b>unconscious child cannot be wakened</b>. He does not respond when he is touched, shaken, or spoken to. Ask the caregiver if the child seems unusually sleepy or if she cannot wake the child. Look to see if the child wakens when the caregiver talks or shakes the child or when you clap your hands."
-    "stable_child.Ccc_B7_DE08a": "Lethargic"
     "stable_child.Ccc_B7_DE08a.Ccc_B7_DE08a_help": "A <b>lethargic child is not awake and alert when she should be.</b> The child is drowsy and does not show interest in what is happening around her.</p>\n\n\t<p>Often the lethargic child does not look at his caregiver or watch your face when you talk, or will not respond if you clap or snap your fingers. The child may stare blankly and appear not to notice what is going on around him.  An unconscious child cannot be wakened. He does not respond when he is touched, shaken, or spoken to. Ask the caregiver if the child seems unusually sleepy or if she cannot wake the child. Look to see if the child wakens when the caregiver talks or shakes the child or when you clap your hands."
-    "stable_child.Ccc_B7_DE09": "Not able to drink or breastfeed"
     "stable_child.Ccc_B7_DE09.Ccc_B7_DE09_help": "A child has the sign not able to drink or breastfeed <b>if the child is not able to suck or swallow when offered a drink or breast milk.</b></p>\n\n\t<p><b>When you ask the caregiver if the child is able to drink, make sure that she understands the question.</b> If she says that her child is not able to drink or breastfeed, ask her to describe what happens when she offers the child something to drink. For example, is the child able to take fluid into his mouth and swallow it?<br />\nIf you are not sure about the caregiver’s answer, <b>ask her to offer the child a drink of clean water or breast milk. Look to see if the child is swallowing the water or breast milk.</b></p>\n\n\t<p>A child who is breastfed may have difficulty sucking when his nose is blocked. <b>If the child’s nose is blocked, clear it.</b> If the child can breastfeed after the nose is cleared, the child does not have the danger sign, “not able to drink or breastfeed.”"
-    "stable_child.Ccc_B7_DE10": "Vomiting Everything"
     "stable_child.Ccc_B7_DE10.Ccc_B7_DE10_help": "A child who is <b>not able to hold anything down at all</b> has the sign “vomits everything” – everything that goes down comes back up. <b>A child who vomits everything will not be able to hold down food, fluids, or oral drugs. A child who vomits several times but can hold down some fluids does not have this general danger sign.</b>  When you ask the question, use words that the caregiver understands. Give her time to answer. If the caregiver is not sure if the child is vomiting everything, help her to make her answer clear. For example, ask the caregiver how often the child vomits. Also ask if each time the child swallows food or fluids, does the child vomit? If you are not sure of the caregiver’s answers, <b>ask her to offer the child a drink. See if the child vomits.</b>"
-    "stable_child.Ccc_B22_FluidTest.Ccc_B22_DE08": "Oral Fluid Test Results"
     "stable_child.Ccc_B22_FluidTest.Ccc_B22_DE08.Ccc_B22_DE08_help": "If a child is unconscious do not try to carry out an oral fluid test (Exact wording <span class=\"caps\">TBC</span>) &#8211; Pop Up</p>\n\n\t<p>If a breastfeeding assessment and an Oral Fluid test is recommended for a child that is only breastfed then a pop up is required to ensure that the health care worker observes the signs for both and provides results for both tests. </p>\n\n\t<p>Oral Fluid Test<br />\nIf it is not possible to perform an oral fluid test, the health care worker should assume that the child is vomiting everything<br />\nFor a child under 6 months the health care worker can offer for the mother to breastfeed instead of receiving fluids</p>\n\n\t<p>Caution: Do not force fluids into an unconscious child , it can be dangerous. The fluid can cause them to choke or the fluid can go into their lungs. </p>\n\n\t<p>Pop up box to be made available with instructions on how to carry out an oral fluid test.<br />\nAdditional information <span class=\"caps\">TBC</span>"
-    "stable_child.Ccc_B22_FluidTest.Ccc_B22_DE14a": "Completely Unable to Drink or Vomits Immediately / Everything"
-    "stable_child.Ccc_B22_FluidTest.Ccc_B22_DE15": "Has the Child had anything to drink today?"
-    "stable_child.Ccc_B22_FluidTest.Ccc_B22_DE16": "How did the child last drink"
-    "DS": "Danger Signs"
   }
-  field AgeInMonth_cql {
-    type = integer
-    hidden = true
-  }
-  field Ccc_B7_DE02 {
-    type = boolean
-    label = t("Ccc_B7_DE02")
+  field AgeInMonth_cql: integer hidden
+  field Ccc_B7_DE02: boolean "Convulsing Now" {
     validate {
       required
     }
@@ -44,17 +26,13 @@ form Ccc_b7_lti_dangersigns version = "1.0", title = "Ccc.B7.LTI-DangerSigns" {
       label = t("Ccc_B7_DE02.Ccc_B7_DE02_help")
     }
   }
-  choice Ccc_B7_B8_B9_DE01 {
-    type = enum("Ccc.B7-B8-B9.DE03" = "End consultation", "Ccc.B7-B8-B9.DE02" = "Stabilised, continue consultation")
-    label = t("Ccc_B7_B8_B9_DE01")
+  choice Ccc_B7_B8_B9_DE01: enum("Ccc.B7-B8-B9.DE03" = "End consultation", "Ccc.B7-B8-B9.DE02" = "Stabilised, continue consultation") "Continue to Assess Sick Child" {
     validate {
       required
     }
   }
   group stable_child {
-    field Ccc_B7_DE03 {
-      type = boolean
-      label = t("stable_child.Ccc_B7_DE03")
+    field Ccc_B7_DE03: boolean "Convulsion(s) in this Illness" {
       validate {
         required
       }
@@ -62,9 +40,7 @@ form Ccc_b7_lti_dangersigns version = "1.0", title = "Ccc.B7.LTI-DangerSigns" {
         label = t("stable_child.Ccc_B7_DE03.Ccc_B7_DE03_help")
       }
     }
-    field Ccc_B7_DE08b {
-      type = boolean
-      label = t("stable_child.Ccc_B7_DE08b")
+    field Ccc_B7_DE08b: boolean "Unconscious or Lethargic" {
       validate {
         required
       }
@@ -72,9 +48,7 @@ form Ccc_b7_lti_dangersigns version = "1.0", title = "Ccc.B7.LTI-DangerSigns" {
         label = t("stable_child.Ccc_B7_DE08b.Ccc_B7_DE08b_help")
       }
     }
-    field Ccc_B7_DE08 {
-      type = boolean
-      label = t("stable_child.Ccc_B7_DE08")
+    field Ccc_B7_DE08: boolean "Unconscious" {
       validate {
         required
       }
@@ -82,9 +56,7 @@ form Ccc_b7_lti_dangersigns version = "1.0", title = "Ccc.B7.LTI-DangerSigns" {
         label = t("stable_child.Ccc_B7_DE08.Ccc_B7_DE08_help")
       }
     }
-    field Ccc_B7_DE08a {
-      type = boolean
-      label = t("stable_child.Ccc_B7_DE08a")
+    field Ccc_B7_DE08a: boolean "Lethargic" {
       validate {
         required
       }
@@ -92,9 +64,7 @@ form Ccc_b7_lti_dangersigns version = "1.0", title = "Ccc.B7.LTI-DangerSigns" {
         label = t("stable_child.Ccc_B7_DE08a.Ccc_B7_DE08a_help")
       }
     }
-    field Ccc_B7_DE09 {
-      type = boolean
-      label = t("stable_child.Ccc_B7_DE09")
+    field Ccc_B7_DE09: boolean "Not able to drink or breastfeed" {
       validate {
         required
       }
@@ -102,9 +72,7 @@ form Ccc_b7_lti_dangersigns version = "1.0", title = "Ccc.B7.LTI-DangerSigns" {
         label = t("stable_child.Ccc_B7_DE09.Ccc_B7_DE09_help")
       }
     }
-    field Ccc_B7_DE10 {
-      type = boolean
-      label = t("stable_child.Ccc_B7_DE10")
+    field Ccc_B7_DE10: boolean "Vomiting Everything" {
       validate {
         required
       }
@@ -113,9 +81,7 @@ form Ccc_b7_lti_dangersigns version = "1.0", title = "Ccc.B7.LTI-DangerSigns" {
       }
     }
     group Ccc_B22_FluidTest {
-      field Ccc_B22_DE08 {
-        type = enum("Ccc.B22.DE09" = "Completely Unable to Drink", "Ccc.B22.DE10" = "Vomits Immediately / Everything", "Ccc.B22.DE11" = "Drinks Poorly", "Ccc.B22.DE12" = "Drinks Eagerly / Thirstily", "Ccc.B22.DE13" = "Drinks Normally")
-        label = t("stable_child.Ccc_B22_FluidTest.Ccc_B22_DE08")
+      field Ccc_B22_DE08: enum("Ccc.B22.DE09" = "Completely Unable to Drink", "Ccc.B22.DE10" = "Vomits Immediately / Everything", "Ccc.B22.DE11" = "Drinks Poorly", "Ccc.B22.DE12" = "Drinks Eagerly / Thirstily", "Ccc.B22.DE13" = "Drinks Normally") "Oral Fluid Test Results" {
         validate {
           required
         }
@@ -123,36 +89,23 @@ form Ccc_b7_lti_dangersigns version = "1.0", title = "Ccc.B7.LTI-DangerSigns" {
           label = t("stable_child.Ccc_B22_FluidTest.Ccc_B22_DE08.Ccc_B22_DE08_help")
         }
       }
-      field Ccc_B22_DE14 {
-        type = array(0..100) of enum("Ccc.B22.DE14" = "Unable to Perform Oral Fluid Test")
+      field Ccc_B22_DE14: array(0..100) of enum("Ccc.B22.DE14" = "Unable to Perform Oral Fluid Test") {
         render = "checkbox"
         validate {
           required
         }
       }
-      field Ccc_B22_DE14a {
-        type = boolean
-        label = t("stable_child.Ccc_B22_FluidTest.Ccc_B22_DE14a")
+      field Ccc_B22_DE14a: boolean "Completely Unable to Drink or Vomits Immediately / Everything" {
         hidden = true
       }
-      field Ccc_B22_DE15 {
-        type = boolean
-        label = t("stable_child.Ccc_B22_FluidTest.Ccc_B22_DE15")
-      }
-      choice Ccc_B22_DE16 {
-        type = enum("Ccc.B22.DE09" = "Completely Unable to Drink", "Ccc.B22.DE10" = "Vomits Immediately / Everything", "Ccc.B22.DE11" = "Drinks Poorly", "Ccc.B22.DE12" = "Drinks Eagerly / Thirstily", "Ccc.B22.DE13" = "Drinks Normally")
-        label = t("stable_child.Ccc_B22_FluidTest.Ccc_B22_DE16")
-      }
+      field Ccc_B22_DE15: boolean "Has the Child had anything to drink today?"
+      choice Ccc_B22_DE16: enum("Ccc.B22.DE09" = "Completely Unable to Drink", "Ccc.B22.DE10" = "Vomits Immediately / Everything", "Ccc.B22.DE11" = "Drinks Poorly", "Ccc.B22.DE12" = "Drinks Eagerly / Thirstily", "Ccc.B22.DE13" = "Drinks Normally") "How did the child last drink"
     }
   }
-  field DS {
-    type = boolean
-    label = t("DS")
+  field DS: boolean "Danger Signs" {
     hidden = true
   }
-  field timestamp {
-    type = datetime
-    hidden = true
+  field timestamp: datetime hidden {
     value = now()
   }
   output {

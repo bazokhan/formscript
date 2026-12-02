@@ -7,28 +7,14 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_output_irrelevant version = "1.0", title = "output in irrelevant group" {
-  text {
-    "consent": "Enter \"yes\""
-    "name1": "Name"
-    "age_": "group"
-    "age_.q8b_1": "hey"
-  }
-  field consent {
-    type = string
-    label = t("consent")
-  }
-  field name1 {
-    type = string
-    label = t("name1")
+  field consent: string "Enter \"yes\""
+  field name1: string "Name" {
     readonly = true
     default = "mr"
   }
-  group age_ {
-    label = t("age_")
+  group age_ "group" {
     when = consent == "yes"
-    field q8b_1 {
-      type = integer
-      label = t("age_.q8b_1")
+    field q8b_1: integer "hey" {
       when = !(name1 == "")
     }
   }

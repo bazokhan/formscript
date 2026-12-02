@@ -7,13 +7,7 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_radio2 version = "1.0", title = "radio" {
-  text {
-    "a": "Select One"
-  }
-  choice a {
-    type = enum("0" = "Same Examiner", "1" = "Different Examiner")
-    label = t("a")
-  }
+  choice a: enum("0" = "Same Examiner", "1" = "Different Examiner") "Select One"
   output {
     a: enum("0" = "Same Examiner", "1" = "Different Examiner")
   }

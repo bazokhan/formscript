@@ -7,18 +7,8 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_number_input_widgets version = "1.0", title = "Number input widgets" {
-  text {
-    "int": "Integer"
-    "decimal": "Decimal"
-  }
-  field int {
-    type = integer
-    label = t("int")
-  }
-  field decimal {
-    type = number
-    label = t("decimal")
-  }
+  field int: integer "Integer"
+  field decimal: number "Decimal"
   output {
     int: integer
     decimal: number

@@ -7,40 +7,15 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form antenatal_visit_nextvst_progresnts_q_en_s1 version = "1.0", title = "Progress Notes and Next Visit Details Questionnaire" {
-  text {
-    "f_1": "Progress Notes"
-    "f_2": "Care Provider"
-    "f_2.f_2_1.f_2_1_1": "Venue"
-    "f_2.f_2_1.f_2_1_2": "Date & Time"
-    "f_3": "Next Visit"
-    "f_4": "Registered interpreter present"
-  }
-  field f_1 {
-    type = string
-    label = t("f_1")
-  }
-  group f_2 {
-    label = t("f_2")
-    field f_2_1 {
-      type = string
-      field f_2_1_1 {
-        type = string
-        label = t("f_2.f_2_1.f_2_1_1")
-      }
-      field f_2_1_2 {
-        type = datetime
-        label = t("f_2.f_2_1.f_2_1_2")
-      }
+  field f_1: string "Progress Notes"
+  group f_2 "Care Provider" {
+    field f_2_1: string {
+      field f_2_1_1: string "Venue"
+      field f_2_1_2: datetime "Date & Time"
     }
   }
-  field f_3 {
-    type = datetime
-    label = t("f_3")
-  }
-  field f_4 {
-    type = string
-    label = t("f_4")
-  }
+  field f_3: datetime "Next Visit"
+  field f_4: string "Registered interpreter present"
   output {
     f_1: string
     f_2.f_2_1.f_2_1_1: string

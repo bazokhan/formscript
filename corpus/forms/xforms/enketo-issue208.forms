@@ -7,25 +7,15 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_issue208 version = "1.0", title = "issue208" {
-  text {
-    "rep.rep_2.nodeA": "Select"
-    "rep.rep_2.nodeB": "Select"
-  }
   group rep {
     repeat rep_2 {
-      choice nodeA {
-        type = enum("yes" = "yes", "no" = "no", "dkrf" = "dkrf")
-        label = t("rep.rep_2.nodeA")
-      }
-      choice nodeB {
-        type = enum("yes" = "yes", "no" = "no", "dkrf" = "dkrf")
-        label = t("rep.rep_2.nodeB")
+      choice nodeA: enum(yes, no, dkrf) "Select"
+      choice nodeB: enum(yes, no, dkrf) "Select" {
         when = nodeA == "yes"
       }
     }
   }
-  field uuid {
-    type = string
+  field uuid: string {
     value = "06b37a5069414b1b98cdd92155f6a793"
   }
   output {

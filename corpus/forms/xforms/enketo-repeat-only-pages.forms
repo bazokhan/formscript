@@ -7,22 +7,12 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_repeat_only_pages version = "1.0", title = "Form in pages mode where first question is the repeat with field-list appearance" {
-  text {
-    "rep.rep_2.crop": "Select"
-    "b": "b"
-  }
   group rep {
     repeat rep_2 {
-      choice crop {
-        type = enum("banana" = "Banana")
-        label = t("rep.rep_2.crop")
-      }
+      choice crop: enum("banana" = "Banana") "Select"
     }
   }
-  field b {
-    type = string
-    label = t("b")
-  }
+  field b: string "b"
   output {
     rep.rep_2: array
     b: string

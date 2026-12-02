@@ -7,78 +7,34 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form vellum_cchq_Follow_up_at_household version = "1.0", title = "Follow-up at household" {
-  text {
-    "client_available": "Is the client available?"
-    "client_missing": "Why is the client missing?"
-    "client_stopped": "Has this client stopped participating in this program?"
-    "household_verification": "Please enter the household follow-up number written in the notebook during the previous household visit."
-    "sick_cough": "Was anyone in the household coughing today or yesterday?"
-    "sick_fever": "Did anyone in the household have a fever yesterday or today?"
-    "sick_diarrhea": "Did anyone in the household have diarrhea yesterday or today?"
-    "sick_general": "Is anyone sick?"
-    "sick_amt": "How many people are sick?"
-    "group.sick_person.sick_suffering": "What is sick person suffering from?"
-    "group.sick_person.sick_action": "Has the sick person:"
-    "sick_referral": "Should anyone be referred for sickness?"
-    "client_pregnant": "Are you pregnant?"
-    "newborm_present": "Is there a newborn baby in the household?"
-    "newborn_amt": "How many newborns in a household?"
-    "group_2.newborn.newborn_location": "Where was the birth of child?"
-    "group_2.newborn.newborn_chv": "Were you visited by a newborn education CHV?"
-    "group_2.newborn.newborn_registration": "Was your child's birth registered? (Please ask to see the registration card)"
-    "child_present": "Are there any children under 2 years of age?"
-    "child_vac_schedule": "Is the child currently up-to-date with their vaccination schedule?"
-    "client_family_planning": "Do you want to know more about family planning?"
-    "family_planning_which": "Which type of family planning do you want to know more about?"
-    "client_referral": "Did you give any referral in this household?"
-    "mark_referral": "Mark any referral you have given in this household:"
-  }
-  field client_available {
-    type = enum("Yes" = "Yes", "No" = "No")
-    label = t("client_available")
+  field client_available: enum(Yes, No) "Is the client available?" {
     required = true
   }
-  choice client_missing {
-    type = enum("not_home" = "Client not home", "moved" = "Client moved", "died" = "Client died")
-    label = t("client_missing")
+  choice client_missing: enum("not_home" = "Client not home", "moved" = "Client moved", "died" = "Client died") "Why is the client missing?" {
     when = client_available == "No"
   }
-  choice client_stopped {
-    type = enum("Yes" = "Yes", "No" = "No")
-    label = t("client_stopped")
+  choice client_stopped: enum(Yes, No) "Has this client stopped participating in this program?" {
     when = client_available == "No" and !(client_missing == "not_home")
   }
-  field household_verification {
-    type = integer
-    label = t("household_verification")
+  field household_verification: integer "Please enter the household follow-up number written in the notebook during the previous household visit." {
     when = client_available == "Yes"
     validate {
       custom = self > 99 and self < 1000
     }
   }
-  choice sick_cough {
-    type = enum("Yes" = "Yes", "No" = "No")
-    label = t("sick_cough")
+  choice sick_cough: enum(Yes, No) "Was anyone in the household coughing today or yesterday?" {
     when = client_available == "Yes"
   }
-  choice sick_fever {
-    type = enum("Yes" = "Yes", "No" = "No")
-    label = t("sick_fever")
+  choice sick_fever: enum(Yes, No) "Did anyone in the household have a fever yesterday or today?" {
     when = client_available == "Yes"
   }
-  choice sick_diarrhea {
-    type = enum("Yes" = "Yes", "No" = "No")
-    label = t("sick_diarrhea")
+  choice sick_diarrhea: enum(Yes, No) "Did anyone in the household have diarrhea yesterday or today?" {
     when = client_available == "Yes"
   }
-  choice sick_general {
-    type = enum("Yes" = "Yes", "No" = "No")
-    label = t("sick_general")
+  choice sick_general: enum(Yes, No) "Is anyone sick?" {
     when = client_available == "Yes"
   }
-  field sick_amt {
-    type = integer
-    label = t("sick_amt")
+  field sick_amt: integer "How many people are sick?" {
     when = sick_general == "Yes"
     validate {
       custom = self > 0
@@ -86,36 +42,24 @@ form vellum_cchq_Follow_up_at_household version = "1.0", title = "Follow-up at h
   }
   group group {
     repeat sick_person {
-      choice sick_suffering {
-        type = enum("Diarrhea" = "Diarrhea", "Cough" = "Cough", "Fever" = "Fever", "Malaria" = "Malaria", "Blood_Pressure_Problems" = "Blood Pressure Problems", "Birth_Control" = "Complications from Birth Control", "Skin" = "Skin Problem", "Don't_know" = "They don't know", "Other" = "Other")
-        label = t("group.sick_person.sick_suffering")
+      choice sick_suffering: enum("Diarrhea" = "Diarrhea", "Cough" = "Cough", "Fever" = "Fever", "Malaria" = "Malaria", "Blood_Pressure_Problems" = "Blood Pressure Problems", "Birth_Control" = "Complications from Birth Control", "Skin" = "Skin Problem", "Don't_know" = "They don't know", "Other" = "Other") "What is sick person suffering from?" {
         when = sick_general == "Yes"
       }
-      choice sick_action {
-        type = enum("received_treatment" = "Gone to health facility and received treatment.", "no_treatment" = "Gone to health facility and didn't receive treatment.", "Not gone to a health facility." = "Not gone to a health facility.", "Other" = "Other")
-        label = t("group.sick_person.sick_action")
+      choice sick_action: enum("received_treatment" = "Gone to health facility and received treatment.", "no_treatment" = "Gone to health facility and didn't receive treatment.", "Not gone to a health facility." = "Not gone to a health facility.", "Other" = "Other") "Has the sick person:" {
         when = sick_general == "Yes"
       }
     }
   }
-  choice sick_referral {
-    type = enum("Yes" = "Yes", "No" = "No")
-    label = t("sick_referral")
+  choice sick_referral: enum(Yes, No) "Should anyone be referred for sickness?" {
     when = sick_general == "Yes"
   }
-  choice client_pregnant {
-    type = enum("Yes" = "Yes", "No" = "No")
-    label = t("client_pregnant")
+  choice client_pregnant: enum(Yes, No) "Are you pregnant?" {
     when = client_available == "Yes"
   }
-  choice newborm_present {
-    type = enum("Yes" = "Yes", "No" = "No")
-    label = t("newborm_present")
+  choice newborm_present: enum(Yes, No) "Is there a newborn baby in the household?" {
     when = client_available == "Yes"
   }
-  field newborn_amt {
-    type = integer
-    label = t("newborn_amt")
+  field newborn_amt: integer "How many newborns in a household?" {
     when = newborm_present == "Yes"
     validate {
       custom = self > 0
@@ -123,56 +67,36 @@ form vellum_cchq_Follow_up_at_household version = "1.0", title = "Follow-up at h
   }
   group group_2 {
     repeat newborn {
-      choice newborn_location {
-        type = enum("Health_Facility" = "Health Facility", "Home" = "Home", "Other" = "Other")
-        label = t("group_2.newborn.newborn_location")
+      choice newborn_location: enum("Health_Facility" = "Health Facility", "Home" = "Home", "Other" = "Other") "Where was the birth of child?" {
         when = newborm_present == "Yes"
       }
-      choice newborn_chv {
-        type = enum("Yes" = "Yes", "No" = "No")
-        label = t("group_2.newborn.newborn_chv")
+      choice newborn_chv: enum(Yes, No) "Were you visited by a newborn education CHV?" {
         when = newborm_present == "Yes"
       }
-      choice newborn_registration {
-        type = enum("Yes" = "Yes", "No" = "No")
-        label = t("group_2.newborn.newborn_registration")
+      choice newborn_registration: enum(Yes, No) "Was your child's birth registered? (Please ask to see the registration card)" {
         when = newborm_present == "Yes"
       }
     }
   }
-  choice child_present {
-    type = enum("Yes" = "Yes", "No" = "No")
-    label = t("child_present")
+  choice child_present: enum(Yes, No) "Are there any children under 2 years of age?" {
     when = client_available == "Yes"
   }
-  choice child_vac_schedule {
-    type = enum("Yes" = "Yes", "No" = "No")
-    label = t("child_vac_schedule")
+  choice child_vac_schedule: enum(Yes, No) "Is the child currently up-to-date with their vaccination schedule?" {
     when = child_present == "Yes"
   }
-  choice client_family_planning {
-    type = enum("Yes" = "Yes", "No" = "No")
-    label = t("client_family_planning")
+  choice client_family_planning: enum(Yes, No) "Do you want to know more about family planning?" {
     when = client_available == "Yes"
   }
-  choice family_planning_which {
-    type = enum("Condom" = "Condom", "Pill" = "Pill", "Injection" = "Injection", "Other_Method" = "Other Method")
-    label = t("family_planning_which")
+  choice family_planning_which: enum("Condom" = "Condom", "Pill" = "Pill", "Injection" = "Injection", "Other_Method" = "Other Method") "Which type of family planning do you want to know more about?" {
     when = client_family_planning == "Yes"
   }
-  choice client_referral {
-    type = enum("Yes" = "Yes", "No" = "No")
-    label = t("client_referral")
+  choice client_referral: enum(Yes, No) "Did you give any referral in this household?" {
     when = client_available == "Yes"
   }
-  field mark_referral {
-    type = array(0..100) of enum("Sickness" = "Sickness", "Pregnancy_Case" = "Pregnancy Case", "Wound_Case" = "Wound Case")
-    label = t("mark_referral")
+  field mark_referral: array(0..100) of enum("Sickness" = "Sickness", "Pregnancy_Case" = "Pregnancy Case", "Wound_Case" = "Wound Case") "Mark any referral you have given in this household:" {
     when = client_referral == "Yes"
   }
-  field followup_id {
-    type = string
-  }
+  field followup_id: string
   output {
     client_available: enum("Yes" = "Yes", "No" = "No")
     client_missing: enum("not_home" = "Client not home", "moved" = "Client moved", "died" = "Client died")

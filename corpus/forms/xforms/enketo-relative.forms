@@ -7,23 +7,11 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_relative version = "1.0", title = "Relative nodes used in branch logic" {
-  text {
-    "a": "Enter text"
-    "b": "if above entry is more than 3 characters, the branch below will become relevant"
-    "c": "Relevant!"
-  }
-  field a {
-    type = string
-    label = t("a")
-  }
-  field b {
-    type = string
-    label = t("b")
+  field a: string "Enter text"
+  field b: string "if above entry is more than 3 characters, the branch below will become relevant" {
     readonly = true
   }
-  field c {
-    type = string
-    label = t("c")
+  field c: string "Relevant!" {
     readonly = true
     when = len(a) > 3
   }

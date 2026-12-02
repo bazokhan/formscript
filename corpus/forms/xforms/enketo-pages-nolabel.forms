@@ -8,15 +8,10 @@
 
 form enketo_pages_nolabel version = "1.0", title = "test survey" {
   group page1 {
-    field note1 {
-      type = string
-      readonly = true
-    }
+    field note1: string readonly
   }
   group page2 {
-    field text1 {
-      type = string
-    }
+    field text1: string
   }
   output {
     page1.note1: string

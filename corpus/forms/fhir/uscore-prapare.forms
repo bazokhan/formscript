@@ -8,138 +8,43 @@
 
 form prapare_example version = "1.0", title = "Protocol for Responding to and Assessing Patients' Assets, Risks, and Experiences [PRAPARE]" {
   text {
-    "_93025_5": "Protocol for Responding to and Assessing Patients' Assets, Risks, and Experiences [PRAPARE]"
-    "_93025_5._93043_8": "Personal characteristics"
-    "_93025_5._93043_8._93043_8_56051_6": "Hispanic or Latino"
-    "_93025_5._93043_8._93043_8_32624_9": "Race"
-    "_93025_5._93043_8._93043_8_93035_4": "Has season or migrant farm work been your or your family's main source of income at any point in past 2 years [PRAPARE]"
-    "_93025_5._93043_8._93043_8_93034_7": "Discharged from the U.S. Armed Forces"
-    "_93025_5._93043_8._93043_8_54899_0": "Preferred language"
-    "_93025_5._93042_0": "Family and home"
-    "_93025_5._93042_0._93042_0_63512_8": "How many people are living or staying at this address [#]"
-    "_93025_5._93042_0._93042_0_71802_3": "Housing status"
     "_93025_5._93042_0._93042_0_71802_3._93042_0_71802_3_help": "Describes patients living arrangement"
-    "_93025_5._93042_0._93042_0_93033_9": "Are you worried about losing your housing [PRAPARE]"
-    "_93025_5._93042_0._93042_0_56799_0": "Address"
-    "_93025_5._93041_2": "Money and resources"
-    "_93025_5._93041_2._93041_2_82589_3": "Highest level of educ"
-    "_93025_5._93041_2._93041_2_67875_5": "Employment status current"
-    "_93025_5._93041_2._93041_2_76437_3": "Primary insurance"
-    "_93025_5._93041_2._93041_2_63586_2": "What was your best estimate of the total income of all family members from all sources, before taxes, in last year [PhenX]"
-    "_93025_5._93041_2._93041_2_93031_3": "Have you or any family members you live with been unable to get any of the following when it was really needed in past 1 year [PRAPARE]"
-    "_93025_5._93041_2._93041_2_93030_5": "Has lack of transportation kept you from medical appointments, meetings, work, or from getting things needed for daily living"
-    "_93025_5._93040_4": "Social and emotional health"
-    "_93025_5._93040_4._93040_4_93029_7": "How often do you see or talk to people that you care about and feel close to [PRAPARE]"
-    "_93025_5._93040_4._93040_4_93038_8": "Stress is when someone feels tense, nervous, anxious or can't sleep at night because their mind is troubled. How stressed are you?"
-    "_93025_5._93039_6": "Optional additional questions"
-    "_93025_5._93039_6._93039_6_93028_9": "Have you spent more than 2 nights in a row in a jail, prison, detention center, or juvenile correctional facility in past 1 year [PRAPARE]"
-    "_93025_5._93039_6._93039_6_93027_1": "Are you a refugee"
-    "_93025_5._93039_6._93039_6_93026_3": "Do you feel physically and emotionally safe where you currently live [PRAPARE]"
-    "_93025_5._93039_6._93039_6_76501_6": "Within the last year, have you been afraid of your partner or ex-partner"
   }
-  group _93025_5 {
-    label = t("_93025_5")
-    group _93043_8 {
-      label = t("_93025_5._93043_8")
-      choice _93043_8_56051_6 {
-        type = enum("LA33-6" = "Yes", "LA32-8" = "No", "LA30122-8" = "I choose not to answer this question")
-        label = t("_93025_5._93043_8._93043_8_56051_6")
-      }
-      field _93043_8_32624_9 {
-        type = array(0..100) of enum("LA6156-9" = "Asian", "LA14045-1" = "Native Hawaiian", "LA30187-1" = "Pacific Islander", "LA14042-8" = "Black/African American", "LA4457-3" = "White", "LA4-4" = "American Indian/Alaskan Native", "LA46-8" = "Other", "LA30122-8" = "I choose not to answer this question")
-        label = t("_93025_5._93043_8._93043_8_32624_9")
-      }
-      choice _93043_8_93035_4 {
-        type = enum("LA33-6" = "Yes", "LA32-8" = "No", "LA30122-8" = "I choose not to answer this question")
-        label = t("_93025_5._93043_8._93043_8_93035_4")
-      }
-      choice _93043_8_93034_7 {
-        type = enum("LA33-6" = "Yes", "LA32-8" = "No", "LA30122-8" = "I choose not to answer this question")
-        label = t("_93025_5._93043_8._93043_8_93034_7")
-      }
-      choice _93043_8_54899_0 {
-        type = enum("LA43-5" = "English", "LA30188-9" = "Language other than English", "LA30122-8" = "I choose not to answer this question")
-        label = t("_93025_5._93043_8._93043_8_54899_0")
-      }
+  group _93025_5 "Protocol for Responding to and Assessing Patients' Assets, Risks, and Experiences [PRAPARE]" {
+    group _93043_8 "Personal characteristics" {
+      choice _93043_8_56051_6: enum("LA33-6" = "Yes", "LA32-8" = "No", "LA30122-8" = "I choose not to answer this question") "Hispanic or Latino"
+      field _93043_8_32624_9: array(0..100) of enum("LA6156-9" = "Asian", "LA14045-1" = "Native Hawaiian", "LA30187-1" = "Pacific Islander", "LA14042-8" = "Black/African American", "LA4457-3" = "White", "LA4-4" = "American Indian/Alaskan Native", "LA46-8" = "Other", "LA30122-8" = "I choose not to answer this question") "Race"
+      choice _93043_8_93035_4: enum("LA33-6" = "Yes", "LA32-8" = "No", "LA30122-8" = "I choose not to answer this question") "Has season or migrant farm work been your or your family's main source of income at any point in past 2 years [PRAPARE]"
+      choice _93043_8_93034_7: enum("LA33-6" = "Yes", "LA32-8" = "No", "LA30122-8" = "I choose not to answer this question") "Discharged from the U.S. Armed Forces"
+      choice _93043_8_54899_0: enum("LA43-5" = "English", "LA30188-9" = "Language other than English", "LA30122-8" = "I choose not to answer this question") "Preferred language"
     }
-    group _93042_0 {
-      label = t("_93025_5._93042_0")
-      field _93042_0_63512_8 {
-        type = integer
-        label = t("_93025_5._93042_0._93042_0_63512_8")
-      }
-      field _93042_0_71802_3 {
-        type = enum("LA30189-7" = "I have housing", "LA30190-5" = "I do not have housing (staying with others, in a hotel, in a shelter, living outside on the street, on a beach, in a car, or in a park)", "LA30122-8" = "I choose not to answer this question")
-        label = t("_93025_5._93042_0._93042_0_71802_3")
+    group _93042_0 "Family and home" {
+      field _93042_0_63512_8: integer "How many people are living or staying at this address [#]"
+      field _93042_0_71802_3: enum("LA30189-7" = "I have housing", "LA30190-5" = "I do not have housing (staying with others, in a hotel, in a shelter, living outside on the street, on a beach, in a car, or in a park)", "LA30122-8" = "I choose not to answer this question") "Housing status" {
         section _93042_0_71802_3_help {
           label = t("_93025_5._93042_0._93042_0_71802_3._93042_0_71802_3_help")
         }
       }
-      choice _93042_0_93033_9 {
-        type = enum("LA33-6" = "Yes", "LA32-8" = "No", "LA30122-8" = "I choose not to answer this question")
-        label = t("_93025_5._93042_0._93042_0_93033_9")
-      }
-      field _93042_0_56799_0 {
-        type = string
-        label = t("_93025_5._93042_0._93042_0_56799_0")
-      }
+      choice _93042_0_93033_9: enum("LA33-6" = "Yes", "LA32-8" = "No", "LA30122-8" = "I choose not to answer this question") "Are you worried about losing your housing [PRAPARE]"
+      field _93042_0_56799_0: string "Address"
     }
-    group _93041_2 {
-      label = t("_93025_5._93041_2")
-      choice _93041_2_82589_3 {
-        type = enum("LA30191-3" = "Less than high school degree", "LA30192-1" = "High school diploma or GED", "LA30193-9" = "More than high school", "LA30122-8" = "I choose not to answer this question")
-        label = t("_93025_5._93041_2._93041_2_82589_3")
-      }
-      choice _93041_2_67875_5 {
-        type = enum("LA17956-6" = "Unemployed", "LA30138-4" = "Part-time or temporary work", "LA30136-8" = "Full-time work", "LA30137-6" = "Otherwise unemployed but not seeking work (ex: student, retired, disabled, unpaid primary care giver)", "LA30122-8" = "I choose not to answer this question")
-        label = t("_93025_5._93041_2._93041_2_67875_5")
-      }
-      choice _93041_2_76437_3 {
-        type = enum("LA30194-7" = "None/uninsured", "LA17849-3" = "Medicaid", "LA30195-4" = "CHIP Medicaid", "LA15652-3" = "Medicare", "LA30196-2" = "Other public insurance (not CHIP)", "LA30197-0" = "Other public insurance (CHIP)", "LA6350-8" = "Private insurance")
-        label = t("_93025_5._93041_2._93041_2_76437_3")
-      }
-      field _93041_2_63586_2 {
-        type = number
-        label = t("_93025_5._93041_2._93041_2_63586_2")
-      }
-      field _93041_2_93031_3 {
-        type = array(0..100) of enum("LA30125-1" = "Food", "LA30126-9" = "Clothing", "LA30124-4" = "Utilities", "LA30127-7" = "Child care", "LA30128-5" = "Medicine or Any Health Care (Medical, Dental, Mental Health, Vision)", "LA30129-3" = "Phone", "LA46-8" = "Other", "LA30122-8" = "I choose not to answer this question")
-        label = t("_93025_5._93041_2._93041_2_93031_3")
-      }
-      field _93041_2_93030_5 {
-        type = array(0..100) of enum("LA30133-5" = "Yes, it has kept me from medical appointments or from getting my medications", "LA30134-3" = "Yes, it has kept me from non-medical meetings, appointments, work, or from getting things that I need", "LA32-8" = "No", "LA30257-2" = "Patient unable to respond")
-        label = t("_93025_5._93041_2._93041_2_93030_5")
-      }
+    group _93041_2 "Money and resources" {
+      choice _93041_2_82589_3: enum("LA30191-3" = "Less than high school degree", "LA30192-1" = "High school diploma or GED", "LA30193-9" = "More than high school", "LA30122-8" = "I choose not to answer this question") "Highest level of educ"
+      choice _93041_2_67875_5: enum("LA17956-6" = "Unemployed", "LA30138-4" = "Part-time or temporary work", "LA30136-8" = "Full-time work", "LA30137-6" = "Otherwise unemployed but not seeking work (ex: student, retired, disabled, unpaid primary care giver)", "LA30122-8" = "I choose not to answer this question") "Employment status current"
+      choice _93041_2_76437_3: enum("LA30194-7" = "None/uninsured", "LA17849-3" = "Medicaid", "LA30195-4" = "CHIP Medicaid", "LA15652-3" = "Medicare", "LA30196-2" = "Other public insurance (not CHIP)", "LA30197-0" = "Other public insurance (CHIP)", "LA6350-8" = "Private insurance") "Primary insurance"
+      field _93041_2_63586_2: number "What was your best estimate of the total income of all family members from all sources, before taxes, in last year [PhenX]"
+      field _93041_2_93031_3: array(0..100) of enum("LA30125-1" = "Food", "LA30126-9" = "Clothing", "LA30124-4" = "Utilities", "LA30127-7" = "Child care", "LA30128-5" = "Medicine or Any Health Care (Medical, Dental, Mental Health, Vision)", "LA30129-3" = "Phone", "LA46-8" = "Other", "LA30122-8" = "I choose not to answer this question") "Have you or any family members you live with been unable to get any of the following when it was really needed in past 1 year [PRAPARE]"
+      field _93041_2_93030_5: array(0..100) of enum("LA30133-5" = "Yes, it has kept me from medical appointments or from getting my medications", "LA30134-3" = "Yes, it has kept me from non-medical meetings, appointments, work, or from getting things that I need", "LA32-8" = "No", "LA30257-2" = "Patient unable to respond") "Has lack of transportation kept you from medical appointments, meetings, work, or from getting things needed for daily living"
     }
-    group _93040_4 {
-      label = t("_93025_5._93040_4")
-      choice _93040_4_93029_7 {
-        type = enum("LA27722-0" = "Less than once a week", "LA30130-1" = "1 or 2 times a week", "LA30131-9" = "3 to 5 times a week", "LA30132-7" = "5 or more times a week", "LA30122-8" = "I choose not to answer this question")
-        label = t("_93025_5._93040_4._93040_4_93029_7")
-      }
-      choice _93040_4_93038_8 {
-        type = enum("LA6568-5" = "Not at all", "LA13863-8" = "A little bit", "LA13909-9" = "Somewhat", "LA13902-4" = "Quite a bit", "LA13914-9" = "Very much", "LA30122-8" = "I choose not to answer this question")
-        label = t("_93025_5._93040_4._93040_4_93038_8")
-      }
+    group _93040_4 "Social and emotional health" {
+      choice _93040_4_93029_7: enum("LA27722-0" = "Less than once a week", "LA30130-1" = "1 or 2 times a week", "LA30131-9" = "3 to 5 times a week", "LA30132-7" = "5 or more times a week", "LA30122-8" = "I choose not to answer this question") "How often do you see or talk to people that you care about and feel close to [PRAPARE]"
+      choice _93040_4_93038_8: enum("LA6568-5" = "Not at all", "LA13863-8" = "A little bit", "LA13909-9" = "Somewhat", "LA13902-4" = "Quite a bit", "LA13914-9" = "Very much", "LA30122-8" = "I choose not to answer this question") "Stress is when someone feels tense, nervous, anxious or can't sleep at night because their mind is troubled. How stressed are you?"
     }
-    group _93039_6 {
-      label = t("_93025_5._93039_6")
-      choice _93039_6_93028_9 {
-        type = enum("LA33-6" = "Yes", "LA32-8" = "No", "LA30122-8" = "I choose not to answer this question")
-        label = t("_93025_5._93039_6._93039_6_93028_9")
-      }
-      choice _93039_6_93027_1 {
-        type = enum("LA33-6" = "Yes", "LA32-8" = "No", "LA30122-8" = "I choose not to answer this question")
-        label = t("_93025_5._93039_6._93039_6_93027_1")
-      }
-      choice _93039_6_93026_3 {
-        type = enum("LA33-6" = "Yes", "LA32-8" = "No", "LA14072-5" = "Unsure", "LA30122-8" = "I choose not to answer this question")
-        label = t("_93025_5._93039_6._93039_6_93026_3")
-      }
-      choice _93039_6_76501_6 {
-        type = enum("LA33-6" = "Yes", "LA32-8" = "No")
-        label = t("_93025_5._93039_6._93039_6_76501_6")
-      }
+    group _93039_6 "Optional additional questions" {
+      choice _93039_6_93028_9: enum("LA33-6" = "Yes", "LA32-8" = "No", "LA30122-8" = "I choose not to answer this question") "Have you spent more than 2 nights in a row in a jail, prison, detention center, or juvenile correctional facility in past 1 year [PRAPARE]"
+      choice _93039_6_93027_1: enum("LA33-6" = "Yes", "LA32-8" = "No", "LA30122-8" = "I choose not to answer this question") "Are you a refugee"
+      choice _93039_6_93026_3: enum("LA33-6" = "Yes", "LA32-8" = "No", "LA14072-5" = "Unsure", "LA30122-8" = "I choose not to answer this question") "Do you feel physically and emotionally safe where you currently live [PRAPARE]"
+      choice _93039_6_76501_6: enum("LA33-6" = "Yes", "LA32-8" = "No") "Within the last year, have you been afraid of your partner or ex-partner"
     }
   }
   output {

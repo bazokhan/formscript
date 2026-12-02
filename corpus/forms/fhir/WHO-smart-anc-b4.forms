@@ -7,13 +7,7 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form ANCB4 version = "1.0", title = "ANC.B4 Confirm pregnancy" {
-  text {
-    "f_1": "Pregnancy confirmed"
-  }
-  field f_1 {
-    type = boolean
-    label = t("f_1")
-  }
+  field f_1: boolean "Pregnancy confirmed"
   output {
     f_1: boolean
   }

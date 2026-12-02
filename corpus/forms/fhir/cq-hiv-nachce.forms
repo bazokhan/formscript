@@ -7,13 +7,7 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form NACHCE2 version = "1.0", title = "NACHC.E2 Chlamydia test" {
-  text {
-    "f_1": "Concepts Associated with Chlamydia Testing"
-  }
-  field f_1 {
-    type = string
-    label = t("f_1")
-  }
+  field f_1: string "Concepts Associated with Chlamydia Testing"
   output {
     f_1: string
   }

@@ -10,8 +10,7 @@ form enketo_secondary_lang_form_nolang version = "1.0", title = "Form to test ex
   text {
     "one": "Choose"
   }
-  field one {
-    type = string
+  field one: string {
     options = ["1" = "1", "2" = "2"]
     label = t("one")
   }
