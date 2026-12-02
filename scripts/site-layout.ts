@@ -356,7 +356,7 @@ export function layout(page: Page, canonicalOrigin: string): string {
     page.description.length > 0
       ? page.description
       : 'FormScript — a specification-first language for forms that behave the same on every platform.';
-  const ogImage = `${canonicalOrigin}/assets/og.svg`;
+  const ogImage = `${canonicalOrigin}/assets/og.png`;
   const isPlayground = page.slug === '/playground/';
   const isExamples = page.slug === '/guide/examples/';
   const isDocs =
@@ -412,6 +412,10 @@ ${page.html}
 <meta property="og:description" content="${escapeHtml(description)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${ogImage}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FormScript: the rules belong to the form, not to the screen.">
 <meta property="og:site_name" content="FormScript">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${escapeHtml(page.title)}">
@@ -431,7 +435,7 @@ ${analyticsHtml()}
 ${FACE_SPRITE}
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
-<a class="brand" href="/"><span class="mark">FS</span> FormScript</a>
+<a class="brand" href="/"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="3" y="3" width="58" height="58" fill="none" stroke="var(--brand)" stroke-width="4.5"/><path d="M8 24H56M8 40H56" stroke="var(--brand)" stroke-opacity=".6" stroke-width="3"/><path d="M12 12H30V18H18V29H27V35H18V52H12Z" fill="var(--brand)"/><path d="M34 12H52V18H40V29H52V52H34V46H46V35H34Z" fill="var(--accent)"/></svg> FormScript</a>
 ${topNavHtml(page.slug)}
 <button class="nav-toggle" type="button" aria-label="Toggle the menu" aria-expanded="false" aria-controls="mobile-panel">Menu</button>
 ${mobilePanelHtml(page.slug, isDocs ? sidebar : '')}
