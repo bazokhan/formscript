@@ -1,0 +1,38 @@
+// title: Applicability, requiredness, accepted and accumulating constraints
+// source: written for the specification oracle
+//
+// The expected answers come from Spec-8.2 and Spec-8.3 (a field is applicable
+// only when its `when` is exactly true; an inapplicable field has no
+// constraints, is omitted from the output and reads as inapplicable),
+// Spec-10.5 (every failing constraint is reported), Spec-10.9 (`accepted`
+// fails on empty and on false), Spec-10.13 and Spec-10.16 (submittability and
+// the first failing field in document order).
+
+form applicability version = "1.0", title = "Applicability and validation" {
+  field has_job { type = boolean }
+  field employer {
+    type = string
+    when = has_job
+    required = true
+  }
+  field agree {
+    type = boolean
+    validate { accepted }
+  }
+  field code {
+    type = string
+    validate {
+      minLength = 3
+      pattern = "^[0-9]+$"
+    }
+  }
+  field employer_state { type = boolean  value = employer is inapplicable }
+
+  output {
+    has_job: boolean
+    employer: string
+    agree: boolean
+    code: string
+    employer_state: boolean
+  }
+}

@@ -1,0 +1,33 @@
+// title: Decimal arithmetic on the wire
+// source: written for the specification oracle
+//
+// The expected answers come from Spec-5.28 and Spec-5.30: number is decimal128,
+// every operation is correctly rounded half-even to 34 digits, 0.1 + 0.2 is 0.3,
+// / always yields a number, % is the truncated remainder, and == compares value.
+
+form arithmetic version = "1.0", title = "Decimal arithmetic" {
+  field a { type = number }
+  field b { type = number }
+
+  field tenths { type = number  value = 0.1 + 0.2 }
+  field tenths_equal { type = boolean  value = 0.1 + 0.2 == 0.3 }
+  field third { type = number  value = 1 / 3 }
+  field tie_to_odd { type = number  value = 1.000000000000000000000000000000001 * 1.5 }
+  field tie_to_even { type = number  value = 1.000000000000000000000000000000003 * 1.5 }
+  field same_value { type = boolean  value = 2.0 == 2 }
+  field quotient { type = number  value = a / b }
+  field floored { type = number  value = floor(a / b) }
+  field remainder { type = number  value = a % b }
+
+  output {
+    tenths: number
+    tenths_equal: boolean
+    third: number
+    tie_to_odd: number
+    tie_to_even: number
+    same_value: boolean
+    quotient: number
+    floored: number
+    remainder: number
+  }
+}

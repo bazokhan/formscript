@@ -1288,7 +1288,8 @@ class Parser {
 
   private parseAbsenceTest(): 'known' | 'unknown' | 'absent' | 'empty' | 'inapplicable' | null {
     const token = this.current;
-    if ((token.kind === 'identifier' || token.kind === 'keyword') && ABSENCE_TESTS.has(token.text)) {
+    // `inapplicable` is lexed as the literal, and after `is` it is the absence test (Spec-6.15, §4.14).
+    if ((token.kind === 'identifier' || token.kind === 'keyword' || token.kind === 'inapplicable') && ABSENCE_TESTS.has(token.text)) {
       this.advance();
       return token.text as 'known' | 'unknown' | 'absent' | 'empty' | 'inapplicable';
     }

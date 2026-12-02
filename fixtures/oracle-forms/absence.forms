@@ -1,0 +1,36 @@
+// title: Absence, three-valued logic and the empty-aware operators
+// source: written for the specification oracle
+//
+// The expected answers come from Spec-5.22 to Spec-5.25, Spec-6.8, Spec-6.10
+// to Spec-6.17: an unanswered number is absent, a strict operator on an absent
+// operand is absent, a condition that is absent selects no branch, `??` falls
+// through on absence only, and 0 is a value.
+
+form absence version = "1.0", title = "Absence and three-valued logic" {
+  field x { type = number }
+  field y { type = boolean }
+
+  field plus_one { type = number  value = x + 1 }
+  field label { type = string  value = x > 10 ? "high" : "low" }
+  field fallback { type = number  value = x ?? 5 }
+  field has_x { type = boolean  value = x is known }
+  field x_empty { type = boolean  value = x is empty }
+  field in_band { type = boolean  value = x is between 20 and 30 }
+  field in_list { type = boolean  value = x in [1, 2] }
+  field excluded_middle { type = boolean  value = y or !y }
+  field and_false { type = boolean  value = x > 5 and false }
+  field or_true { type = boolean  value = x > 5 or true }
+
+  output {
+    plus_one: number
+    label: string
+    fallback: number
+    has_x: boolean
+    x_empty: boolean
+    in_band: boolean
+    in_list: boolean
+    excluded_middle: boolean
+    and_false: boolean
+    or_true: boolean
+  }
+}

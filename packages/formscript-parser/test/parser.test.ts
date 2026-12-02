@@ -163,6 +163,12 @@ describe('expressions (Spec-4.6)', () => {
     parseOk('form a version = "1.0" { field x { type = string, value = if (a) b else c } }');
   });
 
+  it('parses every absence test of Spec-6.15, including `is inapplicable`', () => {
+    for (const test of ['known', 'unknown', 'absent', 'empty', 'inapplicable']) {
+      parseOk(`form a version = "1.0" { field x { type = boolean, value = a is ${test} } }`);
+    }
+  });
+
   it('parses coalescing and absence tests', () => {
     parseOk('form a version = "1.0" { field x { type = string, value = a ?? b ?? "fallback" } }');
     parseOk('form a version = "1.0" { field x { type = boolean, value = a is known } }');
