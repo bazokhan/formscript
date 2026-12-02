@@ -51,6 +51,15 @@ export interface ParseResult {
   readonly diagnostics: readonly Diagnostic[];
 }
 
+/** Spec-4.64: the boolean properties a block header may set as a bare flag. */
+const BOOLEAN_FLAGS: ReadonlySet<string> = new Set([
+  'required',
+  'hidden',
+  'readonly',
+  'overridable',
+  'inline',
+]);
+
 const BLOCK_KINDS: readonly BlockKind[] = [
   'field',
   'group',
@@ -79,6 +88,10 @@ const DATE_LIKE_TYPES = new Set(['date', 'datetime', 'duration']);
 class Parser {
   private readonly tokens: readonly Token[];
   private index = 0;
+  /** Data-bearing ancestor names, for the inline-label text keys (§4.17). */
+  private readonly dataPath: string[] = [];
+  /** Text entries synthesised from inline labels, joined into the form (§4.17). */
+  private readonly synthesizedText: TextEntry[] = [];
   readonly diagnostics: Diagnostic[] = [];
   private readonly file: string | undefined;
 
@@ -277,7 +290,50 @@ class Parser {
     if (!meta) return null;
 
     const body = this.parseBlock(true);
-    return { kind: 'form', span: this.spanFrom(start), name, meta, body };
+
+    // Spec-4.65: the text entries the inline labels synthesised join the
+    // document's catalogue as one text block at the top of the form body.
+    const firstEntry = this.synthesizedText[0];
+    if (firstEntry !== undefined) {
+      // Spec-4.65 meets Spec-4.38: a synthesised key colliding with a written
+      // text entry — anywhere in the document — is a duplicate text key.
+      const writtenKeys = new Set<string>();
+      const collectKeys = (block: Block): void => {
+        for (const statement of block.statements) {
+          if (statement.kind === 'text') {
+            for (const entry of statement.entries) writtenKeys.add(entry.key);
+          } else if (statement.kind === 'block') {
+            collectKeys(statement.body);
+          }
+        }
+      };
+      collectKeys(body);
+      const seenSynthesized = new Set<string>();
+      for (const entry of this.synthesizedText) {
+        if (writtenKeys.has(entry.key) || seenSynthesized.has(entry.key)) {
+          this.report('E-SYN-08', `duplicate text key '${entry.key}'`, entry.span);
+        }
+        seenSynthesized.add(entry.key);
+      }
+    }
+    const statements: readonly Statement[] =
+      firstEntry !== undefined
+        ? [
+            {
+              kind: 'text',
+              span: firstEntry.span,
+              entries: this.synthesizedText,
+            },
+            ...body.statements,
+          ]
+        : body.statements;
+    return {
+      kind: 'form',
+      span: this.spanFrom(start),
+      name,
+      meta,
+      body: { span: body.span, statements },
+    };
   }
 
   private parseFormMeta(): FormMeta | null {
@@ -450,11 +506,17 @@ class Parser {
     return null;
   }
 
-  /** A block header is `kind name {`. */
+  /**
+   * A block header is `kind name {`, or — with the §4.17 shorthand header —
+   * `kind name : type … {`, `kind name flag … {`, or `kind name "label" … {`.
+   */
   private looksLikeBlockHeader(): boolean {
     const next = this.peek(1);
     if (next.kind !== 'identifier' && next.kind !== 'string') return false;
-    return this.isPunctuation('{', 2);
+    if (this.isPunctuation('{', 2)) return true;
+    const after = this.peek(2);
+    if (after.kind === 'punctuation' && after.text === ':') return true;
+    return after.kind === 'identifier' || after.kind === 'string';
   }
 
   private parseBlockStatement(blockKind: BlockKind): BlockStatement {
@@ -467,8 +529,113 @@ class Parser {
       this.report('E-SYN-01', `a '${blockKind}' block must be named with an identifier`, start);
     }
 
-    const body = this.parseBlock();
-    return { kind: 'block', span: this.spanFrom(start), blockKind, name, body };
+    // §4.17 shorthand header: a positional `: type_ref`, boolean flags, and
+    // at most one inline label, each expanded to ordinary body statements.
+    const expanded: Statement[] = [];
+
+    if (this.isPunctuation(':')) {
+      const typeStart = this.current.span;
+      if (blockKind !== 'field' && blockKind !== 'choice') {
+        this.report(
+          'E-SYN-10',
+          `a '${blockKind}' block cannot declare a header type`,
+          this.current.span,
+        );
+      }
+      this.advance();
+      const type = this.parseTypeRef();
+      expanded.push({ kind: 'type-attribute', span: this.spanFrom(typeStart), type });
+    }
+
+    // Header items are greedy over the flag words and one string literal;
+    // the header ends at the first token that is neither (Spec-4.64).
+    let inlineLabel: { readonly value: string; readonly span: SourceSpan } | null = null;
+    while (!this.atEnd && !this.isPunctuation('{')) {
+      const token = this.current;
+      if (token.kind === 'identifier' && BOOLEAN_FLAGS.has(token.text)) {
+        this.advance();
+        expanded.push({
+          kind: 'attribute',
+          span: token.span,
+          name: token.text,
+          value: { kind: 'literal', literalKind: 'boolean', raw: 'true', value: null, span: token.span },
+        });
+        continue;
+      }
+      if (token.kind === 'string') {
+        this.advance();
+        if (inlineLabel) {
+          this.report('E-SYN-11', 'a block header carries at most one inline label', token.span);
+          continue;
+        }
+        inlineLabel = { value: token.value ?? '', span: token.span };
+        continue;
+      }
+      break;
+    }
+
+    // Spec-4.65: the inline label's text key is the entity's own data path.
+    const dataBearing = blockKind !== 'section' && blockKind !== 'page' && blockKind !== 'state';
+    if (inlineLabel) {
+      const key = [...this.dataPath, name].join('.');
+      expanded.push({
+        kind: 'attribute',
+        span: inlineLabel.span,
+        name: 'label',
+        value: {
+          kind: 'call',
+          span: inlineLabel.span,
+          callee: { kind: 'identifier', name: 't', span: inlineLabel.span },
+          args: [
+            {
+              kind: 'literal',
+              literalKind: 'string',
+              raw: `"${key}"`,
+              value: key,
+              span: inlineLabel.span,
+            },
+          ],
+        },
+      });
+      this.synthesizedText.push({ key, value: inlineLabel.value, span: inlineLabel.span });
+    }
+
+    // A block with a non-empty header MAY omit the braces; its body is then
+    // empty (§4.17). A block with no header keeps the old grammar: the braces
+    // are required.
+    const hasHeader = expanded.length > 0;
+    const emptyBody = (): Block => ({ span: this.current.span, statements: [] });
+    if (dataBearing) this.dataPath.push(name);
+    const body = hasHeader && !this.isPunctuation('{') ? emptyBody() : this.parseBlock();
+    if (dataBearing) this.dataPath.pop();
+
+    // A body statement that repeats a header declaration is a conflict
+    // (Spec-4.63 - Spec-4.65).
+    for (const statement of expanded) {
+      const duplicate = body.statements.find((inner) =>
+        statement.kind === 'type-attribute'
+          ? inner.kind === 'type-attribute'
+          : inner.kind === 'attribute' &&
+            (inner as AttributeStatement).name === (statement as AttributeStatement).name,
+      );
+      if (duplicate) {
+        this.report(
+          statement.kind === 'type-attribute' ? 'E-CONFLICT-07' : 'E-CONFLICT-08',
+          statement.kind === 'type-attribute'
+            ? 'the header and the body both declare a type'
+            : `the header and the body both declare '${(statement as AttributeStatement).name}'`,
+          statement.span,
+        );
+      }
+    }
+
+    return {
+      kind: 'block',
+      span: this.spanFrom(start),
+      blockKind,
+      name,
+      body: { span: body.span, statements: [...expanded, ...body.statements] },
+    };
   }
 
   private parseAttributeStatement(): AttributeStatement {
@@ -1061,6 +1228,14 @@ class Parser {
         this.advance();
         while (!this.atEnd && !this.isPunctuation(')')) {
           const optionStart = this.current.span;
+          // Spec-4.66: a bare identifier expands to "key" = "key".
+          if (this.current.kind === 'identifier') {
+            const key = this.current.text;
+            this.advance();
+            options.push({ key, label: key, span: this.spanFrom(optionStart) });
+            if (this.isPunctuation(',')) this.advance();
+            continue;
+          }
           const key = this.expectString('an enum option key');
           if (key === null) break;
           let label: string | undefined;

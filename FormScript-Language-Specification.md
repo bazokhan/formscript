@@ -1,6 +1,6 @@
 # FormScript — Language Specification
 
-**Version 1.0.0** · Normative · Single-file, self-contained
+**Version 1.1.0** · Normative · Single-file, self-contained
 
 > FormScript is a declarative language for describing form experiences that behave
 > identically on any platform. One source file renders on web, mobile, and desktop,
@@ -45,6 +45,18 @@ normative text.
 ---
 
 ## Revision history
+
+### r28 — 2026-12-03
+
+The declarations authors write most were written out long, even where one
+spelling dominated the corpus.
+
+| # | Change | Reason |
+|---|---|---|
+| 1 | §4.2 and §4.17 (new), Spec-4.63 – Spec-4.69: shorthand forms — a positional type (`field age: integer`), boolean flags (`field name: string required`), an inline label (`field age: integer "Age"`, text key derived from the data path), compact enum options (`enum(r, g, b)`), and a derived output projection when no `output` block is written | the corpus of 219 forms (~27.8k lines) declares 2949 fields with 3299 `type =` lines and 3448 `label = t(…)` lines whose keys usually equal the field's own data path, 631 `required = true` lines, and an `output` block that re-lists every field with its type yet again. Each shorthand expands to the long form's abstract syntax during parsing, so no construct is removed, no downstream phase changes, and a document in either form behaves identically |
+| 2 | §14.2: `E-SYN-10`, `E-SYN-11`; §14.3: `E-CONFLICT-07`, `E-CONFLICT-08` | the block header needs its own misuse and duplicate diagnostics |
+| 3 | §18.1, §18.2, §18.4: shorthand cases | the conformance suite pins the expansion |
+| 4 | §16.1: a MINOR release may add shorthand forms | the shorthand layer is a minor-version addition: it adds spellings and removes none |
 
 ### r27 — 2026-10-27
 
@@ -831,10 +843,15 @@ param_decl      ::= "param" identifier [ "=" expression ]
 typed_attribute ::= "type" "=" type_ref
                   | "options" "=" options_def
 
-block_def       ::= block_kind block_name block
+block_def       ::= block_kind block_name [ type_suffix ] { header_item } block
+                 |  block_kind block_name ( type_suffix | header_item ) { header_item }
+                                        (* header-only form: empty body, §4.17 *)
 block_name      ::= identifier | string_literal
 block_kind      ::= "field" | "group" | "repeat" | "section"
                   | "choice" | "state" | "page"
+
+type_suffix     ::= ":" type_ref                 (* shorthand, §4.17 *)
+header_item     ::= identifier | string_literal   (* shorthand, §4.17 *)
 ```
 
 ```ebnf
@@ -1343,6 +1360,11 @@ Soft keywords are resolved by position. This table is normative.
 | `form` | at the start of a document → the `form` block | otherwise an identifier |
 | `matches` | after an expression, when the next token is a string literal → the `matches` operator | in a `match` arm pattern, after an expression → the `matches` pattern | otherwise an identifier |
 
+In a block header (§4.17) position resolves everything: an identifier after
+the block name or `type_suffix` is a boolean flag (Spec-4.64) and a string
+literal is an inline label (Spec-4.65). The table above governs body
+position, where header items never appear.
+
 **Spec-4.43** Where a soft keyword could begin either an attribute or a block,
 the parser MUST look at the token after the keyword to choose. A `=` means
 attribute; `{` or an identifier or a string literal means block. A conforming
@@ -1599,6 +1621,159 @@ the merged form differently from any other form.
 > (Spec-6.20). A parameter is for the values that differ between the uses of
 > one module and that are the same in every one of them otherwise: a label, a
 > requiredness, a default.
+
+### 4.17 Shorthand forms
+
+FormScript has a shorthand layer for the declarations authors write most.
+Every shorthand is **sugar**: it expands during parsing to the same abstract
+syntax the long form produces, and no later phase — analysis, evaluation,
+validation, rendering, output — can observe which spelling was written. The
+long form is never removed and never changes meaning, so every document
+written before this section existed keeps working unchanged.
+
+> **Rationale.** The shorthand layer follows the CSS philosophy: the common
+case is written positionally, and the uncommon case keeps its full spelling.
+In the corpus of 219 forms (~27.8k lines) the same four declarations
+dominate — `type =`, `label = t(…)` with a key that usually equals the
+field's own data path, `required = true`, and an `output` block that re-lists
+every field with its type. Those four are exactly what the header and the
+derived projection below shorten.
+
+The header of a `block_def` (§4.2) carries the shorthands, between the block
+name and `{`:
+
+```ebnf
+type_suffix     ::= ":" type_ref
+header_item     ::= identifier        (* boolean flag, Spec-4.64 *)
+                 | string_literal     (* inline label, Spec-4.65 *)
+```
+
+Header items apply to the seven entity block kinds (`field`, `group`,
+`repeat`, `section`, `choice`, `state`, `page`). `action`, `source`,
+`relation`, `namespace`, `validate`, `text`, and `output` blocks have no
+header.
+
+**Spec-4.63 (positional type).** On `field` and `choice` the header MAY carry
+`: type_ref` directly after the block name. It declares the entity's type
+exactly as the body's `type = …` typed attribute does (§4.2, §4.4). A block
+whose header declares a type and whose body also declares `type` is
+`E-CONFLICT-07`. A header type on any other block kind is `E-SYN-10`.
+
+**Spec-4.64 (boolean flags).** A bare identifier in the header declares that
+property with the value `true`, exactly as the body attribute `name = true`
+would. Only the boolean properties of §8.1 are flag words: `required`,
+`hidden`, `readonly`, `overridable`, `inline`. The header ends at the first
+token that is neither a flag word nor a string literal; that token begins
+the next statement as usual (so `field x: string field y: integer` is two
+fields). A flag word that is not valid for the entity is `E-PROP-02` after
+expansion, exactly as the body attribute would be. Because the header ends
+at a non-flag token, a header-only block that is followed by a statement
+beginning with a flag word needs a separator: `field x: string; hidden =
+true`. A flag and a body attribute of the same name in one block are
+`E-CONFLICT-08`.
+
+**Spec-4.65 (inline label).** A string literal in the header declares the
+entity's visible label. It expands to two things: a `text` entry whose key is
+the entity's own data path — its name prefixed by its data-bearing ancestors,
+the same path `output` uses (Spec-4.33, Spec-6.20; `section` and `page`
+introduce no data level) — and a `label = t("<key>")` attribute. The
+synthesised `text` entry merges into the document's text catalogue like any
+other (Spec-4.38), so a key collision, with another inline label or with a
+written `text` entry, is `E-SYN-08`. An inline label supplies default-locale
+text only; a form that translates the label writes a `text` block for the key
+instead. A header MAY carry at most one string literal (on `page`, the name
+is the first string literal per Spec-4.8 and the inline label is a later
+one); a second is `E-SYN-11`, and an inline label together with a body
+`label` attribute is `E-CONFLICT-08`.
+
+**Spec-4.66 (compact enum options).** In an `enum` type's option list (§4.4)
+an option MAY be written as a bare identifier: `enum(r, g, b)`. A
+bare-identifier option `r` expands to `"r" = "r"` — the key and the static
+label are the identifier's text. Identifier and string forms MAY be mixed in
+one list: `enum(yes, no, "other" = "Other (specify)")`. An option whose key
+is not a valid identifier (§3.4) uses the string form.
+
+**Spec-4.67 (derived output).** A `form` that declares no `output` block
+submits everything: its output is the full projection of every declared
+`field`, `choice`, and `repeat`, in declaration order, each at its own data
+path and with its declared type, exactly as if the `output` block listed
+them all. An `output` block is still written to restrict the projection
+(Spec-4.33: a field not listed is not submitted) or to rename it. Before r28
+a form with no `output` block projected an empty document; no conforming
+corpus document relied on that, because an empty projection submits nothing.
+
+**Spec-4.68 (expansion).** A conforming parser expands every shorthand in
+this section before semantic analysis. Two documents, one written with
+shorthands and one in the long form, that expand to the same abstract syntax
+MUST behave identically under every later rule of this specification. Nodes
+produced by expansion carry the source span of the header item or option they
+came from, so diagnostics still point at what the author wrote.
+
+**Spec-4.69 (version).** The shorthand forms of this section are introduced
+at language version 1.1 (specification r28). A document using any of them
+SHOULD declare `version = "1.1"`. A runtime that implements only version 1.0
+rejects a document that uses them with a syntax error, because the tokens do
+not fit the 1.0 grammar (Spec-16.4).
+
+A worked pair — the corpus form `enketo-group_branch.forms` in both
+spellings. Long form:
+
+```forms
+form enketo_group_branch version = "1.0", title = "Test: Group Branching NEW" {
+  text {
+    "group.nodeA": "Enter 'yes' to reveal group"
+    "group_2": "Group with relevant binding"
+    "group_2.nodeB": "Enter '2' to reveal select1"
+    "nodeC": "Select 1 option"
+  }
+  group group {
+    field nodeA {
+      type = string
+      label = t("group.nodeA")
+    }
+  }
+  group group_2 {
+    label = t("group_2")
+    when = group.nodeA == "yes"
+    field nodeB {
+      type = integer
+      label = t("group_2.nodeB")
+      required = true
+    }
+  }
+  choice nodeC {
+    type = enum("..." = "...", "r" = "r", "g" = "g", "b" = "b")
+    label = t("nodeC")
+    when = group_2.nodeB == 2
+  }
+  output {
+    group.nodeA: string
+    group_2.nodeB: integer
+    nodeC: enum("..." = "...", "r" = "r", "g" = "g", "b" = "b")
+  }
+}
+```
+
+Shorthand:
+
+```forms
+form enketo_group_branch version = "1.1", title = "Test: Group Branching NEW" {
+  group group {
+    field nodeA: string "Enter 'yes' to reveal group"
+  }
+  group group_2 "Group with relevant binding" {
+    when = group.nodeA == "yes"
+    field nodeB: integer required "Enter '2' to reveal select1"
+  }
+  choice nodeC: enum("..." = "...", r, g, b) "Select 1 option" {
+    when = group_2.nodeB == 2
+  }
+}
+```
+
+The two expand to the same abstract syntax: 35 lines to 11, with the
+`text` block, four `type =` lines, four `label = t(…)` lines, and the
+`output` block all derived.
 
 ---
 
@@ -4067,6 +4242,8 @@ Every diagnostic a conforming implementation emits MUST use one of these codes.
 | `E-SYN-07` | unknown block kind | |
 | `E-SYN-08` | duplicate text key | §4.11 |
 | `E-SYN-09` | parameter declaration not at the top level of the form body | §4.16 |
+| `E-SYN-10` | header type on a block kind that carries no type | Spec-4.63 |
+| `E-SYN-11` | more than one inline label in a block header | Spec-4.65 |
 
 ### 14.3 Semantic
 
@@ -4098,6 +4275,8 @@ Every diagnostic a conforming implementation emits MUST use one of these codes.
 | `E-CONFLICT-03` | field appears twice in output path | |
 | `E-CONFLICT-05` | `required` declared as both a property and a constraint | Spec-8.30 |
 | `E-CONFLICT-06` | `options` and `optionsFrom` both declared | Spec-4.27 |
+| `E-CONFLICT-07` | header type and body `type` both declared | Spec-4.63 |
+| `E-CONFLICT-08` | header flag or inline label duplicates a body attribute | Spec-4.64, Spec-4.65 |
 | `E-OUT-01` | output path does not resolve to a declared field | §4.10 |
 | `E-BLOCK-01` | block not valid at this level | e.g. `output` inside a `field` |
 | `E-VER-01` | document version not implemented by this runtime | §16.2, Spec-8.27 |
@@ -4301,6 +4480,7 @@ A runtime MUST reject a document whose MAJOR version it does not implement, with
 - new field properties
 - new constraint kinds
 - new render intents
+- new shorthand forms (§4.17)
 
 **Spec-16.4** A document using a feature newer than the runtime's MINOR version
 MUST be rejected, not ignored. Ignoring an unknown `validate` constraint means
@@ -4915,6 +5095,16 @@ form a version = "1.0" { repeat r { field x { type = string } } }
 form a version = "1.0" { field a { type = number, field b { type = string } } }
 form a version = "1.0" { field x { type = string, hidden = true } }
 form a version = "1.0" { choice c { type = enum("a" = "A"), readonly = true } }
+form a version = "1.1" { field x: string }
+form a version = "1.1" { field x: string required }
+form a version = "1.1" { field x: integer(0..130) required "Age" }
+form a version = "1.1" { field x: string hidden readonly "Name" }
+form a version = "1.1" { choice c: enum(yes, no) "Pick one" }
+form a version = "1.1" { choice c: enum(yes, "other" = "Other (specify)") }
+form a version = "1.1" { group g "G" { field x: string "X" } }
+form a version = "1.1" { repeat r "Members" { field x: string } }
+form a version = "1.1" { page "p" "P" { field x: string } }
+form a version = "1.1" { field x: string "Name" field y: integer "Age" }
 ```
 
 ### 18.2 Must reject
@@ -4945,6 +5135,14 @@ form a version = "1.0" { choice c { type = enum("a" = "A"), readonly = true } }
 | `form a version = "1.0" { field x { type = string, value = "bad \q escape" } }` | `E-LEX-02` |
 | `form a version = "1.0" { field x { type = string, options = ["a" = "A"], optionsFrom = s } }` | `E-CONFLICT-06` |
 | `form a version = "1.0" { source s { url = $env.api } field x { type = number, optionsFrom = s } }` | `E-TYPE-02` |
+| `form a version = "1.1" { field x: string { type = string } }` (header type and body `type`) | `E-CONFLICT-07` |
+| `form a version = "1.1" { group g: string }` (header type on a group) | `E-SYN-10` |
+| `form a version = "1.1" { field x: string "A" "B" }` (two inline labels) | `E-SYN-11` |
+| `form a version = "1.1" { field x: string nosuchflag }` (not a flag word; cannot start a statement) | `E-SYN-01` |
+| `form a version = "1.1" { field x: string span }` (`span` is not a flag word) | `E-SYN-01` |
+| `form a version = "1.1" { field x: string required { required = true } }` | `E-CONFLICT-08` |
+| `form a version = "1.1" { field x: string "A" { label = "B" } }` | `E-CONFLICT-08` |
+| `form a version = "1.1" { field x: string "X" text { "x": "Y" } }` (inline label key collides with a text entry) | `E-SYN-08` |
 
 ### 18.3 Evaluation semantics
 
@@ -5061,6 +5259,78 @@ form e version = "1.0" {
     weight: number
     weight.measured_on: date
     reported_weight: number
+  }
+}
+```
+
+Shorthand forms (§4.17). Each of these MUST parse and compile, and each
+shorthand document and the long-form document given with it MUST produce the
+same form model: the shorthand's parser expansion (Spec-4.68) supplies what
+the long form writes out, and the derived output projection (Spec-4.67)
+matches the long form's explicit `output` block.
+
+```forms
+form shorthand_a version = "1.1" {
+  field name: string required "Full name"
+  field age: integer(0..130) "Age"
+}
+
+form shorthand_a_long version = "1.1" {
+  text {
+    "name": "Full name"
+    "age": "Age"
+  }
+  field name {
+    type = string
+    label = t("name")
+    required = true
+  }
+  field age {
+    type = integer(0..130)
+    label = t("age")
+  }
+  output {
+    name: string
+    age: integer(0..130)
+  }
+}
+
+form shorthand_b version = "1.1" {
+  group address "Address" {
+    field line1: string required "Line 1"
+    field city: string required "City"
+  }
+  choice colour: enum(r, g, "other" = "Other") "Colour"
+}
+
+form shorthand_b_long version = "1.1" {
+  text {
+    "address": "Address"
+    "address.line1": "Line 1"
+    "address.city": "City"
+    "colour": "Colour"
+  }
+  group address {
+    label = t("address")
+    field line1 {
+      type = string
+      label = t("address.line1")
+      required = true
+    }
+    field city {
+      type = string
+      label = t("address.city")
+      required = true
+    }
+  }
+  choice colour {
+    type = enum("r" = "r", "g" = "g", "other" = "Other")
+    label = t("colour")
+  }
+  output {
+    address.line1: string
+    address.city: string
+    colour: enum("r" = "r", "g" = "g", "other" = "Other")
   }
 }
 ```
@@ -5272,4 +5542,4 @@ analysis over unbounded collections (§6.6), and the keyword-resolution table
 
 ---
 
-*End of specification. FormScript 1.0.0, revision r27.*
+*End of specification. FormScript 1.1.0, revision r28.*
