@@ -184,7 +184,7 @@ describe('the shipped specification', () => {
   it('closes with the revision it is at', () => {
     const model = parseSpec(source, SPEC_PATH);
     expect(model.revision).toBeGreaterThan(0);
-    expect(source).toContain(`*End of specification. FormScript 1.0.0, revision r${model.revision}.*`);
+    expect(source).toContain(`*End of specification. FormScript 1.1.0, revision r${model.revision}.*`);
   });
 
   it('parses every statement in the document', () => {

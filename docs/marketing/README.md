@@ -35,6 +35,6 @@ Iterate here. Do not treat these files as a source of truth for the specificatio
 
 - Conformance level **4** of §15.1, in `conformance.json`. It is checked, not asserted: `formscript level` fails if the evidence behind the declaration is not there.
 - Two platforms are declared (`platforms: ["node", "jvm"]`): the TypeScript engine in this repository, and the Kotlin runtime in `bazokhan/formscript-kotlin`, pinned to the same revision of the specification and compared against the corpus this repository publishes. The playground is the first of those compiled to the browser, not a second implementation.
-- §18 suite executed: 127 rows across all six sections.
+- §18 suite executed: 145 rows across all six sections.
 - Licence: unpublished, all rights reserved. Packages are `"private": true`.
 - Site: https://formscript.trugraph.io
