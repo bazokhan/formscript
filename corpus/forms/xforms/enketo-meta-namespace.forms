@@ -7,18 +7,8 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_meta_namespace version = "1.0", title = "comment" {
-  text {
-    "a": "Enter text"
-    "b": "Enter a number"
-  }
-  field a {
-    type = string
-    label = t("a")
-  }
-  field b {
-    type = integer
-    label = t("b")
-  }
+  field a: string "Enter text"
+  field b: integer "Enter a number"
   output {
     a: string
     b: integer

@@ -7,31 +7,18 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_relevant_default version = "1.0", title = "Clearing of irrelevant fields" {
-  text {
-    "one": "Enter text"
-    "two": "Enter text"
-    "grp.three": "Enter number"
-  }
-  field one {
-    type = string
-    label = t("one")
-  }
-  field two {
-    type = string
-    label = t("two")
+  field one: string "Enter text"
+  field two: string "Enter text" {
     when = len(one) > 0
     default = "two"
   }
   group grp {
     when = len(one) > 0
-    field three {
-      type = string
-      label = t("grp.three")
+    field three: string "Enter number" {
       default = "three"
     }
   }
-  field four {
-    type = string
+  field four: string {
     value = toString("fo") + toString("ur")
   }
   output {

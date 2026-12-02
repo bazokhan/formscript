@@ -7,22 +7,10 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_repeat_count_widget_global_init version = "1.0", title = "Global init of widgets in repeat count (default=0)" {
-  text {
-    "rep_count": "Repeat count"
-    "rep": "Rep"
-    "rep.rep_2.dec": "Decimal input"
-  }
-  field rep_count {
-    type = integer
-    label = t("rep_count")
-  }
-  group rep {
-    label = t("rep")
+  field rep_count: integer "Repeat count"
+  group rep "Rep" {
     repeat rep_2 {
-      field dec {
-        type = number
-        label = t("rep.rep_2.dec")
-      }
+      field dec: number "Decimal input"
     }
   }
   output {

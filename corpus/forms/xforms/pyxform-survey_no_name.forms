@@ -7,13 +7,7 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form pyxform_survey_no_name version = "1.0", title = "survey_no_name" {
-  text {
-    "state": "The State"
-  }
-  field state {
-    type = string
-    label = t("state")
-  }
+  field state: string "The State"
   output {
     state: string
   }

@@ -7,81 +7,25 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_itemset_relevant_2 version = "1.0", title = "itemset-relevant" {
-  text {
-    "start": "Capitalized start character, e.g. A"
-    "grp1": "itemset cases with group relevant"
-    "grp1.one": "select"
-    "grp1.two": "select"
-    "grp1.three": "select"
-    "grp1.four": "select"
-    "grp1.five": "select"
-    "rep": "itemset cases with static options in repeat"
-    "rep.rep_2.six": "select"
-    "grp2": "itemset cases with individual relevant"
-    "grp2.seven": "select"
-    "grp2.eight": "select"
-    "grp2.nine": "select"
-    "grp2.ten": "select"
-    "grp2.eleven": "select"
+  field start: string "Capitalized start character, e.g. A"
+  group grp1 "itemset cases with group relevant" {
+    field one: string "select"
+    field two: array(0..100) of string "select"
+    field three: string "select"
+    field four: array(0..100) of string "select"
+    field five: string "select"
   }
-  field start {
-    type = string
-    label = t("start")
-  }
-  group grp1 {
-    label = t("grp1")
-    field one {
-      type = string
-      label = t("grp1.one")
-    }
-    field two {
-      type = array(0..100) of string
-      label = t("grp1.two")
-    }
-    field three {
-      type = string
-      label = t("grp1.three")
-    }
-    field four {
-      type = array(0..100) of string
-      label = t("grp1.four")
-    }
-    field five {
-      type = string
-      label = t("grp1.five")
-    }
-  }
-  group rep {
-    label = t("rep")
+  group rep "itemset cases with static options in repeat" {
     repeat rep_2 {
-      field six {
-        type = string
-        label = t("rep.rep_2.six")
-      }
+      field six: string "select"
     }
   }
-  group grp2 {
-    label = t("grp2")
-    field seven {
-      type = string
-      label = t("grp2.seven")
-    }
-    field eight {
-      type = array(0..100) of string
-      label = t("grp2.eight")
-    }
-    field nine {
-      type = string
-      label = t("grp2.nine")
-    }
-    field ten {
-      type = array(0..100) of string
-      label = t("grp2.ten")
-    }
-    field eleven {
-      type = string
-      label = t("grp2.eleven")
-    }
+  group grp2 "itemset cases with individual relevant" {
+    field seven: string "select"
+    field eight: array(0..100) of string "select"
+    field nine: string "select"
+    field ten: array(0..100) of string "select"
+    field eleven: string "select"
   }
   output {
     start: string

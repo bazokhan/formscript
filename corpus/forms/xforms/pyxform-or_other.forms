@@ -9,23 +9,15 @@
 form pyxform_or_other version = "1.0", title = "or_other" {
   text {
     "fav_color": "What is your favorite color?"
-    "fav_color_other": "Specify other."
-    "fav_pastel": "What is your favorite pastel?"
   }
-  field fav_color {
-    type = string
+  field fav_color: string {
     options = ["red" = "red", "green" = "green", "blue" = "blue", "mauve" = "mauve", "apricot" = "apricot", "other" = "Other"]
     label = t("fav_color")
   }
-  field fav_color_other {
-    type = string
-    label = t("fav_color_other")
+  field fav_color_other: string "Specify other." {
     when = fav_color == "other"
   }
-  field fav_pastel {
-    type = string
-    label = t("fav_pastel")
-  }
+  field fav_pastel: string "What is your favorite pastel?"
   output {
     fav_color: string
     fav_color_other: string

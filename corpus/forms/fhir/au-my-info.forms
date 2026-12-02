@@ -7,51 +7,17 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form antenatal_visit_my_info_q_en_s1 version = "1.0", title = "My Information Questionnaire" {
-  text {
-    "f_1": "Blood Pressure"
-    "f_1.f_1_2": "/"
-    "f_2": "Weight"
-    "f_3": "Fundal Height"
-    "f_4": "Urinalysis"
-    "f_5": "Discuss breast feeding intention"
-    "f_6": "Emotional Health and Wellbeing"
-    "f_6.f_6_1.f_6_1_1": "Additional Information"
+  field f_1: string "Blood Pressure" {
+    field f_1_1: string
+    field f_1_2: string "/"
   }
-  field f_1 {
-    type = string
-    label = t("f_1")
-    field f_1_1 {
-      type = string
-    }
-    field f_1_2 {
-      type = string
-      label = t("f_1.f_1_2")
-    }
-  }
-  field f_2 {
-    type = string
-    label = t("f_2")
-  }
-  field f_3 {
-    type = string
-    label = t("f_3")
-  }
-  field f_4 {
-    type = string
-    label = t("f_4")
-  }
-  field f_5 {
-    type = string
-    label = t("f_5")
-  }
-  group f_6 {
-    label = t("f_6")
-    field f_6_1 {
-      type = string
-      field f_6_1_1 {
-        type = string
-        label = t("f_6.f_6_1.f_6_1_1")
-      }
+  field f_2: string "Weight"
+  field f_3: string "Fundal Height"
+  field f_4: string "Urinalysis"
+  field f_5: string "Discuss breast feeding intention"
+  group f_6 "Emotional Health and Wellbeing" {
+    field f_6_1: string {
+      field f_6_1_1: string "Additional Information"
     }
   }
   output {

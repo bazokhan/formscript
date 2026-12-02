@@ -8,175 +8,49 @@
 
 form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
   text {
-    "Ccc_B6_DE06": "Weight"
-    "Ccc_B6_DE08_old": "Profile Weight"
-    "Ccc_B6_DE08": "Estimated Weight"
-    "Ccc_B23_DE01": "Very Severe Disease"
-    "DL_G_CL1_07": "Severe Pneumonia or Very Severe Disease"
-    "Ccc_B23_DE03": "Severe Pneumonia or Very Severe Disease"
     "Ccc_B23_DE03.Ccc_B23_DE04_l": "with low oxygen saturation (SPO2 < 90%)"
     "Ccc_B23_DE03.Ccc_B23_DE05_l": "with wheezing"
-    "DL_G_CL1_14": "Pneumonia"
-    "Ccc_B23_DE06": "Pneumonia"
     "Ccc_B23_DE06.Ccc_B23_DE05_l_2": "with wheezing"
     "Ccc_B23_DE06.Ccc_B23_DE08_l": "with cough or difficulty breathing for 14 days or more or recurrent wheeze"
-    "DL_G_CL1_19": "Cough or Cold"
-    "Ccc_B23_DE10": "Cough or Cold"
     "Ccc_B23_DE10.Ccc_B23_DE05_l_3": "with wheezing"
     "Ccc_B23_DE10.Ccc_B23_DE08_l_2": "with cough or difficulty breathing for 14 days or more or recurrent wheeze"
-    "DL_G_CL1_23_30": "Severe Dehydration"
-    "Ccc_B23_DE13": "Severe Dehydration"
-    "DL_G_CL1_24_32": "Some Dehydration"
-    "Ccc_B23_DE14": "Some Dehydration"
-    "DL_G_CL1_30": "No Dehydration"
-    "Ccc_B23_DE15": "No Dehydration"
-    "DL_G_CL1_31": "Severe Persistent Diarrhoea"
-    "Ccc_B23_DE16": "Severe Persistent Diarrhoea"
-    "DL_G_CL1_32": "Persistent Diarrhoea"
-    "Ccc_B23_DE17": "Persistent Diarrhoea"
-    "DL_G_CL1_33": "Dysentery"
-    "Ccc_B23_DE18": "Dysentery"
-    "DL_I_CL1_01": "Possible Shigella"
-    "Ccc_B23_DE18_a": "Possible Shigella"
-    "DL_I_CL1_05": "Throat Abscess or Possible Diptheria"
-    "Ccc_B23_DE100": "Throat Abscess or Possible Diptheria"
-    "DL_I_CL1_06": "Streptococcal Sore Throat"
-    "Ccc_B23_DE6101": "Streptococcal Sore Throat"
-    "DL_I_CL1_07": "Non-Streptococcal Sore Throat"
-    "Ccc_B23_DE6102": "Non-Streptococcal Sore Throat"
-    "DL_I_CL1_09": "No Throat Problem"
-    "Ccc_B23_DE6103": "No Throat Problem"
-    "DL_G_CL1_73": "Mastoiditis"
-    "Ccc_B23_DE30": "Mastoiditis"
-    "DL_G_CL1_74_76": "Acute Ear Infection"
-    "Ccc_B23_DE31": "Acute Ear Infection"
-    "DL_I_CL1_11_12": "Chronic Ear Infection"
-    "Ccc_B23_DE32": "Chronic Ear Infection"
     "Ccc_B23_DE32.Ccc_B23_DE32a_l": "with ear pain or fever"
-    "DL_G_CL1_79": "No Ear Infection"
-    "Ccc_B23_DE33": "No Ear Infection"
-    "DL_G_CL1_34": "Very Severe Febrile Disease"
-    "Ccc_B23_DE19": "Very Severe Febrile Disease"
-    "DL_I_CL1_03": "Fever: possible bacterial infection"
-    "Ccc_B23_DE26a": "Fever present every day for 7 Days or more"
-    "Ccc_B23_DE104": "Fever: possible bacterial infection"
     "Ccc_B23_DE104.Ccc_B23_DE26a_l": "Fever present every day for 7 Days or more"
-    "DL_I_CL1_26": "Fever: bacterial infection unlikely"
-    "Ccc_B23_DE105": "Fever: bacterial infection unlikely"
-    "DL_I_CL1_16_66": "Severe Complicated Measles"
-    "Ccc_B23_DE27": "Severe Complicated Measles"
-    "DL_G_CL1_69_70": "Measles with Eye or Mouth Complication"
-    "Ccc_B23_DE28": "Measles with Eye or Mouth Complication"
-    "DL_G_CL1_71": "Possible Measles"
-    "Ccc_B23_DE29": "Possible Measles"
-    "DL_G_CL1_109": "Severe Anaemia"
-    "Ccc_B23_DE62": "Severe Anaemia"
-    "DL_G_CL1_110": "Anaemia"
-    "Ccc_B23_DE63": "Anaemia"
-    "DL_G_CL1_111": "No Anaemia"
-    "Ccc_B23_DE64": "No Anaemia"
-    "DL_G_CL1_80": "Eye Infection"
-    "Ccc_B23_DE34": "Eye Infection"
-    "DL_G_CL1_83": "Clouding of the Cornea"
-    "Ccc_B23_DE35": "Clouding of the Cornea"
     "Ccc_B23_DE35.Ccc_B23_DE36_l": "New or not previously treated"
-    "Ccc_B23_DE36": "New or not previously treated"
-    "DL_G_CL1_88": "Papular Urticaria or Papular Pruritic Eruptions"
-    "Ccc_B23_DE41": "Papular Urticaria or Papular Pruritic Eruptions"
-    "DL_G_CL1_90": "Ringworm (Tinea)"
-    "Ccc_B23_DE42": "Ringworm (Tinea)"
     "Ccc_B23_DE42.DL_I_CL1_15": "Scalp Infection (tinea capitis)"
-    "Ccc_B23_DE43a": "Scalp Infection (tinea capitis)"
-    "DL_G_CL1_91": "Scabies"
-    "Ccc_B23_DE44": "Scabies"
-    "DL_G_CL1_93": "Chickenpox"
-    "Ccc_B23_DE45": "Chickenpox"
     "Ccc_B23_DE45.DL_I_CL1_16": "with Severe Rash"
     "Ccc_B23_DE45.DL_G_CL1_92": "with Pneumonia"
-    "DL_G_CL1_95": "Herpes Zoster"
-    "Ccc_B23_DE47": "Herpes Zoster"
     "DL_G_CL1_94": "with eye involvement"
     "DL_I_CL1_17": "with Disseminated Herpes Zoste"
-    "DL_G_CL1_98": "Impetigo"
-    "Ccc_B23_DE49": "Impetigo"
     "Ccc_B23_DE49.DL_G_CL1_96": "extends to muscle or with measured fever"
     "Ccc_B23_DE49.DL_I_CL1_18": "with extensive lesions"
-    "DL_G_CL1_99": "Molluscum Contagiosum"
-    "Ccc_B23_DE52": "Molluscum Contagiosum"
     "Ccc_B23_DE52.DL_I_CL1_19": "with extensive lesions or lesions close to the eye"
-    "DL_G_CL1_100": "Warts"
-    "Ccc_B23_DE53": "Warts"
     "Ccc_B23_DE53.DL_I_CL1_20": "Extensive warts"
-    "DL_G_CL1_102": "Seborrhoeic Dermatitis"
-    "Ccc_B23_DE54": "Seborrhoeic Dermatitis"
     "Ccc_B23_DE54.DL_G_CL1_101": "Severe Seborrhoeic Dermatitis"
-    "Ccc_B23_DE56": "Fixed Drug Reaction"
-    "Ccc_B23_DE57": "Eczema"
     "Ccc_B23_DE57.DL_I_CL1_21": "Severe acute moist or weeping eczema"
     "Ccc_B23_DE57.DL_I_CL1_22": "Secondary bacterial infection of eczema"
     "Ccc_B23_DE57.DL_I_CL1_23": "Secondary herpes infection (eczema herpeticum)"
-    "DL_G_CL1_105": "Steven Johnson Syndrome (<span class=\"caps\">SJS</span>)"
-    "Ccc_B23_DE58": "Steven Johnson Syndrome (<span class=\"caps\">SJS</span>)"
-    "DL_G_CL1_106": "Mouth Sores or Ulcer"
-    "Ccc_B23_DE59": "Mouth Sores or Ulcer"
     "Ccc_B23_DE59.DL_G_CL1_107": "Deep or Extensive"
-    "DL_G_CL1_108": "Oral Thrush"
-    "Ccc_B23_DE61": "Oral Thrush"
-    "DL_I_CL1_28": "Very Low Weight for Age"
-    "Ccc_B23_DE106": "Very Low Weight for Age"
-    "DL_I_CL1_33": "Low Weight for Age"
-    "Ccc_B23_DE107": "Low Weight for Age"
-    "DL_I_CL1_34": "Low <span class=\"caps\">MUAC</span> or visual report of wasting"
-    "Ccc_B23_DE108": "Low <span class=\"caps\">MUAC</span> or visual report of wasting"
-    "collector": "Add other classifications"
   }
-  field DL_XXXX {
-    type = boolean
-    hidden = true
-  }
-  field Ccc_B6_DE06 {
-    type = number
-    label = t("Ccc_B6_DE06")
+  field DL_XXXX: boolean hidden
+  field Ccc_B6_DE06: number "Weight" {
     readonly = true
   }
-  field Ccc_B6_DE08_old {
-    type = number
-    label = t("Ccc_B6_DE08_old")
+  field Ccc_B6_DE08_old: number "Profile Weight" {
     readonly = true
   }
-  field Ccc_B6_DE08 {
-    type = number
-    label = t("Ccc_B6_DE08")
+  field Ccc_B6_DE08: number "Estimated Weight" {
     readonly = true
   }
-  choice Ccc_B23_DE01 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE01")
-  }
-  field DL_G_CL1_07 {
-    type = boolean
-    label = t("DL_G_CL1_07")
+  choice Ccc_B23_DE01: enum("agree" = "Agree", "disagree" = "Disagree") "Very Severe Disease"
+  field DL_G_CL1_07: boolean "Severe Pneumonia or Very Severe Disease" {
     hidden = true
   }
-  field Ccc_B23_DE04 {
-    type = boolean
-    hidden = true
-  }
-  field Ccc_B23_DE05 {
-    type = boolean
-    hidden = true
-  }
-  field Ccc_B23_DE08 {
-    type = boolean
-    hidden = true
-  }
-  field Measles_in_last_3_months {
-    type = boolean
-    hidden = true
-  }
-  field Ccc_B23_DE03 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE03")
+  field Ccc_B23_DE04: boolean hidden
+  field Ccc_B23_DE05: boolean hidden
+  field Ccc_B23_DE08: boolean hidden
+  field Measles_in_last_3_months: boolean hidden
+  field Ccc_B23_DE03: enum("agree" = "Agree", "disagree" = "Disagree") "Severe Pneumonia or Very Severe Disease" {
     section Ccc_B23_DE04_l {
       label = t("Ccc_B23_DE03.Ccc_B23_DE04_l")
     }
@@ -184,14 +58,10 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
       label = t("Ccc_B23_DE03.Ccc_B23_DE05_l")
     }
   }
-  field DL_G_CL1_14 {
-    type = boolean
-    label = t("DL_G_CL1_14")
+  field DL_G_CL1_14: boolean "Pneumonia" {
     hidden = true
   }
-  field Ccc_B23_DE06 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE06")
+  field Ccc_B23_DE06: enum("agree" = "Agree", "disagree" = "Disagree") "Pneumonia" {
     section Ccc_B23_DE05_l_2 {
       label = t("Ccc_B23_DE06.Ccc_B23_DE05_l_2")
     }
@@ -199,14 +69,10 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
       label = t("Ccc_B23_DE06.Ccc_B23_DE08_l")
     }
   }
-  field DL_G_CL1_19 {
-    type = boolean
-    label = t("DL_G_CL1_19")
+  field DL_G_CL1_19: boolean "Cough or Cold" {
     hidden = true
   }
-  field Ccc_B23_DE10 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE10")
+  field Ccc_B23_DE10: enum("agree" = "Agree", "disagree" = "Disagree") "Cough or Cold" {
     section Ccc_B23_DE05_l_3 {
       label = t("Ccc_B23_DE10.Ccc_B23_DE05_l_3")
     }
@@ -214,306 +80,152 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
       label = t("Ccc_B23_DE10.Ccc_B23_DE08_l_2")
     }
   }
-  field DL_G_CL1_23_30 {
-    type = boolean
-    label = t("DL_G_CL1_23_30")
+  field DL_G_CL1_23_30: boolean "Severe Dehydration" {
     hidden = true
   }
-  choice Ccc_B23_DE13 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE13")
-  }
-  field DL_G_CL1_24_32 {
-    type = boolean
-    label = t("DL_G_CL1_24_32")
+  choice Ccc_B23_DE13: enum("agree" = "Agree", "disagree" = "Disagree") "Severe Dehydration"
+  field DL_G_CL1_24_32: boolean "Some Dehydration" {
     hidden = true
   }
-  choice Ccc_B23_DE14 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE14")
-  }
-  field DL_G_CL1_30 {
-    type = boolean
-    label = t("DL_G_CL1_30")
+  choice Ccc_B23_DE14: enum("agree" = "Agree", "disagree" = "Disagree") "Some Dehydration"
+  field DL_G_CL1_30: boolean "No Dehydration" {
     hidden = true
   }
-  choice Ccc_B23_DE15 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE15")
-  }
-  field DL_G_CL1_31 {
-    type = boolean
-    label = t("DL_G_CL1_31")
+  choice Ccc_B23_DE15: enum("agree" = "Agree", "disagree" = "Disagree") "No Dehydration"
+  field DL_G_CL1_31: boolean "Severe Persistent Diarrhoea" {
     hidden = true
   }
-  choice Ccc_B23_DE16 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE16")
-  }
-  field DL_G_CL1_32 {
-    type = boolean
-    label = t("DL_G_CL1_32")
+  choice Ccc_B23_DE16: enum("agree" = "Agree", "disagree" = "Disagree") "Severe Persistent Diarrhoea"
+  field DL_G_CL1_32: boolean "Persistent Diarrhoea" {
     hidden = true
   }
-  choice Ccc_B23_DE17 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE17")
-  }
-  field DL_G_CL1_33 {
-    type = boolean
-    label = t("DL_G_CL1_33")
+  choice Ccc_B23_DE17: enum("agree" = "Agree", "disagree" = "Disagree") "Persistent Diarrhoea"
+  field DL_G_CL1_33: boolean "Dysentery" {
     hidden = true
   }
-  choice Ccc_B23_DE18 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE18")
-  }
-  field DL_I_CL1_01 {
-    type = boolean
-    label = t("DL_I_CL1_01")
+  choice Ccc_B23_DE18: enum("agree" = "Agree", "disagree" = "Disagree") "Dysentery"
+  field DL_I_CL1_01: boolean "Possible Shigella" {
     hidden = true
   }
-  choice Ccc_B23_DE18_a {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE18_a")
-  }
-  field DL_I_CL1_05 {
-    type = boolean
-    label = t("DL_I_CL1_05")
+  choice Ccc_B23_DE18_a: enum("agree" = "Agree", "disagree" = "Disagree") "Possible Shigella"
+  field DL_I_CL1_05: boolean "Throat Abscess or Possible Diptheria" {
     hidden = true
   }
-  choice Ccc_B23_DE100 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE100")
-  }
-  field DL_I_CL1_06 {
-    type = boolean
-    label = t("DL_I_CL1_06")
+  choice Ccc_B23_DE100: enum("agree" = "Agree", "disagree" = "Disagree") "Throat Abscess or Possible Diptheria"
+  field DL_I_CL1_06: boolean "Streptococcal Sore Throat" {
     hidden = true
   }
-  choice Ccc_B23_DE6101 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE6101")
-  }
-  field DL_I_CL1_07 {
-    type = boolean
-    label = t("DL_I_CL1_07")
+  choice Ccc_B23_DE6101: enum("agree" = "Agree", "disagree" = "Disagree") "Streptococcal Sore Throat"
+  field DL_I_CL1_07: boolean "Non-Streptococcal Sore Throat" {
     hidden = true
   }
-  choice Ccc_B23_DE6102 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE6102")
-  }
-  field DL_I_CL1_09 {
-    type = boolean
-    label = t("DL_I_CL1_09")
+  choice Ccc_B23_DE6102: enum("agree" = "Agree", "disagree" = "Disagree") "Non-Streptococcal Sore Throat"
+  field DL_I_CL1_09: boolean "No Throat Problem" {
     hidden = true
   }
-  choice Ccc_B23_DE6103 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE6103")
-  }
-  field DL_G_CL1_73 {
-    type = boolean
-    label = t("DL_G_CL1_73")
+  choice Ccc_B23_DE6103: enum("agree" = "Agree", "disagree" = "Disagree") "No Throat Problem"
+  field DL_G_CL1_73: boolean "Mastoiditis" {
     hidden = true
   }
-  choice Ccc_B23_DE30 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE30")
-  }
-  field DL_G_CL1_74_76 {
-    type = boolean
-    label = t("DL_G_CL1_74_76")
+  choice Ccc_B23_DE30: enum("agree" = "Agree", "disagree" = "Disagree") "Mastoiditis"
+  field DL_G_CL1_74_76: boolean "Acute Ear Infection" {
     hidden = true
   }
-  choice Ccc_B23_DE31 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE31")
-  }
-  field DL_I_CL1_11_12 {
-    type = boolean
-    label = t("DL_I_CL1_11_12")
+  choice Ccc_B23_DE31: enum("agree" = "Agree", "disagree" = "Disagree") "Acute Ear Infection"
+  field DL_I_CL1_11_12: boolean "Chronic Ear Infection" {
     hidden = true
   }
-  field Ccc_B23_DE32a {
-    type = boolean
-    hidden = true
-  }
-  field Ccc_B23_DE32 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE32")
+  field Ccc_B23_DE32a: boolean hidden
+  field Ccc_B23_DE32: enum("agree" = "Agree", "disagree" = "Disagree") "Chronic Ear Infection" {
     section Ccc_B23_DE32a_l {
       label = t("Ccc_B23_DE32.Ccc_B23_DE32a_l")
     }
   }
-  field DL_G_CL1_79 {
-    type = boolean
-    label = t("DL_G_CL1_79")
+  field DL_G_CL1_79: boolean "No Ear Infection" {
     hidden = true
   }
-  choice Ccc_B23_DE33 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE33")
-  }
-  field DL_G_CL1_34 {
-    type = boolean
-    label = t("DL_G_CL1_34")
+  choice Ccc_B23_DE33: enum("agree" = "Agree", "disagree" = "Disagree") "No Ear Infection"
+  field DL_G_CL1_34: boolean "Very Severe Febrile Disease" {
     hidden = true
   }
-  choice Ccc_B23_DE19 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE19")
-  }
-  field DL_I_CL1_03 {
-    type = boolean
-    label = t("DL_I_CL1_03")
+  choice Ccc_B23_DE19: enum("agree" = "Agree", "disagree" = "Disagree") "Very Severe Febrile Disease"
+  field DL_I_CL1_03: boolean "Fever: possible bacterial infection" {
     hidden = true
   }
-  field Ccc_B23_DE26a {
-    type = boolean
-    label = t("Ccc_B23_DE26a")
+  field Ccc_B23_DE26a: boolean "Fever present every day for 7 Days or more" {
     hidden = true
   }
-  field Ccc_B23_DE104 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE104")
+  field Ccc_B23_DE104: enum("agree" = "Agree", "disagree" = "Disagree") "Fever: possible bacterial infection" {
     section Ccc_B23_DE26a_l {
       label = t("Ccc_B23_DE104.Ccc_B23_DE26a_l")
     }
   }
-  field DL_I_CL1_26 {
-    type = boolean
-    label = t("DL_I_CL1_26")
+  field DL_I_CL1_26: boolean "Fever: bacterial infection unlikely" {
     hidden = true
   }
-  choice Ccc_B23_DE105 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE105")
-  }
-  field DL_I_CL1_16_66 {
-    type = boolean
-    label = t("DL_I_CL1_16_66")
+  choice Ccc_B23_DE105: enum("agree" = "Agree", "disagree" = "Disagree") "Fever: bacterial infection unlikely"
+  field DL_I_CL1_16_66: boolean "Severe Complicated Measles" {
     hidden = true
   }
-  choice Ccc_B23_DE27 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE27")
-  }
-  field DL_G_CL1_69_70 {
-    type = boolean
-    label = t("DL_G_CL1_69_70")
+  choice Ccc_B23_DE27: enum("agree" = "Agree", "disagree" = "Disagree") "Severe Complicated Measles"
+  field DL_G_CL1_69_70: boolean "Measles with Eye or Mouth Complication" {
     hidden = true
   }
-  choice Ccc_B23_DE28 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE28")
-  }
-  field DL_G_CL1_71 {
-    type = boolean
-    label = t("DL_G_CL1_71")
+  choice Ccc_B23_DE28: enum("agree" = "Agree", "disagree" = "Disagree") "Measles with Eye or Mouth Complication"
+  field DL_G_CL1_71: boolean "Possible Measles" {
     hidden = true
   }
-  choice Ccc_B23_DE29 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE29")
-  }
-  field DL_G_CL1_109 {
-    type = boolean
-    label = t("DL_G_CL1_109")
+  choice Ccc_B23_DE29: enum("agree" = "Agree", "disagree" = "Disagree") "Possible Measles"
+  field DL_G_CL1_109: boolean "Severe Anaemia" {
     hidden = true
   }
-  choice Ccc_B23_DE62 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE62")
-  }
-  field DL_G_CL1_110 {
-    type = boolean
-    label = t("DL_G_CL1_110")
+  choice Ccc_B23_DE62: enum("agree" = "Agree", "disagree" = "Disagree") "Severe Anaemia"
+  field DL_G_CL1_110: boolean "Anaemia" {
     hidden = true
   }
-  choice Ccc_B23_DE63 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE63")
-  }
-  field DL_G_CL1_111 {
-    type = boolean
-    label = t("DL_G_CL1_111")
+  choice Ccc_B23_DE63: enum("agree" = "Agree", "disagree" = "Disagree") "Anaemia"
+  field DL_G_CL1_111: boolean "No Anaemia" {
     hidden = true
   }
-  choice Ccc_B23_DE64 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE64")
-  }
-  field DL_G_CL1_80 {
-    type = boolean
-    label = t("DL_G_CL1_80")
+  choice Ccc_B23_DE64: enum("agree" = "Agree", "disagree" = "Disagree") "No Anaemia"
+  field DL_G_CL1_80: boolean "Eye Infection" {
     hidden = true
   }
-  choice Ccc_B23_DE34 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE34")
-  }
-  field DL_G_CL1_83 {
-    type = boolean
-    label = t("DL_G_CL1_83")
+  choice Ccc_B23_DE34: enum("agree" = "Agree", "disagree" = "Disagree") "Eye Infection"
+  field DL_G_CL1_83: boolean "Clouding of the Cornea" {
     hidden = true
   }
-  field Ccc_B23_DE35 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE35")
+  field Ccc_B23_DE35: enum("agree" = "Agree", "disagree" = "Disagree") "Clouding of the Cornea" {
     section Ccc_B23_DE36_l {
       label = t("Ccc_B23_DE35.Ccc_B23_DE36_l")
     }
   }
-  field Ccc_B23_DE36 {
-    type = boolean
-    label = t("Ccc_B23_DE36")
+  field Ccc_B23_DE36: boolean "New or not previously treated" {
     hidden = true
   }
-  field DL_G_CL1_88 {
-    type = boolean
-    label = t("DL_G_CL1_88")
+  field DL_G_CL1_88: boolean "Papular Urticaria or Papular Pruritic Eruptions" {
     hidden = true
   }
-  choice Ccc_B23_DE41 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE41")
-  }
-  field DL_G_CL1_90 {
-    type = boolean
-    label = t("DL_G_CL1_90")
+  choice Ccc_B23_DE41: enum("agree" = "Agree", "disagree" = "Disagree") "Papular Urticaria or Papular Pruritic Eruptions"
+  field DL_G_CL1_90: boolean "Ringworm (Tinea)" {
     hidden = true
   }
-  field Ccc_B23_DE42 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE42")
+  field Ccc_B23_DE42: enum("agree" = "Agree", "disagree" = "Disagree") "Ringworm (Tinea)" {
     section DL_I_CL1_15 {
       label = t("Ccc_B23_DE42.DL_I_CL1_15")
     }
   }
-  field Ccc_B23_DE43a {
-    type = boolean
-    label = t("Ccc_B23_DE43a")
+  field Ccc_B23_DE43a: boolean "Scalp Infection (tinea capitis)" {
     hidden = true
   }
-  field DL_G_CL1_91 {
-    type = boolean
-    label = t("DL_G_CL1_91")
+  field DL_G_CL1_91: boolean "Scabies" {
     hidden = true
   }
-  choice Ccc_B23_DE44 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE44")
-  }
-  field DL_G_CL1_93 {
-    type = boolean
-    label = t("DL_G_CL1_93")
+  choice Ccc_B23_DE44: enum("agree" = "Agree", "disagree" = "Disagree") "Scabies"
+  field DL_G_CL1_93: boolean "Chickenpox" {
     hidden = true
   }
-  field Ccc_B23_DE45 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE45")
+  field Ccc_B23_DE45: enum("agree" = "Agree", "disagree" = "Disagree") "Chickenpox" {
     section DL_I_CL1_16 {
       label = t("Ccc_B23_DE45.DL_I_CL1_16")
     }
@@ -521,45 +233,24 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
       label = t("Ccc_B23_DE45.DL_G_CL1_92")
     }
   }
-  field Ccc_B23_DE46A {
-    type = boolean
+  field Ccc_B23_DE46A: boolean hidden
+  field Ccc_B23_DE46: boolean hidden
+  field DL_G_CL1_95: boolean "Herpes Zoster" {
     hidden = true
   }
-  field Ccc_B23_DE46 {
-    type = boolean
-    hidden = true
-  }
-  field DL_G_CL1_95 {
-    type = boolean
-    label = t("DL_G_CL1_95")
-    hidden = true
-  }
-  choice Ccc_B23_DE47 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE47")
-  }
-  field Ccc_B23_DE48 {
-    type = boolean
-    hidden = true
-  }
+  choice Ccc_B23_DE47: enum("agree" = "Agree", "disagree" = "Disagree") "Herpes Zoster"
+  field Ccc_B23_DE48: boolean hidden
   section DL_G_CL1_94 {
     label = t("DL_G_CL1_94")
   }
-  field Ccc_B23_DE48a {
-    type = boolean
-    hidden = true
-  }
+  field Ccc_B23_DE48a: boolean hidden
   section DL_I_CL1_17 {
     label = t("DL_I_CL1_17")
   }
-  field DL_G_CL1_98 {
-    type = boolean
-    label = t("DL_G_CL1_98")
+  field DL_G_CL1_98: boolean "Impetigo" {
     hidden = true
   }
-  field Ccc_B23_DE49 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE49")
+  field Ccc_B23_DE49: enum("agree" = "Agree", "disagree" = "Disagree") "Impetigo" {
     section DL_G_CL1_96 {
       label = t("Ccc_B23_DE49.DL_G_CL1_96")
     }
@@ -567,77 +258,39 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
       label = t("Ccc_B23_DE49.DL_I_CL1_18")
     }
   }
-  field Ccc_B23_DE50 {
-    type = boolean
+  field Ccc_B23_DE50: boolean hidden
+  field Ccc_B23_DE50a: boolean hidden
+  field DL_G_CL1_99: boolean "Molluscum Contagiosum" {
     hidden = true
   }
-  field Ccc_B23_DE50a {
-    type = boolean
-    hidden = true
-  }
-  field DL_G_CL1_99 {
-    type = boolean
-    label = t("DL_G_CL1_99")
-    hidden = true
-  }
-  field Ccc_B23_DE52 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE52")
+  field Ccc_B23_DE52: enum("agree" = "Agree", "disagree" = "Disagree") "Molluscum Contagiosum" {
     section DL_I_CL1_19 {
       label = t("Ccc_B23_DE52.DL_I_CL1_19")
     }
   }
-  field Ccc_B23_DE52a {
-    type = boolean
+  field Ccc_B23_DE52a: boolean hidden
+  field DL_G_CL1_100: boolean "Warts" {
     hidden = true
   }
-  field DL_G_CL1_100 {
-    type = boolean
-    label = t("DL_G_CL1_100")
-    hidden = true
-  }
-  field Ccc_B23_DE53 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE53")
+  field Ccc_B23_DE53: enum("agree" = "Agree", "disagree" = "Disagree") "Warts" {
     section DL_I_CL1_20 {
       label = t("Ccc_B23_DE53.DL_I_CL1_20")
     }
   }
-  field Ccc_B23_DE53a {
-    type = boolean
+  field Ccc_B23_DE53a: boolean hidden
+  field DL_G_CL1_102: boolean "Seborrhoeic Dermatitis" {
     hidden = true
   }
-  field DL_G_CL1_102 {
-    type = boolean
-    label = t("DL_G_CL1_102")
-    hidden = true
-  }
-  field Ccc_B23_DE54 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE54")
+  field Ccc_B23_DE54: enum("agree" = "Agree", "disagree" = "Disagree") "Seborrhoeic Dermatitis" {
     section DL_G_CL1_101 {
       label = t("Ccc_B23_DE54.DL_G_CL1_101")
     }
   }
-  field Ccc_B23_DE55 {
-    type = boolean
-    hidden = true
-  }
-  field DL_G_CL1_103 {
-    type = boolean
-    hidden = true
-  }
-  choice Ccc_B23_DE56 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE56")
-  }
-  field DL_G_CL1_104 {
-    type = boolean
-    hidden = true
-  }
-  field Ccc_B23_DE57 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE57")
+  field Ccc_B23_DE55: boolean hidden
+  field DL_G_CL1_103: boolean hidden
+  choice Ccc_B23_DE56: enum("agree" = "Agree", "disagree" = "Disagree") "Fixed Drug Reaction"
+  field DL_G_CL1_104: boolean hidden
+  field Ccc_B23_DE57: enum("agree" = "Agree", "disagree" = "Disagree") "Eczema" {
     section DL_I_CL1_21 {
       label = t("Ccc_B23_DE57.DL_I_CL1_21")
     }
@@ -648,86 +301,40 @@ form Ccc_b23_classification version = "1.0", title = "Ccc.B23.Classification" {
       label = t("Ccc_B23_DE57.DL_I_CL1_23")
     }
   }
-  field Ccc_B23_DE57a {
-    type = boolean
+  field Ccc_B23_DE57a: boolean hidden
+  field Ccc_B23_DE57b: boolean hidden
+  field Ccc_B23_DE57c: boolean hidden
+  field DL_G_CL1_105: boolean "Steven Johnson Syndrome (<span class=\"caps\">SJS</span>)" {
     hidden = true
   }
-  field Ccc_B23_DE57b {
-    type = boolean
+  choice Ccc_B23_DE58: enum("agree" = "Agree", "disagree" = "Disagree") "Steven Johnson Syndrome (<span class=\"caps\">SJS</span>)"
+  field DL_G_CL1_106: boolean "Mouth Sores or Ulcer" {
     hidden = true
   }
-  field Ccc_B23_DE57c {
-    type = boolean
-    hidden = true
-  }
-  field DL_G_CL1_105 {
-    type = boolean
-    label = t("DL_G_CL1_105")
-    hidden = true
-  }
-  choice Ccc_B23_DE58 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE58")
-  }
-  field DL_G_CL1_106 {
-    type = boolean
-    label = t("DL_G_CL1_106")
-    hidden = true
-  }
-  field Ccc_B23_DE59 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE59")
+  field Ccc_B23_DE59: enum("agree" = "Agree", "disagree" = "Disagree") "Mouth Sores or Ulcer" {
     section DL_G_CL1_107 {
       label = t("Ccc_B23_DE59.DL_G_CL1_107")
     }
   }
-  field Ccc_B23_DE60 {
-    type = boolean
+  field Ccc_B23_DE60: boolean hidden
+  field DL_G_CL1_108: boolean "Oral Thrush" {
     hidden = true
   }
-  field DL_G_CL1_108 {
-    type = boolean
-    label = t("DL_G_CL1_108")
+  choice Ccc_B23_DE61: enum("agree" = "Agree", "disagree" = "Disagree") "Oral Thrush"
+  field DL_I_CL1_28: boolean "Very Low Weight for Age" {
     hidden = true
   }
-  choice Ccc_B23_DE61 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE61")
-  }
-  field DL_I_CL1_28 {
-    type = boolean
-    label = t("DL_I_CL1_28")
+  choice Ccc_B23_DE106: enum("agree" = "Agree", "disagree" = "Disagree") "Very Low Weight for Age"
+  field DL_I_CL1_33: boolean "Low Weight for Age" {
     hidden = true
   }
-  choice Ccc_B23_DE106 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE106")
-  }
-  field DL_I_CL1_33 {
-    type = boolean
-    label = t("DL_I_CL1_33")
+  choice Ccc_B23_DE107: enum("agree" = "Agree", "disagree" = "Disagree") "Low Weight for Age"
+  field DL_I_CL1_34: boolean "Low <span class=\"caps\">MUAC</span> or visual report of wasting" {
     hidden = true
   }
-  choice Ccc_B23_DE107 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE107")
-  }
-  field DL_I_CL1_34 {
-    type = boolean
-    label = t("DL_I_CL1_34")
-    hidden = true
-  }
-  choice Ccc_B23_DE108 {
-    type = enum("agree" = "Agree", "disagree" = "Disagree")
-    label = t("Ccc_B23_DE108")
-  }
-  field collector {
-    type = array(0..100) of enum("Ccc.B23.DE01" = "Very Severe Disease", "Ccc.B23.DE03" = "Severe Pneumonia or Very Severe Disease", "Ccc.B23.DE06" = "Pneumonia", "Ccc.B23.DE10" = "Cough or Cold", "Ccc.B23.DE13" = "Severe Dehydration", "Ccc.B23.DE14" = "Some Dehydration", "Ccc.B23.DE15" = "No Dehydration", "Ccc.B23.DE16" = "Severe Persistent Diarrhoea", "Ccc.B23.DE17" = "Persistent Diarrhoea", "Ccc.B23.DE18" = "Dysentery", "Ccc.B23.DE18.a" = "Possible Shigella", "Ccc.B23.DE100" = "Throat Abscess or Possible Diptheria", "Ccc.B23.DE6101" = "Streptococcal Sore Throat", "Ccc.B23.DE6102" = "Non-Streptococcal Sore Throat", "Ccc.B23.DE6103" = "No Throat Problem", "Ccc.B23.DE30" = "Mastoiditis", "Ccc.B23.DE31" = "Acute Ear Infection", "Ccc.B23.DE32" = "Chronic Ear Infection", "Ccc.B23.DE33" = "No Ear Infection", "Ccc.B23.DE19" = "Very Severe Febrile Disease", "Ccc.B23.DE104" = "Fever: possible bacterial infection", "Ccc.B23.DE105" = "Fever: bacterial infection unlikely", "Ccc.B23.DE27" = "Severe Complicated Measles", "Ccc.B23.DE28" = "Measles with Eye or Mouth Complication", "Ccc.B23.DE29" = "Possible Measles", "Ccc.B23.DE62" = "Severe Anaemia", "Ccc.B23.DE63" = "Anaemia", "Ccc.B23.DE64" = "No Anaemia", "Ccc.B23.DE34" = "Eye Infection", "Ccc.B23.DE35" = "Clouding of the Cornea", "Ccc.B23.DE41" = "Papular Urticaria or Papular Pruritic Eruptions", "Ccc.B23.DE42" = "Ringworm (Tinea)", "Ccc.B23.DE44" = "Scabies", "Ccc.B23.DE45" = "Chickenpox", "Ccc.B23.DE47" = "Herpes Zoster", "Ccc.B23.DE49" = "Impetigo", "Ccc.B23.DE52" = "Molluscum Contagiosum", "Ccc.B23.DE53" = "Warts", "Ccc.B23.DE54" = "Seborrhoeic Dermatitis", "Ccc.B23.DE56" = "Fixed Drug Reaction", "Ccc.B23.DE57" = "Eczema", "Ccc.B23.DE58" = "Steven Johnson Syndrome (SJS)", "Ccc.B23.DE59" = "Mouth Sores or Ulcer", "Ccc.B23.DE61" = "Oral Thrush", "Ccc.B23.DE106" = "Very Low Weight for Age", "Ccc.B23.DE107" = "Low Weight for Age", "Ccc.B23.DE108" = "Low MUAC or visual report of wasting", "collector" = "Add other classifications")
-    label = t("collector")
-  }
-  field timestamp {
-    type = datetime
-    hidden = true
+  choice Ccc_B23_DE108: enum("agree" = "Agree", "disagree" = "Disagree") "Low <span class=\"caps\">MUAC</span> or visual report of wasting"
+  field collector: array(0..100) of enum("Ccc.B23.DE01" = "Very Severe Disease", "Ccc.B23.DE03" = "Severe Pneumonia or Very Severe Disease", "Ccc.B23.DE06" = "Pneumonia", "Ccc.B23.DE10" = "Cough or Cold", "Ccc.B23.DE13" = "Severe Dehydration", "Ccc.B23.DE14" = "Some Dehydration", "Ccc.B23.DE15" = "No Dehydration", "Ccc.B23.DE16" = "Severe Persistent Diarrhoea", "Ccc.B23.DE17" = "Persistent Diarrhoea", "Ccc.B23.DE18" = "Dysentery", "Ccc.B23.DE18.a" = "Possible Shigella", "Ccc.B23.DE100" = "Throat Abscess or Possible Diptheria", "Ccc.B23.DE6101" = "Streptococcal Sore Throat", "Ccc.B23.DE6102" = "Non-Streptococcal Sore Throat", "Ccc.B23.DE6103" = "No Throat Problem", "Ccc.B23.DE30" = "Mastoiditis", "Ccc.B23.DE31" = "Acute Ear Infection", "Ccc.B23.DE32" = "Chronic Ear Infection", "Ccc.B23.DE33" = "No Ear Infection", "Ccc.B23.DE19" = "Very Severe Febrile Disease", "Ccc.B23.DE104" = "Fever: possible bacterial infection", "Ccc.B23.DE105" = "Fever: bacterial infection unlikely", "Ccc.B23.DE27" = "Severe Complicated Measles", "Ccc.B23.DE28" = "Measles with Eye or Mouth Complication", "Ccc.B23.DE29" = "Possible Measles", "Ccc.B23.DE62" = "Severe Anaemia", "Ccc.B23.DE63" = "Anaemia", "Ccc.B23.DE64" = "No Anaemia", "Ccc.B23.DE34" = "Eye Infection", "Ccc.B23.DE35" = "Clouding of the Cornea", "Ccc.B23.DE41" = "Papular Urticaria or Papular Pruritic Eruptions", "Ccc.B23.DE42" = "Ringworm (Tinea)", "Ccc.B23.DE44" = "Scabies", "Ccc.B23.DE45" = "Chickenpox", "Ccc.B23.DE47" = "Herpes Zoster", "Ccc.B23.DE49" = "Impetigo", "Ccc.B23.DE52" = "Molluscum Contagiosum", "Ccc.B23.DE53" = "Warts", "Ccc.B23.DE54" = "Seborrhoeic Dermatitis", "Ccc.B23.DE56" = "Fixed Drug Reaction", "Ccc.B23.DE57" = "Eczema", "Ccc.B23.DE58" = "Steven Johnson Syndrome (SJS)", "Ccc.B23.DE59" = "Mouth Sores or Ulcer", "Ccc.B23.DE61" = "Oral Thrush", "Ccc.B23.DE106" = "Very Low Weight for Age", "Ccc.B23.DE107" = "Low Weight for Age", "Ccc.B23.DE108" = "Low MUAC or visual report of wasting", "collector" = "Add other classifications") "Add other classifications"
+  field timestamp: datetime hidden {
     value = now()
   }
   output {

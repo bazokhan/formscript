@@ -8,451 +8,230 @@
 
 form mypain_questionnaire version = "1.0", title = "MyPain Questionnaire" {
   text {
-    "f_1": "My Pain Location We’d like to ask you a few questions about your pain and how it is affecting your life. Please describe the location(s) of any pain you have had in the past 7 days. Please select only one pain type per location."
-    "f_1.f_1_1": "Head What type of HEAD pain?"
-    "f_1.f_1_2": "Neck What type of NECK pain?"
-    "f_1.f_1_3": "Shoulders What type of SHOULDERS pain?"
-    "f_1.f_1_4": "Arms What type of ARMS pain?"
-    "f_1.f_1_5": "Upper Back What type of UPPER BACK pain?"
-    "f_1.f_1_6": "Lower Back What type of LOWER BACK pain?"
-    "f_1.f_1_7": "Hands What type of HANDS pain?"
-    "f_1.f_1_8": "Abdomen What type of ABDOMEN pain?"
-    "f_1.f_1_9": "Pelvis What type of PELVIS pain?"
-    "f_1.f_1_10": "Hips What type of HIPS pain?"
-    "f_1.f_1_11": "Upper Legs What type of UPPER LEGS pain?"
-    "f_1.f_1_12": "Knees What type of KNEES pain?"
-    "f_1.f_1_13": "Lower Legs What type of LOWER LEGS pain?"
-    "f_1.f_1_14": "Feet What type of FEET pain?"
-    "f_1.f_1_15": "Everywhere What type of EVERYWHERE pain?"
-    "f_1.f_1_16": "Other, please describe Other, please describe"
-    "f_2": "My Pain Intensity Thinking about your overall pain, in the past 7 days, please respond to the questions below:"
-    "f_2.f_2_1": "How intense was your pain at its worst?"
-    "f_2.f_2_2": "How intense was your average pain?"
-    "f_2.f_2_3": "What is your level of pain right now?"
-    "f_3": "My Pain Interference Thinking about your overall pain, in the past 7 days, please respond to the questions below:"
-    "f_3.f_3_1": "How much did pain interfere with your day to day activities?"
-    "f_3.f_3_2": "How much did pain interfere with your work around the home?"
-    "f_3.f_3_3": "How much did pain interfere with your ability to participate in social activities?"
-    "f_3.f_3_4": "How much did pain interfere with your household chores?"
-    "f_4": "My Pain Interference Thinking about your overall pain, in the past 7 days, please respond to the questions below:"
-    "f_4.f_4_1": "How much did pain interfere with the things you usually do for fun?"
-    "f_4.f_4_2": "How much did pain interfere with your enjoyment of social activities?"
-    "f_4.f_4_3": "How much did pain interfere with your enjoyment of life?"
-    "f_4.f_4_4": "How much did pain interfere with your family life?"
     "f_5": "About My Treatments We’d like to know more about how you manage your pain and what has worked for you. When answering these questions, please <strong>focus on pain</strong> related to what brings you in for your upcoming medical visit. <br/><br/> These treatments are organized into sections by type: <br/> Basic therapies <br/>Mind-body therapies<br/>New therapies<br/>Non-prescription medicines <br/>Prescription medicines"
-    "f_6": "About My Treatments What have you tried in the <strong>past 6 months</strong> to help you with your pain? Select all answers that apply. We also want to know if it worked for you."
-    "f_6.f_6_1": "Exercises at home (such as those assigned by a therapist) or outside (such as walking, jogging, swimming) Did it work?"
-    "f_6.f_6_2": "Sleep positioners or devices (such as additional pillows, padding, etc.) Did it work?"
-    "f_6.f_6_3": "Stretching Did it work?"
-    "f_6.f_6_4": "Weight loss or changes in your diet Did it work?"
-    "f_6.f_6_5": "Setting and reaching activity goals Did it work?"
-    "f_6.f_6_6": "Ice or Heat Therapy Did it work?"
-    "f_6.f_6_7": "Physical Therapy Did it work?"
-    "f_6.f_6_8": "Acupuncture Did it work?"
-    "f_6.f_6_9": "Chiropractic treatment Did it work?"
-    "f_6.f_6_10": "Other, please describe Other, please describe"
-    "f_7": "About My Treatments Have you used any of the following <strong>items you can buy without a prescription from your doctor</strong> to help with your pain in the <strong>last 6 months</strong> (select all that apply)?"
-    "f_7.f_7_1": "Pain relievers (such as Advil, Aleve, Aspirin, Ibuprofen, Motrin, Tylenol) Did it work?"
-    "f_7.f_7_2": "Herbal or nutritional pain relievers (such as ginseng or kava kava) Did it work?"
-    "f_7.f_7_3": "Cremes, lotions, gels or patches applied to the skin (for example BENGAY®, TIGER BALM® or BiOFREEZE®) Did it work?"
-    "f_7.f_7_4": "Other items you can buy without a prescription from your doctor, please describe Other, please describe"
-    "f_8": "About My Treatments Have you used any of the following <strong>prescription medications</strong> to help with your pain in the <strong>last 6 months</strong>?"
-    "f_8.f_8_1": "Opioid medications (such as hydrocodone, oxycodone, codeine, morphine and fentanyl) Did it work?"
-    "f_8.f_8_2": "Procedure or Injection (such as a shot to relieve inflammation) Did it work?"
-    "f_8.f_8_3": "Non-opioid medications as prescribed by a doctor (such as Celebrex or Cymbalta) Did it work?"
-    "f_8.f_8_4": "Medical marijuana Did it work?"
-    "f_8.f_8_5": "Other, please describe Other, please describe"
-    "f_9": "About My Treatments Have you tried any of the following <strong>new therapies</strong> to help with your pain in the <strong>last 6 months</strong> (select all that apply)?"
-    "f_9.f_9_1": "Yoga Did it work?"
-    "f_9.f_9_2": "Massage Did it work?"
-    "f_9.f_9_3": "Meditation Did it work?"
-    "f_9.f_9_4": "Relaxation or mindfulness-based training Did it work?"
-    "f_9.f_9_5": "Group or individual therapy for pain Did it work?"
-    "f_9.f_9_6": "Cognitive behavioral therapy Did it work?"
-    "f_9.f_9_7": "Acceptance or commitment therapy Did it work?"
-    "f_9.f_9_8": "Sleep management (such as a sleep study or CPAP) Did it work?"
-    "f_9.f_9_9": "Other, please describe Other, please describe"
-    "f_10": "About My Treatments Have you tried any of the following <strong>new therapies</strong> to help with your pain in the <strong>last 6 months</strong> (select all that apply)?"
-    "f_10.f_10_1": "Aromatherapy Did it work?"
-    "f_10.f_10_2": "Crystals Did it work?"
-    "f_10.f_10_3": "Essential oils Did it work?"
-    "f_10.f_10_4": "CBD oil Did it work?"
-    "f_10.f_10_5": "Music therapy Did it work?"
-    "f_10.f_10_6": "Other, please describe Other, please describe"
-    "f_11": "About My Goals We’d like to know more about you and your goals. What are your most important activity goals? For example: I’d like to be able to walk without pain."
-    "f_12": "About My Goals What are the biggest barriers to achieving your activity goals? For example: I have a lot of stress from work which makes my pain worse."
-    "f_13": "Managing Chronic Pain Below is a link to a video produced by the American Chronic Pain Association about living with chronic pain. We’d like to suggest you watch the video to help you prepare for your upcoming visit. This video can help you prepare to ask questions that are important to you when you visit with your provider. <br/> <br/> <a id=\"replace\" value=\"video\"></a>"
-    "f_14": "Managing Chronic Pain The website linked below provides some information from the U.S. Pain Foundation about the causes and diagnosis of pain in general, treatment options and self management and well-being when living with pain. This information can help you prepare to ask questions that are important to you when you visit with your provider.<br/> <br/> <img width=\"100%\" src=\"https://uspainfoundation.org//wp-content/uploads/2017/07/Woman-holding-neck-1024x682.jpg\"/> <a id=\"replace\" value=\"pain-link\"></a>"
-    "f_15": "MyPAIN Feedback Please indicate your level of agreement with the following statement:"
-    "f_15.f_15_1": "Using the MyPAIN tool has helped me begin preparing for a conversation with my provider about managing my pain."
-    "f_16": "MyPAIN Feedback Do you have any other feedback or thoughts to share on your use of MyPAIN?"
   }
-  group f_1 {
-    label = t("f_1")
-    choice f_1_1 {
-      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing")
-      label = t("f_1.f_1_1")
+  group f_1 "My Pain Location We’d like to ask you a few questions about your pain and how it is affecting your life. Please describe the location(s) of any pain you have had in the past 7 days. Please select only one pain type per location." {
+    choice f_1_1: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing") "Head What type of HEAD pain?" {
       render = "select"
     }
-    choice f_1_2 {
-      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing")
-      label = t("f_1.f_1_2")
+    choice f_1_2: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing") "Neck What type of NECK pain?" {
       render = "select"
     }
-    choice f_1_3 {
-      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing")
-      label = t("f_1.f_1_3")
+    choice f_1_3: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing") "Shoulders What type of SHOULDERS pain?" {
       render = "select"
     }
-    choice f_1_4 {
-      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing")
-      label = t("f_1.f_1_4")
+    choice f_1_4: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing") "Arms What type of ARMS pain?" {
       render = "select"
     }
-    choice f_1_5 {
-      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing")
-      label = t("f_1.f_1_5")
+    choice f_1_5: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing") "Upper Back What type of UPPER BACK pain?" {
       render = "select"
     }
-    choice f_1_6 {
-      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing")
-      label = t("f_1.f_1_6")
+    choice f_1_6: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing") "Lower Back What type of LOWER BACK pain?" {
       render = "select"
     }
-    choice f_1_7 {
-      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing")
-      label = t("f_1.f_1_7")
+    choice f_1_7: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing") "Hands What type of HANDS pain?" {
       render = "select"
     }
-    choice f_1_8 {
-      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing")
-      label = t("f_1.f_1_8")
+    choice f_1_8: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing") "Abdomen What type of ABDOMEN pain?" {
       render = "select"
     }
-    choice f_1_9 {
-      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing")
-      label = t("f_1.f_1_9")
+    choice f_1_9: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing") "Pelvis What type of PELVIS pain?" {
       render = "select"
     }
-    choice f_1_10 {
-      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing")
-      label = t("f_1.f_1_10")
+    choice f_1_10: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing") "Hips What type of HIPS pain?" {
       render = "select"
     }
-    choice f_1_11 {
-      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing")
-      label = t("f_1.f_1_11")
+    choice f_1_11: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing") "Upper Legs What type of UPPER LEGS pain?" {
       render = "select"
     }
-    choice f_1_12 {
-      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing")
-      label = t("f_1.f_1_12")
+    choice f_1_12: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing") "Knees What type of KNEES pain?" {
       render = "select"
     }
-    choice f_1_13 {
-      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing")
-      label = t("f_1.f_1_13")
+    choice f_1_13: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing") "Lower Legs What type of LOWER LEGS pain?" {
       render = "select"
     }
-    choice f_1_14 {
-      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing")
-      label = t("f_1.f_1_14")
+    choice f_1_14: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing") "Feet What type of FEET pain?" {
       render = "select"
     }
-    choice f_1_15 {
-      type = enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing")
-      label = t("f_1.f_1_15")
+    choice f_1_15: enum("55145008" = "Stabbing", "36349006" = "Burning", "27635008" = "Aching", "786837007" = "Tingling", "162506004" = "Prickling", "29695002" = "Throbbing") "Everywhere What type of EVERYWHERE pain?" {
       render = "select"
     }
-    field f_1_16 {
-      type = string
-      label = t("f_1.f_1_16")
+    field f_1_16: string "Other, please describe Other, please describe" {
       render = "textarea"
     }
   }
-  group f_2 {
-    label = t("f_2")
-    choice f_2_1 {
-      type = enum("LA13879-4" = "Had no pain", "LA6752-5" = "Mild", "LA6751-7" = "Moderate", "LA6750-9" = "Severe", "LA13958-6" = "Very Severe")
-      label = t("f_2.f_2_1")
+  group f_2 "My Pain Intensity Thinking about your overall pain, in the past 7 days, please respond to the questions below:" {
+    choice f_2_1: enum("LA13879-4" = "Had no pain", "LA6752-5" = "Mild", "LA6751-7" = "Moderate", "LA6750-9" = "Severe", "LA13958-6" = "Very Severe") "How intense was your pain at its worst?" {
       render = "select"
     }
-    choice f_2_2 {
-      type = enum("LA13879-4" = "Had no pain", "LA6752-5" = "Mild", "LA6751-7" = "Moderate", "LA6750-9" = "Severe", "LA13958-6" = "Very Severe")
-      label = t("f_2.f_2_2")
+    choice f_2_2: enum("LA13879-4" = "Had no pain", "LA6752-5" = "Mild", "LA6751-7" = "Moderate", "LA6750-9" = "Severe", "LA13958-6" = "Very Severe") "How intense was your average pain?" {
       render = "select"
     }
-    choice f_2_3 {
-      type = enum("LA131-5" = "Had no pain", "LA6752-5" = "Mild", "LA6751-7" = "Moderate", "LA6750-9" = "Severe", "LA13958-6" = "Very Severe")
-      label = t("f_2.f_2_3")
+    choice f_2_3: enum("LA131-5" = "Had no pain", "LA6752-5" = "Mild", "LA6751-7" = "Moderate", "LA6750-9" = "Severe", "LA13958-6" = "Very Severe") "What is your level of pain right now?" {
       render = "select"
     }
   }
-  group f_3 {
-    label = t("f_3")
-    choice f_3_1 {
-      type = enum("LA6568-5" = "Not at all", "LA13863-8" = "A little bit", "LA13909-9" = "Somewhat", "LA13902-4" = "Quite a bit", "LA13914-9" = "Very much")
-      label = t("f_3.f_3_1")
+  group f_3 "My Pain Interference Thinking about your overall pain, in the past 7 days, please respond to the questions below:" {
+    choice f_3_1: enum("LA6568-5" = "Not at all", "LA13863-8" = "A little bit", "LA13909-9" = "Somewhat", "LA13902-4" = "Quite a bit", "LA13914-9" = "Very much") "How much did pain interfere with your day to day activities?" {
       render = "select"
     }
-    choice f_3_2 {
-      type = enum("LA6568-5" = "Not at all", "LA13863-8" = "A little bit", "LA13909-9" = "Somewhat", "LA13902-4" = "Quite a bit", "LA13914-9" = "Very much")
-      label = t("f_3.f_3_2")
+    choice f_3_2: enum("LA6568-5" = "Not at all", "LA13863-8" = "A little bit", "LA13909-9" = "Somewhat", "LA13902-4" = "Quite a bit", "LA13914-9" = "Very much") "How much did pain interfere with your work around the home?" {
       render = "select"
     }
-    choice f_3_3 {
-      type = enum("LA6568-5" = "Not at all", "LA13863-8" = "A little bit", "LA13909-9" = "Somewhat", "LA13902-4" = "Quite a bit", "LA13914-9" = "Very much")
-      label = t("f_3.f_3_3")
+    choice f_3_3: enum("LA6568-5" = "Not at all", "LA13863-8" = "A little bit", "LA13909-9" = "Somewhat", "LA13902-4" = "Quite a bit", "LA13914-9" = "Very much") "How much did pain interfere with your ability to participate in social activities?" {
       render = "select"
     }
-    choice f_3_4 {
-      type = enum("LA6568-5" = "Not at all", "LA13863-8" = "A little bit", "LA13909-9" = "Somewhat", "LA13902-4" = "Quite a bit", "LA13914-9" = "Very much")
-      label = t("f_3.f_3_4")
+    choice f_3_4: enum("LA6568-5" = "Not at all", "LA13863-8" = "A little bit", "LA13909-9" = "Somewhat", "LA13902-4" = "Quite a bit", "LA13914-9" = "Very much") "How much did pain interfere with your household chores?" {
       render = "select"
     }
   }
-  group f_4 {
-    label = t("f_4")
-    choice f_4_1 {
-      type = enum("LA6568-5" = "Not at all", "LA13863-8" = "A little bit", "LA13909-9" = "Somewhat", "LA13902-4" = "Quite a bit", "LA13914-9" = "Very much")
-      label = t("f_4.f_4_1")
+  group f_4 "My Pain Interference Thinking about your overall pain, in the past 7 days, please respond to the questions below:" {
+    choice f_4_1: enum("LA6568-5" = "Not at all", "LA13863-8" = "A little bit", "LA13909-9" = "Somewhat", "LA13902-4" = "Quite a bit", "LA13914-9" = "Very much") "How much did pain interfere with the things you usually do for fun?" {
       render = "select"
     }
-    choice f_4_2 {
-      type = enum("LA6568-5" = "Not at all", "LA13863-8" = "A little bit", "LA13909-9" = "Somewhat", "LA13902-4" = "Quite a bit", "LA13914-9" = "Very much")
-      label = t("f_4.f_4_2")
+    choice f_4_2: enum("LA6568-5" = "Not at all", "LA13863-8" = "A little bit", "LA13909-9" = "Somewhat", "LA13902-4" = "Quite a bit", "LA13914-9" = "Very much") "How much did pain interfere with your enjoyment of social activities?" {
       render = "select"
     }
-    choice f_4_3 {
-      type = enum("LA6568-5" = "Not at all", "LA13863-8" = "A little bit", "LA13909-9" = "Somewhat", "LA13902-4" = "Quite a bit", "LA13914-9" = "Very much")
-      label = t("f_4.f_4_3")
+    choice f_4_3: enum("LA6568-5" = "Not at all", "LA13863-8" = "A little bit", "LA13909-9" = "Somewhat", "LA13902-4" = "Quite a bit", "LA13914-9" = "Very much") "How much did pain interfere with your enjoyment of life?" {
       render = "select"
     }
-    choice f_4_4 {
-      type = enum("LA6568-5" = "Not at all", "LA13863-8" = "A little bit", "LA13909-9" = "Somewhat", "LA13902-4" = "Quite a bit", "LA13914-9" = "Very much")
-      label = t("f_4.f_4_4")
+    choice f_4_4: enum("LA6568-5" = "Not at all", "LA13863-8" = "A little bit", "LA13909-9" = "Somewhat", "LA13902-4" = "Quite a bit", "LA13914-9" = "Very much") "How much did pain interfere with your family life?" {
       render = "select"
     }
   }
   section f_5 {
     label = t("f_5")
   }
-  group f_6 {
-    label = t("f_6")
-    choice f_6_1 {
-      type = enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always")
-      label = t("f_6.f_6_1")
+  group f_6 "About My Treatments What have you tried in the <strong>past 6 months</strong> to help you with your pain? Select all answers that apply. We also want to know if it worked for you." {
+    choice f_6_1: enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always") "Exercises at home (such as those assigned by a therapist) or outside (such as walking, jogging, swimming) Did it work?" {
       render = "select"
     }
-    choice f_6_2 {
-      type = enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always")
-      label = t("f_6.f_6_2")
+    choice f_6_2: enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always") "Sleep positioners or devices (such as additional pillows, padding, etc.) Did it work?" {
       render = "select"
     }
-    choice f_6_3 {
-      type = enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always")
-      label = t("f_6.f_6_3")
+    choice f_6_3: enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always") "Stretching Did it work?" {
       render = "select"
     }
-    choice f_6_4 {
-      type = enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always")
-      label = t("f_6.f_6_4")
+    choice f_6_4: enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always") "Weight loss or changes in your diet Did it work?" {
       render = "select"
     }
-    choice f_6_5 {
-      type = enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always")
-      label = t("f_6.f_6_5")
+    choice f_6_5: enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always") "Setting and reaching activity goals Did it work?" {
       render = "select"
     }
-    choice f_6_6 {
-      type = enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always")
-      label = t("f_6.f_6_6")
+    choice f_6_6: enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always") "Ice or Heat Therapy Did it work?" {
       render = "select"
     }
-    choice f_6_7 {
-      type = enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always")
-      label = t("f_6.f_6_7")
+    choice f_6_7: enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always") "Physical Therapy Did it work?" {
       render = "select"
     }
-    choice f_6_8 {
-      type = enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always")
-      label = t("f_6.f_6_8")
+    choice f_6_8: enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always") "Acupuncture Did it work?" {
       render = "select"
     }
-    choice f_6_9 {
-      type = enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always")
-      label = t("f_6.f_6_9")
+    choice f_6_9: enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always") "Chiropractic treatment Did it work?" {
       render = "select"
     }
-    field f_6_10 {
-      type = string
-      label = t("f_6.f_6_10")
+    field f_6_10: string "Other, please describe Other, please describe" {
       render = "textarea"
     }
   }
-  group f_7 {
-    label = t("f_7")
-    choice f_7_1 {
-      type = enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always")
-      label = t("f_7.f_7_1")
+  group f_7 "About My Treatments Have you used any of the following <strong>items you can buy without a prescription from your doctor</strong> to help with your pain in the <strong>last 6 months</strong> (select all that apply)?" {
+    choice f_7_1: enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always") "Pain relievers (such as Advil, Aleve, Aspirin, Ibuprofen, Motrin, Tylenol) Did it work?" {
       render = "select"
     }
-    choice f_7_2 {
-      type = enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always")
-      label = t("f_7.f_7_2")
+    choice f_7_2: enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always") "Herbal or nutritional pain relievers (such as ginseng or kava kava) Did it work?" {
       render = "select"
     }
-    choice f_7_3 {
-      type = enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always")
-      label = t("f_7.f_7_3")
+    choice f_7_3: enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always") "Cremes, lotions, gels or patches applied to the skin (for example BENGAY®, TIGER BALM® or BiOFREEZE®) Did it work?" {
       render = "select"
     }
-    field f_7_4 {
-      type = string
-      label = t("f_7.f_7_4")
+    field f_7_4: string "Other items you can buy without a prescription from your doctor, please describe Other, please describe" {
       render = "textarea"
     }
   }
-  group f_8 {
-    label = t("f_8")
-    choice f_8_1 {
-      type = enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always")
-      label = t("f_8.f_8_1")
+  group f_8 "About My Treatments Have you used any of the following <strong>prescription medications</strong> to help with your pain in the <strong>last 6 months</strong>?" {
+    choice f_8_1: enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always") "Opioid medications (such as hydrocodone, oxycodone, codeine, morphine and fentanyl) Did it work?" {
       render = "select"
     }
-    choice f_8_2 {
-      type = enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always")
-      label = t("f_8.f_8_2")
+    choice f_8_2: enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always") "Procedure or Injection (such as a shot to relieve inflammation) Did it work?" {
       render = "select"
     }
-    choice f_8_3 {
-      type = enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always")
-      label = t("f_8.f_8_3")
+    choice f_8_3: enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always") "Non-opioid medications as prescribed by a doctor (such as Celebrex or Cymbalta) Did it work?" {
       render = "select"
     }
-    choice f_8_4 {
-      type = enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always")
-      label = t("f_8.f_8_4")
+    choice f_8_4: enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always") "Medical marijuana Did it work?" {
       render = "select"
     }
-    field f_8_5 {
-      type = string
-      label = t("f_8.f_8_5")
+    field f_8_5: string "Other, please describe Other, please describe" {
       render = "textarea"
     }
   }
-  group f_9 {
-    label = t("f_9")
-    choice f_9_1 {
-      type = enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always")
-      label = t("f_9.f_9_1")
+  group f_9 "About My Treatments Have you tried any of the following <strong>new therapies</strong> to help with your pain in the <strong>last 6 months</strong> (select all that apply)?" {
+    choice f_9_1: enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always") "Yoga Did it work?" {
       render = "select"
     }
-    choice f_9_2 {
-      type = enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always")
-      label = t("f_9.f_9_2")
+    choice f_9_2: enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always") "Massage Did it work?" {
       render = "select"
     }
-    choice f_9_3 {
-      type = enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always")
-      label = t("f_9.f_9_3")
+    choice f_9_3: enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always") "Meditation Did it work?" {
       render = "select"
     }
-    choice f_9_4 {
-      type = enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always")
-      label = t("f_9.f_9_4")
+    choice f_9_4: enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always") "Relaxation or mindfulness-based training Did it work?" {
       render = "select"
     }
-    choice f_9_5 {
-      type = enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always")
-      label = t("f_9.f_9_5")
+    choice f_9_5: enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always") "Group or individual therapy for pain Did it work?" {
       render = "select"
     }
-    choice f_9_6 {
-      type = enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always")
-      label = t("f_9.f_9_6")
+    choice f_9_6: enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always") "Cognitive behavioral therapy Did it work?" {
       render = "select"
     }
-    choice f_9_7 {
-      type = enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always")
-      label = t("f_9.f_9_7")
+    choice f_9_7: enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always") "Acceptance or commitment therapy Did it work?" {
       render = "select"
     }
-    choice f_9_8 {
-      type = enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always")
-      label = t("f_9.f_9_8")
+    choice f_9_8: enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always") "Sleep management (such as a sleep study or CPAP) Did it work?" {
       render = "select"
     }
-    field f_9_9 {
-      type = string
-      label = t("f_9.f_9_9")
+    field f_9_9: string "Other, please describe Other, please describe" {
       render = "textarea"
     }
   }
-  group f_10 {
-    label = t("f_10")
-    choice f_10_1 {
-      type = enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always")
-      label = t("f_10.f_10_1")
+  group f_10 "About My Treatments Have you tried any of the following <strong>new therapies</strong> to help with your pain in the <strong>last 6 months</strong> (select all that apply)?" {
+    choice f_10_1: enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always") "Aromatherapy Did it work?" {
       render = "select"
     }
-    choice f_10_2 {
-      type = enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always")
-      label = t("f_10.f_10_2")
+    choice f_10_2: enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always") "Crystals Did it work?" {
       render = "select"
     }
-    choice f_10_3 {
-      type = enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always")
-      label = t("f_10.f_10_3")
+    choice f_10_3: enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always") "Essential oils Did it work?" {
       render = "select"
     }
-    choice f_10_4 {
-      type = enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always")
-      label = t("f_10.f_10_4")
+    choice f_10_4: enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always") "CBD oil Did it work?" {
       render = "select"
     }
-    choice f_10_5 {
-      type = enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always")
-      label = t("f_10.f_10_5")
+    choice f_10_5: enum("mpqr-1000" = "Never", "mpqr-1001" = "Sometimes", "mpqr-1002" = "Always") "Music therapy Did it work?" {
       render = "select"
     }
-    field f_10_6 {
-      type = string
-      label = t("f_10.f_10_6")
+    field f_10_6: string "Other, please describe Other, please describe" {
       render = "textarea"
     }
   }
-  field f_11 {
-    type = string
-    label = t("f_11")
+  field f_11: string "About My Goals We’d like to know more about you and your goals. What are your most important activity goals? For example: I’d like to be able to walk without pain." {
     render = "textarea"
   }
-  field f_12 {
-    type = string
-    label = t("f_12")
+  field f_12: string "About My Goals What are the biggest barriers to achieving your activity goals? For example: I have a lot of stress from work which makes my pain worse." {
     render = "textarea"
   }
-  field f_13 {
-    type = string
-    label = t("f_13")
+  field f_13: string "Managing Chronic Pain Below is a link to a video produced by the American Chronic Pain Association about living with chronic pain. We’d like to suggest you watch the video to help you prepare for your upcoming visit. This video can help you prepare to ask questions that are important to you when you visit with your provider. <br/> <br/> <a id=\"replace\" value=\"video\"></a>" {
     render = "textarea"
   }
-  field f_14 {
-    type = string
-    label = t("f_14")
+  field f_14: string "Managing Chronic Pain The website linked below provides some information from the U.S. Pain Foundation about the causes and diagnosis of pain in general, treatment options and self management and well-being when living with pain. This information can help you prepare to ask questions that are important to you when you visit with your provider.<br/> <br/> <img width=\"100%\" src=\"https://uspainfoundation.org//wp-content/uploads/2017/07/Woman-holding-neck-1024x682.jpg\"/> <a id=\"replace\" value=\"pain-link\"></a>" {
     render = "textarea"
   }
-  group f_15 {
-    label = t("f_15")
-    choice f_15_1 {
-      type = enum("LA15238-1" = "Disagree a lot", "LA15239-9" = "Disagree a little", "LA15240-7" = "Neither agree nor disagree", "LA15241-5" = "Agree a little", "LA15242-3" = "Agree a lot")
-      label = t("f_15.f_15_1")
+  group f_15 "MyPAIN Feedback Please indicate your level of agreement with the following statement:" {
+    choice f_15_1: enum("LA15238-1" = "Disagree a lot", "LA15239-9" = "Disagree a little", "LA15240-7" = "Neither agree nor disagree", "LA15241-5" = "Agree a little", "LA15242-3" = "Agree a lot") "Using the MyPAIN tool has helped me begin preparing for a conversation with my provider about managing my pain." {
       render = "select"
     }
   }
-  field f_16 {
-    type = string
-    label = t("f_16")
+  field f_16: string "MyPAIN Feedback Do you have any other feedback or thoughts to share on your use of MyPAIN?" {
     render = "textarea"
   }
   output {

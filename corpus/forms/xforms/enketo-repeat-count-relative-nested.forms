@@ -7,32 +7,15 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_repeat_count_relative_nested version = "1.0", title = "relative repeat count" {
-  text {
-    "count_": "How many repeats?"
-    "rep1": "Repeat with count"
-    "rep1.rep1_2.txt": "Enter text"
-    "rep1.rep1_2.rep2": "Repeat with count"
-    "rep1.rep1_2.rep2.rep2_2.txt2": "Enter text"
-  }
-  field count_ {
-    type = integer
-    label = t("count_")
+  field count_: integer "How many repeats?" {
     default = 2
   }
-  group rep1 {
-    label = t("rep1")
+  group rep1 "Repeat with count" {
     repeat rep1_2 {
-      field txt {
-        type = string
-        label = t("rep1.rep1_2.txt")
-      }
-      group rep2 {
-        label = t("rep1.rep1_2.rep2")
+      field txt: string "Enter text"
+      group rep2 "Repeat with count" {
         repeat rep2_2 {
-          field txt2 {
-            type = string
-            label = t("rep1.rep1_2.rep2.rep2_2.txt2")
-          }
+          field txt2: string "Enter text"
         }
       }
     }

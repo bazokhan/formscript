@@ -7,14 +7,9 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_repeat_dot version = "1.0", title = "repeat-dot" {
-  text {
-    "rep_dot.rep_dot_2.a": "Enter text"
-  }
   group rep_dot {
     repeat rep_dot_2 {
-      field a {
-        type = string
-        label = t("rep_dot.rep_dot_2.a")
+      field a: string "Enter text" {
         default = "2"
       }
     }

@@ -7,38 +7,15 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_outputs_in_repeats version = "1.0", title = "outputs_in_repeats" {
-  text {
-    "rep": "repeated group"
-    "rep.rep_2.name": "enter name"
-    "rep.rep_2.note": "your name is:"
-    "rep.rep_2.animal": ", please select an animal"
-    "rep.rep_2.color": "what is color of"
-    "rep.rep_2.animal2": ", please select another animal"
-  }
-  group rep {
-    label = t("rep")
+  group rep "repeated group" {
     repeat rep_2 {
-      field name {
-        type = string
-        label = t("rep.rep_2.name")
-      }
-      field note {
-        type = string
-        label = t("rep.rep_2.note")
+      field name: string "enter name"
+      field note: string "your name is:" {
         readonly = true
       }
-      choice animal {
-        type = enum("elephant" = "elephant", "cow" = "cow", "rabbit" = "rabbit")
-        label = t("rep.rep_2.animal")
-      }
-      field color {
-        type = string
-        label = t("rep.rep_2.color")
-      }
-      choice animal2 {
-        type = enum("elephant" = "elephant", "cow" = "cow", "rabbit" = "rabbit")
-        label = t("rep.rep_2.animal2")
-      }
+      choice animal: enum(elephant, cow, rabbit) ", please select an animal"
+      field color: string "what is color of"
+      choice animal2: enum(elephant, cow, rabbit) ", please select another animal"
     }
   }
   output {

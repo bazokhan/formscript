@@ -7,21 +7,12 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_setvalue_repeat_tricky_trigger_target version = "1.0", title = "RGSV1" {
-  text {
-    "itemx": "itemx"
-    "rg1.rg1_2.item3": "item3"
-  }
-  field itemx {
-    type = string
-    label = t("itemx")
+  field itemx: string "itemx" {
     default = "initial default"
   }
   group rg1 {
     repeat rg1_2 {
-      field item3 {
-        type = string
-        label = t("rg1.rg1_2.item3")
-      }
+      field item3: string "item3"
     }
   }
   output {

@@ -7,18 +7,8 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_setvalue_order version = "1.0", title = "setvalue-order" {
-  text {
-    "two": "Enter text"
-    "three": "Enter text"
-  }
-  field two {
-    type = string
-    label = t("two")
-  }
-  field three {
-    type = string
-    label = t("three")
-  }
+  field two: string "Enter text"
+  field three: string "Enter text"
   output {
     two: string
     three: string

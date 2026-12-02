@@ -7,18 +7,8 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_select_from_selected version = "1.0", title = "select-from-selected" {
-  text {
-    "crops": "Which crops did you grow or harvest during the past 12 months?"
-    "crop": "Select a crop"
-  }
-  field crops {
-    type = array(0..100) of enum("banana" = "banana", "beans" = "beans", "cacao" = "cacao", "coffee" = "coffee", "foddergrass" = "foddergrass", "foddertree" = "foddertree", "fruittree" = "fruittree", "legume" = "legume", "maize" = "maize", "nuttree" = "nuttree", "plantain" = "plantain", "peanut" = "peanut", "sorghummillet" = "sorghummillet", "vegetables" = "vegetables", "yucacasava" = "yucacasava", "other1" = "other1", "other2" = "other2", "other3" = "other3")
-    label = t("crops")
-  }
-  field crop {
-    type = array(0..100) of string
-    label = t("crop")
-  }
+  field crops: array(0..100) of enum("banana" = "banana", "beans" = "beans", "cacao" = "cacao", "coffee" = "coffee", "foddergrass" = "foddergrass", "foddertree" = "foddertree", "fruittree" = "fruittree", "legume" = "legume", "maize" = "maize", "nuttree" = "nuttree", "plantain" = "plantain", "peanut" = "peanut", "sorghummillet" = "sorghummillet", "vegetables" = "vegetables", "yucacasava" = "yucacasava", "other1" = "other1", "other2" = "other2", "other3" = "other3") "Which crops did you grow or harvest during the past 12 months?"
+  field crop: array(0..100) of string "Select a crop"
   output {
     crops: array(0..100) of enum("banana" = "banana", "beans" = "beans", "cacao" = "cacao", "coffee" = "coffee", "foddergrass" = "foddergrass", "foddertree" = "foddertree", "fruittree" = "fruittree", "legume" = "legume", "maize" = "maize", "nuttree" = "nuttree", "plantain" = "plantain", "peanut" = "peanut", "sorghummillet" = "sorghummillet", "vegetables" = "vegetables", "yucacasava" = "yucacasava", "other1" = "other1", "other2" = "other2", "other3" = "other3")
     crop: array(0..100) of string

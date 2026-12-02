@@ -7,29 +7,18 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_repeat_relevant_select1 version = "1.0", title = "Enketo_tests" {
-  text {
-    "details": "Details"
-    "details.details_2.fruits": "Fruits"
-    "details.details_2.location": "Location"
-  }
-  group details {
-    label = t("details")
+  group details "Details" {
     repeat details_2 {
-      field fruits {
-        type = enum("mango" = "mango", "pear" = "pear", "banana" = "banana", "passion" = "passion")
-        label = t("details.details_2.fruits")
+      field fruits: enum(mango, pear, banana, passion) "Fruits" {
         required = true
       }
-      field location {
-        type = enum("nairobi" = "nairobi", "kisumu" = "kisumu", "kisii" = "kisii", "kakamega" = "kakamega")
-        label = t("details.details_2.location")
+      field location: enum(nairobi, kisumu, kisii, kakamega) "Location" {
         when = fruits == "mango"
         required = true
       }
     }
   }
-  field uuid {
-    type = string
+  field uuid: string {
     value = "65b585404b4c47cc921d142d219c5368"
   }
   output {

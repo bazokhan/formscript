@@ -7,67 +7,23 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_groups_pages version = "1.0", title = "groups-pages" {
-  text {
-    "a": "a"
-    "one": "group one"
-    "one.b": "b"
-    "one.c": "c"
-    "two.d": "d"
-    "two.e": "e"
-    "three": "group three"
-    "three.three_one.f": "f"
-    "three.three_one.g": "g"
-    "three.three_two": "three-two"
-    "three.three_two.h": "h"
-    "three.three_two.i": "i"
-  }
-  field a {
-    type = string
-    label = t("a")
-  }
-  group one {
-    label = t("one")
-    field b {
-      type = string
-      label = t("one.b")
-    }
-    field c {
-      type = string
-      label = t("one.c")
-    }
+  field a: string "a"
+  group one "group one" {
+    field b: string "b"
+    field c: string "c"
   }
   group two {
-    field d {
-      type = string
-      label = t("two.d")
-    }
-    field e {
-      type = string
-      label = t("two.e")
-    }
+    field d: string "d"
+    field e: string "e"
   }
-  group three {
-    label = t("three")
+  group three "group three" {
     group three_one {
-      field f {
-        type = string
-        label = t("three.three_one.f")
-      }
-      field g {
-        type = string
-        label = t("three.three_one.g")
-      }
+      field f: string "f"
+      field g: string "g"
     }
-    group three_two {
-      label = t("three.three_two")
-      field h {
-        type = string
-        label = t("three.three_two.h")
-      }
-      field i {
-        type = string
-        label = t("three.three_two.i")
-      }
+    group three_two "three-two" {
+      field h: string "h"
+      field i: string "i"
     }
   }
   output {

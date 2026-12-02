@@ -8,44 +8,28 @@
 
 form TAPS version = "1.0", title = "Tobacco, Alcohol, Prescription medications, and other Substance use screen [TAPS]" {
   text {
-    "_96842_0": "How often have you used any tobacco product in past 12 months"
-    "_88037_7": "How often have you had five or more drinks in one day during the past year [Reported]"
     "_88037_7._88037_7_help": "Some measures (like electronic Clinical Quality Measure (eCQM) used by CMS) define \"risky drinker\" differently based on sex: 4 or more drinks per day for women and 5 or more drinks per day for men. The LOINC for 4 or more drinks per day is [LOINC: 75889-6]."
-    "_75889_6": "How often have you had four or more drinks in one day during the past year [Reported]"
     "_75889_6._75889_6_help": "A question asked to determine if the patient is considered a 'risky drinker'. This term was created for, but not limited in use to, an electronic Clinical Quality Measure (eCQM) to be used in the CMS EHR Incentive Program for Meaningful Use. The eCQM allows for multiple ways to screen for alcohol misuse, including AUDIT-C [LOINC: 75626-2] or one of two questions that assess whether the patient consumes alcohol [LOINC: 75855-7] and the frequency of heavy drinking days (this LOINC). The LOINC for five (5) or more drinks per day is [LOINC: 88037-7]."
-    "_96843_8": "How often have you used illegal or recreational drugs in past 12 months"
-    "_96844_6": "How often have you used any prescription medications just for the feeling, more than prescribed or that were not prescribed for you in past 12 months [TAPS]"
   }
-  choice _96842_0 {
-    type = enum("LA18934-2" = "Daily or almost daily", "LA18891-4" = "Weekly", "LA18876-5" = "Monthly", "LA18933-4" = "Less than monthly", "LA6270-8" = "Never")
-    label = t("_96842_0")
+  choice _96842_0: enum("LA18934-2" = "Daily or almost daily", "LA18891-4" = "Weekly", "LA18876-5" = "Monthly", "LA18933-4" = "Less than monthly", "LA6270-8" = "Never") "How often have you used any tobacco product in past 12 months" {
     render = "select"
   }
-  field _88037_7 {
-    type = enum("LA18934-2" = "Daily or almost daily", "LA18891-4" = "Weekly", "LA18876-5" = "Monthly", "LA18933-4" = "Less than monthly", "LA6270-8" = "Never")
-    label = t("_88037_7")
+  field _88037_7: enum("LA18934-2" = "Daily or almost daily", "LA18891-4" = "Weekly", "LA18876-5" = "Monthly", "LA18933-4" = "Less than monthly", "LA6270-8" = "Never") "How often have you had five or more drinks in one day during the past year [Reported]" {
     render = "select"
     section _88037_7_help {
       label = t("_88037_7._88037_7_help")
     }
   }
-  field _75889_6 {
-    type = enum("LA18934-2" = "Daily or almost daily", "LA18891-4" = "Weekly", "LA18876-5" = "Monthly", "LA18933-4" = "Less than monthly", "LA6270-8" = "Never")
-    label = t("_75889_6")
+  field _75889_6: enum("LA18934-2" = "Daily or almost daily", "LA18891-4" = "Weekly", "LA18876-5" = "Monthly", "LA18933-4" = "Less than monthly", "LA6270-8" = "Never") "How often have you had four or more drinks in one day during the past year [Reported]" {
     render = "select"
     section _75889_6_help {
       label = t("_75889_6._75889_6_help")
     }
   }
-  choice _96843_8 {
-    type = enum("LA18934-2" = "Daily or almost daily", "LA18891-4" = "Weekly", "LA18876-5" = "Monthly", "LA18933-4" = "Less than monthly", "LA6270-8" = "Never")
-    label = t("_96843_8")
+  choice _96843_8: enum("LA18934-2" = "Daily or almost daily", "LA18891-4" = "Weekly", "LA18876-5" = "Monthly", "LA18933-4" = "Less than monthly", "LA6270-8" = "Never") "How often have you used illegal or recreational drugs in past 12 months" {
     render = "select"
   }
-  field _96844_6 {
-    type = string
-    label = t("_96844_6")
-  }
+  field _96844_6: string "How often have you used any prescription medications just for the feeling, more than prescribed or that were not prescribed for you in past 12 months [TAPS]"
   output {
     _96842_0: enum("LA18934-2" = "Daily or almost daily", "LA18891-4" = "Weekly", "LA18876-5" = "Monthly", "LA18933-4" = "Less than monthly", "LA6270-8" = "Never")
     _88037_7: enum("LA18934-2" = "Daily or almost daily", "LA18891-4" = "Weekly", "LA18876-5" = "Monthly", "LA18933-4" = "Less than monthly", "LA6270-8" = "Never")

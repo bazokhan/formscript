@@ -7,27 +7,10 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_audio_recording version = "1.0", title = "Audio test" {
-  text {
-    "audio_normal": "Audio Normal"
-    "audio_low": "Audio Low"
-    "audio_voice_only": "Audio Voice Only"
-    "audio_required": "Required"
-  }
-  field audio_normal {
-    type = file("application/octet-stream")
-    label = t("audio_normal")
-  }
-  field audio_low {
-    type = file("application/octet-stream")
-    label = t("audio_low")
-  }
-  field audio_voice_only {
-    type = file("application/octet-stream")
-    label = t("audio_voice_only")
-  }
-  field audio_required {
-    type = file("application/octet-stream")
-    label = t("audio_required")
+  field audio_normal: file("application/octet-stream") "Audio Normal"
+  field audio_low: file("application/octet-stream") "Audio Low"
+  field audio_voice_only: file("application/octet-stream") "Audio Voice Only"
+  field audio_required: file("application/octet-stream") "Required" {
     required = true
   }
   output {

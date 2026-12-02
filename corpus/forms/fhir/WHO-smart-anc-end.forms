@@ -7,63 +7,17 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form ANCEnd version = "1.0", title = "ANC.End End" {
-  text {
-    "f_1": "Reason for closing ANC record"
-    "f_2": "Delivery date"
-    "f_3": "Place of delivery"
-    "f_4": "Preterm Birth"
-    "f_5": "Delivery mode"
-    "f_6": "Birth weight"
-    "f_7": "Exclusively breastfeeding"
-    "f_8": "Delivery complications"
-    "f_9": "Date of miscarriage or abortion"
-    "f_10": "Date of death"
-    "f_11": "Cause of death"
-  }
-  field f_1 {
-    type = string
-    label = t("f_1")
-  }
-  field f_2 {
-    type = datetime
-    label = t("f_2")
-  }
-  field f_3 {
-    type = string
-    label = t("f_3")
-  }
-  field f_4 {
-    type = boolean
-    label = t("f_4")
-  }
-  field f_5 {
-    type = string
-    label = t("f_5")
-  }
-  field f_6 {
-    type = number
-    label = t("f_6")
-  }
-  field f_7 {
-    type = boolean
-    label = t("f_7")
-  }
-  field f_8 {
-    type = string
-    label = t("f_8")
-  }
-  field f_9 {
-    type = datetime
-    label = t("f_9")
-  }
-  field f_10 {
-    type = datetime
-    label = t("f_10")
-  }
-  field f_11 {
-    type = string
-    label = t("f_11")
-  }
+  field f_1: string "Reason for closing ANC record"
+  field f_2: datetime "Delivery date"
+  field f_3: string "Place of delivery"
+  field f_4: boolean "Preterm Birth"
+  field f_5: string "Delivery mode"
+  field f_6: number "Birth weight"
+  field f_7: boolean "Exclusively breastfeeding"
+  field f_8: string "Delivery complications"
+  field f_9: datetime "Date of miscarriage or abortion"
+  field f_10: datetime "Date of death"
+  field f_11: string "Cause of death"
   output {
     f_1: string
     f_2: datetime

@@ -8,29 +8,11 @@
 
 form Ccc_b22_breastfeeding version = "1.0", title = "Ccc.B22.BreastFeeding" {
   text {
-    "AgeInMonths": "Age"
     "Ccc_B22_DE27": "Breastfeeding Assessment"
     "Ccc_B22_DE27.Ccc_B22_DE27_help": "If a breastfeeding assessment and an Oral Fluid test is recommended for a child that is only breastfed then a pop up is required to ensure that the health care worker observes the signs for both and provides results for both tests."
-    "Ccc_B22_DE28": "Breastfed in the previous hour"
-    "Ccc_B22_DE29": "Mother able to wait until young infant is willing to breastfeed again"
-    "Ccc_B22_DE30": "Mother reports difficulty breastfeeding"
     "Ccc_B22_DE30.Ccc_B22_DE30_help": "Provide information on what difficulty breastfeeding may include, such as: the infant feeds too often, doesn&#8217;t feed often enough, she does not have enough milk, her nipples are sore, or she has flat or inverted nipples. After feeds, the infant may be restless, cry or try to suckle again, or continue to breastfeed for a long time."
-    "Ccc_B22_DE31": "Chin Touching Breast"
-    "Ccc_B22_DE32": "Mouth Wide Open"
-    "Ccc_B22_DE33": "Lower Lip Turned Outwards"
-    "Ccc_B22_DE34": "More Areola Visible above than below the Mouth"
-    "Ccc_B22_DE35": "Slow Deep Sucks, Sometimes Pausing"
-    "Ccc_B22_DE36": "Breastfeeding Assessment Results"
-    "Ccc_B22_DE37": "Not well Attached to Breast"
-    "Ccc_B22_DE38": "Good Attachment"
-    "Ccc_B22_DE39": "Not Sucking Effectively"
-    "Ccc_B22_DE40": "Sucking Effectively"
-    "Ccc_B22_DE42": "Difficulty Breastfeeding Reported"
-    "Ccc_B22_DE44": "Difficulty Breastfeeding Observed"
   }
-  field AgeInMonths {
-    type = integer
-    label = t("AgeInMonths")
+  field AgeInMonths: integer "Age" {
     hidden = true
   }
   section Ccc_B22_DE27 {
@@ -39,24 +21,16 @@ form Ccc_b22_breastfeeding version = "1.0", title = "Ccc.B22.BreastFeeding" {
       label = t("Ccc_B22_DE27.Ccc_B22_DE27_help")
     }
   }
-  field Ccc_B22_DE41 {
-    type = array(0..100) of enum("Ccc.B22.DE41" = "Breastfeeding Assessment Not Possible")
+  field Ccc_B22_DE41: array(0..100) of enum("Ccc.B22.DE41" = "Breastfeeding Assessment Not Possible") {
     render = "checkbox"
   }
-  field Ccc_B22_DE28 {
-    type = boolean
-    label = t("Ccc_B22_DE28")
+  field Ccc_B22_DE28: boolean "Breastfed in the previous hour" {
     validate {
       required
     }
   }
-  field Ccc_B22_DE29 {
-    type = boolean
-    label = t("Ccc_B22_DE29")
-  }
-  field Ccc_B22_DE30 {
-    type = boolean
-    label = t("Ccc_B22_DE30")
+  field Ccc_B22_DE29: boolean "Mother able to wait until young infant is willing to breastfeed again"
+  field Ccc_B22_DE30: boolean "Mother reports difficulty breastfeeding" {
     validate {
       required
     }
@@ -64,86 +38,60 @@ form Ccc_b22_breastfeeding version = "1.0", title = "Ccc.B22.BreastFeeding" {
       label = t("Ccc_B22_DE30.Ccc_B22_DE30_help")
     }
   }
-  field Ccc_B22_DE31 {
-    type = boolean
-    label = t("Ccc_B22_DE31")
+  field Ccc_B22_DE31: boolean "Chin Touching Breast" {
     validate {
       required
     }
   }
-  field Ccc_B22_DE32 {
-    type = boolean
-    label = t("Ccc_B22_DE32")
+  field Ccc_B22_DE32: boolean "Mouth Wide Open" {
     validate {
       required
     }
   }
-  field Ccc_B22_DE33 {
-    type = boolean
-    label = t("Ccc_B22_DE33")
+  field Ccc_B22_DE33: boolean "Lower Lip Turned Outwards" {
     validate {
       required
     }
   }
-  field Ccc_B22_DE34 {
-    type = boolean
-    label = t("Ccc_B22_DE34")
+  field Ccc_B22_DE34: boolean "More Areola Visible above than below the Mouth" {
     validate {
       required
     }
   }
-  field Ccc_B22_DE35 {
-    type = boolean
-    label = t("Ccc_B22_DE35")
+  field Ccc_B22_DE35: boolean "Slow Deep Sucks, Sometimes Pausing" {
     validate {
       required
     }
   }
-  field Ccc_B22_DE36 {
-    type = string
-    label = t("Ccc_B22_DE36")
+  field Ccc_B22_DE36: string "Breastfeeding Assessment Results" {
     readonly = true
     validate {
       required
     }
   }
-  field Ccc_B22_DE37 {
-    type = boolean
-    label = t("Ccc_B22_DE37")
+  field Ccc_B22_DE37: boolean "Not well Attached to Breast" {
     hidden = true
     value = Ccc_B22_DE31 == false or Ccc_B22_DE32 == false or Ccc_B22_DE33 == false or Ccc_B22_DE34 == false
   }
-  field Ccc_B22_DE38 {
-    type = boolean
-    label = t("Ccc_B22_DE38")
+  field Ccc_B22_DE38: boolean "Good Attachment" {
     hidden = true
     value = Ccc_B22_DE31 == true and Ccc_B22_DE32 == true and Ccc_B22_DE33 == true and Ccc_B22_DE34 == true
   }
-  field Ccc_B22_DE39 {
-    type = boolean
-    label = t("Ccc_B22_DE39")
+  field Ccc_B22_DE39: boolean "Not Sucking Effectively" {
     hidden = true
     value = Ccc_B22_DE35 == false
   }
-  field Ccc_B22_DE40 {
-    type = boolean
-    label = t("Ccc_B22_DE40")
+  field Ccc_B22_DE40: boolean "Sucking Effectively" {
     hidden = true
     value = Ccc_B22_DE35 == true
   }
-  field Ccc_B22_DE42 {
-    type = boolean
-    label = t("Ccc_B22_DE42")
+  field Ccc_B22_DE42: boolean "Difficulty Breastfeeding Reported" {
     readonly = true
   }
-  field Ccc_B22_DE44 {
-    type = boolean
-    label = t("Ccc_B22_DE44")
+  field Ccc_B22_DE44: boolean "Difficulty Breastfeeding Observed" {
     readonly = true
   }
-  field timestamp {
-    type = datetime
-    hidden = true
+  field timestamp: datetime hidden {
     value = now()
   }
   output {

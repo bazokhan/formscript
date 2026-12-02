@@ -7,33 +7,11 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form vellum_form_with_no_children_data version = "1.0", title = "New Form" {
-  text {
-    "question1": "question1"
-    "question2": "question2"
-    "question3": "question3"
-    "question4": "question4"
-    "question5": "question5"
-  }
-  field question1 {
-    type = string
-    label = t("question1")
-  }
-  field question2 {
-    type = string
-    label = t("question2")
-  }
-  field question3 {
-    type = string
-    label = t("question3")
-  }
-  field question4 {
-    type = string
-    label = t("question4")
-  }
-  field question5 {
-    type = string
-    label = t("question5")
-  }
+  field question1: string "question1"
+  field question2: string "question2"
+  field question3: string "question3"
+  field question4: string "question4"
+  field question5: string "question5"
   output {
     question1: string
     question2: string

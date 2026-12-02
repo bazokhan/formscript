@@ -7,23 +7,11 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_setvalue_triggered_by_calc version = "1.0", title = "triggered-by-calc" {
-  text {
-    "a": "Enter"
-    "a_copy": "Copy:"
-    "triggered": "Triggered:"
-  }
-  field a {
-    type = string
-    label = t("a")
-  }
-  field a_copy {
-    type = string
-    label = t("a_copy")
+  field a: string "Enter"
+  field a_copy: string "Copy:" {
     value = a
   }
-  field triggered {
-    type = string
-    label = t("triggered")
+  field triggered: string "Triggered:" {
     readonly = true
   }
   output {

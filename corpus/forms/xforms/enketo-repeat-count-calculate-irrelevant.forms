@@ -7,26 +7,13 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_repeat_count_calculate_irrelevant version = "1.0", title = "Baseline" {
-  text {
-    "SHD": "History"
-    "SHD.SHD13": "13. Known Surgical Intervention Prior to Index Surgery:"
-    "SHD.SHD_RPT": "Complete a‐d below."
-    "SHD.SHD_RPT.SHD_RPT_2.SHD_NO": "#"
-  }
-  group SHD {
-    label = t("SHD")
-    choice SHD13 {
-      type = enum("1" = "Yes", "0" = "No")
-      label = t("SHD.SHD13")
-    }
-    group SHD_RPT {
-      label = t("SHD.SHD_RPT")
+  group SHD "History" {
+    choice SHD13: enum("1" = "Yes", "0" = "No") "13. Known Surgical Intervention Prior to Index Surgery:"
+    group SHD_RPT "Complete a‐d below." {
       when = orDefault(toNumber(SHD13), 0) == 1
       repeat SHD_RPT_2 {
         when = orDefault(toNumber(SHD13), 0) == 1
-        field SHD_NO {
-          type = string
-          label = t("SHD.SHD_RPT.SHD_RPT_2.SHD_NO")
+        field SHD_NO: string "#" {
           readonly = true
           value = "something"
         }

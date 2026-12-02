@@ -7,90 +7,52 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_exclude_non_relevant_cascade_across_repeats version = "1.0", title = "exclude-non-relevant-cascade-across-repeats" {
-  text {
-    "yn": "Was blood pressure measured?"
-    "rg": "rg"
-    "rg.rg_2": "Is first row?"
-    "rg.rg_2.position_input": "Position input"
-    "adjacent_repeat": "adjacent-repeat"
-    "adjacent_repeat.adjacent_repeat_2.calculated": "/data/adjacent-repeat/calculated"
-    "adjacent_repeat.adjacent_repeat_2.count_": "/data/adjacent-repeat/count"
-    "outer_calculated": "/data/outer-calculated"
-    "always_relevant": "always-relevant"
-    "always_relevant.always_relevant_2.always_relevant_calculated": "/data/always-relevant/always-relevant-calculated"
-    "always_relevant.always_relevant_2.nested.nested_2.nested_calculated": "/data/always-relevant/nested/nested-calculated"
-  }
-  choice yn {
-    type = enum("1" = "Yes")
-    label = t("yn")
+  choice yn: enum("1" = "Yes") "Was blood pressure measured?" {
     default = "1"
   }
-  group rg {
-    label = t("rg")
+  group rg "rg" {
     when = orDefault(toNumber(yn), 0) == 1
-    repeat rg_2 {
-      label = t("rg.rg_2")
+    repeat rg_2 "Is first row?" {
       when = orDefault(toNumber(yn), 0) == 1
-      field position_input {
-        type = integer
-        label = t("rg.rg_2.position_input")
+      field position_input: integer "Position input" {
         value = position()
       }
     }
   }
-  group adjacent_repeat {
-    label = t("adjacent_repeat")
+  group adjacent_repeat "adjacent-repeat" {
     when = is_first_row == 1
     repeat adjacent_repeat_2 {
       when = is_first_row == 1
-      field calculated {
-        type = integer
-        label = t("adjacent_repeat.adjacent_repeat_2.calculated")
+      field calculated: integer "/data/adjacent-repeat/calculated" {
         value = position()
       }
-      field count_ {
-        type = integer
-        label = t("adjacent_repeat.adjacent_repeat_2.count_")
-      }
+      field count_: integer "/data/adjacent-repeat/count"
     }
   }
-  field outer_calculated {
-    type = integer
-    label = t("outer_calculated")
-  }
-  group always_relevant {
-    label = t("always_relevant")
+  field outer_calculated: integer "/data/outer-calculated"
+  group always_relevant "always-relevant" {
     repeat always_relevant_2 {
-      field always_relevant_calculated {
-        type = integer
-        label = t("always_relevant.always_relevant_2.always_relevant_calculated")
+      field always_relevant_calculated: integer "/data/always-relevant/always-relevant-calculated" {
         value = position()
       }
       group nested {
         repeat nested_2 {
-          field nested_calculated {
-            type = string
-            label = t("always_relevant.always_relevant_2.nested.nested_2.nested_calculated")
-          }
+          field nested_calculated: string "/data/always-relevant/nested/nested-calculated"
         }
       }
     }
   }
-  field is_first_row {
-    type = integer
+  field is_first_row: integer {
     when = position() == orDefault(toNumber(yn), 0)
     value = position()
   }
-  field position_output {
-    type = integer
+  field position_output: integer {
     value = position()
   }
-  field calculated_model_only {
-    type = integer
+  field calculated_model_only: integer {
     value = adjacent_repeat.adjacent_repeat_2.calculated + 2
   }
-  field calculated_model_only_2 {
-    type = integer
+  field calculated_model_only_2: integer {
     value = always_relevant.always_relevant_2.always_relevant_calculated + 4
   }
   output {

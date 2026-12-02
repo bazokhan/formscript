@@ -10,8 +10,7 @@ form enketo_malicious_svg version = "1.0", title = "svg-test" {
   text {
     "something": "select safe-path"
   }
-  field something {
-    type = string
+  field something: string {
     options = ["safe-path" = "safe-path"]
     label = t("something")
   }

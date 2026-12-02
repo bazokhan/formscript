@@ -7,118 +7,57 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form vellum_cchq_Follow_up_a_pregnancy version = "1.0", title = "safe pregnancy followup" {
-  text {
-    "feeling": "Je, umekuwa ukijisikia vipi tangu siku nilipokutembelea?"
-    "pain_from_vagina": "Je, kuna matatizo yoyote ukeni kama maumivu, vidonda, kutokwa damu au uchafu wowote?"
-    "headache_or_b_vision": "Je, huwa unaumwa na kichwa au kupata kizunguzungu?"
-    "dark_urine": "Je, huwa una mkojo mwekundu?"
-    "swelling": "Je, huwa unavimba miguu au vidole?"
-    "unusual_pain": "Je, huwa una maumivu ya tumbo au maumivu yasio ya kawaida?"
-    "burn_urinate": "Je, huwa unasikia maumivu makali wakati unajisaidia?"
-    "baby_movement": "Umesikia mtoto wako tumboni akicheza wakati wa ujauzito huu?"
-    "baby_not_moving": "Je, mtoto tumboni ameacha kucheza?"
-    "fever": "Je, umepata homa tangu utoke zahanati?"
-    "other_illness": "Je, umeugua magonjwa mengine tangu utoke zahanati?"
-    "which_illness": "Magonjwa gani?"
-    "antenatal_card": "Je, ana kadi ya clinic?"
-    "antenatal_visit": "kadi ya clinic inaonyesha mahudhurio?"
-    "preg_actions": "Maandalizi Kabla ya Kujifungua"
-    "food": "Je, anajua aina ya chakula cha kula?"
-    "umbilical_cord": "Je, anajua nini lakufanya na kitovu cha kichanga baada ya kujifungua?"
-    "newborns": "Je, anajua jinsi ya kumtunza macho ya mtoto baada ya kujifungua?"
-    "breast_feed": "Je, mama anajua wakati wa kuanza kunyonyesha?"
-  }
-  field feeling {
-    type = enum("good" = "good", "not_well" = "not_well")
-    label = t("feeling")
+  field feeling: enum(good, not_well) "Je, umekuwa ukijisikia vipi tangu siku nilipokutembelea?" {
     required = true
   }
-  field pain_from_vagina {
-    type = enum("no" = "no", "yes" = "yes")
-    label = t("pain_from_vagina")
+  field pain_from_vagina: enum(no, yes) "Je, kuna matatizo yoyote ukeni kama maumivu, vidonda, kutokwa damu au uchafu wowote?" {
     required = true
   }
-  field headache_or_b_vision {
-    type = enum("no" = "no", "yes" = "yes")
-    label = t("headache_or_b_vision")
+  field headache_or_b_vision: enum(no, yes) "Je, huwa unaumwa na kichwa au kupata kizunguzungu?" {
     required = true
   }
-  field dark_urine {
-    type = enum("no" = "no", "yes" = "yes")
-    label = t("dark_urine")
+  field dark_urine: enum(no, yes) "Je, huwa una mkojo mwekundu?" {
     required = true
   }
-  field swelling {
-    type = enum("no" = "no", "yes" = "yes")
-    label = t("swelling")
+  field swelling: enum(no, yes) "Je, huwa unavimba miguu au vidole?" {
     required = true
   }
-  field unusual_pain {
-    type = enum("no" = "no", "yes" = "yes")
-    label = t("unusual_pain")
+  field unusual_pain: enum(no, yes) "Je, huwa una maumivu ya tumbo au maumivu yasio ya kawaida?" {
     required = true
   }
-  field burn_urinate {
-    type = enum("no" = "no", "yes" = "yes")
-    label = t("burn_urinate")
+  field burn_urinate: enum(no, yes) "Je, huwa unasikia maumivu makali wakati unajisaidia?" {
     required = true
   }
-  field baby_movement {
-    type = enum("no" = "no", "yes" = "yes")
-    label = t("baby_movement")
+  field baby_movement: enum(no, yes) "Umesikia mtoto wako tumboni akicheza wakati wa ujauzito huu?" {
     required = true
   }
-  choice baby_not_moving {
-    type = enum("no" = "no", "yes" = "yes")
-    label = t("baby_not_moving")
+  choice baby_not_moving: enum(no, yes) "Je, mtoto tumboni ameacha kucheza?" {
     when = baby_movement == "yes"
   }
-  field fever {
-    type = enum("no" = "no", "yes" = "yes")
-    label = t("fever")
+  field fever: enum(no, yes) "Je, umepata homa tangu utoke zahanati?" {
     required = true
   }
-  field other_illness {
-    type = enum("no" = "no", "yes" = "yes")
-    label = t("other_illness")
+  field other_illness: enum(no, yes) "Je, umeugua magonjwa mengine tangu utoke zahanati?" {
     required = true
   }
-  field which_illness {
-    type = string
-    label = t("which_illness")
+  field which_illness: string "Magonjwa gani?" {
     when = other_illness == "yes"
   }
-  choice antenatal_card {
-    type = enum("no" = "no", "yes" = "yes")
-    label = t("antenatal_card")
-  }
-  choice antenatal_visit {
-    type = enum("no" = "no", "yes" = "yes")
-    label = t("antenatal_visit")
+  choice antenatal_card: enum(no, yes) "Je, ana kadi ya clinic?"
+  choice antenatal_visit: enum(no, yes) "kadi ya clinic inaonyesha mahudhurio?" {
     when = antenatal_card == "yes"
   }
-  field preg_actions {
-    type = array(0..100) of enum("bednet" = "bednet", "iron_folic" = "iron_folic", "start_tt" = "start_tt", "finish_tt" = "finish_tt", "start_ipt" = "start_ipt", "finish_ipt" = "finish_ipt", "deworm" = "deworm", "birth_plan" = "birth_plan", "test_hiv" = "test_hiv", "test_syphilis" = "test_syphilis", "test_bp" = "test_bp", "test_hb" = "test_hb")
-    label = t("preg_actions")
-  }
-  field food {
-    type = enum("no" = "no", "yes" = "yes")
-    label = t("food")
+  field preg_actions: array(0..100) of enum("bednet" = "bednet", "iron_folic" = "iron_folic", "start_tt" = "start_tt", "finish_tt" = "finish_tt", "start_ipt" = "start_ipt", "finish_ipt" = "finish_ipt", "deworm" = "deworm", "birth_plan" = "birth_plan", "test_hiv" = "test_hiv", "test_syphilis" = "test_syphilis", "test_bp" = "test_bp", "test_hb" = "test_hb") "Maandalizi Kabla ya Kujifungua"
+  field food: enum(no, yes) "Je, anajua aina ya chakula cha kula?" {
     required = true
   }
-  field umbilical_cord {
-    type = enum("no" = "no", "yes" = "yes")
-    label = t("umbilical_cord")
+  field umbilical_cord: enum(no, yes) "Je, anajua nini lakufanya na kitovu cha kichanga baada ya kujifungua?" {
     required = true
   }
-  field newborns {
-    type = enum("no" = "no", "yes" = "yes")
-    label = t("newborns")
+  field newborns: enum(no, yes) "Je, anajua jinsi ya kumtunza macho ya mtoto baada ya kujifungua?" {
     required = true
   }
-  field breast_feed {
-    type = enum("no" = "no", "yes" = "yes")
-    label = t("breast_feed")
+  field breast_feed: enum(no, yes) "Je, mama anajua wakati wa kuanza kunyonyesha?" {
     required = true
   }
   output {

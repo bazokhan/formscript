@@ -7,126 +7,52 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form hca_sum_nsw_q_en_s1 version = "1.0", title = "Health Check Summary" {
-  text {
-    "f_8": "1-4 week"
-    "f_8.f_8_1.f_8_1_2": "-"
-    "f_7": "6-8 week"
-    "f_7.f_7_1.f_7_1_2": "-"
-    "f_6": "6 months"
-    "f_6.f_6_1.f_6_1_2": "-"
-    "f_5": "12 months"
-    "f_5.f_5_1.f_5_1_2": "-"
-    "f_4": "18 months"
-    "f_4.f_4_1.f_4_1_2": "-"
-    "f_3": "2 years"
-    "f_3.f_3_1.f_3_1_2": "-"
-    "f_2": "3 years"
-    "f_2.f_2_1.f_2_1_2": "-"
-    "f_1": "4 years"
-    "f_1.f_1_1.f_1_1_2": "-"
-  }
-  repeat f_8 {
-    label = t("f_8")
-    field f_8_1 {
-      type = string
-      field f_8_1_1 {
-        type = string
-      }
-      field f_8_1_2 {
-        type = string
-        label = t("f_8.f_8_1.f_8_1_2")
-      }
+  repeat f_8 "1-4 week" {
+    field f_8_1: string {
+      field f_8_1_1: string
+      field f_8_1_2: string "-"
     }
   }
-  repeat f_7 {
-    label = t("f_7")
-    field f_7_1 {
-      type = string
-      field f_7_1_1 {
-        type = string
-      }
-      field f_7_1_2 {
-        type = string
-        label = t("f_7.f_7_1.f_7_1_2")
-      }
+  repeat f_7 "6-8 week" {
+    field f_7_1: string {
+      field f_7_1_1: string
+      field f_7_1_2: string "-"
     }
   }
-  repeat f_6 {
-    label = t("f_6")
-    field f_6_1 {
-      type = string
-      field f_6_1_1 {
-        type = string
-      }
-      field f_6_1_2 {
-        type = string
-        label = t("f_6.f_6_1.f_6_1_2")
-      }
+  repeat f_6 "6 months" {
+    field f_6_1: string {
+      field f_6_1_1: string
+      field f_6_1_2: string "-"
     }
   }
-  repeat f_5 {
-    label = t("f_5")
-    field f_5_1 {
-      type = string
-      field f_5_1_1 {
-        type = string
-      }
-      field f_5_1_2 {
-        type = string
-        label = t("f_5.f_5_1.f_5_1_2")
-      }
+  repeat f_5 "12 months" {
+    field f_5_1: string {
+      field f_5_1_1: string
+      field f_5_1_2: string "-"
     }
   }
-  repeat f_4 {
-    label = t("f_4")
-    field f_4_1 {
-      type = string
-      field f_4_1_1 {
-        type = string
-      }
-      field f_4_1_2 {
-        type = string
-        label = t("f_4.f_4_1.f_4_1_2")
-      }
+  repeat f_4 "18 months" {
+    field f_4_1: string {
+      field f_4_1_1: string
+      field f_4_1_2: string "-"
     }
   }
-  repeat f_3 {
-    label = t("f_3")
-    field f_3_1 {
-      type = string
-      field f_3_1_1 {
-        type = string
-      }
-      field f_3_1_2 {
-        type = string
-        label = t("f_3.f_3_1.f_3_1_2")
-      }
+  repeat f_3 "2 years" {
+    field f_3_1: string {
+      field f_3_1_1: string
+      field f_3_1_2: string "-"
     }
   }
-  repeat f_2 {
-    label = t("f_2")
-    field f_2_1 {
-      type = string
-      field f_2_1_1 {
-        type = string
-      }
-      field f_2_1_2 {
-        type = string
-        label = t("f_2.f_2_1.f_2_1_2")
-      }
+  repeat f_2 "3 years" {
+    field f_2_1: string {
+      field f_2_1_1: string
+      field f_2_1_2: string "-"
     }
   }
-  repeat f_1 {
-    label = t("f_1")
-    field f_1_1 {
-      type = string
-      field f_1_1_1 {
-        type = string
-      }
-      field f_1_1_2 {
-        type = string
-        label = t("f_1.f_1_1.f_1_1_2")
-      }
+  repeat f_1 "4 years" {
+    field f_1_1: string {
+      field f_1_1_1: string
+      field f_1_1_2: string "-"
     }
   }
   output {

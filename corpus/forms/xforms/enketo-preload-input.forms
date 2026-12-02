@@ -7,38 +7,12 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_preload_input version = "1.0", title = "Dynamic Defaults Coded in XForm" {
-  text {
-    "one": "Enter text"
-    "two": "Enter text"
-    "three": "Enter text"
-    "four": "Enter text"
-    "five": "Enter text"
-    "six": "Enter text"
-  }
-  field one {
-    type = datetime
-    label = t("one")
-  }
-  field two {
-    type = datetime
-    label = t("two")
-  }
-  field three {
-    type = date
-    label = t("three")
-  }
-  field four {
-    type = date
-    label = t("four")
-  }
-  field five {
-    type = string
-    label = t("five")
-  }
-  field six {
-    type = string
-    label = t("six")
-  }
+  field one: datetime "Enter text"
+  field two: datetime "Enter text"
+  field three: date "Enter text"
+  field four: date "Enter text"
+  field five: string "Enter text"
+  field six: string "Enter text"
   output {
     one: datetime
     two: datetime

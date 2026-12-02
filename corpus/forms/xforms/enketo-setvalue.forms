@@ -7,24 +7,12 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_setvalue version = "1.0", title = "setvalue" {
-  text {
-    "c": "Enter"
-    "my_age": "Your age"
-    "person.age_": "Person's age"
-  }
-  field c {
-    type = string
-    label = t("c")
+  field c: string "Enter" {
     default = "default"
   }
-  choice my_age {
-    type = enum("10" = "10", "11" = "11")
-    label = t("my_age")
-  }
+  choice my_age: enum("10" = "10", "11" = "11") "Your age"
   repeat person {
-    field age_ {
-      type = number
-      label = t("person.age_")
+    field age_: number "Person's age" {
       default = 100
     }
   }

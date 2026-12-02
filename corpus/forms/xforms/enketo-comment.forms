@@ -7,20 +7,11 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_comment version = "1.0", title = "Comment Demo" {
-  text {
-    "one": "Enter number"
-    "one_comment": "Enter a comment"
-  }
-  field one {
-    type = integer
-    label = t("one")
+  field one: integer "Enter number" {
     default = 3
     required = one_comment == ""
   }
-  field one_comment {
-    type = string
-    label = t("one_comment")
-  }
+  field one_comment: string "Enter a comment"
   output {
     one: integer
     one_comment: string

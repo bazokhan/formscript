@@ -7,65 +7,33 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_nested_repeat_count version = "1.0", title = "nested-repeat-count" {
-  text {
-    "top_level": "Top level"
-    "top_level.top_level_2.top_level_question": "Top level question ›"
-    "top_level.top_level_2.nested": "Nested"
-    "top_level.top_level_2.nested.nested_2.nested_question": "Nested"
-    "top_level.top_level_2.nested.nested_2.deep_nested": "Deep nested"
-    "top_level.top_level_2.nested.nested_2.deep_nested.deep_nested_2.deep_nested_question": "Deep nested"
-  }
-  group top_level {
-    label = t("top_level")
+  group top_level "Top level" {
     repeat top_level_2 {
-      field top_level_question {
-        type = string
-        label = t("top_level.top_level_2.top_level_question")
-      }
-      group nested {
-        label = t("top_level.top_level_2.nested")
+      field top_level_question: string "Top level question ›"
+      group nested "Nested" {
         repeat nested_2 {
-          field nested_question {
-            type = integer
-            label = t("top_level.top_level_2.nested.nested_2.nested_question")
-          }
-          group deep_nested {
-            label = t("top_level.top_level_2.nested.nested_2.deep_nested")
+          field nested_question: integer "Nested"
+          group deep_nested "Deep nested" {
             repeat deep_nested_2 {
-              field deep_nested_question {
-                type = integer
-                label = t("top_level.top_level_2.nested.nested_2.deep_nested.deep_nested_2.deep_nested_question")
-              }
+              field deep_nested_question: integer "Deep nested"
             }
           }
         }
       }
     }
   }
-  field top_level_count {
-    type = string
-    readonly = true
+  field top_level_count: string readonly {
     value = toString(2)
   }
-  field top_level_position {
-    type = string
-  }
-  field nested_count {
-    type = string
-    readonly = true
+  field top_level_position: string
+  field nested_count: string readonly {
     value = toString(orDefault(toNumber(top_level_count), 0) + 1)
   }
-  field nested_position {
-    type = string
-  }
-  field deep_nested_count {
-    type = string
-    readonly = true
+  field nested_position: string
+  field deep_nested_count: string readonly {
     value = toString(orDefault(toNumber(nested_count), 0) + 2)
   }
-  field deep_nested_position {
-    type = string
-  }
+  field deep_nested_position: string
   output {
     top_level.top_level_2.nested.nested_2.deep_nested.deep_nested_2: array
     top_level.top_level_2.nested.nested_2: array

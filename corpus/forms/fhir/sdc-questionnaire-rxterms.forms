@@ -7,27 +7,14 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form rxterms version = "1.0", title = "RxTerms Lookup" {
-  text {
-    "medications_table": "Medications"
-    "medications_table.medication": "Medication Name"
-    "medications_table.strength": "Strength"
-    "medications_table.rxcui": "RxCUI"
-  }
-  repeat medications_table {
-    label = t("medications_table")
-    field medication {
-      type = string
-      label = t("medications_table.medication")
+  repeat medications_table "Medications" {
+    field medication: string "Medication Name" {
       render = "combobox"
     }
-    field strength {
-      type = string
-      label = t("medications_table.strength")
+    field strength: string "Strength" {
       render = "select"
     }
-    field rxcui {
-      type = string
-      label = t("medications_table.rxcui")
+    field rxcui: string "RxCUI" {
       readonly = true
     }
   }

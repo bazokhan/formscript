@@ -7,13 +7,7 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_randomize version = "1.0", title = "randomize" {
-  text {
-    "crop": "Select a crop from randomized list"
-  }
-  field crop {
-    type = array(0..100) of string
-    label = t("crop")
-  }
+  field crop: array(0..100) of string "Select a crop from randomized list"
   output {
     crop: array(0..100) of string
   }

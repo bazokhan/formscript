@@ -7,16 +7,11 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_cascading_mixture_itext_noitext version = "1.0", title = "Cascading Triple Select Form" {
-  field state {
-    type = string
+  field state: string {
     options = ["washington" = "Washington State", "illinois" = "Illinois State"]
   }
-  field county {
-    type = string
-  }
-  field city {
-    type = string
-  }
+  field county: string
+  field city: string
   output {
     state: string
     county: string

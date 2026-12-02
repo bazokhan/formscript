@@ -7,17 +7,8 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_required version = "1.0", title = "dynamic required" {
-  text {
-    "a": "yes?"
-    "b": "This q is required if previous q = yes"
-  }
-  field a {
-    type = string
-    label = t("a")
-  }
-  field b {
-    type = string
-    label = t("b")
+  field a: string "yes?"
+  field b: string "This q is required if previous q = yes" {
     required = a == "yes"
   }
   output {

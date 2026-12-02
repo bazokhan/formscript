@@ -9,22 +9,13 @@
 form enketo_background_audio_recording version = "1.0", title = "BG Audio" {
   text {
     "Pick_one": "Pick one"
-    "Type_something": "Type something"
-    "Enter_a_number": "Enter a number"
   }
-  field Pick_one {
-    type = string
+  field Pick_one: string {
     options = ["option_1" = "Option 1", "option_2" = "Option 2", "option_3" = "Option 3", "option_4" = "Option 4"]
     label = t("Pick_one")
   }
-  field Type_something {
-    type = string
-    label = t("Type_something")
-  }
-  field Enter_a_number {
-    type = integer
-    label = t("Enter_a_number")
-  }
+  field Type_something: string "Type something"
+  field Enter_a_number: integer "Enter a number"
   output {
     Pick_one: string
     Type_something: string
