@@ -7,186 +7,100 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form vellum_cchq_Register_a_pregnancy version = "1.0", title = "safe mothers" {
-  text {
-    "mother_name": "Jina la mama"
-    "household": "Namba ya Kaya"
-    "mother_age": "Umri wa mama"
-    "mother_education": "Elimu ya mama"
-    "mother_height": "Kimo cha Mama ni juu ya au chini ya 150 cm?"
-    "partner_name": "Jina la mume/mwenzi"
-    "partner_age": "Umri wa mume/mwenzi"
-    "partner_education": "Elimu ya mume/mwenzi"
-    "months_pregnant": "Je, una mimba ya miezi mingapi?"
-    "previous_pregnancies": "Je, hii mimba ni ya ngapi?"
-    "previous_deliveries": "Je, umezaa mara ngapi?"
-    "previous_terminations": "Je, mimba ngapi zilizoharibika?"
-    "children": "Je, una watoto wangapi walio hai?"
-    "previous_newborn_death": "Je, ulishawahi kupoteza mtoto ndani ya wiki 1 baada ya kujifungua?"
-    "over_10_years": "Je, imepita miaka 10 toka upate mimba ya mwisho?"
-    "previous_csection": "Je, ulijifungua kwa kupasuliwa au kwa vifaa maalum?"
-    "previous_bleeding": "Je, ulihitaji msaada kutoka kwa wataalam ilikuzuia damu istoke baada ya kujifungua?"
-    "heart_problems": "Una ungonjwa wa shinikizo la juu la damu [BP]?"
-    "diabetes": "Je, una kisukari?"
-    "hip_problems": "Je, una kilema cha nyonga?"
-    "hiv_test": "Je, umekwishawahi kupima Virus vya Ukimwi ndani ya miezi 12?"
-    "hiv_willing": "Je,ungependa kuniaambia majibu yako?"
-    "hiv_result": "Je, majibu ya vipimo hivyo yalikuwaje?"
-    "syphilis_test": "Je, umekwishawahi kupima Kaswende ndani ya miezi 12?"
-    "syphilis_willing": "Je, ungependa kuniaambia majibu yako?"
-    "syphilis_result": "Je, majibu ya vipimo hivyo yalikuwaje?"
-    "more_details": "Kuna mambo mengine uliyoyaona kwa mama huyu?"
-  }
-  field mother_name {
-    type = string
-    label = t("mother_name")
+  field mother_name: string "Jina la mama" {
     required = true
   }
-  field household {
-    type = integer
-    label = t("household")
+  field household: integer "Namba ya Kaya" {
     validate {
       custom = self > 0 and self <= 200
     }
   }
-  field mother_age {
-    type = integer
-    label = t("mother_age")
+  field mother_age: integer "Umri wa mama" {
     validate {
       custom = self >= 14 and self <= 60
     }
   }
-  field mother_education {
-    type = enum("1" = "1", "2" = "2", "3" = "3", "4" = "4", "5" = "5", "6" = "6", "7" = "7", "0" = "0", "more" = "more")
-    label = t("mother_education")
+  field mother_education: enum("1" = "1", "2" = "2", "3" = "3", "4" = "4", "5" = "5", "6" = "6", "7" = "7", "0" = "0", "more" = "more") "Elimu ya mama" {
     required = true
   }
-  field mother_height {
-    type = enum("over_150" = "over_150", "under_150" = "under_150")
-    label = t("mother_height")
+  field mother_height: enum(over_150, under_150) "Kimo cha Mama ni juu ya au chini ya 150 cm?" {
     required = true
   }
-  field partner_name {
-    type = string
-    label = t("partner_name")
-  }
-  field partner_age {
-    type = integer
-    label = t("partner_age")
+  field partner_name: string "Jina la mume/mwenzi"
+  field partner_age: integer "Umri wa mume/mwenzi" {
     validate {
       custom = self >= 14 and self <= 70
     }
   }
-  choice partner_education {
-    type = enum("1" = "1", "2" = "2", "3" = "3", "4" = "4", "5" = "5", "6" = "6", "7" = "7", "0" = "0", "more" = "more")
-    label = t("partner_education")
-  }
-  field months_pregnant {
-    type = integer
-    label = t("months_pregnant")
+  choice partner_education: enum("1" = "1", "2" = "2", "3" = "3", "4" = "4", "5" = "5", "6" = "6", "7" = "7", "0" = "0", "more" = "more") "Elimu ya mume/mwenzi"
+  field months_pregnant: integer "Je, una mimba ya miezi mingapi?" {
     validate {
       custom = self < 12
     }
   }
-  field previous_pregnancies {
-    type = integer
-    label = t("previous_pregnancies")
+  field previous_pregnancies: integer "Je, hii mimba ni ya ngapi?" {
     validate {
       custom = self > 0 and self < 30
     }
   }
-  field previous_deliveries {
-    type = integer
-    label = t("previous_deliveries")
+  field previous_deliveries: integer "Je, umezaa mara ngapi?" {
     when = previous_pregnancies > 1
     validate {
       custom = self < previous_pregnancies
     }
   }
-  field previous_terminations {
-    type = integer
-    label = t("previous_terminations")
+  field previous_terminations: integer "Je, mimba ngapi zilizoharibika?" {
     when = previous_pregnancies > 1
     validate {
       custom = self < previous_pregnancies
     }
   }
-  field children {
-    type = integer
-    label = t("children")
+  field children: integer "Je, una watoto wangapi walio hai?" {
     when = previous_pregnancies > 1
     validate {
       custom = self < 12
     }
   }
-  choice previous_newborn_death {
-    type = enum("yes" = "yes", "no" = "no")
-    label = t("previous_newborn_death")
+  choice previous_newborn_death: enum(yes, no) "Je, ulishawahi kupoteza mtoto ndani ya wiki 1 baada ya kujifungua?" {
     when = previous_pregnancies > 1
   }
-  choice over_10_years {
-    type = enum("yes" = "yes", "no" = "no")
-    label = t("over_10_years")
+  choice over_10_years: enum(yes, no) "Je, imepita miaka 10 toka upate mimba ya mwisho?" {
     when = previous_pregnancies > 1 and mother_age > 24
   }
-  choice previous_csection {
-    type = enum("yes" = "yes", "no" = "no")
-    label = t("previous_csection")
+  choice previous_csection: enum(yes, no) "Je, ulijifungua kwa kupasuliwa au kwa vifaa maalum?" {
     when = previous_pregnancies > 1
   }
-  choice previous_bleeding {
-    type = enum("yes" = "yes", "no" = "no")
-    label = t("previous_bleeding")
+  choice previous_bleeding: enum(yes, no) "Je, ulihitaji msaada kutoka kwa wataalam ilikuzuia damu istoke baada ya kujifungua?" {
     when = previous_pregnancies > 1
   }
-  field heart_problems {
-    type = enum("yes" = "yes", "no" = "no")
-    label = t("heart_problems")
+  field heart_problems: enum(yes, no) "Una ungonjwa wa shinikizo la juu la damu [BP]?" {
     required = true
   }
-  field diabetes {
-    type = enum("yes" = "yes", "no" = "no")
-    label = t("diabetes")
+  field diabetes: enum(yes, no) "Je, una kisukari?" {
     required = true
   }
-  field hip_problems {
-    type = enum("yes" = "yes", "no" = "no")
-    label = t("hip_problems")
+  field hip_problems: enum(yes, no) "Je, una kilema cha nyonga?" {
     required = true
   }
-  field hiv_test {
-    type = enum("yes" = "yes", "no" = "no")
-    label = t("hiv_test")
+  field hiv_test: enum(yes, no) "Je, umekwishawahi kupima Virus vya Ukimwi ndani ya miezi 12?" {
     required = true
   }
-  choice hiv_willing {
-    type = enum("yes" = "yes", "no" = "no")
-    label = t("hiv_willing")
+  choice hiv_willing: enum(yes, no) "Je,ungependa kuniaambia majibu yako?" {
     when = hiv_test == "yes"
   }
-  choice hiv_result {
-    type = enum("positive" = "positive", "negative" = "negative")
-    label = t("hiv_result")
+  choice hiv_result: enum(positive, negative) "Je, majibu ya vipimo hivyo yalikuwaje?" {
     when = hiv_test == "yes" and hiv_willing == "yes"
   }
-  field syphilis_test {
-    type = enum("yes" = "yes", "no" = "no")
-    label = t("syphilis_test")
+  field syphilis_test: enum(yes, no) "Je, umekwishawahi kupima Kaswende ndani ya miezi 12?" {
     required = true
   }
-  choice syphilis_willing {
-    type = enum("yes" = "yes", "no" = "no")
-    label = t("syphilis_willing")
+  choice syphilis_willing: enum(yes, no) "Je, ungependa kuniaambia majibu yako?" {
     when = syphilis_test == "yes"
   }
-  choice syphilis_result {
-    type = enum("positive" = "positive", "negative" = "negative")
-    label = t("syphilis_result")
+  choice syphilis_result: enum(positive, negative) "Je, majibu ya vipimo hivyo yalikuwaje?" {
     when = syphilis_test == "yes" and syphilis_willing == "yes"
   }
-  field more_details {
-    type = string
-    label = t("more_details")
-  }
+  field more_details: string "Kuna mambo mengine uliyoyaona kwa mama huyu?"
   output {
     mother_name: string
     household: integer

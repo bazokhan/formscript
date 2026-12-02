@@ -11,20 +11,17 @@ form international version = "1.0" {
     "errors.required": { "default": "This field is required", "fr": "Ce champ est obligatoire" }
   }
 
-  field name {
-    type = string
+  field name: string {
     label = t("field.name")
     validate { required }
   }
 
-  field country {
-    type = string
+  field country: string {
     label = t("field.country")
     default = "United Kingdom"
   }
 
-  field accept_terms {
-    type = boolean
+  field accept_terms: boolean {
     label = t("form.submit")
     validate {
       accepted

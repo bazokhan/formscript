@@ -69,10 +69,7 @@ form Ccc_treatment version = "1.0", title = "Ccc.Treatment" {
     "yi.Ccc_C10_IT_DE59": "<h1>No Feeding Problem</h1>\n\n\t<p>➢Advise mother on giving home care to the young infant</p>\n\n\t<p>➢Praise the mother for feeding the infant well</p>\n\n\t<p>➢If not breastfed, advise mother to continue feeding, and ensure good hygiene</p>"
     "yi.Ccc_C10_IT_DE60": "<h1>Feeding Problem and / or Low Weight for Age</h1>\n\n\t<p>➢Among infants who are breastfed:</p>\n\n\t<ul>\n\t\t<li>If not well attached or not sucking effectively, teach correct positioning and attachment</li>\n\t\t<li>If not able to attach well immediately, teach the mother to express breastmilk and feed from a cup</li>\n\t\t<li>If breastfeeding less than 8 times in 24 hours, advise the mother to increase the frequency and to breastfeed as often and for as long as the infant wants, day and night</li>\n\t\t<li>If the infant is receiving other foods or drinks, counsel the mother to increase breastfeeding, reduce other foods and drink and use a cup</li>\n\t</ul>\n\n\t<p>➢Among infants who are not breastfed: </p>\n\n\t<ul>\n\t\t<li>Counsel about feeding</li>\n\t\t<li>Explain the guidelines for safe replacement feeding and correct preparation of breastmilk substitutes</li>\n\t\t<li>Identify concerns of mother and family about feeding</li>\n\t\t<li>If mother is using a bottle, teach cup feeding</li>\n\t\t<li>Refer for breastfeeding counselling and possible relactation if the mother is alive and caring for the infant</li>\n\t</ul>\n\n\t<p>➢If Low Weight for Age, advise the mother on how to feed and keep the low-weight infant warm at home</p>\n\n\t<p>➢If the infant has thrush, teach the mother to treat thrush at home</p>\n\n\t<ul>\n\t\t<li>Give half-strength gentian violet (0.25%) 4 times daily for 7 days. Paint the mouth with gentian violet using a clean soft cloth wrapped around the finger. If gentian violet is not  avaialble, write a prescription for the medication for the mother and urge her to visit a pharmacy to purchase the medication.\n <br />\n➢Advise the mother on giving home care to the young infant</li>\n\t</ul>\n\n\t<p>➢Follow up Feeding Problem or Thrush in 2 days</p>\n\n\t<p>➢Among infants who are breastfed, follow up infants who have Low Weight for Age within 14 days</p>\n\n\t<p>➢Among infants who are not breastfed, follow up infants who have Low Weight for Age within 7 days</p>"
   }
-  field AgeInMonths {
-    type = integer
-    hidden = true
-  }
+  field AgeInMonths: integer hidden
   group child {
     section Ccc_C10_IT_DE01 {
       label = t("child.Ccc_C10_IT_DE01")
@@ -257,249 +254,67 @@ form Ccc_treatment version = "1.0", title = "Ccc.Treatment" {
       label = t("yi.Ccc_C10_IT_DE60")
     }
   }
-  field load_Ccc_C10_IT_DE01 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE02 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE03 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE04 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE05 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE06 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE07 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE08 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE09 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE10 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE11 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE12 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE13 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE14 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE15 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE16 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE17 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE18 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE19 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE20 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE21 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE22 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE23 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE24 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE25 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE42 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE43 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE44 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE26 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE27 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE28 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE29 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE30 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE31 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE32 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE33 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE34 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE35 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE36 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE37 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE38 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE39 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE40 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE41 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE45 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE46 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE47 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE48 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE49 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE50 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE51 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE52 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE53 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE54 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE55 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE56 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE57 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE58 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE59 {
-    type = boolean
-    hidden = true
-  }
-  field load_Ccc_C10_IT_DE60 {
-    type = boolean
-    hidden = true
-  }
-  field timestamp {
-    type = datetime
-    hidden = true
+  field load_Ccc_C10_IT_DE01: boolean hidden
+  field load_Ccc_C10_IT_DE02: boolean hidden
+  field load_Ccc_C10_IT_DE03: boolean hidden
+  field load_Ccc_C10_IT_DE04: boolean hidden
+  field load_Ccc_C10_IT_DE05: boolean hidden
+  field load_Ccc_C10_IT_DE06: boolean hidden
+  field load_Ccc_C10_IT_DE07: boolean hidden
+  field load_Ccc_C10_IT_DE08: boolean hidden
+  field load_Ccc_C10_IT_DE09: boolean hidden
+  field load_Ccc_C10_IT_DE10: boolean hidden
+  field load_Ccc_C10_IT_DE11: boolean hidden
+  field load_Ccc_C10_IT_DE12: boolean hidden
+  field load_Ccc_C10_IT_DE13: boolean hidden
+  field load_Ccc_C10_IT_DE14: boolean hidden
+  field load_Ccc_C10_IT_DE15: boolean hidden
+  field load_Ccc_C10_IT_DE16: boolean hidden
+  field load_Ccc_C10_IT_DE17: boolean hidden
+  field load_Ccc_C10_IT_DE18: boolean hidden
+  field load_Ccc_C10_IT_DE19: boolean hidden
+  field load_Ccc_C10_IT_DE20: boolean hidden
+  field load_Ccc_C10_IT_DE21: boolean hidden
+  field load_Ccc_C10_IT_DE22: boolean hidden
+  field load_Ccc_C10_IT_DE23: boolean hidden
+  field load_Ccc_C10_IT_DE24: boolean hidden
+  field load_Ccc_C10_IT_DE25: boolean hidden
+  field load_Ccc_C10_IT_DE42: boolean hidden
+  field load_Ccc_C10_IT_DE43: boolean hidden
+  field load_Ccc_C10_IT_DE44: boolean hidden
+  field load_Ccc_C10_IT_DE26: boolean hidden
+  field load_Ccc_C10_IT_DE27: boolean hidden
+  field load_Ccc_C10_IT_DE28: boolean hidden
+  field load_Ccc_C10_IT_DE29: boolean hidden
+  field load_Ccc_C10_IT_DE30: boolean hidden
+  field load_Ccc_C10_IT_DE31: boolean hidden
+  field load_Ccc_C10_IT_DE32: boolean hidden
+  field load_Ccc_C10_IT_DE33: boolean hidden
+  field load_Ccc_C10_IT_DE34: boolean hidden
+  field load_Ccc_C10_IT_DE35: boolean hidden
+  field load_Ccc_C10_IT_DE36: boolean hidden
+  field load_Ccc_C10_IT_DE37: boolean hidden
+  field load_Ccc_C10_IT_DE38: boolean hidden
+  field load_Ccc_C10_IT_DE39: boolean hidden
+  field load_Ccc_C10_IT_DE40: boolean hidden
+  field load_Ccc_C10_IT_DE41: boolean hidden
+  field load_Ccc_C10_IT_DE45: boolean hidden
+  field load_Ccc_C10_IT_DE46: boolean hidden
+  field load_Ccc_C10_IT_DE47: boolean hidden
+  field load_Ccc_C10_IT_DE48: boolean hidden
+  field load_Ccc_C10_IT_DE49: boolean hidden
+  field load_Ccc_C10_IT_DE50: boolean hidden
+  field load_Ccc_C10_IT_DE51: boolean hidden
+  field load_Ccc_C10_IT_DE52: boolean hidden
+  field load_Ccc_C10_IT_DE53: boolean hidden
+  field load_Ccc_C10_IT_DE54: boolean hidden
+  field load_Ccc_C10_IT_DE55: boolean hidden
+  field load_Ccc_C10_IT_DE56: boolean hidden
+  field load_Ccc_C10_IT_DE57: boolean hidden
+  field load_Ccc_C10_IT_DE58: boolean hidden
+  field load_Ccc_C10_IT_DE59: boolean hidden
+  field load_Ccc_C10_IT_DE60: boolean hidden
+  field timestamp: datetime hidden {
     value = now()
   }
   output {

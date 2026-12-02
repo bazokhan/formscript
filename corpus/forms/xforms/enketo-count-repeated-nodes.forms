@@ -7,21 +7,12 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_count_repeated_nodes version = "1.0", title = "Repeat Group Comparison" {
-  text {
-    "REP.REP_2.text1": "text"
-    "count2": "Number of times the word \"yes\" was entered with or without preceding/trailing spaces"
-  }
   group REP {
     repeat REP_2 {
-      field text1 {
-        type = string
-        label = t("REP.REP_2.text1")
-      }
+      field text1: string "text"
     }
   }
-  field count2 {
-    type = integer
-    label = t("count2")
+  field count2: integer "Number of times the word \"yes\" was entered with or without preceding/trailing spaces" {
     readonly = true
   }
   output {

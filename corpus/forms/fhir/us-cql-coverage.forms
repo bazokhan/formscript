@@ -7,133 +7,35 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form ExamplePatientAndCoverageQuestionnaire version = "1.0", title = "Example Patient and Coverage Questionnaire" {
-  text {
-    "patient_info": "Patient Information"
-    "patient_info.patient_info_patient_name": "Name"
-    "patient_info.patient_info_date_of_birth": "Date of Birth"
-    "patient_info.patient_info_birth_sex": "Birth Sex"
-    "patient_info.patient_info_medical_record_number": "Medical Record Number"
-    "patient_info.patient_info_phone_number": "Phone Number"
-    "patient_info.patient_info_email_address": "Email Address"
-    "patient_info.patient_info_address": "Address"
-    "patient_info.patient_info_city": "City"
-    "patient_info.patient_info_state": "State"
-    "patient_info.patient_info_postal_code": "Postal Code"
-    "coverage_info": "Coverage Information"
-    "coverage_info.coverage_info_member_id": "Member ID"
-    "coverage_info.completing_form_patient_info_policy_number": "Policy Number"
-    "provider_info": "Requesting Provider Information"
-    "provider_info.provider_info_name": "Requesting provider name"
-    "provider_info.provider_info_phone_number": "Phone"
-    "provider_info.provider_info_address": "Ordering provider address"
-    "provider_info.provider_info_npi": "Ordering provider Tax ID/NPI #"
-    "provider_info.provider_info_fax": "Fax"
-    "servicing_provider": "Laboratory performing testing/Servicing Provider"
-    "servicing_provider.servicing_provider_name": "Servicing Provider name"
-    "servicing_provider.servicing_provider_phone_number": "Phone"
-    "servicing_provider.servicing_provider_address": "Ordering provider address"
-    "servicing_provider.servicing_provider_npi": "Ordering provider Tax ID/NPI #"
-    "servicing_provider.servicing_provider_fax": "Fax"
+  group patient_info "Patient Information" {
+    field patient_info_patient_name: string "Name"
+    field patient_info_date_of_birth: date "Date of Birth"
+    field patient_info_birth_sex: string "Birth Sex"
+    field patient_info_medical_record_number: string "Medical Record Number"
+    field patient_info_phone_number: string "Phone Number"
+    field patient_info_email_address: string "Email Address"
+    field patient_info_address: string "Address"
+    field patient_info_city: string "City"
+    field patient_info_state: string "State"
+    field patient_info_postal_code: string "Postal Code"
   }
-  group patient_info {
-    label = t("patient_info")
-    field patient_info_patient_name {
-      type = string
-      label = t("patient_info.patient_info_patient_name")
-    }
-    field patient_info_date_of_birth {
-      type = date
-      label = t("patient_info.patient_info_date_of_birth")
-    }
-    field patient_info_birth_sex {
-      type = string
-      label = t("patient_info.patient_info_birth_sex")
-    }
-    field patient_info_medical_record_number {
-      type = string
-      label = t("patient_info.patient_info_medical_record_number")
-    }
-    field patient_info_phone_number {
-      type = string
-      label = t("patient_info.patient_info_phone_number")
-    }
-    field patient_info_email_address {
-      type = string
-      label = t("patient_info.patient_info_email_address")
-    }
-    field patient_info_address {
-      type = string
-      label = t("patient_info.patient_info_address")
-    }
-    field patient_info_city {
-      type = string
-      label = t("patient_info.patient_info_city")
-    }
-    field patient_info_state {
-      type = string
-      label = t("patient_info.patient_info_state")
-    }
-    field patient_info_postal_code {
-      type = string
-      label = t("patient_info.patient_info_postal_code")
-    }
+  group coverage_info "Coverage Information" {
+    field coverage_info_member_id: string "Member ID"
+    field completing_form_patient_info_policy_number: string "Policy Number"
   }
-  group coverage_info {
-    label = t("coverage_info")
-    field coverage_info_member_id {
-      type = string
-      label = t("coverage_info.coverage_info_member_id")
-    }
-    field completing_form_patient_info_policy_number {
-      type = string
-      label = t("coverage_info.completing_form_patient_info_policy_number")
-    }
+  group provider_info "Requesting Provider Information" {
+    field provider_info_name: string "Requesting provider name"
+    field provider_info_phone_number: string "Phone"
+    field provider_info_address: string "Ordering provider address"
+    field provider_info_npi: string "Ordering provider Tax ID/NPI #"
+    field provider_info_fax: string "Fax"
   }
-  group provider_info {
-    label = t("provider_info")
-    field provider_info_name {
-      type = string
-      label = t("provider_info.provider_info_name")
-    }
-    field provider_info_phone_number {
-      type = string
-      label = t("provider_info.provider_info_phone_number")
-    }
-    field provider_info_address {
-      type = string
-      label = t("provider_info.provider_info_address")
-    }
-    field provider_info_npi {
-      type = string
-      label = t("provider_info.provider_info_npi")
-    }
-    field provider_info_fax {
-      type = string
-      label = t("provider_info.provider_info_fax")
-    }
-  }
-  group servicing_provider {
-    label = t("servicing_provider")
-    field servicing_provider_name {
-      type = string
-      label = t("servicing_provider.servicing_provider_name")
-    }
-    field servicing_provider_phone_number {
-      type = string
-      label = t("servicing_provider.servicing_provider_phone_number")
-    }
-    field servicing_provider_address {
-      type = string
-      label = t("servicing_provider.servicing_provider_address")
-    }
-    field servicing_provider_npi {
-      type = string
-      label = t("servicing_provider.servicing_provider_npi")
-    }
-    field servicing_provider_fax {
-      type = string
-      label = t("servicing_provider.servicing_provider_fax")
-    }
+  group servicing_provider "Laboratory performing testing/Servicing Provider" {
+    field servicing_provider_name: string "Servicing Provider name"
+    field servicing_provider_phone_number: string "Phone"
+    field servicing_provider_address: string "Ordering provider address"
+    field servicing_provider_npi: string "Ordering provider Tax ID/NPI #"
+    field servicing_provider_fax: string "Fax"
   }
   output {
     patient_info.patient_info_patient_name: string

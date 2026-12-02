@@ -7,22 +7,14 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_repeat_child_relevant version = "1.0", title = "bug748m" {
-  text {
-    "nested": "Repeat"
-    "nested.nested_2.txt": "Name"
-  }
-  group nested {
-    label = t("nested")
+  group nested "Repeat" {
     repeat nested_2 {
-      field txt {
-        type = string
-        label = t("nested.nested_2.txt")
+      field txt: string "Name" {
         when = 1 == 1
       }
     }
   }
-  field cal {
-    type = string
+  field cal: string {
     value = toString(1 + 1)
   }
   output {

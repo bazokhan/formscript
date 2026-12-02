@@ -7,52 +7,16 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form vellum_form_with_many_diff_qtypes version = "1.0", title = "New Form" {
-  text {
-    "question1": "foo (text)|||"
-    "question2": "bar (text)|||"
-    "m_select_question": "Multi Select question"
-    "my_group": "My group"
-    "my_group.q_in_group": "Question in group"
-    "my_group.group": "repeat in group"
-    "my_group.group.repeat": "repeat in group"
-    "my_group.group.repeat.date_and_time": "Date and time"
-    "my_group.group.repeat.integer_question": "Integer Question"
-    "my_group.group.repeat.decimal_question": "Double Q"
-  }
-  field question1 {
-    type = string
-    label = t("question1")
-  }
-  field question2 {
-    type = string
-    label = t("question2")
-  }
-  field m_select_question {
-    type = array(0..100) of enum("i1" = "i1", "i2" = "i2", "i3" = "i3")
-    label = t("m_select_question")
-  }
-  group my_group {
-    label = t("my_group")
-    field q_in_group {
-      type = string
-      label = t("my_group.q_in_group")
-    }
-    group group {
-      label = t("my_group.group")
-      repeat repeat {
-        label = t("my_group.group.repeat")
-        field date_and_time {
-          type = datetime
-          label = t("my_group.group.repeat.date_and_time")
-        }
-        field integer_question {
-          type = integer
-          label = t("my_group.group.repeat.integer_question")
-        }
-        field decimal_question {
-          type = number
-          label = t("my_group.group.repeat.decimal_question")
-        }
+  field question1: string "foo (text)|||"
+  field question2: string "bar (text)|||"
+  field m_select_question: array(0..100) of enum("i1" = "i1", "i2" = "i2", "i3" = "i3") "Multi Select question"
+  group my_group "My group" {
+    field q_in_group: string "Question in group"
+    group group "repeat in group" {
+      repeat repeat "repeat in group" {
+        field date_and_time: datetime "Date and time"
+        field integer_question: integer "Integer Question"
+        field decimal_question: number "Double Q"
       }
     }
   }

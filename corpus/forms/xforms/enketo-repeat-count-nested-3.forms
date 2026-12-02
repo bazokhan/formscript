@@ -7,27 +7,13 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_repeat_count_nested_3 version = "1.0", title = "Repeat count in nested repeats" {
-  text {
-    "number": "How many members stay in this household?"
-    "repeat_A.repeat_A_2.schools": "How many schools have you attended all your life?"
-    "repeat_A.repeat_A_2.repeat_B.repeat_B_2.name_school": "Enter name of school"
-  }
-  field number {
-    type = integer
-    label = t("number")
-  }
+  field number: integer "How many members stay in this household?"
   group repeat_A {
     repeat repeat_A_2 {
-      field schools {
-        type = integer
-        label = t("repeat_A.repeat_A_2.schools")
-      }
+      field schools: integer "How many schools have you attended all your life?"
       group repeat_B {
         repeat repeat_B_2 {
-          field name_school {
-            type = string
-            label = t("repeat_A.repeat_A_2.repeat_B.repeat_B_2.name_school")
-          }
+          field name_school: string "Enter name of school"
         }
       }
     }

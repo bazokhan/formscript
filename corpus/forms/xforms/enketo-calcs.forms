@@ -7,25 +7,15 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_calcs version = "1.0", title = "calcs" {
-  text {
-    "cond1": "enter 'yes' to make calc1 relevant"
-  }
-  field cond1 {
-    type = string
-    label = t("cond1")
-  }
-  field calc1 {
-    type = string
+  field cond1: string "enter 'yes' to make calc1 relevant"
+  field calc1: string {
     when = cond1 == "yes"
     value = toString(1 + 2)
   }
-  field calc11 {
-    type = string
+  field calc11: string {
     value = toString("1") + toString("2")
   }
-  field version {
-    type = string
-  }
+  field version: string
   output {
     cond1: string
     calc1: string

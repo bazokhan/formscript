@@ -7,254 +7,97 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form f_54127_6 version = "1.0", title = "US Surgeon General - Family Health Portrait" {
-  text {
-    "f_0.f_0_1": "Date Done"
-    "f_0.f_0_2": "Time Done"
-    "f_0.f_0_3": "Where Done"
-    "f_0.f_0_4": "Comment"
-    "f_1": "Your health information"
-    "f_1.f_1_1.f_1_1_1": "Name"
-    "f_1.f_1_1.f_1_1_2": "Gender"
-    "f_1.f_1_1.f_1_1_2.f_1_1_2_1_1": "Please specify"
-    "f_1.f_1_1.f_1_1_3": "Date of Birth"
-    "f_1.f_1_1.f_1_1_4": "Were you born a twin?"
-    "f_1.f_1_1.f_1_1_5": "Were you adopted?"
-    "f_1.f_1_1.f_1_1_6": "Are your parents related to each other in any way other than marriage?"
-    "f_1.f_1_1.f_1_1_7": "Height"
-    "f_1.f_1_1.f_1_1_7.f_1_1_7_1_1": "Units"
-    "f_1.f_1_1.f_1_1_8": "Weight"
-    "f_1.f_1_1.f_1_1_8.f_1_1_8_1_1": "Units"
-    "f_1.f_1_1.f_1_1_9": "Body mass index (BMI) [Ratio]"
-    "f_1.f_1_1.f_1_1_10": "Race"
-    "f_1.f_1_1.f_1_1_11": "Ethnicity"
-    "f_1.f_1_2": "Your diseases history"
-    "f_1.f_1_2.f_1_2_1": "Disease or Condition"
-    "f_1.f_1_2.f_1_2_2": "Age at Diagnosis"
-    "f_2": "Family member health information"
-    "f_2.f_2_1.f_2_1_1_0": "Family Member identity"
-    "f_2.f_2_1.f_2_1_1_1": "Relationship to you"
-    "f_2.f_2_1.f_2_1_1_2": "Name"
-    "f_2.f_2_1.f_2_1_1_3": "Gender"
-    "f_2.f_2_1.f_2_1_1_3.f_2_1_1_3_1_1": "Please specify"
-    "f_2.f_2_1.f_2_1_1_4": "Living?"
-    "f_2.f_2_1.f_2_1_1_4.f_2_1_1_4_1.f_2_1_1_4_1_1": "Cause of Death"
-    "f_2.f_2_1.f_2_1_1_4.f_2_1_1_4_1.f_2_1_1_4_1_1.f_2_1_1_4_1_1_1": "Please specify"
-    "f_2.f_2_1.f_2_1_1_4.f_2_1_1_4_1.f_2_1_1_4_1_2": "Age at Death"
-    "f_2.f_2_1.f_2_1_1_4.f_2_1_1_4_2.f_2_1_1_4_2_1": "Date of Birth"
-    "f_2.f_2_1.f_2_1_1_4.f_2_1_1_4_2.f_2_1_1_4_2_2": "Age"
-    "f_2.f_2_1.f_2_1_1_5": "Was this person born a twin?"
-    "f_2.f_2_1.f_2_1_1_6": "Was this person adopted?"
-    "f_2.f_2_1.f_2_1_1_7": "Race"
-    "f_2.f_2_1.f_2_1_1_8": "Ethnicity"
-    "f_2.f_2_1.f_2_1_2": "This family member's history of disease"
-    "f_2.f_2_1.f_2_1_2.f_2_1_2_1": "Disease or Condition"
-    "f_2.f_2_1.f_2_1_2.f_2_1_2_2": "Age at Diagnosis"
-    "f_2.f_2_1.f_2_1_2.f_2_1_2_3": "Mock-up item: Height"
-    "f_2.f_2_1.f_2_1_2.f_2_1_2_4": "Mock-up item: Weight"
-    "f_2.f_2_1.f_2_1_2.f_2_1_2_5": "Mock-up item: BMI"
-  }
   group f_0 {
-    field f_0_1 {
-      type = date
-      label = t("f_0.f_0_1")
-    }
-    field f_0_2 {
-      type = string
-      label = t("f_0.f_0_2")
-    }
-    field f_0_3 {
-      type = string
-      label = t("f_0.f_0_3")
-    }
-    field f_0_4 {
-      type = string
-      label = t("f_0.f_0_4")
-    }
+    field f_0_1: date "Date Done"
+    field f_0_2: string "Time Done"
+    field f_0_3: string "Where Done"
+    field f_0_4: string "Comment"
   }
-  group f_1 {
-    label = t("f_1")
+  group f_1 "Your health information" {
     group f_1_1 {
-      field f_1_1_1 {
-        type = string
-        label = t("f_1.f_1_1.f_1_1_1")
+      field f_1_1_1: string "Name" {
         validate {
           maxLength = 200
         }
       }
-      field f_1_1_2 {
-        type = string
-        label = t("f_1.f_1_1.f_1_1_2")
+      field f_1_1_2: string "Gender" {
         validate {
           required
         }
-        field f_1_1_2_1_1 {
-          type = string
-          label = t("f_1.f_1_1.f_1_1_2.f_1_1_2_1_1")
+        field f_1_1_2_1_1: string "Please specify" {
           validate {
             required
           }
         }
       }
-      field f_1_1_3 {
-        type = date
-        label = t("f_1.f_1_1.f_1_1_3")
-      }
-      field f_1_1_4 {
-        type = string
-        label = t("f_1.f_1_1.f_1_1_4")
+      field f_1_1_3: date "Date of Birth"
+      field f_1_1_4: string "Were you born a twin?" {
         default = "LA32-8"
       }
-      field f_1_1_5 {
-        type = string
-        label = t("f_1.f_1_1.f_1_1_5")
-      }
-      field f_1_1_6 {
-        type = string
-        label = t("f_1.f_1_1.f_1_1_6")
-      }
-      field f_1_1_7 {
-        type = number
-        label = t("f_1.f_1_1.f_1_1_7")
+      field f_1_1_5: string "Were you adopted?"
+      field f_1_1_6: string "Are your parents related to each other in any way other than marriage?"
+      field f_1_1_7: number "Height" {
         validate {
           required
         }
-        choice f_1_1_7_1_1 {
-          type = enum("[in_i]" = "inches", "cm" = "centimeters")
-          label = t("f_1.f_1_1.f_1_1_7.f_1_1_7_1_1")
-        }
+        choice f_1_1_7_1_1: enum("[in_i]" = "inches", "cm" = "centimeters") "Units"
       }
-      field f_1_1_8 {
-        type = number
-        label = t("f_1.f_1_1.f_1_1_8")
-        choice f_1_1_8_1_1 {
-          type = enum("[lb_i]" = "pounds", "km" = "kilograms")
-          label = t("f_1.f_1_1.f_1_1_8.f_1_1_8_1_1")
-        }
+      field f_1_1_8: number "Weight" {
+        choice f_1_1_8_1_1: enum("[lb_i]" = "pounds", "km" = "kilograms") "Units"
       }
-      field f_1_1_9 {
-        type = number
-        label = t("f_1.f_1_1.f_1_1_9")
+      field f_1_1_9: number "Body mass index (BMI) [Ratio]" {
         readonly = true
       }
-      field f_1_1_10 {
-        type = string
-        label = t("f_1.f_1_1.f_1_1_10")
+      field f_1_1_10: string "Race" {
         validate {
           required
         }
       }
-      field f_1_1_11 {
-        type = array(0..100) of string
-        label = t("f_1.f_1_1.f_1_1_11")
-      }
+      field f_1_1_11: array(0..100) of string "Ethnicity"
     }
-    repeat f_1_2 {
-      label = t("f_1.f_1_2")
-      field f_1_2_1 {
-        type = string
-        label = t("f_1.f_1_2.f_1_2_1")
-      }
-      field f_1_2_2 {
-        type = string
-        label = t("f_1.f_1_2.f_1_2_2")
-      }
+    repeat f_1_2 "Your diseases history" {
+      field f_1_2_1: string "Disease or Condition"
+      field f_1_2_2: string "Age at Diagnosis"
     }
   }
-  repeat f_2 {
-    label = t("f_2")
+  repeat f_2 "Family member health information" {
     group f_2_1 {
-      field f_2_1_1_0 {
-        type = string
-        label = t("f_2.f_2_1.f_2_1_1_0")
-      }
-      field f_2_1_1_1 {
-        type = string
-        label = t("f_2.f_2_1.f_2_1_1_1")
-      }
-      field f_2_1_1_2 {
-        type = string
-        label = t("f_2.f_2_1.f_2_1_1_2")
-      }
-      field f_2_1_1_3 {
-        type = string
-        label = t("f_2.f_2_1.f_2_1_1_3")
-        field f_2_1_1_3_1_1 {
-          type = string
-          label = t("f_2.f_2_1.f_2_1_1_3.f_2_1_1_3_1_1")
+      field f_2_1_1_0: string "Family Member identity"
+      field f_2_1_1_1: string "Relationship to you"
+      field f_2_1_1_2: string "Name"
+      field f_2_1_1_3: string "Gender" {
+        field f_2_1_1_3_1_1: string "Please specify" {
           validate {
             required
           }
         }
       }
-      field f_2_1_1_4 {
-        type = string
-        label = t("f_2.f_2_1.f_2_1_1_4")
+      field f_2_1_1_4: string "Living?" {
         group f_2_1_1_4_1 {
-          field f_2_1_1_4_1_1 {
-            type = string
-            label = t("f_2.f_2_1.f_2_1_1_4.f_2_1_1_4_1.f_2_1_1_4_1_1")
-            field f_2_1_1_4_1_1_1 {
-              type = string
-              label = t("f_2.f_2_1.f_2_1_1_4.f_2_1_1_4_1.f_2_1_1_4_1_1.f_2_1_1_4_1_1_1")
-            }
+          field f_2_1_1_4_1_1: string "Cause of Death" {
+            field f_2_1_1_4_1_1_1: string "Please specify"
           }
-          field f_2_1_1_4_1_2 {
-            type = string
-            label = t("f_2.f_2_1.f_2_1_1_4.f_2_1_1_4_1.f_2_1_1_4_1_2")
-          }
+          field f_2_1_1_4_1_2: string "Age at Death"
         }
         group f_2_1_1_4_2 {
-          field f_2_1_1_4_2_1 {
-            type = date
-            label = t("f_2.f_2_1.f_2_1_1_4.f_2_1_1_4_2.f_2_1_1_4_2_1")
-          }
-          field f_2_1_1_4_2_2 {
-            type = number
-            label = t("f_2.f_2_1.f_2_1_1_4.f_2_1_1_4_2.f_2_1_1_4_2_2")
-          }
+          field f_2_1_1_4_2_1: date "Date of Birth"
+          field f_2_1_1_4_2_2: number "Age"
         }
       }
-      field f_2_1_1_5 {
-        type = string
-        label = t("f_2.f_2_1.f_2_1_1_5")
-      }
-      field f_2_1_1_6 {
-        type = string
-        label = t("f_2.f_2_1.f_2_1_1_6")
-      }
-      field f_2_1_1_7 {
-        type = array(0..100) of string
-        label = t("f_2.f_2_1.f_2_1_1_7")
-      }
-      field f_2_1_1_8 {
-        type = array(0..100) of string
-        label = t("f_2.f_2_1.f_2_1_1_8")
-      }
-      repeat f_2_1_2 {
-        label = t("f_2.f_2_1.f_2_1_2")
-        field f_2_1_2_1 {
-          type = string
-          label = t("f_2.f_2_1.f_2_1_2.f_2_1_2_1")
+      field f_2_1_1_5: string "Was this person born a twin?"
+      field f_2_1_1_6: string "Was this person adopted?"
+      field f_2_1_1_7: array(0..100) of string "Race"
+      field f_2_1_1_8: array(0..100) of string "Ethnicity"
+      repeat f_2_1_2 "This family member's history of disease" {
+        field f_2_1_2_1: string "Disease or Condition" {
           validate {
             required
           }
         }
-        field f_2_1_2_2 {
-          type = string
-          label = t("f_2.f_2_1.f_2_1_2.f_2_1_2_2")
-        }
-        field f_2_1_2_3 {
-          type = number
-          label = t("f_2.f_2_1.f_2_1_2.f_2_1_2_3")
-        }
-        field f_2_1_2_4 {
-          type = number
-          label = t("f_2.f_2_1.f_2_1_2.f_2_1_2_4")
-        }
-        field f_2_1_2_5 {
-          type = number
-          label = t("f_2.f_2_1.f_2_1_2.f_2_1_2_5")
-        }
+        field f_2_1_2_2: string "Age at Diagnosis"
+        field f_2_1_2_3: number "Mock-up item: Height"
+        field f_2_1_2_4: number "Mock-up item: Weight"
+        field f_2_1_2_5: number "Mock-up item: BMI"
       }
     }
   }

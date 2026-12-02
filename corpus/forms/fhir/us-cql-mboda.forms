@@ -7,103 +7,32 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form MBODAQuestionnaire version = "1.0", title = "Example Medical Benefit Outpatient Drug Authorization Questionnaire" {
-  text {
-    "diagnosis_info": "Diagnosis Information"
-    "diagnosis_info.diagnosis_info_diagnosis_code": "Diagnosis/ICD-10 code(s)"
-    "diagnosis_info.diagnosis_info_diagnosis_description": "Diagnosis description"
-    "medication_info": "Medication Information"
-    "medication_info.medication_info_name": "Medication name"
-    "medication_info.medication_info_dose": "Dose"
-    "medication_info.medication_info_route": "Route"
-    "medication_info.medication_info_frequency": "Frequency"
-    "medication_info.medication_info_therapy_leng": "Expected length of therapy"
-    "medication_info.medication_info_num_visits": "Quantity/number of requested visits"
-    "medication_info.medication_info_service_date": "Anticipated/actual date of service"
-    "medication_info.medication_info_new_med": "New Medication or Continued Therapy"
-    "medication_info.medication_info_date_initiallized": "Date therapy initially started"
-    "medication_info.medication_info_requested_drug_code": "HCPCS/CPT code/J code/NDC code of requested drug"
-    "medication_info.medication_info_associated_procedure": "Associated procedure codes requiring prior auth"
-    "request_for_expedited_review": "Request for Expedited Review"
-    "request_for_expedited_review.request_for_expedited_review_para": "When a request needs to be reviewed in an expedited manner because the standard review time frame may SERIOUSLY JEOPARDIZE THE LIFE OR HEALTH OF THE MEMBER OR THE MEMBER’S ABILITY TO REGAIN MAXIMUM FUNCTION, note this below by checking URGENT in the space provided, along with the reason the request is urgent. Requests will not be processed as urgent unless a rationale for urgency is provided."
-    "request_for_expedited_review.request_for_expedited_review_para.request_for_expedited_review_rationale": "URGENT - rationale"
-    "ordering_provider_signature": "Ordering Provider Signature"
-    "ordering_provider_signature.ordering_provider_signature_author_signature": "Signature:"
+  group diagnosis_info "Diagnosis Information" {
+    field diagnosis_info_diagnosis_code: array(0..100) of string "Diagnosis/ICD-10 code(s)"
+    field diagnosis_info_diagnosis_description: array(0..100) of string "Diagnosis description"
   }
-  group diagnosis_info {
-    label = t("diagnosis_info")
-    field diagnosis_info_diagnosis_code {
-      type = array(0..100) of string
-      label = t("diagnosis_info.diagnosis_info_diagnosis_code")
-    }
-    field diagnosis_info_diagnosis_description {
-      type = array(0..100) of string
-      label = t("diagnosis_info.diagnosis_info_diagnosis_description")
-    }
-  }
-  group medication_info {
-    label = t("medication_info")
-    field medication_info_name {
-      type = string
-      label = t("medication_info.medication_info_name")
-    }
-    field medication_info_dose {
-      type = number
-      label = t("medication_info.medication_info_dose")
-    }
-    field medication_info_route {
-      type = array(0..100) of string
-      label = t("medication_info.medication_info_route")
-    }
-    field medication_info_frequency {
-      type = number
-      label = t("medication_info.medication_info_frequency")
-    }
-    field medication_info_therapy_leng {
-      type = number
-      label = t("medication_info.medication_info_therapy_leng")
-    }
-    field medication_info_num_visits {
-      type = integer
-      label = t("medication_info.medication_info_num_visits")
-    }
-    field medication_info_service_date {
-      type = date
-      label = t("medication_info.medication_info_service_date")
-    }
-    choice medication_info_new_med {
-      type = enum("NewMedication" = "New Medication", "ContinuedTherapy" = "Continuation of therapy")
-      label = t("medication_info.medication_info_new_med")
-    }
-    field medication_info_date_initiallized {
-      type = date
-      label = t("medication_info.medication_info_date_initiallized")
+  group medication_info "Medication Information" {
+    field medication_info_name: string "Medication name"
+    field medication_info_dose: number "Dose"
+    field medication_info_route: array(0..100) of string "Route"
+    field medication_info_frequency: number "Frequency"
+    field medication_info_therapy_leng: number "Expected length of therapy"
+    field medication_info_num_visits: integer "Quantity/number of requested visits"
+    field medication_info_service_date: date "Anticipated/actual date of service"
+    choice medication_info_new_med: enum("NewMedication" = "New Medication", "ContinuedTherapy" = "Continuation of therapy") "New Medication or Continued Therapy"
+    field medication_info_date_initiallized: date "Date therapy initially started" {
       when = medication_info.medication_info_new_med == "ContinuedTherapy"
     }
-    field medication_info_requested_drug_code {
-      type = string
-      label = t("medication_info.medication_info_requested_drug_code")
-    }
-    field medication_info_associated_procedure {
-      type = string
-      label = t("medication_info.medication_info_associated_procedure")
+    field medication_info_requested_drug_code: string "HCPCS/CPT code/J code/NDC code of requested drug"
+    field medication_info_associated_procedure: string "Associated procedure codes requiring prior auth"
+  }
+  group request_for_expedited_review "Request for Expedited Review" {
+    group request_for_expedited_review_para "When a request needs to be reviewed in an expedited manner because the standard review time frame may SERIOUSLY JEOPARDIZE THE LIFE OR HEALTH OF THE MEMBER OR THE MEMBER’S ABILITY TO REGAIN MAXIMUM FUNCTION, note this below by checking URGENT in the space provided, along with the reason the request is urgent. Requests will not be processed as urgent unless a rationale for urgency is provided." {
+      field request_for_expedited_review_rationale: string "URGENT - rationale"
     }
   }
-  group request_for_expedited_review {
-    label = t("request_for_expedited_review")
-    group request_for_expedited_review_para {
-      label = t("request_for_expedited_review.request_for_expedited_review_para")
-      field request_for_expedited_review_rationale {
-        type = string
-        label = t("request_for_expedited_review.request_for_expedited_review_para.request_for_expedited_review_rationale")
-      }
-    }
-  }
-  group ordering_provider_signature {
-    label = t("ordering_provider_signature")
-    field ordering_provider_signature_author_signature {
-      type = file("application/octet-stream")
-      label = t("ordering_provider_signature.ordering_provider_signature_author_signature")
-    }
+  group ordering_provider_signature "Ordering Provider Signature" {
+    field ordering_provider_signature_author_signature: file("application/octet-stream") "Signature:"
   }
   output {
     diagnosis_info.diagnosis_info_diagnosis_code: array(0..100) of string

@@ -7,18 +7,8 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_autocomplete_cascade version = "1.0", title = "autocomplete-cascade with lang" {
-  text {
-    "list1": "List1"
-    "list2": "List2"
-  }
-  choice list1 {
-    type = enum("a" = "a", "b" = "b", "c" = "c")
-    label = t("list1")
-  }
-  field list2 {
-    type = string
-    label = t("list2")
-  }
+  choice list1: enum(a, b, c) "List1"
+  field list2: string "List2"
   output {
     list1: enum("a" = "a", "b" = "b", "c" = "c")
     list2: string

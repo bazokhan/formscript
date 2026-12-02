@@ -7,82 +7,43 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form Cccb_registration_e version = "1.0", title = "CccB.Registration.E" {
-  text {
-    "Ccc_B3_DE01": "Reason for Consultation"
-    "Ccc_B3_DE05": "Is the child sick Today?"
-    "Ccc_B3_DE06": "Type of Consultation"
-    "Ccc_A_DE39_1.Ccc_A_DE40": "Person/People accompanying child First Name"
-    "Ccc_A_DE39_1.Ccc_A_DE41": "Person/People accompanying child Middle Name"
-    "Ccc_A_DE39_1.Ccc_A_DE42": "Person/People accompanying child Last Name"
-    "Ccc_A_DE39_1.Ccc_A_DE43": "Person/People accompanying child&#8217;s Relationship to Client"
-  }
-  choice Ccc_B3_DE01 {
-    type = enum("Ccc.B3.DE03" = "Sick Child", "Ccc.B3.DE04" = "Routine visit (Well child/infant)")
-    label = t("Ccc_B3_DE01")
-  }
-  field Ccc_B3_DE05 {
-    type = boolean
-    label = t("Ccc_B3_DE05")
+  choice Ccc_B3_DE01: enum("Ccc.B3.DE03" = "Sick Child", "Ccc.B3.DE04" = "Routine visit (Well child/infant)") "Reason for Consultation"
+  field Ccc_B3_DE05: boolean "Is the child sick Today?" {
     validate {
       required
     }
   }
-  choice Ccc_B3_DE06 {
-    type = enum("Ccc.B3.DE07" = "Initial visit", "Ccc.B3.DE08" = "Follow Up")
-    label = t("Ccc_B3_DE06")
-  }
-  field Ccc_A_DE39 {
-    type = array(0..100) of enum("Ccc.A.DE39" = "Person/People accompanying child today?")
-    hidden = true
+  choice Ccc_B3_DE06: enum("Ccc.B3.DE07" = "Initial visit", "Ccc.B3.DE08" = "Follow Up") "Type of Consultation"
+  field Ccc_A_DE39: array(0..100) of enum("Ccc.A.DE39" = "Person/People accompanying child today?") hidden {
     render = "checkbox"
   }
-  field newrelatedperson {
-    type = array(0..100) of enum("newrelatedperson" = "Register a new Person/People accompanying child today")
+  field newrelatedperson: array(0..100) of enum("newrelatedperson" = "Register a new Person/People accompanying child today") {
     render = "checkbox"
   }
-  field relatedpersonuuid {
-    type = string
-    hidden = true
+  field relatedpersonuuid: string hidden {
     default = "uuid()"
   }
-  field Cccrelatedpersoncaregiverid {
-    type = string
-    hidden = true
-  }
+  field Cccrelatedpersoncaregiverid: string hidden
   group Ccc_A_DE39_1 {
-    field Ccc_A_DE40 {
-      type = string
-      label = t("Ccc_A_DE39_1.Ccc_A_DE40")
+    field Ccc_A_DE40: string "Person/People accompanying child First Name" {
       validate {
         required
       }
     }
-    field Ccc_A_DE41 {
-      type = string
-      label = t("Ccc_A_DE39_1.Ccc_A_DE41")
-    }
-    field Ccc_A_DE42 {
-      type = string
-      label = t("Ccc_A_DE39_1.Ccc_A_DE42")
+    field Ccc_A_DE41: string "Person/People accompanying child Middle Name"
+    field Ccc_A_DE42: string "Person/People accompanying child Last Name" {
       validate {
         required
       }
     }
-    field rppatientid {
-      type = string
-      hidden = true
-    }
-    choice Ccc_A_DE43 {
-      type = enum("Ccc.A.DE25" = "Mother", "Ccc.A.DE26" = "Father", "Ccc.A.DE27" = "Sibling", "Ccc.A.DE28" = "Extended family", "Ccc.A.DE29" = "Legal Guardian", "Ccc.A.DE30" = "Not Related")
-      label = t("Ccc_A_DE39_1.Ccc_A_DE43")
+    field rppatientid: string hidden
+    choice Ccc_A_DE43: enum("Ccc.A.DE25" = "Mother", "Ccc.A.DE26" = "Father", "Ccc.A.DE27" = "Sibling", "Ccc.A.DE28" = "Extended family", "Ccc.A.DE29" = "Legal Guardian", "Ccc.A.DE30" = "Not Related") "Person/People accompanying child&#8217;s Relationship to Client" {
       validate {
         required
       }
     }
   }
-  field timestamp {
-    type = datetime
-    hidden = true
+  field timestamp: datetime hidden {
     value = now()
   }
   output {

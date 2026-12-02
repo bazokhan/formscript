@@ -7,45 +7,21 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form f_3141 version = "1.0", title = "Cancer Quality Forum Questionnaire 2012" {
-  text {
-    "f_1.f_1_1": "1"
-    "f_1.f_1_1.f_1_1_1.f_1_1_1_1": "1.1"
-    "f_1.f_1_1.f_1_1_1.f_1_1_1_1.f_1_1_1_1_1": "1.1.1 Angina Pectoris"
-    "f_1.f_1_1.f_1_1_1.f_1_1_1_1.f_1_1_1_1_2": "1.1.2 Myocardial infarction (disorder)"
-    "f_1.f_1_1.f_1_1_1.f_1_1_1_2": "1.2"
-    "f_2.f_2_1.f_2_1_2": "pT category"
-  }
   group f_1 {
-    field f_1_1 {
-      type = string
-      label = t("f_1.f_1_1")
+    field f_1_1: string "1" {
       group f_1_1_1 {
         when = f_1.f_1_1 == "Y"
-        field f_1_1_1_1 {
-          type = string
-          label = t("f_1.f_1_1.f_1_1_1.f_1_1_1_1")
-          field f_1_1_1_1_1 {
-            type = string
-            label = t("f_1.f_1_1.f_1_1_1.f_1_1_1_1.f_1_1_1_1_1")
-          }
-          field f_1_1_1_1_2 {
-            type = string
-            label = t("f_1.f_1_1.f_1_1_1.f_1_1_1_1.f_1_1_1_1_2")
-          }
+        field f_1_1_1_1: string "1.1" {
+          field f_1_1_1_1_1: string "1.1.1 Angina Pectoris"
+          field f_1_1_1_1_2: string "1.1.2 Myocardial infarction (disorder)"
         }
-        field f_1_1_1_2 {
-          type = string
-          label = t("f_1.f_1_1.f_1_1_1.f_1_1_1_2")
-        }
+        field f_1_1_1_2: string "1.2"
       }
     }
   }
   group f_2 {
     group f_2_1 {
-      field f_2_1_2 {
-        type = string
-        label = t("f_2.f_2_1.f_2_1_2")
-      }
+      field f_2_1_2: string "pT category"
     }
   }
   output {

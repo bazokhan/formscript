@@ -7,31 +7,17 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_random version = "1.0", title = "Random" {
-  text {
-    "note_random": "This is the random number that was generated:"
-    "note_uuid": "This is the uuid that was generated:"
-  }
-  field note_random {
-    type = string
-    label = t("note_random")
+  field note_random: string "This is the random number that was generated:" {
     readonly = true
   }
-  field note_uuid {
-    type = string
-    label = t("note_uuid")
+  field note_uuid: string "This is the uuid that was generated:" {
     readonly = true
   }
-  field uuid {
-    type = string
+  field uuid: string {
     value = "9faaa6efd9bc48f9ab32d7ce5e9148d4"
   }
-  field random__ {
-    type = string
-    required = true
-  }
-  field instanceID {
-    type = string
-    readonly = true
+  field random__: string required
+  field instanceID: string readonly {
     value = "BAD"
   }
   output {

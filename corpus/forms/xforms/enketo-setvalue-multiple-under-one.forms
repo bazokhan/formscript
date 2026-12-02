@@ -7,21 +7,9 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_setvalue_multiple_under_one version = "1.0", title = "when-setvalue" {
-  text {
-    "a": "Enter text"
-    "d": "Some text"
-  }
-  field a {
-    type = string
-    label = t("a")
-  }
-  field c {
-    type = number
-  }
-  field d {
-    type = integer
-    label = t("d")
-  }
+  field a: string "Enter text"
+  field c: number
+  field d: integer "Some text"
   output {
     a: string
     c: number

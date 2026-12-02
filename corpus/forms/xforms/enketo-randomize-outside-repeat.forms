@@ -7,16 +7,8 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_randomize_outside_repeat version = "1.0", title = "Randomize outside repeat" {
-  text {
-    "select_fruits1": "select fruits"
-    "repeat1": "Add or remove a repeat, the randomized itemset should not change"
-  }
-  field select_fruits1 {
-    type = string
-    label = t("select_fruits1")
-  }
-  group repeat1 {
-    label = t("repeat1")
+  field select_fruits1: string "select fruits"
+  group repeat1 "Add or remove a repeat, the randomized itemset should not change" {
     repeat repeat1_2 {
     }
   }

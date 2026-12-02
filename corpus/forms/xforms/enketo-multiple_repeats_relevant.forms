@@ -7,25 +7,13 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_multiple_repeats_relevant version = "1.0", title = "multiple default repeats with relevant questions" {
-  text {
-    "something": "something with a relevant that will be cached"
-    "rep.rep_2.val": "enter value"
-    "rep.rep_2.skipq": "enter number"
-  }
-  field something {
-    type = string
-    label = t("something")
+  field something: string "something with a relevant that will be cached" {
     when = 1 + 1 == 2
   }
   group rep {
     repeat rep_2 {
-      field val {
-        type = string
-        label = t("rep.rep_2.val")
-      }
-      field skipq {
-        type = integer
-        label = t("rep.rep_2.skipq")
+      field val: string "enter value"
+      field skipq: integer "enter number" {
         when = val == "diarrhea"
       }
     }

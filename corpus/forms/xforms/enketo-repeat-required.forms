@@ -7,22 +7,14 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_repeat_required version = "1.0", title = "repeat-required" {
-  text {
-    "rep.rep_2.a": "enter text"
-    "d": "invalid if number of repeats is not even"
-  }
   group rep {
     repeat rep_2 {
-      field a {
-        type = string
-        label = t("rep.rep_2.a")
+      field a: string "enter text" {
         required = true
       }
     }
   }
-  field d {
-    type = string
-    label = t("d")
+  field d: string "invalid if number of repeats is not even" {
     default = "a"
     validate {
       custom = count(rep) % 2 == 0

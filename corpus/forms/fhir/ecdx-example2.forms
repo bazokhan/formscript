@@ -7,21 +7,13 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form cdex_questionnaire_example2 version = "1.0", title = "Home Oxygen Therapy Questionnaire" {
-  text {
-    "f_1": "Relevant Patient Diagnoses (conditions that might be expected to improve with oxygen therapy)"
-    "f_2": "Order Reason"
-  }
-  field f_1 {
-    type = string
-    label = t("f_1")
+  field f_1: string "Relevant Patient Diagnoses (conditions that might be expected to improve with oxygen therapy)" {
     render = "textarea"
     validate {
       required
     }
   }
-  choice f_2 {
-    type = enum("1" = "Initial or original order for certification", "2" = "Change in status", "3" = "Revision or change in equipment", "4" = "Replacement")
-    label = t("f_2")
+  choice f_2: enum("1" = "Initial or original order for certification", "2" = "Change in status", "3" = "Revision or change in equipment", "4" = "Replacement") "Order Reason" {
     validate {
       required
     }

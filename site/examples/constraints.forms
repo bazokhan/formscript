@@ -19,8 +19,7 @@ form constraints version = "1.0" {
     "errors.agree": "You must agree to the terms"
   }
 
-  field age {
-    type = integer
+  field age: integer {
     label = t("f.age")
     validate {
       required
@@ -29,8 +28,7 @@ form constraints version = "1.0" {
     }
   }
 
-  field name {
-    type = string
+  field name: string {
     label = t("f.name")
     validate {
       required
@@ -39,62 +37,52 @@ form constraints version = "1.0" {
     }
   }
 
-  field reference {
-    type = string
+  field reference: string {
     label = t("f.reference")
     validate { pattern = "^[A-Z]{2}-[0-9]{4}$" }
   }
 
-  field email {
-    type = string
+  field email: string {
     label = t("f.email")
     validate { email }
   }
 
-  field phone {
-    type = string
+  field phone: string {
     label = t("f.phone")
     validate { phone }
   }
 
-  field url {
-    type = string
+  field url: string {
     label = t("f.url")
     validate { url }
   }
 
-  field code {
-    type = string
+  field code: string {
     label = t("f.code")
     validate { in = ["GB", "FR", "DE", "AR"] }
   }
 
-  field country {
-    type = string
+  field country: string {
     label = t("f.country")
     validate { notIn = ["XX", "YY"] }
   }
 
-  field quantity {
-    type = integer
+  field quantity: integer {
     label = t("f.quantity")
     validate { multipleOf = 5 }
   }
 
-  field confirm {
-    type = string
+  field confirm: string {
     label = t("f.confirm")
     validate { equal = reference }
   }
 
-  field other {
-    type = string
+  field other: string {
     label = t("f.country")
     validate { notEqual = reference }
   }
 
-  field agree {
-    type = boolean
+  field agree: boolean {
     label = t("f.agree")
     validate {
       accepted

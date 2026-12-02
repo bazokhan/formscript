@@ -7,27 +7,15 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_repeat_count_relevant_on_calculate version = "1.0", title = "Repeat count 0 with relevant on calculate" {
-  text {
-    "count_": "Count"
-    "repeat": "Repeat"
-    "repeat.repeat_2.q1": "Q1"
-  }
-  field count_ {
-    type = integer
-    label = t("count_")
+  field count_: integer "Count" {
     default = 1
   }
-  group repeat {
-    label = t("repeat")
+  group repeat "Repeat" {
     repeat repeat_2 {
-      field q1 {
-        type = integer
-        label = t("repeat.repeat_2.q1")
-      }
+      field q1: integer "Q1"
     }
   }
-  field q1_x2 {
-    type = string
+  field q1_x2: string {
     when = repeat.repeat_2.q1 > 0
     value = toString(repeat.repeat_2.q1 * 2)
   }

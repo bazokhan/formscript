@@ -7,26 +7,15 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_readonly version = "1.0", title = "readonly" {
-  text {
-    "a": "who?"
-    "b": "huh?"
-    "c": "what?"
-  }
-  field a {
-    type = string
-    label = t("a")
+  field a: string "who?" {
     readonly = true
     value = "martijn"
   }
-  field b {
-    type = string
-    label = t("b")
+  field b: string "huh?" {
     readonly = true
     default = "is"
   }
-  field c {
-    type = string
-    label = t("c")
+  field c: string "what?" {
     readonly = true
     default = "nuts"
   }

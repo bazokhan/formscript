@@ -7,20 +7,12 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_repeat_autocomplete version = "1.0", title = "autocomplete in repeat" {
-  text {
-    "rep.rep_2.s1": "Enter first letter"
-    "rep.rep_2.r1": "Select"
-  }
   group rep {
     repeat rep_2 {
-      field s1 {
-        type = string
-        label = t("rep.rep_2.s1")
+      field s1: string "Enter first letter" {
         required = true
       }
-      field r1 {
-        type = string
-        label = t("rep.rep_2.r1")
+      field r1: string "Select" {
         required = true
       }
     }

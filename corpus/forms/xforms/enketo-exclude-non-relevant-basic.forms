@@ -7,66 +7,26 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_exclude_non_relevant_basic version = "1.0", title = "exclude-non-relevant-basic" {
-  text {
-    "sets_group_relevance": "Set to 1 to make Parent group relevant"
-    "is_group_relevant": "Parent is relevant"
-    "is_group_relevant.is_child_relevant": "Child is relevant"
-    "is_group_relevant.is_value_recalculated_while_non_relevant": "This should recalculate when it becomes relevant"
-    "is_group_relevant.is_changed_value_preserved_while_non_relevant": "Change this field's value. It should restore its value if it becomes non-relevant, and then relevant again"
-    "sets_child_relevance": "Set to 2 to make Child of Parent group relevant"
-    "computed_by_child": "Computed by child"
-    "toggle_now": "Set to 1 to show Now"
-    "now_": "Now"
-    "now_grouped.now_grouped_2.now__2": "Now"
-    "sets_assign_any_value_relevance": "Set to 1 to show arbitrary string input (not calculated)"
-    "assign_any_value": "Assign any value"
-    "calc_by_assign_any_value": "Calculated by assign-any-value"
-    "is_outer_group_relevant": "Outer group"
-    "is_outer_group_relevant.is_inner_group_relevant": "Inner group"
-    "is_outer_group_relevant.is_inner_group_relevant.child_without_direct_relevant_expression": "Child without direct relevant expression"
-    "sets_outer_group_relevance": "Enter 'yes' to make outer group relevant"
-    "sets_inner_group_relevance": "Enter 'yes' to make inner group relevant"
-  }
-  field sets_group_relevance {
-    type = string
-    label = t("sets_group_relevance")
-  }
-  group is_group_relevant {
-    label = t("is_group_relevant")
+  field sets_group_relevance: string "Set to 1 to make Parent group relevant"
+  group is_group_relevant "Parent is relevant" {
     when = sets_group_relevance == "1"
-    field is_child_relevant {
-      type = string
-      label = t("is_group_relevant.is_child_relevant")
+    field is_child_relevant: string "Child is relevant" {
       when = sets_child_relevance == "2"
       value = "is relevant"
     }
-    field is_value_recalculated_while_non_relevant {
-      type = string
-      label = t("is_group_relevant.is_value_recalculated_while_non_relevant")
+    field is_value_recalculated_while_non_relevant: string "This should recalculate when it becomes relevant" {
       value = toString(now())
     }
-    field is_changed_value_preserved_while_non_relevant {
-      type = string
-      label = t("is_group_relevant.is_changed_value_preserved_while_non_relevant")
+    field is_changed_value_preserved_while_non_relevant: string "Change this field's value. It should restore its value if it becomes non-relevant, and then relevant again" {
       value = toString(1 + 1)
     }
   }
-  field sets_child_relevance {
-    type = string
-    label = t("sets_child_relevance")
-  }
-  field computed_by_child {
-    type = string
-    label = t("computed_by_child")
+  field sets_child_relevance: string "Set to 2 to make Child of Parent group relevant"
+  field computed_by_child: string "Computed by child" {
     value = is_group_relevant.is_child_relevant
   }
-  field toggle_now {
-    type = string
-    label = t("toggle_now")
-  }
-  field now_ {
-    type = string
-    label = t("now_")
+  field toggle_now: string "Set to 1 to show Now"
+  field now_: string "Now" {
     when = orDefault(toNumber(toggle_now), 0) == 1
     value = toString(now())
   }
@@ -74,48 +34,29 @@ form enketo_exclude_non_relevant_basic version = "1.0", title = "exclude-non-rel
     when = orDefault(toNumber(toggle_now), 0) == 1
     repeat now_grouped_2 {
       when = orDefault(toNumber(toggle_now), 0) == 1
-      field now__2 {
-        type = string
-        label = t("now_grouped.now_grouped_2.now__2")
+      field now__2: string "Now" {
         value = toString(now())
       }
     }
   }
-  field sets_assign_any_value_relevance {
-    type = string
-    label = t("sets_assign_any_value_relevance")
-  }
-  field assign_any_value {
-    type = string
-    label = t("assign_any_value")
+  field sets_assign_any_value_relevance: string "Set to 1 to show arbitrary string input (not calculated)"
+  field assign_any_value: string "Assign any value" {
     when = sets_assign_any_value_relevance == "1"
   }
-  field calc_by_assign_any_value {
-    type = string
-    label = t("calc_by_assign_any_value")
+  field calc_by_assign_any_value: string "Calculated by assign-any-value" {
     value = assign_any_value
   }
-  group is_outer_group_relevant {
-    label = t("is_outer_group_relevant")
+  group is_outer_group_relevant "Outer group" {
     when = sets_outer_group_relevance == "yes"
-    group is_inner_group_relevant {
-      label = t("is_outer_group_relevant.is_inner_group_relevant")
+    group is_inner_group_relevant "Inner group" {
       when = sets_inner_group_relevance == "yes"
-      field child_without_direct_relevant_expression {
-        type = string
-        label = t("is_outer_group_relevant.is_inner_group_relevant.child_without_direct_relevant_expression")
+      field child_without_direct_relevant_expression: string "Child without direct relevant expression" {
         value = (sets_outer_group_relevance == "yes" and sets_inner_group_relevance == "yes") ? ("yes") : ("no")
       }
     }
   }
-  field sets_outer_group_relevance {
-    type = string
-    label = t("sets_outer_group_relevance")
-  }
-  field sets_inner_group_relevance {
-    type = string
-    label = t("sets_inner_group_relevance")
-  }
+  field sets_outer_group_relevance: string "Enter 'yes' to make outer group relevant"
+  field sets_inner_group_relevance: string "Enter 'yes' to make inner group relevant"
   output {
     sets_group_relevance: string
     is_group_relevant.is_child_relevant: string

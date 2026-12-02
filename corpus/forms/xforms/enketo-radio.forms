@@ -7,13 +7,7 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_radio version = "1.0", title = "radio" {
-  text {
-    "settlement_name": "Settlement"
-  }
-  field settlement_name {
-    type = string
-    label = t("settlement_name")
-  }
+  field settlement_name: string "Settlement"
   output {
     settlement_name: string
   }

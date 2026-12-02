@@ -7,20 +7,10 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_setvalue_repeat_order version = "1.0", title = "setvalue-repeat-order" {
-  text {
-    "rep.rep_2.two": "Enter text"
-    "rep.rep_2.three": "Enter text"
-  }
   group rep {
     repeat rep_2 {
-      field two {
-        type = string
-        label = t("rep.rep_2.two")
-      }
-      field three {
-        type = string
-        label = t("rep.rep_2.three")
-      }
+      field two: string "Enter text"
+      field three: string "Enter text"
     }
   }
   output {

@@ -7,36 +7,19 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_recalculations version = "1.0", title = "recalculations" {
-  text {
-    "q1": "Enter a number"
-    "q2": "Should be the first number * 7"
-    "q3": "Enter a number > 0 to toggle a group below"
-    "grp": "A group"
-    "grp.gq1": "Q 1"
-  }
-  field q1 {
-    type = integer
-    label = t("q1")
+  field q1: integer "Enter a number" {
     when = 1 == 1
   }
-  field q2 {
-    type = integer
-    label = t("q2")
+  field q2: integer "Should be the first number * 7" {
     when = 2 == 2
     value = q1 * 7
   }
-  field q3 {
-    type = integer
-    label = t("q3")
+  field q3: integer "Enter a number > 0 to toggle a group below" {
     when = 3 == 3
   }
-  group grp {
-    label = t("grp")
+  group grp "A group" {
     when = q3 > 0
-    field gq1 {
-      type = string
-      label = t("grp.gq1")
-    }
+    field gq1: string "Q 1"
   }
   output {
     q1: integer

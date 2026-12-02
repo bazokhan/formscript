@@ -7,60 +7,31 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form vellum_cchq_NutritionAndHealth version = "1.0", title = "Nutrition and Health" {
-  text {
-    "MUAC": "Measure the child's Mid-Upper-Arm-Circumference"
-    "Complications": "Health Complications"
-    "Edema": "Pitting Edema?"
-    "fever": "Does the child have a fever?"
-    "fever_days": "Fever for how many days?"
-    "Cough": "Is the child coughing?"
-    "cough_days": "Cough how many days?"
-    "infection": "Is there a skin infection?"
-    "infection_days": "how many days?"
-  }
-  field MUAC {
-    type = number
-    label = t("MUAC")
+  field MUAC: number "Measure the child's Mid-Upper-Arm-Circumference" {
     required = true
   }
-  field Complications {
-    type = array(0..100) of enum("Yes" = "Yes", "No" = "No")
-    label = t("Complications")
+  field Complications: array(0..100) of enum("Yes" = "Yes", "No" = "No") "Health Complications" {
     required = true
   }
-  field Edema {
-    type = array(0..100) of enum("Yes" = "Yes", "No" = "No")
-    label = t("Edema")
+  field Edema: array(0..100) of enum("Yes" = "Yes", "No" = "No") "Pitting Edema?" {
     required = true
   }
-  field fever {
-    type = array(0..100) of enum("yes" = "yes", "no" = "no")
-    label = t("fever")
+  field fever: array(0..100) of enum("yes" = "yes", "no" = "no") "Does the child have a fever?" {
     required = true
   }
-  field fever_days {
-    type = integer
-    label = t("fever_days")
+  field fever_days: integer "Fever for how many days?" {
     when = any(answer in fever, answer == "yes")
   }
-  field Cough {
-    type = array(0..100) of enum("yes" = "yes", "no" = "no")
-    label = t("Cough")
+  field Cough: array(0..100) of enum("yes" = "yes", "no" = "no") "Is the child coughing?" {
     required = true
   }
-  field cough_days {
-    type = integer
-    label = t("cough_days")
+  field cough_days: integer "Cough how many days?" {
     when = any(answer in Cough, answer == "yes")
   }
-  field infection {
-    type = array(0..100) of enum("yes" = "yes", "no" = "no")
-    label = t("infection")
+  field infection: array(0..100) of enum("yes" = "yes", "no" = "no") "Is there a skin infection?" {
     required = true
   }
-  field infection_days {
-    type = integer
-    label = t("infection_days")
+  field infection_days: integer "how many days?" {
     when = any(answer in infection, answer == "yes")
   }
   output {

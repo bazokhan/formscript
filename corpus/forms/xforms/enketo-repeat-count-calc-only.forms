@@ -7,28 +7,18 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_repeat_count_calc_only version = "1.0", title = "repeat-count-calc-only" {
-  text {
-    "a": "Enketo is incredible."
-  }
-  choice a {
-    type = enum("1" = "strongly disagree", "2" = "disagree", "3" = "neither agree nor disagree", "4" = "agree", "5" = "strongly agree")
-    label = t("a")
-  }
+  choice a: enum("1" = "strongly disagree", "2" = "disagree", "3" = "neither agree nor disagree", "4" = "agree", "5" = "strongly agree") "Enketo is incredible."
   group rep {
     repeat rep_2 {
     }
   }
-  field rep_count {
-    type = string
-    readonly = true
+  field rep_count: string readonly {
     value = toString(2)
   }
-  field calc1 {
-    type = string
+  field calc1: string {
     value = toString(position() + 1)
   }
-  field calc2 {
-    type = string
+  field calc2: string {
     value = toString(position() + 2)
   }
   output {

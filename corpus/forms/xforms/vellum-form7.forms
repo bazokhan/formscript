@@ -7,38 +7,18 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form vellum_form7 version = "1.0", title = "Barcode Reg" {
-  text {
-    "name": "What is the item being tracked?"
-    "date": "What is the date of Entry?"
-    "barcode": "Please scan the item's barcode"
-    "urgency": "Rate Urgency"
-    "zone": "Which delivery zone is the item in?"
-  }
-  field name {
-    type = string
-    label = t("name")
+  field name: string "What is the item being tracked?" {
     required = true
   }
-  field date {
-    type = date
-    label = t("date")
+  field date: date "What is the date of Entry?" {
     required = true
   }
-  field barcode {
-    type = string
-    label = t("barcode")
-  }
-  field urgency {
-    type = enum("4" = "High", "2" = "Standard", "1" = "Low")
-    label = t("urgency")
+  field barcode: string "Please scan the item's barcode"
+  field urgency: enum("4" = "High", "2" = "Standard", "1" = "Low") "Rate Urgency" {
     required = true
   }
-  choice zone {
-    type = enum("8" = "Zone One", "12" = "Zone Two", "4" = "Zone Three", "8_2" = "Zone Four")
-    label = t("zone")
-  }
-  field estimate {
-    type = string
+  choice zone: enum("8" = "Zone One", "12" = "Zone Two", "4" = "Zone Three", "8_2" = "Zone Four") "Which delivery zone is the item in?"
+  field estimate: string {
     value = toString(toDate(toString(floor(toNumber(date)) + orDefault(toNumber(zone), 0) / orDefault(toNumber(urgency), 0))))
   }
   output {

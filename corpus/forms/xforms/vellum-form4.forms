@@ -7,48 +7,28 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form vellum_form4 version = "1.0", title = "Register Client Household" {
-  text {
-    "client_name": "Enter Client Name"
-    "client_age": "How old are you?"
-    "marital_status": "Martial status?"
-    "client_children": "Number of children?"
-    "household_id": "Please enter the household ID."
-    "dup_reg": "This household ID is already registered. Please check to make sure you aren't making a duplicate registration!"
-  }
-  field client_name {
-    type = string
-    label = t("client_name")
+  field client_name: string "Enter Client Name" {
     required = true
   }
-  field client_age {
-    type = integer
-    label = t("client_age")
+  field client_age: integer "How old are you?" {
     validate {
       custom = self > 14 and self < 110
     }
   }
-  field marital_status {
-    type = enum("Married" = "Married", "Single" = "Single", "Divorced" = "Divorced", "Widow or Widower" = "Widow or Widower", "Cohabitating" = "Cohabitating", "Minor" = "Minor")
-    label = t("marital_status")
+  field marital_status: enum("Married" = "Married", "Single" = "Single", "Divorced" = "Divorced", "Widow or Widower" = "Widow or Widower", "Cohabitating" = "Cohabitating", "Minor" = "Minor") "Martial status?" {
     required = true
   }
-  field client_children {
-    type = integer
-    label = t("client_children")
+  field client_children: integer "Number of children?" {
     validate {
       custom = self < 12
     }
   }
-  field household_id {
-    type = integer
-    label = t("household_id")
+  field household_id: integer "Please enter the household ID." {
     validate {
       custom = self > 0 and self <= 300
     }
   }
-  field dup_reg {
-    type = enum("OK" = "Press back, not the center button")
-    label = t("dup_reg")
+  field dup_reg: enum("OK" = "Press back, not the center button") "This household ID is already registered. Please check to make sure you aren't making a duplicate registration!" {
     validate {
       custom = !(self == "OK")
     }

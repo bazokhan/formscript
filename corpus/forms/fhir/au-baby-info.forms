@@ -7,37 +7,13 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form antenatal_visit_baby_info_q_en_s1 version = "1.0", title = "Baby's Information Questionnaire" {
-  text {
-    "f_1": "Baby Heart Rate"
-    "f_2": "Baby Movements"
-    "f_3": "Baby Position"
-    "f_3.f_3_1": "Orientation"
-    "f_4": "Descent"
-    "f_5": "Liquor"
+  field f_1: string "Baby Heart Rate"
+  field f_2: string "Baby Movements"
+  group f_3 "Baby Position" {
+    field f_3_1: string "Orientation"
   }
-  field f_1 {
-    type = string
-    label = t("f_1")
-  }
-  field f_2 {
-    type = string
-    label = t("f_2")
-  }
-  group f_3 {
-    label = t("f_3")
-    field f_3_1 {
-      type = string
-      label = t("f_3.f_3_1")
-    }
-  }
-  field f_4 {
-    type = string
-    label = t("f_4")
-  }
-  field f_5 {
-    type = string
-    label = t("f_5")
-  }
+  field f_4: string "Descent"
+  field f_5: string "Liquor"
   output {
     f_1: string
     f_2: string

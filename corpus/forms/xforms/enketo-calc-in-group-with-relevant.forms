@@ -7,43 +7,24 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_calc_in_group_with_relevant version = "1.0", title = "calc-in-group-with-relevant" {
-  text {
-    "cond": "Enter 'hide' to make group non-relevant"
-    "grp.groupReadonlyCalc": "This is a calculation result:"
-    "grp.num1": "enter a number"
-    "readonlyCalc": "This is a calculation result:"
-  }
-  field cond {
-    type = string
-    label = t("cond")
-  }
+  field cond: string "Enter 'hide' to make group non-relevant"
   group grp {
     when = cond != "hide"
-    field groupReadonlyCalc {
-      type = string
-      label = t("grp.groupReadonlyCalc")
+    field groupReadonlyCalc: string "This is a calculation result:" {
       readonly = true
       value = toString("3") + toString("4")
     }
-    field num1 {
-      type = integer
-      label = t("grp.num1")
-    }
+    field num1: integer "enter a number"
   }
-  field readonlyCalc {
-    type = string
-    label = t("readonlyCalc")
+  field readonlyCalc: string "This is a calculation result:" {
     readonly = true
     when = cond != "hide"
     value = toString("3") + toString("4")
   }
-  field groupCalc {
-    type = string
+  field groupCalc: string {
     value = toString("3") + toString("4")
   }
-  field calc {
-    type = string
-    readonly = true
+  field calc: string readonly {
     when = cond != "hide"
     value = toString("3") + toString("4")
   }

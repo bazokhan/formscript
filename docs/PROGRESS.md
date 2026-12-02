@@ -1,7 +1,7 @@
 # FormScript — Implementation Progress
 
 
-**Published specification: 1.0.0** (revision r27). The specification's own
+**Published specification: 1.1.0** (revision r28). The specification's own
 revision history records every change to its normative text; the rows below are
 the build log of the work that made it.
 
@@ -3030,3 +3030,40 @@ publishing the names of numbers. Every shape is now refused.
   The warning path is covered by the oracle alone.
 - The runtime-resolved choice set is covered by the oracle alone too, for the
   same reason: no converted form of the corpus declares a `source`.
+
+---
+
+## Cycle 29 — The shorthand layer: the corpus migrates, and the check proves it changed nothing
+
+**Status:** complete.
+
+### What was done
+
+**The specification gained a shorthand layer (r28, §4.17).** The declarations
+authors write most — a field's type, its boolean flags, its label, an enum
+whose labels are its keys, and the output block that re-lists every field —
+have short spellings that expand during parsing to the same abstract syntax
+(Spec-4.63 to Spec-4.69). Nothing was removed: every long form from r27 still
+parses, and a shorthand document and its long-form twin produce the same form
+model. Both runtimes implement the expansion, and the cross-runtime job runs
+both against the same 145 conformance rows.
+
+**The corpus migrated, with an AST-stability check as the gate.** The codemod
+(`scripts/corpus/to-shorthand.ts`) rewrites a file only when the converted
+source, re-parsed, is the original's syntax tree — spans aside, with the text
+entries compared as one catalogue, since Spec-4.65 merges synthesised entries
+into a single block at the top of the form body. A file that does not compare
+equal is left on disk untouched and reported.
+
+The measurement, corpus-wide (219 forms):
+
+| | before | after | change |
+|---|---|---|---|
+| files converted | — | 216 of 219 | the other three carry no convertible declaration |
+| lines | 28,029 | 16,546 | −41% |
+| characters | 1,153,005 | 829,865 | −28% |
+
+Every conversion kept its file's abstract syntax identical; the spec oracle's
+embedded forms moved to the shorthand source and all 111 oracle behaviour
+tests pass on it; the fixtures were republished and both runtimes agree on
+them.

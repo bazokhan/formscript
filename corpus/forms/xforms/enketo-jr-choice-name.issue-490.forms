@@ -7,20 +7,9 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_jr_choice_name_issue_490 version = "1.0", title = "Test Issue 490 - jr:choice-name()" {
-  text {
-    "translator": "Translator"
-  }
-  choice translator {
-    type = enum("district_hospital" = "District", "health_center" = "Health Center", "clinic" = "Area")
-    label = t("translator")
-  }
-  field debug {
-    type = string
-    readonly = true
-  }
-  field output {
-    type = string
-  }
+  choice translator: enum("district_hospital" = "District", "health_center" = "Health Center", "clinic" = "Area") "Translator"
+  field debug: string readonly
+  field output: string
   output {
     translator: enum("district_hospital" = "District", "health_center" = "Health Center", "clinic" = "Area")
     debug: string

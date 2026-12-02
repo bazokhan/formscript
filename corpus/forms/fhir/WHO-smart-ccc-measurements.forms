@@ -8,31 +8,13 @@
 
 form Ccc_b6_measurements version = "1.0", title = "Ccc.B6.Measurements" {
   text {
-    "Ccc_B6_DE01": "Axillary Temperature  (degrees Celcius)"
     "Ccc_B6_DE01.Ccc_B6_DE01_help": "The client&#8217;s axillary temperature in degrees Celcius (temperature taken under the armpit)<br />\nWarning/error if above 45 and below 32 degrees Celcius."
-    "Ccc_B6_DE05": "Hot to Touch"
-    "Ccc_B6_DE01A": "Measured Temperature"
     "Ccc_B6_DE01A.Ccc_B6_DE01A_help": "The client&#8217;s axillary temperature in degrees Celcius (temperature taken under the armpit)"
-    "Ccc_B6_DE06": "Weight (Kg)"
-    "Ccc_B6_DE08": "Estimated Weight"
-    "AgeInDays": "Age in Days"
-    "pastWeightActualised": "Weight based on the previous mesurements"
-    "AgeInMonths": "Age in months"
-    "AgeInYears": "Age in years"
     "disclamer_1": "As you cannot measure the weight, the profile weight will be used"
     "HeightOrLength.disclamer_2": "As you cannot measure the weight, the weight for length/height or weight for age  will be used"
-    "HeightOrLength.Height_Q": "Height (cm)"
-    "HeightOrLength.Ccc_B6_DE09": "Height"
-    "HeightOrLength.Length_Q": "Length (cm)"
-    "HeightOrLength.Ccc_B6_DE12": "Length"
-    "HeightOrLength.Ccc_B6_DE16": "Weight for Age (<span class=\"caps\">WFA</span>) Z Scores"
-    "HeightOrLength.Ccc_B6_DE17": "<span class=\"caps\">MUAC</span> (mm)"
     "HeightOrLength.Ccc_B6_DE17.Ccc_B6_DE17_help": "Mid Upper Arm Circumference"
-    "HeightOrLength.Ccc_B6_DE18": "Visually assess for whether underweight (for drug dose calculation)"
   }
-  field Ccc_B6_DE01 {
-    type = number
-    label = t("Ccc_B6_DE01")
+  field Ccc_B6_DE01: number "Axillary Temperature  (degrees Celcius)" {
     validate {
       required
     }
@@ -40,65 +22,47 @@ form Ccc_b6_measurements version = "1.0", title = "Ccc.B6.Measurements" {
       label = t("Ccc_B6_DE01.Ccc_B6_DE01_help")
     }
   }
-  field Ccc_B6_DE04 {
-    type = array(0..100) of enum("Ccc.B6.DE04" = "Thermometer not available")
+  field Ccc_B6_DE04: array(0..100) of enum("Ccc.B6.DE04" = "Thermometer not available") {
     render = "checkbox"
     validate {
       required
     }
   }
-  field Ccc_B6_DE05 {
-    type = boolean
-    label = t("Ccc_B6_DE05")
+  field Ccc_B6_DE05: boolean "Hot to Touch" {
     validate {
       required
     }
   }
-  field Ccc_B6_DE01A {
-    type = string
-    label = t("Ccc_B6_DE01A")
+  field Ccc_B6_DE01A: string "Measured Temperature" {
     readonly = true
     section Ccc_B6_DE01A_help {
       label = t("Ccc_B6_DE01A.Ccc_B6_DE01A_help")
     }
   }
-  field Ccc_B6_DE06 {
-    type = number
-    label = t("Ccc_B6_DE06")
+  field Ccc_B6_DE06: number "Weight (Kg)" {
     validate {
       required
     }
   }
-  field Ccc_B6_DE07 {
-    type = array(0..100) of enum("Ccc.B6.DE07" = "Weight cannot be measured")
+  field Ccc_B6_DE07: array(0..100) of enum("Ccc.B6.DE07" = "Weight cannot be measured") {
     render = "checkbox"
     validate {
       required
     }
   }
-  field Ccc_B6_DE08 {
-    type = number
-    label = t("Ccc_B6_DE08")
+  field Ccc_B6_DE08: number "Estimated Weight" {
     hidden = true
   }
-  field AgeInDays {
-    type = integer
-    label = t("AgeInDays")
+  field AgeInDays: integer "Age in Days" {
     hidden = true
   }
-  field pastWeightActualised {
-    type = number
-    label = t("pastWeightActualised")
+  field pastWeightActualised: number "Weight based on the previous mesurements" {
     readonly = true
   }
-  field AgeInMonths {
-    type = integer
-    label = t("AgeInMonths")
+  field AgeInMonths: integer "Age in months" {
     hidden = true
   }
-  field AgeInYears {
-    type = integer
-    label = t("AgeInYears")
+  field AgeInYears: integer "Age in years" {
     hidden = true
   }
   section disclamer_1 {
@@ -108,60 +72,44 @@ form Ccc_b6_measurements version = "1.0", title = "Ccc.B6.Measurements" {
     section disclamer_2 {
       label = t("HeightOrLength.disclamer_2")
     }
-    field Height_Q {
-      type = number
-      label = t("HeightOrLength.Height_Q")
+    field Height_Q: number "Height (cm)" {
       validate {
         required
       }
     }
-    field Ccc_B6_DE10 {
-      type = array(0..100) of enum("Ccc.B6.DE10" = "Prefer to measure length")
+    field Ccc_B6_DE10: array(0..100) of enum("Ccc.B6.DE10" = "Prefer to measure length") {
       render = "checkbox"
       validate {
         required
       }
     }
-    field Ccc_B6_DE09 {
-      type = number
-      label = t("HeightOrLength.Ccc_B6_DE09")
+    field Ccc_B6_DE09: number "Height" {
       hidden = true
     }
-    field Ccc_B6_DE11 {
-      type = array(0..100) of enum("Ccc.B6.DE11" = "Height cannot be measured")
+    field Ccc_B6_DE11: array(0..100) of enum("Ccc.B6.DE11" = "Height cannot be measured") {
       render = "checkbox"
     }
-    field Length_Q {
-      type = number
-      label = t("HeightOrLength.Length_Q")
+    field Length_Q: number "Length (cm)" {
       validate {
         required
       }
     }
-    field Ccc_B6_DE12 {
-      type = number
-      label = t("HeightOrLength.Ccc_B6_DE12")
+    field Ccc_B6_DE12: number "Length" {
       hidden = true
     }
-    field Ccc_B6_DE13 {
-      type = array(0..100) of enum("Ccc.B6.DE13" = "Length cannot be measured")
+    field Ccc_B6_DE13: array(0..100) of enum("Ccc.B6.DE13" = "Length cannot be measured") {
       render = "checkbox"
       validate {
         required
       }
     }
-    field Ccc_B6_DE12a {
-      type = array(0..100) of enum("Ccc.B6.DE12a" = "Prefer to measure height")
+    field Ccc_B6_DE12a: array(0..100) of enum("Ccc.B6.DE12a" = "Prefer to measure height") {
       render = "checkbox"
     }
-    field Ccc_B6_DE16 {
-      type = integer
-      label = t("HeightOrLength.Ccc_B6_DE16")
+    field Ccc_B6_DE16: integer "Weight for Age (<span class=\"caps\">WFA</span>) Z Scores" {
       hidden = true
     }
-    field Ccc_B6_DE17 {
-      type = number
-      label = t("HeightOrLength.Ccc_B6_DE17")
+    field Ccc_B6_DE17: number "<span class=\"caps\">MUAC</span> (mm)" {
       validate {
         required
       }
@@ -169,22 +117,17 @@ form Ccc_b6_measurements version = "1.0", title = "Ccc.B6.Measurements" {
         label = t("HeightOrLength.Ccc_B6_DE17.Ccc_B6_DE17_help")
       }
     }
-    field Ccc_B6_DE17a {
-      type = array(0..100) of enum("Ccc.B6.DE17a" = "MUAC cannot be measured")
+    field Ccc_B6_DE17a: array(0..100) of enum("Ccc.B6.DE17a" = "MUAC cannot be measured") {
       render = "checkbox"
       validate {
         required
       }
     }
-    choice Ccc_B6_DE18 {
-      type = enum("Ccc.B6.DE19" = "Does not appear to be Underweight", "Ccc.B6.DE20" = "Appears to be Underweight", "Ccc.B6.DE21" = "Appears to be Severely Underweight")
-      label = t("HeightOrLength.Ccc_B6_DE18")
+    choice Ccc_B6_DE18: enum("Ccc.B6.DE19" = "Does not appear to be Underweight", "Ccc.B6.DE20" = "Appears to be Underweight", "Ccc.B6.DE21" = "Appears to be Severely Underweight") "Visually assess for whether underweight (for drug dose calculation)" {
       render = "select"
     }
   }
-  field timestamp {
-    type = datetime
-    hidden = true
+  field timestamp: datetime hidden {
     value = now()
   }
   output {

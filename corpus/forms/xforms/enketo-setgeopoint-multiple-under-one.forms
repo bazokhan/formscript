@@ -7,21 +7,9 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_setgeopoint_multiple_under_one version = "1.0", title = "when-setgeopoint" {
-  text {
-    "a": "Enter text"
-    "d": "Some text"
-  }
-  field a {
-    type = string
-    label = t("a")
-  }
-  field c {
-    type = string
-  }
-  field d {
-    type = string
-    label = t("d")
-  }
+  field a: string "Enter text"
+  field c: string
+  field d: string "Some text"
   output {
     a: string
     c: string

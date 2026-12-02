@@ -7,50 +7,27 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_group_relevant_indexed_repeat version = "1.0", title = "Post Surgery Summary Form" {
-  text {
-    "PROCEDURE": "Procedure(s)"
-    "PROCEDURE.PROC_NOTE": "#####Surgical Procedures#####"
-    "PROCEDURE.PROC_GRID.PROC_GRID_2.PROC": "######Procedure:######"
-    "SPEC": "Specimens"
-    "SPEC.GPT": "Gross Pathology: Tumor"
-    "SPEC.GPT.TUMTYP": "######Tumor Type:######"
-    "LYMPHNODES": "Lymph Nodes"
-    "LYMPHNODES.LYMNDISS": "Lymph node dissection done?"
-  }
-  group PROCEDURE {
-    label = t("PROCEDURE")
-    field PROC_NOTE {
-      type = string
-      label = t("PROCEDURE.PROC_NOTE")
+  group PROCEDURE "Procedure(s)" {
+    field PROC_NOTE: string "#####Surgical Procedures#####" {
       readonly = true
     }
     group PROC_GRID {
       repeat PROC_GRID_2 {
-        field PROC {
-          type = enum("1" = "Partial Mastectomy", "6" = "Sentinel Lymph Node Dissection")
-          label = t("PROCEDURE.PROC_GRID.PROC_GRID_2.PROC")
+        field PROC: enum("1" = "Partial Mastectomy", "6" = "Sentinel Lymph Node Dissection") "######Procedure:######" {
           required = true
         }
       }
     }
   }
-  group SPEC {
-    label = t("SPEC")
-    group GPT {
-      label = t("SPEC.GPT")
-      field TUMTYP {
-        type = enum("1" = "None Present")
-        label = t("SPEC.GPT.TUMTYP")
+  group SPEC "Specimens" {
+    group GPT "Gross Pathology: Tumor" {
+      field TUMTYP: enum("1" = "None Present") "######Tumor Type:######" {
         required = true
       }
     }
   }
-  group LYMPHNODES {
-    label = t("LYMPHNODES")
-    choice LYMNDISS {
-      type = enum("1" = "Yes")
-      label = t("LYMPHNODES.LYMNDISS")
-    }
+  group LYMPHNODES "Lymph Nodes" {
+    choice LYMNDISS: enum("1" = "Yes") "Lymph node dissection done?"
   }
   output {
     PROCEDURE.PROC_NOTE: string

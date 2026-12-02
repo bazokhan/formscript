@@ -7,12 +7,7 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_XSS_test version = "1.0", title = "test_title2" {
-  text {
-    "fname": "What is the first name?"
-  }
-  field fname {
-    type = string
-    label = t("fname")
+  field fname: string "What is the first name?" {
     default = "<img src=x onerror=alert(window.origin)>"
     required = true
   }

@@ -7,54 +7,28 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_preload version = "1.0", title = "Meta Data" {
-  text {
-    "start_note": "start:"
-    "end_note": "end:"
-    "today_note": "today:"
-    "deviceid_note": "deviceid:"
-    "subscriberid_note": "subscriberid:"
-    "imei_note": "imei:"
-    "phonenumber_note": "phonenumber:"
-    "username_note": "username:"
-  }
-  field start_note {
-    type = string
-    label = t("start_note")
+  field start_note: string "start:" {
     readonly = true
   }
-  field end_note {
-    type = string
-    label = t("end_note")
+  field end_note: string "end:" {
     readonly = true
   }
-  field today_note {
-    type = string
-    label = t("today_note")
+  field today_note: string "today:" {
     readonly = true
   }
-  field deviceid_note {
-    type = string
-    label = t("deviceid_note")
+  field deviceid_note: string "deviceid:" {
     readonly = true
   }
-  field subscriberid_note {
-    type = string
-    label = t("subscriberid_note")
+  field subscriberid_note: string "subscriberid:" {
     readonly = true
   }
-  field imei_note {
-    type = string
-    label = t("imei_note")
+  field imei_note: string "imei:" {
     readonly = true
   }
-  field phonenumber_note {
-    type = string
-    label = t("phonenumber_note")
+  field phonenumber_note: string "phonenumber:" {
     readonly = true
   }
-  field username_note {
-    type = string
-    label = t("username_note")
+  field username_note: string "username:" {
     readonly = true
   }
   output {

@@ -7,69 +7,25 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form bb version = "1.0", title = "NSW Government My Personal Health Record" {
-  text {
-    "birthDetails": "Birth details - To be completed by health professional"
-    "birthDetails.group.nameOfChild": "Name of child"
-    "birthDetails.group.sex": "Sex"
-    "birthDetails.neonatalInformation": "Neonatal Information"
-    "birthDetails.neonatalInformation.birthWeight": "Birth weight (kg)"
-    "birthDetails.neonatalInformation.birthLength": "Birth length (cm)"
-    "birthDetails.neonatalInformation.vitaminKgiven": "Vitamin K given"
-    "birthDetails.neonatalInformation.vitaminKgiven.vitaminKgivenDoses.vitaminiKDose1": "1st dose"
-    "birthDetails.neonatalInformation.vitaminKgiven.vitaminKgivenDoses.vitaminiKDose2": "2nd dose"
-    "birthDetails.neonatalInformation.hepBgiven": "Hep B given y / n"
-    "birthDetails.neonatalInformation.hepBgiven.hepBgivenDate": "Date given"
-    "birthDetails.neonatalInformation.abnormalitiesAtBirth": "Abnormalities noted at birth"
-  }
-  group birthDetails {
-    label = t("birthDetails")
+  group birthDetails "Birth details - To be completed by health professional" {
     group group {
-      field nameOfChild {
-        type = string
-        label = t("birthDetails.group.nameOfChild")
-      }
-      choice sex {
-        type = enum("F" = "F", "M" = "M")
-        label = t("birthDetails.group.sex")
-      }
+      field nameOfChild: string "Name of child"
+      choice sex: enum(F, M) "Sex"
     }
-    group neonatalInformation {
-      label = t("birthDetails.neonatalInformation")
-      field birthWeight {
-        type = number
-        label = t("birthDetails.neonatalInformation.birthWeight")
-      }
-      field birthLength {
-        type = number
-        label = t("birthDetails.neonatalInformation.birthLength")
-      }
-      field vitaminKgiven {
-        type = enum("INJECTION" = "INJECTION", "INTRAVENOUS" = "INTRAVENOUS", "ORAL" = "ORAL")
-        label = t("birthDetails.neonatalInformation.vitaminKgiven")
+    group neonatalInformation "Neonatal Information" {
+      field birthWeight: number "Birth weight (kg)"
+      field birthLength: number "Birth length (cm)"
+      field vitaminKgiven: enum(INJECTION, INTRAVENOUS, ORAL) "Vitamin K given" {
         group vitaminKgivenDoses {
           when = !isEmpty(birthDetails.neonatalInformation.vitaminKgiven)
-          field vitaminiKDose1 {
-            type = datetime
-            label = t("birthDetails.neonatalInformation.vitaminKgiven.vitaminKgivenDoses.vitaminiKDose1")
-          }
-          field vitaminiKDose2 {
-            type = datetime
-            label = t("birthDetails.neonatalInformation.vitaminKgiven.vitaminKgivenDoses.vitaminiKDose2")
-          }
+          field vitaminiKDose1: datetime "1st dose"
+          field vitaminiKDose2: datetime "2nd dose"
         }
       }
-      field hepBgiven {
-        type = boolean
-        label = t("birthDetails.neonatalInformation.hepBgiven")
-        field hepBgivenDate {
-          type = date
-          label = t("birthDetails.neonatalInformation.hepBgiven.hepBgivenDate")
-        }
+      field hepBgiven: boolean "Hep B given y / n" {
+        field hepBgivenDate: date "Date given"
       }
-      field abnormalitiesAtBirth {
-        type = string
-        label = t("birthDetails.neonatalInformation.abnormalitiesAtBirth")
-      }
+      field abnormalitiesAtBirth: string "Abnormalities noted at birth"
     }
   }
   output {

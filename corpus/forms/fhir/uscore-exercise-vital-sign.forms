@@ -7,18 +7,8 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form exercise_vital_sign version = "1.0", title = "Exercise Vital Sign (EVS)" {
-  text {
-    "_89555_7": "How many days per week did you engage in moderate to strenuous physical activity in the last 30 days?"
-    "_68516_4": "On those days that you engage in moderate to strenuous exercise, how many minutes, on average, do you exercise?"
-  }
-  field _89555_7 {
-    type = number
-    label = t("_89555_7")
-  }
-  field _68516_4 {
-    type = number
-    label = t("_68516_4")
-  }
+  field _89555_7: number "How many days per week did you engage in moderate to strenuous physical activity in the last 30 days?"
+  field _68516_4: number "On those days that you engage in moderate to strenuous exercise, how many minutes, on average, do you exercise?"
   output {
     _89555_7: number
     _68516_4: number

@@ -8,409 +8,138 @@
 
 form questionnaire version = "1.0", title = "Patient Intake Questionnaire" {
   text {
-    "patient_demographics": "Demographics"
-    "patient_demographics.first_name": "First Name"
-    "patient_demographics.middle_name": "Middle Name"
-    "patient_demographics.last_name": "Last Name"
-    "patient_demographics.dob": "Date of Birth"
-    "patient_demographics.street": "Street"
-    "patient_demographics.city": "City"
-    "patient_demographics.state": "State"
-    "patient_demographics.zip": "Zip"
-    "patient_demographics.phone": "Phone"
-    "patient_demographics.phone_sms": "Phone (SMS)"
-    "patient_demographics.email": "Email"
-    "patient_demographics.ssn": "Social Security Number"
-    "patient_demographics.race": "Race"
-    "patient_demographics.ethnicity": "Ethnicity"
-    "patient_demographics.gender_identity": "Gender Identity"
-    "patient_demographics.sexual_orientation": "Sexual Orientation"
-    "emergency_contact": "Emergency Contact"
-    "emergency_contact.emergency_contact_first_name": "First Name"
-    "emergency_contact.emergency_contact_middle_name": "Middle Name"
-    "emergency_contact.emergency_contact_last_name": "Last Name"
-    "emergency_contact.emergency_contact_phone": "Phone"
-    "allergies": "Allergies"
-    "allergies.allergy_substance": "Substance"
-    "allergies.allergy_reaction": "Reaction"
-    "allergies.allergy_onset": "Onset"
-    "medications": "Current medications"
-    "medications.medication_code": "Medication Name"
-    "medications.medication_note": "Note"
-    "medical_history": "Medical History"
-    "medical_history.medical_history_problem": "Problem"
-    "medical_history.medical_history_clinical_status": "Status"
-    "medical_history.medical_history_onset": "Onset"
-    "family_member_history": "Family Member History"
-    "family_member_history.family_member_history_problem": "Problem"
-    "family_member_history.family_member_history_relationship": "Relationship"
-    "family_member_history.family_member_history_deceased": "Deceased"
-    "vaccination_history": "Vaccination History"
-    "vaccination_history.immunization_vaccine": "Vaccine"
-    "vaccination_history.immunization_date": "Administration Date"
-    "preferred_pharmacy": "Preferred Pharmacy"
-    "preferred_pharmacy.preferred_pharmacy_reference": "Pharmacy"
-    "coverage_information": "Coverage Information"
-    "coverage_information.insurance_provider": "Insurance Provider"
-    "coverage_information.subscriber_id": "Subscriber ID"
-    "coverage_information.relationship_to_subscriber": "Relationship to Subscriber"
-    "coverage_information.related_person": "Subscriber Information"
-    "coverage_information.related_person.related_person_first_name": "First Name"
-    "coverage_information.related_person.related_person_middle_name": "Middle Name"
-    "coverage_information.related_person.related_person_last_name": "Last Name"
-    "coverage_information.related_person.related_person_dob": "Date of Birth"
-    "coverage_information.related_person.related_person_gender_identity": "Gender Identity"
-    "social_determinants_of_health": "Social Determinants of Health"
-    "social_determinants_of_health.housing_status": "Housing Status"
-    "social_determinants_of_health.education_level": "Education Level"
-    "social_determinants_of_health.smoking_status": "Smoking Status"
-    "social_determinants_of_health.veteran_status": "Veteran Status"
-    "social_determinants_of_health.pregnancy_status": "Pregnancy Status"
-    "social_determinants_of_health.estimated_delivery_date": "Estimated Delivery Date"
-    "languages_spoken": "Languages Spoken"
-    "preferred_language": "Preferred Language"
-    "consent_for_treatment": "Consent for Treatment"
-    "consent_for_treatment.consent_for_treatment_signature": "I the undersigned patient (or authorized representative, or parent/guardian), consent to and authorize the performance of any treatments, examinations, medical services, surgical or diagnostic procedures, including lab and radiographic studies, as ordered by this office and it’s healthcare providers."
-    "consent_for_treatment.consent_for_treatment_date": "Date"
-    "agreement_to_pay_for_treatment": "Agreement to Pay for Treatment"
-    "agreement_to_pay_for_treatment.agreement_to_pay_for_treatment_help": "I, the responsible party, hereby agree to pay all the charges submitted by this office during the course of treatment for the patient. If the patient has insurance coverage with a managed care organization, with which this office has a contractual agreement, I agree to pay all applicable co‐payments, co‐insurance and deductibles, which arise during the course of treatment for the patient. The responsible party also agrees to pay for treatment rendered to the patient, which is not considered to be a covered service by my insurer and/or a third party insurer or other payor. I understand that Sample Hospital provides charges on a sliding fee; based on family size and household annual income, and that services will not be refused due to inability to pay at the time of the visit."
-    "agreement_to_pay_for_treatment.agreement_to_pay_for_treatment_date": "Date"
-    "notice_of_privacy_practices": "Notice of Privacy Practices"
     "notice_of_privacy_practices.notice_of_privacy_practices_help": "Sample Hospital Notice of Privacy Practices gives information about how Sample Hospital may use and release protected health information (PHI) about you. I understand that:\n- I have the right to receive a copy of Sample Hospital’s Notice of Privacy Practices.\n- I may request a copy at any time.\n- Sample Hospital‘s Notice of Privacy Practices may be revised."
-    "notice_of_privacy_practices.notice_of_privacy_practices_signature": "I acknowledge the above and that I have received a copy of Sample Hospital’s Notice of Privacy Practices."
-    "notice_of_privacy_practices.notice_of_privacy_practices_date": "Date"
-    "acknowledgement_for_advance_directives": "Acknowledgement for Advance Directives"
     "acknowledgement_for_advance_directives.acknowledgement_for_advance_directives_help": "An Advance Medical Directive is a document by which a person makes provision for health care decisions in the event that, in the future, he/she becomes unable to make those decisions."
-    "acknowledgement_for_advance_directives.acknowledgement_for_advance_directives_signature": "I acknowledge I have received information about Advance Directives."
-    "acknowledgement_for_advance_directives.acknowledgement_for_advance_directives_date": "Date"
-    "patient_contact_preference": "Contact Preferences"
-    "patient_contact_preference.patient_contact_preference_email": "Ok to send email appointment reminders"
-    "patient_contact_preference.patient_contact_preference_call_or_text": "Ok to call/text"
-    "patient_contact_preference.patient_contact_preference_voice_text_appointment_reminders": "Ok to send voice/text messages"
-    "patient_contact_preference.patient_contact_preference_preferred_method_for_phone_reminders": "Preferred method for phone reminders"
   }
-  group patient_demographics {
-    label = t("patient_demographics")
-    field first_name {
-      type = string
-      label = t("patient_demographics.first_name")
+  group patient_demographics "Demographics" {
+    field first_name: string "First Name" {
       validate {
         required
       }
     }
-    field middle_name {
-      type = string
-      label = t("patient_demographics.middle_name")
-    }
-    field last_name {
-      type = string
-      label = t("patient_demographics.last_name")
+    field middle_name: string "Middle Name"
+    field last_name: string "Last Name" {
       validate {
         required
       }
     }
-    field dob {
-      type = date
-      label = t("patient_demographics.dob")
-    }
-    field street {
-      type = string
-      label = t("patient_demographics.street")
-    }
-    field city {
-      type = string
-      label = t("patient_demographics.city")
-    }
-    field state {
-      type = string
-      label = t("patient_demographics.state")
-    }
-    field zip {
-      type = string
-      label = t("patient_demographics.zip")
-    }
-    field phone {
-      type = string
-      label = t("patient_demographics.phone")
-    }
-    field phone_sms {
-      type = string
-      label = t("patient_demographics.phone_sms")
-    }
-    field email {
-      type = string
-      label = t("patient_demographics.email")
-    }
-    field ssn {
-      type = string
-      label = t("patient_demographics.ssn")
+    field dob: date "Date of Birth"
+    field street: string "Street"
+    field city: string "City"
+    field state: string "State"
+    field zip: string "Zip"
+    field phone: string "Phone"
+    field phone_sms: string "Phone (SMS)"
+    field email: string "Email"
+    field ssn: string "Social Security Number" {
       validate {
         required
       }
     }
-    field race {
-      type = string
-      label = t("patient_demographics.race")
-    }
-    field ethnicity {
-      type = string
-      label = t("patient_demographics.ethnicity")
-    }
-    field gender_identity {
-      type = string
-      label = t("patient_demographics.gender_identity")
+    field race: string "Race"
+    field ethnicity: string "Ethnicity"
+    field gender_identity: string "Gender Identity" {
       validate {
         required
       }
     }
-    field sexual_orientation {
-      type = string
-      label = t("patient_demographics.sexual_orientation")
-    }
+    field sexual_orientation: string "Sexual Orientation"
   }
-  repeat emergency_contact {
-    label = t("emergency_contact")
-    field emergency_contact_first_name {
-      type = string
-      label = t("emergency_contact.emergency_contact_first_name")
-    }
-    field emergency_contact_middle_name {
-      type = string
-      label = t("emergency_contact.emergency_contact_middle_name")
-    }
-    field emergency_contact_last_name {
-      type = string
-      label = t("emergency_contact.emergency_contact_last_name")
-    }
-    field emergency_contact_phone {
-      type = string
-      label = t("emergency_contact.emergency_contact_phone")
-    }
+  repeat emergency_contact "Emergency Contact" {
+    field emergency_contact_first_name: string "First Name"
+    field emergency_contact_middle_name: string "Middle Name"
+    field emergency_contact_last_name: string "Last Name"
+    field emergency_contact_phone: string "Phone"
   }
-  repeat allergies {
-    label = t("allergies")
-    field allergy_substance {
-      type = string
-      label = t("allergies.allergy_substance")
-    }
-    field allergy_reaction {
-      type = string
-      label = t("allergies.allergy_reaction")
-    }
-    field allergy_onset {
-      type = datetime
-      label = t("allergies.allergy_onset")
-    }
+  repeat allergies "Allergies" {
+    field allergy_substance: string "Substance"
+    field allergy_reaction: string "Reaction"
+    field allergy_onset: datetime "Onset"
   }
-  repeat medications {
-    label = t("medications")
-    field medication_code {
-      type = string
-      label = t("medications.medication_code")
-    }
-    field medication_note {
-      type = string
-      label = t("medications.medication_note")
-    }
+  repeat medications "Current medications" {
+    field medication_code: string "Medication Name"
+    field medication_note: string "Note"
   }
-  repeat medical_history {
-    label = t("medical_history")
-    field medical_history_problem {
-      type = string
-      label = t("medical_history.medical_history_problem")
-    }
-    field medical_history_clinical_status {
-      type = string
-      label = t("medical_history.medical_history_clinical_status")
-    }
-    field medical_history_onset {
-      type = datetime
-      label = t("medical_history.medical_history_onset")
-    }
+  repeat medical_history "Medical History" {
+    field medical_history_problem: string "Problem"
+    field medical_history_clinical_status: string "Status"
+    field medical_history_onset: datetime "Onset"
   }
-  repeat family_member_history {
-    label = t("family_member_history")
-    field family_member_history_problem {
-      type = string
-      label = t("family_member_history.family_member_history_problem")
-    }
-    field family_member_history_relationship {
-      type = string
-      label = t("family_member_history.family_member_history_relationship")
-    }
-    field family_member_history_deceased {
-      type = boolean
-      label = t("family_member_history.family_member_history_deceased")
-    }
+  repeat family_member_history "Family Member History" {
+    field family_member_history_problem: string "Problem"
+    field family_member_history_relationship: string "Relationship"
+    field family_member_history_deceased: boolean "Deceased"
   }
-  repeat vaccination_history {
-    label = t("vaccination_history")
-    field immunization_vaccine {
-      type = string
-      label = t("vaccination_history.immunization_vaccine")
-    }
-    field immunization_date {
-      type = datetime
-      label = t("vaccination_history.immunization_date")
-    }
+  repeat vaccination_history "Vaccination History" {
+    field immunization_vaccine: string "Vaccine"
+    field immunization_date: datetime "Administration Date"
   }
-  group preferred_pharmacy {
-    label = t("preferred_pharmacy")
-    field preferred_pharmacy_reference {
-      type = string
-      label = t("preferred_pharmacy.preferred_pharmacy_reference")
-    }
+  group preferred_pharmacy "Preferred Pharmacy" {
+    field preferred_pharmacy_reference: string "Pharmacy"
   }
-  repeat coverage_information {
-    label = t("coverage_information")
-    field insurance_provider {
-      type = string
-      label = t("coverage_information.insurance_provider")
+  repeat coverage_information "Coverage Information" {
+    field insurance_provider: string "Insurance Provider" {
       validate {
         required
       }
     }
-    field subscriber_id {
-      type = string
-      label = t("coverage_information.subscriber_id")
+    field subscriber_id: string "Subscriber ID" {
       validate {
         required
       }
     }
-    field relationship_to_subscriber {
-      type = string
-      label = t("coverage_information.relationship_to_subscriber")
+    field relationship_to_subscriber: string "Relationship to Subscriber" {
       validate {
         required
       }
     }
-    group related_person {
-      label = t("coverage_information.related_person")
-      field related_person_first_name {
-        type = string
-        label = t("coverage_information.related_person.related_person_first_name")
-      }
-      field related_person_middle_name {
-        type = string
-        label = t("coverage_information.related_person.related_person_middle_name")
-      }
-      field related_person_last_name {
-        type = string
-        label = t("coverage_information.related_person.related_person_last_name")
-      }
-      field related_person_dob {
-        type = date
-        label = t("coverage_information.related_person.related_person_dob")
-      }
-      field related_person_gender_identity {
-        type = string
-        label = t("coverage_information.related_person.related_person_gender_identity")
-      }
+    group related_person "Subscriber Information" {
+      field related_person_first_name: string "First Name"
+      field related_person_middle_name: string "Middle Name"
+      field related_person_last_name: string "Last Name"
+      field related_person_dob: date "Date of Birth"
+      field related_person_gender_identity: string "Gender Identity"
     }
   }
-  group social_determinants_of_health {
-    label = t("social_determinants_of_health")
-    field housing_status {
-      type = string
-      label = t("social_determinants_of_health.housing_status")
-    }
-    field education_level {
-      type = string
-      label = t("social_determinants_of_health.education_level")
-    }
-    field smoking_status {
-      type = string
-      label = t("social_determinants_of_health.smoking_status")
-    }
-    field veteran_status {
-      type = boolean
-      label = t("social_determinants_of_health.veteran_status")
-    }
-    field pregnancy_status {
-      type = string
-      label = t("social_determinants_of_health.pregnancy_status")
-    }
-    field estimated_delivery_date {
-      type = date
-      label = t("social_determinants_of_health.estimated_delivery_date")
+  group social_determinants_of_health "Social Determinants of Health" {
+    field housing_status: string "Housing Status"
+    field education_level: string "Education Level"
+    field smoking_status: string "Smoking Status"
+    field veteran_status: boolean "Veteran Status"
+    field pregnancy_status: string "Pregnancy Status"
+    field estimated_delivery_date: date "Estimated Delivery Date" {
       when = social_determinants_of_health.pregnancy_status == "77386006"
     }
   }
-  field languages_spoken {
-    type = array(0..100) of string
-    label = t("languages_spoken")
+  field languages_spoken: array(0..100) of string "Languages Spoken"
+  field preferred_language: string "Preferred Language"
+  group consent_for_treatment "Consent for Treatment" {
+    field consent_for_treatment_signature: boolean "I the undersigned patient (or authorized representative, or parent/guardian), consent to and authorize the performance of any treatments, examinations, medical services, surgical or diagnostic procedures, including lab and radiographic studies, as ordered by this office and it’s healthcare providers."
+    field consent_for_treatment_date: date "Date"
   }
-  field preferred_language {
-    type = string
-    label = t("preferred_language")
+  group agreement_to_pay_for_treatment "Agreement to Pay for Treatment" {
+    field agreement_to_pay_for_treatment_help: boolean "I, the responsible party, hereby agree to pay all the charges submitted by this office during the course of treatment for the patient. If the patient has insurance coverage with a managed care organization, with which this office has a contractual agreement, I agree to pay all applicable co‐payments, co‐insurance and deductibles, which arise during the course of treatment for the patient. The responsible party also agrees to pay for treatment rendered to the patient, which is not considered to be a covered service by my insurer and/or a third party insurer or other payor. I understand that Sample Hospital provides charges on a sliding fee; based on family size and household annual income, and that services will not be refused due to inability to pay at the time of the visit."
+    field agreement_to_pay_for_treatment_date: date "Date"
   }
-  group consent_for_treatment {
-    label = t("consent_for_treatment")
-    field consent_for_treatment_signature {
-      type = boolean
-      label = t("consent_for_treatment.consent_for_treatment_signature")
-    }
-    field consent_for_treatment_date {
-      type = date
-      label = t("consent_for_treatment.consent_for_treatment_date")
-    }
-  }
-  group agreement_to_pay_for_treatment {
-    label = t("agreement_to_pay_for_treatment")
-    field agreement_to_pay_for_treatment_help {
-      type = boolean
-      label = t("agreement_to_pay_for_treatment.agreement_to_pay_for_treatment_help")
-    }
-    field agreement_to_pay_for_treatment_date {
-      type = date
-      label = t("agreement_to_pay_for_treatment.agreement_to_pay_for_treatment_date")
-    }
-  }
-  group notice_of_privacy_practices {
-    label = t("notice_of_privacy_practices")
+  group notice_of_privacy_practices "Notice of Privacy Practices" {
     section notice_of_privacy_practices_help {
       label = t("notice_of_privacy_practices.notice_of_privacy_practices_help")
     }
-    field notice_of_privacy_practices_signature {
-      type = boolean
-      label = t("notice_of_privacy_practices.notice_of_privacy_practices_signature")
-    }
-    field notice_of_privacy_practices_date {
-      type = date
-      label = t("notice_of_privacy_practices.notice_of_privacy_practices_date")
-    }
+    field notice_of_privacy_practices_signature: boolean "I acknowledge the above and that I have received a copy of Sample Hospital’s Notice of Privacy Practices."
+    field notice_of_privacy_practices_date: date "Date"
   }
-  group acknowledgement_for_advance_directives {
-    label = t("acknowledgement_for_advance_directives")
+  group acknowledgement_for_advance_directives "Acknowledgement for Advance Directives" {
     section acknowledgement_for_advance_directives_help {
       label = t("acknowledgement_for_advance_directives.acknowledgement_for_advance_directives_help")
     }
-    field acknowledgement_for_advance_directives_signature {
-      type = boolean
-      label = t("acknowledgement_for_advance_directives.acknowledgement_for_advance_directives_signature")
-    }
-    field acknowledgement_for_advance_directives_date {
-      type = date
-      label = t("acknowledgement_for_advance_directives.acknowledgement_for_advance_directives_date")
-    }
+    field acknowledgement_for_advance_directives_signature: boolean "I acknowledge I have received information about Advance Directives."
+    field acknowledgement_for_advance_directives_date: date "Date"
   }
-  group patient_contact_preference {
-    label = t("patient_contact_preference")
-    field patient_contact_preference_email {
-      type = boolean
-      label = t("patient_contact_preference.patient_contact_preference_email")
-    }
-    field patient_contact_preference_call_or_text {
-      type = boolean
-      label = t("patient_contact_preference.patient_contact_preference_call_or_text")
-    }
-    field patient_contact_preference_voice_text_appointment_reminders {
-      type = boolean
-      label = t("patient_contact_preference.patient_contact_preference_voice_text_appointment_reminders")
-    }
-    choice patient_contact_preference_preferred_method_for_phone_reminders {
-      type = enum("sms" = "Text message", "phone" = "Phone call")
-      label = t("patient_contact_preference.patient_contact_preference_preferred_method_for_phone_reminders")
+  group patient_contact_preference "Contact Preferences" {
+    field patient_contact_preference_email: boolean "Ok to send email appointment reminders"
+    field patient_contact_preference_call_or_text: boolean "Ok to call/text"
+    field patient_contact_preference_voice_text_appointment_reminders: boolean "Ok to send voice/text messages"
+    choice patient_contact_preference_preferred_method_for_phone_reminders: enum("sms" = "Text message", "phone" = "Phone call") "Preferred method for phone reminders" {
       render = "radio"
     }
   }

@@ -7,21 +7,12 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form enketo_repeat_relevant_calculate_single version = "1.0", title = "Vital Signs" {
-  text {
-    "yn": "Was blood pressure measured?"
-    "rg.rg_2.row": "This is Repeating Group entry:"
-  }
-  choice yn {
-    type = enum("1" = "Yes")
-    label = t("yn")
-  }
+  choice yn: enum("1" = "Yes") "Was blood pressure measured?"
   group rg {
     when = orDefault(toNumber(yn), 0) == 1
     repeat rg_2 {
       when = orDefault(toNumber(yn), 0) == 1
-      field row {
-        type = integer
-        label = t("rg.rg_2.row")
+      field row: integer "This is Repeating Group entry:" {
         readonly = true
         value = position()
       }

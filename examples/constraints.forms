@@ -5,18 +5,15 @@
 // a field that compares itself with another, and a field with a bound.
 
 form constraints version = "1.0", title = "Choice set, cross-field and vacuity" {
-  field country {
-    type = string
+  field country: string {
     options = ["nl" = "Netherlands", "usa" = "United States"]
   }
-  field confirm_country {
-    type = string
+  field confirm_country: string {
     validate {
       equal = country
     }
   }
-  field age {
-    type = integer
+  field age: integer {
     validate {
       min = 18
     }

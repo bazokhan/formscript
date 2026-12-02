@@ -8,37 +8,28 @@
 
 form pyxform_repeat_date_test version = "1.0", title = "repeat_date_test" {
   text {
-    "generated_note_name_2": "2012-12-12 00:00:00"
     "repeat_test.repeat_test_2.table_list_3": "Q1"
     "repeat_test.repeat_test_2.table_list_4": "Question 2"
-    "generated_note_name_8": "test end"
   }
-  field generated_note_name_2 {
-    type = string
-    label = t("generated_note_name_2")
+  field generated_note_name_2: string "2012-12-12 00:00:00" {
     readonly = true
   }
   group repeat_test {
     repeat repeat_test_2 {
-      field table_list_3 {
-        type = string
+      field table_list_3: string {
         options = ["yes" = "Yes", "no" = "No"]
         label = t("repeat_test.repeat_test_2.table_list_3")
       }
-      field table_list_4 {
-        type = string
+      field table_list_4: string {
         options = ["yes" = "Yes", "no" = "No"]
         label = t("repeat_test.repeat_test_2.table_list_4")
       }
     }
   }
-  field generated_note_name_8 {
-    type = string
-    label = t("generated_note_name_8")
+  field generated_note_name_8: string "test end" {
     readonly = true
   }
-  field repeat_count {
-    type = string
+  field repeat_count: string {
     value = toString(1)
   }
   output {

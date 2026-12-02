@@ -7,83 +7,41 @@
 // modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md
 
 form vellum_cchq_Follow_up_a_pregnancy_referral version = "1.0", title = "safe pregnancy referral" {
-  text {
-    "visited_clinic": "Umeshaenda zahanati tangu nikuambie uende?"
-    "days_before_visit": "Ni siku ngapi zimepita toka alipoenda zahanati?"
-    "go_soon": "Je, ataenda hivi karibuni?"
-    "why_not": "Je, ni kwa nini?"
-    "other_why_not": "Shida nyingine"
-    "when": "Je, ataenda lini?"
-    "other_when": "Jibu lingine"
-    "attendant": "Je, ulimwona nani?"
-    "other_attendant": "Mhudumu wa afya mwingine"
-    "treatment": "Je, ulipata matibabu?"
-    "treatment_type": "Matibabu gani?"
-    "treatment_why_not": "Je, ni kwa nini hakupata matibabu?"
-    "treatment_why_not_other": "Nyingineyo"
-  }
-  choice visited_clinic {
-    type = enum("yes" = "yes", "no" = "no")
-    label = t("visited_clinic")
-  }
-  field days_before_visit {
-    type = integer
-    label = t("days_before_visit")
+  choice visited_clinic: enum(yes, no) "Umeshaenda zahanati tangu nikuambie uende?"
+  field days_before_visit: integer "Ni siku ngapi zimepita toka alipoenda zahanati?" {
     when = visited_clinic == "yes"
   }
-  choice go_soon {
-    type = enum("yes" = "yes", "no" = "no")
-    label = t("go_soon")
+  choice go_soon: enum(yes, no) "Je, ataenda hivi karibuni?" {
     when = visited_clinic == "no"
   }
-  choice why_not {
-    type = enum("feeling_better" = "feeling_better", "skeptical_clinic" = "skeptical_clinic", "busy" = "busy", "transport" = "transport", "other" = "other")
-    label = t("why_not")
+  choice why_not: enum(feeling_better, skeptical_clinic, busy, transport, other) "Je, ni kwa nini?" {
     when = go_soon == "no"
   }
-  field other_why_not {
-    type = string
-    label = t("other_why_not")
+  field other_why_not: string "Shida nyingine" {
     when = why_not == "other"
   }
-  choice when {
-    type = enum("today" = "today", "tomorrow" = "tomorrow", "this_week" = "this_week", "other" = "other")
-    label = t("when")
+  choice when: enum(today, tomorrow, this_week, other) "Je, ataenda lini?" {
     when = go_soon == "yes"
   }
-  field other_when {
-    type = date
-    label = t("other_when")
+  field other_when: date "Jibu lingine" {
     when = when == "other"
   }
-  choice attendant {
-    type = enum("doctor" = "doctor", "nurse" = "nurse", "chw" = "chw", "other" = "other", "no_one" = "no_one", "dont_know" = "dont_know")
-    label = t("attendant")
+  choice attendant: enum(doctor, nurse, chw, other, no_one, dont_know) "Je, ulimwona nani?" {
     when = visited_clinic == "yes"
   }
-  field other_attendant {
-    type = string
-    label = t("other_attendant")
+  field other_attendant: string "Mhudumu wa afya mwingine" {
     when = attendant == "other"
   }
-  choice treatment {
-    type = enum("yes" = "yes", "no" = "no")
-    label = t("treatment")
+  choice treatment: enum(yes, no) "Je, ulipata matibabu?" {
     when = visited_clinic == "yes"
   }
-  field treatment_type {
-    type = string
-    label = t("treatment_type")
+  field treatment_type: string "Matibabu gani?" {
     when = treatment == "yes"
   }
-  choice treatment_why_not {
-    type = enum("no_medicine" = "no_medicine", "too_many_patients" = "too_many_patients", "no_doctor" = "no_doctor", "no_health_workers" = "no_health_workers", "other" = "other")
-    label = t("treatment_why_not")
+  choice treatment_why_not: enum(no_medicine, too_many_patients, no_doctor, no_health_workers, other) "Je, ni kwa nini hakupata matibabu?" {
     when = treatment == "no"
   }
-  field treatment_why_not_other {
-    type = string
-    label = t("treatment_why_not_other")
+  field treatment_why_not_other: string "Nyingineyo" {
     when = treatment_why_not == "other"
   }
   output {
