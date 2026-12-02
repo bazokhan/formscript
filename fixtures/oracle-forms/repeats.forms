@@ -1,0 +1,28 @@
+// title: Aggregates over repeats, and a repeat that does not apply
+// source: written for the specification oracle
+//
+// A repeat with no elements reads as the empty collection, so `sum` is 0,
+// `count` is 0, `any` is false and `all` is true (Spec-6.42). `sum` is strict
+// and `any` and `all` fold three-valued (Spec-6.44). A repeat whose `when` is
+// not true is inapplicable, and is absent from the output (Spec-8.2, Spec-8.3).
+
+form repeats version = "1.0", title = "Aggregates over repeats" {
+  group basket {
+    repeat lines {
+      max = 5
+      field price { type = number }
+    }
+  }
+  field total { type = number  value = sum(row in basket.lines, row.price) }
+  field dear { type = integer  value = count(row in basket.lines, row.price > 10) }
+  field any_big { type = boolean  value = any(row in basket.lines, row.price > 100) }
+  field all_pos { type = boolean  value = all(row in basket.lines, row.price >= 0) }
+
+  output {
+    total: number
+    dear: integer
+    any_big: boolean
+    all_pos: boolean
+    basket.lines: array
+  }
+}

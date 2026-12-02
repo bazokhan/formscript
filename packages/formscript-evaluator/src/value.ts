@@ -69,11 +69,29 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+/**
+ * Strings order by the scalar values of their NFC forms (Spec-5.36).
+ *
+ * JavaScript compares UTF-16 code units, which puts a supplementary character
+ * (a surrogate pair, D800 to DFFF) before U+E000 to U+FFFF; the scalar value
+ * does not.
+ */
+function compareScalars(left: string, right: string): number {
+  const a = Array.from(left.normalize('NFC'));
+  const b = Array.from(right.normalize('NFC'));
+  const length = Math.min(a.length, b.length);
+  for (let index = 0; index < length; index += 1) {
+    const difference = (a[index] as string).codePointAt(0)! - (b[index] as string).codePointAt(0)!;
+    if (difference !== 0) return difference < 0 ? -1 : 1;
+  }
+  return a.length < b.length ? -1 : a.length > b.length ? 1 : 0;
+}
+
 /** Ordered comparison; `null` when the values are not comparable. */
 export function compareValues(left: unknown, right: unknown): number | null {
   if (left instanceof Decimal && right instanceof Decimal) return left.compare(right);
   if (typeof left === 'string' && typeof right === 'string') {
-    return left < right ? -1 : left > right ? 1 : 0;
+    return compareScalars(left, right);
   }
   if (left instanceof Date && right instanceof Date) {
     return left.getTime() < right.getTime() ? -1 : left.getTime() > right.getTime() ? 1 : 0;

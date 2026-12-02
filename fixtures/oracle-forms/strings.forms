@@ -1,0 +1,44 @@
+// title: Text is scalar values in NFC
+// source: written for the specification oracle
+//
+// A string is a sequence of Unicode scalar values, normalised to NFC on entry
+// (Spec-5.34). Length, maxLength and the ordering count and compare scalar
+// values (Spec-5.35, Spec-5.36), so a character outside the Basic Multilingual
+// Plane is one unit, not two. Case mapping is the default full mapping
+// (Spec-5.37), and `matches` finds a match anywhere (Spec-6.40).
+
+form strings version = "1.0", title = "Text is scalar values in NFC" {
+  field s { type = string }
+  field other { type = string }
+  field code {
+    type = string
+    validate { maxLength = 3 }
+  }
+
+  field size { type = integer  value = len(s) }
+  field clusters { type = integer  value = graphemeLen(s) }
+  field is_e_acute { type = boolean  value = s == "é" }
+  field upper_s { type = string  value = upper(s) }
+  field lower_s { type = string  value = lower(s) }
+  field lower_size { type = integer  value = len(lower(s)) }
+  field trimmed { type = string  value = trim(s) }
+  field slug { type = string  value = slugify(s) }
+  field comes_first { type = boolean  value = s < other }
+  field at_start { type = boolean  value = matches(s, "^a") }
+  field anywhere { type = boolean  value = matches(s, "b") }
+
+  output {
+    code: string
+    size: integer
+    clusters: integer
+    is_e_acute: boolean
+    upper_s: string
+    lower_s: string
+    lower_size: integer
+    trimmed: string
+    slug: string
+    comes_first: boolean
+    at_start: boolean
+    anywhere: boolean
+  }
+}

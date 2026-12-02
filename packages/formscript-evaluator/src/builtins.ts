@@ -156,14 +156,32 @@ function dateAdd(date: Date, amount: number, unit: string): Date | null {
   return result;
 }
 
+/**
+ * The whole months or years from one instant to another, truncated toward zero.
+ *
+ * Spec-5.38 counts whole units: `n` units fit when adding `n` of them to `from`,
+ * with the day clamped to the last valid day, does not pass `to`. Subtracting
+ * the calendar fields would count 31 January to 1 March as two months, when
+ * 31 January plus two months is 31 March.
+ */
+function wholeCalendarUnits(from: Date, to: Date, unit: 'y' | 'mo'): number {
+  const direction = to.getTime() >= from.getTime() ? 1 : -1;
+  const months = (to.getUTCFullYear() - from.getUTCFullYear()) * 12 + (to.getUTCMonth() - from.getUTCMonth());
+  let count = Math.trunc(months / (unit === 'y' ? 12 : 1));
+  const fits = (n: number): boolean => {
+    const moved = dateAdd(from, n, unit);
+    return moved !== null && direction * (moved.getTime() - to.getTime()) <= 0;
+  };
+  while (count !== 0 && !fits(count)) count -= direction;
+  while (fits(count + direction)) count += direction;
+  return count;
+}
+
 function dateDiff(from: Date, to: Date, unit: string): number | null {
   switch (unit) {
     case 'y':
-      return to.getUTCFullYear() - from.getUTCFullYear();
     case 'mo':
-      return (
-        (to.getUTCFullYear() - from.getUTCFullYear()) * 12 + (to.getUTCMonth() - from.getUTCMonth())
-      );
+      return wholeCalendarUnits(from, to, unit);
     case 'w':
       return Math.trunc((to.getTime() - from.getTime()) / (7 * DAY));
     case 'd':
@@ -318,7 +336,7 @@ export function builtinsFor(context: BuiltinContext): Record<string, Builtin> {
     /* STRING */
     len: (args) => {
       const text = strictString(args[0]);
-      return text === null ? ERROR : Decimal.fromInt(BigInt(text.length));
+      return text === null ? ERROR : Decimal.fromInt(BigInt(Array.from(text.normalize('NFC')).length));
     },
     graphemeLen: (args) => {
       const text = strictString(args[0]);
@@ -366,17 +384,22 @@ export function builtinsFor(context: BuiltinContext): Record<string, Builtin> {
       const text = strictString(args[0]);
       const start = indexValue(args[1]);
       if (text === null || start === null) return ERROR;
-      if (start < 0 || start > text.length) return ERROR;
-      if (args.length < 3) return text.slice(start);
+      // Spec-5.35: positions and lengths count scalar values of the NFC form.
+      const scalars = Array.from(text.normalize('NFC'));
+      if (start < 0 || start > scalars.length) return ERROR;
+      if (args.length < 3) return scalars.slice(start).join('');
       const length = indexValue(args[2]);
       if (length === null || length < 0) return ERROR;
-      return text.slice(start, start + length);
+      return scalars.slice(start, start + length).join('');
     },
     indexOf: (args) => {
       const text = strictString(args[0]);
       const sub = strictString(args[1]);
       if (text === null || sub === null) return ERROR;
-      return Decimal.fromInt(BigInt(text.indexOf(sub)));
+      const normal = text.normalize('NFC');
+      const at = normal.indexOf(sub.normalize('NFC'));
+      // Spec-5.35: the index counts scalar values, not UTF-16 units.
+      return Decimal.fromInt(BigInt(at < 0 ? -1 : Array.from(normal.slice(0, at)).length));
     },
     split: (args) => {
       const text = strictString(args[0]);

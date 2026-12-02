@@ -1,0 +1,24 @@
+// title: A repeat that is not relevant
+// source: written for the specification oracle
+//
+// A repeat whose `when` is exactly true applies. Otherwise it is inapplicable
+// (Spec-8.2), it has no output entry (Spec-8.3), and it reads as inapplicable
+// (Spec-6.15, Spec-6.43), whatever elements it held.
+
+form repeat_relevance version = "1.0", title = "A repeat that is not relevant" {
+  field show { type = boolean }
+  group box {
+    repeat rows {
+      max = 3
+      when = show
+      field label { type = string }
+    }
+  }
+  field gone { type = boolean  value = box.rows is inapplicable }
+
+  output {
+    show: boolean
+    gone: boolean
+    box.rows: array
+  }
+}

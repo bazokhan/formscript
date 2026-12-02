@@ -1,0 +1,42 @@
+// title: Dates are calendar dates, and months clamp
+// source: written for the specification oracle
+//
+// The calendar is proleptic Gregorian (Spec-5.38). `dateAdd` adds months and
+// years first and clamps the day to the last valid day. `dateDiff` counts whole
+// units and truncates toward zero. `age` counts whole calendar years to the
+// transaction date, and a 29 February birth date reaches its anniversary on
+// 1 March (Spec-5.38, Spec-6.34). The transaction date is fixed by the oracle.
+
+form calendar version = "1.0", title = "Dates are calendar dates, and months clamp" {
+  field d { type = date }
+  field e { type = date }
+  field at { type = datetime }
+
+  field plus_month { type = date  value = dateAdd(d, 1, "mo") }
+  field plus_year { type = date  value = dateAdd(d, 1, "y") }
+  field plus_week { type = date  value = dateAdd(d, 1, "w") }
+  field days_between { type = integer  value = dateDiff(d, e, "d") }
+  field weeks_between { type = integer  value = dateDiff(d, e, "w") }
+  field months_between { type = integer  value = dateDiff(d, e, "mo") }
+  field months_back { type = integer  value = dateDiff(e, d, "mo") }
+  field days_back { type = integer  value = dateDiff(e, d, "d") }
+  field weekday_of { type = integer  value = weekday(d) }
+  field years_old { type = integer  value = age(d) }
+  field utc_day { type = integer  value = day(at) }
+  field utc_weekday { type = integer  value = weekday(at) }
+
+  output {
+    plus_month: date
+    plus_year: date
+    plus_week: date
+    days_between: integer
+    weeks_between: integer
+    months_between: integer
+    months_back: integer
+    days_back: integer
+    weekday_of: integer
+    years_old: integer
+    utc_day: integer
+    utc_weekday: integer
+  }
+}

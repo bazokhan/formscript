@@ -598,7 +598,12 @@ export class Engine {
   private enclosingApplicable(entity: FieldModel | null, index: number): boolean {
     let parent = entity?.parent ?? null;
     while (parent) {
-      const runtime = this.state.get(parent.key, index);
+      // A repeat, and anything outside every repeat, has one state, held at instance 0;
+      // only an entity inside a repeat has one per element (Spec-8.2: every enclosing
+      // entity must be applicable, so a repeat that is not applies to all its elements).
+      const parentIndex =
+        parent.kind === 'repeat' || parent.repeatPath === null || parent.repeatPath.length === 0 ? 0 : index;
+      const runtime = this.state.get(parent.key, parentIndex);
       if (runtime.applicability === 'inapplicable') return false;
       parent = parent.parent;
     }
@@ -768,7 +773,11 @@ export class Engine {
 
   /** The value an expression sees when it reads a field (Spec-5.8). */
   private readValue(entity: FieldModel, index: number): unknown {
-    if (entity.kind === 'repeat') return this.composeRepeat(entity);
+    if (entity.kind === 'repeat') {
+      // Spec-8.3: an inapplicable entity reads as `inapplicable` in every expression.
+      const repeatIndex = entity.repeatPath === null || entity.repeatPath.length === 0 ? 0 : index;
+      return this.isApplicable(entity, repeatIndex) ? this.composeRepeat(entity) : INAPPLICABLE;
+    }
 
     const runtime = this.state.get(entity.key, index);
     if (runtime.applicability === 'inapplicable') return INAPPLICABLE;
@@ -1222,7 +1231,8 @@ export class Engine {
 
     switch (type.name) {
       case 'string':
-        return typeof value === 'string' ? { ok: true, value } : { ok: false };
+        // Spec-5.34: every string that enters the data plane is normalised to NFC.
+        return typeof value === 'string' ? { ok: true, value: value.normalize('NFC') } : { ok: false };
       case 'boolean':
         return typeof value === 'boolean' ? { ok: true, value } : { ok: false };
       case 'number':
@@ -1476,7 +1486,7 @@ function materialiseOptions(value: unknown): ChoiceOption[] {
   const options: ChoiceOption[] = [];
   for (const entry of value) {
     if (typeof entry === 'string') {
-      options.push({ key: entry, label: null });
+      options.push({ key: entry.normalize('NFC'), label: null });
       continue;
     }
     if (typeof entry !== 'object' || entry === null) continue;
@@ -1484,7 +1494,7 @@ function materialiseOptions(value: unknown): ChoiceOption[] {
     const key = record['value'];
     if (typeof key !== 'string') continue;
     const label = record['label'];
-    options.push({ key, label: typeof label === 'string' ? label : null });
+    options.push({ key: key.normalize('NFC'), label: typeof label === 'string' ? label.normalize('NFC') : null });
   }
   return options;
 }

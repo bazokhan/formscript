@@ -112,7 +112,8 @@ export class Evaluator {
   private evaluateLiteral(expression: Extract<Expression, { kind: 'literal' }>): unknown {
     switch (expression.literalKind) {
       case 'string':
-        return expression.value ?? '';
+        // Spec-5.34: a literal enters the data plane in NFC.
+        return (expression.value ?? '').normalize('NFC');
       case 'boolean':
         return expression.raw === 'true';
       case 'null':
@@ -410,8 +411,16 @@ export class Evaluator {
           return source.filter((_, index) => bodies[index] === true);
         case 'count':
           return Decimal.fromInt(BigInt(bodies.filter((body) => body === true).length));
-        case 'any':
-          return result === true;
+        case 'any': {
+          // Spec-6.44: `any` folds the bodies with three-valued `or`, so false or absent is absent.
+          if (result === true) return true;
+          let combined: unknown = false;
+          for (const body of bodies) {
+            const outcome = or(combined, body);
+            combined = valueOfTruth(outcome.truth);
+          }
+          return combined;
+        }
         case 'all': {
           if (result === false) return false;
           let combined: unknown = true;
