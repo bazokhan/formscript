@@ -6,17 +6,13 @@
 // one output document, and the specification says which is which.
 
 form dates version = "1.0", title = "Dates on the wire" {
-  field computed_date {
-    type = date
+  field computed_date: date {
     value = today()
   }
-  field computed_datetime {
-    type = datetime
+  field computed_datetime: datetime {
     value = now()
   }
-  field entered_date {
-    type = date
-  }
+  field entered_date: date
   output {
     computed_date: date
     computed_datetime: datetime

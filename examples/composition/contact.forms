@@ -16,8 +16,7 @@ form contact version = "1.0", title = "Contact preferences" {
     label = t("contact.page")
     include "./modules/address.forms"
 
-    field email {
-      type  = string
+    field email: string {
       label = t("contact.email")
       validate { required; pattern = "^[^@]+@[^@]+$" }
     }

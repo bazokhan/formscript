@@ -14,8 +14,7 @@ form sources version = "1.0", title = "A choice set that comes from a source" {
     type  = array of object { value: string, label: string }
   }
 
-  field country {
-    type = string
+  field country: string {
     label = "Country"
     optionsFrom = countries
   }

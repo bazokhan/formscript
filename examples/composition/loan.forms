@@ -73,46 +73,40 @@ form loan_application version = "1.0", title = "Loan application" {
   page "loan" {
     label = t("loan.page")
 
-    field amount {
-      type    = number(500..250_000)
+    field amount: number(500..250_000) {
       unit    = "GBP"
       label   = t("loan.amount")
       default = 10000
       validate { required; min = 500; max = 250_000 }
     }
 
-    field term {
-      type    = integer(1..40)
+    field term: integer(1..40) {
       unit    = "months"
       label   = t("loan.term")
       default = 24
       validate { required; min = 1; max = 40 }
     }
 
-    field rate {
-      type  = number(0..60)
+    field rate: number(0..60) {
       unit  = "%"
       label = t("loan.rate")
       value = rate_card.annual_rate
     }
 
-    field monthly_payment {
-      type  = number
+    field monthly_payment: number {
       unit  = "GBP"
       label = t("loan.monthly")
       value = rate is known ? pmt(rate / 100 / 12, term, amount) : null
     }
 
-    field affordable {
-      type  = boolean
+    field affordable: boolean {
       label = t("loan.affordable")
       value = monthly_payment is known and annual_income is known
              ? monthly_payment * 12 <= annual_income * 0.35
              : null
     }
 
-    field guarantor_required {
-      type  = boolean
+    field guarantor_required: boolean {
       label = t("loan.guarantor_needed")
       value = annual_income is known ? annual_income < 25_000 : null
     }
@@ -123,36 +117,30 @@ form loan_application version = "1.0", title = "Loan application" {
       label = t("loan.previous")
       min   = 0
       max   = 10
-      field lender {
-        type  = string
+      field lender: string {
         label = t("loan.lender")
         validate { required }
       }
-      field balance {
-        type  = number(0..1_000_000)
+      field balance: number(0..1_000_000) {
         label = t("loan.balance")
         validate { required; min = 0 }
       }
-      field overdue {
-        type  = boolean
+      field overdue: boolean {
         label = t("loan.overdue")
       }
     }
 
-    field total_existing_debt {
-      type  = number
+    field total_existing_debt: number {
       label = t("loan.total_debt")
       value = sum(item in previous_loans, item.balance)
     }
 
-    field max_advance {
-      type  = number
+    field max_advance: number {
       label = t("loan.max_advance")
       value = (annual_income * 0.35) - total_existing_debt
     }
 
-    field within_limit {
-      type  = boolean
+    field within_limit: boolean {
       label = t("loan.within_limit")
       value = max_advance is known and amount is known
              ? amount <= max_advance
@@ -163,14 +151,12 @@ form loan_application version = "1.0", title = "Loan application" {
   page "review" {
     label = t("review.page")
 
-    field consent_terms {
-      type  = boolean
+    field consent_terms: boolean {
       label = t("review.terms")
       validate { accepted }
     }
 
-    field consent_contact {
-      type  = boolean
+    field consent_contact: boolean {
       label = t("review.contact")
       validate { accepted }
     }

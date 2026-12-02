@@ -143,7 +143,12 @@ function absorb(
   for (const statement of block.body.statements) {
     if (statement.kind === 'type-attribute' && stage === 'type') {
       const match = lineOf(lines, statement.span).match(TYPE_LINE);
-      if (!match) break;
+      // A type that continues on the next line leaves its brackets unbalanced.
+      const balanced = (text: string): boolean => {
+        const count = (char: string): number => text.split(char).length - 1;
+        return count('(') === count(')') && count('{') === count('}');
+      };
+      if (!match || !balanced(match[1]!)) break;
       typeText = compactEnum(statement.type, match[1]!);
       absorbedLines.push(statement.span.start.line);
       stage = 'flags';
