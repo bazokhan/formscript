@@ -2,7 +2,7 @@
 // description: A group contributes an object to the output document, a payment is computed from a rate, and a guarantor is asked for only when it is needed.
 // tags: Groups, Calculated values
 
-form loan_application version = "1.0" {
+form loan_application version = "1.1" {
   text {
     "applicant.first": "First name"
     "applicant.last": "Last name"
@@ -13,13 +13,11 @@ form loan_application version = "1.0" {
   }
 
   group applicant {
-    field first_name: string {
+    field first_name: string required {
       label = t("applicant.first")
-      required = true
     }
-    field last_name: string {
+    field last_name: string required {
       label = t("applicant.last")
-      required = true
     }
     field annual_income: number {
       label = t("applicant.income")
@@ -47,16 +45,5 @@ form loan_application version = "1.0" {
       when = applicant.annual_income > 10000
       validate { accepted }
     }
-  }
-
-  output {
-    applicant.first_name: string
-    applicant.last_name: string
-    applicant.annual_income: number
-    applicant.loan_amount: number
-    applicant.term: integer
-    applicant.monthly: number
-    guarantor.guarantor_name: string
-    guarantor.guarantor_consent: boolean
   }
 }

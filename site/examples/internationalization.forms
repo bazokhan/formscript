@@ -2,7 +2,7 @@
 // description: Text lives in a text block, never inline; a locale entry overrides the default, and `t` resolves it.
 // tags: Locale, Text
 
-form international version = "1.0" {
+form international version = "1.1" {
   text {
     "form.title": "Registration"
     "field.name": { "default": "Full name", "ar": "الاسم الكامل", "fr": "Nom complet" }
@@ -27,11 +27,5 @@ form international version = "1.0" {
       accepted
       custom = accept_terms ? true : t("errors.required")
     }
-  }
-
-  output {
-    name: string
-    country: string
-    accept_terms: boolean
   }
 }
