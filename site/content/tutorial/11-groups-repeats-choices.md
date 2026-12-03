@@ -64,13 +64,14 @@ field labels { type = array of string value = map($this in dependants, $this.nam
 ## `choice` — one question, several answers
 
 ```forms
-form applicant version = "1.0" {
-  choice employment {
-    label = "Employment status"
-    type = enum("employed" = "Employed", "self" = "Self-employed", "other" = "Other")
-  }
+form applicant version = "1.1" {
+  choice employment: enum(employed, self, "other" = "Other") "Employment status"
 }
 ```
+
+A choice takes the same header as a field: the type after the colon, the flag
+words, then the label. `employed` and `self` are compact options, each its own
+key and label.
 
 A choice is a field whose type is an `enum`, and it is rendered as a set of
 options rather than as a text box.
@@ -118,7 +119,14 @@ form applicant version = "1.0" {
 ```
 
 A page is a section that the renderer may show one at a time. It introduces
-no scope and no data level either.
+no scope and no data level either. On a `page` the name is the first string in
+the header and the label is the second:
+
+```forms-fragment
+page "review" "Review" {
+  field notes: string
+}
+```
 
 ## Putting them together
 

@@ -25,6 +25,27 @@ blocks, `import` and `include` directives. The version is mandatory:
 `version = "1.0"` declares the target, and a runtime that does not implement
 that MAJOR version rejects the document with `E-VER-01` rather than guessing.
 
+## Shorthand
+
+```forms
+form loan_application version = "1.1" {
+  group applicant "Applicant" {
+    field annual_income: number required "Annual income"
+  }
+  field term: integer "Term in months" {
+    value = 60
+  }
+}
+```
+
+The type after the colon, the flag words (`required`, `hidden`, `readonly`,
+`overridable`, `inline`) and the label in the header are the §4.17 shorthands,
+and so are bare enum options such as `enum(red, green)` and the output document
+a form with no `output` block derives from its own declarations. Each expands
+during parsing to the long form, which stays legal and unchanged.
+[Shorthand forms](/guide/shorthand/) has the grammar, the long-to-short table
+and the errors.
+
 ## Fields and types
 
 ```forms

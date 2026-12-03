@@ -66,6 +66,23 @@ digits — and the arithmetic on it is exact to the end of those digits, so the
 payment of £25,000 over sixty months at 5% a year is all thirty-four of them
 and not "£471.78". Rounding it is the consumer's decision, not the form's.
 
+## When you do not write one
+
+A form that declares no `output` block submits **everything**: every field,
+choice and repeat it declares, in declaration order, each at its own data path
+and with its declared type.
+
+```forms
+form applicant version = "1.1" {
+  field full_name: string "Full name"
+  field age: integer "Age"
+}
+```
+
+That form's output document has `full_name` and `age`, and nothing in the
+document had to say so. The block is worth writing when the form should submit
+**less** than it asks, or submit it under another name.
+
 ## Four ways a field can be missing
 
 This is the part that matters most in practice.

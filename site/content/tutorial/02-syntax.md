@@ -21,7 +21,8 @@ A document has exactly one `form` block, and it declares the version of the
 language it is written in. The version is not decoration: a runtime that does
 not implement that MAJOR version rejects the document with `E-VER-01` rather
 than guessing what you meant. `"1.0"` is the version this specification
-describes.
+describes. `"1.1"` adds the shorthand layer shown below, and the reference
+runtime implements both.
 
 ## Blocks
 
@@ -75,6 +76,41 @@ field address { type = string; label = "Street" }
 ```
 
 The examples on this site use the first style, because it reads better.
+
+## The short spelling
+
+A field's type, a flag such as `required`, and a label whose key is the field's
+own path are the three things nearly every field says, and the header of the
+block can say all three:
+
+```forms
+form hello version = "1.1" {
+  field name: string required "Your name"
+}
+```
+
+That is the same document as
+
+```forms
+form hello version = "1.0" {
+  field name {
+    type = string
+    label = t("name")
+    required = true
+  }
+
+  text {
+    "name": "Your name"
+  }
+}
+```
+
+The type after the colon, the bare flag word and the string are all shorthand.
+They expand while the document is parsed, so nothing later in the pipeline can
+tell which spelling was written: the two documents above analyse, evaluate and
+produce exactly the same output. The rest of this tutorial writes the short
+spelling first, and shows the long form where the two differ.
+[Shorthand forms](/guide/shorthand/) is the whole layer on one page.
 
 ## Names
 
