@@ -126,7 +126,7 @@ same name in one block are `E-CONFLICT-08`.
 
 A string literal in the header is the entity's **visible label**, and it
 expands to two things: a `text` entry whose key is the entity's own data path,
-and a `label = t("<key>")` attribute.
+and a `label` attribute that reads that key through `t()`.
 
 ```forms
 form applicant version = "1.1" {
@@ -289,3 +289,7 @@ The shorthands are language version **1.1**, specification revision 28. A
 document that uses any of them should declare `version = "1.1"`. A runtime that
 implements only version 1.0 rejects such a document with a syntax error rather
 than guessing, because the tokens do not fit the 1.0 grammar.
+
+The [examples page](/guide/examples/) has a document written entirely this way,
+`shorthand.forms`, which uses all five shorthands and declares no `output`
+block at all.
