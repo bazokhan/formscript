@@ -1,0 +1,32 @@
+// title: The shorthand layer
+// description: The five shorthands in one document — the type in the header, flag words, an inline label, bare enum options, and an output document nothing had to write down.
+// tags: Shorthand, Header, Derived output
+
+form expense_claim version = "1.1" {
+  section claimant "Claimant" {
+    field full_name: string required "Full name"
+    field staff_number: string readonly "Staff number"
+  }
+
+  section claim "The claim" {
+    group receipt "Receipt" {
+      field merchant: string required "Merchant"
+      field amount: number required "Amount" {
+        validate { min = 0 }
+      }
+      field spent_on: date required "Date of purchase"
+    }
+
+    choice category: enum(travel, meals, equipment, "other" = "Other (specify)") "Category" {
+      when = receipt.amount > 0
+    }
+
+    field note: string "Note" {
+      when = category == "other"
+    }
+  }
+
+  field total: number "Total" {
+    value = receipt.amount
+  }
+}
