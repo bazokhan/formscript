@@ -2,7 +2,7 @@
 // description: required, accepted, min, max, minLength, maxLength, pattern, email, phone, url, unique, in, notIn, multipleOf, equal, notEqual, cross and custom — one field each.
 // tags: Validation
 
-form constraints version = "1.0" {
+form constraints version = "1.1" {
   text {
     "f.age": "Age"
     "f.name": "Full name"
@@ -88,20 +88,5 @@ form constraints version = "1.0" {
       accepted
       custom = agree ? true : t("errors.agree")
     }
-  }
-
-  output {
-    age: integer
-    name: string
-    reference: string
-    email: string
-    phone: string
-    url: string
-    code: string
-    country: string
-    quantity: integer
-    confirm: string
-    other: string
-    agree: boolean
   }
 }
