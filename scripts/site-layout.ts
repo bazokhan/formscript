@@ -51,6 +51,7 @@ const DOCS_SIDEBAR: readonly { readonly title: string; readonly items: readonly 
       { href: '/guide/tutorial/', label: 'The tutorial' },
       { href: '/guide/getting-started/', label: 'Getting started' },
       { href: '/guide/language/', label: 'The language' },
+      { href: '/guide/shorthand/', label: 'Shorthand forms' },
       { href: '/guide/examples/', label: 'Examples' },
       { href: '/playground/', label: 'Playground' },
     ],

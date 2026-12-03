@@ -52,6 +52,26 @@ field amount {
 `W-TEXT-01` — because it is a habit worth breaking early. A label written
 inline cannot be translated without rewriting the document.
 
+## The label in the header
+
+A label can also be written in the header of the block, and it is still text in
+the catalogue rather than text in the logic:
+
+```forms
+form loan version = "1.1" {
+  field amount: number "Loan amount"
+}
+```
+
+That expands to a `text` entry keyed by the field's own data path (`amount`)
+and to `label = t("amount")`, so it translates the way any other key does. To
+translate it, write the entry yourself with both locales and take the string
+out of the header: a form that translates a label writes the `text` entry
+instead of the inline label.
+
+This is not the same as `label = "Loan amount"` written in the body, which puts
+text in the logic and earns `W-TEXT-01`.
+
 ## Where else text appears
 
 Three more places, all of them the same idea:

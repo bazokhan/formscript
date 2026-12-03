@@ -14,14 +14,9 @@ the [playground](/playground/) runs the real implementation in your browser.
 A form is a `form` block with a version. Inside it are fields.
 
 ```forms
-form hello version = "1.0" {
-  field name {
-    type = string
-    label = "Your name"
-    required = true
-  }
-  field greeting {
-    type = string
+form hello version = "1.1" {
+  field name: string required "Your name"
+  field greeting: string {
     value = "Hello, " + name
   }
   output {
@@ -42,7 +37,9 @@ whenever `name` changes. The engine's dependency graph is built from the
 expression, not declared by hand.
 
 **`required` is a constraint, not a type.** It says the field must hold a
-value; it does not say what that value is.
+value; it does not say what that value is. Here it is in the header, which is
+the short spelling of `required = true` in the body;
+[Shorthand forms](/guide/shorthand/) is the whole layer.
 
 ## Running it locally
 

@@ -11,19 +11,24 @@ the type decides what the runtime will accept, what it will refuse, and what
 happens when the answer is not there.
 
 ```forms
-form applicant version = "1.0" {
-  field name      { type = string }
-  field age       { type = integer }
-  field income    { type = number }
-  field active    { type = boolean }
-  field start     { type = date }
-  field signed_at { type = datetime }
-  field term      { type = duration }
-  field status    { type = enum("employed" = "Employed", "self" = "Self-employed") }
-  field tags      { type = array of string }
-  field address   { type = object { street: string, city: string } }
+form applicant version = "1.1" {
+  field name: string
+  field age: integer
+  field income: number
+  field active: boolean
+  field start: date
+  field signed_at: datetime
+  field term: duration
+  field status: enum("employed" = "Employed", "self" = "Self-employed")
+  field tags: array of string
+  field address: object { street: string, city: string }
 }
 ```
+
+`field age: integer` is the short spelling of `field age { type = integer }`:
+the type moves into the header, between the name and the body. That is the
+spelling this tutorial uses from here on; the long form is still a legal
+document, and [Shorthand forms](/guide/shorthand/) has both.
 
 ## The types
 
@@ -101,10 +106,14 @@ them apart is what lets a form be translated without touching its data.
 If an option has no label of its own, the key is the label:
 
 ```forms
-form applicant version = "1.0" {
-  field status { type = enum("employed", "self") }
+form applicant version = "1.1" {
+  field status: enum(employed, self)
 }
 ```
+
+A bare identifier is both the key and the label, so `employed` is `"employed" =
+"employed"`. The two forms mix in one list: `enum(employed, self, "other" =
+"Other (specify)")`.
 
 ## Arrays and objects
 

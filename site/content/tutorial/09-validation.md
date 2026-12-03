@@ -64,6 +64,20 @@ form applicant version = "1.0" {
 }
 ```
 
+`required` is also a property, so it can be written in the header of the block
+alongside the type and the label, which is where the flag words live:
+
+```forms
+form applicant version = "1.1" {
+  field age: integer required "Age" {
+    validate { min = 18; max = 120 }
+  }
+}
+```
+
+The header says the field is required; the body says what a valid answer looks
+like. The two are different questions, and the runtime keeps them apart.
+
 ## `required` is not "must be true"
 
 This is worth being careful with. A boolean field that has never been ticked
