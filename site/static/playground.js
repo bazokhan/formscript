@@ -4,7 +4,7 @@ import { analyze } from '@formscript/analyzer';
 import { Engine } from '@formscript/engine';
 import { renderForm } from '@formscript/render-dom';
 
-const DEFAULT_SOURCE = `form loan_application version = "1.0" {
+const DEFAULT_SOURCE = `form loan_application version = "1.1" {
   group applicant {
     field first_name: string required "First name"
     field annual_income: number "Annual income" {
