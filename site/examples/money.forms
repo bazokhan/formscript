@@ -2,7 +2,7 @@
 // description: Numbers are decimal128, not binary floating point; the canonical decimal form is what reaches the wire.
 // tags: Arithmetic, Money
 
-form invoice version = "1.0" {
+form invoice version = "1.1" {
   text {
     "i.unit": "Unit price"
     "i.quantity": "Quantity"

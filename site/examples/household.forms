@@ -2,7 +2,7 @@
 // description: A group contributes an object to the output document, a repeat is bounded by `max`, and a section adds no data level at all.
 // tags: Repeats, Groups
 
-form household version = "1.0" {
+form household version = "1.1" {
   text {
     "h.address": "Address"
     "h.street": "Street"
@@ -19,34 +19,41 @@ form household version = "1.0" {
     label = t("h.address")
 
     group address {
-      field street { type = string, label = t("h.street") }
-      field city   { type = string, label = t("h.city") }
+      field street: string {
+      label = t("h.street")
+    }
+      field city: string {
+      label = t("h.city")
+    }
     }
 
     repeat dependants {
       max = 5
       label = t("h.dependants")
 
-      field name { type = string, label = t("h.name") }
-      field age  { type = integer, label = t("h.age") }
-      field is_student { type = boolean, label = t("h.student") }
+      field name: string {
+      label = t("h.name")
+    }
+      field age: integer {
+      label = t("h.age")
+    }
+      field is_student: boolean {
+      label = t("h.student")
+    }
     }
   }
 
-  choice employment {
+  choice employment: enum(
+    "employed" = "Employed",
+    "self" = "Self-employed",
+    "unemployed" = "Unemployed",
+    "retired" = "Retired"
+  ) inline {
     label = t("h.employment")
-    inline = true
-    type = enum(
-      "employed" = "Employed",
-      "self" = "Self-employed",
-      "unemployed" = "Unemployed",
-      "retired" = "Retired"
-    )
   }
 
-  choice housing {
+  choice housing: enum("own" = "Own", "rent" = "Rent", "other" = "Other") {
     label = t("h.housing")
-    type = enum("own" = "Own", "rent" = "Rent", "other" = "Other")
   }
 
   output {

@@ -2,7 +2,7 @@
 // description: map, filter, sum, any, all and reduce over a repeat, with the bound identifier scoped to the body.
 // tags: Expressions, Repeats
 
-form portfolio version = "1.0" {
+form portfolio version = "1.1" {
   text {
     "p.ticker": "Ticker"
     "p.quantity": "Quantity"
@@ -18,10 +18,19 @@ form portfolio version = "1.0" {
 
   repeat holdings {
     max = 20
-    field ticker { type = string, label = t("p.ticker") }
-    field quantity { type = integer, label = t("p.quantity") }
-    field price { type = number, label = t("p.price") }
-    field value { type = number, label = t("p.value"), value = quantity * price }
+    field ticker: string {
+    label = t("p.ticker")
+  }
+    field quantity: integer {
+    label = t("p.quantity")
+  }
+    field price: number {
+    label = t("p.price")
+  }
+    field value: number {
+    label = t("p.value")
+    value = quantity * price
+  }
   }
 
   field total: number {
