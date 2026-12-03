@@ -2,7 +2,7 @@
 // description: A `when` guard makes an entity applicable; an inapplicable entity is absent from the output document, not null.
 // tags: Logic, Applicability
 
-form checkout version = "1.0" {
+form checkout version = "1.1" {
   text {
     "c.delivery": "Delivery"
     "c.address": "Delivery address"
@@ -41,14 +41,5 @@ form checkout version = "1.0" {
   field gift_message: string {
     label = t("c.gift")
     when = delivery != "collect" and delivery != "express"
-  }
-
-  output {
-    delivery: enum("standard", "express", "collect")
-    address_line: string
-    postcode: string
-    collection_point: string
-    express_note: string
-    gift_message: string
   }
 }
