@@ -40,6 +40,9 @@ FROM nginx:1.27-alpine AS runtime
 
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/site/dist /usr/share/nginx/html
+# The deployed commit, written at container start from the deployment's own environment.
+COPY docker-entrypoint.sh /docker-entrypoint.d/40-commit-stamp.sh
+RUN chmod +x /docker-entrypoint.d/40-commit-stamp.sh
 
 EXPOSE 80
 
