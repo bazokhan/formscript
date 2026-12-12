@@ -69,6 +69,20 @@ export interface TraceStep {
   readonly value: unknown;
 }
 
+/** One node and the nodes it reads, as the graph declares them. */
+export interface TraceEdge {
+  readonly node: string;
+  readonly reads: readonly string[];
+}
+
+/** What a transaction is about to do, reported before it does it. */
+export interface TracePlan {
+  /** The nodes the transaction will evaluate, in the order it will evaluate them. */
+  readonly order: readonly string[];
+  /** Every edge the plan can read, from the graph. */
+  readonly edges: readonly TraceEdge[];
+}
+
 export interface EngineOptions {
   /** The `$env` values (Spec-5.41). */
   readonly environment?: Readonly<Record<string, unknown>>;
@@ -95,6 +109,15 @@ export interface EngineOptions {
    * it, and a host that does not ask pays one `undefined` check per node.
    */
   readonly trace?: (step: TraceStep) => void;
+  /**
+   * A sink for the plan the transaction is about to follow: the order the engine
+   * will evaluate, and the dependency edges it will read along the way.
+   *
+   * Reported before the steps, so a checker can be handed the plan and the trace
+   * as two separate accounts of the same transaction instead of deriving one from
+   * the other.
+   */
+  readonly tracePlan?: (plan: TracePlan) => void;
   /** Record a transaction journal. Off unless the host asks for it. */
   readonly journal?: boolean;
 }
@@ -488,6 +511,15 @@ export class Engine {
     // Step 3 and 4: the dirty closure and the topological order.
     const dirty = this.graph.dirtyFrom([...changed, FORM_VALID_NODE_ID]);
     const order = this.graph.topologicalOrder(dirty);
+
+    if (this.options.tracePlan) {
+      const edges: TraceEdge[] = [];
+      for (const nodeId of order) {
+        const reads = this.graph.reads.get(nodeId);
+        if (reads) edges.push({ node: nodeId, reads: [...reads] });
+      }
+      this.options.tracePlan({ order: [...order], edges });
+    }
 
     // Step 5: a single evaluation pass (Spec-9.7).
     for (const nodeId of order) {

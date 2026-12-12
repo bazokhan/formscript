@@ -17,6 +17,8 @@ export type {
   FormSnapshot,
   RepeatMutation,
   SnapshotField,
+  TraceEdge,
+  TracePlan,
   TraceRead,
   TraceStep,
   TransactionResult,
