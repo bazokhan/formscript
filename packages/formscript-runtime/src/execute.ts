@@ -39,6 +39,36 @@ export interface ActionExecutionOptions {
   readonly precondition?: string;
   /** The header the version travels in. Defaults to `If-Match`. */
   readonly preconditionHeader?: string;
+  /**
+   * Whether the form is submittable, as the engine judged it (Spec-10.13).
+   * `false` refuses the submission before anything is built or sent. Absent
+   * means the host did not ask the runtime to check.
+   */
+  readonly submittable?: boolean;
+  /**
+   * Send the submission even though the form is not submittable. Only for a
+   * host that has a reason of its own, such as saving an incomplete draft; it
+   * is never the default, because the default has to be the safe one.
+   */
+  readonly allowUnsubmittable?: boolean;
+}
+
+/**
+ * The diagnostic that stops a submission the form does not allow, or `null`
+ * when the submission may go (Spec-10.13).
+ *
+ * One function so the action path and the queue refuse the same way, with the
+ * same words, instead of each inventing its own check.
+ */
+export function submittableRefusal(
+  actionName: string,
+  submittable: boolean | undefined,
+  allowUnsubmittable: boolean | undefined,
+): Diagnostic | null {
+  if (submittable !== false || allowUnsubmittable === true) return null;
+  return diagnostic('E-IO-02', {
+    message: `the form is not submittable, so the action '${actionName}' was not sent`,
+  });
 }
 
 /**
@@ -107,6 +137,11 @@ export async function executeAction(
   action: ActionDeclaration,
   options: ActionExecutionOptions,
 ): Promise<ActionExecution> {
+  const refusal = submittableRefusal(action.name, options.submittable, options.allowUnsubmittable);
+  if (refusal !== null) {
+    return { status: 'error', attempts: 0, conflict: false, diagnostics: [refusal] };
+  }
+
   const identity = options.submissionId ?? nextSubmissionId(options.clock);
   const built = buildActionRequest(action, {
     params: options.params,

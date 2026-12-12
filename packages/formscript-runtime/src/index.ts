@@ -75,7 +75,13 @@ export {
 } from './transport.js';
 export type { Clock, Transport, TransportRequest, TransportResponse } from './transport.js';
 
-export { canRetry, executeAction, retryDelayMs, RETRY_BASE_DELAY_MS } from './execute.js';
+export {
+  canRetry,
+  executeAction,
+  retryDelayMs,
+  RETRY_BASE_DELAY_MS,
+  submittableRefusal,
+} from './execute.js';
 export type { ActionExecution, ActionExecutionOptions } from './execute.js';
 
 export { fieldReadAfterSource, SourceResolver } from './source.js';
