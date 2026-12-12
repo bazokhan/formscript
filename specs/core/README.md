@@ -12,6 +12,7 @@ anything.
 | `Order.dfy` | a document as an explicit dependency set per node, an order as any sequence of nodes, and the exchange argument (Spec-9.2) | that a node reads only its dependencies, that two writes at different positions commute, that an evaluation reads the order only from where it is, and that **swapping two adjacent nodes that do not depend on each other leaves every value unchanged** |
 | `Connectivity.dfy` | an evaluation split into a prefix and the rest, the exchange argument lifted from a position to the whole evaluation, and the walk that moves one node to the front | that evaluating a prefix and then carrying on is evaluating the order in one go, that an evaluation reads only the order's own prefix, that **a swap of two independent neighbours changes the whole evaluation**, and that **walking a node that nothing before it depends on, and that depends on nothing before it, to the front changes nothing either** (`BubbleIsInvisible`) |
 | `LinearExtension.dfy` | the connectivity of linear extensions, and with it Spec-9.2 | any two orders that respect the dependencies evaluate to the same state, by induction on the nodes in play; a listing stays a listing and stays dependency-respecting through a swap and through a walk; evaluating from a position is evaluating the tail |
+| `Trace.dfy` | checking an engine's trace against this model | an accepted trace reads, at every step, exactly the values its dependencies held at that moment, computed by the checker from the writes rather than taken on the engine's word; an accepted trace covers the order it claims; a step cannot claim to have read something it does not depend on |
 | `Topological.dfy` | what "this order respects the dependencies" means, and the facts the order-independence induction needs from it | that the direction is the true one, pinned by an example that must hold and one that must fail; that the first node of such an order depends on nothing still in play; that every node of a listing of a set is in that set |
 | `Validity.dfy` | the validity derivation of Spec-10.13 with the `strict` adjustment of Spec-10.14 and the `$form.valid` rule of Spec-10.17 | that warnings never block a submission, that a passing constraint cannot break one, that a failing `error` constraint always does, that `strict` only makes submission harder, that a pending field blocks a strict form and only a strict form, that `$form.valid` is unmoved by `strict`, and the fixpoint claim: re-judging a form reaches the same judgement because judging does not change the form |
 
@@ -63,3 +64,21 @@ orders agree", and `specs/core` must not be read as covering Spec-9.2 whole.
 
 The honest sentence today: *the three-valued logic and the absence-propagation
 rule are machine-checked, with no unproved assumption; the engine is not.*
+
+### What the trace checker can and cannot catch
+
+`Trace.dfy` is the link between this model and the implementations. An engine
+reports, per step, the node it evaluated, the values it read and the value it
+wrote; the checker accepts the trace only if the steps follow the order and every
+read is the value that dependency held at that moment.
+
+It catches a step taken out of dependency order, a read of a node that is not a
+dependency, a stale read, a skipped step, a repeated step and a write recorded
+against the wrong node.
+
+It cannot catch a wrong **value**. Whether the written value is the right
+function of the reads is the engine's own logic, and this model has no way to
+compute it: `doc.updates` is an arbitrary function here. That part is covered by
+the corpus oracle and by the cross-engine comparison, and no amount of trace
+checking turns it into a proof. Trace checking validates the implementations; it
+does not verify them.
