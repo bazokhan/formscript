@@ -17,6 +17,8 @@ export type {
   FormSnapshot,
   RepeatMutation,
   SnapshotField,
+  TraceRead,
+  TraceStep,
   TransactionResult,
 } from './engine.js';
 

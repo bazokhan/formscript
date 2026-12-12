@@ -44,6 +44,31 @@ import { RuntimeState, type FieldRuntime } from './state.js';
 import type { ActionStatus, SourceStatus } from './status.js';
 import { resolveReference, type Scope } from '@formscript/scope';
 
+/** One value a node read, with the node it came from. */
+export interface TraceRead {
+  readonly node: string;
+  readonly value: unknown;
+}
+
+/**
+ * One step of the evaluation trace: the node the engine evaluated, the values it
+ * read, and the value it wrote.
+ *
+ * The trace is what the verified checker in `specs/core/Trace.dfy` reads. It is
+ * reported, not checked, here: the engine has no opinion on whether the step is
+ * honest, and a host that wants to know runs the trace through the checker.
+ */
+export interface TraceStep {
+  /** The dependency-graph node (Spec-9.9). */
+  readonly node: string;
+  /** Which instance of the node's entity, 0 for a node outside a repeat. */
+  readonly index: number;
+  /** The values it read, as they stood when it was evaluated. */
+  readonly reads: readonly TraceRead[];
+  /** The value the form carries for it now. */
+  readonly value: unknown;
+}
+
 export interface EngineOptions {
   /** The `$env` values (Spec-5.41). */
   readonly environment?: Readonly<Record<string, unknown>>;
@@ -64,6 +89,12 @@ export interface EngineOptions {
    * The engine never invents an actor: a host that names none gets `null`.
    */
   readonly actor?: () => string | null;
+  /**
+   * A sink for the evaluation trace: one step per node instance per transaction,
+   * saying what the engine read and what it wrote. Off unless the host asks for
+   * it, and a host that does not ask pays one `undefined` check per node.
+   */
+  readonly trace?: (step: TraceStep) => void;
   /** Record a transaction journal. Off unless the host asks for it. */
   readonly journal?: boolean;
 }
@@ -621,8 +652,43 @@ export class Engine {
       const context = this.contextFor(entity, index, timestamp);
       const failure = this.evaluateNodeInstance(node, entity, index, context);
       if (failure) return failure;
+      if (this.options.trace) this.options.trace(this.traceStep(node, index));
     }
     return null;
+  }
+
+  /**
+   * What the node read and what it now holds, for the trace sink.
+   *
+   * A node's reads are the graph's own dependency edges, so the trace cannot
+   * disagree with the order the engine evaluated in: it is the same edge set.
+   */
+  private traceStep(node: GraphNode, index: number): TraceStep {
+    const reads = (this.graph.reads.get(node.id) ?? []).map((id) => ({
+      node: id,
+      value: this.traceValue(id, index),
+    }));
+    return { node: node.id, index, reads, value: this.traceValue(node.id, index) };
+  }
+
+  private traceValue(nodeId: string, index: number): unknown {
+    const node = this.graph.nodeById.get(nodeId);
+    if (!node) return null;
+    const entity = this.model.byKey.get(node.key) ?? null;
+    if (!entity) return null;
+    const runtime = this.state.get(entity.key, Math.min(index, this.instanceCount(entity) - 1));
+    switch (node.kind) {
+      case 'applicability':
+        return runtime.applicability === 'applicable';
+      case 'collection':
+        return this.state.repeatCount(entity.key);
+      case 'derived':
+      case 'relation':
+      case 'value':
+        return runtime.value;
+      default:
+        return null;
+    }
   }
 
   private evaluateNodeInstance(
