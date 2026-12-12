@@ -9,10 +9,9 @@ module Connectivity {
 // then continuing, is evaluating the order in one go, and the prefix before the
 // swap is untouched by it.
 //
-// What is NOT here, and is the remaining piece of Spec-9.2: composing that step
-// over a walk that moves one node several positions (the `Bubble` function and
-// its induction), and the outer induction that peels the front node off two
-// dependency-respecting orders in turn. `specs/core/README.md` says so.
+// `Bubble` composes that step over a walk that moves one node several positions.
+// The outer induction that peels the front node off two dependency-respecting
+// orders in turn is in `LinearExtension.dfy`, which is where Spec-9.2 is closed.
 
 import opened Order
 

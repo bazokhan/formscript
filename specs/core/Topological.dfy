@@ -13,11 +13,12 @@ module Topological {
 
 import opened Order
 
-// `order` is a listing of `S`, each node once.
+// `order` is a listing of `S`, each node exactly once.
 predicate PermutationOf(order: seq<nat>, S: set<nat>) {
   |order| == |S|
   && (forall i :: 0 <= i < |order| ==> order[i] in S)
   && (forall x :: x in S ==> exists i :: 0 <= i < |order| && order[i] == x)
+  && (forall p, q :: 0 <= p < q < |order| ==> order[p] != order[q])
 }
 
 // Every dependency of a node, among the nodes still in play, appears earlier.

@@ -18,10 +18,11 @@ module Order {
 //                                 either order, and every value afterwards is
 //                                 the same
 //
-// What is NOT proved here, and must not be read into it: that any two orders
-// respecting the dependencies are connected by such swaps (the connectivity of
-// linear extensions). That is the step from "a swap changes nothing" to "any two
-// topological orders agree", and it is not in this file.
+// What is not in this file, and is proved one level up: that any two orders
+// respecting the dependencies are connected by such swaps, and therefore agree.
+// `Connectivity.dfy` lifts the swap to a whole evaluation, `Topological.dfy` says
+// what respecting the dependencies means, and `LinearExtension.dfy` runs the
+// induction that concludes `AnyTwoTopologicalOrdersAgree`.
 
 type Update = map<nat,int> -> int
 
