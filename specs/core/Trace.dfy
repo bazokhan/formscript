@@ -65,6 +65,20 @@ predicate TraceIsHonest(
 // The whole check: the trace covers the plan the engine reported, and every step
 // of it is honest. Both halves come from the engine's own account of what it was
 // going to do and what it did, so a trace cannot be judged against itself.
+predicate TraceFollowsThePlan(
+  deps: seq<set<nat>>, order: seq<nat>, state: seq<int>, trace: seq<Step>
+)
+  requires |state| == |deps|
+  requires forall d :: 0 <= d < |deps| ==> forall x :: x in deps[d] ==> x < |deps|
+  requires InRangeDeps(order, deps)
+  requires forall t :: 0 <= t < |trace| ==> trace[t].node < |state| && trace[t].node < |deps|
+{
+  |trace| <= |order| && TraceIsHonest(deps, order, state, trace, 0)
+}
+
+// A transaction that committed evaluated the whole plan. One that did not stopped
+// where it failed, so its trace is a prefix — and only a prefix: it cannot skip a
+// step of the plan and still be accepted.
 predicate TraceCoversThePlan(
   deps: seq<set<nat>>, order: seq<nat>, state: seq<int>, trace: seq<Step>
 )
@@ -73,7 +87,7 @@ predicate TraceCoversThePlan(
   requires InRangeDeps(order, deps)
   requires forall t :: 0 <= t < |trace| ==> trace[t].node < |state| && trace[t].node < |deps|
 {
-  |trace| == |order| && TraceIsHonest(deps, order, state, trace, 0)
+  |trace| == |order| && TraceFollowsThePlan(deps, order, state, trace)
 }
 
 // The point of the checker: an accepted trace's every read is the value its

@@ -273,8 +273,15 @@ A host may also pass `tracePlan`, which is called once at the start of a
 transaction with the order the engine is about to evaluate and the dependency
 edges it will read. The plan and the trace are two separate accounts of the same
 transaction: the checker is handed the plan and the trace, so a trace cannot be
-judged against itself. A plan announces a transaction; the steps that follow
-belong to it.
+judged against itself. A plan announces a transaction; the steps that follow belong to it.
+
+Two things the plan does not promise, both learned by running it over the corpus:
+a node whose entity has no instance in this transaction (an entity inside an empty
+repeat) is evaluated vacuously and reports no step, so the plan leaves it out; and
+a transaction that fails stops evaluating where it failed, so its trace is a
+prefix of the plan rather than the whole of it. The checker distinguishes the two:
+`TraceCoversThePlan` for a committed transaction, `TraceFollowsThePlan` for one
+that did not commit.
 
 The trace is reported, not checked. `specs/core/Trace.dfy` is the verified
 checker: it accepts a trace only if the steps follow the order and every read is

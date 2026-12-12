@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { basename } from 'node:path';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -57,6 +58,8 @@ form trace version = "1.0" {
 interface Run {
   readonly plan: TracePlan;
   readonly trace: readonly TraceStep[];
+  /** Whether the transaction committed; an aborted one stops partway. */
+  readonly committed: boolean;
 }
 
 function runOf(source: string, inputs: readonly { path: string[]; value: unknown }[]): Run {
@@ -72,9 +75,11 @@ function runOf(source: string, inputs: readonly { path: string[]; value: unknown
       steps.length = 0;
     },
   });
-  engine.applyInput(inputs.map((input) => ({ path: input.path, value: input.value })) as never);
+  const result = engine.applyInput(
+    inputs.map((input) => ({ path: input.path, value: input.value })) as never,
+  );
   if (!plan) throw new Error('the engine reported no plan');
-  return { plan, trace: steps };
+  return { plan, trace: steps, committed: result.committed };
 }
 
 /**
@@ -83,9 +88,18 @@ function runOf(source: string, inputs: readonly { path: string[]; value: unknown
  * encoding is injective within a case, so an equality the checker accepts is an
  * equality of the engine's own values.
  */
-function caseToDafny(name: string, run: Run): string {
+function caseToDafny(name: string, run: Run, wrongInitial = false): string {
   const nodeIndex = new Map<string, number>();
   for (const node of run.plan.order) nodeIndex.set(node, nodeIndex.size);
+  // A step may read a node the transaction did not evaluate — a value that was
+  // already correct and so never dirtied. It is still a node of the model, and the
+  // checker needs a name for it: the order is a subsequence, not a permutation.
+  for (const edge of run.plan.edges) {
+    for (const read of edge.reads) if (!nodeIndex.has(read)) nodeIndex.set(read, nodeIndex.size);
+  }
+  for (const step of run.trace) {
+    for (const read of step.reads) if (!nodeIndex.has(read.node)) nodeIndex.set(read.node, nodeIndex.size);
+  }
   const indexOf = (id: string): number => {
     const found = nodeIndex.get(id);
     if (found === undefined) throw new Error(`a node outside the plan: ${id}`);
@@ -96,7 +110,10 @@ function caseToDafny(name: string, run: Run): string {
   let nextValue = 1;
   const valueOf = (value: unknown): number => {
     if (value === undefined || value === null) return 0;
-    const key = JSON.stringify(value) ?? 'null';
+    const key =
+      JSON.stringify(value, (_key, item) =>
+        typeof item === 'bigint' ? `bigint:${item.toString()}` : item,
+      ) ?? 'null';
     const found = valueIndex.get(key);
     if (found !== undefined) return found;
     const index = nextValue;
@@ -128,6 +145,8 @@ function caseToDafny(name: string, run: Run): string {
     written.add(indexOf(step.node));
   }
 
+  if (wrongInitial) for (let index = 0; index < initial.length; index += 1) initial[index] = (initial[index] ?? 0) + 1000;
+
   const order = run.plan.order.map(indexOf).join(', ');
   const state = initial.join(', ');
   const trace = run.trace
@@ -144,7 +163,7 @@ function caseToDafny(name: string, run: Run): string {
     var order: seq<nat> := [${order}];
     var state: seq<int> := [${state}];
     var trace: seq<Step> := [${trace}];
-    if TraceCoversThePlan(deps, order, state, trace) {
+    if (${run.committed ? 'TraceCoversThePlan' : 'TraceFollowsThePlan'}(deps, order, state, trace)) {
       accepted := accepted + 1;
     } else {
       print "rejected: ${name}\\n";
@@ -153,10 +172,12 @@ function caseToDafny(name: string, run: Run): string {
   }`;
 }
 
-function runChecker(cases: readonly { name: string; run: Run }[]): { accepted: number; rejected: number } {
+function runChecker(
+  cases: readonly { name: string; run: Run; wrongInitial?: boolean }[],
+): { accepted: number; rejected: number } {
   const directory = mkdtempSync(join(tmpdir(), 'formscript-trace-'));
   const file = join(directory, 'cases.dfy');
-  const body = cases.map((entry) => caseToDafny(entry.name, entry.run)).join('\n');
+  const body = cases.map((entry) => caseToDafny(entry.name, entry.run, entry.wrongInitial)).join('\n');
   const source = `include "${join(ROOT, 'specs/core/Order.dfy')}"
 include "${join(ROOT, 'specs/core/Trace.dfy')}"
 
@@ -199,6 +220,7 @@ const describeIfDafny = dafnyAvailable() ? describe : describe.skip;
 describeIfDafny('the verified checker judges real engine traces', () => {
   it('accepts a trace that matches the plan the engine reported', () => {
     const run = runOf(FORM, INPUTS);
+    expect(run.committed).toBe(true);
     expect(run.trace.length).toBeGreaterThan(0);
     const verdict = runChecker([{ name: 'honest', run }]);
     expect(verdict.rejected).toBe(0);
@@ -209,18 +231,18 @@ describeIfDafny('the verified checker judges real engine traces', () => {
     const run = runOf(FORM, INPUTS);
     const trace = [...run.trace];
     [trace[0], trace[1]] = [trace[1] as TraceStep, trace[0] as TraceStep];
-    expect(runChecker([{ name: 'order', run: { plan: run.plan, trace } }]).rejected).toBe(1);
+    expect(runChecker([{ name: 'order', run: { plan: run.plan, trace, committed: run.committed } }]).rejected).toBe(1);
   });
 
   it('rejects a missing step', () => {
     const run = runOf(FORM, INPUTS);
-    expect(runChecker([{ name: 'missing', run: { plan: run.plan, trace: run.trace.slice(0, -1) } }]).rejected).toBe(1);
+    expect(runChecker([{ name: 'missing', run: { plan: run.plan, trace: run.trace.slice(0, -1), committed: run.committed } }]).rejected).toBe(1);
   });
 
   it('rejects a repeated step', () => {
     const run = runOf(FORM, INPUTS);
     const trace = [run.trace[0] as TraceStep, ...run.trace];
-    expect(runChecker([{ name: 'repeated', run: { plan: run.plan, trace } }]).rejected).toBe(1);
+    expect(runChecker([{ name: 'repeated', run: { plan: run.plan, trace, committed: run.committed } }]).rejected).toBe(1);
   });
 
   it('rejects a stale read', () => {
@@ -229,13 +251,67 @@ describeIfDafny('the verified checker judges real engine traces', () => {
     const trace = run.trace.map((step, at) =>
       at !== index ? step : { ...step, reads: step.reads.map((read) => ({ ...read, value: 'stale' })) },
     );
-    expect(runChecker([{ name: 'stale', run: { plan: run.plan, trace } }]).rejected).toBe(1);
+    expect(runChecker([{ name: 'stale', run: { plan: run.plan, trace, committed: run.committed } }]).rejected).toBe(1);
   });
 
   it('rejects a write recorded against the wrong node', () => {
     const run = runOf(FORM, INPUTS);
     const index = run.trace.findIndex((step) => step.reads.length > 0);
     const trace = run.trace.map((step, at) => (at !== index ? step : { ...step, value: 'wrong' }));
-    expect(runChecker([{ name: 'wrong-write', run: { plan: run.plan, trace } }]).rejected).toBe(1);
+    expect(runChecker([{ name: 'wrong-write', run: { plan: run.plan, trace, committed: run.committed } }]).rejected).toBe(1);
+  });
+
+});
+
+interface CorpusDocument {
+  readonly id: string;
+  readonly corpus: string;
+  readonly path: string;
+  readonly filled: {
+    readonly assignments: readonly { readonly path: readonly string[]; readonly value: unknown }[];
+  };
+}
+
+interface Corpus {
+  readonly documents: readonly CorpusDocument[];
+}
+
+const corpus = JSON.parse(readFileSync(join(ROOT, 'fixtures', 'corpus.json'), 'utf8')) as Corpus;
+
+describeIfDafny('the verified checker accepts every corpus trace', () => {
+  it('runs the corpus through the checker and accepts all of it', { timeout: 600_000 }, () => {
+    const failures: string[] = [];
+    let accepted = 0;
+    const batch: { name: string; run: Run }[] = [];
+
+    const flush = () => {
+      if (batch.length === 0) return;
+      const verdict = runChecker(batch);
+      accepted += verdict.accepted;
+      if (verdict.rejected > 0) {
+        failures.push(`${verdict.rejected} of ${batch.length} traces rejected in this batch`);
+      }
+      batch.length = 0;
+    };
+
+    for (const document of corpus.documents) {
+      const source = readFileSync(
+        join(ROOT, 'corpus', 'forms', document.corpus, basename(document.path)),
+        'utf8',
+      );
+      let run: Run;
+      try {
+        run = runOf(source, document.filled.assignments as never);
+      } catch (error) {
+        failures.push(`${document.id}: no trace: ${(error as Error).message}`);
+        continue;
+      }
+      batch.push({ name: document.id.replace(/[^A-Za-z0-9-]/g, '-'), run });
+      if (batch.length >= 40) flush();
+    }
+    flush();
+
+    expect(failures).toEqual([]);
+    expect(accepted).toBe(corpus.documents.length);
   });
 });

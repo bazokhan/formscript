@@ -513,12 +513,22 @@ export class Engine {
     const order = this.graph.topologicalOrder(dirty);
 
     if (this.options.tracePlan) {
+      // The plan reports the nodes that will actually report a step. A node whose
+      // entity has no instance in this transaction — an entity inside an empty
+      // repeat — is evaluated vacuously and reports nothing, so listing it would
+      // promise a step the trace never delivers.
+      const planned = order.filter((nodeId) => {
+        const node = this.graph.nodeById.get(nodeId);
+        if (!node) return false;
+        const entity = this.model.byKey.get(node.key) ?? null;
+        return entity ? this.instanceCount(entity) > 0 : true;
+      });
       const edges: TraceEdge[] = [];
-      for (const nodeId of order) {
+      for (const nodeId of planned) {
         const reads = this.graph.reads.get(nodeId);
         if (reads) edges.push({ node: nodeId, reads: [...reads] });
       }
-      this.options.tracePlan({ order: [...order], edges });
+      this.options.tracePlan({ order: planned, edges });
     }
 
     // Step 5: a single evaluation pass (Spec-9.7).
