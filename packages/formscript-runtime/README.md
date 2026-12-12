@@ -123,6 +123,55 @@ The offline queue mints the identity when a submission is queued and stores it
 on the request, so a replay sends the identity a first attempt would have sent
 (Spec-11.9, Spec-11.12).
 
+### The version a write was based on
+
+A write that carries no version overwrites whatever the server holds. The
+runtime therefore takes the version of the record the host read, sends it as
+`If-Match`, and reports the server's refusal as a conflict instead of folding it
+into a generic failure.
+
+```ts
+const execution = await executeAction(action, {
+  transport,
+  clock,
+  precondition: record.version, // the version the host read
+});
+
+execution.conflict; // true when the server refused: the record moved on
+```
+
+Three rules follow, and they are the host's side of this contract:
+
+- **A conflict is never retried.** Re-sending a write that was refused for a
+  stale version is refused again, so the runtime stops and says `conflict`.
+- **A queued submission that conflicts is kept, not dropped.** The replay
+  reports `conflicted` and stops there, so the host resolves it rather than
+  losing it.
+- **`If-Match` means something only if the server enforces it.** A server that
+  ignores the header turns every write back into a silent overwrite.
+
+### The host store contract
+
+The runtime cannot make a store safe; it can only say what a safe store must do.
+A store behind FormScript has to satisfy three things, and a store that misses
+any of them turns two concurrent writers into one lost update:
+
+1. **Compare-and-swap on the record version.** The write applies only if the
+   stored version equals the `If-Match` the request carried; otherwise it changes
+   nothing and answers 409 or 412.
+2. **The version moves with the write, in the same transaction as the data.** A
+   version written after the data, or in a second round trip, leaves a window in
+   which two writes both see the same version and one of them is lost.
+3. **The submission identity is stored with the record.** A receiver that keeps
+   the `Idempotency-Key` beside the record it created can answer a retry with the
+   record it already has, which is what makes Spec-11.12 true at the boundary
+   rather than only inside the runtime.
+
+The protocol these rules describe is model-checked in
+[`specs/submission`](../../specs/submission): `NoDoubleSubmit` and
+`NoLostUpdate` hold for every interleaving of the bounded model, and the two
+configurations that delete one mechanism each are rejected by TLC.
+
 ## Offline behaviour
 
 ```ts
@@ -137,7 +186,10 @@ A runtime operating offline must preserve unsent submissions in a durable
 queue and replay them on reconnect, in submission order (Spec-11.9). The store
 is the host's, because durability is the host's business. Each submission
 follows the conflict policy of its action (Spec-11.10): `retry` sends it
-again, `skip` leaves it alone, and `fail` stops the replay. The default is
+again, `skip` leaves it alone, and `fail` stops the replay. A submission the
+server refuses for a stale version is reported as `conflicted` whatever the
+policy says: it is kept in the queue and the replay stops, because re-sending it
+would be refused again. The default is
 `skip`, so an action that declares no policy is never re-sent. Every outcome is
 reported, so a replay is never silent.
 

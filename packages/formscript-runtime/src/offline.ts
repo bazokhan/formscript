@@ -5,7 +5,7 @@ import {
   withSubmissionIdentity,
   type RequestDescription,
 } from './request.js';
-import { isSuccessStatus, type Clock, type Transport } from './transport.js';
+import { isPreconditionFailure, isSuccessStatus, type Clock, type Transport } from './transport.js';
 
 /** A submission that has not reached the server yet. */
 export interface QueuedSubmission {
@@ -38,7 +38,7 @@ export type EnqueueResult =
   | { readonly ok: true; readonly entry: QueuedSubmission }
   | { readonly ok: false; readonly diagnostic: Diagnostic };
 
-export type ReplayOutcomeKind = 'replayed' | 'skipped' | 'failed';
+export type ReplayOutcomeKind = 'replayed' | 'skipped' | 'failed' | 'conflicted';
 
 export interface ReplayOutcome {
   readonly id: string;
@@ -128,6 +128,22 @@ export class OfflineQueue {
           timeout: entry.request.timeout,
         });
         status = response.status;
+        if (isPreconditionFailure(response.status)) {
+          // The record moved on while the submission waited in the queue. It is
+          // kept, not dropped and not re-sent: the host has to read the record
+          // again and decide what the queued submission means now.
+          outcomes.push({
+            id: entry.id,
+            action: entry.action,
+            outcome: 'conflicted',
+            status: response.status,
+            diagnostic: diagnostic('E-IO-02', {
+              message: `the submission '${entry.id}' was refused: the record changed since it was read`,
+              context: { status: response.status },
+            }),
+          });
+          break;
+        }
         if (!isSuccessStatus(response.status)) {
           outcomes.push({
             id: entry.id,

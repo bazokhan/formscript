@@ -4,6 +4,7 @@ import { buildActionRequest, submissionId as mintSubmissionId, type RequestDescr
 import type { ActionStatus } from './status.js';
 import {
   isClientErrorStatus,
+  isPreconditionFailure,
   isSuccessStatus,
   TransportTimeoutError,
   type Clock,
@@ -30,6 +31,14 @@ export interface ActionExecutionOptions {
    * mints one when it is absent and reuses it on every attempt.
    */
   readonly submissionId?: string;
+  /**
+   * The version of the record this write is based on. Sent as `If-Match`, so
+   * a server that has moved on refuses the write instead of losing the change
+   * that landed in between. Without it, the write overwrites whatever is there.
+   */
+  readonly precondition?: string;
+  /** The header the version travels in. Defaults to `If-Match`. */
+  readonly preconditionHeader?: string;
 }
 
 /**
@@ -49,6 +58,12 @@ export interface ActionExecution {
   readonly status: ActionStatus;
   /** The number of requests the runtime sent. */
   readonly attempts: number;
+  /**
+   * Whether the server refused the write because the record changed since it
+   * was read. A conflict is reported as itself, not as a generic failure, and
+   * it is never retried.
+   */
+  readonly conflict: boolean;
   readonly response?: TransportResponse;
   readonly diagnostics: readonly Diagnostic[];
   readonly request?: RequestDescription;
@@ -98,15 +113,20 @@ export async function executeAction(
     when: options.when,
     formOutput: options.formOutput,
     submissionId: identity,
+    ...(options.precondition === undefined ? {} : { precondition: options.precondition }),
+    ...(options.preconditionHeader === undefined
+      ? {}
+      : { preconditionHeader: options.preconditionHeader }),
   });
 
   if (!built.ok) {
     if (built.reason === 'guard') {
-      return { status: 'idle', attempts: 0, diagnostics: [] };
+      return { status: 'idle', attempts: 0, conflict: false, diagnostics: [] };
     }
     return {
       status: 'error',
       attempts: 0,
+      conflict: false,
       diagnostics: [diagnostic('E-EVAL-07', { message: built.message })],
     };
   }
@@ -124,20 +144,44 @@ export async function executeAction(
         diagnostics.push(
           diagnostic('E-IO-03', { message: `the action '${action.name}' timed out` }),
         );
-        return { status: 'error', attempts, diagnostics, request: built.request };
+        return { status: 'error', attempts, conflict: false, diagnostics, request: built.request };
       }
       diagnostics.push(
         diagnostic('E-IO-02', { message: `the action '${action.name}' could not be sent` }),
       );
       if (!canRetry(action, attempts)) {
-        return { status: 'error', attempts, diagnostics, request: built.request };
+        return { status: 'error', attempts, conflict: false, diagnostics, request: built.request };
       }
       await options.clock.sleep(retryDelayMs(attempts, options.random));
       continue;
     }
 
     if (isSuccessStatus(response.status)) {
-      return { status: 'success', attempts, response, diagnostics, request: built.request };
+      return {
+        status: 'success',
+        attempts,
+        conflict: false,
+        response,
+        diagnostics,
+        request: built.request,
+      };
+    }
+
+    if (isPreconditionFailure(response.status)) {
+      diagnostics.push(
+        diagnostic('E-IO-02', {
+          message: `the action '${action.name}' was refused: the record changed since it was read`,
+          context: { status: response.status },
+        }),
+      );
+      return {
+        status: 'error',
+        attempts,
+        conflict: true,
+        response,
+        diagnostics,
+        request: built.request,
+      };
     }
 
     diagnostics.push(
@@ -147,7 +191,7 @@ export async function executeAction(
       }),
     );
     if (!canRetry(action, attempts, response)) {
-      return { status: 'error', attempts, response, diagnostics, request: built.request };
+      return { status: 'error', attempts, conflict: false, response, diagnostics, request: built.request };
     }
     await options.clock.sleep(retryDelayMs(attempts, options.random));
   }
