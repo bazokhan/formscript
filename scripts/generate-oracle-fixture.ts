@@ -172,7 +172,7 @@ const documents = cases.map((entry) => {
 
 // A fixture that constrains nothing would pass every runtime. Refuse to write one.
 const constrained = documents.some(
-  (document) => document.runs.some((run) => Object.keys(run.output).length > 0 || run.fields.length > 0),
+  (document) => document.runs.some((run) => Object.keys(run.output).length > 0),
 );
 if (!constrained) throw new Error('the generated fixture constrains no surface; refusing to write it');
 
