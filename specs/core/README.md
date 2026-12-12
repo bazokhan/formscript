@@ -9,6 +9,7 @@ anything.
 | `Strict.dfy` | the absence propagation of Spec-6.8 for a strict operation, with the precedence of Spec-6.9 | that the rule is a join — commutative, associative, idempotent, `Normal` as the identity, `E` above absence — and that swapping two operands does not change the answer, which is what makes evaluation order unobservable |
 | `Transaction.dfy` | the transaction step of §9: nodes numbered so that every dependency comes first (Spec-9.9), an update that sees only the prefix before its node, and one pass over them | that a pass never rewrites a position below where it started, that after a pass every position holds the value its own update computes from the final prefix, and that **a second pass changes nothing** — the fixpoint claim of Spec-9.7, proved rather than tested |
 | `Decimal.dfy` | exact decimal values as a coefficient and an exponent, and addition over them (Spec-5.28, Spec-5.32, Spec-4.36) | that `0.1 + 0.2` is exactly `0.3` and that its two spellings are one value, that a sum is either the exact total or a reported overflow with **no rounding path**, and that addition commutes |
+| `Order.dfy` | a document as an explicit dependency set per node, an order as any sequence of nodes, and the exchange argument (Spec-9.2) | that a node reads only its dependencies, that two writes at different positions commute, that an evaluation reads the order only from where it is, and that **swapping two adjacent nodes that do not depend on each other leaves every value unchanged** |
 | `Validity.dfy` | the validity derivation of Spec-10.13 with the `strict` adjustment of Spec-10.14 and the `$form.valid` rule of Spec-10.17 | that warnings never block a submission, that a passing constraint cannot break one, that a failing `error` constraint always does, that `strict` only makes submission harder, that a pending field blocks a strict form and only a strict form, that `$form.valid` is unmoved by `strict`, and the fixpoint claim: re-judging a form reaches the same judgement because judging does not change the form |
 
 ```
@@ -31,14 +32,18 @@ It does not prove the engine. That the TypeScript and the Kotlin runtimes
 implement exactly these functions, and that the transaction step of §9 and the
 validity derivation of §10 have the properties the specification asserts, is not
 in these files. Validating the implementations against a verified core is
-FORM-63. What the transaction model does **not** prove is order independence over
-arbitrary topological orders (Spec-9.2). The model numbers the nodes so that a
-dependency always comes first, and an update can only see the prefix, so a node
-reading a later node is unrepresentable — but two different topological orders of
-the same graph are not compared. Proving that needs a model with explicit
-dependency sets and an exchange argument over adjacent independent nodes; it is
-not claimed here, and `specs/core` should not be read as covering Spec-9.2 until
-it exists.
+FORM-63. Order independence (Spec-9.2) is now half proved, and the halves should not be
+confused. `Order.dfy` proves the **exchange argument**: in a model with explicit
+dependency sets, swapping two adjacent nodes that do not depend on each other
+leaves every value unchanged, because a node reads only its dependencies, two
+writes at different positions commute, and an evaluation reads the order only
+from the position it is at.
+
+What is still missing is the combinatorial step: that any two orders respecting
+the dependencies are connected by such swaps (the connectivity of linear
+extensions). Until that is proved, the honest statement is "any two orders that
+differ by an exchange of independent neighbours agree", not "any two topological
+orders agree", and `specs/core` must not be read as covering Spec-9.2 whole.
 
 The honest sentence today: *the three-valued logic and the absence-propagation
 rule are machine-checked, with no unproved assumption; the engine is not.*
