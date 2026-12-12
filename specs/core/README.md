@@ -11,6 +11,7 @@ anything.
 | `Decimal.dfy` | exact decimal values as a coefficient and an exponent, and addition over them (Spec-5.28, Spec-5.32, Spec-4.36) | that `0.1 + 0.2` is exactly `0.3` and that its two spellings are one value, that a sum is either the exact total or a reported overflow with **no rounding path**, and that addition commutes |
 | `Order.dfy` | a document as an explicit dependency set per node, an order as any sequence of nodes, and the exchange argument (Spec-9.2) | that a node reads only its dependencies, that two writes at different positions commute, that an evaluation reads the order only from where it is, and that **swapping two adjacent nodes that do not depend on each other leaves every value unchanged** |
 | `Connectivity.dfy` | an evaluation split into a prefix and the rest, the exchange argument lifted from a position to the whole evaluation, and the walk that moves one node to the front | that evaluating a prefix and then carrying on is evaluating the order in one go, that an evaluation reads only the order's own prefix, that **a swap of two independent neighbours changes the whole evaluation**, and that **walking a node that nothing before it depends on, and that depends on nothing before it, to the front changes nothing either** (`BubbleIsInvisible`) |
+| `Topological.dfy` | what "this order respects the dependencies" means, and the facts the order-independence induction needs from it | that the direction is the true one, pinned by an example that must hold and one that must fail; that the first node of such an order depends on nothing still in play; that every node of a listing of a set is in that set |
 | `Validity.dfy` | the validity derivation of Spec-10.13 with the `strict` adjustment of Spec-10.14 and the `$form.valid` rule of Spec-10.17 | that warnings never block a submission, that a passing constraint cannot break one, that a failing `error` constraint always does, that `strict` only makes submission harder, that a pending field blocks a strict form and only a strict form, that `$form.valid` is unmoved by `strict`, and the fixpoint claim: re-judging a form reaches the same judgement because judging does not change the form |
 
 ```
@@ -43,7 +44,16 @@ from the position it is at.
 What is still missing is the outer induction: peeling the front node off two
 dependency-respecting orders in turn, using the walk lemma once per node. That is
 the last step from "a walk to the front changes nothing" to "any two orders that
-respect the dependencies agree", and it is not in the tree. Until that is proved, the honest statement is "any two orders that
+respect the dependencies agree", and it is not in the tree. The definitions and
+the facts it needs are now in `Topological.dfy`; the induction itself is not.
+
+A note on the direction, because it is a trap worth pinning: "every dependency of
+a node that is still in play appears earlier in the order" and "an earlier node is
+not a dependency of a later one" read almost the same and mean opposite things —
+the second forbids what a topological order is allowed to do. Two example lemmas
+in `Topological.dfy` fix the direction: with node 1 depending on node 0, `[0, 1]`
+must be topological and `[1, 0]` must not. Reversing the predicate breaks one of
+them and the build fails. Until that is proved, the honest statement is "any two orders that
 differ by an exchange of independent neighbours agree", not "any two topological
 orders agree", and `specs/core` must not be read as covering Spec-9.2 whole.
 
