@@ -10,7 +10,7 @@ anything.
 | `Transaction.dfy` | the transaction step of §9: nodes numbered so that every dependency comes first (Spec-9.9), an update that sees only the prefix before its node, and one pass over them | that a pass never rewrites a position below where it started, that after a pass every position holds the value its own update computes from the final prefix, and that **a second pass changes nothing** — the fixpoint claim of Spec-9.7, proved rather than tested |
 | `Decimal.dfy` | exact decimal values as a coefficient and an exponent, and addition over them (Spec-5.28, Spec-5.32, Spec-4.36) | that `0.1 + 0.2` is exactly `0.3` and that its two spellings are one value, that a sum is either the exact total or a reported overflow with **no rounding path**, and that addition commutes |
 | `Order.dfy` | a document as an explicit dependency set per node, an order as any sequence of nodes, and the exchange argument (Spec-9.2) | that a node reads only its dependencies, that two writes at different positions commute, that an evaluation reads the order only from where it is, and that **swapping two adjacent nodes that do not depend on each other leaves every value unchanged** |
-| `Connectivity.dfy` | an evaluation split into a prefix and the rest, and the exchange argument lifted from a position to the whole evaluation | that evaluating a prefix and then carrying on is evaluating the order in one go, that an evaluation reads only the order's own prefix, and that **a swap of two independent neighbours changes the whole evaluation, not merely the values from the swap onwards** |
+| `Connectivity.dfy` | an evaluation split into a prefix and the rest, the exchange argument lifted from a position to the whole evaluation, and the walk that moves one node to the front | that evaluating a prefix and then carrying on is evaluating the order in one go, that an evaluation reads only the order's own prefix, that **a swap of two independent neighbours changes the whole evaluation**, and that **walking a node that nothing before it depends on, and that depends on nothing before it, to the front changes nothing either** (`BubbleIsInvisible`) |
 | `Validity.dfy` | the validity derivation of Spec-10.13 with the `strict` adjustment of Spec-10.14 and the `$form.valid` rule of Spec-10.17 | that warnings never block a submission, that a passing constraint cannot break one, that a failing `error` constraint always does, that `strict` only makes submission harder, that a pending field blocks a strict form and only a strict form, that `$form.valid` is unmoved by `strict`, and the fixpoint claim: re-judging a form reaches the same judgement because judging does not change the form |
 
 ```
@@ -40,10 +40,10 @@ leaves every value unchanged, because a node reads only its dependencies, two
 writes at different positions commute, and an evaluation reads the order only
 from the position it is at.
 
-What is still missing is the combinatorial step: composing that step over a walk
-that moves one node several positions (`Bubble` and its induction), and the outer
-induction that peels the front node off two dependency-respecting orders in turn
-— together, the connectivity of linear extensions. Until that is proved, the honest statement is "any two orders that
+What is still missing is the outer induction: peeling the front node off two
+dependency-respecting orders in turn, using the walk lemma once per node. That is
+the last step from "a walk to the front changes nothing" to "any two orders that
+respect the dependencies agree", and it is not in the tree. Until that is proved, the honest statement is "any two orders that
 differ by an exchange of independent neighbours agree", not "any two topological
 orders agree", and `specs/core` must not be read as covering Spec-9.2 whole.
 

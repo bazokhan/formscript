@@ -116,4 +116,87 @@ lemma SwapIsInvisibleFromTheStart(doc: Doc, order: seq<nat>, state: seq<int>, k:
   assert Eval(doc, swapped, state, 0) == Eval(doc, swapped, before, k);
 }
 
+// Walking the element at position k to the front, one swap at a time.
+function Bubble(order: seq<nat>, k: nat): seq<nat>
+  requires k < |order|
+  decreases k
+{
+  if k == 0 then order else Bubble(SwapAt(order, k - 1), k - 1)
+}
+
+lemma BubbleKeepsTheLength(order: seq<nat>, k: nat)
+  requires k < |order|
+  ensures |Bubble(order, k)| == |order|
+  decreases k
+{
+  if k > 0 {
+    SwapAtKeepsTheLength(order, k - 1);
+    BubbleKeepsTheLength(SwapAt(order, k - 1), k - 1);
+  }
+}
+
+lemma BubbleKeepsTheRange(doc: Doc, order: seq<nat>, k: nat)
+  requires InRange(order, doc) && k < |order|
+  ensures InRange(Bubble(order, k), doc)
+  decreases k
+{
+  if k > 0 {
+    SwapAtKeepsTheRange(doc, order, k - 1);
+    BubbleKeepsTheRange(doc, SwapAt(order, k - 1), k - 1);
+  }
+}
+
+// The element that was at position k is now at the front.
+lemma BubblePutsItFirst(order: seq<nat>, k: nat)
+  requires k < |order|
+  ensures |Bubble(order, k)| > 0 && Bubble(order, k)[0] == order[k]
+  decreases k
+{
+  BubbleKeepsTheLength(order, k);
+  assert |Bubble(order, k)| == |order|;
+  if k > 0 {
+    SwapAtKeepsTheLength(order, k - 1);
+    BubblePutsItFirst(SwapAt(order, k - 1), k - 1);
+  }
+}
+
+// The composition: an element that nothing before it depends on, and that depends
+// on nothing before it, can be walked all the way to the front and the whole
+// evaluation is unchanged. This is the step a connectivity argument applies once
+// per node.
+lemma BubbleIsInvisible(doc: Doc, order: seq<nat>, state: seq<int>, k: nat)
+  requires WellFormed(doc, state) && InRange(order, doc) && k < |order|
+  requires forall p :: 0 <= p < k ==>
+             order[p] != order[k]
+             && order[p] !in doc.deps[order[k]]
+             && order[k] !in doc.deps[order[p]]
+  ensures InRange(Bubble(order, k), doc)
+  ensures Eval(doc, order, state, 0) == Eval(doc, Bubble(order, k), state, 0)
+  decreases k
+{
+  BubbleKeepsTheRange(doc, order, k);
+  BubbleKeepsTheLength(order, k);
+  if k == 0 {
+  } else {
+    var swapped := SwapAt(order, k - 1);
+
+    assert order[k - 1] != order[k];
+    assert order[k - 1] !in doc.deps[order[k]];
+    assert order[k] !in doc.deps[order[k - 1]];
+
+    SwapIsInvisibleFromTheStart(doc, order, state, k - 1);
+    assert Eval(doc, order, state, 0) == Eval(doc, swapped, state, 0);
+
+    SwapAtKeepsTheRange(doc, order, k - 1);
+    SwapAtKeepsTheLength(order, k - 1);
+    assert forall p :: 0 <= p < k - 1 ==>
+             swapped[p] != swapped[k - 1]
+             && swapped[p] !in doc.deps[swapped[k - 1]]
+             && swapped[k - 1] !in doc.deps[swapped[p]];
+
+    BubbleIsInvisible(doc, swapped, state, k - 1);
+    assert Eval(doc, swapped, state, 0) == Eval(doc, Bubble(swapped, k - 1), state, 0);
+  }
+}
+
 }
