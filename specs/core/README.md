@@ -92,3 +92,10 @@ compute it: `doc.updates` is an arbitrary function here. That part is covered by
 the corpus oracle and by the cross-engine comparison, and no amount of trace
 checking turns it into a proof. Trace checking validates the implementations; it
 does not verify them.
+
+The state a transaction starts from is the one input the checker cannot get from
+the plan, and the harness takes it from the trace's first read of each node the
+transaction had not written. A control case makes that honest: a form where a node
+is read and never written in the transaction, run twice, once with the initial
+state the trace implies and once with a wrong one. The first is accepted and the
+second is rejected, so a harness that guessed would be caught.

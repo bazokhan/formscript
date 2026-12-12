@@ -283,6 +283,12 @@ prefix of the plan rather than the whole of it. The checker distinguishes the tw
 `TraceCoversThePlan` for a committed transaction, `TraceFollowsThePlan` for one
 that did not commit.
 
+The state a transaction starts from is not in the plan, so the checker harness takes
+it from the first read of each node the transaction had not written yet. That is the
+one place the trace informs the check, and it has a control of its own: a form where
+a node is read and never written in that transaction, so a harness that guessed the
+initial state wrong is rejected rather than passing quietly.
+
 The trace is reported, not checked. `specs/core/Trace.dfy` is the verified
 checker: it accepts a trace only if the steps follow the order and every read is
 the value that dependency held at that moment. It cannot check the *value* — the

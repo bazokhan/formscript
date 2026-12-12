@@ -261,6 +261,25 @@ describeIfDafny('the verified checker judges real engine traces', () => {
     expect(runChecker([{ name: 'wrong-write', run: { plan: run.plan, trace, committed: run.committed } }]).rejected).toBe(1);
   });
 
+
+  it('would show a harness that got the initial state wrong', () => {
+    // The one thing the harness takes from the trace rather than the plan is the
+    // state a transaction starts from. This form makes that state matter: setting
+    // `quantity` dirties `total`, which reads `price` — a node this transaction
+    // never writes. A harness that guessed `price`'s initial value would be caught
+    // here rather than passing quietly, which is what the second call checks.
+    const CONTROL = `
+form control version = "1.0" {
+  field price { type = decimal }
+  field quantity { type = integer }
+  field total { type = decimal, value = price * quantity }
+  output { total: decimal }
+}
+`;
+    const run = runOf(CONTROL, [{ path: ['quantity'], value: 4 }]);
+    expect(runChecker([{ name: 'control', run }]).rejected).toBe(0);
+    expect(runChecker([{ name: 'control-wrong-initial', run, wrongInitial: true }]).rejected).toBe(1);
+  });
 });
 
 interface CorpusDocument {
