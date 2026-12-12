@@ -72,8 +72,11 @@ reports, per step, the node it evaluated, the values it read and the value it
 wrote; the checker accepts the trace only if the steps follow the order and every
 read is the value that dependency held at that moment.
 
-`TraceCoversThePlan` is the whole check: the trace covers the plan the engine
-reported before it evaluated, and every step is honest. The plan supplies the
+`TraceCoversThePlan` is the whole check for a committed transaction: the trace
+covers the plan the engine reported before it evaluated, and every step is honest.
+`TraceFollowsThePlan` is the same check for a transaction that failed, whose trace
+is a prefix of the plan because evaluation stopped where it failed — a prefix, and
+only a prefix: a trace that skips a step of the plan is rejected either way. The plan supplies the
 order and the dependency edges; the trace supplies only what the engine says it
 read and wrote. That split is the difference between a check that can fail and
 one that cannot: a checker that derives its expectations from the artefact it is
