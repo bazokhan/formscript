@@ -35,6 +35,12 @@ export interface RequestDescription {
    * it is the same on every attempt, so a receiver can recognise a retry.
    */
   readonly submissionId?: string;
+  /**
+   * The version of the record this request was built from. It travels in
+   * `If-Match` unless the host names another header, and a server that has
+   * moved on refuses the write instead of letting it overwrite the change.
+   */
+  readonly precondition?: string;
 }
 
 export type RequestBuildResult =
@@ -74,7 +80,14 @@ export interface RequestOptions {
   readonly submissionId?: string;
   /** The header the identity travels in. Defaults to `Idempotency-Key`. */
   readonly submissionHeader?: string;
+  /** The version of the record this request is based on, sent as `If-Match`. */
+  readonly precondition?: string;
+  /** The header the version travels in. Defaults to `If-Match`. */
+  readonly preconditionHeader?: string;
 }
+
+/** The header a version precondition travels in unless the host names another. */
+export const DEFAULT_PRECONDITION_HEADER = 'If-Match';
 
 /** The header a submission identity travels in unless the host names another. */
 export const DEFAULT_SUBMISSION_HEADER = 'Idempotency-Key';
@@ -86,6 +99,22 @@ export const DEFAULT_SUBMISSION_HEADER = 'Idempotency-Key';
  */
 export function submissionId(now: number, sequence: number): string {
   return `${now}-${sequence}`;
+}
+
+/**
+ * Puts a version precondition on a request, unless the host already set that
+ * header itself. A write that carries the version it was based on cannot
+ * silently overwrite a change that landed in between: the server refuses it.
+ */
+export function withVersionPrecondition(
+  request: RequestDescription,
+  version: string,
+  header: string = DEFAULT_PRECONDITION_HEADER,
+): RequestDescription {
+  const headers = hasHeader(request.headers, header)
+    ? { ...request.headers }
+    : { ...request.headers, [header]: version };
+  return { ...request, headers, precondition: version };
 }
 
 /**
@@ -253,14 +282,15 @@ export function buildRequest(
     timeout: declaration.timeout,
   };
 
-  return {
-    ok: true,
-    request:
-      options.submissionId === undefined
-        ? request
-        : withSubmissionIdentity(request, options.submissionId, options.submissionHeader),
-    parameters,
-  };
+  let built = request;
+  if (options.submissionId !== undefined) {
+    built = withSubmissionIdentity(built, options.submissionId, options.submissionHeader);
+  }
+  if (options.precondition !== undefined) {
+    built = withVersionPrecondition(built, options.precondition, options.preconditionHeader);
+  }
+
+  return { ok: true, request: built, parameters };
 }
 
 /** Builds the request of a source (§11.2). */

@@ -40,12 +40,14 @@ export {
   buildActionRequest,
   buildRequest,
   buildSourceRequest,
+  DEFAULT_PRECONDITION_HEADER,
   DEFAULT_SUBMISSION_HEADER,
   mapParameter,
   mapParameters,
   serializeBody,
   submissionId,
   withSubmissionIdentity,
+  withVersionPrecondition,
 } from './request.js';
 export type {
   MappedParameter,
@@ -67,6 +69,7 @@ export type { ActionState, ActionStatus, SourceState, SourceStatus } from './sta
 
 export {
   isClientErrorStatus,
+  isPreconditionFailure,
   isSuccessStatus,
   TransportTimeoutError,
 } from './transport.js';

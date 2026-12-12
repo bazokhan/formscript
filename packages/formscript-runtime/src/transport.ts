@@ -46,3 +46,12 @@ export function isSuccessStatus(status: number): boolean {
 export function isClientErrorStatus(status: number): boolean {
   return status >= 400 && status < 500;
 }
+
+/**
+ * Whether a response means the write was refused because the record changed
+ * since it was read (409 Conflict or 412 Precondition Failed). A conflict is
+ * never retried: re-sending the same write would be refused again.
+ */
+export function isPreconditionFailure(status: number): boolean {
+  return status === 409 || status === 412;
+}
