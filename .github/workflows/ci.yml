@@ -176,3 +176,11 @@ jobs:
           java-version: '21'
       - name: TLC on the model, and on the two broken variants it must reject
         run: bash scripts/check-tla.sh
+
+  dafny:
+    name: The core semantics, machine-checked
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dafny on specs/core, and no unproved escapes
+        run: bash scripts/check-dafny.sh
