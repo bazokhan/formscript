@@ -23,6 +23,6 @@ export type { EvaluationOutcome } from './evaluation.js';
 export { FLAGSHIP_ASSIGNMENTS, FLAGSHIP_OUTPUT_KEYS, flattenOutput, runFlagship } from './flagship.js';
 export type { FlagshipOutcome } from './flagship.js';
 export { runMultiDocumentCase } from './multi.js';
-export { generateCase, generateCases, PRODUCTIONS } from './generate.js';
-export type { GeneratedCase } from './generate.js';
+export { generateCase, generateCases, generateIntegerCase, PRODUCTIONS } from './generate.js';
+export type { GeneratedCase, GenExpr, StructuredCase, StructuredField } from './generate.js';
 export type { MultiDocumentOutcome } from './multi.js';
