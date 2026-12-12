@@ -184,3 +184,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Dafny on specs/core, and no unproved escapes
         run: bash scripts/check-dafny.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install
+        run: npm ci
+      - name: The verified checker, run over real engine traces
+        env:
+          DAFNY: dafny
+        run: npx vitest run packages/formscript-engine/test/trace-check.test.ts
