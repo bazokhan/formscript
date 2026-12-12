@@ -42,3 +42,6 @@ corpus/cache
 # Cursor
 .cursorrules
 .cursor/
+
+# Rejected traces written by the checker test, collected by CI on failure.
+trace-failures/
