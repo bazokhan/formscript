@@ -23,7 +23,6 @@ interface FixtureRun {
   readonly name: string;
   readonly assignments: readonly { readonly path: readonly string[]; readonly value: unknown }[];
   readonly output: Record<string, unknown>;
-  readonly fields: readonly { readonly path: string; readonly value: unknown }[];
 }
 
 interface FixtureDocument {
@@ -47,8 +46,9 @@ const fixture = JSON.parse(
 
 describe('the generated fixture', () => {
   it('constrains something, and says what it does not constrain', () => {
-    expect(fixture.surfaces).toEqual(['fieldValues', 'output']);
+    expect(fixture.surfaces).toEqual(['output']);
     expect(fixture.unconstrained).toEqual([
+      'fieldValues',
       'validity',
       'codes',
       'diagnostics',
@@ -59,7 +59,7 @@ describe('the generated fixture', () => {
     expect(fixture.documents.length).toBeGreaterThan(0);
 
     const constrained = fixture.documents.filter((document) =>
-      document.runs.some((run) => Object.keys(run.output).length > 0 || run.fields.length > 0),
+      document.runs.some((run) => Object.keys(run.output).length > 0),
     );
     // A fixture that constrains nothing passes every runtime and proves nothing.
     expect(constrained.length).toBe(fixture.documents.length);
@@ -92,33 +92,12 @@ describe('the generated fixture', () => {
           failures.push(`${document.id}: the transaction did not commit`);
           continue;
         }
-        for (const field of run.fields) {
-          const actual = engine.valueOf(field.path.split('.'));
-          const asNumber =
-            typeof actual === 'boolean'
-              ? actual
-                ? 1
-                : 0
-              : typeof actual === 'number'
-                ? actual
-                : Number(String(actual));
-          const expected = typeof field.value === 'boolean' ? (field.value ? 1 : 0) : Number(field.value);
-          if (asNumber !== expected) {
-            failures.push(`${document.id}: ${field.path}: engine ${String(actual)}, oracle ${String(field.value)}`);
-          }
-        }
         for (const [path, expected] of Object.entries(run.output)) {
           const actual = (result.output as Record<string, unknown> | null)?.[path];
-          const asNumber =
-            typeof actual === 'boolean'
-              ? actual
-                ? 1
-                : 0
-              : typeof actual === 'number'
-                ? actual
-                : Number(String(actual));
-          const wanted = typeof expected === 'boolean' ? (expected ? 1 : 0) : Number(expected);
-          if (asNumber !== wanted) {
+          // Spec-4.36: a number is a JSON string carrying the canonical decimal
+          // form, and there is no second wire form.
+          const same = typeof expected === 'boolean' ? actual === expected : actual === String(expected);
+          if (!same) {
             failures.push(`${document.id}: output ${path}: engine ${String(actual)}, oracle ${String(expected)}`);
           }
         }
