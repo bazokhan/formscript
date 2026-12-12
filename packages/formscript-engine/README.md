@@ -135,6 +135,39 @@ The digest is SHA-256 over the exported snapshot, computed in this package
 on the server and a journal that hashed differently in the two would be a
 second source of truth for one history.
 
+## Moving stored answers to the next revision
+
+A snapshot names fields by path, so a revision that keeps a field keeps its
+answer. `migrateSnapshot(snapshot, from, to)` moves what it can and says what it
+could not, instead of leaving the host to discover it after the restore.
+
+```ts
+const migration = migrateSnapshot(snapshot, v1Document, v2Document);
+
+migration.losses;  // [{ path: 'age', index: 0, reason: 'removed', detail: '...' }]
+migration.refusal; // null, or why the migration moved nothing
+new Engine(v2Document).restore(migration.snapshot).committed; // true
+```
+
+The rules:
+
+- **An answer travels only when the target declares the same path with the same
+  type.** A changed type is a loss (`type-changed`), not a coercion.
+- **A field the target removed is a loss** (`removed`), and a field the target
+  added is simply empty — that is not a loss, because nothing was lost.
+- **The target is the judge.** The migrated snapshot is restored into an engine
+  for the target document before it is returned; a snapshot the target refuses
+  comes back with `refusal` set.
+- **It never guesses.** A refused migration returns the source snapshot
+  unchanged, so nothing half-migrated can be restored by mistake.
+
+**Not migrated yet:** an answer that lives inside a repeat. A snapshot names a
+field by its own path and an instance index, and the model does not say which
+repeat an index belongs to, so an answer from a repeat cannot be told apart from
+a top-level answer of the same name. Until that is settled the migration refuses
+whenever the source document declares a repeat, and says so in `refusal`. This is
+the honest state of FORM-60, not a claim that repeats are handled.
+
 ## The host supplies what the engine cannot fetch
 
 The engine is synchronous and performs no I/O (Spec-9.1). What only the host

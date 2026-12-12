@@ -1,5 +1,7 @@
 export { Engine, pathOfExpression, serializeValue } from './engine.js';
 export { sha256Hex, stateDigest, TransactionJournal, verifyJournal } from './journal.js';
+export { migrateSnapshot } from './migrate.js';
+export type { SnapshotLoss, SnapshotLossReason, SnapshotMigration } from './migrate.js';
 export type {
   JournalAppend,
   JournalAssignment,
