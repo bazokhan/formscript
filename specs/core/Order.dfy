@@ -42,9 +42,10 @@ function Read(state: seq<int>, deps: set<nat>): map<nat,int>
   map d: nat | d in deps :: state[d]
 }
 
-function Eval(doc: Doc, order: seq<nat>, state: seq<int>, i: nat): seq<int>
+function Eval(doc: Doc, order: seq<nat>, state: seq<int>, i: nat): (out: seq<int>)
   requires WellFormed(doc, state)
   requires InRange(order, doc)
+  ensures |out| == |state|
   decreases |order| - i
 {
   if i >= |order| then state
