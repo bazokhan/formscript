@@ -1,3 +1,5 @@
+module Kleene {
+
 // The three-valued logic of Spec-6.12, machine-checked.
 //
 // The specification states the operators as rules, then as two tables, then
@@ -129,3 +131,5 @@ lemma OrderIsUnobservable(a: Tri, b: Tri)
   ensures And(a, b) == And(b, a)
   ensures Or(a, b) == Or(b, a)
 {}
+
+}
