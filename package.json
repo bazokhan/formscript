@@ -21,6 +21,7 @@
     "test:coverage": "vitest run --coverage",
     "verify:spec": "tsx packages/formscript-spec-lint/src/cli.ts",
     "verify:tla": "bash scripts/check-tla.sh",
+    "verify:dafny": "bash scripts/check-dafny.sh",
     "contrast": "tsx scripts/check-contrast.ts",
     "tutorial": "tsx scripts/check-tutorial.ts",
     "docs": "tsx scripts/check-docs.ts",
