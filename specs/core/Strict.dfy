@@ -1,3 +1,5 @@
+module Strict {
+
 // Absence propagation for a strict operation, machine-checked (Spec-6.8, Spec-6.9).
 //
 // Spec-6.8 states the rule for a strict operation in three clauses: `E` if any
@@ -72,4 +74,6 @@ lemma SwapOperands(a: Absence, b: Absence, c: Absence)
     { PropagateCommutes(Propagate(b, a), c); }
     Propagate(c, Propagate(b, a));
   }
+}
+
 }
