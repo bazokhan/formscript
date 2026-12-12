@@ -257,3 +257,23 @@ of a field that declares `optionsFrom` is materialised (Spec-4.26).
 * `source` fetching is not implemented; the host supplies a source's status and
   its value through `EngineOptions`.
 
+## The evaluation trace
+
+A host may pass `trace: (step) => void` in `EngineOptions`. The engine then
+reports one step per node instance per transaction: the node, which instance of
+its entity, the values it read with the nodes they came from, and the value the
+form now carries for it.
+
+The reads are the dependency graph's own edges, so a trace cannot disagree with
+the order the engine evaluated in: they are the same edge set. The trace is
+**off unless the host asks for it**; a host that does not ask pays one `undefined`
+check per node and sees no other difference.
+
+The trace is reported, not checked. `specs/core/Trace.dfy` is the verified
+checker: it accepts a trace only if the steps follow the order and every read is
+the value that dependency held at that moment. It cannot check the *value* — the
+engine's own arithmetic is not in the model — and the module says so.
+
+Applicability nodes report whether the field is applicable rather than a value,
+and collection nodes report the repeat count. A node whose evaluation fails
+reports no step.
