@@ -29,6 +29,12 @@ export interface RequestDescription {
   readonly headers: Readonly<Record<string, string>>;
   readonly body?: string;
   readonly timeout?: number;
+  /**
+   * The identity of the submission this request belongs to (Spec-11.12).
+   * It travels in `Idempotency-Key` unless the host names another header, and
+   * it is the same on every attempt, so a receiver can recognise a retry.
+   */
+  readonly submissionId?: string;
 }
 
 export type RequestBuildResult =
@@ -61,6 +67,40 @@ export interface RequestOptions {
   readonly formOutput?: unknown;
   /** Headers the host owns; the runtime owns auth (Spec-11.1). */
   readonly headers?: Readonly<Record<string, string>>;
+  /**
+   * The identity of this submission (Spec-11.12). The runtime mints one when
+   * the host does not supply it, and reuses it on every retry.
+   */
+  readonly submissionId?: string;
+  /** The header the identity travels in. Defaults to `Idempotency-Key`. */
+  readonly submissionHeader?: string;
+}
+
+/** The header a submission identity travels in unless the host names another. */
+export const DEFAULT_SUBMISSION_HEADER = 'Idempotency-Key';
+
+/**
+ * The identity of a submission: distinct per submission, stable across its
+ * retries (Spec-11.12). The runtime that sends the submission assigns it; a
+ * document may not compute it.
+ */
+export function submissionId(now: number, sequence: number): string {
+  return `${now}-${sequence}`;
+}
+
+/**
+ * Puts a submission identity on a request, unless the host already set that
+ * header itself. This is the one place that decides how the identity travels.
+ */
+export function withSubmissionIdentity(
+  request: RequestDescription,
+  identity: string,
+  header: string = DEFAULT_SUBMISSION_HEADER,
+): RequestDescription {
+  const headers = hasHeader(request.headers, header)
+    ? { ...request.headers }
+    : { ...request.headers, [header]: identity };
+  return { ...request, headers, submissionId: identity };
 }
 
 const OMIT = Symbol('formscript.omit');
@@ -205,15 +245,20 @@ export function buildRequest(
     headers['content-type'] = 'application/json';
   }
 
+  const request: RequestDescription = {
+    method: declaration.method,
+    url: buildUrl(declaration.url, parameters),
+    headers,
+    body: serialized.body,
+    timeout: declaration.timeout,
+  };
+
   return {
     ok: true,
-    request: {
-      method: declaration.method,
-      url: buildUrl(declaration.url, parameters),
-      headers,
-      body: serialized.body,
-      timeout: declaration.timeout,
-    },
+    request:
+      options.submissionId === undefined
+        ? request
+        : withSubmissionIdentity(request, options.submissionId, options.submissionHeader),
     parameters,
   };
 }

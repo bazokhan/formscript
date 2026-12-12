@@ -85,6 +85,44 @@ explicit duration is calendar-relative (Spec-3.12). A field whose `options`
 come from a source renders in a pending state until the source resolves
 (Spec-11.7).
 
+### The identity of a submission
+
+Spec-11.12 puts the identity of a submission on the runtime that sends it, not
+on the document: a form that mints its own identity cannot keep it stable
+across a retry, and two runtimes evaluating the same document would mint two
+different identities for one submission.
+
+The runtime puts that identity on the request — in `Idempotency-Key` unless the
+host names another header — and reuses it on every attempt of the same
+submission. A retry therefore carries the identity of the attempt it retries,
+and two submissions never share one.
+
+```ts
+const execution = await executeAction(action, {
+  transport,
+  clock,
+  submissionId: 'invoice-2026-12-0012', // the host may supply its own
+});
+
+execution.request?.submissionId;                  // 'invoice-2026-12-0012'
+execution.request?.headers['Idempotency-Key'];    // the same, on every attempt
+```
+
+Three rules follow, and they are the host's side of the contract:
+
+- **A receiver must treat two requests carrying the same identity as one
+  submission.** Without that the identity is a header nobody reads, and a
+  timeout followed by a retry still creates two records.
+- **The host supplies the identity when it has to survive a restart.** With no
+  `submissionId`, the runtime mints one from the clock and a counter for the
+  process — and a counter that restarts with the process can repeat one.
+- **A header the host already set is never overwritten**, whatever its case, so
+  a host that owns its wire format keeps it.
+
+The offline queue mints the identity when a submission is queued and stores it
+on the request, so a replay sends the identity a first attempt would have sent
+(Spec-11.9, Spec-11.12).
+
 ## Offline behaviour
 
 ```ts

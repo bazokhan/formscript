@@ -40,9 +40,12 @@ export {
   buildActionRequest,
   buildRequest,
   buildSourceRequest,
+  DEFAULT_SUBMISSION_HEADER,
   mapParameter,
   mapParameters,
   serializeBody,
+  submissionId,
+  withSubmissionIdentity,
 } from './request.js';
 export type {
   MappedParameter,

@@ -1,6 +1,10 @@
 import { diagnostic, type Diagnostic } from '@formscript/errors';
 import type { ActionDeclaration, ConflictPolicy } from './declaration.js';
-import type { RequestDescription } from './request.js';
+import {
+  submissionId as mintSubmissionId,
+  withSubmissionIdentity,
+  type RequestDescription,
+} from './request.js';
 import { isSuccessStatus, type Clock, type Transport } from './transport.js';
 
 /** A submission that has not reached the server yet. */
@@ -53,14 +57,21 @@ export class OfflineQueue {
     private readonly clock: Clock,
   ) {}
 
-  /** Queues a submission, keeping the conflict policy of its action (Spec-11.10). */
+  /**
+   * Queues a submission, keeping the conflict policy of its action (Spec-11.10).
+   *
+   * The queue mints the identity of the submission and puts it on the request
+   * it stores, so the identity survives the queue: a replay sends the same one
+   * a first attempt would have sent (Spec-11.12).
+   */
   async enqueue(action: ActionDeclaration, request: RequestDescription): Promise<EnqueueResult> {
     this.counter += 1;
     const now = this.clock.now();
+    const identity = mintSubmissionId(now, this.counter);
     const entry: QueuedSubmission = {
-      id: `${now}-${this.counter}`,
+      id: identity,
       action: action.name,
-      request,
+      request: withSubmissionIdentity(request, identity),
       conflict: action.conflict,
       enqueuedAt: now,
     };
