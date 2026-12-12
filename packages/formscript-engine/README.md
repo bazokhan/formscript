@@ -63,11 +63,14 @@ class Engine {
 
   exportSnapshot(): FormSnapshot;
   restore(snapshot: FormSnapshot): TransactionResult;
+
+  readonly journalEntries: readonly JournalEntry[];   // empty unless the host asked
+  exportJournal(): JournalDocument | null;
 }
 ```
 
 Also exported: `buildFormModel`, `buildDependencyGraph`, `RuntimeState`,
-`pathOfExpression` and `serializeValue`.
+`pathOfExpression`, `serializeValue`, `verifyJournal` and `sha256Hex`.
 
 ### The graph
 
@@ -88,6 +91,49 @@ interface DependencyGraph {
 Node ids are stable and readable: `value:<path>`, `applicability:<path>`,
 `derived:<path>:<property>`, `collection:<path>`, `relation:<name>:<path>`,
 `state:<name>` and `form:valid`.
+
+## The transaction journal
+
+A snapshot records state; the journal records history. Turn it on with
+`journal: true` and the engine appends one entry to every transaction it
+commits: the sequence number, who was acting, the transaction timestamp, the
+values the host applied, the state nodes the transaction reports as changed, and
+the digests of the form before and after.
+
+```ts
+const engine = new Engine(document, {
+  journal: true,
+  now: () => new Date(),
+  actor: () => session.userId, // asked once per transaction
+});
+
+engine.applyInput([{ path: ['name'], value: 'Ada' }]);
+
+engine.journalEntries[0]?.actor; // 'usr_1234'
+engine.exportJournal();          // { version, profile, initial, entries }
+```
+
+The rules it keeps:
+
+- **The engine never invents an actor.** With no `actor` option the entry says
+  `null`, which is a true statement: nobody was named.
+- **A refused transaction records nothing.** The form did not change, so there
+  is no history to keep. A submission records an entry even when it changed
+  nothing, because the submission itself is the event.
+- **The journal is a chain.** Every entry carries the digest of the state the
+  previous entry left, the hash of the entry before it, and its own hash over
+  everything it says. `verifyJournal(exported)` names the first entry that does
+  not add up, so a rewritten, reordered or dropped entry is detectable rather
+  than invisible.
+- **It never reaches the output document.** `$form.output` is byte-identical
+  with the journal on and off: the journal is the host's, not the form's.
+- **Off unless asked.** No entry is built and no state is digested when the host
+  does not turn it on.
+
+The digest is SHA-256 over the exported snapshot, computed in this package
+(`sha256Hex`) rather than imported, because the engine runs in the browser and
+on the server and a journal that hashed differently in the two would be a
+second source of truth for one history.
 
 ## The host supplies what the engine cannot fetch
 

@@ -1,4 +1,13 @@
 export { Engine, pathOfExpression, serializeValue } from './engine.js';
+export { sha256Hex, stateDigest, TransactionJournal, verifyJournal } from './journal.js';
+export type {
+  JournalAppend,
+  JournalAssignment,
+  JournalDocument,
+  JournalEntry,
+  JournalOperation,
+  JournalVerification,
+} from './journal.js';
 export type {
   AppliedEffect,
   Assignment,

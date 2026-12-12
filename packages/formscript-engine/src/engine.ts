@@ -33,6 +33,13 @@ import {
   type RelationModel,
   type StateModel,
 } from './model.js';
+import {
+  stateDigest,
+  TransactionJournal,
+  type JournalDocument,
+  type JournalEntry,
+  type JournalOperation,
+} from './journal.js';
 import { RuntimeState, type FieldRuntime } from './state.js';
 import type { ActionStatus, SourceStatus } from './status.js';
 import { resolveReference, type Scope } from '@formscript/scope';
@@ -52,6 +59,20 @@ export interface EngineOptions {
   readonly sourceStatus?: (name: string) => SourceStatus | undefined;
   /** The value a source produced, supplied by the host (Spec-4.26, Spec-11.7). */
   readonly sourceValue?: (name: string) => unknown;
+  /**
+   * Who is acting, asked once per transaction and recorded in the journal.
+   * The engine never invents an actor: a host that names none gets `null`.
+   */
+  readonly actor?: () => string | null;
+  /** Record a transaction journal. Off unless the host asks for it. */
+  readonly journal?: boolean;
+}
+
+/** What the engine needs to know about a transaction to journal it. */
+interface JournalRecord {
+  readonly operation: JournalOperation;
+  readonly assignments: readonly { readonly path: string; readonly value: unknown }[];
+  readonly detail: string | null;
 }
 
 export interface Assignment {
@@ -149,6 +170,8 @@ export class Engine {
   /** The judgement of every field, in document order (Spec-10.5). */
   private fieldJudgements: FormFieldValidation[] = [];
   private readonly options: EngineOptions;
+  /** The transaction journal, when the host asked for one. */
+  private journal: TransactionJournal | null = null;
   /** The states being read, so a self-referential state yields the unknown value. */
   private readonly evaluatingStates = new Set<string>();
 
@@ -163,6 +186,27 @@ export class Engine {
     this.graph = this.buildGraph();
 
     this.initialize();
+
+    // The journal starts from the state the document is in once it is built;
+    // the transaction that built it is not a host action and is not recorded.
+    this.journal =
+      options.journal === true
+        ? new TransactionJournal(
+            this.model.version,
+            this.model.profile,
+            stateDigest(this.exportSnapshot()),
+          )
+        : null;
+  }
+
+  /** The journal entries, oldest first; empty when the host asked for none. */
+  get journalEntries(): readonly JournalEntry[] {
+    return this.journal ? this.journal.entries : [];
+  }
+
+  /** The journal as a document a host can store, export or hand to an auditor. */
+  exportJournal(): JournalDocument | null {
+    return this.journal ? this.journal.export() : null;
   }
 
   /** The current validity judgement (Spec-10.13). */
@@ -258,7 +302,14 @@ export class Engine {
     }
     if (outcome.holdersChanged) this.graph = this.buildGraph();
 
-    return this.runTransaction(timestamp, outcome.changed, outcome.diagnostics, outcome.notices);
+    return this.runTransaction(timestamp, outcome.changed, outcome.diagnostics, outcome.notices, {
+      operation: 'input',
+      assignments: assignments.map((assignment) => ({
+        path: assignment.path.join('.'),
+        value: serializeValue(assignment.value),
+      })),
+      detail: null,
+    });
   }
 
   /** Changes the shape of a repeat and runs a transaction (Spec-9.12). */
@@ -279,6 +330,12 @@ export class Engine {
     const changed: string[] = [];
     const count = this.state.repeatCount(key);
     const max = entity.declaration?.max ?? null;
+    const detail =
+      mutation.op === 'add'
+        ? 'add'
+        : mutation.op === 'remove'
+          ? `remove ${mutation.index}`
+          : `move ${mutation.from} -> ${mutation.to}`;
 
     if (mutation.op === 'add') {
       if (max !== null && count >= max) {
@@ -316,7 +373,11 @@ export class Engine {
     }
 
     changed.push(...this.structuralChangeNodes(entity));
-    return this.runTransaction(timestamp, changed, [], []);
+    return this.runTransaction(timestamp, changed, [], [], {
+      operation: 'repeat',
+      assignments: [],
+      detail,
+    });
   }
 
   /**
@@ -342,7 +403,11 @@ export class Engine {
   /** Validates and projects the form for submission (Spec-10.13). */
   submit(): TransactionResult {
     const timestamp = this.beginTransaction();
-    return this.runTransaction(timestamp, [], [], []);
+    return this.runTransaction(timestamp, [], [], [], {
+      operation: 'submit',
+      assignments: [],
+      detail: null,
+    });
   }
 
   private beginTransaction(): Date {
@@ -351,6 +416,37 @@ export class Engine {
   }
 
   private runTransaction(
+    timestamp: Date,
+    changed: readonly string[],
+    diagnostics: Diagnostic[],
+    notices: string[],
+    record: JournalRecord,
+  ): TransactionResult {
+    const result = this.executeTransaction(timestamp, changed, diagnostics, notices);
+    if (result.committed && this.journal) this.record(timestamp, changed, record);
+    return result;
+  }
+
+  /**
+   * Appends the entry for a committed transaction.
+   *
+   * A transaction that is refused records nothing: the form did not change, so
+   * there is no history to keep. A submission records an entry even when it
+   * changed nothing, because the submission itself is the event.
+   */
+  private record(timestamp: Date, changed: readonly string[], record: JournalRecord): void {
+    this.journal?.append({
+      operation: record.operation,
+      actor: this.options.actor ? this.options.actor() : null,
+      at: timestamp.toISOString(),
+      assignments: record.assignments,
+      detail: record.detail,
+      changed,
+      after: stateDigest(this.exportSnapshot()),
+    });
+  }
+
+  private executeTransaction(
     timestamp: Date,
     changed: readonly string[],
     diagnostics: Diagnostic[],
@@ -1370,7 +1466,11 @@ export class Engine {
     }
     this.graph = this.buildGraph();
 
-    return this.runTransaction(timestamp, changed, [], []);
+    return this.runTransaction(timestamp, changed, [], [], {
+      operation: 'restore',
+      assignments: [],
+      detail: `${snapshot.fields.length} fields`,
+    });
   }
 
   /* -------------------------------------------------------------- *
@@ -1432,7 +1532,11 @@ export class Engine {
     }
     // The initial state is the result of a transaction, so every node is dirty.
     const timestamp = this.beginTransaction();
-    this.runTransaction(timestamp, this.graph.nodes.map((node) => node.id), [], []);
+    this.runTransaction(timestamp, this.graph.nodes.map((node) => node.id), [], [], {
+      operation: 'input',
+      assignments: [],
+      detail: 'the initial state',
+    });
   }
 }
 

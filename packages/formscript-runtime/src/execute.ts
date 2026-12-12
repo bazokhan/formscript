@@ -1,6 +1,6 @@
 import { diagnostic, type Diagnostic } from '@formscript/errors';
 import type { ActionDeclaration, ParameterMap } from './declaration.js';
-import { buildActionRequest, type RequestDescription } from './request.js';
+import { buildActionRequest, submissionId as mintSubmissionId, type RequestDescription } from './request.js';
 import type { ActionStatus } from './status.js';
 import {
   isClientErrorStatus,
@@ -24,6 +24,25 @@ export interface ActionExecutionOptions {
   readonly when?: boolean;
   /** The source of the jitter of the backoff; the host owns it. */
   readonly random?: () => number;
+  /**
+   * The identity of this submission (Spec-11.12). Supply it when the host
+   * already minted one, for example to keep it across a restart; the runtime
+   * mints one when it is absent and reuses it on every attempt.
+   */
+  readonly submissionId?: string;
+}
+
+/**
+ * The fallback source of submission identities: one counter for the process.
+ *
+ * A host that needs identities to survive a restart supplies its own, because
+ * a counter that restarts with the process can repeat one.
+ */
+let fallbackSequence = 0;
+
+function nextSubmissionId(clock: Clock): string {
+  fallbackSequence += 1;
+  return mintSubmissionId(clock.now(), fallbackSequence);
 }
 
 export interface ActionExecution {
@@ -73,10 +92,12 @@ export async function executeAction(
   action: ActionDeclaration,
   options: ActionExecutionOptions,
 ): Promise<ActionExecution> {
+  const identity = options.submissionId ?? nextSubmissionId(options.clock);
   const built = buildActionRequest(action, {
     params: options.params,
     when: options.when,
     formOutput: options.formOutput,
+    submissionId: identity,
   });
 
   if (!built.ok) {
