@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tokenize } from '@formscript/lexer';
 import { parse } from '@formscript/parser';
+import { generateIntegerCase } from '@formscript/conformance';
 import { Engine, type TracePlan, type TraceStep } from '../src/index.js';
 
 /**
@@ -172,9 +173,29 @@ function caseToDafny(name: string, run: Run, wrongInitial = false): string {
   }`;
 }
 
+/**
+ * Where a rejected case is written, so CI can hand the trace back.
+ *
+ * A verdict of "rejected" without the trace is a report a person cannot act on:
+ * they need the plan and the steps to see which read or which step the checker
+ * refused. The directory is cleared per run and uploaded by CI when the job fails.
+ */
+const FAILURE_DIRECTORY = join(process.cwd(), 'trace-failures');
+
+function writeFailure(name: string, run: Run): string {
+  mkdirSync(FAILURE_DIRECTORY, { recursive: true });
+  const file = join(FAILURE_DIRECTORY, `${name}.json`);
+  writeFileSync(
+    file,
+    `${JSON.stringify({ name, committed: run.committed, plan: run.plan, trace: run.trace }, null, 2)}\n`,
+    'utf8',
+  );
+  return file;
+}
+
 function runChecker(
   cases: readonly { name: string; run: Run; wrongInitial?: boolean }[],
-): { accepted: number; rejected: number } {
+): { accepted: number; rejected: number; failures: string[] } {
   const directory = mkdtempSync(join(tmpdir(), 'formscript-trace-'));
   const file = join(directory, 'cases.dfy');
   const body = cases.map((entry) => caseToDafny(entry.name, entry.run, entry.wrongInitial)).join('\n');
@@ -207,7 +228,14 @@ ${body}
   });
   const match = /accepted (\d+) rejected (\d+)/.exec(output);
   if (!match) throw new Error(`the checker printed no verdict: ${output}`);
-  return { accepted: Number(match[1]), rejected: Number(match[2]) };
+  const rejectedNames = output
+    .split('\n')
+    .map((line) => /^rejected: (.+)$/.exec(line.trim())?.[1])
+    .filter((value): value is string => value !== undefined);
+  const failures = cases
+    .filter((entry) => rejectedNames.includes(entry.name))
+    .map((entry) => `${entry.name}: ${writeFailure(entry.name, entry.run)}`);
+  return { accepted: Number(match[1]), rejected: Number(match[2]), failures };
 }
 
 const INPUTS = [
@@ -243,6 +271,21 @@ describeIfDafny('the verified checker judges real engine traces', () => {
     const run = runOf(FORM, INPUTS);
     const trace = [run.trace[0] as TraceStep, ...run.trace];
     expect(runChecker([{ name: 'repeated', run: { plan: run.plan, trace, committed: run.committed } }]).rejected).toBe(1);
+  });
+
+  it('writes the rejected trace where CI can collect it', () => {
+    rmSync(FAILURE_DIRECTORY, { recursive: true, force: true });
+    const run = runOf(FORM, INPUTS);
+    const trace = [...run.trace];
+    [trace[0], trace[1]] = [trace[1] as TraceStep, trace[0] as TraceStep];
+    const verdict = runChecker([{ name: 'artifact', run: { plan: run.plan, trace, committed: run.committed } }]);
+    expect(verdict.rejected).toBe(1);
+    expect(verdict.failures).toHaveLength(1);
+    const written = JSON.parse(readFileSync(join(FAILURE_DIRECTORY, 'artifact.json'), 'utf8'));
+    expect(written.name).toBe('artifact');
+    expect(written.plan.order.length).toBeGreaterThan(0);
+    expect(written.trace.length).toBeGreaterThan(0);
+    rmSync(FAILURE_DIRECTORY, { recursive: true, force: true });
   });
 
   it('rejects a stale read', () => {
@@ -297,8 +340,9 @@ interface Corpus {
 
 const corpus = JSON.parse(readFileSync(join(ROOT, 'fixtures', 'corpus.json'), 'utf8')) as Corpus;
 
-describeIfDafny('the verified checker accepts every corpus trace', () => {
-  it('runs the corpus through the checker and accepts all of it', { timeout: 600_000 }, () => {
+describeIfDafny('the verified checker accepts generated traces', () => {
+  it('runs generated documents through the checker and accepts all of them', { timeout: 600_000 }, () => {
+    rmSync(FAILURE_DIRECTORY, { recursive: true, force: true });
     const failures: string[] = [];
     let accepted = 0;
     const batch: { name: string; run: Run }[] = [];
@@ -307,8 +351,42 @@ describeIfDafny('the verified checker accepts every corpus trace', () => {
       if (batch.length === 0) return;
       const verdict = runChecker(batch);
       accepted += verdict.accepted;
-      if (verdict.rejected > 0) {
-        failures.push(`${verdict.rejected} of ${batch.length} traces rejected in this batch`);
+      failures.push(...verdict.failures);
+      if (verdict.rejected > verdict.failures.length) {
+        failures.push(`${verdict.rejected - verdict.failures.length} unnamed rejections in this batch`);
+      }
+      batch.length = 0;
+    };
+
+    for (let seed = 1; seed <= 40; seed += 1) {
+      const generated = generateIntegerCase(seed);
+      batch.push({
+        name: `generated-${seed}`,
+        run: runOf(generated.source, generated.assignments as never),
+      });
+      if (batch.length >= 20) flush();
+    }
+    flush();
+
+    expect(failures).toEqual([]);
+    expect(accepted).toBe(40);
+  });
+});
+
+describeIfDafny('the verified checker accepts every corpus trace', () => {
+  it('runs the corpus through the checker and accepts all of it', { timeout: 600_000 }, () => {
+    rmSync(FAILURE_DIRECTORY, { recursive: true, force: true });
+    const failures: string[] = [];
+    let accepted = 0;
+    const batch: { name: string; run: Run }[] = [];
+
+    const flush = () => {
+      if (batch.length === 0) return;
+      const verdict = runChecker(batch);
+      accepted += verdict.accepted;
+      failures.push(...verdict.failures);
+      if (verdict.rejected > verdict.failures.length) {
+        failures.push(`${verdict.rejected - verdict.failures.length} unnamed rejections in this batch`);
       }
       batch.length = 0;
     };

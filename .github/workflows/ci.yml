@@ -189,7 +189,16 @@ jobs:
           node-version: '22'
       - name: Install
         run: npm ci
+      - name: Build
+        run: npm run build
       - name: The verified checker, run over real engine traces
         env:
           DAFNY: dafny
         run: npx vitest run packages/formscript-engine/test/trace-check.test.ts
+      - name: The trace the checker rejected
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trace-failures
+          path: trace-failures/
+          if-no-files-found: ignore
