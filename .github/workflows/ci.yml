@@ -164,3 +164,15 @@ jobs:
         run: npm run corpus:report
       - name: The committed report must be the one the documents produce
         run: git diff --exit-code -- corpus/reports
+
+  tla:
+    name: The submission protocol, model-checked
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: TLC on the model, and on the two broken variants it must reject
+        run: bash scripts/check-tla.sh
