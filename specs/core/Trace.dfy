@@ -62,6 +62,20 @@ predicate TraceIsHonest(
     && TraceIsHonest(deps, order, state[st.node := st.writes], trace, i + 1)
 }
 
+// The whole check: the trace covers the plan the engine reported, and every step
+// of it is honest. Both halves come from the engine's own account of what it was
+// going to do and what it did, so a trace cannot be judged against itself.
+predicate TraceCoversThePlan(
+  deps: seq<set<nat>>, order: seq<nat>, state: seq<int>, trace: seq<Step>
+)
+  requires |state| == |deps|
+  requires forall d :: 0 <= d < |deps| ==> forall x :: x in deps[d] ==> x < |deps|
+  requires InRangeDeps(order, deps)
+  requires forall t :: 0 <= t < |trace| ==> trace[t].node < |state| && trace[t].node < |deps|
+{
+  |trace| == |order| && TraceIsHonest(deps, order, state, trace, 0)
+}
+
 // The point of the checker: an accepted trace's every read is the value its
 // dependency held at that moment, computed by the checker from the writes alone,
 // not taken on the engine's word.

@@ -269,6 +269,13 @@ the order the engine evaluated in: they are the same edge set. The trace is
 **off unless the host asks for it**; a host that does not ask pays one `undefined`
 check per node and sees no other difference.
 
+A host may also pass `tracePlan`, which is called once at the start of a
+transaction with the order the engine is about to evaluate and the dependency
+edges it will read. The plan and the trace are two separate accounts of the same
+transaction: the checker is handed the plan and the trace, so a trace cannot be
+judged against itself. A plan announces a transaction; the steps that follow
+belong to it.
+
 The trace is reported, not checked. `specs/core/Trace.dfy` is the verified
 checker: it accepts a trace only if the steps follow the order and every read is
 the value that dependency held at that moment. It cannot check the *value* — the

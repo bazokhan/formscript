@@ -72,6 +72,13 @@ reports, per step, the node it evaluated, the values it read and the value it
 wrote; the checker accepts the trace only if the steps follow the order and every
 read is the value that dependency held at that moment.
 
+`TraceCoversThePlan` is the whole check: the trace covers the plan the engine
+reported before it evaluated, and every step is honest. The plan supplies the
+order and the dependency edges; the trace supplies only what the engine says it
+read and wrote. That split is the difference between a check that can fail and
+one that cannot: a checker that derives its expectations from the artefact it is
+judging agrees with it by construction.
+
 It catches a step taken out of dependency order, a read of a node that is not a
 dependency, a stale read, a skipped step, a repeated step and a write recorded
 against the wrong node.
