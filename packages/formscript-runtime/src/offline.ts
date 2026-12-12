@@ -1,4 +1,5 @@
 import { diagnostic, type Diagnostic } from '@formscript/errors';
+import { submittableRefusal } from './execute.js';
 import type { ActionDeclaration, ConflictPolicy } from './declaration.js';
 import {
   submissionId as mintSubmissionId,
@@ -64,7 +65,13 @@ export class OfflineQueue {
    * it stores, so the identity survives the queue: a replay sends the same one
    * a first attempt would have sent (Spec-11.12).
    */
-  async enqueue(action: ActionDeclaration, request: RequestDescription): Promise<EnqueueResult> {
+  async enqueue(
+    action: ActionDeclaration,
+    request: RequestDescription,
+    options: { readonly submittable?: boolean; readonly allowUnsubmittable?: boolean } = {},
+  ): Promise<EnqueueResult> {
+    const refusal = submittableRefusal(action.name, options.submittable, options.allowUnsubmittable);
+    if (refusal !== null) return { ok: false, diagnostic: refusal };
     this.counter += 1;
     const now = this.clock.now();
     const identity = mintSubmissionId(now, this.counter);

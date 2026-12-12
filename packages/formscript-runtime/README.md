@@ -172,6 +172,36 @@ The protocol these rules describe is model-checked in
 `NoLostUpdate` hold for every interleaving of the bounded model, and the two
 configurations that delete one mechanism each are rejected by TLC.
 
+### A submission the form does not allow
+
+`submittable` is the engine's judgement of whether the form may be submitted
+(Spec-10.13). The runtime refuses to send a form that is not submittable unless
+the host says otherwise explicitly, and the refusal happens before a request is
+built, so nothing is minted, sent or queued.
+
+```ts
+const execution = await executeAction(action, {
+  transport,
+  clock,
+  submittable: engine.validity.submittable,
+  // allowUnsubmittable: true, // only for a host with a reason of its own
+});
+```
+
+The default is the safe one: a host that does not pass `submittable` keeps the
+old behaviour, and a host that passes `false` gets a refusal instead of a
+submission the form itself calls invalid. The offline queue applies the same rule
+through the same function, so the two paths cannot drift apart.
+
+### A submission body is the whole document
+
+The body of an action is the entire `$form.output` (Spec-11.4), so a submission
+is a **replace**, never a patch: every applicable field travels every time, and a
+field that is applicable but unanswered travels as `null` (Spec-4.35). A host
+that wants to patch a record has to read it, merge, and send the result. The
+runtime will not send a delta, because a delta and a document are different
+things and a receiver that treats one as the other loses data.
+
 ## Offline behaviour
 
 ```ts
