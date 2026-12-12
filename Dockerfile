@@ -36,7 +36,7 @@ ARG FORMSCRIPT_ANALYTICS_WEBSITE_ID
 ENV FORMSCRIPT_ANALYTICS_SCRIPT_URL=$FORMSCRIPT_ANALYTICS_SCRIPT_URL FORMSCRIPT_ANALYTICS_WEBSITE_ID=$FORMSCRIPT_ANALYTICS_WEBSITE_ID
 RUN npm run build:site
 
-FROM nginx:1.27-alpine AS runtime
+FROM nginx:1.31-alpine AS runtime
 
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/site/dist /usr/share/nginx/html
