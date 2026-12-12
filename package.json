@@ -4,7 +4,7 @@
   "license": "AGPL-3.0-only",
   "author": "Mohamed Elbaz",
   "type": "module",
-  "description": "FormScript reference implementation — a packages monorepo built from the FormScript Language Specification.",
+  "description": "FormScript reference implementation \u2014 a packages monorepo built from the FormScript Language Specification.",
   "workspaces": [
     "packages/*"
   ],
@@ -49,7 +49,8 @@
     "corpus:fixtures": "tsx scripts/corpus/publish-fixtures.ts",
     "measure:composition": "tsx scripts/measure-composition.ts",
     "corpus:x": "npm run corpus:xfetch && npm run corpus:xconvert && npm run corpus:xreport",
-    "formscript": "tsx packages/formscript-cli/src/bin.ts"
+    "formscript": "tsx packages/formscript-cli/src/bin.ts",
+    "fixture:oracle": "tsx scripts/generate-oracle-fixture.ts"
   },
   "devDependencies": {
     "@codemirror/autocomplete": "^6.20.4",
