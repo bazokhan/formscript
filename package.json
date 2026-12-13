@@ -22,6 +22,7 @@
     "verify:spec": "tsx packages/formscript-spec-lint/src/cli.ts",
     "verify:tla": "bash scripts/check-tla.sh",
     "verify:dafny": "bash scripts/check-dafny.sh",
+    "verify:smt": "python3 scripts/check-smt.py",
     "contrast": "tsx scripts/check-contrast.ts",
     "tutorial": "tsx scripts/check-tutorial.ts",
     "docs": "tsx scripts/check-docs.ts",

@@ -177,6 +177,32 @@ jobs:
       - name: TLC on the model, and on the two broken variants it must reject
         run: bash scripts/check-tla.sh
 
+  smt:
+    name: The SMT obligations, each unsat
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Z3
+        run: pip install z3-solver
+      - name: Every obligation comes back unsat
+        run: python3 scripts/check-smt.py
+      - name: The obligations, and what Z3 said
+        if: always()
+        run: |
+          mkdir -p smt-evidence
+          python3 scripts/check-smt.py > smt-evidence/results.txt 2>&1 || true
+          cp specs/smt/*.smt2 smt-evidence/
+      - name: Archive the proofs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smt-obligations
+          path: smt-evidence/
+          if-no-files-found: error
+
   dafny:
     name: The core semantics, machine-checked
     runs-on: ubuntu-latest
