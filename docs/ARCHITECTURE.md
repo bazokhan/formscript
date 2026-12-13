@@ -47,7 +47,7 @@ one cross-cutting concern, and depends only on the stages before it.
 | `profile` | §5.6 | `errors` | Profile pinning |
 | `cost` | §6.6 | `ast`, `profile` | The static cost model and its budgets |
 | `evaluator` | §6 | `ast`, `decimal`, `errors`, `types` | Expression evaluation |
-| `analyzer` | §2.3, §9.4 | `ast`, `cost`, `errors`, `scope`, `types` | The static-error commitment |
+| `analyzer` | §2.3, §9.4 | `ast`, `cost`, `errors`, `scope`, `types`, `validation` | The static-error commitment |
 | `validation` | §10 | `ast`, `decimal`, `errors`, `evaluator`, `types` | Constraint evaluation, validity derivation |
 | `engine` | §9 | `ast`, `decimal`, `errors`, `evaluator`, `scope`, `types`, `validation` | Transactions, the dependency graph, output projection |
 | `property` | — | `analyzer`, `ast`, `decimal`, `engine`, `errors`, `evaluator`, `lexer`, `parser`, `types` | Property-based and metamorphic tests of the language (private, test-only) |
@@ -100,7 +100,7 @@ arithmetic happens, and it is deliberately standalone: the guarantee that
 `0.1 + 0.2 == 0.3` is true is a guarantee about this package, not about the
 evaluator that uses it.
 
-**`evaluator` and `analyzer` are siblings.** They share `types` and `scope` but
+**`analyzer` asks `validation` for §10.6.1.** The decision procedure that decides whether a field has a satisfiable value lives in `validation` and nowhere else, so the analyzer depends on it rather than carrying its own copy: a rule fixed there is fixed on the surface an author sees, and there is one place a rule can be wrong. `analyzer` and `evaluator` are otherwise siblings. They share `types` and `scope` but
 not each other. The evaluator answers "what is this expression's value"; the
 analyser answers "can this document ever be compiled". The analyser's tier A1
 satisfiability analysis (§10.6.1) works on the AST and the type lattice and

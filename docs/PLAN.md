@@ -79,9 +79,11 @@ packages/
 ```
 
 Dependency direction is strictly downward: `errors` ← `ast` ← `lexer`/`parser` ←
-`types` ← `scope` ← `cost` ← `evaluator` ← `analyzer` ← `validation`/`engine` ←
+`types` ← `scope` ← `cost` ← `evaluator` ← `validation` ← `analyzer`/`engine` ←
 `runtime`/`cli`, with `render-dom` above `engine` as a host-side concern. No
-package imports upward, and no cycles are permitted.
+package imports upward, and no cycles are permitted. The analyzer sits above
+`validation` because it asks it for the §10.6.1 decision procedure rather than
+carrying a second copy of the rules.
 
 ---
 

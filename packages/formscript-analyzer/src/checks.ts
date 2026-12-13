@@ -23,6 +23,7 @@ import {
 } from '@formscript/errors';
 import { buildScopes, isDataBearing, scopeChain, type Declaration, type Scope } from '@formscript/scope';
 import { CORE_2026_1_BUDGET, costOf, type CostBudget } from '@formscript/cost';
+import { analyzeSatisfiability } from '@formscript/validation';
 import {
   describeType,
   isAssignable,
@@ -143,6 +144,37 @@ export class Analyzer {
     this.visitBlock(document.form.body, this.root, 'form', []);
     this.checkCycles();
     this.checkDocumentBudget();
+    this.reportSatisfiability(document);
+  }
+
+  /**
+   * The tier A1 and tier A2 findings, from the one decision procedure (Spec-10.19
+   * to Spec-10.29).
+   *
+   * The rules are not restated here. `@formscript/validation` owns the procedure -
+   * the domain intersection, the finite sets, the pattern languages, the multiple
+   * search - and this class asks it, so a rule fixed there is fixed on the surface
+   * an author sees, and there is one place a rule can be wrong rather than two.
+   *
+   * Spec-10.22 gives the `E-BOUND-*` codes precedence over `E-SAT-01`, and they are
+   * reported above, by the checks that know which constraint contradicted which. A
+   * field that already carries one of those codes is therefore not reported again
+   * here.
+   */
+  private reportSatisfiability(document: Document): void {
+    const bounded = new Set(
+      this.diagnostics
+        .filter((entry) => entry.code.startsWith('E-BOUND-'))
+        .map((entry) => entry.path ?? ''),
+    );
+    for (const finding of analyzeSatisfiability(document).findings) {
+      const path = finding.path.join('.');
+      if (bounded.has(path)) continue;
+      this.report(finding.code, finding.span ?? document.form.meta.span, finding.message, {
+        path,
+        ...(finding.code.startsWith('W-') ? { severity: 'warning' as const } : {}),
+      });
+    }
   }
 
   /** Maps every declaration to the block statement that declared it. */
@@ -493,10 +525,7 @@ export class Analyzer {
             { path: name },
           );
         }
-        this.checkSatisfiability(
-          declaration,
-          validate.validations.map((validation) => validation.constraint),
-        );
+        this.checkEnumOptions(declaration);
       }
     }
   }
@@ -1284,86 +1313,21 @@ export class Analyzer {
   }
 
   /* ---------------------------------------------------------------- *
-   * Tier A1 satisfiability (§10.6.1)
+   * Options against the enum they belong to (§10.6.1)
    * ---------------------------------------------------------------- */
 
-  private checkSatisfiability(declaration: Declaration, constraints: readonly Constraint[]): void {
+  /**
+   * The one satisfiability rule the analyzer keeps for itself: a field whose
+   * `options` name none of its enum's keys.
+   *
+   * It is a document consistency check rather than a domain question - `options`
+   * is not a constraint, so the decision procedure has no rule for it - and every
+   * other rule of §10.6.1 is asked of `@formscript/validation`, which owns the
+   * procedure.
+   */
+  private checkEnumOptions(declaration: Declaration): void {
     const type = declaration.type;
     if (!type) return;
-
-    const unguarded = constraints.filter((constraint) => !('when' in constraint && constraint.when));
-    const numeric = unguarded.filter(
-      (constraint): constraint is Extract<Constraint, { kind: 'numeric' }> => constraint.kind === 'numeric',
-    );
-    const lengths = unguarded.filter(
-      (constraint): constraint is Extract<Constraint, { kind: 'length' }> => constraint.kind === 'length',
-    );
-
-    const bound = type.bound;
-    let lower = bound?.min;
-    let upper = bound?.max;
-
-    for (const constraint of numeric) {
-      const value = staticNumber(constraint.value);
-      if (value === null) continue;
-      if (constraint.name === 'min') {
-        if (upper !== undefined && value > upper) {
-          this.report(
-            'E-BOUND-03',
-            constraint.span,
-            `min ${value} is above the type's upper bound of ${upper}`,
-            { path: declaration.path.join('.') },
-          );
-          return;
-        }
-        lower = lower === undefined ? value : Math.max(lower, value);
-      } else {
-        if (upper !== undefined && value > upper) {
-          this.report(
-            'E-BOUND-02',
-            constraint.span,
-            `max ${value} is above the type's upper bound of ${upper}`,
-            { path: declaration.path.join('.') },
-          );
-          return;
-        }
-        upper = upper === undefined ? value : Math.min(upper, value);
-      }
-    }
-
-    if (lower !== undefined && upper !== undefined && lower > upper) {
-      this.report(
-        'E-BOUND-01',
-        declaration.span,
-        `min ${lower} is greater than max ${upper}`,
-        { path: declaration.path.join('.') },
-      );
-      return;
-    }
-
-    if (type.name === 'string') {
-      let minLength = bound?.min;
-      let maxLength = bound?.max;
-      for (const constraint of lengths) {
-        const value = staticNumber(constraint.value);
-        if (value === null) continue;
-        if (constraint.name === 'minLength') {
-          minLength = minLength === undefined ? value : Math.max(minLength, value);
-        } else {
-          maxLength = maxLength === undefined ? value : Math.min(maxLength, value);
-        }
-      }
-      if (minLength !== undefined && maxLength !== undefined && minLength > maxLength) {
-        this.report(
-          'E-BOUND-01',
-          declaration.span,
-          `minLength ${minLength} is greater than maxLength ${maxLength}`,
-          { path: declaration.path.join('.') },
-        );
-        return;
-      }
-    }
-
     if (type.name === 'enum' && type.options && type.options.length > 0) {
       const keys = new Set(type.options);
       const options = this.optionKeysOf(declaration);

@@ -23,6 +23,9 @@
     },
     {
       "path": "../formscript-types"
+    },
+    {
+      "path": "../formscript-validation"
     }
   ]
 }
