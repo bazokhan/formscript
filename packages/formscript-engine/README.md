@@ -284,6 +284,25 @@ of a field that declares `optionsFrom` is materialised (Spec-4.26).
     and marks it pending rather than invalid (Spec-11.7). A value outside the
     enum of the field is `E-TYPE-04` and aborts the transaction (Spec-4.28).
 
+## A document that did not parse
+
+The parser returns a document even when it reported errors: it builds what it
+could read and puts the rest in `diagnostics`. `new Engine(document)` has no way
+to see those diagnostics, so it will build a model from that partial document and
+run it. A host that parses and ignores the diagnostics therefore runs a document
+another runtime refuses at the first unreadable token, and the difference shows up
+later as a disagreement rather than as an error.
+
+A host MUST refuse a document whose parse reported an error before it builds an
+engine. The CLI is the reference: `loadDocument` in `@formscript/cli` returns
+`{ kind: 'failed', diagnostics }` for a document with parse or resolution errors
+and no document at all, and every command path checks it first. A library host
+does the same with three lines: parse, check `diagnostics`, and only then build
+the model.
+
+This is a defect of the handoff rather than of the grammar, and it is recorded as
+FORM-76.
+
 ## Not implemented
 
 * `action` blocks are not executed. Their `when` guards are ordinary
