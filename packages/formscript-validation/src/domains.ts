@@ -168,14 +168,60 @@ export function acceptableLengths(domain: Domain): { lo: number; hi: number | nu
   return { lo, hi };
 }
 
+function gcd(left: bigint, right: bigint): bigint {
+  let a = left < 0n ? -left : left;
+  let b = right < 0n ? -right : right;
+  while (b !== 0n) {
+    const remainder = a % b;
+    a = b;
+    b = remainder;
+  }
+  return a;
+}
+
+/**
+ * The smallest value that is both whole and a multiple of the step.
+ *
+ * A whole value that is a multiple of the step is a multiple of this one, so it
+ * is the lattice the search steps along. `0.5` gives `1`, `0.7` gives `7` and
+ * `0.25` gives `1`: a multiple of `0.5` is whole only when the count is even, a
+ * multiple of `0.7` is whole only at a multiple of ten counts, and every multiple
+ * of `0.25` at a multiple of four.
+ */
+function wholeMultiple(step: Decimal): Decimal {
+  const magnitude = step.abs();
+  if (magnitude.isInteger()) return magnitude;
+
+  let scaled = magnitude;
+  let scale = 1n;
+  while (!scaled.isInteger()) {
+    scaled = scaled.mul(Decimal.fromInt(10));
+    scale *= 10n;
+  }
+  // The step is `scaled / scale` in lowest terms up to a common factor, so the
+  // whole multiples of the step are the multiples of `scaled / gcd`.
+  const divisor = gcd(scaled.toBigInt(), scale);
+  return Decimal.fromInt(scaled.toBigInt() / divisor);
+}
+
+/**
+ * Whether the interval holds a multiple of the step (Spec-10.23).
+ *
+ * The search starts at the smallest acceptable value at or above the lower
+ * bound: the smallest multiple of the lattice, which is the step itself unless
+ * the field is integral, in which case it is the smallest whole multiple of the
+ * step. A value that is not whole is not a candidate that has to be rejected -
+ * the next multiple may be whole - so the interval is empty only when the first
+ * acceptable value lies above the upper bound.
+ */
 function intervalHasMultiple(range: NumericRange, step: Decimal, integral: boolean): boolean {
   if (range.min === null || range.max === null) return true;
   if (step.isZero()) return true;
   try {
-    const candidate = range.min.div(step).ceil().mul(step);
-    if (candidate.compare(range.max) > 0) return false;
-    if (integral && !candidate.isInteger()) return false;
-    return true;
+    const lattice = integral ? wholeMultiple(step) : step.abs();
+    if (lattice.isZero()) return true;
+    const candidate = range.min.div(lattice).ceil().mul(lattice);
+    return candidate.compare(range.max) <= 0;
   } catch {
     return true;
   }
