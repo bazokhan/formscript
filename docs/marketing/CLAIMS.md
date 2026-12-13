@@ -16,6 +16,22 @@ Examples:
 - `formscript lint` / `run` / `conformance` / `level` exist and the level command checks the declaration.
 - Two conforming runtimes produce identical field values, validity states, validation error codes and output documents for a fixed document and a fixed script of transactions (Spec-15.6, level 4). The second runtime is a Kotlin implementation, pinned to the same revision of the specification.
 
+## Verified
+
+Backed by an artifact a CI job produces. [`docs/VERIFICATION.md`](../VERIFICATION.md)
+names each artifact, the job that produces it, what it proves and what it does not.
+A sentence that is not backed there does not belong in this section.
+
+- The core semantics of §9 are machine-checked in Dafny, and the engine's traces for 219 corpus documents and 40 generated traces are checked against that model.
+- The submission and concurrent-write protocol is model-checked in TLA+: no double submission and no lost update in the bounded model.
+- Two runtimes produce the same field values, validity states, error codes and output documents for a fixed document and a fixed script of transactions, on the corpus oracle and on the generated cases.
+- Both runtimes record the same transaction journal for the same script, byte for byte.
+- The fixtures a second implementation is judged by are pinned to one revision of the specification, and the pin is checked against the files it names.
+
+Nothing here proves the two runtimes equivalent. They are checked against one
+verified oracle and against each other on the surfaces it covers; equivalence is
+a theorem nobody has written.
+
 ## Spec
 
 The language requires it. A host (transport, clock, durable store), or a renderer that is not yet shipped, is still missing.
