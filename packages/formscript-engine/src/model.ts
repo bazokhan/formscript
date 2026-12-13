@@ -286,6 +286,11 @@ export function buildFormModel(document: Document): FormModel {
     const ordered = [...entities].sort((a, b) => a.order - b.order);
     for (const entity of ordered) {
       if (entity.kind !== 'field' && entity.kind !== 'choice' && entity.kind !== 'repeat') continue;
+      // Spec-4.45: the members of a `repeat` are projected inside each element,
+      // named by their own names. Listing an entity that lives in a repeat as an
+      // entry of its own would project one value twice, the second time under a
+      // dotted key that is not a path the output document has.
+      if (entity.repeatPath !== null) continue;
       output.push({ path: entity.path, type: entity.type ?? { name: 'array', element: ANY } });
     }
   }
