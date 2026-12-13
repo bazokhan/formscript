@@ -572,6 +572,46 @@ describe('§10.6 — satisfiability analysis', () => {
     expect(report.findings).toHaveLength(0);
   });
 
+  it('looks past a multiple that is not whole to one that is (Spec-10.23)', () => {
+    // The first multiple of 0.5 at or above 1.2 is 1.5, which is not whole, and
+    // the field is an integer: the procedure used to stop there and call the
+    // domain empty, though 2 and 3 satisfy every constraint.
+    const report = findings(`
+      form t version = "1.0" {
+        field n { type = integer, validate { min = 1.2, max = 3, multipleOf = 0.5 } }
+      }
+    `);
+    expect(report.findings).toHaveLength(0);
+  });
+
+  it('looks past a multiple that is not whole at the negative end too (Spec-10.23)', () => {
+    const report = findings(`
+      form t version = "1.0" {
+        field n { type = integer, validate { min = -1.99, max = -1.00, multipleOf = 0.5 } }
+      }
+    `);
+    expect(report.findings).toHaveLength(0);
+  });
+
+  it('still reports an integer interval whose only multiples are not whole (Spec-10.23)', () => {
+    const report = findings(`
+      form t version = "1.0" {
+        field n { type = integer, validate { min = 1.2, max = 1.4, multipleOf = 0.5 } }
+      }
+    `);
+    expect(report.tierA1.map((finding) => finding.code)).toContain('E-SAT-01');
+  });
+
+  it('finds a whole multiple of a step that is not a unit fraction (Spec-10.23)', () => {
+    // Whole multiples of 0.7 are the multiples of 7, so 7 is in [0.7, 7].
+    const report = findings(`
+      form t version = "1.0" {
+        field n { type = integer, validate { min = 0.7, max = 7, multipleOf = 0.7 } }
+      }
+    `);
+    expect(report.findings).toHaveLength(0);
+  });
+
   it('treats a guarded constraint as not binding (Spec-10.25)', () => {
     const report = findings(`
       form t version = "1.0" {
