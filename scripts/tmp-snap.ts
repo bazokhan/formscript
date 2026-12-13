@@ -1,0 +1,11 @@
+import { readFileSync } from 'node:fs';
+import { Engine, stateDigest } from '../packages/formscript-engine/src/index.js';
+import { tokenize } from '../packages/formscript-lexer/src/index.js';
+import { parse } from '../packages/formscript-parser/src/index.js';
+const fx = JSON.parse(readFileSync('fixtures/journal.json', 'utf8'));
+const tokens = tokenize(fx.document, { file: 'j.forms' });
+const parsed = parse(tokens.tokens, { file: 'j.forms' }) as any;
+const engine: any = new Engine(parsed.document, { now: () => new Date(fx.now), journal: true, actor: () => null });
+const snap = engine.exportSnapshot();
+console.log(JSON.stringify(snap));
+console.log('digest', stateDigest(snap));

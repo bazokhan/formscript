@@ -1383,7 +1383,7 @@ describe('FORM-68 — a field inside a repeat is addressed by its instance index
         max = 3
         field name { type = string }
       }
-      output { household: repeat }
+      output { household: array }
     }
   `;
 

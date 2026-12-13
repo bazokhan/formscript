@@ -28,7 +28,7 @@ const DOCUMENT = `form journal version = "1.0" {
     max = 3
     field member { type = string }
   }
-  output { name: string, age: integer, household: repeat }
+  output { name: string, age: integer, household: array }
 }`;
 
 /** The script of transactions, each with the actor the host named for it. */
