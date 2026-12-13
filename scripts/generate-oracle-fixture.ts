@@ -24,16 +24,23 @@
  * Needs Dafny on the path, like the trace and oracle tests.
  */
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { generateIntegerCase, type GenExpr, type StructuredCase } from '@formscript/conformance';
 
+import { specRevision } from './spec-revision.js';
+
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const DAFNY = process.env['DAFNY'] ?? 'dafny';
 const SEEDS = 40;
+// The revision the fixture states is the revision of the specification it was
+// generated against, read from the specification rather than written down: a
+// fixture that says r28 while the manifest pins r29 is two answers to one
+// question.
+const SPEC = join(ROOT, 'FormScript-Language-Specification.md');
 
 function refsOf(expr: GenExpr): number[] {
   switch (expr.kind) {
@@ -179,7 +186,7 @@ if (!constrained) throw new Error('the generated fixture constrains no surface; 
 const fixture = {
   description:
     'Generated cases with the output document the verified core computes. Only the output document is constrained. Validity, error codes, diagnostics, content, applicability and touched are unconstrained because the core has no model of them. The host API representation of a field value is unconstrained because the published specification does not settle it: Spec-5.8 says what an expression reads and Spec-4.36 says how a number crosses the wire, and neither says what a host is handed. Numbers in the output document are canonical decimal strings, as Spec-4.36 requires.',
-  specRevision: 28,
+  specRevision: specRevision(readFileSync(SPEC, 'utf8')),
   now: '2026-03-04T05:06:07.890Z',
   surfaces: ['output'],
   unconstrained: ['fieldValues', 'validity', 'codes', 'diagnostics', 'content', 'applicability', 'touched'],
