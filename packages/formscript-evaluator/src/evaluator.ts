@@ -240,7 +240,8 @@ export class Evaluator {
 
   private evaluateUnary(expression: Extract<Expression, { kind: 'unary' }>): unknown {
     const operand = this.evaluate(expression.operand);
-    if (expression.operator === '!') {
+    // §6.2 gives `!` and `not` the same row: three-valued negation (Spec-6.12).
+    if (expression.operator === '!' || expression.operator === 'not') {
       const truth = negate(operand);
       return truth === 'E' ? ERROR : valueOfTruth(truth);
     }

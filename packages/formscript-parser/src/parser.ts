@@ -606,6 +606,14 @@ class Parser {
     const hasHeader = expanded.length > 0;
     const emptyBody = (): Block => ({ span: this.current.span, statements: [] });
     if (dataBearing) this.dataPath.push(name);
+    // Only a non-empty header may omit the braces (Spec-4.64). A block whose
+    // header is empty and which is not followed by '{' used to keep an empty
+    // body silently, so the statements the author wrote inside it were parsed
+    // as siblings of the block: a repeat whose body vanished, and a field that
+    // escaped the repeat it was written in.
+    if (!hasHeader && !this.isPunctuation('{')) {
+      this.report('E-SYN-01', `expected '{' after the '${blockKind}' block name`, this.current.span);
+    }
     const body = hasHeader && !this.isPunctuation('{') ? emptyBody() : this.parseBlock();
     if (dataBearing) this.dataPath.pop();
 

@@ -146,6 +146,7 @@ describe('a write the server refused because the record moved', () => {
     expect(execution.status).toBe('error');
     expect(execution.conflict).toBe(true);
     expect(execution.response?.status).toBe(412);
+    expect(execution.diagnostics[0]?.code).toBe('E-IO-05');
     expect(headerOf(transport.requests[0]!)).toBe('v7');
   });
 

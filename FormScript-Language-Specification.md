@@ -46,6 +46,21 @@ normative text.
 
 ## Revision history
 
+### r29 — 2026-12-13
+
+The code learned four things at the boundary that the text did not say, and two
+of them had no code to report.
+
+| # | Change | Reason |
+|---|---|---|
+| 1 | §11: new Spec-11.13 (the identity of a submission on the wire) | Spec-11.12 said a runtime assigns the identity of a submission and preserves it across a retry, and said nothing about how it reaches the receiver. An identity that stays inside the runtime cannot make a retry a repeat, so the header it travels in, the default name, its stability across the attempts of one submission and the host's right to name another header are now stated |
+| 2 | §11: new Spec-11.14 (the version a write was based on) | a write that carries no version overwrites whatever the server holds, and no statement mentioned a precondition, so two hosts that read one record and write it back were a lost update decided by whichever store they happened to use |
+| 3 | §11: new Spec-11.15 (a submission body is the whole document) | the body was defined as the whole `$form.output` in one place and nothing drew the consequence: a submission is a replacement and never a patch, which is the difference between a receiver that merges and a receiver that overwrites |
+| 4 | §11: new Spec-11.16 (a submission the form does not allow) | `submittable` is a judgement the engine computes (Spec-10.13) and nothing required the sending runtime to consult it, so a host could send a form its own engine called invalid |
+| 5 | §9: new Spec-9.16 and Spec-9.17 (the transaction journal) | the audit trail was a package decision rather than a statement, so two runtimes could record one history in two shapes and hash it two ways. §9 now fixes the fields, their order and what the hash covers, and Spec-9.17 requires two runtimes that record a journal to agree on it |
+| 6 | §14.6: `E-IO-05`, `E-STATE-02` | the two refusals above had no code of their own: a write refused for a stale version and a submission refused for an invalid form were both reported as `E-IO-02`, "action failed", so a host could tell a conflict from a failure only by reading a message |
+| 7 | no language feature is added, so the language version stays 1.1.0 | every statement in this revision describes behaviour a runtime already has at the boundary; a document that parsed before r29 parses after it, and no field, type, constraint or expression changes meaning |
+
 ### r28 — 2026-12-03
 
 The declarations authors write most were written out long, even where one
@@ -3618,6 +3633,37 @@ set of filled fields MUST read the fields it cares about.
 > so its answer is the answer of the last evaluation, and the rule for an
 > author is the rule for any other read: read what you depend on.
 
+**Spec-9.16 (the transaction journal).** A runtime MAY record a journal of the
+transactions it commits, and MUST record one when the host asks for it. The
+journal is a chain of entries, oldest first. Each entry MUST carry its position
+in the chain, the operation that produced the transaction (an input, a `repeat`
+change, a submission, or a restore), the actor the host named for that
+transaction or `null` when the host named none, the transaction timestamp
+(Spec-9.8), the values the transaction applied with the path each was applied
+to, the state nodes the transaction reports as changed, a digest of the form
+before the transaction and a digest of it after, the hash of the entry before it
+(`null` for the first), and its own hash. An entry's hash MUST cover every other
+field of that entry, in a fixed order, so that an entry which is altered,
+inserted or removed breaks the chain and a verifier can name the first entry
+that does not add up. A runtime MUST NOT invent an actor: an entry for a
+transaction whose actor the host did not name says `null`, which is a true
+record of a transaction nobody was named for.
+
+> **Rationale.** A snapshot records what the form holds; a journal records how
+> it came to hold it. The two answer different questions, and a history
+> reconstructed from snapshots cannot answer the one an auditor asks: who
+> changed this, in which order, and from what. The chain is what makes the
+> history worth keeping, because a history that can be edited in place is
+> evidence of nothing. The shape is fixed field by field and in order because a
+> journal is compared across runtimes: two runtimes that recorded one script of
+> transactions in two shapes would produce two hashes for one history, and
+> neither could be checked against the other.
+
+**Spec-9.17** Two runtimes that both record a journal MUST produce the same
+entries, in the same order, with the same hashes, for the same document and the
+same script of transactions. A runtime that records no journal is not in breach
+of this statement; a runtime that records one and disagrees with another is.
+
 ---
 
 ## 10. Validation model
@@ -4042,6 +4088,61 @@ same submission.
 > The identity belongs to the act of sending, which is outside the document —
 > the same place the offline queue of Spec-11.9 keeps it.
 
+**Spec-11.13 (the identity of a submission on the wire).** The identity that
+Spec-11.12 requires a runtime to assign MUST travel with the request it
+identifies: in the `Idempotency-Key` header unless the host names another
+header, and unchanged on every attempt of the same submission. A runtime MUST
+NOT overwrite a header the host has already set, whatever its case, so a host
+that owns its wire format keeps it. A receiver that stores the identity beside
+the record it created MUST answer a retry carrying the same identity with the
+record it already has, and MUST NOT create a second one.
+
+> **Rationale.** An identity that stays inside the runtime is a header nobody
+> reads. A request that times out and is retried arrives twice, and a receiver
+> with nothing to compare the two cannot tell a repeat from a second
+> submission. Spec-11.12 decides who assigns the identity; this statement is the
+> half that decides whether the receiver can use it.
+
+**Spec-11.14 (the version a write was based on).** A write MAY carry the version
+of the record it was built from. That version MUST travel in the `If-Match`
+header unless the host names another header. A server that holds a newer version
+MUST refuse the write, and a runtime that receives that refusal MUST report it
+as a conflict, distinct from a failure, MUST NOT retry it, and MUST keep a
+queued submission that conflicts rather than dropping it.
+
+> **Rationale.** A write that carries no version overwrites whatever the server
+> holds, so two hosts that read one record and write it back are one lost update
+> and which one is lost is decided by the store. A refused write is refused
+> again on every retry, so a conflict is reported and not retried: a policy that
+> retried it would turn one lost update into two.
+
+**Spec-11.15 (a submission body is the whole document).** The body of an action
+is the whole `$form.output` (Spec-11.4). A submission is therefore a replacement
+of the output document and never a patch of it: every applicable field travels
+in every submission, and an applicable field that was not answered travels as
+`null` (Spec-4.35). A runtime MUST NOT send a delta in place of the document. A
+host that wants to change part of a record MUST read the record, merge the
+change into it, and submit the result.
+
+> **Rationale.** A delta and a document are different things, and a receiver
+> that treats one as the other loses data in a way nobody notices until an
+> answer is missing. Naming the body as the whole document has a second effect:
+> the same answers produce the same body, whatever the host did before, which is
+> what makes two submissions of one form comparable at all.
+
+**Spec-11.16 (a submission the form does not allow).** A runtime MUST NOT send a
+submission of a form that is not submittable (Spec-10.13) unless the host asks
+for it explicitly, and MUST report the refusal as `E-STATE-02` before a request
+is built, so that nothing is minted, sent or queued. A runtime that is not told
+whether the form is submittable has not judged it, and MUST NOT refuse on a
+judgement it did not make.
+
+> **Rationale.** `submittable` is the engine's answer to "may this form be
+> submitted", and until this statement nothing made the sending runtime ask. A
+> host could therefore submit a form its own engine called invalid, and the
+> refusal, when a host did check, had no code to report: it arrived as
+> `E-IO-02`, the same code as a network failure.
+
 ---
 
 ## 12. Internationalization
@@ -4322,10 +4423,12 @@ Every diagnostic a conforming implementation emits MUST use one of these codes.
 | `E-EVAL-07` | transaction aborted: an error value reached a non-field node | §6.3 — e.g. a `when` expression |
 | `E-EVAL-05` | wrong value for field type | raw input retained as `unparsed` content (§5.6); the field is invalid by type finding, and the finding is reported against the field |
 | `E-STATE-01` | write to derived field | Spec-7.4 |
+| `E-STATE-02` | submission refused: the form is not submittable | Spec-10.13, Spec-11.16, nothing is built, sent or queued |
 | `E-IO-01` | source fetch failed | Spec-11.11 — the fields that depend on the source are left without a choice set |
 | `E-IO-02` | action failed | includes status |
 | `E-IO-03` | action timed out | |
 | `E-IO-04` | offline queue full | |
+| `E-IO-05` | write refused: the record changed since it was read | Spec-11.14, reported as a conflict and never retried |
 | `E-VAL-01` | required field empty | |
 | `E-VAL-02` | constraint violated | |
 | `E-VAL-03` | cross-field constraint violated | |
@@ -5542,4 +5645,4 @@ analysis over unbounded collections (§6.6), and the keyword-resolution table
 
 ---
 
-*End of specification. FormScript 1.1.0, revision r28.*
+*End of specification. FormScript 1.1.0, revision r29.*
