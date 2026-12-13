@@ -27,6 +27,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { specRevision } from '../spec-revision.js';
 import { verifyManifest } from './verify-manifest.js';
 
 import { analyze } from '@formscript/analyzer';
@@ -36,7 +37,6 @@ import { tokenize } from '@formscript/lexer';
 import { parse } from '@formscript/parser';
 import { readSuite } from '@formscript/conformance';
 import type { TypeDescriptor } from '@formscript/types';
-
 
 const ROOT = process.cwd();
 const SPEC = join(ROOT, 'FormScript-Language-Specification.md');
@@ -119,15 +119,6 @@ interface CorpusFormFixture {
 
 function sha256(content: string | Buffer): string {
   return createHash('sha256').update(content).digest('hex');
-}
-
-/** The revision the specification is at, read from its revision history. */
-function specRevision(spec: string): number {
-  const start = spec.indexOf('## Revision history');
-  if (start < 0) throw new Error('the specification has no revision history');
-  const match = /^### r(\d+)\b/m.exec(spec.slice(start));
-  if (match === null) throw new Error('the revision history names no revision');
-  return Number.parseInt(match[1] as string, 10);
 }
 
 /**
