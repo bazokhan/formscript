@@ -26,6 +26,7 @@ const DOCUMENT = `form journal version = "1.0" {
   field age { type = integer, value = 30 }
   field hasNickname { type = boolean }
   field nickname { type = string, when = hasNickname }
+  field nicknameMirror { type = string, value = nickname }
   repeat household {
     max = 3
     field member { type = string }

@@ -4,9 +4,11 @@ import { parse } from '@formscript/parser';
 import {
   Engine,
   sha256Hex,
+  stateDigest,
   verifyJournal,
   type JournalDocument,
 } from '../src/index.js';
+import { INAPPLICABLE } from '@formscript/types';
 
 function documentOf(source: string) {
   const tokens = tokenize(source, { file: 'test.forms' });
@@ -34,6 +36,55 @@ function engineOf(options: { journal?: boolean; actor?: () => string | null } = 
     ...(options.actor === undefined ? {} : { actor: options.actor }),
   });
 }
+
+describe('a snapshot records an absence as null', () => {
+  const SOURCE = `
+form absences version = "1.0" {
+  field hasNickname { type = boolean }
+  field nickname { type = string, when = hasNickname }
+  field nicknameMirror { type = string, value = nickname }
+  output { hasNickname: boolean, nickname: string, nicknameMirror: string }
+}
+`;
+
+  function snapshotEngine(): Engine {
+    const parsed = documentOf(SOURCE);
+    return new Engine(parsed, { now: () => AT });
+  }
+
+  it('writes the inapplicable absence as null, not as a missing member', () => {
+    const engine = snapshotEngine();
+    // The guard is unknown, so the question is not asked, and a derived field
+    // that reads it holds the inapplicable absence (Spec-5.8, Spec-5.22).
+    expect(engine.valueOf(['nickname'])).toBe(INAPPLICABLE);
+    expect(engine.valueOf(['nicknameMirror'])).toBe(INAPPLICABLE);
+
+    const snapshot = engine.exportSnapshot();
+    const mirror = snapshot.fields.find((field) => field.path === 'nicknameMirror');
+    expect(mirror).toBeDefined();
+    expect(mirror?.content).toBe('empty');
+    expect(mirror?.applicability).toBe('applicable');
+    // The member is there and it is null. A snapshot that left it out would be
+    // a different document from the one a runtime that writes JSON from a typed
+    // value produces, and the two would digest differently (Spec-8.26).
+    expect('value' in (mirror as object)).toBe(true);
+    expect(mirror?.value).toBeNull();
+    expect(JSON.stringify(snapshot)).toContain('"value":null');
+  });
+
+  it('restores a derived field to the absence it read, by recomputing it', () => {
+    const engine = snapshotEngine();
+    const snapshot = engine.exportSnapshot();
+    const restored = new Engine(documentOf(SOURCE), { now: () => AT });
+    const result = restored.restore(snapshot);
+    expect(result.committed).toBe(true);
+    // The restore writes what the snapshot holds and then recomputes the
+    // derived value in the same transaction (Spec-8.28), so the form reads the
+    // absence it read before the snapshot was taken.
+    expect(restored.valueOf(['nicknameMirror'])).toBe(INAPPLICABLE);
+    expect(stateDigest(restored.exportSnapshot())).toBe(stateDigest(snapshot));
+  });
+});
 
 describe('the transaction journal records who changed what', () => {
   it('is off unless the host asks for it', () => {
