@@ -44,10 +44,10 @@
       "path": "./packages/formscript-parser"
     },
     {
-      "path": "./packages/formscript-property"
+      "path": "./packages/formscript-profile"
     },
     {
-      "path": "./packages/formscript-profile"
+      "path": "./packages/formscript-property"
     },
     {
       "path": "./packages/formscript-render"
@@ -57,6 +57,9 @@
     },
     {
       "path": "./packages/formscript-render-html"
+    },
+    {
+      "path": "./packages/formscript-render-print"
     },
     {
       "path": "./packages/formscript-runtime"

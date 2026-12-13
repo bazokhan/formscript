@@ -69,6 +69,7 @@ packages/
   formscript-render/       §15.2  Render-intent emission
   formscript-render-dom/   §15.2/§15.3  The DOM binding of render intents
   formscript-render-html/  §15.2/§15.3  The server-side HTML binding of render intents
+  formscript-render-print/ §15.2        A paginated PDF from the same intents
   formscript-profile/      §5.6  Profile pinning: decimal, Unicode, CLDR, cost thresholds
   formscript-runtime/      §11  Source/action execution, offline queue
   formscript-conformance/  §18  Machine-readable conformance suite + runner

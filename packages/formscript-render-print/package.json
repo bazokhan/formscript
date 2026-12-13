@@ -1,0 +1,35 @@
+{
+  "name": "@formscript/render-print",
+  "version": "0.1.0",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "description": "A paginated PDF from the same render intents the HTML binding uses (\u00a715.2).",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "~5.7.2",
+    "vitest": "^5.0.5"
+  },
+  "dependencies": {
+    "@formscript/a11y": "0.1.0",
+    "@formscript/ast": "0.1.0",
+    "@formscript/engine": "0.1.0",
+    "@formscript/render": "0.1.0",
+    "@formscript/render-html": "0.1.0"
+  }
+}
