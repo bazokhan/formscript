@@ -27,6 +27,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { verifyManifest } from './verify-manifest.js';
 
 import { analyze } from '@formscript/analyzer';
 import { buildFormModel, Engine } from '@formscript/engine';
@@ -440,6 +441,18 @@ function main(): void {
     files,
   };
   writeFileSync(join(OUT, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
+
+  // The manifest is the pin a second implementation is judged by, so it is
+  // checked against the files it describes before this command succeeds: a
+  // manifest that disagrees with its own files would fail in the other
+  // repository, where nothing can be done about it.
+  const problems = verifyManifest(manifest, { root: ROOT, specPath: SPEC });
+  if (problems.length > 0) {
+    process.stderr.write(`fixtures: the manifest does not describe what was published\n`);
+    for (const problem of problems) process.stderr.write(`  ${problem}\n`);
+    process.exitCode = 1;
+    return;
+  }
 
   process.stdout.write(
     `fixtures: revision r${revision}, ${suite.mustParse.length} parse rows, ` +
