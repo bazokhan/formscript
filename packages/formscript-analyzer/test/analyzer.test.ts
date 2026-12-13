@@ -329,6 +329,47 @@ describe('satisfiability (Spec-2.3 item 15)', () => {
       codesOf(`${FORM} field x { type = number(1..10), validate { min = 2; max = 8 } } }`),
     ).not.toContain('E-BOUND-01');
   });
+
+  // The rules below are the decision procedure's, not the analyzer's. They are
+  // reported here because the analyzer asks it, and these tests are what says so:
+  // each one fails if the analyzer stops asking.
+  it('reports E-SAT-01 when `in` and `notIn` leave nothing (Spec-10.23)', () => {
+    expect(
+      codesOf(`${FORM} field x { type = string, validate { in = ["a", "b"]; notIn = ["a", "b"] } } }`),
+    ).toContain('E-SAT-01');
+  });
+
+  it('reports E-SAT-01 when a pattern cannot match inside the length range (Spec-10.23)', () => {
+    expect(
+      codesOf(`${FORM} field x { type = string(2..4), validate { pattern = "^[0-9]{6}$" } } }`),
+    ).toContain('E-SAT-01');
+  });
+
+  it('reports E-SAT-01 when `required` removes the only value of the domain (Spec-10.23)', () => {
+    expect(
+      codesOf(`${FORM} field x { type = string(0..0), validate { required } } }`),
+    ).toContain('E-SAT-01');
+  });
+
+  it('reports E-SAT-01 when the interval holds no multiple of the step (Spec-10.23)', () => {
+    expect(
+      codesOf(`${FORM} field x { type = integer, validate { min = 1; max = 2; multipleOf = 3 } } }`),
+    ).toContain('E-SAT-01');
+  });
+
+  it('keeps E-BOUND-01 rather than E-SAT-01 for min above max (Spec-10.22)', () => {
+    const codes = codesOf(`${FORM} field x { type = number, validate { min = 10; max = 5 } } }`);
+    expect(codes).toContain('E-BOUND-01');
+    expect(codes).not.toContain('E-SAT-01');
+  });
+
+  it('reports nothing for a form whose every field can be satisfied (Spec-10.24)', () => {
+    expect(
+      codesOf(
+        `${FORM} field x { type = integer, validate { min = 1; max = 5; multipleOf = 2 } } field y { type = string(2..8), validate { pattern = "^[0-9]{6}$" } } }`,
+      ),
+    ).toEqual([]);
+  });
 });
 
 describe('the diagnostic stage order (Spec-2.5)', () => {

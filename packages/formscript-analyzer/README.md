@@ -48,6 +48,13 @@ lexer's and the parser's diagnostics.
 
 - The analyzer never evaluates an expression. Tier A1 satisfiability
   (§10.6.1) works on the AST and the type lattice alone.
+- **Which satisfiability rules are the analyzer's, and which are not.** The
+  decision procedure — the domain intersection, the finite sets, the pattern
+  languages, the multiple search, and the `E-BOUND-*` precedence of Spec-10.22 —
+  is `@formscript/validation`'s, and this package asks it rather than restating
+  it. A rule fixed there is fixed here. The one rule the analyzer keeps for
+  itself is a field whose `options` name none of its enum's keys: `options` is not
+  a constraint, so the procedure has no rule for it.
 - A value of type `any` suppresses every type error, because the type system
   cannot prove anything about it. The runtime checks it instead.
 - The two-planes rule (§12.6) is checked over the operands a computation

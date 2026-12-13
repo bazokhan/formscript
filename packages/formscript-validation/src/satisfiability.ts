@@ -13,7 +13,14 @@ import {
 } from './domains.js';
 import { collectConstraints, isUnguarded, type ConstraintSpec } from './model.js';
 
-export type SatisfiabilityCode = 'E-SAT-01' | 'E-SAT-02' | 'E-SAT-03' | 'W-SAT-01';
+export type SatisfiabilityCode =
+  | 'E-BOUND-01'
+  | 'E-BOUND-02'
+  | 'E-BOUND-03'
+  | 'E-SAT-01'
+  | 'E-SAT-02'
+  | 'E-SAT-03'
+  | 'W-SAT-01';
 
 export interface SatisfiabilityFinding {
   readonly code: SatisfiabilityCode;
@@ -224,27 +231,19 @@ function entityDomain(entity: EntityInfo): { domain: Domain; binding: readonly C
   return { domain, binding };
 }
 
-/** The `E-BOUND-*` conditions of Spec-10.22, which take precedence over `E-SAT-01`. */
-function hasBoundFinding(entity: EntityInfo): boolean {
+/**
+ * The `E-BOUND-*` finding of Spec-10.22, which takes precedence over `E-SAT-01`.
+ *
+ * These are the codes a form author sees when one bound contradicts another or
+ * contradicts the type's own bound: they say which constraint is at fault, where
+ * `E-SAT-01` can only say that the field has no satisfiable value. The rule is
+ * decided here, in the same place as the emptiness it takes precedence over, so
+ * there is one implementation of it rather than one here and one in the analyzer.
+ */
+function boundFinding(entity: EntityInfo): SatisfiabilityFinding | null {
   const type = entity.type;
-  const upper = type?.bound?.max;
   const lower = type?.bound?.min;
-
-  for (const spec of bindingConstraints(entity)) {
-    const constraint = spec.constraint;
-    if (constraint.kind !== 'numeric') continue;
-    const bound = decimalOf(literalValue(constraint.value));
-    if (bound === null) continue;
-
-    if (constraint.name === 'max' && upper !== undefined) {
-      if (bound.compare(Decimal.fromNumber(upper)) > 0) return true;
-    }
-    if (constraint.name === 'min' && upper !== undefined) {
-      if (bound.compare(Decimal.fromNumber(upper)) > 0) return true;
-    }
-  }
-
-  if (lower !== undefined && upper !== undefined && lower > upper) return true;
+  const upper = type?.bound?.max;
 
   let min: Decimal | null = null;
   let max: Decimal | null = null;
@@ -253,13 +252,41 @@ function hasBoundFinding(entity: EntityInfo): boolean {
     if (constraint.kind !== 'numeric') continue;
     const bound = decimalOf(literalValue(constraint.value));
     if (bound === null) continue;
+
+    if (upper !== undefined && bound.compare(Decimal.fromNumber(upper)) > 0) {
+      const isMin = constraint.name === 'min';
+      return {
+        code: isMin ? 'E-BOUND-03' : 'E-BOUND-02',
+        path: entity.path,
+        message: isMin
+          ? `min ${bound.toString()} is above the type's upper bound of ${upper}`
+          : `max ${bound.toString()} is above the type's upper bound of ${upper}`,
+        span: spec.constraint.span,
+      };
+    }
     if (constraint.name === 'min') {
       min = min === null ? bound : min.compare(bound) >= 0 ? min : bound;
     } else {
       max = max === null ? bound : max.compare(bound) <= 0 ? max : bound;
     }
   }
-  if (min !== null && max !== null && min.compare(max) > 0) return true;
+
+  if (lower !== undefined && upper !== undefined && lower > upper) {
+    return {
+      code: 'E-BOUND-01',
+      path: entity.path,
+      message: `the type's lower bound of ${lower} is above its upper bound of ${upper}`,
+      span: entity.span,
+    };
+  }
+  if (min !== null && max !== null && min.compare(max) > 0) {
+    return {
+      code: 'E-BOUND-01',
+      path: entity.path,
+      message: `min ${min.toString()} is greater than max ${max.toString()}`,
+      span: entity.span,
+    };
+  }
 
   let minLength: number | null = null;
   let maxLength: number | null = null;
@@ -275,9 +302,16 @@ function hasBoundFinding(entity: EntityInfo): boolean {
       maxLength = maxLength === null ? length : Math.min(maxLength, length);
     }
   }
-  if (minLength !== null && maxLength !== null && minLength > maxLength) return true;
+  if (minLength !== null && maxLength !== null && minLength > maxLength) {
+    return {
+      code: 'E-BOUND-01',
+      path: entity.path,
+      message: `minLength ${minLength} is greater than maxLength ${maxLength}`,
+      span: entity.span,
+    };
+  }
 
-  return false;
+  return null;
 }
 
 function findEntity(entities: readonly EntityInfo[], path: readonly string[]): EntityInfo | null {
@@ -387,8 +421,14 @@ export function analyzeSatisfiability(
     const key = linkKey(entity.path);
     const domain = domains.get(key);
     if (domain === undefined) continue;
+    // Spec-10.22: the more specific code wins, and it is decided with the
+    // emptiness rather than beside it.
+    const bound = boundFinding(entity);
+    if (bound !== null) {
+      tierA1.push(bound);
+      continue;
+    }
     if (!isEmptyDomain(domain)) continue;
-    if (hasBoundFinding(entity)) continue;
     tierA1Unsatisfiable.add(key);
     tierA1.push({
       code: 'E-SAT-01',
@@ -413,7 +453,7 @@ export function analyzeSatisfiability(
     const key = linkKey(entity.path);
     const binding = bindings.get(key) ?? [];
     if (binding.length < 2) continue;
-    if (hasBoundFinding(entity)) continue;
+    if (boundFinding(entity) !== null) continue;
 
     let reported = false;
     for (let left = 0; left < binding.length && !reported; left += 1) {
