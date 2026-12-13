@@ -31,7 +31,7 @@
     {
       "path": "fixtures/scenarios.json",
       "bytes": 43292,
-      "sha256": "83b899ee1ed31b8707f974a819e84a7799f544259537a040ed639b0de97aecd3"
+      "sha256": "01b7bba9986717d666795bd4d87dab77e2e149f24acebf6b9fa84c2d0151004d"
     },
     {
       "path": "fixtures/spec-oracle.json",
