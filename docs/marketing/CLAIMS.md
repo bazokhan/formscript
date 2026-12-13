@@ -26,6 +26,7 @@ A sentence that is not backed there does not belong in this section.
 - The submission and concurrent-write protocol is model-checked in TLA+: no double submission and no lost update in the bounded model.
 - Two runtimes produce the same field values, validity states, error codes and output documents for a fixed document and a fixed script of transactions, on the corpus oracle and on the generated cases.
 - Both runtimes record the same transaction journal for the same script, byte for byte.
+- Three lemmas behind the constraint analysis are machine-checked in SMT: the interval rule the decision procedure applies, the exactness of decimal addition at one scale, and its `multipleOf` branch agreeing with brute force over a stated fragment.
 - The fixtures a second implementation is judged by are pinned to one revision of the specification, and the pin is checked against the files it names.
 
 Nothing here proves the two runtimes equivalent. They are checked against one
