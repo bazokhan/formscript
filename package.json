@@ -50,7 +50,8 @@
     "measure:composition": "tsx scripts/measure-composition.ts",
     "corpus:x": "npm run corpus:xfetch && npm run corpus:xconvert && npm run corpus:xreport",
     "formscript": "tsx packages/formscript-cli/src/bin.ts",
-    "fixture:oracle": "tsx scripts/generate-oracle-fixture.ts"
+    "fixture:oracle": "tsx scripts/generate-oracle-fixture.ts",
+    "fixture:journal": "tsx scripts/publish-journal-fixture.ts"
   },
   "devDependencies": {
     "@codemirror/autocomplete": "^6.20.4",
