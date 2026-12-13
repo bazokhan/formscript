@@ -56,6 +56,7 @@ one cross-cutting concern, and depends only on the stages before it.
 | `render` | §15.2 | `ast`, `types` | Render intents |
 | `render-dom` | §15.3 | `a11y`, `ast`, `engine`, `render`, `validation` | The browser binding of the render intents |
 | `render-html` | §15.3 | `a11y`, `ast`, `engine`, `render`, `validation` | The server-side HTML binding of the render intents |
+| `render-print` | §15.2 | `a11y`, `ast`, `engine`, `render`, `render-html` | A paginated PDF from the same intents: one column, Helvetica, A4, no clock |
 | `runtime` | §11 | `ast`, `decimal`, `errors`, `evaluator`, `types` | Sources, actions, the offline queue |
 | `conformance` | §18 | `analyzer`, `ast`, `decimal`, `engine`, `errors`, `evaluator`, `lexer`, `loader`, `parser`, `types` | The conformance suite and its runner |
 | `cli` | — | `a11y`, `analyzer`, `ast`, `conformance`, `engine`, `errors`, `evaluator`, `i18n`, `lexer`, `loader`, `parser`, `runtime`, `spec-lint`, `types`, `validation` | Command-line entry point |

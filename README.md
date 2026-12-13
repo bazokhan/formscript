@@ -149,6 +149,7 @@ no parameter and is a form like any other.
 | `@formscript/render` | §15.2 | Render intents |
 | `@formscript/render-dom` | §15.3 | The browser binding of the render intents |
 | `@formscript/render-html` | §15.3 | The server-side HTML binding of the render intents |
+| `@formscript/render-print` | §15.2 | A paginated PDF from the same intents: the print binding |
 | `@formscript/profile` | §5.6 | Profile pinning |
 | `@formscript/runtime` | §11 | Sources, actions, offline queue |
 | `@formscript/conformance` | §18 | The conformance suite and its runner |

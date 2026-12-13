@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "composite": true
+  },
+  "include": ["src/**/*.ts"],
+  "references": [
+    { "path": "../formscript-ast" },
+    { "path": "../formscript-engine" },
+    { "path": "../formscript-render" },
+    { "path": "../formscript-render-html" }
+  ]
+}
