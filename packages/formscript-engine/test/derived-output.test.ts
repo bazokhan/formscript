@@ -23,19 +23,21 @@ form demo version = "1.0" {
   repeat items { field qty { type = integer } }
 }
 `);
+    // Spec-4.45 projects a repeat's members inside each element, named by their
+    // own names, so the derived projection lists the repeat and not its fields:
+    // an entry of its own for a field inside a repeat projected one value twice,
+    // the second time under a dotted key the document does not have.
     expect(model.output.map((entry) => entry.path.join('.'))).toEqual([
       'age',
       'name',
       'plan',
       'items',
-      'items.qty',
     ]);
     expect(model.output.map((entry) => entry.type)).toEqual([
       { name: 'integer' },
       { name: 'string' },
       { name: 'enum', options: ['a', 'b'] },
       { name: 'array', element: ANY },
-      { name: 'integer' },
     ]);
   });
 

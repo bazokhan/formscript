@@ -66,7 +66,7 @@ export function submittableRefusal(
   allowUnsubmittable: boolean | undefined,
 ): Diagnostic | null {
   if (submittable !== false || allowUnsubmittable === true) return null;
-  return diagnostic('E-IO-02', {
+  return diagnostic('E-STATE-02', {
     message: `the form is not submittable, so the action '${actionName}' was not sent`,
   });
 }
@@ -204,7 +204,7 @@ export async function executeAction(
 
     if (isPreconditionFailure(response.status)) {
       diagnostics.push(
-        diagnostic('E-IO-02', {
+        diagnostic('E-IO-05', {
           message: `the action '${action.name}' was refused: the record changed since it was read`,
           context: { status: response.status },
         }),

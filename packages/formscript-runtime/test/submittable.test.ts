@@ -140,7 +140,7 @@ describe('a submission the form does not allow', () => {
     expect(submittableRefusal('a', undefined, undefined)).toBeNull();
     expect(submittableRefusal('a', false, true)).toBeNull();
     const refusal = submittableRefusal('a', false, undefined);
-    expect(refusal?.code).toBe('E-IO-02');
+    expect(refusal?.code).toBe('E-STATE-02');
     expect(refusal?.message).toContain("'a'");
   });
 });

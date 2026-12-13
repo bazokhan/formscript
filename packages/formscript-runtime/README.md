@@ -193,6 +193,12 @@ old behaviour, and a host that passes `false` gets a refusal instead of a
 submission the form itself calls invalid. The offline queue applies the same rule
 through the same function, so the two paths cannot drift apart.
 
+The refusal is `E-STATE-02` (Spec-11.16), and a write the server refused for a
+stale version is `E-IO-05` (Spec-11.14). Both used to arrive as `E-IO-02`,
+"action failed", which is the code for a request that did not work: a host
+could tell a conflict from a failure only by reading the message, and a
+submission the form itself forbade looked like a network problem.
+
 ### A submission body is the whole document
 
 The body of an action is the entire `$form.output` (Spec-11.4), so a submission

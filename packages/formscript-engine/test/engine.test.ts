@@ -1375,3 +1375,67 @@ describe('§10.5 — error severity', () => {
     expect(result.validity.invalidFields).toEqual([]);
   });
 });
+
+describe('FORM-68 — a field inside a repeat is addressed by its instance index', () => {
+  const REPEAT = `
+    form demo version = "1.0" {
+      repeat household {
+        max = 3
+        field name { type = string }
+      }
+      output { household: repeat }
+    }
+  `;
+
+  it('sets a different value in each instance and reads both back (Spec-7.10, Spec-6.55)', () => {
+    const engine = engineOf(REPEAT);
+    engine.mutateRepeat(['household'], { op: 'add' });
+    engine.mutateRepeat(['household'], { op: 'add' });
+
+    const first = engine.applyInput([{ path: ['household', '0', 'name'], value: 'Ada' }]);
+    const second = engine.applyInput([{ path: ['household', '1', 'name'], value: 'Bob' }]);
+
+    expect(first.diagnostics).toEqual([]);
+    expect(second.diagnostics).toEqual([]);
+    expect(first.committed).toBe(true);
+    expect(second.committed).toBe(true);
+    expect(engine.output).toEqual({ household: [{ name: 'Ada' }, { name: 'Bob' }] });
+  });
+
+  it('carries one snapshot entry per instance, with the index that identifies it', () => {
+    const engine = engineOf(REPEAT);
+    engine.mutateRepeat(['household'], { op: 'add' });
+    engine.mutateRepeat(['household'], { op: 'add' });
+    engine.applyInput([{ path: ['household', '0', 'name'], value: 'Ada' }]);
+    engine.applyInput([{ path: ['household', '1', 'name'], value: 'Bob' }]);
+
+    const entries = engine
+      .exportSnapshot()
+      .fields.filter((field) => field.path === 'household.name')
+      .map((field) => [field.index, field.value]);
+
+    expect(entries).toEqual([
+      [0, 'Ada'],
+      [1, 'Bob'],
+    ]);
+  });
+});
+
+describe('FORM-69 — `not` is the same negation as `!` (Spec-6.12)', () => {
+  it('gives a field written with `not` the value `!` gives it', () => {
+    const engine = engineOf(`
+      form demo version = "1.0" {
+        field b { type = boolean }
+        field byWord { type = boolean, value = not (b) }
+        field bySign { type = boolean, value = !(b) }
+        output { b: boolean, byWord: boolean, bySign: boolean }
+      }
+    `);
+    const result = engine.applyInput([{ path: ['b'], value: true }]);
+
+    expect(result.diagnostics).toEqual([]);
+    expect(result.committed).toBe(true);
+    expect(engine.valueOf(['byWord'])).toBe(engine.valueOf(['bySign']));
+    expect(engine.output).toEqual({ b: true, byWord: false, bySign: false });
+  });
+});

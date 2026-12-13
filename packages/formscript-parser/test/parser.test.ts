@@ -338,6 +338,17 @@ describe('diagnostics', () => {
     expect(codes).toContain('E-SYN-01');
   });
 
+  it('reports a block that opens no body and carries no header', () => {
+    // Spec-4.64: only a non-empty header may omit the braces. Without this the
+    // statements written inside the block were parsed as its siblings, so a
+    // repeat lost its body and the field written inside it escaped to the form
+    // level, where it looked like a field of its own.
+    const { codes } = parseSource(
+      'form a version = "1.0" { repeat household max = 3 { field name { type = string } } }',
+    );
+    expect(codes).toContain('E-SYN-01');
+  });
+
   it('reports a missing closing brace as an unexpected end of input', () => {
     const { codes } = parseSource('form a version = "1.0" { field x { type = string }');
     expect(codes).toContain('E-SYN-02');
