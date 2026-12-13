@@ -24,11 +24,13 @@ const NOW = new Date('2026-03-04T05:06:07.890Z');
 const DOCUMENT = `form journal version = "1.0" {
   field name { type = string }
   field age { type = integer, value = 30 }
+  field hasNickname { type = boolean }
+  field nickname { type = string, when = hasNickname }
   repeat household {
     max = 3
     field member { type = string }
   }
-  output { name: string, age: integer, household: array }
+  output { name: string, age: integer, hasNickname: boolean, nickname: string, household: array }
 }`;
 
 /** The script of transactions, each with the actor the host named for it. */
@@ -36,6 +38,12 @@ const SCRIPT: readonly { readonly actor: string | null; readonly run: (engine: E
   { actor: 'clerk@example.org', run: (engine) => { engine.applyInput([{ path: ['name'], value: 'Ada' }]); } },
   { actor: 'clerk@example.org', run: (engine) => { engine.mutateRepeat(['household'], { op: 'add' }); } },
   { actor: null, run: (engine) => { engine.applyInput([{ path: ['household', '0', 'member'], value: 'Bob' }]); } },
+  // A field that becomes inapplicable: the state document has no value for a
+  // question that is not asked, and both runtimes have to write it the same way
+  // for the digests to agree.
+  { actor: 'clerk@example.org', run: (engine) => { engine.applyInput([{ path: ['hasNickname'], value: true }]); } },
+  { actor: 'clerk@example.org', run: (engine) => { engine.applyInput([{ path: ['nickname'], value: 'Ada' }]); } },
+  { actor: 'clerk@example.org', run: (engine) => { engine.applyInput([{ path: ['hasNickname'], value: false }]); } },
 ];
 
 const tokens = tokenize(DOCUMENT, { file: 'journal.forms' });

@@ -26,7 +26,7 @@ const FIXTURE = JSON.parse(
   readFileSync(join(process.cwd(), 'fixtures', 'journal.json'), 'utf8'),
 ) as JournalFixture;
 
-function record(): unknown {
+function replay(): Engine {
   const tokens = tokenize(FIXTURE.document, { file: 'journal.forms' });
   const parsed = parse(tokens.tokens, { file: 'journal.forms' });
   if (!parsed.document) throw new Error('the fixture document did not parse');
@@ -41,7 +41,15 @@ function record(): unknown {
   engine.mutateRepeat(['household'], { op: 'add' });
   acting = null;
   engine.applyInput([{ path: ['household', '0', 'member'], value: 'Bob' }]);
-  return engine.exportJournal();
+  acting = 'clerk@example.org';
+  engine.applyInput([{ path: ['hasNickname'], value: true }]);
+  engine.applyInput([{ path: ['nickname'], value: 'Ada' }]);
+  engine.applyInput([{ path: ['hasNickname'], value: false }]);
+  return engine;
+}
+
+function record(): unknown {
+  return replay().exportJournal();
 }
 
 describe('the published journal', () => {
@@ -56,6 +64,23 @@ describe('the published journal', () => {
 
   it('records a transaction nobody was named for as a null actor', () => {
     const entries = (FIXTURE.journal as { entries: { actor: string | null }[] }).entries;
-    expect(entries.map((entry) => entry.actor)).toEqual(['clerk@example.org', 'clerk@example.org', null]);
+    expect(entries.map((entry) => entry.actor)).toEqual([
+      'clerk@example.org',
+      'clerk@example.org',
+      null,
+      'clerk@example.org',
+      'clerk@example.org',
+      'clerk@example.org',
+    ]);
+  });
+
+  it('keeps the value of a field that became inapplicable, and the script ends with one', () => {
+    const snapshot = replay().exportSnapshot();
+    const nickname = snapshot.fields.find((field) => field.path === 'nickname');
+    expect(nickname?.applicability).toBe('inapplicable');
+    // The question is no longer asked, and the answer is still in the state: a
+    // field that is hidden and shown again shows what was typed. Both runtimes
+    // have to write that member the same way for the digests to agree (FORM-74).
+    expect(nickname?.value).toBe('Ada');
   });
 });
