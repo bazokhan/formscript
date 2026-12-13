@@ -1499,7 +1499,7 @@ export class Engine {
           touched: runtime.touched,
           applicability: this.isApplicable(entity, index) ? 'applicable' : 'inapplicable',
           source: runtime.source,
-          value: serializeValue(runtime.value),
+          value: snapshotValue(runtime.value),
         });
       }
     }
@@ -1713,6 +1713,27 @@ function materialiseOptions(value: unknown): ChoiceOption[] {
 
 function labelOf(value: unknown): string | null {
   return typeof value === 'string' ? value : null;
+}
+
+/**
+ * The value a snapshot records for a field (Spec-8.25, Spec-8.26).
+ *
+ * A snapshot writes both absences as `null`. The field's content and its
+ * applicability already say which absence it is - a question that was asked and
+ * not answered is `empty` and applicable, a question that does not apply is
+ * `inapplicable` - and a value that is the inapplicable absence can only be a
+ * derived field's, which the restore transaction recomputes (Spec-8.28).
+ *
+ * Writing the absence as `null` rather than leaving the member out is what makes
+ * the snapshot byte-stable across runtimes. `serializeValue` maps the
+ * inapplicable absence to `undefined`, which is right for a JSON *member* that
+ * has to disappear (Spec-4.35) but is not a thing a JSON document can hold, so
+ * the member vanished and the state document digested differently from the one a
+ * runtime that writes JSON from a typed value produced.
+ */
+function snapshotValue(value: unknown): unknown {
+  if (value === INAPPLICABLE) return null;
+  return serializeValue(value);
 }
 
 /** The canonical decimal form of a number (Spec-4.36, Spec-5.33). */
