@@ -72,6 +72,41 @@ class Engine {
 Also exported: `buildFormModel`, `buildDependencyGraph`, `RuntimeState`,
 `pathOfExpression`, `serializeValue`, `verifyJournal` and `sha256Hex`.
 
+### What a path addresses
+
+A path is a list of segments. The last segment names the entity; every segment
+before it names the entity that encloses it, and a `repeat` in that chain
+carries the **instance index** of the element the path addresses, written as a
+decimal string:
+
+```ts
+engine.applyInput([
+  { path: ['household', '0', 'name'], value: 'Ada' },
+  { path: ['household', '1', 'name'], value: 'Bob' },
+]);
+```
+
+The index is the addressing Spec-7.10 makes the default: an instance is its
+position, and deleting one reindexes the rest in the same transaction
+(Spec-7.11). A path that names a field inside a `repeat` without an index reads
+nothing (Spec-6.55), and the engine reports it as an undeclared field rather
+than guessing which element was meant.
+
+`exportSnapshot()` writes one entry per instance of every field, and the entry
+carries the `index` that identifies the instance, so two values in two
+instances are two entries and neither is lost.
+
+### What `valueOf` returns
+
+A value of the field's declared type: an `integer` or a `number` is a `Decimal`,
+a `boolean` is a boolean, a `string` is a string, and an absent value is `null`,
+`UNKNOWN` or `INAPPLICABLE` as §5.5 defines them. Numbers are exact and are not
+rounded on the way out, and the canonical decimal text of Spec-5.32 is what
+`serializeValue` and the output document produce (Spec-4.36). A host that
+compares what it reads with what it sent compares through that serialisation,
+because the wire form and the value are two different things and only one of
+them is text.
+
 ### The graph
 
 ```ts
